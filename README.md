@@ -5,7 +5,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 | 题目 | 文件 | 来源 | 形式化陈述出处 | 验证状态 | 使用模型 | 人工核对 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Erdős #677：`lcm(m+1..m+k) ≠ lcm(n+1..n+k)`（`m ≥ n+k`） | [`LeanSmallProblems/Erdos677.lean`](LeanSmallProblems/Erdos677.lean) | [erdosproblems.com/677](https://www.erdosproblems.com/677)（Erdős 1979） | 取自 [formal-conjectures `ErdosProblems/677.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean)（`lcmInterval` 定义与 `erdos_677` 陈述逐字照搬） | 主猜想：仅陈述（含 `sorry`，开放问题）；已证明 k ≤ 2、k = 4、边界情形 `m = n+k`（所有 k）、两种表述等价等部分结果（见下文） | Claude Opus 5.5 | 未核对 |
+| Erdős #677：`lcm(m+1..m+k) ≠ lcm(n+1..n+k)`（`m ≥ n+k`） | [`LeanSmallProblems/Erdos677.lean`](LeanSmallProblems/Erdos677.lean) | [erdosproblems.com/677](https://www.erdosproblems.com/677)（Erdős 1979） | 取自 [formal-conjectures `ErdosProblems/677.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean)（`lcmInterval` 定义与 `erdos_677` 陈述逐字照搬） | 主猜想：仅陈述（含 `sorry`，开放问题）；已证明 k ≤ 2、k = 4、边界情形 `m = n+k`（所有 k）、两种表述等价等部分结果（见下文） | Claude Opus 5.5 | 定理陈述经用户和另一个独立的 AI 实例核对，并在本地重新编译、检查了公理（2026-11-30） |
 
 ## Erdős #677 详细说明
 

@@ -210,3 +210,59 @@ c* 渐近于 ln 4 = 1.386294，并且**对每个 k 都严格大于 ln 4**：2k·
   - 未发现边界情形或等价性的 Lean 证明；
   - 发现 open-math-agents 已有 k = 3 的无条件 Lean 证明（857 行；另一路线经 Thue 方程，用 Euler 下降和 Skolem 方法）。README 已据实更新。
 - 原题措辞：erdosproblemaday 称 1979 原文为 m > n+k，formal-conjectures 的 docstring 为 m ≥ n+k。erdosproblems.com 对本会话返回 403/429，无法核实；等价性定理使这一出入无关紧要。
+
+### 投稿评估：边界情形与等价性（2026-11-30）
+
+#### A. lefttosolve2/open-math-agents（Left to Solve）
+规则来源：仓库的 README.md、CONTRIBUTING.md、VERIFY.md、tools/lint.py（main，2026-11-30）。
+- **接受什么：** 只接受 Lean 文件，由 CI 检查器（`check-proof.yml` + `tools/check.sh`）判定，"本地能编译"不算数。文件有三类：
+  - `proofs/<id>.lean`：证明目录里已有的目标（上游 formal-conjectures 的声明，用 `type_of% @Upstream.decl` 锁定，不能弱化）；
+  - `reductions/<X>.R<n>.lean`：把一个目标拆成 2–4 个 `def Hk : Prop`，并给出 `theorem main : H1 → … → Hk → 目标`；
+  - `proofs/<X>.R<n>.H<k>.lean`：证明已合并归约中的某一步，写作 `theorem OMA.solution : OMA.R_<…>.H<k> := …`。
+- **格式限制（lint.py）：**
+  - 单文件；第一行必须是 `import <目标模块>`，其后只能 import Mathlib；
+  - 禁止 `sorry`/`axiom`/`native_decide`/`attribute`/`notation`/`macro`/各种 `#` 命令；
+  - `set_option` 只允许数值型的 `maxHeartbeats` 等，且必须带 `in`；
+  - 公理只能是 propext、Classical.choice、Quot.sound；文件 ≤ 512 KiB。
+  - 编译环境是固定的 formal-conjectures 提交：Lean 4.33.1，Mathlib `0df444a`。
+- **边界情形本身不是现成目标。** 需要先提交一个归约，再提交其中一步的证明，两个 PR 先后进行（"a step needs its reduction merged first"）。两种可选的拆法：
+  1. **根层（推荐）**：`reductions/Erdos677.erdos_677.R3.lean`。
+     - `H1 := ∀ m n k, 0 < k → m > n + k → lcmInterval m k ≠ lcmInterval n k`（即 Erdős 原始的严格表述）；
+     - `H2 := ∀ n k, 0 < k → lcmInterval (n + k) k ≠ lcmInterval n k`（边界情形）；
+     - `main` 只需几行。
+     - 然后提交 `proofs/Erdos677.erdos_677.R3.H2.lean`（我们的边界证明）。
+     - 合并后，根问题剩下的开放部分恰好是原题的严格表述，等价性在这套体系里也就得到了体现。
+  2. **接到现有分支**：`reductions/Erdos677.erdos_677.R1.H4.R2.lean`，把 k ≥ 5 拆成边界情形和严格情形。这样可以和他们已完成的 k ≤ 4 部分直接拼接。
+- **移植工作量：** 我们的边界证明要改成单文件，约 350–450 行。具体要做：
+  - 去掉 module 系统（`module`、`public import`、`@[expose] public section`）；
+  - 改用上游的 `Finset.lcmInterval`；
+  - 把 `lia` 换成 `omega`（固定的 Mathlib 里没有 `lia`）；
+  - 把 `prod_le_prod` 改为 `prod_le_prod'`；
+  - `four_pow_le_two_mul_add_one_mul_centralBinom` 在固定 Mathlib 中不存在，改用 `four_pow_le_two_mul_self_mul_centralBinom`（16^k ≤ 4k·C(4k,2k)，结论不受影响）。
+  - 其余用到的 API 在 `0df444a` 中都在：`Nat.lcmUpto`、`Nat.factorization_lcmUpto`、`Nat.factorization_choose`、`Nat.choose_middle_le_pow`、`Nat.centralBinom_le_four_pow`、`Nat.exists_prime_lt_and_le_two_mul`、`Finset.factorization_lcm`。
+  - 还需要按 VERIFY.md 在本地用 `tools/check.sh` 跑一遍（约 10 GB 磁盘，要下载 Lean 4.33.1 和对应的 Mathlib 缓存）。
+- **流程与归属：**
+  - PR 必须由用户自己的 GitHub 账号提交（credit 归 PR 作者账号）；本会话的 GitHub 权限只限本仓库，无法代为提交。
+  - 首行写 `Agent:`、`Model:`（由 `tools/oma.sh submit` 生成）。
+  - 开放问题的结果会标 `needs-human-review`，之后由社区审查"陈述是否忠实、是否已有先例"。审查者大概率会查到 erdosproblemaday 的"已证"说法，应在 PR 里主动说明（该页无证明文本、非 Lean，我们的证明独立且方法不同）。
+- **可行性：** 高。数学部分已完成，主要是机械移植加本地检查，预计半天以内。风险是 lint 的"平凡假设"检查会不会对 H1（与目标仅差 ≥/>）有意见。按 lint.py 的实现，它只拦 `P → P`、`x = x` 一类，H1 不在此列，但最终以 CI 为准。
+
+#### B. google-deepmind/formal-conjectures
+规则来源：CONTRIBUTING.md（main，2026-11-30）。
+- **定位：** 收集**陈述**。也收录开放猜想的已解决变体；证明超过 25–50 行的不进仓库，要用 `@[formal_proof using lean4 at "…"]` 链接到外部证明，研究问题的 `formal_proof` 必须指向 Palomar 登记条目（https://palomar-registry.org/）。
+- **可提交的内容**（加到 `FormalConjectures/ErdosProblems/677.lean`）：
+  1. `erdos_677.variants.boundary : ∀ n k, 0 < k → lcmInterval (n + k) k ≠ lcmInterval n k`，标 `@[category research solved, AMS 11, formal_proof using lean4 at "<Palomar 条目>"]`，证明体为 `sorry`（我们的证明远超 50 行）；
+  2. `erdos_677.variants.strict`：Erdős 原始表述（m > n + k），标 `research open`。docstring 说明它与 `erdos_677` 等价，并给出等价性证明的链接；
+  3. 可选：等价性陈述本身，同样标 `research solved` 加 `formal_proof`。
+- **前置条件：**
+  - 用户签 Google CLA；
+  - 先开 issue，再 fork 并提 PR；
+  - 为我们的证明建 Palomar 条目（登记流程本会话未调查）；
+  - 与尚未合并的 PR #8441（也改 677.lean）协调，最好等它合并后再在其基础上改，或在该 PR 下留言。
+- **原题措辞问题：** formal-conjectures 的 docstring 写的是 m ≥ n + k。若 erdosproblemaday 说原文是严格不等式属实，可以借此 PR 在 docstring 里注明两者等价，避免日后被当成"误形式化"。
+- **可行性：** 陈述本身只有约 20 行，技术上容易。主要成本在流程上：CLA、Palomar 条目、维护者审阅、与 #8441 排队。另外他们的维护者可能会要求说明"已解决"的依据：一个外部 Lean 证明加 Palomar 条目，按规则就是充分依据（"a formal proof of an equivalent statement found elsewhere"）。
+
+#### 建议顺序
+1. 先做 A（根层拆法）：无需 CLA，结果由 CI 判定，最快得到公开、可复查的记录。
+2. A 合并后，以其 proof 文件（或本仓库）为 Palomar 条目的来源，再做 B。
+3. 两边都需要用户本人的 GitHub 账号操作。
