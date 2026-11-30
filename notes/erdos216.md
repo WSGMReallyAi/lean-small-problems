@@ -25,9 +25,12 @@
 - 原题："任意 g(k) 个点"，erdosproblems.com 没写一般位置；但不加"无三点共线"时，共线点集里没有凸多边形，问题变得平凡。文献（Harborth、Horton、Heule–Scheucher）都在一般位置下讨论，PR #6775 也是这样形式化的。
 - `HasEmptyConvexNGon`：`n` 个点、凸独立（每点不在其余点的凸包里）、点集中没有点落在凸包的（拓扑）内部。与"空凸 n 边形"的通常定义一致（边界上的点允许存在；在一般位置下边界上不会有其他点）。
 - `cardSet k`：使"任意 N 个一般位置点都有空凸 k 边形"成立的 N 的集合。`g(k)` 存在当且仅当它非空（若 N 属于它，更大的 N 也属于它，但这个单调性我们没用到）。
-- 未做的核对：
-  - 没有在 formal-conjectures 的环境里，把我们的证明接到 PR #6775 的原始定义上编译（他们的 `ConvexIndep`、`NonTrilinear` 是按定义文字展开抄写的）；
-  - 没有人工核对。
+- **与 formal-conjectures 原生定义的核对（本地，已完成）**：
+  - 在 open-math-agents 固定的 formal-conjectures 环境（提交 `9097e2f`，Lean 4.33.1，Mathlib `0df444a`）里，把本文件改用 formal-conjectures 自己的 `EuclideanGeometry.ConvexIndep`、`EuclideanGeometry.NonTrilinear`（经 `Set.Triplewise`），`HasEmptyConvexNGon`、`cardSet` 与 PR #6775 原文逐字相同（只多了类型标注 `: Set ℕ`）；
+  - 只需把 `Finset.ne_empty_iff_nonempty` 换成旧名 `Finset.nonempty_iff_ne_empty`、`push Not` 换成 `push_neg`，证明即编译通过；
+  - `example : ∀ n ≥ 7, cardSet n = ∅` 由 `cardSet_eq_empty` 直接得到；`#print axioms` 仍只有三条标准公理；
+  - 核对用的临时文件没有保留，也没有提交到任何地方。
+- 未做：人工核对。
 
 ## 可以继续的方向（未做）
 - 把证明移植到 formal-conjectures 固定的 Mathlib 版本，直接证明 PR #6775 里的 `erdos_216.variants.horton`（需要用户决定是否对外提交）。

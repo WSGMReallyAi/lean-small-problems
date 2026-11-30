@@ -143,4 +143,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 **先例检索**（2026-11-30）：formal-conjectures main、open-math-agents（proofs、statements、reductions）、plby/lean-proofs 中都没有 216 的证明；formal-conjectures PR #6775 只加了陈述（`sorry`）；Lean 形式化的空六边形论文（ITP 2024）把"验证 Horton 的结果"列为未来工作。详见 [`notes/erdos216.md`](notes/erdos216.md)。
 
-**需要注意**：陈述中的定义是照 PR #6775 抄写的，没有在 formal-conjectures 的环境里与它们的定义一起编译核对；该 PR 本身也尚未合并，陈述可能还会改。
+**需要注意**：
+- 本文件里 `ConvexIndep`、`NonTrilinear` 是按 formal-conjectures 的定义展开抄写的。已在本地用 formal-conjectures 的环境（Lean 4.33.1）改用它们的原生定义重新编译，PR #6775 中 `erdos_216.variants.horton` 的陈述可直接得到，公理不变（见笔记）。
+- PR #6775 尚未合并，陈述将来可能会改。
+- 尚未经人工核对。
