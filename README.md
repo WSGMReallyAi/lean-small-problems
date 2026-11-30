@@ -14,9 +14,9 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 ### 陈述的忠实性
 
 - `lcmInterval` 的定义和 `erdos_677` 的陈述与 formal-conjectures 逐字相同，条件是 `m ≥ n + k`。
-- 原题措辞的出处有出入，我们无法访问原文核实：
-  - formal-conjectures 的 docstring（引自 erdosproblems.com）写作 `m ≥ n + k`；
-  - [erdosproblemaday](https://erdosproblemaday.com/day/677-lcm-bridge) 称 Erdős 1979 年原文用的是严格不等式 `m > n + k`。
+- 原题措辞：
+  - [erdosproblems.com/677](https://www.erdosproblems.com/677) 原文写作 `m ≥ n + k`（2026-11-30 直接核实，页面最后编辑于 2025-09-30），与 formal-conjectures 一致；
+  - [erdosproblemaday](https://erdosproblemaday.com/day/677-lcm-bridge) 称 Erdős 1979 年论文原文用的是严格不等式 `m > n + k`，我们没有读到论文原文，无法核实。
 - **两种写法已在 Lean 中证明等价**（`statementOriginal_iff_statementFC`）：`≥` 版本平凡地蕴含 `>` 版本；反过来只需补上边界情形 `m = n + k`，而它已由 `erdos_677_boundary` 对所有 `k ≥ 1`、所有 `n` 证明。所以措辞上的出入不影响题意。
 
 ### 可信度标注
