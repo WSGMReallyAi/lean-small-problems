@@ -159,3 +159,43 @@ T4（低优先级）：边界情形 m=n+k。所需 Nagura 定理大概率不在 
 - primorial ≤ 3^x 等价于 θ(x) ≤ x·ln 3 ≈ 1.0986x。这在数学上成立（Rosser–Schoenfeld：θ(x) < 1.01624x），但 Chebyshev 经典初等方法给出的是 ψ(x) ≤ 1.1055x，略大于 ln 3，不够。要用更精细的初等方法（如 Sylvester 的改进），工作量不比 B 段小。
 
 **当前状态：** 边界情形 = 内核检查（k ≤ 500）+ A 段（Bertrand）+ C 段（大小估计），已在 Lean 中完成；B 段是唯一缺口，以显式假设 `ShortIntervalPrime` 的形式出现在 `erdos_677_boundary_of_shortIntervalPrime` 中。
+
+### T5 更正：B 段其实不需要（2026-11-30 核对）
+**结论：** 在 n = 2k−1 处推出矛盾，只需 lcm(1..N) ≤ e^{cN}（N = 2k−1），且 c 小于阈值 c*(k) = ln(2k·C(4k−1, 2k))/N。数值核对（外部计算，`scripts` 外的临时脚本）：
+
+| k | n = 2k−1 处的 c* | n = 2k 处的 c* |
+| --- | --- | --- |
+| 501 | 1.389866 | 1.390559 |
+| 1000 | 1.388256 | 1.388603 |
+| 10⁴ | 1.386548 | 1.386583 |
+| 10⁵ | 1.386325 | 1.386329 |
+
+c* 渐近于 ln 4 = 1.386294，并且**对每个 k 都严格大于 ln 4**：2k·C(4k−1,2k) = k·C(4k,2k) ≥ k·16^k/(4k+1) > 16^k/4 = 4^{2k−1}。所以 **c = ln 4 本身就够了**，即只需 **lcm(1..N) ≤ 4^N**（ψ(N) ≤ N ln 4）。这时 B、C 两段一起被大小估计覆盖（n ≥ 2k），n < 2k 由 Bertrand 覆盖，连 k ≤ 500 的内核检查都不再必要。
+
+**之前为什么错误地得出"需要 primorial ≤ 3^x"：**
+1. 我用 lcm(1..N) ≤ N^{⌊√N⌋}·primorial(N) ≤ N^{⌊√N⌋}·4^N 估计 lcm。N = 1001 时这相当于 c ≈ 1.600，超过阈值 1.39。多出来的 N^{⌊√N⌋} 是绕道 primorial 的产物：把 p ≤ √N 的素数幂各粗略地放大到 N。
+2. 为了吸收这个次指数因子，我转而要求 primorial ≤ b^x 有指数级余量，于是算出 b = 3 够、b = 3.5 不够。
+3. 又把 θ 和 ψ 混在一起：真正需要的是 ψ 的上界（lcm = e^ψ），它根本没有 N^{√N} 因子。用 ψ 来看，经典 Chebyshev 常数 1.1055 远小于 1.39，完全够用；甚至平凡的 ψ(N) ≤ N ln 4 也够。"Chebyshev 的 1.1055 > ln 3 所以不够"这句话是错的。
+（之前"C 段只能下探到 n ≥ 3k"的说法同样是这个粗糙上界导致的。）
+
+**现成结果检索：**
+- Mathlib（本项目的版本）：
+  - `Chebyshev.theta_le_log4_mul_x`：θ(x) ≤ x ln 4，只针对 θ。
+  - `Chebyshev.psi_le`：ψ(x) ≤ x ln 4 + 2√x ln x。多出的 2√x ln x 远大于阈值余量 ½ln N，不够。
+  - `psi_le_const_mul_self`：常数是 ln 4 + 4，不够。
+  - `Nat.mul_four_pow_le_lcmUpto` 是下界。
+  - **没有 lcm(1..N) ≤ 4^N。**
+- PrimeNumberTheoremAnd（main，2026-11-26，toolchain v4.36.0）：`IEANTN/Chebyshev.lean` 有 `Chebyshev.psi_upper_clean : ψ x ≤ 1.11 x`（x > 0），用的是 Chebyshev 的 ν = 1 − 2 − 3 − 5 + 30 比值（Diamond 的写法），文件 664 行，无 `sorry`。但是：
+  - 它经 `psi_num_2` 依赖 `native_decide`（对 N ≤ 11723 暴力检查），会引入 `Lean.ofReduceBool` 公理，违反本项目"不用 native_decide"的规则；
+  - 它依赖 LeanCert（module_system 分支），toolchain 与本项目不同。
+  - 结论：不宜直接引入，可以作为参考。
+
+**最简单的补法：自己证 lcm(1..N) ≤ 4^N（不需要任何 Chebyshev 比值）。**
+- 关键引理：lcm(1..N) ∣ lcm(1..⌈N/2⌉)·C(N, ⌊N/2⌋)。对每个素数 p，记 e = ⌊log_p N⌋、e' = ⌊log_p ⌈N/2⌉⌋：
+  - 若 e > e'，则 ⌈N/2⌉ < p^e ≤ N，由 Kummer 定理，在第 e 位上 ⌊N/2⌋ 与 ⌈N/2⌉ 相加有进位，所以 v_p(C) ≥ 1；
+  - 又 p^{e'+2} > p·⌈N/2⌉ ≥ N，所以 e ≤ e'+1。
+- 再用 C(2m+1, m) ≤ 4^m（Mathlib `Nat.choose_middle_le_pow`）和 C(2m, m) ≤ 4^m（`Nat.centralBinom_le_four_pow`），对 N 强归纳得 lcm(1..N) ≤ 4^N（奇偶两种情形都成立）。
+- 需要的 Mathlib 组件都在：`Nat.factorization_lcmUpto`（v_p = ⌊log_p N⌋）、`Nat.Prime.multiplicity_choose` / `emultiplicity_choose`（Kummer，按进位计数）、`Nat.factorization_prime_le_iff_dvd`。
+- 外部数值核对：N ≤ 20000 时 lcm(1..N) ≤ 4^N 都成立，max ln(lcm)/N = 1.0388。
+- 工作量估计：lcm 引理约 100–150 行（主要是 Kummer/multiplicity 与 factorization 之间的接口），最终拼装约 30 行。远小于 El Bachraoui 型的短区间素数。
+- 对比：若想要 c < ln 4 的余量，最经典的是 Chebyshev 的 30 项比值（常数 1.1056），也就是 PNT+ 的做法：几百行，外加数值部分。这里用不上。
