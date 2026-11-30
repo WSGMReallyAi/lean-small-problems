@@ -60,7 +60,10 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | L4 用于边界：`M(n+k,k) = M(n,k)` ⇒ `[n+1,n+2k]` 每个元素整除 `lcm(1..2k−1)`，且 `2k·C(n+2k,2k) ≤ lcm(1..2k−1)` | Lean | `boundary_dvd_lcm`, `boundary_prod_le`, `erdos_677_boundary_of_prime` |
 | 判据：若 `(2k−1)!·lcm(1..2k−1) < (2k+1)⋯(4k)`，则边界情形对**所有** `n` 成立 | Lean | `erdos_677_boundary_of_cond` |
 | **边界 `m = n+k`：对所有 `1 ≤ k ≤ 500` 和所有 `n` 成立** | Lean + 内核计算 | `erdos_677_boundary_k_le_500` |
-| 边界 `m = n+k` 对所有 k、n 不可能（Sylvester–Schur + Nagura） | 仅为页面声称（Mathlib 中没有这两个定理）；本项目对一般 k 的卡点见笔记 T4 | 同上 |
+| 边界 `m = n+k`，`k ≥ 501`、`n ≥ 3k`：成立（大小估计；`lcm(1..N) ≤ N^⌊√N⌋·4^N`） | Lean | `erdos_677_boundary_large`, `lcmUpto_le` |
+| **边界 `m = n+k` 对所有 k、n 成立**，条件是 `ShortIntervalPrime`（`m ≥ 501` 时 `(2m,3m]` 中有素数） | Lean（条件定理） | `erdos_677_boundary_of_shortIntervalPrime` |
+| `ShortIntervalPrime`（El Bachraoui 2006：`m ≥ 1` 时 `(2m,3m]` 中有素数） | 文献（未形式化） | M. El Bachraoui, Int. J. Contemp. Math. Sci. 1 (2006) 617–621；另见 Loo, [arXiv:1110.2377](https://arxiv.org/abs/1110.2377) |
+| 边界 `m = n+k` 对所有 k、n 不可能（Sylvester–Schur + Nagura） | 仅为页面声称（Mathlib 中没有这两个定理） | 同上 |
 
 k = 4 证明梗概（细节见 Lean 文件注释）：
 1. `2·gcd(n+1,3)·M(n,4) = P(n)`，故重合时 `P(m) = 3P(n)`。

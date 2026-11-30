@@ -37,6 +37,10 @@ public import Mathlib
   `[n+1, n+2k]` 的每个元素都整除 `lcm(1..2k-1)`，且 `2k·C(n+2k,2k) ≤ lcm(1..2k-1)`。
 * `erdos_677_boundary_of_cond`：只要 `(2k-1)!·lcm(1..2k-1) < (2k+1)⋯(4k)`，边界情形就对所有 `n` 成立；
   `erdos_677_boundary_k_le_500`：对 `1 ≤ k ≤ 500` 和**所有** `n`，边界情形成立（内核计算）。
+* `erdos_677_boundary_large`：`k ≥ 501`、`n ≥ 3k` 时边界情形成立（大小估计，用 `lcmUpto_le`、
+  `three_pow_mul_pow_sqrt_le`、`five_pow_mul_choose_le`）。
+* `erdos_677_boundary_of_shortIntervalPrime`：**以短区间素数定理 `ShortIntervalPrime`（`m ≥ 501` 时
+  `(2m, 3m]` 中有素数）为显式假设**，边界情形对所有 `k` 和 `n` 成立。
 -/
 
 @[expose] public section
@@ -1017,5 +1021,208 @@ theorem checkBoundary_500 : checkBoundary 500 = true := by decide +kernel
 theorem erdos_677_boundary_k_le_500 :
     ∀ k, 0 < k → k ≤ 500 → ∀ n, lcmInterval (n + k) k ≠ lcmInterval n k :=
   erdos_677_boundary_of_checkBoundary checkBoundary_500
+
+/-! ## 边界情形一般 k：C 段（`n ≥ 3k`，大小估计） -/
+
+lemma prodI_eq_factorial_mul_choose (n k : ℕ) : prodI n k = k ! * (n + k).choose k := by
+  have h : prodI n k * n ! = (n + k)! := by
+    induction k with
+    | zero => simp [prodI]
+    | succ k ih =>
+      rw [prodI, mul_assoc, ih, ← add_assoc, Nat.factorial_succ]
+  have h2 := Nat.add_choose_mul_factorial_mul_factorial n k
+  apply Nat.eq_of_mul_eq_mul_right (Nat.factorial_pos n)
+  rw [h, ← h2]; ring
+
+lemma lcmInterval_zero_eq_lcmUpto (N : ℕ) : lcmInterval 0 N = Nat.lcmUpto N := by
+  simp only [lcmInterval, Nat.lcmUpto, zero_add]
+  congr 1
+
+/-- `lcm(1..N) ≤ N^{⌊√N⌋} · 4^N`。 -/
+theorem lcmUpto_le (N : ℕ) (hN : N ≠ 0) : Nat.lcmUpto N ≤ N ^ Nat.sqrt N * 4 ^ N := by
+  rw [Nat.lcmUpto_eq_prod_pow_log]
+  set s := Nat.sqrt N
+  have h1 : ∀ p ∈ Nat.primesLE N, p ^ Nat.log p N ≤ (if p ≤ s then N else p) := by
+    intro p hp
+    have hpp := Nat.prime_of_mem_primesLE hp
+    split_ifs with h
+    · exact Nat.pow_log_le_self p hN
+    · have hlt : N < p ^ 2 := by
+        have := Nat.lt_succ_sqrt N
+        have h' : s + 1 ≤ p := by lia
+        nlinarith
+      have hlog : Nat.log p N < 2 := Nat.log_lt_of_lt_pow hN hlt
+      calc p ^ Nat.log p N ≤ p ^ 1 := Nat.pow_le_pow_right hpp.pos (by lia)
+        _ = p := pow_one p
+  have hcard : (Nat.primesLE N |>.filter (· ≤ s)).card ≤ s := by
+    calc (Nat.primesLE N |>.filter (· ≤ s)).card ≤ (Icc 1 s).card := by
+          apply card_le_card
+          intro p hp
+          simp only [mem_filter] at hp
+          have := (Nat.prime_of_mem_primesLE hp.1).two_le
+          simp only [mem_Icc]; lia
+      _ = s := by simp
+  calc ∏ p ∈ Nat.primesLE N, p ^ Nat.log p N
+      ≤ ∏ p ∈ Nat.primesLE N, (if p ≤ s then N else p) := prod_le_prod h1
+    _ = (∏ p ∈ Nat.primesLE N with p ≤ s, N) * ∏ p ∈ Nat.primesLE N with ¬ p ≤ s, p := by
+        rw [prod_ite]
+    _ ≤ N ^ s * primorial N := by
+        apply Nat.mul_le_mul
+        · rw [prod_const]
+          exact Nat.pow_le_pow_right (Nat.pos_of_ne_zero hN) hcard
+        · rw [primorial_eq_prod_primesLE]
+          exact prod_le_prod_of_subset_of_one_le (filter_subset _ _)
+            (fun p hp _ ↦ (Nat.prime_of_mem_primesLE hp).one_lt.le)
+    _ ≤ N ^ s * 4 ^ N := Nat.mul_le_mul_left _ (primorial_lt_four_pow N hN).le
+
+/-- `s ≥ 28` 时 `(s+1)^4 · 3^s ≤ 5^s`。 -/
+lemma pow_four_mul_three_pow_le (s : ℕ) (hs : 28 ≤ s) : (s + 1) ^ 4 * 3 ^ s ≤ 5 ^ s := by
+  induction s, hs using Nat.le_induction with
+  | base => norm_num
+  | succ s hs ih =>
+    obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hs
+    have hp : 3 * (28 + t + 1 + 1) ^ 4 ≤ 5 * (28 + t + 1) ^ 4 := by
+      have : 5 * (28 + t + 1) ^ 4 = 3 * (28 + t + 1 + 1) ^ 4 +
+          (2 * t ^ 4 + 220 * t ^ 3 + 9030 * t ^ 2 + 163780 * t + 1106405) := by ring
+      lia
+    calc (28 + t + 1 + 1) ^ 4 * 3 ^ (28 + t + 1) = (3 * (28 + t + 1 + 1) ^ 4) * 3 ^ (28 + t) := by
+          ring
+      _ ≤ (5 * (28 + t + 1) ^ 4) * 3 ^ (28 + t) := Nat.mul_le_mul_right _ hp
+      _ = 5 * ((28 + t + 1) ^ 4 * 3 ^ (28 + t)) := by ring
+      _ ≤ 5 * 5 ^ (28 + t) := Nat.mul_le_mul_left _ ih
+      _ = 5 ^ (28 + t + 1) := by ring
+
+/-- `k ≥ 501` 时 `3^k · (2k-1)^{⌊√(2k-1)⌋} ≤ 5^k`。 -/
+lemma three_pow_mul_pow_sqrt_le {k : ℕ} (hk : 501 ≤ k) :
+    3 ^ k * (2 * k - 1) ^ Nat.sqrt (2 * k - 1) ≤ 5 ^ k := by
+  set N := 2 * k - 1 with hN
+  set s := Nat.sqrt N
+  have hs : 31 ≤ s := Nat.le_sqrt.2 (by lia)
+  have hs2 : s * s ≤ N := Nat.sqrt_le N
+  have hNs : N < (s + 1) * (s + 1) := Nat.lt_succ_sqrt N
+  have hA := pow_four_mul_three_pow_le s (by lia)
+  have hpow : N ^ s ≤ (s + 1) ^ (2 * s) := by
+    rw [pow_mul]; exact Nat.pow_le_pow_left (by nlinarith) s
+  have hsq : ((s + 1) ^ (2 * s) * 3 ^ k) ^ 2 ≤ (5 ^ k) ^ 2 := by
+    have e3 : 3 ^ (2 * k) = 3 ^ (s * s) * 3 ^ (2 * k - s * s) := by
+      rw [← pow_add]; congr 1; lia
+    have e5 : 5 ^ (2 * k) = 5 ^ (s * s) * 5 ^ (2 * k - s * s) := by
+      rw [← pow_add]; congr 1; lia
+    have e1 : ((s + 1) ^ (2 * s) * 3 ^ k) ^ 2 =
+        ((s + 1) ^ 4 * 3 ^ s) ^ s * 3 ^ (2 * k - s * s) := by
+      calc ((s + 1) ^ (2 * s) * 3 ^ k) ^ 2 = (s + 1) ^ (4 * s) * 3 ^ (2 * k) := by ring
+        _ = (s + 1) ^ (4 * s) * (3 ^ (s * s) * 3 ^ (2 * k - s * s)) := by rw [e3]
+        _ = ((s + 1) ^ 4 * 3 ^ s) ^ s * 3 ^ (2 * k - s * s) := by
+          rw [mul_pow, ← pow_mul, ← pow_mul, mul_assoc]
+    have e2 : (5 ^ k) ^ 2 = (5 ^ s) ^ s * 5 ^ (2 * k - s * s) := by
+      calc (5 ^ k) ^ 2 = 5 ^ (2 * k) := by ring
+        _ = 5 ^ (s * s) * 5 ^ (2 * k - s * s) := e5
+        _ = _ := by ring
+    rw [e1, e2]
+    exact Nat.mul_le_mul (Nat.pow_le_pow_left hA s) (Nat.pow_le_pow_left (by norm_num) _)
+  have h2 : (s + 1) ^ (2 * s) * 3 ^ k ≤ 5 ^ k := (Nat.pow_le_pow_iff_left two_ne_zero).1 hsq
+  calc 3 ^ k * N ^ s ≤ 3 ^ k * (s + 1) ^ (2 * s) := Nat.mul_le_mul_left _ hpow
+    _ = (s + 1) ^ (2 * s) * 3 ^ k := by ring
+    _ ≤ 5 ^ k := h2
+
+/-- `j ≤ k` 时 `5^j · C(4k, 2k) ≤ 3^j · C(4k+j, 2k)`。 -/
+lemma five_pow_mul_choose_le (k : ℕ) :
+    ∀ j ≤ k, 5 ^ j * (4 * k).choose (2 * k) ≤ 3 ^ j * (4 * k + j).choose (2 * k) := by
+  intro j
+  induction j with
+  | zero => simp
+  | succ j ih =>
+    intro hj
+    have ih := ih (by lia)
+    set N := 4 * k + j
+    have hrel := Nat.choose_mul_succ_eq N (2 * k)
+    have hpos : 0 < N + 1 - 2 * k := by lia
+    have hstep : 5 * N.choose (2 * k) ≤ 3 * (N + 1).choose (2 * k) := by
+      have h1 : 5 * N.choose (2 * k) * (N + 1 - 2 * k) ≤ 3 * (N + 1).choose (2 * k) *
+          (N + 1 - 2 * k) := by
+        calc 5 * N.choose (2 * k) * (N + 1 - 2 * k)
+            = N.choose (2 * k) * (5 * (N + 1 - 2 * k)) := by ring
+          _ ≤ N.choose (2 * k) * (3 * (N + 1)) := Nat.mul_le_mul_left _ (by lia)
+          _ = 3 * (N.choose (2 * k) * (N + 1)) := by ring
+          _ = 3 * (N + 1).choose (2 * k) * (N + 1 - 2 * k) := by rw [hrel]; ring
+      exact Nat.le_of_mul_le_mul_right h1 hpos
+    calc 5 ^ (j + 1) * (4 * k).choose (2 * k) = 5 * (5 ^ j * (4 * k).choose (2 * k)) := by ring
+      _ ≤ 5 * (3 ^ j * N.choose (2 * k)) := Nat.mul_le_mul_left _ ih
+      _ = 3 ^ j * (5 * N.choose (2 * k)) := by ring
+      _ ≤ 3 ^ j * (3 * (N + 1).choose (2 * k)) := Nat.mul_le_mul_left _ hstep
+      _ = 3 ^ (j + 1) * (4 * k + (j + 1)).choose (2 * k) := by
+          rw [show 4 * k + (j + 1) = N + 1 by lia]; ring
+
+/-- **C 段。** `k ≥ 501`、`n ≥ 3k` 时 `M(n+k,k) ≠ M(n,k)`。 -/
+theorem erdos_677_boundary_large {n k : ℕ} (hk : 501 ≤ k) (hn : 3 * k ≤ n) :
+    lcmInterval (n + k) k ≠ lcmInterval n k := by
+  intro h
+  set N := 2 * k - 1 with hN
+  have h1 := boundary_prod_le (by lia) h
+  rw [prod_Ioc_eq_prodI, prodI_eq_factorial_mul_choose,
+    show (2 * k)! = 2 * k * (2 * k - 1)! by
+      rw [show 2 * k = (2 * k - 1) + 1 by lia, Nat.factorial_succ]; simp] at h1
+  have h1' : 2 * k * (n + 2 * k).choose (2 * k) ≤ lcmInterval 0 N := by
+    have : (2 * k - 1)! * (2 * k * (n + 2 * k).choose (2 * k)) ≤
+        (2 * k - 1)! * lcmInterval 0 N := by
+      calc (2 * k - 1)! * (2 * k * (n + 2 * k).choose (2 * k))
+          = 2 * k * (2 * k - 1)! * (n + 2 * k).choose (2 * k) := by ring
+        _ ≤ (2 * k - 1)! * lcmInterval 0 N := h1
+    exact Nat.le_of_mul_le_mul_left this (Nat.factorial_pos _)
+  have h2 : lcmInterval 0 N ≤ N ^ Nat.sqrt N * 4 ^ N := by
+    rw [lcmInterval_zero_eq_lcmUpto]; exact lcmUpto_le N (by lia)
+  have h3 : 4 ^ (2 * k) ≤ (4 * k + 1) * (4 * k).choose (2 * k) := by
+    have := Nat.four_pow_le_two_mul_add_one_mul_centralBinom (2 * k)
+    rwa [Nat.centralBinom_eq_two_mul_choose, show 2 * (2 * k) = 4 * k by ring] at this
+  have h4 := five_pow_mul_choose_le k k le_rfl
+  have h5 : (4 * k + k).choose (2 * k) ≤ (n + 2 * k).choose (2 * k) :=
+    Nat.choose_le_choose _ (by lia)
+  have h6 := three_pow_mul_pow_sqrt_le hk
+  have e4 : 4 ^ (2 * k) = 4 * 4 ^ N := by
+    rw [hN, ← pow_succ']; congr 1; lia
+  -- 汇总
+  have key : 4 * 4 ^ N * 5 ^ k * (2 * k) ≤ (4 * k + 1) * 5 ^ k * 4 ^ N := by
+    calc 4 * 4 ^ N * 5 ^ k * (2 * k) = 4 ^ (2 * k) * 5 ^ k * (2 * k) := by rw [e4]
+      _ ≤ (4 * k + 1) * (4 * k).choose (2 * k) * 5 ^ k * (2 * k) := by gcongr
+      _ = (4 * k + 1) * (2 * k) * (5 ^ k * (4 * k).choose (2 * k)) := by ring
+      _ ≤ (4 * k + 1) * (2 * k) * (3 ^ k * (4 * k + k).choose (2 * k)) := by gcongr
+      _ ≤ (4 * k + 1) * (2 * k) * (3 ^ k * (n + 2 * k).choose (2 * k)) := by gcongr
+      _ = (4 * k + 1) * 3 ^ k * (2 * k * (n + 2 * k).choose (2 * k)) := by ring
+      _ ≤ (4 * k + 1) * 3 ^ k * lcmInterval 0 N := by gcongr
+      _ ≤ (4 * k + 1) * 3 ^ k * (N ^ Nat.sqrt N * 4 ^ N) := by gcongr
+      _ = (4 * k + 1) * (3 ^ k * N ^ Nat.sqrt N) * 4 ^ N := by ring
+      _ ≤ (4 * k + 1) * 5 ^ k * 4 ^ N := by gcongr
+  have hpos : 0 < 5 ^ k * 4 ^ N := by positivity
+  have : 4 * (2 * k) * (5 ^ k * 4 ^ N) ≤ (4 * k + 1) * (5 ^ k * 4 ^ N) := by
+    calc 4 * (2 * k) * (5 ^ k * 4 ^ N) = 4 * 4 ^ N * 5 ^ k * (2 * k) := by ring
+      _ ≤ (4 * k + 1) * 5 ^ k * 4 ^ N := key
+      _ = (4 * k + 1) * (5 ^ k * 4 ^ N) := by ring
+  have := Nat.le_of_mul_le_mul_right this hpos
+  lia
+
+/-- **B 段所需的短区间素数定理**（El Bachraoui 2006 型：`(2m, 3m]` 中有素数），这里只要求 `m ≥ 501`。
+这是已知定理，但**本项目尚未形式化**，因此作为显式假设出现（不是公理）。 -/
+def ShortIntervalPrime : Prop :=
+  ∀ m : ℕ, 501 ≤ m → ∃ p, p.Prime ∧ 2 * m < p ∧ p ≤ 3 * m
+
+/-- B 段：在 `ShortIntervalPrime` 下，`k ≥ 501`、`2k ≤ n < 3k` 时边界情形成立。 -/
+theorem erdos_677_boundary_middle (hSIP : ShortIntervalPrime) {n k : ℕ} (hk : 501 ≤ k)
+    (hn1 : 2 * k ≤ n) (hn2 : n < 3 * k) : lcmInterval (n + k) k ≠ lcmInterval n k := by
+  obtain ⟨p, hp, h1, h2⟩ := hSIP ((n + 1) / 2) (by lia)
+  exact erdos_677_boundary_of_prime (by lia) hp (by simp only [mem_Ioc]; lia) (by lia)
+
+/-- **边界情形 `m = n + k`（条件定理）。** 若 `ShortIntervalPrime` 成立，则对所有 `k ≥ 1`
+和所有 `n`，`M(n+k,k) ≠ M(n,k)`。各段：`k ≤ 500` 用内核检查；`k ≥ 501` 时 `n < 2k` 用 Bertrand，
+`2k ≤ n < 3k` 用短区间素数，`n ≥ 3k` 用大小估计。 -/
+theorem erdos_677_boundary_of_shortIntervalPrime (hSIP : ShortIntervalPrime) :
+    ∀ k, 0 < k → ∀ n, lcmInterval (n + k) k ≠ lcmInterval n k := by
+  intro k hk n
+  rcases le_or_gt k 500 with hk500 | hk500
+  · exact erdos_677_boundary_k_le_500 k hk hk500 n
+  rcases lt_or_ge n (2 * k) with hn | hn
+  · exact erdos_677_boundary_of_lt hk hn
+  rcases lt_or_ge n (3 * k) with hn' | hn'
+  · exact erdos_677_boundary_middle hSIP (by lia) hn hn'
+  · exact erdos_677_boundary_large (by lia) hn'
 
 end Erdos677

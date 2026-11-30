@@ -134,3 +134,13 @@ T4（低优先级）：边界情形 m=n+k。所需 Nagura 定理大概率不在 
 1. 先形式化 C 段。
 2. 把 B 段需要的短区间素数定理写成显式假设 `ShortIntervalPrime`（类似 `ChanTheorem1`），先得到"边界情形 ⇐ ShortIntervalPrime"的条件定理。
 3. 再攻 B 段本身（El Bachraoui 型证明的形式化）。
+
+### T5 进展
+- **C 段完成**（Lean，只用标准公理）：`erdos_677_boundary_large`：k ≥ 501、n ≥ 3k 时 M(n+k,k) ≠ M(n,k)。用到的引理：
+  - `lcmUpto_le`：lcm(1..N) ≤ N^{⌊√N⌋}·4^N，基于 Mathlib `Nat.lcmUpto_eq_prod_pow_log`、`primorial_lt_four_pow`。
+  - `pow_four_mul_three_pow_le`：s ≥ 28 时 (s+1)⁴·3^s ≤ 5^s，对 s 归纳。
+  - `three_pow_mul_pow_sqrt_le`：k ≥ 501 时 3^k·(2k−1)^{⌊√(2k−1)⌋} ≤ 5^k。原计划要做的实分析不等式，改用纯离散论证完成：由 N < (s+1)²、s² ≤ 2k，两边平方后套用上一条。不需要实分析。
+  - `five_pow_mul_choose_le`：5^j·C(4k,2k) ≤ 3^j·C(4k+j,2k)（j ≤ k）。
+  - `prodI_eq_factorial_mul_choose`：(n+1)⋯(n+k) = k!·C(n+k,k)。
+- **条件定理**：`erdos_677_boundary_of_shortIntervalPrime`：在 `ShortIntervalPrime`（m ≥ 501 ⇒ (2m,3m] 中有素数）下，边界情形对所有 k ≥ 1、所有 n 成立。B 段取 m = ⌈n/2⌉，素数 p ∈ (2m,3m] ⊂ (n, n+2k]（n ≤ 4k−3 时成立），再用 `erdos_677_boundary_of_prime`。
+- **剩余工作**：形式化 `ShortIntervalPrime` 本身。
