@@ -80,3 +80,11 @@ T4（低优先级）：边界情形 m=n+k。所需 Nagura 定理大概率不在 
 - 数值搜索（`scripts/erdos677/k6_search.py 1000000 2000000`，外部计算）：
   - n ≤ 10⁶ 内，M(m,6) = M(n,6)（n < m）只有 (n,m) = (3,4)、(5,6)、(13,15)，全是重叠区间。
   - C_ρ 在 0 ≤ T ≤ 2·10⁶ 的整点：ρ=2：(20,14)、(78,60)、(330,260)；ρ=5/2：(44,30)；ρ=5：无；ρ=10：(58,22)。其中形如 (m²+7m, n²+7n) 的恰好对应上面三组重合，(20,14) 和 (58,22) 不是这种形式。
+
+### T4（边界情形 m = n+k：评估完成，部分结果已形式化）
+- Mathlib 现状：有 Bertrand 公设（`Nat.exists_prime_lt_and_le_two_mul`），**没有** Sylvester–Schur，也**没有** Nagura 定理（在 Mathlib 源码中搜索 sylvester/nagura，没有相关结果）。
+- 已在 Lean 中证明：
+  - `lcmInterval_ne_of_isPrimePow_left`（L1 的对偶）：素数幂 q ∈ [n+1, n+k]、m ≥ n+k、m + k < 2q ⇒ M(m,k) ≠ M(n,k)。
+  - `erdos_677_boundary_of_lt`：k ≥ 1、n < 2k ⇒ M(n+k,k) ≠ M(n,k)。证明：Bertrand 给出素数 p ∈ ((n+2k)/2, n+2k]，且 p > n。p 在右区间时用 L1；在左区间时 2p > n+2k，用对偶。
+- 剩余情形 n ≥ 2k：右区间 [n+k+1, n+2k] 必须不含素数幂（L1）。左区间里的素数幂 q 也不能满足 2q > n+2k。要排除这种情况，需要"(N, 6N/5] 内有素数"（Nagura，N ≥ 25）之类的结果，以及 Sylvester–Schur（k 个连续大于 k 的整数之积有大于 k 的素因子）。
+- 下一步可选：在 Lean 中形式化 Nagura 型的 Bertrand 加强（类似 Mathlib Bertrand 的证明，需要更精细的二项式系数估计），工作量较大。注意 n ≤ 100、k ≤ 30 的边界情形已被 `erdos_677_k_le_30_n_le_100` 覆盖。

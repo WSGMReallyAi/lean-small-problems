@@ -55,7 +55,9 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | k = 5 归约到 7 条亏格 6 曲线 | 仅为页面声称 | 同上 |
 | k = 6：c(x) ∈ {12,24,60,120}，重合 ⇔ `b·F(S) = a·F(T)`（a/b ∈ {2, 5/2, 5, 10}，`F(s)=(s+6)(s+10)(s+12)`）；四条曲线均为秩 3 的椭圆曲线 | 外部计算（数值核对 + Sage/mwrank） | `scripts/erdos677/k6_curves_sage.py`，笔记 T3 |
 | k = 6：`n ≤ 10⁶` 内只有重叠的重合 (n,m) = (3,4), (5,6), (13,15) | 外部计算 | `scripts/erdos677/k6_search.py` |
-| 边界 `m = n+k` 对所有 k 不可能（Sylvester–Schur + Nagura） | 仅为页面声称 | 同上 |
+| L1 对偶：素数幂 `q ∈ [n+1,n+k]`、`m ≥ n+k`、`m+k < 2q` ⇒ `M(m,k) ≠ M(n,k)` | Lean | `lcmInterval_ne_of_isPrimePow_left` |
+| 边界 `m = n+k`，`n < 2k`：`M(n+k,k) ≠ M(n,k)`（Bertrand 公设） | Lean | `erdos_677_boundary_of_lt` |
+| 边界 `m = n+k` 对所有 k、n 不可能（Sylvester–Schur + Nagura） | 仅为页面声称（Mathlib 中没有这两个定理） | 同上 |
 
 k = 4 证明梗概（细节见 Lean 文件注释）：
 1. `2·gcd(n+1,3)·M(n,4) = P(n)`，故重合时 `P(m) = 3P(n)`。

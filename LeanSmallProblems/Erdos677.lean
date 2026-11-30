@@ -31,6 +31,8 @@ public import Mathlib
   （见 `notes/erdos677.md`）。
 * `lcmInterval_four_classification`、`erdos_677_k_four`：**k = 4 完全解决**。若 `n < m` 且
   `M(m,4) = M(n,4)`，则 `(m,n) = (2,1)`（区间重叠），因此 k = 4 时猜想成立。
+* `lcmInterval_ne_of_isPrimePow_left`（L1 的对偶）、`erdos_677_boundary_of_lt`：
+  边界情形 `m = n + k` 在 `n < 2k` 时成立（只用 Bertrand 公设）。
 -/
 
 @[expose] public section
@@ -909,5 +911,38 @@ theorem erdos_677_k_four : ∀ m n : ℕ, m ≥ n + 4 → lcmInterval m 4 ≠ lc
   intro m n hm h
   have := lcmInterval_four_classification (by lia) h
   lia
+
+/-! ## 边界情形 `m = n + k` -/
+
+/-- **L1 的对偶。** 若素数幂 `q` 落在 `[n+1, n+k]`、`m ≥ n + k`，且 `m + k < 2q`，
+则 `M(m,k) ≠ M(n,k)`。（`q ∣ M(m,k)` 迫使 `[m+1, m+k]` 中有 `q` 的倍数 `x > q`，于是 `x ≥ 2q`。） -/
+theorem lcmInterval_ne_of_isPrimePow_left {m n k q : ℕ} (hq : IsPrimePow q)
+    (hqn : q ∈ Ioc n (n + k)) (hm : n + k ≤ m) (h2q : m + k < 2 * q) :
+    lcmInterval m k ≠ lcmInterval n k := by
+  intro h
+  obtain ⟨p, a, hp, ha, rfl⟩ := (isPrimePow_nat_iff _).mp hq
+  simp only [mem_Ioc] at hqn
+  have hdvd : p ^ a ∣ lcmInterval m k := h ▸ dvd_lcmInterval hqn.1 hqn.2
+  obtain ⟨x, hx, ⟨c, rfl⟩⟩ := exists_pow_dvd_of_pow_dvd_lcmInterval hp ha hdvd
+  simp only [mem_Ioc] at hx
+  rcases (show c = 0 ∨ c = 1 ∨ 2 ≤ c by lia) with rfl | rfl | hc
+  · lia
+  · lia
+  · have := Nat.mul_le_mul_left (p ^ a) hc
+    lia
+
+/-- **边界情形（部分）。** 若 `k ≥ 1` 且 `n < 2k`，则 `M(n+k,k) ≠ M(n,k)`。
+证明只用 Bertrand 公设（Mathlib `Nat.exists_prime_lt_and_le_two_mul`）：
+在 `((n+2k)/2, n+2k]` 中取素数 `p`。若 `p` 落在右区间，用 L1；若落在左区间，用 L1 的对偶。 -/
+theorem erdos_677_boundary_of_lt {n k : ℕ} (hk : 0 < k) (hn : n < 2 * k) :
+    lcmInterval (n + k) k ≠ lcmInterval n k := by
+  obtain ⟨p, hp, hlt, hle⟩ := Nat.exists_prime_lt_and_le_two_mul ((n + 2 * k) / 2) (by lia)
+  have hp1 : n < p := by lia
+  have hp2 : p ≤ n + 2 * k := by lia
+  have hp3 : n + 2 * k < 2 * p := by lia
+  rcases le_or_gt p (n + k) with h | h
+  · exact lcmInterval_ne_of_isPrimePow_left hp.isPrimePow (by simp only [mem_Ioc]; lia) le_rfl
+      (by lia)
+  · exact lcmInterval_ne_of_isPrimePow hp.isPrimePow (by simp only [mem_Ioc]; lia) (by lia)
 
 end Erdos677
