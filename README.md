@@ -17,7 +17,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 - 原题措辞：
   - [erdosproblems.com/677](https://www.erdosproblems.com/677) 原文写作 `m ≥ n + k`（2026-11-30 直接核实，页面最后编辑于 2025-09-30），与 formal-conjectures 一致；
   - [erdosproblemaday](https://erdosproblemaday.com/day/677-lcm-bridge) 称 Erdős 1979 年论文原文用的是严格不等式 `m > n + k`，我们没有读到论文原文，无法核实。
-- **两种写法已在 Lean 中证明等价**（`statementOriginal_iff_statementFC`）：`≥` 版本平凡地蕴含 `>` 版本；反过来只需补上边界情形 `m = n + k`，而它已由 `erdos_677_boundary` 对所有 `k ≥ 1`、所有 `n` 证明。所以措辞上的出入不影响题意。
+- **两种写法已在 Lean 中证明等价**（`statementStrict_iff_statementFC`）：`≥` 版本平凡地蕴含 `>` 版本；反过来只需补上边界情形 `m = n + k`，而它已由 `erdos_677_boundary` 对所有 `k ≥ 1`、所有 `n` 证明。所以措辞上的出入不影响题意。
 
 ### 可信度标注
 
@@ -36,7 +36,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | 部分分式恒等式 `∑ (-1)^i C(k,i)/(x+i) = k!/(x⋯(x+k))` | Lean | `alternating_sum_choose_div` |
 | `P(n) ∣ (k−1)!·M(n,k)` | Lean | `prod_dvd_factorial_mul_lcmInterval'` |
 | **边界情形 `m = n+k`：对所有 `k ≥ 1`、所有 `n`，`M(n+k,k) ≠ M(n,k)`** | Lean | `erdos_677_boundary` |
-| **`m ≥ n+k` 版本 ⟺ `m > n+k` 版本** | Lean | `statementOriginal_iff_statementFC`（另有 `statementFC_imp_original`） |
+| **`m ≥ n+k` 版本 ⟺ `m > n+k` 版本** | Lean | `statementStrict_iff_statementFC`（另有 `statementFC_imp_strict`） |
 | `lcm(1..N) ∣ lcm(1..⌈N/2⌉)·C(N,⌊N/2⌋)`（Kummer），从而 `lcm(1..N) ≤ 4^N` | Lean | `lcmUpto_dvd_lcmUpto_half_mul_choose`, `lcmUpto_le_four_pow` |
 | k = 1 猜想成立 | Lean | `erdos_677_k_one` |
 | k = 2：`M(n,2) = (n+1)(n+2)` 严格递增，完全无重合 | Lean | `lcmInterval_two`, `lcmInterval_two_strictMono`, `erdos_677_k_two` |

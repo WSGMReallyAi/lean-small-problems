@@ -23,8 +23,8 @@ public import Mathlib
 * `erdos_677_k_three_of_chan`：**以 Chan (2025) Theorem 1 为显式假设**，`k = 3` 时猜想成立。
 * `erdos_677_k_le_30_n_le_100`：对 `1 ≤ k ≤ 30`、`n ≤ 100` 及所有 `m ≥ n+k`，猜想成立
   （`decide +kernel` 核内计算）。
-* `statementFC_imp_original`：本文件（formal-conjectures）的 `m ≥ n + k` 版本蕴含 Erdős 1979
-  原始的 `m > n + k` 版本。
+* `statementFC_imp_strict`：本文件（formal-conjectures）的 `m ≥ n + k` 版本蕴含严格版本
+  `m > n + k`。
 * `lcmInterval_two_strictMono`：`M(n,2) = (n+1)(n+2)` 严格递增。
 * L1 `erdos_677_L1`、L2 `lossFactor_dvd_factorial`、L3 `prod_le_factorial_mul_prod`、
   L4 `lcmInterval_dvd_lcmInterval_diff` 及合并归约 `counterexample_necessary`
@@ -36,8 +36,9 @@ public import Mathlib
   `[n+1, n+2k]` 的每个元素都整除 `lcm(1..2k-1)`，且 `2k·C(n+2k,2k) ≤ lcm(1..2k-1)`。
 * `lcmUpto_dvd_lcmUpto_half_mul_choose`（Kummer）、`lcmUpto_le_four_pow`：`lcm(1..N) ≤ 4^N`。
 * **`erdos_677_boundary`：边界情形 `m = n + k` 对所有 `k ≥ 1`、所有 `n` 成立。**
-* **`statementOriginal_iff_statementFC`：formal-conjectures 的 `m ≥ n + k` 表述与 Erdős 1979
-  原始的 `m > n + k` 表述等价。**
+* **`statementStrict_iff_statementFC`：`m ≥ n + k` 与 `m > n + k` 两种表述等价。**
+  erdosproblems.com 原文为 `m ≥ n + k`（与 formal-conjectures 相同）；erdosproblemaday 称 1979 年
+  原文为 `m > n + k`，原始论文未核实。等价性说明这一出入不影响结论。
 -/
 
 @[expose] public section
@@ -400,18 +401,22 @@ theorem erdos_677_k_three_of_chan (hChan : ChanTheorem1) :
   have := hChan (n + 1) (m + 1) (by lia) (by lia) (by rw [← heq])
   lia
 
-/-! ## 忠实性：Erdős 1979 原始表述（`m > n + k`） -/
+/-! ## 忠实性：`m ≥ n + k` 与 `m > n + k` 两种写法
 
-/-- formal-conjectures 的版本（`m ≥ n + k`，含边界 `m = n + k`）。 -/
+erdosproblems.com 原文为 `m ≥ n + k`（与 formal-conjectures 相同）；erdosproblemaday 称 Erdős 1979 年
+原文为 `m > n + k`。两者有出入，原始论文未核实。下面的 `statementStrict_iff_statementFC` 说明两种写法
+等价，所以这一出入不影响结论。 -/
+
+/-- erdosproblems.com 与 formal-conjectures 的写法（`m ≥ n + k`，含边界 `m = n + k`）。 -/
 def StatementFC : Prop :=
   ∀ (m n k : ℕ), k > 0 → m ≥ n + k → lcmInterval m k ≠ lcmInterval n k
 
-/-- Erdős 1979 的原始版本（`m > n + k`）。 -/
-def StatementOriginal : Prop :=
+/-- 严格写法（`m > n + k`），erdosproblemaday 称它是 1979 年原文的写法（未核实）。 -/
+def StatementStrict : Prop :=
   ∀ (m n k : ℕ), k > 0 → m > n + k → lcmInterval m k ≠ lcmInterval n k
 
-/-- formal-conjectures 的版本更强：它蕴含原始版本。 -/
-theorem statementFC_imp_original : StatementFC → StatementOriginal :=
+/-- `≥` 写法蕴含严格写法（平凡方向）。 -/
+theorem statementFC_imp_strict : StatementFC → StatementStrict :=
   fun h m n k hk hm ↦ h m n k hk hm.le
 
 /-! ## 素数幂整除区间 lcm 的引理 -/
@@ -1109,10 +1114,10 @@ theorem erdos_677_boundary : ∀ k, 0 < k → ∀ n, lcmInterval (n + k) k ≠ l
 
 /-! ## 两种表述等价 -/
 
-/-- **formal-conjectures 的表述（`m ≥ n + k`）与 Erdős 1979 原始表述（`m > n + k`）等价。**
+/-- **`m ≥ n + k` 写法与严格写法 `m > n + k` 等价。**
 `→` 是平凡的；`←` 只需补上边界情形 `m = n + k`，即 `erdos_677_boundary`。 -/
-theorem statementOriginal_iff_statementFC : StatementOriginal ↔ StatementFC := by
-  refine ⟨fun h m n k hk hm ↦ ?_, statementFC_imp_original⟩
+theorem statementStrict_iff_statementFC : StatementStrict ↔ StatementFC := by
+  refine ⟨fun h m n k hk hm ↦ ?_, statementFC_imp_strict⟩
   rcases Nat.eq_or_lt_of_le hm with hm | hm
   · rw [← hm]; exact erdos_677_boundary k hk n
   · exact h m n k hk hm

@@ -2,7 +2,7 @@
 
 ## 题目与忠实性
 M(n,k) = lcm(n+1..n+k)。问：m 与 n 区间不相交时 M(m,k) 能否等于 M(n,k)。
-- Erdős 1979 原始表述为 m > n+k；formal-conjectures 用 m ≥ n+k（多了边界情形，更强）。README 须注明。
+- 措辞（2026-11-30 更正）：erdosproblems.com 原文为 m ≥ n+k，与 formal-conjectures 相同；erdosproblemaday 称 Erdős 1979 年原文为 m > n+k。两者有出入，原始论文未核实。`statementStrict_iff_statementFC` 证明两种写法等价，所以这一出入不影响结论。（此前这里写的"原始表述为 m > n+k、formal-conjectures 更强"是把未核实的说法当成了事实。）
 
 ## 外部已知进展（来源 https://erdosproblemaday.com/day/677-lcm-bridge ，AI 辅助的项目追踪站，未经同行评审，视为线索）
 - k=2：M = (n+1)(n+2) 严格递增，无重合。
@@ -50,7 +50,7 @@ T4（低优先级）：边界情形 m=n+k。所需 Nagura 定理大概率不在 
   - L3：`lossFactor_mul_prod_eq`、`prod_le_factorial_mul_prod`、`pow_le_of_lcmInterval_eq`（显式形式 `(m+1)^k ≤ (k−1)!·(n+k)^k`，代替笔记里的近似式 `d ≲ …`）。
   - L4：`lcmInterval_dvd_lcmInterval_diff`；推论 `pow_le_of_lcmInterval_eq_diff`（固定 d 时 m 有界）、`smooth_of_lcmInterval_eq`（光滑性）。
   - 合并归约：`counterexample_necessary`。
-  - 忠实性：`statementFC_imp_original`（`m ≥ n+k` 版本蕴含 `m > n+k` 版本）。
+  - 忠实性：`statementFC_imp_strict`（`m ≥ n+k` 版本蕴含 `m > n+k` 版本；原名 `statementFC_imp_original`）。
 - 未形式化：L2 中"c(m) 随 m 周期变化"。可行的证明路线是：对每个素数 p < k，令 e 满足 p^e ≤ k−1 < p^{e+1}；v_p(c(m)) = Σ_i v_p(m+i) − max_i v_p(m+i) 不变，若把每个 v_p 截断到 e（v_p ≥ e+1 的元素至多一个），截断后只依赖 m mod p^e。所以周期整除 lcm(1..k−1)。合并归约用不到，暂缓。
 
 ### T2（k=4：已完成，提交于 main）
@@ -203,13 +203,13 @@ c* 渐近于 ln 4 = 1.386294，并且**对每个 k 都严格大于 ln 4**：2k·
 ### T5 完成（2026-11-30）
 - `lcmUpto_dvd_lcmUpto_half_mul_choose`（Kummer）与 `lcmUpto_le_four_pow`：lcm(1..N) ≤ 4^N。
 - `erdos_677_boundary`：边界情形对所有 k ≥ 1、所有 n 成立（n < 2k 用 Bertrand，n ≥ 2k 用大小估计）。
-- `statementOriginal_iff_statementFC`：m ≥ n+k 与 m > n+k 两种表述等价。
+- `statementStrict_iff_statementFC`（原名 `statementOriginal_iff_statementFC`）：m ≥ n+k 与 m > n+k 两种表述等价。
 - `#print axioms` 只有 propext、Classical.choice、Quot.sound。
 - 已删除被取代的内容（git 历史中仍可查）：`ShortIntervalPrime` 条件定理、带 √N 因子的 lcm 上界与 C 段、k ≤ 500 的边界内核检查。
 - 检索（open-math-agents 全部 677 文件、formal-conjectures PR #8441、GitHub、erdosproblemaday、Zulip）：
   - 未发现边界情形或等价性的 Lean 证明；
   - 发现 open-math-agents 已有 k = 3 的无条件 Lean 证明（857 行；另一路线经 Thue 方程，用 Euler 下降和 Skolem 方法）。README 已据实更新。
-- 原题措辞：erdosproblemaday 称 1979 原文为 m > n+k，formal-conjectures 的 docstring 为 m ≥ n+k。erdosproblems.com 对本会话返回 403/429，无法核实；等价性定理使这一出入无关紧要。
+- 原题措辞：erdosproblemaday 称 1979 原文为 m > n+k，formal-conjectures 的 docstring 为 m ≥ n+k。当时 erdosproblems.com 返回 403/429，无法核实。（2026-11-30 更新：erdosproblems.com 原文为 m ≥ n+k；1979 年原始论文仍未核实。等价性定理使这一出入无关紧要。）
 
 ### 投稿评估：边界情形与等价性（2026-11-30）
 
@@ -227,7 +227,7 @@ c* 渐近于 ln 4 = 1.386294，并且**对每个 k 都严格大于 ln 4**：2k·
   - 编译环境是固定的 formal-conjectures 提交：Lean 4.33.1，Mathlib `0df444a`。
 - **边界情形本身不是现成目标。** 需要先提交一个归约，再提交其中一步的证明，两个 PR 先后进行（"a step needs its reduction merged first"）。两种可选的拆法：
   1. **根层（推荐）**：`reductions/Erdos677.erdos_677.R3.lean`。
-     - `H1 := ∀ m n k, 0 < k → m > n + k → lcmInterval m k ≠ lcmInterval n k`（即 Erdős 原始的严格表述）；
+     - `H1 := ∀ m n k, 0 < k → m > n + k → lcmInterval m k ≠ lcmInterval n k`（严格表述；erdosproblemaday 称这是 1979 年原文的写法，未核实）；
      - `H2 := ∀ n k, 0 < k → lcmInterval (n + k) k ≠ lcmInterval n k`（边界情形）；
      - `main` 只需几行。
      - 然后提交 `proofs/Erdos677.erdos_677.R3.H2.lean`（我们的边界证明）。
@@ -252,7 +252,7 @@ c* 渐近于 ln 4 = 1.386294，并且**对每个 k 都严格大于 ln 4**：2k·
 - **定位：** 收集**陈述**。也收录开放猜想的已解决变体；证明超过 25–50 行的不进仓库，要用 `@[formal_proof using lean4 at "…"]` 链接到外部证明，研究问题的 `formal_proof` 必须指向 Palomar 登记条目（https://palomar-registry.org/）。
 - **可提交的内容**（加到 `FormalConjectures/ErdosProblems/677.lean`）：
   1. `erdos_677.variants.boundary : ∀ n k, 0 < k → lcmInterval (n + k) k ≠ lcmInterval n k`，标 `@[category research solved, AMS 11, formal_proof using lean4 at "<Palomar 条目>"]`，证明体为 `sorry`（我们的证明远超 50 行）；
-  2. `erdos_677.variants.strict`：Erdős 原始表述（m > n + k），标 `research open`。docstring 说明它与 `erdos_677` 等价，并给出等价性证明的链接；
+  2. `erdos_677.variants.strict`：严格表述（m > n + k，erdosproblemaday 称是 1979 年原文的写法，未核实），标 `research open`。docstring 说明它与 `erdos_677` 等价，并给出等价性证明的链接；
   3. 可选：等价性陈述本身，同样标 `research solved` 加 `formal_proof`。
 - **前置条件：**
   - 用户签 Google CLA；
