@@ -59,9 +59,10 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | `X³ − X = 2(Y³ − Y)` 在 `Y ≤ 10⁸` 内只有 `(5,4)` | 外部计算 | `scripts/erdos677/k3_search.c` |
 | k = 3 经 Thue 方程 `p³ − 2q³ ∈ {−1,−2,−3,−6}` 解决 | 外部计算（PARI `thue`） | [laaielichter/erdos-677](https://github.com/laaielichter/erdos-677) |
 | k = 4 的页面论证（Pell 方程 + 模 8、模 48 同余覆盖 + 二次互反律） | 仅为页面声称（本项目改用自己的初等论证，见下） | [erdosproblemaday](https://erdosproblemaday.com/day/677-lcm-bridge)；页面提到 Ponnudurai 1975 作交叉验证 |
-| k = 5 归约到 7 条亏格 6 曲线 | 仅为页面声称 | 同上 |
+| k = 5 归约到 7 条亏格 6 曲线 | 他人归约（未复核） | erdosproblemaday；open-math-agents `reductions/Erdos677.erdos_677.R2.H2.R1.lean` 把 k = 5 写成显式多项式方程（七条亏格 6 曲线），未证明；文件中称已用连分数排除 `m < 10^6019`（不作为证明） |
 | k = 6：c(x) ∈ {12,24,60,120}，重合 ⇔ `b·F(S) = a·F(T)`（a/b ∈ {2, 5/2, 5, 10}，`F(s)=(s+6)(s+10)(s+12)`）；四条曲线均为秩 3 的椭圆曲线 | 外部计算（数值核对 + Sage/mwrank） | `scripts/erdos677/k6_curves_sage.py`，笔记 T3 |
 | k = 6：`n ≤ 10⁶` 内只有重叠的重合 (n,m) = (3,4), (5,6), (13,15) | 外部计算 | `scripts/erdos677/k6_search.py` |
+| **k = 6 完全解决**：对所有 `m ≥ n+6`，`M(m,6) ≠ M(n,6)`。方法：四条椭圆曲线的 Mordell–Weil 群生成元证书 + 椭圆对数（David 定理）+ 格约化，把系数限制在有限范围内后穷举 7,642,936 组，剩下的只有上面三组重叠重合 | 他人：书面证明 + 可重放的精确证书（计算机辅助，未经同行评审）；Lean 只完成了一部分（约 494 个声明，没有完整的 k = 6 终点定理）；本项目未复核 | [MaxwellLaw/erdos-677-research](https://github.com/MaxwellLaw/erdos-677-research) 的 `docs/K6_THEOREM.md`（检查点 2026-10-25） |
 
 #### 边界情形的证明梗概（`erdos_677_boundary`）
 
@@ -111,4 +112,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 **其他：**
 - open-math-agents 已有 k = 1、2、3、4 的完整 Lean 证明（见上表；我们未复核），k ≥ 5 仍开放。
 - [hyun-J-O/erdos-problems](https://github.com/hyun-J-O/erdos-problems) 用 Sage 给出了 k = 4 的计算机辅助证明（非 Lean），还有一个以 Chan 定理为假设的 k = 3 Lean 证明（与本项目 `erdos_677_k_three_of_chan` 类似）。
-- [MaxwellLaw/erdos-677-research](https://github.com/MaxwellLaw/erdos-677-research) 有 k = 6 的部分 Lean 归约，按其自述 k = 6 尚未完成。
+- [MaxwellLaw/erdos-677-research](https://github.com/MaxwellLaw/erdos-677-research)：**k = 6 已由他人解决（计算机辅助）。**
+  - 更正：之前这里写的是"有 k = 6 的部分 Lean 归约，按其自述 k = 6 尚未完成"，是误读。仓库的 GitHub 简介写着"k=6 and the full conjecture remain unresolved"，但 README 和 `docs/K6_THEOREM.md` 写明：书面证明加精确证书已经确立 k = 6 无重合（2026-10-25）；"未解决"指的是没有完整的 Lean 终点定理，以及一般 k 的原问题。
+  - 它的四条曲线 `a·Φ(Y²) = b·Φ(X²)`（`X = 2n+7`，`Φ(T) = (T−1)(T−9)(T−25)`）与本项目笔记 T3 的 `b·F(S) = a·F(T)` 是同一组曲线（`Φ(X²) = 64·F(n²+7n)`）；它找到的剩余重合 (3,4)、(5,6)、(13,15) 与本项目的数值搜索一致。
+  - 本项目 T3 卡在的那一步（三次曲线的整点不能直接用 `integral_points()`，要用椭圆对数），它已经做完。因此 T3 不再继续。
+  - 它的 README 提到四曲线归约建立在 Danesh–Bianchetti 的工作上，乘积/lcm 周期性是 Farhi–Kane 的结果。
