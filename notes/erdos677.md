@@ -144,3 +144,18 @@ T4（低优先级）：边界情形 m=n+k。所需 Nagura 定理大概率不在 
   - `prodI_eq_factorial_mul_choose`：(n+1)⋯(n+k) = k!·C(n+k,k)。
 - **条件定理**：`erdos_677_boundary_of_shortIntervalPrime`：在 `ShortIntervalPrime`（m ≥ 501 ⇒ (2m,3m] 中有素数）下，边界情形对所有 k ≥ 1、所有 n 成立。B 段取 m = ⌈n/2⌉，素数 p ∈ (2m,3m] ⊂ (n, n+2k]（n ≤ 4k−3 时成立），再用 `erdos_677_boundary_of_prime`。
 - **剩余工作**：形式化 `ShortIntervalPrime` 本身。
+
+### T5：B 段（短区间素数）的卡点分析（2026-11-30）
+目标：在 Lean 中证明 `ShortIntervalPrime`（m ≥ 501 ⇒ (2m, 3m] 中有素数）。初步估算（取对数，单位为 m）：
+- C(3m, m) ≈ e^{1.909m}。素数 p 在 C(3m,m) 中的指数是 v = ⌊3t⌋ − ⌊t⌋ − ⌊2t⌋，t = m/p。当 t 的小数部分落在 [1/3, 1/2) ∪ [2/3, 1) 时 v = 1，否则 v = 0。对应的非零段有 (2m,3m]、(m,1.5m]、(2m/3,3m/4]、(m/2,3m/5]、(2m/5,3m/7]、(m/3,3m/8]、……
+- 若 (2m,3m] 中没有素数，需要给其余非零段的素数乘积一个上界。只用 Mathlib 的 primorial ≤ 4^x，加上"(a,b] 中的素数整除某个二项式系数"，能得到的最好组合是：(m,1.5m] 用二项式 C(1.5m, 0.5m)，指数 0.955；(2m/3,3m/4] 用二项式，指数 0.262；≤ 3m/5 的全体素数用 4^x，指数 0.832。合计约 2.05 > 1.909，**推不出矛盾**。
+- 真实值有很大余量：各段素数乘积真实约 e^{0.8m}。问题只在于手头的上界工具太粗：单个二项式会把很多别的素数也算进去。
+- El Bachraoui（2006）和 Loo（2011, [3n,4n]）的证明用多个二项式（Loo 用了 A、B、C、D 四个"广义二项式"）同时覆盖多段，加上 Stirling 型阶乘上下界（Robbins 1955）。Loo 的解析部分只在 n > e¹² 时成立，n < e¹² 靠直接验证。El Bachraoui 原文我们没拿到，具体分段未知。
+- 结论：B 段是一个独立的较大形式化项目，预计至少几百行。需要的组件有：Stirling 上下界（Mathlib 有 `Stirling` 相关结果，需要检查能否给出显式的 Robbins 型界）、多段分解、有限部分的素数链（可仿照 Mathlib Bertrand 的 `exists_prime_lt_and_le_two_mul_succ`）。
+
+**备选路线：改进 primorial 上界，从而完全绕开 B 段。** 若能证明 primorial(x) ≤ b^x（b < 4），C 段的大小估计可以下探到 n ≥ 2k：
+- b = 3：k = 501 时 n = 2k 处的余量约为 e^{288}/e^{218}，足够，B 段不再需要。
+- b = 3.5：k = 501 处余量为负，要把内核检查推到更大的 k 才能衔接。
+- primorial ≤ 3^x 等价于 θ(x) ≤ x·ln 3 ≈ 1.0986x。这在数学上成立（Rosser–Schoenfeld：θ(x) < 1.01624x），但 Chebyshev 经典初等方法给出的是 ψ(x) ≤ 1.1055x，略大于 ln 3，不够。要用更精细的初等方法（如 Sylvester 的改进），工作量不比 B 段小。
+
+**当前状态：** 边界情形 = 内核检查（k ≤ 500）+ A 段（Bertrand）+ C 段（大小估计），已在 Lean 中完成；B 段是唯一缺口，以显式假设 `ShortIntervalPrime` 的形式出现在 `erdos_677_boundary_of_shortIntervalPrime` 中。
