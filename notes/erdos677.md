@@ -39,3 +39,16 @@ T4（低优先级）：边界情形 m=n+k。所需 Nagura 定理大概率不在 
 - README 对每条结论标注可信度：内核检查（decide 等）/ native_decide / 外部计算 / 仅为页面声称。
 - 卡住时把已尝试路线和卡点写进本笔记再提交，不要只留在对话里。
 - 直接提交到 main。
+
+## 进展记录
+
+### T1（已完成，提交于 main）
+- 已在 Lean 中证明（`LeanSmallProblems/Erdos677.lean`，无 `sorry`，只用标准公理）：
+  - k=2：`lcmInterval_two`（显式公式）、`lcmInterval_two_strictMono`（严格递增）。
+  - L1：`erdos_677_L1`（关键引理 `exists_pow_dvd_of_pow_dvd_lcmInterval`：素数幂整除区间 lcm ⇒ 整除区间中某个元素）。
+  - L2：`lossFactor_dvd_factorial`、`prime_lt_of_dvd_lossFactor`。
+  - L3：`lossFactor_mul_prod_eq`、`prod_le_factorial_mul_prod`、`pow_le_of_lcmInterval_eq`（显式形式 `(m+1)^k ≤ (k−1)!·(n+k)^k`，代替笔记里的近似式 `d ≲ …`）。
+  - L4：`lcmInterval_dvd_lcmInterval_diff`；推论 `pow_le_of_lcmInterval_eq_diff`（固定 d 时 m 有界）、`smooth_of_lcmInterval_eq`（光滑性）。
+  - 合并归约：`counterexample_necessary`。
+  - 忠实性：`statementFC_imp_original`（`m ≥ n+k` 版本蕴含 `m > n+k` 版本）。
+- 未形式化：L2 中"c(m) 随 m 周期变化"。可行的证明路线是：对每个素数 p < k，令 e 满足 p^e ≤ k−1 < p^{e+1}；v_p(c(m)) = Σ_i v_p(m+i) − max_i v_p(m+i) 不变，若把每个 v_p 截断到 e（v_p ≥ e+1 的元素至多一个），截断后只依赖 m mod p^e。所以周期整除 lcm(1..k−1)。合并归约用不到，暂缓。

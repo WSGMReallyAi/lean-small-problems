@@ -23,6 +23,12 @@ public import Mathlib
 * `erdos_677_k_three_of_chan`：**以 Chan (2025) Theorem 1 为显式假设**，`k = 3` 时猜想成立。
 * `erdos_677_k_le_30_n_le_100`：对 `1 ≤ k ≤ 30`、`n ≤ 100` 及所有 `m ≥ n+k`，猜想成立
   （`decide +kernel` 核内计算）。
+* `statementFC_imp_original`：本文件（formal-conjectures）的 `m ≥ n + k` 版本蕴含 Erdős 1979
+  原始的 `m > n + k` 版本。
+* `lcmInterval_two_strictMono`：`M(n,2) = (n+1)(n+2)` 严格递增。
+* L1 `erdos_677_L1`、L2 `lossFactor_dvd_factorial`、L3 `prod_le_factorial_mul_prod`、
+  L4 `lcmInterval_dvd_lcmInterval_diff` 及合并归约 `counterexample_necessary`
+  （见 `notes/erdos677.md`）。
 -/
 
 @[expose] public section
@@ -384,5 +390,187 @@ theorem erdos_677_k_three_of_chan (hChan : ChanTheorem1) :
   rintro ⟨m, n, hmn, -, -, heq⟩
   have := hChan (n + 1) (m + 1) (by lia) (by lia) (by rw [← heq])
   lia
+
+/-! ## 忠实性：Erdős 1979 原始表述（`m > n + k`） -/
+
+/-- formal-conjectures 的版本（`m ≥ n + k`，含边界 `m = n + k`）。 -/
+def StatementFC : Prop :=
+  ∀ (m n k : ℕ), k > 0 → m ≥ n + k → lcmInterval m k ≠ lcmInterval n k
+
+/-- Erdős 1979 的原始版本（`m > n + k`）。 -/
+def StatementOriginal : Prop :=
+  ∀ (m n k : ℕ), k > 0 → m > n + k → lcmInterval m k ≠ lcmInterval n k
+
+/-- formal-conjectures 的版本更强：它蕴含原始版本。 -/
+theorem statementFC_imp_original : StatementFC → StatementOriginal :=
+  fun h m n k hk hm ↦ h m n k hk hm.le
+
+/-! ## 素数幂整除区间 lcm 的引理 -/
+
+lemma exists_pow_dvd_of_pow_dvd_lcmInterval {p a m k : ℕ} (hp : p.Prime) (ha : 0 < a)
+    (h : p ^ a ∣ lcmInterval m k) : ∃ x ∈ Ioc m (m + k), p ^ a ∣ x := by
+  have h0 : ∀ x ∈ Ioc m (m + k), id x ≠ 0 := fun x hx ↦ by
+    simp only [mem_Ioc] at hx; simp only [id]; lia
+  rw [hp.pow_dvd_iff_le_factorization (lcmInterval_pos m k).ne', lcmInterval,
+    Finset.factorization_lcm h0, Finset.le_sup_iff (by simpa using ha)] at h
+  obtain ⟨x, hx, hle⟩ := h
+  exact ⟨x, hx, (hp.pow_dvd_iff_le_factorization (h0 x hx)).2 hle⟩
+
+/-! ## k = 2 -/
+
+lemma lcmInterval_two (n : ℕ) : lcmInterval n 2 = (n + 1) * (n + 2) := by
+  rw [lcmInterval_eq_lcmI]
+  have hc : Nat.Coprime (n + 2) (n + 1) := by
+    rw [show n + 2 = (n + 1) + 1 by ring]
+    exact Nat.coprime_self_add_left.mpr (Nat.coprime_one_left _)
+  simp only [lcmI, Nat.lcm_one_right, show n + 1 + 1 = n + 2 by ring, Nat.add_zero]
+  rw [hc.lcm_eq_mul, mul_comm]
+
+/-- `M(n,2)` 关于 `n` 严格递增；因此 `k = 2` 时根本没有重合（不论区间是否相交）。 -/
+theorem lcmInterval_two_strictMono : StrictMono fun n ↦ lcmInterval n 2 := by
+  intro a b hab
+  simp only [lcmInterval_two]
+  exact Nat.mul_lt_mul'' (by lia) (by lia)
+
+theorem lcmInterval_two_injective : Function.Injective fun n ↦ lcmInterval n 2 :=
+  lcmInterval_two_strictMono.injective
+
+/-! ## L1：素数幂引理 -/
+
+/-- 若素数幂 `q` 落在 `[m+1, m+k]` 且 `n + k < q`，则 `M(m,k) ≠ M(n,k)`。 -/
+theorem lcmInterval_ne_of_isPrimePow {m n k q : ℕ} (hq : IsPrimePow q)
+    (hqm : q ∈ Ioc m (m + k)) (hnq : n + k < q) : lcmInterval m k ≠ lcmInterval n k := by
+  intro h
+  obtain ⟨p, a, hp, ha, rfl⟩ := (isPrimePow_nat_iff _).mp hq
+  simp only [mem_Ioc] at hqm
+  have hdvd : p ^ a ∣ lcmInterval n k := h ▸ dvd_lcmInterval hqm.1 hqm.2
+  obtain ⟨x, hx, hx'⟩ := exists_pow_dvd_of_pow_dvd_lcmInterval hp ha hdvd
+  simp only [mem_Ioc] at hx
+  have := Nat.le_of_dvd (by lia) hx'
+  lia
+
+/-- **L1。** 若 `m ≥ n + k` 且 `[m+1, m+k]` 含素数幂，则 `M(m,k) ≠ M(n,k)`。 -/
+theorem erdos_677_L1 {m n k : ℕ} (hm : n + k ≤ m) (hq : ∃ q ∈ Ioc m (m + k), IsPrimePow q) :
+    lcmInterval m k ≠ lcmInterval n k := by
+  obtain ⟨q, hqm, hq⟩ := hq
+  exact lcmInterval_ne_of_isPrimePow hq hqm (by simp only [mem_Ioc] at hqm; lia)
+
+/-! ## L2：损耗因子 -/
+
+/-- 损耗因子 `c(m) = (m+1)⋯(m+k) / M(m,k)`。 -/
+def lossFactor (m k : ℕ) : ℕ := (∏ i ∈ Ioc m (m + k), i) / lcmInterval m k
+
+lemma lcmInterval_mul_lossFactor (m k : ℕ) :
+    lcmInterval m k * lossFactor m k = ∏ i ∈ Ioc m (m + k), i :=
+  Nat.mul_div_cancel' (lcmInterval_dvd_prod m k)
+
+lemma lossFactor_pos (m k : ℕ) : 0 < lossFactor m k := by
+  have h := lcmInterval_mul_lossFactor m k
+  have := prod_Ioc_pos m k
+  rcases Nat.eq_zero_or_pos (lossFactor m k) with h0 | h0
+  · rw [h0, mul_zero] at h; lia
+  · exact h0
+
+/-- **L2。** `c(m) ∣ (k-1)!`。 -/
+theorem lossFactor_dvd_factorial {k : ℕ} (hk : 0 < k) (m : ℕ) : lossFactor m k ∣ (k - 1)! := by
+  have h := prod_dvd_factorial_mul_lcmInterval' hk m
+  rw [← lcmInterval_mul_lossFactor, mul_comm ((k - 1)!)] at h
+  exact Nat.dvd_of_mul_dvd_mul_left (lcmInterval_pos m k) h
+
+/-- `c(m)` 的素因子都 `< k`。 -/
+theorem prime_lt_of_dvd_lossFactor {k m p : ℕ} (hk : 0 < k) (hp : p.Prime)
+    (h : p ∣ lossFactor m k) : p < k := by
+  have := (hp.dvd_factorial).1 (h.trans (lossFactor_dvd_factorial hk m))
+  lia
+
+/-! ## L3：窗口 -/
+
+lemma prodI_le_pow (n k : ℕ) : prodI n k ≤ (n + k) ^ k := by
+  induction k with
+  | zero => simp [prodI]
+  | succ k ih =>
+    rw [prodI, pow_succ, mul_comm]
+    exact Nat.mul_le_mul ((ih.trans (Nat.pow_le_pow_left (by lia) k))) le_rfl
+
+/-- **L3（等式形式）。** 若 `M(m,k) = M(n,k)`，则 `c(n)·P(m) = c(m)·P(n)`。 -/
+theorem lossFactor_mul_prod_eq {m n k : ℕ} (h : lcmInterval m k = lcmInterval n k) :
+    lossFactor n k * ∏ i ∈ Ioc m (m + k), i = lossFactor m k * ∏ i ∈ Ioc n (n + k), i := by
+  rw [← lcmInterval_mul_lossFactor m k, ← lcmInterval_mul_lossFactor n k, h]
+  ring
+
+/-- **L3（窗口）。** 若 `M(m,k) = M(n,k)`，则 `P(m) ≤ (k-1)!·P(n)`。 -/
+theorem prod_le_factorial_mul_prod {m n k : ℕ} (hk : 0 < k)
+    (h : lcmInterval m k = lcmInterval n k) :
+    ∏ i ∈ Ioc m (m + k), i ≤ (k - 1)! * ∏ i ∈ Ioc n (n + k), i :=
+  (prod_le_of_lcmInterval_eq hk h).trans
+    (Nat.mul_le_mul_left _ (Nat.le_of_dvd (prod_Ioc_pos n k) (lcmInterval_dvd_prod n k)))
+
+/-- **L3（显式不等式）。** 若 `M(m,k) = M(n,k)`，则 `(m+1)^k ≤ (k-1)!·(n+k)^k`，
+即 `m + 1 ≤ ((k-1)!)^{1/k} (n + k)`。 -/
+theorem pow_le_of_lcmInterval_eq {m n k : ℕ} (hk : 0 < k)
+    (h : lcmInterval m k = lcmInterval n k) : (m + 1) ^ k ≤ (k - 1)! * (n + k) ^ k := by
+  have h1 := prod_le_factorial_mul_prod hk h
+  rw [prod_Ioc_eq_prodI, prod_Ioc_eq_prodI] at h1
+  exact (pow_le_prodI m k).trans (h1.trans (Nat.mul_le_mul_left _ (prodI_le_pow n k)))
+
+/-! ## L4：差整除 -/
+
+/-- **L4。** 若 `m ≥ n + k`、`k ≥ 1` 且 `M(m,k) = M(n,k)`，记 `d = m - n`，则
+`M(m,k) ∣ lcm(d-k+1, …, d+k-1)`（右边写作 `lcmInterval (d - k) (2k - 1)`）。 -/
+theorem lcmInterval_dvd_lcmInterval_diff {m n k : ℕ} (hk : 0 < k) (hm : n + k ≤ m)
+    (h : lcmInterval m k = lcmInterval n k) :
+    lcmInterval m k ∣ lcmInterval (m - n - k) (2 * k - 1) := by
+  rw [← Nat.factorization_prime_le_iff_dvd (lcmInterval_pos _ _).ne' (lcmInterval_pos _ _).ne']
+  intro p hp
+  rcases Nat.eq_zero_or_pos ((lcmInterval m k).factorization p) with ha | ha
+  · rw [ha]; exact Nat.zero_le _
+  have h1 : p ^ (lcmInterval m k).factorization p ∣ lcmInterval m k := Nat.ordProj_dvd _ _
+  have h2 : p ^ (lcmInterval m k).factorization p ∣ lcmInterval n k := h ▸ h1
+  obtain ⟨x, hx, hx'⟩ := exists_pow_dvd_of_pow_dvd_lcmInterval hp ha h1
+  obtain ⟨y, hy, hy'⟩ := exists_pow_dvd_of_pow_dvd_lcmInterval hp ha h2
+  simp only [mem_Ioc] at hx hy
+  have h3 := (Nat.dvd_sub hx' hy').trans
+    (dvd_lcmInterval (n := m - n - k) (k := 2 * k - 1) (i := x - y) (by lia) (by lia))
+  exact (hp.pow_dvd_iff_le_factorization (lcmInterval_pos _ _).ne').1 h3
+
+/-- **L4 推论 1。** 固定 `d = m - n` 时 `m` 有上界：
+`(m+1)^k ≤ (k-1)!·lcm(d-k+1, …, d+k-1)`。 -/
+theorem pow_le_of_lcmInterval_eq_diff {m n k : ℕ} (hk : 0 < k) (hm : n + k ≤ m)
+    (h : lcmInterval m k = lcmInterval n k) :
+    (m + 1) ^ k ≤ (k - 1)! * lcmInterval (m - n - k) (2 * k - 1) := by
+  have h1 := prod_le_of_lcmInterval_eq hk h
+  rw [← h, prod_Ioc_eq_prodI] at h1
+  exact (pow_le_prodI m k).trans (h1.trans (Nat.mul_le_mul_left _
+    (Nat.le_of_dvd (lcmInterval_pos _ _) (lcmInterval_dvd_lcmInterval_diff hk hm h))))
+
+/-- **L4 推论 2。** `[m+1, m+k]` 中每个元素都是 `(d+k-1)`-光滑的。 -/
+theorem smooth_of_lcmInterval_eq {m n k : ℕ} (hk : 0 < k) (hm : n + k ≤ m)
+    (h : lcmInterval m k = lcmInterval n k) :
+    ∀ x ∈ Ioc m (m + k), ∀ p, p.Prime → p ∣ x → p ≤ m - n + k - 1 := by
+  intro x hx p hp hpx
+  simp only [mem_Ioc] at hx
+  have h1 : p ^ 1 ∣ lcmInterval (m - n - k) (2 * k - 1) := by
+    rw [pow_one]
+    exact hpx.trans ((dvd_lcmInterval hx.1 hx.2).trans (lcmInterval_dvd_lcmInterval_diff hk hm h))
+  obtain ⟨y, hy, hy'⟩ := exists_pow_dvd_of_pow_dvd_lcmInterval hp one_pos h1
+  simp only [mem_Ioc] at hy
+  have := Nat.le_of_dvd (n := y) (by lia) (by simpa using hy')
+  lia
+
+/-! ## 合并归约 -/
+
+/-- **合并归约。** 若 `(m, n, k)` 是反例（`k ≥ 1`、`m ≥ n + k`、`M(m,k) = M(n,k)`），则同时有：
+1. `[m+1, m+k]` 不含素数幂（L1）；
+2. `c(n)·P(m) = c(m)·P(n)`，且 `P(m) ≤ (k-1)!·P(n)`（L2、L3）；
+3. `M(m,k) ∣ lcm(d-k+1, …, d+k-1)`，`d = m - n`（L4）。
+这只是必要条件（归约），不是对问题的解决。 -/
+theorem counterexample_necessary {m n k : ℕ} (hk : 0 < k) (hm : n + k ≤ m)
+    (h : lcmInterval m k = lcmInterval n k) :
+    (∀ q ∈ Ioc m (m + k), ¬ IsPrimePow q) ∧
+    lossFactor n k * ∏ i ∈ Ioc m (m + k), i = lossFactor m k * ∏ i ∈ Ioc n (n + k), i ∧
+    ∏ i ∈ Ioc m (m + k), i ≤ (k - 1)! * ∏ i ∈ Ioc n (n + k), i ∧
+    lcmInterval m k ∣ lcmInterval (m - n - k) (2 * k - 1) :=
+  ⟨fun q hq hpp ↦ erdos_677_L1 hm ⟨q, hq, hpp⟩ h, lossFactor_mul_prod_eq h,
+    prod_le_factorial_mul_prod hk h, lcmInterval_dvd_lcmInterval_diff hk hm h⟩
 
 end Erdos677
