@@ -6,6 +6,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | 题目 | 文件 | 来源 | 形式化陈述出处 | 验证状态 | 使用模型 | 人工核对 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Erdős #677：`lcm(m+1..m+k) ≠ lcm(n+1..n+k)`（`m ≥ n+k`） | [`LeanSmallProblems/Erdos677.lean`](LeanSmallProblems/Erdos677.lean) | [erdosproblems.com/677](https://www.erdosproblems.com/677)（Erdős 1979） | 取自 [formal-conjectures `ErdosProblems/677.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean)（`lcmInterval` 定义与 `erdos_677` 陈述逐字照搬） | 主猜想：仅陈述（含 `sorry`，开放问题）；已证明 k ≤ 2、k = 4、边界情形 `m = n+k`（所有 k）、两种表述等价等部分结果（见下文） | Claude Opus 5.5 | 定理陈述经用户和另一个独立的 AI 实例核对，并在本地重新编译、检查了公理（2026-11-30） |
+| Erdős #216：k ≥ 7 时 g(k) 不存在（空凸 k 边形，Horton 集） | [`LeanSmallProblems/Erdos216.lean`](LeanSmallProblems/Erdos216.lean) | [erdosproblems.com/216](https://www.erdosproblems.com/216)（状态 disproved；Horton 1983） | 定义照抄 formal-conjectures **未合并的** [PR #6775](https://github.com/google-deepmind/formal-conjectures/pull/6775)（`HasEmptyConvexNGon`、`cardSet`；`ConvexIndep`、`NonTrilinear` 按 `FormalConjecturesForMathlib` 的定义展开） | 已证明：`cardSet_eq_empty`（n ≥ 7 时 `cardSet n = ∅`，即 PR 中的 `erdos_216.variants.horton`）与 `erdos_216`（主问题的否定答案）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Code（云端会话） | 未经人工核对（待用户核对陈述与原题是否一致） |
 
 ## Erdős #677 详细说明
 
@@ -117,3 +118,29 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
   - 它的四条曲线 `a·Φ(Y²) = b·Φ(X²)`（`X = 2n+7`，`Φ(T) = (T−1)(T−9)(T−25)`）与本项目笔记 T3 的 `b·F(S) = a·F(T)` 是同一组曲线（`Φ(X²) = 64·F(n²+7n)`）；它找到的剩余重合 (3,4)、(5,6)、(13,15) 与本项目的数值搜索一致。
   - 本项目 T3 卡在的那一步（三次曲线的整点不能直接用 `integral_points()`，要用椭圆对数），它已经做完。因此 T3 不再继续。
   - 它的 README 提到四曲线归约建立在 Danesh–Bianchetti 的工作上，乘积/lcm 周期性是 Farhi–Kane 的结果。
+
+## Erdős #216 详细说明
+
+**题目**：设 `g(k)` 为最小的整数，使平面上任意 `g(k)` 个点（无三点共线）中都有空凸 `k` 边形（`k` 个处于凸位置的点，凸包内部不含点集中的点）。`g(k)` 是否存在？
+
+**已知答案**：`k ≤ 6` 时存在（`g(4)=5`；Harborth `g(5)=10`；Nicolás、Gerken 证明 `g(6)` 存在；Heule–Scheucher `g(6)=30`）。`k ≥ 7` 时不存在，由 Horton（1983）给出：存在任意大的一般位置点集，不含空凸 7 边形。
+
+**本项目的结果**（`LeanSmallProblems/Erdos216.lean`，约 810 行）：
+
+| 结论 | 可信度 | Lean 名称 |
+| --- | --- | --- |
+| 对每个 `M` 和 `n ≥ 7`，存在 `M` 个无三点共线的点，不含空凸 `n` 边形 | Lean | `Erdos216.horton` |
+| `n ≥ 7` 时 `cardSet n = ∅` | Lean | `Erdos216.cardSet_eq_empty` |
+| `¬ ∀ k ≥ 3, (cardSet k).Nonempty`（主问题答案为否） | Lean | `Erdos216.erdos_216` |
+| `g(6) = 30` 等 `k ≤ 6` 的部分 | 文献；`g(6)=30` 另有 Lean 形式化（[EmptyHexagonLean](https://github.com/bsubercaseaux/EmptyHexagonLean)，含 SAT 证书） | 本项目未做 |
+
+**证明梗概**：
+1. 显式点集：第 `i` 个点为 `(i, f(i))`，`f(i) = Σ_{j<K} bit_j(i)·B^(K−j)`，`B = 4N+4`。
+2. 第 `s` 层按下标模 `2^s` 分组，第 `s` 位把一层分成下半 `S₀` 和上半 `S₁`。不等式估计给出：`S₁` 中任两点的连线严格高于 `S₀` 的所有点，`S₀` 中任两点的连线严格低于 `S₁` 的所有点。由此得到一般位置。
+3. 每层没有"开"的 4-cup 和 4-cap（相邻两点之间总有本层的点在连线上方或下方）。
+4. 每层任意 7 点中，有三点组成的三角形严格包含本层某点。关键恒等式：`det(a,b,c) = det(q,b,c) + det(a,q,c) + det(a,b,q)`，右边三项同号时 `q` 在三角形严格内部。
+5. 严格内部的点属于 `interior (convexHull ℝ S)`，与"空"的条件矛盾。
+
+**先例检索**（2026-11-30）：formal-conjectures main、open-math-agents（proofs、statements、reductions）、plby/lean-proofs 中都没有 216 的证明；formal-conjectures PR #6775 只加了陈述（`sorry`）；Lean 形式化的空六边形论文（ITP 2024）把"验证 Horton 的结果"列为未来工作。详见 [`notes/erdos216.md`](notes/erdos216.md)。
+
+**需要注意**：陈述中的定义是照 PR #6775 抄写的，没有在 formal-conjectures 的环境里与它们的定义一起编译核对；该 PR 本身也尚未合并，陈述可能还会改。
