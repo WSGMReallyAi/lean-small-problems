@@ -68,4 +68,16 @@ k = 4 证明梗概（细节见 Lean 文件注释）：
 3. 模 3 得到 `j ≡ 2 (mod 6)`。
 4. 剩下的 `j` 用 Lucas 序列同余 `U_{j+2r} ≡ −U_j (mod x_r)` 排除：`j = 2 + 6t` 中 `t` 为奇数时，7 不是模 13 的平方剩余；`t` 为偶数时，Jacobi 符号 `J(−39 | x_{2^a}) = −1`（Mathlib `jacobiSym` + `norm_num`）。
 
+#### 关于 k = 4 的先例（检索结果）
+
+据我们检索（截至 2026-11-30），k = 4 **已有更早的 Lean 形式化**，所以本项目的证明**不是**第一个。检索范围：google-deepmind/formal-conjectures 的 main 分支和 PR #8441、GitHub（经网页搜索）、conjectures.io、erdosproblemaday.com，以及 Lean Zulip（经网页搜索，没有找到相关讨论）。
+
+- 先例是 [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) 的归约 `reductions/Erdos677.erdos_677.R2.lean`（[PR #36580](https://github.com/lefttosolve2/open-math-agents/pull/36580)，2026-11-28，署名 @phase-shift-lab）。
+  - 其中的引理 `k4` 与本项目 `erdos_677_k_four` 陈述相同。按其自述只依赖标准公理；文件中没有出现 `sorry`、`axiom`、`native_decide`。
+  - 方法与本项目相近：Pell 轨道、模 3、模 13 / 模 7、Jacobi 符号 `J(−39 | ·)`。
+  - 我们**没有**在本地编译验证该文件。
+- 本项目的证明是在看到该先例之前独立写出的。
+- [hyun-J-O/erdos-problems](https://github.com/hyun-J-O/erdos-problems) 用 Sage 给出了 k = 4 的计算机辅助证明（非 Lean），还有一个以 Chan 定理为假设的 k = 3 Lean 证明（与本项目 `erdos_677_k_three_of_chan` 类似）。
+- [MaxwellLaw/erdos-677-research](https://github.com/MaxwellLaw/erdos-677-research) 有 k = 6 的部分 Lean 归约，按其自述 k = 6 尚未完成。
+
 有限验证的做法：由 L3，对固定的 `(k,n)` 只有有限多个 `m` 需要检查。检查函数 `checkFrom`/`checkRange` 的正确性在 Lean 中证明（`checkFrom_sound`, `erdos_677_of_checkRange`）。

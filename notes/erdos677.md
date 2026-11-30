@@ -98,3 +98,39 @@ T4（低优先级）：边界情形 m=n+k。所需 Nagura 定理大概率不在 
   1. 在 Lean 中证明更好的 Chebyshev 上界（例如 ψ(x) ≤ 1.11x，即 lcm(1..N) ≤ 3.1^N），工作量较大；
   2. 证明短区间素数定理（2k ≤ n < 3k 时 (n, n+2k] 中有素数，即 (x, 5x/3] 中有素数），可仿照 Mathlib 的 Bertrand 证明；
   3. 形式化 Sylvester–Schur（n ≥ 2k 时 C(n+2k,2k) 有 > 2k 的素因子，正好与"区间元素都整除 lcm(1..2k−1)"矛盾）。
+
+### 维护记录（2026-11-30）
+- 分支清理：本地 `claude/lean-formalized-problems-list-7l5bk8` 已删除。远程的 `claude/lean-formalized-problems-list-7l5bk8`、`claude/lean4-mathlib-setup-g86ebo` 已确认完全包含在 main 中（`git merge-base --is-ancestor`），但本会话的代理禁止删除远程分支（git push --delete 和 GitHub API 都返回 403），需要在 GitHub 网页上手动删除。
+- k=4 先例检索（截至 2026-11-30）：lefttosolve2/open-math-agents 的 `reductions/Erdos677.erdos_677.R2.lean`（PR #36580，2026-11-28，@phase-shift-lab）已有 k=4 的完整 Lean 证明（自述只用标准公理，方法与我们相近），所以本项目**不是**第一个。README 已如实写明检索范围和先例。
+
+### T5：边界情形一般 k 的三段方案与常数（动手前的计算）
+记 N = 2k−1。已知 k ≤ 500 由内核检查覆盖（`erdos_677_boundary_k_le_500`）。对 k ≥ 501 分三段：
+
+**A 段：n < 2k（已完成，对所有 k 成立）。** `erdos_677_boundary_of_lt`（Bertrand）。
+
+**B 段：2k ≤ n < 3k，需要短区间素数。**
+- 只要 (n, n+2k] 中有素数 p，就有 p > n ≥ 2k，由 `erdos_677_boundary_of_prime` 得出矛盾。
+- n < 3k 时 n + 2k > 5n/3，所以只需：**对 x ≥ 1002，(x, 5x/3] 中有素数**。
+- 用 El Bachraoui 型结论（m ≥ 1 时 (2m, 3m] 中有素数）就够：取 m = ⌈n/2⌉，则 (2m, 3m] ⊂ (n, n+2k]，条件 3m ≤ n+2k 在 n ≤ 4k−3 时成立。
+- 外部数值核对：2 ≤ x < 10⁵ 时 (x, ⌊5x/3⌋] 都有素数；1 ≤ m < 5·10⁴ 时 (2m, 3m] 都有素数。
+- **难点**：只用 Mathlib 的 primorial ≤ 4^x，最朴素的单个二项式论证在 5/3 和 3/2 两个比例下都差一点（4^{5x/6} 对 e^{1.12x}；8^m 对 6.75^m）。必须像 El Bachraoui / Loo 那样把素数分成很多段，各段用不同的二项式系数控制，再配合 Stirling 型的阶乘上下界。
+  - Loo（arXiv:1110.2377，[3n, 4n]）分了约 20 段，解析估计只在 n > e¹² 时成立，更小的 n 靠直接验证。
+  - El Bachraoui 原文（Int. J. Contemp. Math. Sci. 1 (2006) 617–621）我们没有拿到全文。
+- 预计这是整个 T5 中工作量最大的部分（几百到上千行）。
+
+**C 段：n ≥ 3k，大小估计（可只用 Mathlib 现有结果）。** 不等式链：
+1. `boundary_prod_le`：2k·C(n+2k, 2k) ≤ lcm(1..N)。
+2. lcm(1..N) ≤ N^{⌊√N⌋}·4^N。理由：p ≤ √N 的素数各贡献 p^{⌊log_p N⌋} ≤ N，个数 ≤ ⌊√N⌋；其余素数的指数为 1，乘积 ≤ primorial(N) ≤ 4^N（Mathlib `primorial_le_4_pow`、`Chebyshev.lcmUpto_eq_prod_pow_log`）。
+3. C(4k, 2k) ≥ 16^k/(4k+1)（Mathlib `Nat.four_pow_le_two_mul_add_one_mul_central_binom`）。
+4. n ≥ 3k 时 C(n+2k, 2k) ≥ C(5k, 2k) ≥ C(4k, 2k)·(5/3)^k（相邻比 (N'+1)/(N'+1−2k) ≥ 5/3）。
+5. 合起来只需对 k ≥ 501 证明 **5^k · 8k > 3^k · (4k+1) · (2k−1)^{⌊√(2k−1)⌋}**。
+   - k = 501 时取对数的余量约 42。抽样到 k = 2·10⁵ 都成立，余量单调递增（外部数值）。
+   - 若把 c 从 3 降到 2.8，k = 501 处余量只剩约 2.6，所以选 c = 3。
+   - 形式化时需要一个"对所有 k ≥ 501"的实分析不等式，可仿照 Mathlib `Bertrand.real_main_inequality`。
+
+**衔接：** k ≤ 500 用内核检查；k ≥ 501 时，A 段覆盖 n < 2k，B 段覆盖 2k ≤ n < 3k（需要 x ≥ 2k ≥ 1002 的短区间素数），C 段覆盖 n ≥ 3k。三段无缝衔接。
+
+**实施顺序：**
+1. 先形式化 C 段。
+2. 把 B 段需要的短区间素数定理写成显式假设 `ShortIntervalPrime`（类似 `ChanTheorem1`），先得到"边界情形 ⇐ ShortIntervalPrime"的条件定理。
+3. 再攻 B 段本身（El Bachraoui 型证明的形式化）。
