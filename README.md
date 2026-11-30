@@ -52,7 +52,9 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | k = 3 经 Thue 方程 `p³ − 2q³ ∈ {−1,−2,−3,−6}` 解决 | 外部计算（PARI `thue`） | [laaielichter/erdos-677](https://github.com/laaielichter/erdos-677) |
 | **k = 4 完全解决**：若 `n < m` 且 `M(m,4) = M(n,4)`，则 `(m,n) = (2,1)`（区间重叠）；因此 k = 4 时猜想成立 | Lean | `lcmInterval_four_classification`, `erdos_677_k_four` |
 | k = 4 的页面论证（Pell 方程 + 模 8、模 48 同余覆盖 + 二次互反律） | 仅为页面声称（本项目改用自己的初等论证，见下） | [erdosproblemaday](https://erdosproblemaday.com/day/677-lcm-bridge)；页面提到 Ponnudurai 1975 作交叉验证 |
-| k = 5 归约到 7 条亏格 6 曲线；k = 6 不相交情形归约到 4 条椭圆曲线 | 仅为页面声称 | 同上 |
+| k = 5 归约到 7 条亏格 6 曲线 | 仅为页面声称 | 同上 |
+| k = 6：c(x) ∈ {12,24,60,120}，重合 ⇔ `b·F(S) = a·F(T)`（a/b ∈ {2, 5/2, 5, 10}，`F(s)=(s+6)(s+10)(s+12)`）；四条曲线均为秩 3 的椭圆曲线 | 外部计算（数值核对 + Sage/mwrank） | `scripts/erdos677/k6_curves_sage.py`，笔记 T3 |
+| k = 6：`n ≤ 10⁶` 内只有重叠的重合 (n,m) = (3,4), (5,6), (13,15) | 外部计算 | `scripts/erdos677/k6_search.py` |
 | 边界 `m = n+k` 对所有 k 不可能（Sylvester–Schur + Nagura） | 仅为页面声称 | 同上 |
 
 k = 4 证明梗概（细节见 Lean 文件注释）：
