@@ -33,6 +33,10 @@ public import Mathlib
   `M(m,4) = M(n,4)`，则 `(m,n) = (2,1)`（区间重叠），因此 k = 4 时猜想成立。
 * `lcmInterval_ne_of_isPrimePow_left`（L1 的对偶）、`erdos_677_boundary_of_lt`：
   边界情形 `m = n + k` 在 `n < 2k` 时成立（只用 Bertrand 公设）。
+* `boundary_dvd_lcm`、`boundary_prod_le`（L4 用于边界）：若 `M(n+k,k) = M(n,k)`，则
+  `[n+1, n+2k]` 的每个元素都整除 `lcm(1..2k-1)`，且 `2k·C(n+2k,2k) ≤ lcm(1..2k-1)`。
+* `erdos_677_boundary_of_cond`：只要 `(2k-1)!·lcm(1..2k-1) < (2k+1)⋯(4k)`，边界情形就对所有 `n` 成立；
+  `erdos_677_boundary_k_le_500`：对 `1 ≤ k ≤ 500` 和**所有** `n`，边界情形成立（内核计算）。
 -/
 
 @[expose] public section
@@ -944,5 +948,74 @@ theorem erdos_677_boundary_of_lt {n k : ℕ} (hk : 0 < k) (hn : n < 2 * k) :
   · exact lcmInterval_ne_of_isPrimePow_left hp.isPrimePow (by simp only [mem_Ioc]; lia) le_rfl
       (by lia)
   · exact lcmInterval_ne_of_isPrimePow hp.isPrimePow (by simp only [mem_Ioc]; lia) (by lia)
+
+/-! ## 边界情形 `m = n + k`：用 L4 归约 -/
+
+/-- **L4 用于边界情形。** 若 `M(n+k,k) = M(n,k)`，则 `[n+1, n+2k]` 中的每个元素都整除
+`lcm(1, …, 2k-1)`。 -/
+theorem boundary_dvd_lcm {n k : ℕ} (hk : 0 < k) (h : lcmInterval (n + k) k = lcmInterval n k) :
+    ∀ x ∈ Ioc n (n + 2 * k), x ∣ lcmInterval 0 (2 * k - 1) := by
+  have hL4 := lcmInterval_dvd_lcmInterval_diff hk le_rfl h
+  rw [show n + k - n - k = 0 by lia] at hL4
+  intro x hx
+  simp only [mem_Ioc] at hx
+  rcases le_or_gt x (n + k) with hxk | hxk
+  · exact (dvd_lcmInterval hx.1 hxk).trans (h ▸ hL4)
+  · exact (dvd_lcmInterval (n := n + k) (k := k) hxk (by lia)).trans hL4
+
+/-- 推论：若 `[n+1, n+2k]` 含素数 `p ≥ 2k`，则 `M(n+k,k) ≠ M(n,k)`。 -/
+theorem erdos_677_boundary_of_prime {n k p : ℕ} (hk : 0 < k) (hp : p.Prime)
+    (hpn : p ∈ Ioc n (n + 2 * k)) (hp2k : 2 * k ≤ p) :
+    lcmInterval (n + k) k ≠ lcmInterval n k := by
+  intro h
+  have h1 : p ^ 1 ∣ lcmInterval 0 (2 * k - 1) := by
+    rw [pow_one]; exact boundary_dvd_lcm hk h p hpn
+  obtain ⟨y, hy, hy'⟩ := exists_pow_dvd_of_pow_dvd_lcmInterval hp one_pos h1
+  simp only [mem_Ioc] at hy
+  have := Nat.le_of_dvd (n := y) (by lia) (by simpa using hy')
+  lia
+
+/-- **大小估计。** 若 `M(n+k,k) = M(n,k)`，则 `(n+1)⋯(n+2k) ≤ (2k-1)!·lcm(1, …, 2k-1)`，
+即 `2k·C(n+2k, 2k) ≤ lcm(1, …, 2k-1)`。 -/
+theorem boundary_prod_le {n k : ℕ} (hk : 0 < k) (h : lcmInterval (n + k) k = lcmInterval n k) :
+    ∏ i ∈ Ioc n (n + 2 * k), i ≤ (2 * k - 1)! * lcmInterval 0 (2 * k - 1) := by
+  have hall : lcmInterval n (2 * k) ∣ lcmInterval 0 (2 * k - 1) :=
+    Finset.lcm_dvd fun x hx ↦ boundary_dvd_lcm hk h x hx
+  have hprod := prod_dvd_factorial_mul_lcmInterval' (show 0 < 2 * k by lia) n
+  exact (Nat.le_of_dvd (Nat.mul_pos (Nat.factorial_pos _) (lcmInterval_pos _ _)) hprod).trans
+    (Nat.mul_le_mul_left _ (Nat.le_of_dvd (lcmInterval_pos _ _) hall))
+
+/-- **只依赖 `k` 的判据。** 若 `(2k-1)!·lcm(1, …, 2k-1) < (2k+1)⋯(4k)`，
+则对**所有** `n`，`M(n+k,k) ≠ M(n,k)`。（`n < 2k` 用 Bertrand，`n ≥ 2k` 用大小估计。） -/
+theorem erdos_677_boundary_of_cond {k : ℕ} (hk : 0 < k)
+    (hC : (2 * k - 1)! * lcmInterval 0 (2 * k - 1) < ∏ i ∈ Ioc (2 * k) (2 * k + 2 * k), i) :
+    ∀ n, lcmInterval (n + k) k ≠ lcmInterval n k := by
+  intro n
+  rcases lt_or_ge n (2 * k) with hn | hn
+  · exact erdos_677_boundary_of_lt hk hn
+  · intro h
+    have h1 := boundary_prod_le hk h
+    have h2 := prod_Ioc_mono hn (2 * k)
+    lia
+
+/-- 判据的可计算检查：对 `1 ≤ k ≤ K` 检查 `(2k-1)!·lcm(1..2k-1) < (2k+1)⋯(4k)`。 -/
+def checkBoundary (K : ℕ) : Bool :=
+  (List.range' 1 K).all fun k ↦ decide ((2 * k - 1)! * lcmI 0 (2 * k - 1) < prodI (2 * k) (2 * k))
+
+theorem erdos_677_boundary_of_checkBoundary {K : ℕ} (h : checkBoundary K = true) :
+    ∀ k, 0 < k → k ≤ K → ∀ n, lcmInterval (n + k) k ≠ lcmInterval n k := by
+  intro k hk hkK
+  simp only [checkBoundary, List.all_eq_true, List.mem_range', decide_eq_true_eq] at h
+  have hc := h k ⟨k - 1, by lia, by lia⟩
+  refine erdos_677_boundary_of_cond hk ?_
+  rw [lcmInterval_eq_lcmI, prod_Ioc_eq_prodI]
+  exact hc
+
+theorem checkBoundary_500 : checkBoundary 500 = true := by decide +kernel
+
+/-- **边界情形：对所有 `1 ≤ k ≤ 500` 和所有 `n`，`M(n+k,k) ≠ M(n,k)`。** -/
+theorem erdos_677_boundary_k_le_500 :
+    ∀ k, 0 < k → k ≤ 500 → ∀ n, lcmInterval (n + k) k ≠ lcmInterval n k :=
+  erdos_677_boundary_of_checkBoundary checkBoundary_500
 
 end Erdos677
