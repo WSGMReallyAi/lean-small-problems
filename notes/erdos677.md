@@ -266,3 +266,50 @@ c* 渐近于 ln 4 = 1.386294，并且**对每个 k 都严格大于 ln 4**：2k·
 1. 先做 A（根层拆法）：无需 CLA，结果由 CI 判定，最快得到公开、可复查的记录。
 2. A 合并后，以其 proof 文件（或本仓库）为 Palomar 条目的来源，再做 B。
 3. 两边都需要用户本人的 GitHub 账号操作。
+
+### 投稿准备：open-math-agents（2026-11-30）
+
+#### 环境与检查结果
+- 本地克隆 `lefttosolve2/open-math-agents`（`--filter=blob:none`），提交 `68fbadd563cd0437da0d011829eed02b5e097586`。
+- formal-conjectures 按 `data/catalog.json` 的 `meta.upstreamCommit` 固定在 `9097e2f90e66d2f6244209cb1c07f7120d17ec53`（Lean 4.33.1，Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`），放在克隆内的 `.oma/formal-conjectures`，`lake exe cache get` 下载 8690 个文件。
+  - 注意：交接说明写的 formal-conjectures 提交号以 catalog 为准，这次和 Mathlib 版本一致。
+- 磁盘：开始前可用 49 GB，搭完后可用 35 GB（open-math-agents 的 `.git` 约 1.2 GB，其余主要是 Mathlib 缓存）。
+- 复现已合并证明：`tools/check.sh proofs/Erdos677.erdos_677.R1.H1.lean verdict.json` → `accepted`（约 3 分钟，首次要构建 `OMAReductions`）。
+- 我们的两个文件（R3 归约临时放进本地克隆的 `reductions/`，只用于测试，没有推到他们的仓库）：
+  - `tools/check.sh reductions/Erdos677.erdos_677.R3.lean v.json` → `accepted`；
+  - `tools/check.sh proofs/Erdos677.erdos_677.R3.H2.lean v.json` → `accepted`；
+  - 两者公理都只有 propext、Classical.choice、Quot.sound，编译日志无警告。
+
+#### 移植时实际改动
+- 依赖闭包与交接说明一致，但**不需要** `prod_Ioc_mono`（只有已删除的旧路线用它）；`erdos_677_boundary_of_prime` 也不需要。
+- `lia` → `omega`：全部直接替换，没有一处需要额外处理（非线性项 omega 当作原子）。
+- `prod_le_prod` 只出现在 `prod_Ioc_mono` 里，那个引理没搬，所以无需改。
+- `Nat.four_pow_le_two_mul_add_one_mul_centralBinom` → 固定 Mathlib 里的旧名 `Nat.four_pow_le_two_mul_add_one_mul_central_binom`。它的结论直接写成 `(2n).choose n`，所以去掉了 `centralBinom_eq_two_mul_choose` 那步改写，其余不变。
+- 用上游的 `Finset.lcmInterval`（`open Finset` 后名字不变），证明一字未改就通过。
+- 引理放在 `namespace Erdos677Boundary` 里，文件末尾 `theorem OMA.solution : OMA.R_Erdos677_erdos_677_R3.H2 := fun n k hk ↦ Erdos677Boundary.erdos_677_boundary k hk n`。
+- 注释译成英文；多余的 `/-!` 改成 `/-`（否则 Mathlib linter 报"多个模块文档"警告）；`erdos_677_boundary_of_lt` 里没用到的 `hk` 改名 `_hk`。
+
+#### 新发现的先例（更正前面的检索结论）
+提交前按交接说明搜了他们仓库的 PR（`gh api search/issues`，`repo:lefttosolve2/open-math-agents Erdos677 is:pr`，24 条），并用 `git fetch origin pull/<N>/head` 读了未合并的 677 PR：
+- **PR #116518**（tshephard-ca，2026-11-29，未合并，归约 `Erdos677.erdos_677.R1.H4.R2`）的引理 `dyadic_gap` 在 Lean 中证明：若 `k > 0`、`m ≥ n + k` 且 `M(m,k) = M(n,k)`，记 `B = 2^(v₂(M)+1)`，则 `k < B` 且空隙 `(n+k, m]` 里有 `B` 的倍数。
+  - 论证：两个区间各含 `2^e` 的一个奇数倍 `x < y`，都不含 `B` 的倍数；而 `x + 2^e` 是 `B` 的倍数且 `x < x + 2^e ≤ y`，只能落在空隙里。
+  - `m = n + k` 时空隙为空，**边界情形立即得证，对所有 k ≥ 1**。这是一个几十行的 2-adic 证明，比我们的（Bertrand + `lcm(1..N) ≤ 4^N`，约 380 行）短得多。
+  - 他的 PR 说明里写道 "The zero-boundary case, including adjacent blocks of integers, requires no hypothesis"。
+- 该 PR 还引用 **Danesh and Bianchetti, doi:10.14445/22315373/IJMTT-V72I9P101** 作为"包括相邻区间情形"的更早工作。网页搜索没找到这篇论文本身，内容未核实。
+- 结论：**边界情形不是新结果**，Lean 里也已有（未合并的）证明。前面"据我们检索没有边界情形的 Lean 证明、也没有公开书面证明"的说法要撤回。我们的证明仍是独立得到的不同路线。
+- 其他未合并的 677 PR（#124694、#125937、#128367、#52150、#117142）不涉及边界情形。
+
+#### 对投稿的影响（待用户决定）
+- R3 归约本身仍然成立、能通过检查：它把根问题拆成"严格表述（开放）+ 边界情形"，在这套体系里记录了 `≥` 与 `>` 两种表述等价。
+- R3.H2 用我们的长证明也能通过，但：
+  - 审查时大概率被标为 known（已在 PR 说明里主动写明先例）；
+  - 他们的规则允许任何人之后提交"短至少 5% 且 20 个字符"的替换证明，2-adic 证明会明显更短。
+- 可选方案：
+  1. 按现状提交（归约 + 我们的长证明），PR 里写明先例；
+  2. 归约照提，H2 改用 2-adic 短证明（需要另写，注明思路来自 PR #116518）；
+  3. 只提归约，H2 留给别人或以后再说；
+  4. 不提交。
+
+#### 决定（2026-11-30）
+- 用户决定**不投稿**。README 已记录"检索到了比本项目更短的已有证明"。
+- 移植好的两个文件和 PR 草稿没有提交进本仓库；上面的检查结果和移植改动记录留作参考，需要时可按此重做。

@@ -93,7 +93,11 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 - Lean Zulip（经网页搜索，没有找到相关讨论）。
 
 **边界情形与两种表述的等价性：**
-- 据我们检索，没有找到边界情形 `m = n + k`（对所有 `k`）或 `m ≥ n+k ⟺ m > n+k` 的 Lean 形式化，也没有找到公开的书面证明。
+- **边界情形不是新结果：检索到了比本项目更短的已有证明**（2026-11-30）。
+  - open-math-agents 的 [PR #116518](https://github.com/lefttosolve2/open-math-agents/pull/116518)（2026-11-29，未合并）中的 Lean 引理 `dyadic_gap`：两区间 lcm 相等时，二者之间的空隙里必有 `2^(v₂(M)+1)` 的倍数。相邻区间没有空隙，所以边界情形对所有 `k ≥ 1` 直接成立。这是几十行的 2-adic 证明，本项目的证明约 380 行。
+  - 该 PR 还引用了 Danesh and Bianchetti, doi:10.14445/22315373/IJMTT-V72I9P101 作为包括相邻区间情形的更早工作（没找到原文，未核实）。
+  - 因此决定不把边界情形投到 open-math-agents。
+- 两种表述等价（`m ≥ n+k ⟺ m > n+k`）作为单独的定理，据我们检索没有找到 Lean 形式化；但它是边界情形的直接推论，数学上没有新内容。
 - open-math-agents 的 677 归约按 `k` 拆分（R1：`k ≤ 2`、`k = 3`、`k = 4`、`k ≥ 5`），`k ≥ 5` 部分又按"是否有大于 `n+k` 的素数整除 `M(m,k)`"拆分。没有一个假设专门处理边界情形，条件始终是 `m ≥ n + k`。
 - erdosproblemaday 页面声称边界情形"对所有 k ≥ 2 已证"（Sylvester–Schur + Nagura 定理 + 一个手工检查的有限情形），但没有给出证明文本，也不是 Lean。本项目的证明不同：只用 Bertrand 公设和 `lcm(1..N) ≤ 4^N`。
 - 我们的检索不可能穷尽所有来源，所以这里只说"据我们检索未发现"，不声称是第一个。
