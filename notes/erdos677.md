@@ -52,3 +52,18 @@ T4（低优先级）：边界情形 m=n+k。所需 Nagura 定理大概率不在 
   - 合并归约：`counterexample_necessary`。
   - 忠实性：`statementFC_imp_original`（`m ≥ n+k` 版本蕴含 `m > n+k` 版本）。
 - 未形式化：L2 中"c(m) 随 m 周期变化"。可行的证明路线是：对每个素数 p < k，令 e 满足 p^e ≤ k−1 < p^{e+1}；v_p(c(m)) = Σ_i v_p(m+i) − max_i v_p(m+i) 不变，若把每个 v_p 截断到 e（v_p ≥ e+1 的元素至多一个），截断后只依赖 m mod p^e。所以周期整除 lcm(1..k−1)。合并归约用不到，暂缓。
+
+### T2（k=4：已完成，提交于 main）
+- 结论：`lcmInterval_four_classification`：若 n < m 且 M(m,4) = M(n,4)，则 (m,n) = (2,1)。`erdos_677_k_four`：k=4 时猜想（m ≥ n+4 版本）成立。只用标准公理，无 `native_decide`。
+- Mathlib 评估：
+  - Pell：Mathlib 有 `Pell.Solution₁`（x² − dy² = 1）和 `PellMatiyasevic`（d = a² − 1）。这里要的是范数 −2 的方程，自己写下降法更直接：若 V ≥ 2，(U,V) ↦ (2U − 3V, 2V − U) 给出更小的正解。所以**没有用** Mathlib 的 Pell 库。
+  - 二次互反律：Mathlib 的 `jacobiSym.mod_right`（J(a|b) 只依赖 b mod 4|a|）、`ZMod.nonsquare_of_jacobiSym_eq_neg_one`，加上 `norm_num` 的 Jacobi 符号求值扩展，就够用了，不需要手动调用互反律。
+- 实际采用的论证（与页面不同，页面写的是"模 8、模 48、三个素数"，细节无法复核）：
+  1. 2·gcd(n+1,3)·M(n,4) = P(n)，所以重合 ⇒ m ≡ 2 (mod 3)、n ≢ 2 (mod 3)、P(m) = 3P(n)。
+  2. U = m²+5m+5、V = n²+5n+5 满足 U² − 3V² = −2；全部正解为 U_j + V_j√3 = (1+√3)(2+√3)^j。
+  3. 模 3：(U_j, V_j) mod 3 以 6 为周期，U ≡ 1、V ≡ 2 ⇒ j ≡ 2 (mod 6)，j = 2 + 6t。t = 0 ⇒ (m,n) = (2,1)。
+  4. x_r + y_r√3 = (2+√3)^r，x_{2r} = 2x_r² − 1，U_{j+2r} ≡ −U_j、V_{j+2r} ≡ −V_j (mod x_r)。
+     - t 奇：r = 3，x_3 = 26，U_j ≡ −19 (mod 13) ⇒ (2m+5)² ≡ 7 (mod 13)，而 7 不是模 13 的平方剩余。
+     - t = 2^a·s（a ≥ 1，s 奇）：r = 2^a，V_j ≡ −11 (mod x_r) ⇒ (2n+5)² ≡ −39 (mod x_r)；x_{2^a} ≡ 7（a=1）或 97（a≥2）(mod 156)，所以 J(−39 | x_r) = J(−39 | 7 或 97) = −1，矛盾。
+- 注：只用 4V+5 是平方数这一条不够（数值上 j = 0, 2, 3 都成立）；只用 4U+5 也不够（j = 0..3 都成立）。必须结合模 3 条件（排除 j = 3，它对应 P(6) = 3P(4)，但 m = 6 ≢ 2 mod 3），并在两种情形里分别用 U 和 V。
+- 页面论证是否有缺口：页面只给了梗概，无法逐步复核。我们的论证独立且已在 Lean 中完成，不依赖页面。

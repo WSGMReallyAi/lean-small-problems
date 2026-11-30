@@ -29,6 +29,8 @@ public import Mathlib
 * L1 `erdos_677_L1`、L2 `lossFactor_dvd_factorial`、L3 `prod_le_factorial_mul_prod`、
   L4 `lcmInterval_dvd_lcmInterval_diff` 及合并归约 `counterexample_necessary`
   （见 `notes/erdos677.md`）。
+* `lcmInterval_four_classification`、`erdos_677_k_four`：**k = 4 完全解决**。若 `n < m` 且
+  `M(m,4) = M(n,4)`，则 `(m,n) = (2,1)`（区间重叠），因此 k = 4 时猜想成立。
 -/
 
 @[expose] public section
@@ -572,5 +574,340 @@ theorem counterexample_necessary {m n k : ℕ} (hk : 0 < k) (hm : n + k ≤ m)
     lcmInterval m k ∣ lcmInterval (m - n - k) (2 * k - 1) :=
   ⟨fun q hq hpp ↦ erdos_677_L1 hm ⟨q, hq, hpp⟩ h, lossFactor_mul_prod_eq h,
     prod_le_factorial_mul_prod hk h, lcmInterval_dvd_lcmInterval_diff hk hm h⟩
+
+/-! ## k = 4：完整证明（初等，无外部依赖）
+
+思路：
+1. `2·gcd(n+1,3)·M(n,4) = (n+1)(n+2)(n+3)(n+4)`，故 `n < m` 且 `M(m,4) = M(n,4)` 推出
+   `m ≡ 2 (mod 3)`、`n ≢ 2 (mod 3)`、`P(m) = 3P(n)`。
+2. 令 `U = m² + 5m + 5`、`V = n² + 5n + 5`，则 `P(m) = U² − 1`，得 Pell 型方程 `U² − 3V² = −2`。
+   下降法：其全部正解为 `U_j + V_j√3 = (1 + √3)(2 + √3)^j`。
+3. 模 3：`U ≡ 1`、`V ≡ 2`，推出 `j ≡ 2 (mod 6)`，记 `j = 2 + 6t`。`t = 0` 给出 `(m,n) = (2,1)`。
+4. 记 `x_r + y_r√3 = (2 + √3)^r`，有 `U_{j+2r} ≡ −U_j`、`V_{j+2r} ≡ −V_j (mod x_r)`。
+   * `t` 奇：`U_j ≡ −U_2 = −19 (mod x_3 = 26)`，于是 `(2m+5)² = 4U+5 ≡ 7 (mod 13)`，但 7 不是模 13 的平方剩余。
+   * `t = 2^a s`（`a ≥ 1`，`s` 奇）：取 `r = 2^a`，有 `V_j ≡ −V_2 = −11 (mod x_r)`，
+     于是 `(2n+5)² = 4V+5 ≡ −39 (mod x_r)`。而 `x_r ≡ 7` 或 `97 (mod 156)`，
+     所以 Jacobi 符号 `J(−39 | x_r) = −1`，矛盾。
+-/
+
+/-! ### 第一步：`M(n,4)` 的显式公式 -/
+
+lemma lcmI_four (n : ℕ) :
+    lcmI n 4 = Nat.lcm (Nat.lcm (n + 1) (n + 4)) (Nat.lcm (n + 2) (n + 3)) := by
+  simp only [lcmI, Nat.lcm_one_right, Nat.add_zero, show n + 1 + 1 = n + 2 by ring,
+    show n + 2 + 1 = n + 3 by ring, show n + 3 + 1 = n + 4 by ring]
+  ac_rfl
+
+lemma even_mul_add_three (n : ℕ) : 2 ∣ (n + 1) * (n + 4) := by
+  rcases Nat.even_or_odd n with ⟨t, rfl⟩ | ⟨t, rfl⟩
+  · exact Dvd.dvd.mul_left ⟨t + 2, by ring⟩ _
+  · exact Dvd.dvd.mul_right ⟨t + 1, by ring⟩ _
+
+lemma even_mul_succ' (n : ℕ) : 2 ∣ (n + 2) * (n + 3) := by
+  rcases Nat.even_or_odd n with ⟨t, rfl⟩ | ⟨t, rfl⟩
+  · exact Dvd.dvd.mul_right ⟨t + 1, by ring⟩ _
+  · exact Dvd.dvd.mul_left ⟨t + 2, by ring⟩ _
+
+/-- `2 · gcd(n+1, 3) · M(n,4) = (n+1)(n+2)(n+3)(n+4)`。 -/
+lemma two_mul_gcd_mul_lcmI_four (n : ℕ) :
+    2 * Nat.gcd (n + 1) 3 * lcmI n 4 = (n + 1) * (n + 2) * (n + 3) * (n + 4) := by
+  set A := Nat.lcm (n + 1) (n + 4)
+  set B := Nat.lcm (n + 2) (n + 3)
+  set g := Nat.gcd (n + 1) 3
+  have hg : Nat.gcd (n + 1) (n + 4) = g := by
+    rw [show n + 4 = (n + 1) + 3 by ring, Nat.gcd_self_add_right]
+  have hgA : g * A = (n + 1) * (n + 4) := by rw [← hg]; exact Nat.gcd_mul_lcm _ _
+  have hc : Nat.Coprime (n + 2) (n + 3) := by
+    rw [show n + 3 = (n + 2) + 1 by ring]
+    exact Nat.coprime_self_add_right.mpr (Nat.coprime_one_right _)
+  have hB : B = (n + 2) * (n + 3) := hc.lcm_eq_mul
+  have hg3 : g ∣ 3 := Nat.gcd_dvd_right _ _
+  have hg_odd : ¬ 2 ∣ g := fun h ↦ by have := Nat.dvd_trans h hg3; norm_num at this
+  have h2A : 2 ∣ A := by
+    have : 2 ∣ g * A := hgA ▸ even_mul_add_three n
+    exact (Nat.Prime.dvd_mul Nat.prime_two).1 this |>.resolve_left hg_odd
+  have h2B : 2 ∣ B := hB ▸ even_mul_succ' n
+  have hgcd : Nat.gcd A B = 2 := by
+    apply Nat.dvd_antisymm _ (Nat.dvd_gcd h2A h2B)
+    have h1 : Nat.gcd A B ∣ Nat.gcd (g * A) B :=
+      Nat.gcd_dvd_gcd_of_dvd_left _ (Dvd.intro_left g rfl)
+    have h2 : Nat.gcd (g * A) B = Nat.gcd ((n + 1) * (n + 4)) 2 := by
+      rw [hgA, hB, show (n + 2) * (n + 3) = (n + 1) * (n + 4) + 2 by ring,
+        Nat.gcd_self_add_right]
+    rw [h2] at h1
+    exact h1.trans (Nat.gcd_dvd_right _ _)
+  have hL : 2 * Nat.lcm A B = A * B := by rw [← hgcd]; exact Nat.gcd_mul_lcm _ _
+  rw [lcmI_four, mul_comm 2 g, mul_assoc, hL, ← mul_assoc, hgA, hB]
+  ring
+
+lemma gcd_succ_three (n : ℕ) : Nat.gcd (n + 1) 3 = if n % 3 = 2 then 3 else 1 := by
+  rw [Nat.gcd_comm, Nat.gcd_rec]
+  have h := Nat.mod_lt n (show 0 < 3 by norm_num)
+  split_ifs with hn
+  · rw [show (n + 1) % 3 = 0 by lia]; rfl
+  · rcases (show n % 3 = 0 ∨ n % 3 = 1 by lia) with h0 | h1
+    · rw [show (n + 1) % 3 = 1 by lia]; rfl
+    · rw [show (n + 1) % 3 = 2 by lia]; rfl
+
+/-- 若 `n < m` 且 `M(m,4) = M(n,4)`，则 `m ≡ 2 (mod 3)`、`n ≢ 2 (mod 3)` 且 `P(m) = 3P(n)`。 -/
+lemma four_eq_aux {m n : ℕ} (hnm : n < m) (h : lcmI m 4 = lcmI n 4) :
+    m % 3 = 2 ∧ n % 3 ≠ 2 ∧
+      (m + 1) * (m + 2) * (m + 3) * (m + 4) = 3 * ((n + 1) * (n + 2) * (n + 3) * (n + 4)) := by
+  have hm := two_mul_gcd_mul_lcmI_four m
+  have hn := two_mul_gcd_mul_lcmI_four n
+  have hlt : (n + 1) * (n + 2) * (n + 3) * (n + 4) < (m + 1) * (m + 2) * (m + 3) * (m + 4) :=
+    Nat.mul_lt_mul'' (Nat.mul_lt_mul'' (Nat.mul_lt_mul'' (by lia) (by lia)) (by lia)) (by lia)
+  rw [gcd_succ_three, h] at hm
+  rw [gcd_succ_three] at hn
+  split_ifs at hm hn with h1 h2 h2
+  · lia
+  · exact ⟨h1, h2, by lia⟩
+  · lia
+  · lia
+
+/-! ### 第二步：Pell 型方程 `U² − 3V² = −2` 的全部正解 -/
+
+/-- 乘以 `2 + √3`：`(a + b√3)(2 + √3) = (2a + 3b) + (a + 2b)√3`。 -/
+def mulE (p : ℤ × ℤ) : ℤ × ℤ := (2 * p.1 + 3 * p.2, p.1 + 2 * p.2)
+
+/-- `uv j = (U_j, V_j)`，其中 `U_j + V_j √3 = (1 + √3)(2 + √3)^j`。 -/
+def uv (j : ℕ) : ℤ × ℤ := mulE^[j] (1, 1)
+
+/-- `xy r = (x_r, y_r)`，其中 `x_r + y_r √3 = (2 + √3)^r`。 -/
+def xy (r : ℕ) : ℤ × ℤ := mulE^[r] (1, 0)
+
+lemma uv_succ (j : ℕ) : uv (j + 1) = mulE (uv j) := by
+  rw [uv, Function.iterate_succ_apply', ← uv]
+
+lemma xy_succ (r : ℕ) : xy (r + 1) = mulE (xy r) := by
+  rw [xy, Function.iterate_succ_apply', ← xy]
+
+lemma mulE_iterate (r : ℕ) (p : ℤ × ℤ) :
+    mulE^[r] p = ((xy r).1 * p.1 + 3 * (xy r).2 * p.2, (xy r).2 * p.1 + (xy r).1 * p.2) := by
+  induction r with
+  | zero => simp [xy]
+  | succ r ih =>
+    rw [Function.iterate_succ_apply', ih, xy_succ]
+    simp only [mulE, Prod.mk.injEq]
+    constructor <;> ring
+
+lemma uv_add (j r : ℕ) : uv (j + r) =
+    ((xy r).1 * (uv j).1 + 3 * (xy r).2 * (uv j).2, (xy r).2 * (uv j).1 + (xy r).1 * (uv j).2) := by
+  rw [uv, add_comm, Function.iterate_add_apply, ← uv]
+  exact mulE_iterate r _
+
+lemma xy_pell (r : ℕ) : (xy r).1 ^ 2 - 3 * (xy r).2 ^ 2 = 1 := by
+  induction r with
+  | zero => simp [xy]
+  | succ r ih => rw [xy_succ]; simp only [mulE]; linear_combination ih
+
+lemma xy_pos (r : ℕ) : 0 < (xy r).1 ∧ 0 ≤ (xy r).2 := by
+  induction r with
+  | zero => simp [xy]
+  | succ r ih => rw [xy_succ]; simp only [mulE]; constructor <;> lia
+
+lemma xy_double (r : ℕ) :
+    xy (2 * r) = (2 * (xy r).1 ^ 2 - 1, 2 * (xy r).1 * (xy r).2) := by
+  rw [two_mul, xy, Function.iterate_add_apply, ← xy, mulE_iterate]
+  simp only [Prod.mk.injEq]
+  constructor
+  · linear_combination (-1 : ℤ) * xy_pell r
+  · ring
+
+/-- `U_{j+2r} ≡ −U_j`、`V_{j+2r} ≡ −V_j (mod x_r)`。 -/
+lemma uv_add_two_mul (j r : ℕ) :
+    (uv (j + 2 * r)).1 ≡ -(uv j).1 [ZMOD (xy r).1] ∧
+      (uv (j + 2 * r)).2 ≡ -(uv j).2 [ZMOD (xy r).1] := by
+  rw [uv_add, xy_double]
+  simp only
+  constructor
+  · refine (Int.modEq_iff_dvd.mpr ⟨-(2 * (xy r).1 * (uv j).1 + 6 * (xy r).2 * (uv j).2), ?_⟩)
+    ring
+  · refine (Int.modEq_iff_dvd.mpr ⟨-(2 * (xy r).2 * (uv j).1 + 2 * (xy r).1 * (uv j).2), ?_⟩)
+    ring
+
+/-- `U_{j+2rk} ≡ (−1)^k U_j`、`V_{j+2rk} ≡ (−1)^k V_j (mod x_r)`。 -/
+lemma uv_add_two_mul_mul (j r k : ℕ) :
+    (uv (j + 2 * r * k)).1 ≡ (-1) ^ k * (uv j).1 [ZMOD (xy r).1] ∧
+      (uv (j + 2 * r * k)).2 ≡ (-1) ^ k * (uv j).2 [ZMOD (xy r).1] := by
+  induction k with
+  | zero => simp [Int.ModEq.refl]
+  | succ k ih =>
+    have e : j + 2 * r * (k + 1) = (j + 2 * r * k) + 2 * r := by ring
+    obtain ⟨h1, h2⟩ := uv_add_two_mul (j + 2 * r * k) r
+    rw [e]
+    constructor
+    · refine h1.trans ?_
+      rw [pow_succ, mul_neg_one, neg_mul]
+      exact ih.1.neg
+    · refine h2.trans ?_
+      rw [pow_succ, mul_neg_one, neg_mul]
+      exact ih.2.neg
+
+/-- **下降法。** `U² − 3V² = −2` 的全部正整数解恰为 `(U_j, V_j)`。 -/
+theorem pell_descent : ∀ (N : ℕ) (u v : ℤ), v.toNat = N → 0 < u → 0 < v →
+    u ^ 2 - 3 * v ^ 2 = -2 → ∃ j, uv j = (u, v) := by
+  intro N
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+  intro u v hN hu hv h
+  rcases eq_or_lt_of_le (show 1 ≤ v by lia) with hv1 | hv1
+  · subst hv1
+    have hu1 : u = 1 := by nlinarith
+    exact ⟨0, by simp [uv, hu1]⟩
+  · have h1 : u < 2 * v := by nlinarith
+    have h2 : v < u := by nlinarith
+    have h3 : 3 * v < 2 * u := by nlinarith
+    obtain ⟨j, hj⟩ := ih (2 * v - u).toNat (by lia) (2 * u - 3 * v) (2 * v - u) rfl
+      (by lia) (by lia) (by linear_combination h)
+    refine ⟨j + 1, ?_⟩
+    rw [uv_succ, hj]
+    simp only [mulE, Prod.mk.injEq]
+    constructor <;> ring
+
+/-! ### 第三步：模 3 限制下标 `j ≡ 2 (mod 6)` -/
+
+lemma xy_six : xy 6 = (1351, 780) := by decide
+
+lemma uv_add_six_mod3 (j : ℕ) :
+    ((uv (j + 6)).1 : ZMod 3) = (uv j).1 ∧ ((uv (j + 6)).2 : ZMod 3) = (uv j).2 := by
+  rw [uv_add, xy_six]
+  simp only
+  constructor
+  · rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
+    exact ⟨-(450 * (uv j).1 + 780 * (uv j).2), by push_cast; ring⟩
+  · rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
+    exact ⟨-(260 * (uv j).1 + 450 * (uv j).2), by push_cast; ring⟩
+
+lemma uv_mod3_periodic (s q : ℕ) :
+    ((uv (s + 6 * q)).1 : ZMod 3) = (uv s).1 ∧ ((uv (s + 6 * q)).2 : ZMod 3) = (uv s).2 := by
+  induction q with
+  | zero => simp
+  | succ q ih =>
+    rw [show s + 6 * (q + 1) = (s + 6 * q) + 6 by ring]
+    obtain ⟨h1, h2⟩ := uv_add_six_mod3 (s + 6 * q)
+    exact ⟨h1.trans ih.1, h2.trans ih.2⟩
+
+lemma index_mod_six {j : ℕ} (hU : ((uv j).1 : ZMod 3) = 1) (hV : ((uv j).2 : ZMod 3) = 2) :
+    j % 6 = 2 := by
+  have hj : j = j % 6 + 6 * (j / 6) := (Nat.mod_add_div j 6).symm
+  rw [hj] at hU hV
+  rw [(uv_mod3_periodic _ _).1] at hU
+  rw [(uv_mod3_periodic _ _).2] at hV
+  have hs : j % 6 < 6 := Nat.mod_lt _ (by norm_num)
+  generalize j % 6 = s at hU hV hs ⊢
+  interval_cases s <;> revert hU hV <;> decide
+
+/-! ### 第四步：排除 `j = 2 + 6t`，`t ≥ 1` -/
+
+lemma uv_two : uv 2 = (19, 11) := by decide
+lemma xy_three : xy 3 = (26, 15) := by decide
+lemma xy_two : xy 2 = (7, 4) := by decide
+
+/-- `x_{2^a} mod 156`：`a = 1` 时为 7，`a ≥ 2` 时为 97。 -/
+lemma xy_two_pow_mod (a : ℕ) (ha : 1 ≤ a) :
+    (xy (2 ^ a)).1 % 156 = 7 ∨ (xy (2 ^ a)).1 % 156 = 97 := by
+  induction a, ha using Nat.le_induction with
+  | base => left; rw [pow_one, xy_two]; rfl
+  | succ a ha ih =>
+    right
+    rw [pow_succ, mul_comm, xy_double]
+    simp only
+    rcases ih with h | h
+    · have : (2 * (xy (2 ^ a)).1 ^ 2 - 1) % 156 = (2 * ((xy (2 ^ a)).1 % 156) ^ 2 - 1) % 156 := by
+        simp [Int.sub_emod, Int.mul_emod, pow_two]
+      rw [this, h]; rfl
+    · have : (2 * (xy (2 ^ a)).1 ^ 2 - 1) % 156 = (2 * ((xy (2 ^ a)).1 % 156) ^ 2 - 1) % 156 := by
+        simp [Int.sub_emod, Int.mul_emod, pow_two]
+      rw [this, h]; rfl
+
+lemma not_sq_seven_mod_13 : ∀ z : ZMod 13, z ^ 2 ≠ 7 := by decide
+
+/-! ### 第五步：汇总 -/
+
+lemma natCast_zmod3 {m r : ℕ} (h : m % 3 = r) : (m : ZMod 3) = r := by
+  rw [← ZMod.natCast_mod, h]
+
+/-- **k = 4 的完全分类。** 若 `n < m` 且 `M(m,4) = M(n,4)`，则 `(m, n) = (2, 1)`，
+即 `lcm(3,4,5,6) = lcm(2,3,4,5) = 60`（两个区间重叠）。 -/
+theorem lcmInterval_four_classification {m n : ℕ} (hnm : n < m)
+    (h : lcmInterval m 4 = lcmInterval n 4) : m = 2 ∧ n = 1 := by
+  rw [lcmInterval_eq_lcmI, lcmInterval_eq_lcmI] at h
+  obtain ⟨hm3, hn3, hP⟩ := four_eq_aux hnm h
+  have hP' : ((m : ℤ) + 1) * (m + 2) * (m + 3) * (m + 4) =
+      3 * (((n : ℤ) + 1) * (n + 2) * (n + 3) * (n + 4)) := by exact_mod_cast hP
+  set u : ℤ := (m : ℤ) ^ 2 + 5 * m + 5 with hu
+  set v : ℤ := (n : ℤ) ^ 2 + 5 * n + 5 with hv
+  have hpell : u ^ 2 - 3 * v ^ 2 = -2 := by rw [hu, hv]; linear_combination hP'
+  obtain ⟨j, hj⟩ := pell_descent v.toNat u v rfl (by positivity) (by positivity) hpell
+  have hUj : (uv j).1 = u := by rw [hj]
+  have hVj : (uv j).2 = v := by rw [hj]
+  -- 模 3：j ≡ 2 (mod 6)
+  have hU3 : ((uv j).1 : ZMod 3) = 1 := by
+    rw [hUj, hu]; push_cast; rw [natCast_zmod3 hm3]; decide
+  have hV3 : ((uv j).2 : ZMod 3) = 2 := by
+    rw [hVj, hv]; push_cast
+    rcases (show n % 3 = 0 ∨ n % 3 = 1 by lia) with h0 | h1
+    · rw [natCast_zmod3 h0]; decide
+    · rw [natCast_zmod3 h1]; decide
+  have hj6 := index_mod_six hU3 hV3
+  have hjt : j = 2 + 6 * (j / 6) := by lia
+  set t := j / 6
+  -- 4U + 5 与 4V + 5 都是平方数
+  have hsqU : 4 * (uv j).1 + 5 = (2 * (m : ℤ) + 5) ^ 2 := by rw [hUj, hu]; ring
+  have hsqV : 4 * (uv j).2 + 5 = (2 * (n : ℤ) + 5) ^ 2 := by rw [hVj, hv]; ring
+  rcases Nat.eq_zero_or_pos t with ht0 | ht0
+  · -- j = 2：唯一解
+    rw [ht0, mul_zero, add_zero] at hjt
+    rw [hjt, uv_two] at hUj hVj
+    have em : ((m : ℤ) - 2) * ((m : ℤ) + 7) = 0 := by simp only at hUj; linear_combination -hUj
+    have en : ((n : ℤ) - 1) * ((n : ℤ) + 6) = 0 := by simp only at hVj; linear_combination -hVj
+    rcases mul_eq_zero.1 em with em | em <;> rcases mul_eq_zero.1 en with en | en <;> lia
+  · exfalso
+    obtain ⟨a, s, hs, hts⟩ := Nat.exists_eq_two_pow_mul_odd ht0.ne'
+    rcases Nat.eq_zero_or_pos a with ha | ha
+    · -- t 为奇数：模 13 排除
+      rw [ha, pow_zero, one_mul] at hts
+      have hto : Odd t := by rw [hts]; exact hs
+      have hc := (uv_add_two_mul_mul 2 3 t).1
+      rw [show 2 + 2 * 3 * t = j by lia, uv_two, xy_three, hto.neg_one_pow] at hc
+      have h13 : (uv j).1 ≡ -19 [ZMOD 13] :=
+        Int.ModEq.of_dvd (show (13 : ℤ) ∣ 26 by norm_num) (by simpa using hc)
+      have hz : ((2 * (m : ℤ) + 5 : ℤ) : ZMod 13) ^ 2 = 7 := by
+        rw [← Int.cast_pow, ← hsqU]
+        push_cast
+        rw [(ZMod.intCast_eq_intCast_iff _ _ 13).2 h13]
+        decide
+      exact not_sq_seven_mod_13 _ hz
+    · -- t 为偶数：Jacobi 符号排除
+      set r := 2 ^ a
+      have hc := (uv_add_two_mul_mul 2 r (3 * s)).2
+      have hodd : Odd (3 * s) := Odd.mul (by decide) hs
+      rw [show 2 + 2 * r * (3 * s) = j by rw [hjt, hts]; ring, uv_two, hodd.neg_one_pow] at hc
+      simp only at hc
+      obtain ⟨hxpos, -⟩ := xy_pos r
+      set X := ((xy r).1).toNat
+      have hX : (X : ℤ) = (xy r).1 := Int.toNat_of_nonneg hxpos.le
+      have hX156 : X % 156 = 7 ∨ X % 156 = 97 := by
+        rcases xy_two_pow_mod a ha with h' | h' <;> rw [← hX] at h' <;> lia
+      have hXodd : Odd X := Nat.odd_iff.2 (by lia)
+      have hJ : jacobiSym (-39) X = -1 := by
+        rw [jacobiSym.mod_right _ hXodd]
+        norm_num
+        rcases hX156 with h' | h' <;> rw [h'] <;> norm_num
+      rw [← hX] at hc
+      apply ZMod.nonsquare_of_jacobiSym_eq_neg_one hJ
+      refine ⟨((2 * (n : ℤ) + 5 : ℤ) : ZMod X), ?_⟩
+      have e : ((-39 : ℤ) : ZMod X) = ((4 * (uv j).2 + 5 : ℤ) : ZMod X) := by
+        push_cast
+        rw [(ZMod.intCast_eq_intCast_iff _ _ X).2 hc]
+        push_cast; ring
+      rw [e, hsqV]; push_cast; ring
+
+/-- **k = 4 时 Erdős 677 成立**（formal-conjectures 的 `m ≥ n + k` 版本）。 -/
+theorem erdos_677_k_four : ∀ m n : ℕ, m ≥ n + 4 → lcmInterval m 4 ≠ lcmInterval n 4 := by
+  intro m n hm h
+  have := lcmInterval_four_classification (by lia) h
+  lia
 
 end Erdos677

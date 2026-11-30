@@ -50,8 +50,15 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | `k ≤ 40`、`n ≤ 1000`（利用 L3 上界穷举 `m`）无反例 | 外部计算 | `scripts/erdos677/bounded_search.py` |
 | `X³ − X = 2(Y³ − Y)` 在 `Y ≤ 10⁸` 内只有 `(5,4)` | 外部计算 | `scripts/erdos677/k3_search.c` |
 | k = 3 经 Thue 方程 `p³ − 2q³ ∈ {−1,−2,−3,−6}` 解决 | 外部计算（PARI `thue`） | [laaielichter/erdos-677](https://github.com/laaielichter/erdos-677) |
-| k = 4：唯一重合 `(1,2)`（区间重叠），Pell 方程 + 同余覆盖 | 仅为页面声称 | [erdosproblemaday](https://erdosproblemaday.com/day/677-lcm-bridge)；页面提到 Ponnudurai 1975 作交叉验证 |
+| **k = 4 完全解决**：若 `n < m` 且 `M(m,4) = M(n,4)`，则 `(m,n) = (2,1)`（区间重叠）；因此 k = 4 时猜想成立 | Lean | `lcmInterval_four_classification`, `erdos_677_k_four` |
+| k = 4 的页面论证（Pell 方程 + 模 8、模 48 同余覆盖 + 二次互反律） | 仅为页面声称（本项目改用自己的初等论证，见下） | [erdosproblemaday](https://erdosproblemaday.com/day/677-lcm-bridge)；页面提到 Ponnudurai 1975 作交叉验证 |
 | k = 5 归约到 7 条亏格 6 曲线；k = 6 不相交情形归约到 4 条椭圆曲线 | 仅为页面声称 | 同上 |
 | 边界 `m = n+k` 对所有 k 不可能（Sylvester–Schur + Nagura） | 仅为页面声称 | 同上 |
+
+k = 4 证明梗概（细节见 Lean 文件注释）：
+1. `2·gcd(n+1,3)·M(n,4) = P(n)`，故重合时 `P(m) = 3P(n)`。
+2. 令 `U = m²+5m+5`、`V = n²+5n+5`，得到 `U² − 3V² = −2`。用下降法证明它的全部正解为 `(1+√3)(2+√3)^j`。
+3. 模 3 得到 `j ≡ 2 (mod 6)`。
+4. 剩下的 `j` 用 Lucas 序列同余 `U_{j+2r} ≡ −U_j (mod x_r)` 排除：`j = 2 + 6t` 中 `t` 为奇数时，7 不是模 13 的平方剩余；`t` 为偶数时，Jacobi 符号 `J(−39 | x_{2^a}) = −1`（Mathlib `jacobiSym` + `norm_num`）。
 
 有限验证的做法：由 L3，对固定的 `(k,n)` 只有有限多个 `m` 需要检查。检查函数 `checkFrom`/`checkRange` 的正确性在 Lean 中证明（`checkFrom_sound`, `erdos_677_of_checkRange`）。
