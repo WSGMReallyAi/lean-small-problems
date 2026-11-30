@@ -5,7 +5,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 | 题目 | 文件 | 来源 | 形式化陈述出处 | 验证状态 | 使用模型 | 人工核对 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Erdős #677：`lcm(m+1..m+k) ≠ lcm(n+1..n+k)`（`m ≥ n+k`） | [`LeanSmallProblems/Erdos677.lean`](LeanSmallProblems/Erdos677.lean) | [erdosproblems.com/677](https://www.erdosproblems.com/677)（Erdős 1979） | 取自 [formal-conjectures `ErdosProblems/677.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean)（`lcmInterval` 定义与 `erdos_677` 陈述逐字照搬） | 主猜想：仅陈述（含 `sorry`，开放问题）；部分结果：已证明（见下文） | Claude Opus 5.5 | 未核对 |
+| Erdős #677：`lcm(m+1..m+k) ≠ lcm(n+1..n+k)`（`m ≥ n+k`） | [`LeanSmallProblems/Erdos677.lean`](LeanSmallProblems/Erdos677.lean) | [erdosproblems.com/677](https://www.erdosproblems.com/677)（Erdős 1979） | 取自 [formal-conjectures `ErdosProblems/677.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean)（`lcmInterval` 定义与 `erdos_677` 陈述逐字照搬） | 主猜想：仅陈述（含 `sorry`，开放问题）；已证明 k ≤ 2、k = 4、边界情形 `m = n+k`（所有 k）、两种表述等价等部分结果（见下文） | Claude Opus 5.5 | 未核对 |
 
 ## Erdős #677 详细说明
 
@@ -13,17 +13,20 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ### 陈述的忠实性
 
-- Erdős 1979 的原始表述是 `m > n + k`。formal-conjectures（也就是本项目的 `erdos_677`）用的是 `m ≥ n + k`，多了边界情形 `m = n + k`，因此**更强**。
-- `statementFC_imp_original` 在 Lean 中证明了：`m ≥ n + k` 版本蕴含 `m > n + k` 版本。
-- `lcmInterval` 的定义与 formal-conjectures 逐字相同。
+- `lcmInterval` 的定义和 `erdos_677` 的陈述与 formal-conjectures 逐字相同，条件是 `m ≥ n + k`。
+- 原题措辞的出处有出入，我们无法访问原文核实：
+  - formal-conjectures 的 docstring（引自 erdosproblems.com）写作 `m ≥ n + k`；
+  - [erdosproblemaday](https://erdosproblemaday.com/day/677-lcm-bridge) 称 Erdős 1979 年原文用的是严格不等式 `m > n + k`。
+- **两种写法已在 Lean 中证明等价**（`statementOriginal_iff_statementFC`）：`≥` 版本平凡地蕴含 `>` 版本；反过来只需补上边界情形 `m = n + k`，而它已由 `erdos_677_boundary` 对所有 `k ≥ 1`、所有 `n` 证明。所以措辞上的出入不影响题意。
 
 ### 可信度标注
 
 - **Lean**：完整的 Lean 证明，`#print axioms` 只有 `propext`、`Classical.choice`、`Quot.sound`。
 - **Lean + 内核计算**：同上，其中有限计算用 `decide +kernel` 由 Lean 内核检查，不引入额外公理。
 - **native_decide**：本项目**未使用**。
-- **文献（未形式化）**：已发表或预印本的结果，没有在 Lean 中证明。
-- **外部计算**：Python/C/PARI 等程序的结果，没有在 Lean 中验证。
+- **文献（未形式化）**：已发表或预印本的结果，本项目没有在 Lean 中证明。
+- **他人 Lean（未复核）**：别的项目中的 Lean 证明，我们读过源码，但没有在本地编译验证。
+- **外部计算**：Python/C/PARI/Sage 等程序的结果，没有在 Lean 中验证。
 - **仅为页面声称**：只在 erdosproblemaday.com 页面上出现，本项目没有核实。
 
 ### 结论一览
@@ -32,10 +35,13 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | --- | --- | --- |
 | 部分分式恒等式 `∑ (-1)^i C(k,i)/(x+i) = k!/(x⋯(x+k))` | Lean | `alternating_sum_choose_div` |
 | `P(n) ∣ (k−1)!·M(n,k)` | Lean | `prod_dvd_factorial_mul_lcmInterval'` |
-| `m ≥ n+k` 版本蕴含 Erdős 原始 `m > n+k` 版本 | Lean | `statementFC_imp_original` |
+| **边界情形 `m = n+k`：对所有 `k ≥ 1`、所有 `n`，`M(n+k,k) ≠ M(n,k)`** | Lean | `erdos_677_boundary` |
+| **`m ≥ n+k` 版本 ⟺ `m > n+k` 版本** | Lean | `statementOriginal_iff_statementFC`（另有 `statementFC_imp_original`） |
+| `lcm(1..N) ∣ lcm(1..⌈N/2⌉)·C(N,⌊N/2⌋)`（Kummer），从而 `lcm(1..N) ≤ 4^N` | Lean | `lcmUpto_dvd_lcmUpto_half_mul_choose`, `lcmUpto_le_four_pow` |
 | k = 1 猜想成立 | Lean | `erdos_677_k_one` |
 | k = 2：`M(n,2) = (n+1)(n+2)` 严格递增，完全无重合 | Lean | `lcmInterval_two`, `lcmInterval_two_strictMono`, `erdos_677_k_two` |
 | L1：`[m+1,m+k]` 含素数幂且 `m ≥ n+k` ⇒ `M(m,k) ≠ M(n,k)` | Lean | `erdos_677_L1`, `lcmInterval_ne_of_isPrimePow` |
+| L1 对偶：素数幂 `q ∈ [n+1,n+k]`、`m ≥ n+k`、`m+k < 2q` ⇒ `M(m,k) ≠ M(n,k)` | Lean | `lcmInterval_ne_of_isPrimePow_left` |
 | L2：`c(m) = P(m)/M(m,k)` 是整数，`c(m) ∣ (k−1)!`，素因子都 `< k` | Lean | `lcmInterval_mul_lossFactor`, `lossFactor_dvd_factorial`, `prime_lt_of_dvd_lossFactor` |
 | L2：`c(m)` 随 `m` 周期变化 | 外部计算（数值核对 k ≤ 8, m < 3000），未形式化 | 笔记 |
 | L3：相等 ⇒ `c(n)P(m) = c(m)P(n)`，`P(m) ≤ (k−1)!·P(n)`，`(m+1)^k ≤ (k−1)!·(n+k)^k` | Lean | `lossFactor_mul_prod_eq`, `prod_le_factorial_mul_prod`, `pow_le_of_lcmInterval_eq` |
@@ -45,42 +51,60 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | 判据：`(k−1)!·M(n,k) < P(n+k)` ⇒ 对该 `(n,k)` 猜想成立 | Lean | `lcmInterval_ne_of_lt` |
 | k = 3 ⟺ `(m+1)(m+2)(m+3) = 2(n+1)(n+2)(n+3)`（`m ≥ n+3`，`m` 奇，`n` 偶）无解 | Lean | `erdos_677_k_three_iff` |
 | k = 3：假设 Chan Theorem 1 成立，则猜想成立 | Lean（条件定理） | `erdos_677_k_three_of_chan` |
-| Chan Theorem 1：`b(b+1)(b+2) = 2a(a+1)(a+2)` 只有 `(a,b) = (3,4)` | 文献（未形式化） | T. H. Chan, [arXiv:2408.01306](https://arxiv.org/abs/2408.01306)，Period. Math. Hungar. 2025 |
+| Chan Theorem 1：`b(b+1)(b+2) = 2a(a+1)(a+2)` 只有 `(a,b) = (3,4)` | 文献（本项目未形式化） | T. H. Chan, [arXiv:2408.01306](https://arxiv.org/abs/2408.01306)，Period. Math. Hungar. 2025 |
+| k = 3 无条件成立 | 他人 Lean（未复核） | open-math-agents `proofs/Erdos677.erdos_677.R1.H2.lean`（857 行，移植自 Cameron-Lyons/formal-math-lab）；另一条路线 `R2.H1.R1` 归约到 Thue 方程 `u³+1 = 2v³`、`u³+3 = 2v³`，两者也有 Lean 证明 |
+| **k = 4 完全解决**：若 `n < m` 且 `M(m,4) = M(n,4)`，则 `(m,n) = (2,1)`（区间重叠）；因此 k = 4 时猜想成立 | Lean | `lcmInterval_four_classification`, `erdos_677_k_four` |
 | `1 ≤ k ≤ 30`、`n ≤ 100`、所有 `m ≥ n+k`：猜想成立 | Lean + 内核计算 | `erdos_677_k_le_30_n_le_100` |
 | `k ≤ 40`、`n ≤ 1000`（利用 L3 上界穷举 `m`）无反例 | 外部计算 | `scripts/erdos677/bounded_search.py` |
 | `X³ − X = 2(Y³ − Y)` 在 `Y ≤ 10⁸` 内只有 `(5,4)` | 外部计算 | `scripts/erdos677/k3_search.c` |
 | k = 3 经 Thue 方程 `p³ − 2q³ ∈ {−1,−2,−3,−6}` 解决 | 外部计算（PARI `thue`） | [laaielichter/erdos-677](https://github.com/laaielichter/erdos-677) |
-| **k = 4 完全解决**：若 `n < m` 且 `M(m,4) = M(n,4)`，则 `(m,n) = (2,1)`（区间重叠）；因此 k = 4 时猜想成立 | Lean | `lcmInterval_four_classification`, `erdos_677_k_four` |
 | k = 4 的页面论证（Pell 方程 + 模 8、模 48 同余覆盖 + 二次互反律） | 仅为页面声称（本项目改用自己的初等论证，见下） | [erdosproblemaday](https://erdosproblemaday.com/day/677-lcm-bridge)；页面提到 Ponnudurai 1975 作交叉验证 |
 | k = 5 归约到 7 条亏格 6 曲线 | 仅为页面声称 | 同上 |
 | k = 6：c(x) ∈ {12,24,60,120}，重合 ⇔ `b·F(S) = a·F(T)`（a/b ∈ {2, 5/2, 5, 10}，`F(s)=(s+6)(s+10)(s+12)`）；四条曲线均为秩 3 的椭圆曲线 | 外部计算（数值核对 + Sage/mwrank） | `scripts/erdos677/k6_curves_sage.py`，笔记 T3 |
 | k = 6：`n ≤ 10⁶` 内只有重叠的重合 (n,m) = (3,4), (5,6), (13,15) | 外部计算 | `scripts/erdos677/k6_search.py` |
-| L1 对偶：素数幂 `q ∈ [n+1,n+k]`、`m ≥ n+k`、`m+k < 2q` ⇒ `M(m,k) ≠ M(n,k)` | Lean | `lcmInterval_ne_of_isPrimePow_left` |
-| 边界 `m = n+k`，`n < 2k`：`M(n+k,k) ≠ M(n,k)`（Bertrand 公设） | Lean | `erdos_677_boundary_of_lt` |
-| L4 用于边界：`M(n+k,k) = M(n,k)` ⇒ `[n+1,n+2k]` 每个元素整除 `lcm(1..2k−1)`，且 `2k·C(n+2k,2k) ≤ lcm(1..2k−1)` | Lean | `boundary_dvd_lcm`, `boundary_prod_le`, `erdos_677_boundary_of_prime` |
-| 判据：若 `(2k−1)!·lcm(1..2k−1) < (2k+1)⋯(4k)`，则边界情形对**所有** `n` 成立 | Lean | `erdos_677_boundary_of_cond` |
-| **边界 `m = n+k`：对所有 `1 ≤ k ≤ 500` 和所有 `n` 成立** | Lean + 内核计算 | `erdos_677_boundary_k_le_500` |
-| 边界 `m = n+k`，`k ≥ 501`、`n ≥ 3k`：成立（大小估计；`lcm(1..N) ≤ N^⌊√N⌋·4^N`） | Lean | `erdos_677_boundary_large`, `lcmUpto_le` |
-| **边界 `m = n+k` 对所有 k、n 成立**，条件是 `ShortIntervalPrime`（`m ≥ 501` 时 `(2m,3m]` 中有素数） | Lean（条件定理） | `erdos_677_boundary_of_shortIntervalPrime` |
-| `ShortIntervalPrime`（El Bachraoui 2006：`m ≥ 1` 时 `(2m,3m]` 中有素数） | 文献（未形式化） | M. El Bachraoui, Int. J. Contemp. Math. Sci. 1 (2006) 617–621；另见 Loo, [arXiv:1110.2377](https://arxiv.org/abs/1110.2377) |
-| 边界 `m = n+k` 对所有 k、n 不可能（Sylvester–Schur + Nagura） | 仅为页面声称（Mathlib 中没有这两个定理） | 同上 |
 
-k = 4 证明梗概（细节见 Lean 文件注释）：
+#### 边界情形的证明梗概（`erdos_677_boundary`）
+
+1. `n < 2k`：由 Bertrand 公设，`((n+2k)/2, n+2k]` 中有素数 `p`，且 `p > n`。
+   - 若 `p` 落在右区间 `(n+k, n+2k]`，用 L1；
+   - 若落在左区间，则 `2p > n+2k`，用 L1 的对偶。
+2. `n ≥ 2k`：L4 取 `d = k`，得 `[n+1, n+2k]` 的每个元素都整除 `lcm(1..2k−1)`。再对长度 `2k` 的区间用 `P ∣ (2k−1)!·lcm`，得到 `2k·C(n+2k, 2k) ≤ lcm(1..2k−1) ≤ 4^{2k−1}`。但 `(4k+1)·C(4k,2k) ≥ 16^k`，矛盾。
+3. `lcm(1..N) ≤ 4^N` 的证明：
+   - 对每个素数 `p`，若 `⌈N/2⌉ < p^e ≤ N`，则 `⌊N/2⌋ + ⌈N/2⌉` 在 `p` 进制第 `e` 位有进位，由 Kummer 定理（Mathlib `Nat.factorization_choose`）得 `p ∣ C(N,⌊N/2⌋)`，且两边 `p` 的指数最多差 1。
+   - 再配合 `C(N,⌊N/2⌋) ≤ 4^{⌊N/2⌋}`，对 `N` 强归纳即得。
+
+#### k = 4 证明梗概（细节见 Lean 文件注释）
+
 1. `2·gcd(n+1,3)·M(n,4) = P(n)`，故重合时 `P(m) = 3P(n)`。
 2. 令 `U = m²+5m+5`、`V = n²+5n+5`，得到 `U² − 3V² = −2`。用下降法证明它的全部正解为 `(1+√3)(2+√3)^j`。
 3. 模 3 得到 `j ≡ 2 (mod 6)`。
-4. 剩下的 `j` 用 Lucas 序列同余 `U_{j+2r} ≡ −U_j (mod x_r)` 排除：`j = 2 + 6t` 中 `t` 为奇数时，7 不是模 13 的平方剩余；`t` 为偶数时，Jacobi 符号 `J(−39 | x_{2^a}) = −1`（Mathlib `jacobiSym` + `norm_num`）。
-
-#### 关于 k = 4 的先例（检索结果）
-
-据我们检索（截至 2026-11-30），k = 4 **已有更早的 Lean 形式化**，所以本项目的证明**不是**第一个。检索范围：google-deepmind/formal-conjectures 的 main 分支和 PR #8441、GitHub（经网页搜索）、conjectures.io、erdosproblemaday.com，以及 Lean Zulip（经网页搜索，没有找到相关讨论）。
-
-- 先例是 [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) 的归约 `reductions/Erdos677.erdos_677.R2.lean`（[PR #36580](https://github.com/lefttosolve2/open-math-agents/pull/36580)，2026-11-28，署名 @phase-shift-lab）。
-  - 其中的引理 `k4` 与本项目 `erdos_677_k_four` 陈述相同。按其自述只依赖标准公理；文件中没有出现 `sorry`、`axiom`、`native_decide`。
-  - 方法与本项目相近：Pell 轨道、模 3、模 13 / 模 7、Jacobi 符号 `J(−39 | ·)`。
-  - 我们**没有**在本地编译验证该文件。
-- 本项目的证明是在看到该先例之前独立写出的。
-- [hyun-J-O/erdos-problems](https://github.com/hyun-J-O/erdos-problems) 用 Sage 给出了 k = 4 的计算机辅助证明（非 Lean），还有一个以 Chan 定理为假设的 k = 3 Lean 证明（与本项目 `erdos_677_k_three_of_chan` 类似）。
-- [MaxwellLaw/erdos-677-research](https://github.com/MaxwellLaw/erdos-677-research) 有 k = 6 的部分 Lean 归约，按其自述 k = 6 尚未完成。
+4. 剩下的 `j` 用 Lucas 序列同余 `U_{j+2r} ≡ −U_j (mod x_r)` 排除：
+   - `j = 2 + 6t` 中 `t` 为奇数时，7 不是模 13 的平方剩余；
+   - `t` 为偶数时，Jacobi 符号 `J(−39 | x_{2^a}) = −1`（Mathlib `jacobiSym` + `norm_num`）。
 
 有限验证的做法：由 L3，对固定的 `(k,n)` 只有有限多个 `m` 需要检查。检查函数 `checkFrom`/`checkRange` 的正确性在 Lean 中证明（`checkFrom_sound`, `erdos_677_of_checkRange`）。
+
+### 与已有工作的关系（检索结果，截至 2026-11-30）
+
+检索范围：
+- google-deepmind/formal-conjectures 的 main 分支及 [PR #8441](https://github.com/google-deepmind/formal-conjectures/pull/8441)（为 677 新增了 `variants.finite`、`variants.length_le`、`variants.prime_factors` 等陈述，全部是 `sorry`，条件都是 `n + k ≤ m`，未合并）；
+- [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) 中全部 Erdős 677 的 `reductions/` 与 `proofs/` 文件（截至 2026-11-30 14:31 UTC 的 main，通过 git 稀疏克隆逐个阅读）；
+- GitHub（经网页搜索）、[conjectures.io](https://conjectures.io/problems/erdos677-erdos-677)、erdosproblemaday.com；
+- Lean Zulip（经网页搜索，没有找到相关讨论）。
+
+**边界情形与两种表述的等价性：**
+- 据我们检索，没有找到边界情形 `m = n + k`（对所有 `k`）或 `m ≥ n+k ⟺ m > n+k` 的 Lean 形式化，也没有找到公开的书面证明。
+- open-math-agents 的 677 归约按 `k` 拆分（R1：`k ≤ 2`、`k = 3`、`k = 4`、`k ≥ 5`），`k ≥ 5` 部分又按"是否有大于 `n+k` 的素数整除 `M(m,k)`"拆分。没有一个假设专门处理边界情形，条件始终是 `m ≥ n + k`。
+- erdosproblemaday 页面声称边界情形"对所有 k ≥ 2 已证"（Sylvester–Schur + Nagura 定理 + 一个手工检查的有限情形），但没有给出证明文本，也不是 Lean。本项目的证明不同：只用 Bertrand 公设和 `lcm(1..N) ≤ 4^N`。
+- 我们的检索不可能穷尽所有来源，所以这里只说"据我们检索未发现"，不声称是第一个。
+
+**k = 4：已有更早的 Lean 形式化，本项目不是第一个。**
+- 先例：open-math-agents 的归约 `reductions/Erdos677.erdos_677.R2.lean`（[PR #36580](https://github.com/lefttosolve2/open-math-agents/pull/36580)，2026-11-28，署名 @phase-shift-lab）中的引理 `k4`，以及 `proofs/Erdos677.erdos_677.R1.H3.lean`。
+  - 与本项目 `erdos_677_k_four` 陈述相同，方法相近：Pell 轨道、模 3、模 13 / 模 7、Jacobi 符号 `J(−39 | ·)`。
+  - 文件中没有出现 `sorry`、`axiom`、`native_decide`；我们没有在本地编译验证。
+- 本项目的证明是在看到该先例之前独立写出的。
+
+**其他：**
+- open-math-agents 已有 k = 1、2、3、4 的完整 Lean 证明（见上表；我们未复核），k ≥ 5 仍开放。
+- [hyun-J-O/erdos-problems](https://github.com/hyun-J-O/erdos-problems) 用 Sage 给出了 k = 4 的计算机辅助证明（非 Lean），还有一个以 Chan 定理为假设的 k = 3 Lean 证明（与本项目 `erdos_677_k_three_of_chan` 类似）。
+- [MaxwellLaw/erdos-677-research](https://github.com/MaxwellLaw/erdos-677-research) 有 k = 6 的部分 Lean 归约，按其自述 k = 6 尚未完成。

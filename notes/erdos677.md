@@ -199,3 +199,14 @@ c* 渐近于 ln 4 = 1.386294，并且**对每个 k 都严格大于 ln 4**：2k·
 - 外部数值核对：N ≤ 20000 时 lcm(1..N) ≤ 4^N 都成立，max ln(lcm)/N = 1.0388。
 - 工作量估计：lcm 引理约 100–150 行（主要是 Kummer/multiplicity 与 factorization 之间的接口），最终拼装约 30 行。远小于 El Bachraoui 型的短区间素数。
 - 对比：若想要 c < ln 4 的余量，最经典的是 Chebyshev 的 30 项比值（常数 1.1056），也就是 PNT+ 的做法：几百行，外加数值部分。这里用不上。
+
+### T5 完成（2026-11-30）
+- `lcmUpto_dvd_lcmUpto_half_mul_choose`（Kummer）与 `lcmUpto_le_four_pow`：lcm(1..N) ≤ 4^N。
+- `erdos_677_boundary`：边界情形对所有 k ≥ 1、所有 n 成立（n < 2k 用 Bertrand，n ≥ 2k 用大小估计）。
+- `statementOriginal_iff_statementFC`：m ≥ n+k 与 m > n+k 两种表述等价。
+- `#print axioms` 只有 propext、Classical.choice、Quot.sound。
+- 已删除被取代的内容（git 历史中仍可查）：`ShortIntervalPrime` 条件定理、带 √N 因子的 lcm 上界与 C 段、k ≤ 500 的边界内核检查。
+- 检索（open-math-agents 全部 677 文件、formal-conjectures PR #8441、GitHub、erdosproblemaday、Zulip）：
+  - 未发现边界情形或等价性的 Lean 证明；
+  - 发现 open-math-agents 已有 k = 3 的无条件 Lean 证明（857 行；另一路线经 Thue 方程，用 Euler 下降和 Skolem 方法）。README 已据实更新。
+- 原题措辞：erdosproblemaday 称 1979 原文为 m > n+k，formal-conjectures 的 docstring 为 m ≥ n+k。erdosproblems.com 对本会话返回 403/429，无法核实；等价性定理使这一出入无关紧要。
