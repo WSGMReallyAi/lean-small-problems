@@ -9,12 +9,36 @@ def polydiv(a,b):  # exact division, integer coeffs, b monic-ish (leading ±1)
         c=a[i+len(b)-1]//b[-1]; q[i]=c
         for j,bj in enumerate(b): a[i+j]-=c*bj
     assert all(x==0 for x in a[:len(b)-1]); return q
+def mobius(n):
+    r, k = 1, 2
+    while k * k <= n:
+        if n % k == 0:
+            n //= k
+            if n % k == 0: return 0
+            r = -r
+        k += 1
+    return -r if n > 1 else r
 @lru_cache(None)
 def cyc(n):
-    p=[-1]+[0]*(n-1)+[1]
-    for d in range(1,n):
-        if n%d==0: p=polydiv(p,list(cyc(d)))
-    return tuple(p)
+    # Φ_n = ∏_{d | n} (x^d - 1)^{μ(n/d)}：先乘所有 μ = 1 的因子，再逐个除以 μ = -1 的因子
+    # （乘、除 x^d - 1 都是线性时间）
+    divs = [d for d in range(1, n + 1) if n % d == 0]
+    num = [1]
+    for d in divs:
+        if mobius(n // d) == 1:
+            new = [0] * (len(num) + d)
+            for i, c in enumerate(num):
+                new[i + d] += c; new[i] -= c
+            num = new
+    for d in divs:
+        if mobius(n // d) == -1:
+            # num = (x^d - 1) q  ⇒  q_i = q_{i-d} - num_i（从低次往高次解）
+            q = [0] * (len(num) - d)
+            for i in range(len(q)):
+                q[i] = (q[i - d] if i >= d else 0) - num[i]
+            num = q
+    if num[-1] < 0: num = [-c for c in num]  # n = 1 时符号
+    return tuple(num)
 def phi(n): return sum(1 for k in range(1,n+1) if gcd(k,n)==1)
 def isprime(n): return n>1 and all(n%k for k in range(2,int(n**.5)+1))
 def sqfree(n): return all(n%(k*k) for k in range(2,int(n**.5)+1))
@@ -39,3 +63,32 @@ for m in range(3,80,2):
         if not ok: bad+=1; print("MISMATCH",m,p)
 print("checked",cnt,"pairs (m odd squarefree <80, p<260), mismatches:",bad)
 print("Phi_255 max gaps:",sorted({(a,b) for a,b in [(S[i],S[i+1]) for S in [[k for k,c in enumerate(cyc(255)) if c]] for i in range(len(S)-1)] if b-a==8}))
+
+# Corollary 1.2：m 为奇数但有平方因子，阈值换成 s = rad(m)
+def rad(n):
+    r, k = 1, 2
+    while k * k <= n:
+        if n % k == 0:
+            r *= k
+            while n % k == 0: n //= k
+        k += 1
+    return r * (n if n > 1 else 1)
+bad2 = 0; cnt2 = 0
+for m in range(9, 130, 2):
+    if sqfree(m): continue
+    d = phi(m); s = rad(m)
+    for p in range(2, 200):
+        if not isprime(p) or m % p == 0: continue
+        F = cyc(m * p); D = d * (p - 1)
+        S = [k for k, c in enumerate(F) if c != 0]
+        gaps = [(S[i], S[i + 1]) for i in range(len(S) - 1)]
+        g = max(b - a for a, b in gaps)
+        Q = p // s
+        mx = {(a, b) for a, b in gaps if b - a == d}
+        exp = {(j*m-d, j*m) for j in range(1, Q+1)} | {(D-j*m, D-j*m+d) for j in range(1, Q+1)}
+        ok = g <= d and ((g == d) == (p > s)) and mx == exp and len(mx) == 2 * Q
+        for j in range(1, Q + 1):
+            ok &= F[j*m-d] == -1 and F[j*m] == 1 and F[D-j*m] == 1 and F[D-j*m+d] == -1
+        cnt2 += 1
+        if not ok: bad2 += 1; print("MISMATCH (Cor 1.2)", m, p)
+print("Cor 1.2: checked", cnt2, "pairs (m odd non-squarefree < 130, p < 200), mismatches:", bad2)

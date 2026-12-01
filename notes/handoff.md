@@ -13,7 +13,8 @@
   - 是否在 formal-conjectures PR #6775 下留评论，由用户决定。不要代发。
 - `LeanSmallProblems/CyclotomicGap.lean`：arXiv:2611.22795（分圆多项式最大间隙）的 Theorem 1.1 与 Ambrosino–Hong–Lee、Zhang 两个猜想，已完整证明，只用三条标准公理。笔记见 `notes/cyclotomic-gap.md`。
   - 用户待办：README 中该行的"使用模型"和"人工核对"两栏。
-  - 可选后续：论文的 Cor 1.2（`m` 有平方因子）和 §4（`m` 为偶数）。
+  - Cor 1.2（`m` 奇但有平方因子）也已证明。可选后续：论文的 §4（`m` 为偶数）。
+  - 撞车检查（2026-12-01）：没有发现别人的形式化，详见 `notes/cyclotomic-gap.md` 末尾。
 - `notes/arxiv-candidates.md`：2026-11-17 至 12-01 的 arXiv math.NT/math.CO 选题候选（#1 已完成）。
 - 三平方定理：Lean 中已有多份完整证明，放弃（`notes/three-squares-search.md`）。
 - `notes/candidate-search-2026-11-30.md`：上一轮选题的检索方法和结论。

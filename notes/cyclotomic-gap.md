@@ -3,12 +3,14 @@
 2026-12-01。选题理由见 `notes/arxiv-candidates.md`（候选 #1）。
 
 ## 结果
-- `LeanSmallProblems/CyclotomicGap.lean`，约 950 行，`lake build` 通过。
+- `LeanSmallProblems/CyclotomicGap.lean`，约 1200 行，`lake build` 通过。
 - 无 `sorry`、无 `native_decide`、无自定义 `axiom`。
 - 主要定理的 `#print axioms` 只有 `propext`、`Classical.choice`、`Quot.sound`：`gap_le_totient`、`theorem_1_1_i`、`theorem_1_1_ii`、`isGap_totient_iff`、`coeff_endpoints`、`ncard_maxGaps`、`ambrosino_hong_lee`、`zhang`。
 - 覆盖论文的 Prop 2.1、Lemma 2.2、Theorem 1.1 全部内容（(i)、(ii)、位置、端点系数、个数），以及由它推出的 Ambrosino–Hong–Lee 猜想与 Zhang 猜想。
+- 第二轮补上了 Cor 1.2（`m` 为奇数但有平方因子，`s = rad(m)`）：`cor_1_2`、`cor_1_2_iff`、`cor_1_2_coeff`、`cor_1_2_ncard`，公理同样只有三条标准公理。
+  - 做法：`h = m/s` 的素因子都整除 `s`，反复用 Mathlib 的 `cyclotomic_expand_eq_cyclotomic` 得 `Φ_{mp}(x) = Φ_{sp}(x^h)`；
+  - 间隙在 `x ↦ x^h` 下一一对应、长度乘 `h`（`isGap_expand_iff`）；比较次数得 `φ(m) = h·φ(s)`，不用 totient 的乘法公式。
 - **未做**：
-  - Cor 1.2（`m` 有平方因子，用根基约化 `Φ_n(x) = Φ_R(x^v)`）；
   - §4（偶数 `m`，用 `Φ_{2n}(x) = ±Φ_n(−x)`）；
   - §5（周期系数块里的零段）。
 
@@ -34,8 +36,23 @@
   - 范围：`m < 80` 奇且无平方因子、`p < 260` 素数且 `p ∤ m`，共 1717 组；
   - 检查项：最大间隙、长度为 `φ(m)` 的间隙集合、个数 `2⌊p/m⌋`、端点系数，全部吻合；
   - `Φ₂₅₅` 的两个最大间隙为 `(7,15)`、`(113,121)`，与论文的例子一致。
+  - Cor 1.2：`m < 130` 奇且有平方因子、`p < 200`，共 535 组，阈值换成 `rad(m)`，同样全部吻合。
+  - 脚本用 Möbius 乘积 `∏(x^d − 1)^{μ(n/d)}` 计算 `Φ_n`（不依赖 `Φ_{mp}(x) = Φ_{sp}(x^h)`，与 Lean 证明的路线独立）。
 
 ## 可能的后续
-- Cor 1.2（`m` 奇但有平方因子）：Mathlib 有 `cyclotomic_expand_eq_cyclotomic`（`p ∣ n` 时 `Φ_n(x^p) = Φ_{np}(x)`），反复使用可得 `Φ_{mp}(x) = Φ_{sp}(x^{m/s})`，间隙整体放大 `m/s` 倍。估计 200–300 行。
 - §4（偶数 `m`）：需要 `Φ_{2n}(x) = Φ_n(−x)`（`n` 奇，`n > 1`），Mathlib 里可能要自己证。估计 300–500 行。
 - 论文是两周内的预印本，Lean 证明可以算作对 Theorem 1.1 的独立核实。是否联系作者或对外发布，由用户决定。
+
+## 撞车检查（2026-12-01，完成后）
+- GitHub `search/issues`：
+  - open-math-agents：搜 "2611.22795"、"Ambrosino" 都是 0 个 PR；搜 "cyclotomic gap" 的 9 个结果都是无关题目（Erdős 1052、Beal 等的全文匹配）。
+  - formal-conjectures：没有关于分圆多项式间隙的 PR 或 issue。
+  - Mathlib：搜 "cyclotomic palindromic" 为 0；"cyclotomic gap"、"cyclotomic reverse" 只看了前几条结果，都无关。
+  - 全站搜 "Ambrosino Hong Lee" 为 0。
+- GitHub `search/repositories`：搜 "2611.22795"、"maximum gap cyclotomic" 为 0。"cyclotomic gap(s) lean" 只命中 `Caliko06/karttunen-conjecture-a401378`，内容是 Karttunen 猜想（σ(N) 的素因子），与本题无关。
+- 网络搜索（两次）：没有找到这些结果的 Lean（或其他证明助手）形式化。
+- 数学上的先例（不是形式化）：
+  - Al-Kateeb–Ambrosino–Hong–Lee（arXiv:1911.11667，JNT 229 (2021)）证明了 `p > m` 时 `g = φ(m)`；
+  - Involve 19(1)（2026-01）有一篇证明 `Φ_{3pq}` 情形的 Zhang 个数猜想，可能就是论文引用的 Benoist–Perucca [8]（全文付费，未核实）；
+  - Zheng（本论文）完成了 `p < m` 的严格不等式和一般个数公式。
+- 局限：GitHub 代码搜索够不到本会话以外的仓库，没搜代码内容；Lean Zulip 没查。
