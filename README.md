@@ -102,7 +102,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
   - 因此决定不把边界情形投到 open-math-agents。
 - 两种表述等价（`m ≥ n+k ⟺ m > n+k`）作为单独的定理，据我们检索没有找到 Lean 形式化；但它是边界情形的直接推论，数学上没有新内容。
 - open-math-agents 的 677 归约按 `k` 拆分（R1：`k ≤ 2`、`k = 3`、`k = 4`、`k ≥ 5`），`k ≥ 5` 部分又按"是否有大于 `n+k` 的素数整除 `M(m,k)`"拆分。没有一个假设专门处理边界情形，条件始终是 `m ≥ n + k`。
-- erdosproblemaday 页面声称边界情形"对所有 k ≥ 2 已证"（Sylvester–Schur + Nagura 定理 + 一个手工检查的有限情形），但没有给出证明文本，也不是 Lean。本项目的证明不同：只用 Bertrand 公设和 `lcm(1..N) ≤ 4^N`。
+- [erdosproblemaday](https://erdosproblemaday.com/day/677-lcm-bridge) 声称边界情形已证明（Sylvester–Schur + Nagura），但没有给出证明文本，我们也没有找到这一论证的公开书面证明。另有一个不同路线的公开 Lean 证明（open-math-agents [PR #116518](https://github.com/lefttosolve2/open-math-agents/pull/116518)，2-adic 论证，未合并）；该 PR 引用的 Danesh–Bianchetti 论文我们没有读到。本项目的证明也是另一条路线：只用 Bertrand 公设和 `lcm(1..N) ≤ 4^N`。
 - 我们的检索不可能穷尽所有来源，所以这里只说"据我们检索未发现"，不声称是第一个。
 
 **k = 4：已有更早的 Lean 形式化，本项目不是第一个。**
