@@ -1,0 +1,36 @@
+{
+  "title": "Lean formalizations: Erdős 677 boundary case, Erdős 216 (Horton), and arXiv:2611.22795",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "WSGMReallyAi"
+    }
+  ],
+  "license": "Apache-2.0",
+  "description": "<p>Lean 4 + Mathlib formalizations (Mathlib v4.37.0-rc1). All listed theorems compile with <code>lake build</code>, contain no <code>sorry</code> and no <code>native_decide</code>, and <code>#print axioms</code> reports only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p>\n<ul>\n<li><b>Erdős Problem 677</b> (<code>LeanSmallProblems/Erdos677.lean</code>): partial results on lcm(m+1..m+k) ≠ lcm(n+1..n+k). Proved: the boundary case m = n + k for all k ≥ 1 and all n (not a new mathematical result; earlier proofs exist), the cases k ≤ 2 and k = 4, and the equivalence of the m ≥ n + k and m &gt; n + k formulations. The main conjecture remains open and is stated with <code>sorry</code>.</li>\n<li><b>Erdős Problem 216</b> (<code>LeanSmallProblems/Erdos216.lean</code>): Horton's theorem (1983) that for k ≥ 7 there are arbitrarily large point sets in general position with no empty convex k-gon, so g(k) does not exist; stated with the definitions of formal-conjectures PR #6775.</li>\n<li><b>arXiv:2611.22795 v1</b>, Qi-Yang Zheng, \"The totient bound and extremal gaps in cyclotomic polynomials\" (<code>LeanSmallProblems/CyclotomicGap.lean</code>): all numbered results of the paper — Proposition 2.1, Lemma 2.2, Theorem 1.1, Corollary 1.2, Theorem 4.1, equation (5.1), Propositions 5.1 and 5.2 — and, as corollaries, the Ambrosino–Hong–Lee conjecture and Zhang's conjecture on the maximum gap of Φ_{mp}. No error in the paper's statements was found during the formalization.</li>\n</ul>\n<p><b>AI disclosure.</b> The Lean proofs, the formal statements written in this repository, and the accompanying notes were produced by an AI agent (Claude Code, model Claude Opus 5.5). The definitions and theorem statements were read and checked by a separate Claude instance, which also recompiled the project from scratch and ran <code>#print axioms</code>. The repository owner did not review the Lean code line by line. Numerical checks (Python scripts in <code>scripts/</code>) are sanity checks only, not part of the proofs.</p>",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Erdős problems",
+    "cyclotomic polynomials",
+    "AI-assisted proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2611.22795",
+      "relation": "isSupplementTo",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://www.erdosproblems.com/677",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.erdosproblems.com/216",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
