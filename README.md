@@ -6,7 +6,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | 题目 | 文件 | 来源 | 形式化陈述出处 | 验证状态 | 使用模型 | 人工核对 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Erdős #677：`lcm(m+1..m+k) ≠ lcm(n+1..n+k)`（`m ≥ n+k`） | [`LeanSmallProblems/Erdos677.lean`](LeanSmallProblems/Erdos677.lean) | [erdosproblems.com/677](https://www.erdosproblems.com/677)（Erdős 1979） | 取自 [formal-conjectures `ErdosProblems/677.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean)（`lcmInterval` 定义与 `erdos_677` 陈述逐字照搬） | 主猜想：仅陈述（含 `sorry`，开放问题）；已证明 k ≤ 2、k = 4、边界情形 `m = n+k`（所有 k）、两种表述等价等部分结果（见下文） | Claude Opus 5.5 | 定理陈述经用户和另一个独立的 AI 实例核对，并在本地重新编译、检查了公理（2026-11-30） |
-| Erdős #216：k ≥ 7 时 g(k) 不存在（空凸 k 边形，Horton 集） | [`LeanSmallProblems/Erdos216.lean`](LeanSmallProblems/Erdos216.lean) | [erdosproblems.com/216](https://www.erdosproblems.com/216)（状态 disproved；Horton 1983） | 定义照抄 formal-conjectures **未合并的** [PR #6775](https://github.com/google-deepmind/formal-conjectures/pull/6775)（`HasEmptyConvexNGon`、`cardSet`；`ConvexIndep`、`NonTrilinear` 按 `FormalConjecturesForMathlib` 的定义展开） | 已证明：`cardSet_eq_empty`（n ≥ 7 时 `cardSet n = ∅`，即 PR 中的 `erdos_216.variants.horton`）与 `erdos_216`（主问题的否定答案）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Code（云端会话） | 未经人工核对（待用户核对陈述与原题是否一致） |
+| Erdős #216：k ≥ 7 时 g(k) 不存在（空凸 k 边形，Horton 集） | [`LeanSmallProblems/Erdos216.lean`](LeanSmallProblems/Erdos216.lean) | [erdosproblems.com/216](https://www.erdosproblems.com/216)（状态 disproved；Horton 1983） | 定义照抄 formal-conjectures **未合并的** [PR #6775](https://github.com/google-deepmind/formal-conjectures/pull/6775)（`HasEmptyConvexNGon`、`cardSet`；`ConvexIndep`、`NonTrilinear` 按 `FormalConjecturesForMathlib` 的定义展开） | 已证明：`cardSet_eq_empty`（n ≥ 7 时 `cardSet n = ∅`，即 PR 中的 `erdos_216.variants.horton`）与 `erdos_216`（主问题的否定答案）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Code（云端会话） | 另一个独立的 AI 实例复核（2026-12-01）：从头编译通过，三个定理只依赖三条标准公理，逐条读过定义与最终定理的含义；人工逐条核对定义：待用户 |
 
 ## Erdős #677 详细说明
 
@@ -146,4 +146,4 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 **需要注意**：
 - 本文件里 `ConvexIndep`、`NonTrilinear` 是按 formal-conjectures 的定义展开抄写的。已在本地用 formal-conjectures 的环境（Lean 4.33.1）改用它们的原生定义重新编译，PR #6775 中 `erdos_216.variants.horton` 的陈述可直接得到，公理不变（见笔记）。
 - PR #6775 尚未合并，陈述将来可能会改。
-- 尚未经人工核对。
+- 已由另一个独立的 AI 实例复核（编译、公理、陈述含义）；人工逐条核对定义尚未完成。
