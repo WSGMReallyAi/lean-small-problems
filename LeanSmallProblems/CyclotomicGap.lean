@@ -47,6 +47,11 @@ public import Mathlib
   `i ≥ d - h`，每周期各两段，止于 `-1, L - 1` 与 `dp - 1, dp + L - 1`）。
   关键是窗口引理 `window_dvd`：块中 `ℓ ≥ d - 1` 个循环连续零经旋转后给出 `Φ_m ∣ x^s A - c`。
 
+* 论文的例子：`example_3_1`（Example 3.1）；`example_4_2_m30`、`example_4_2_m60`、
+  `example_4_2_m30_p13`（Example 4.2 的三句话，最后一句需要显式计算 `Φ_195`：`cyclotomic_195_eq`，
+  由 `Φ_15(x^13) = Φ_195(x)Φ_15(x)` 用 `ring` 验证后约去 `Φ_15`；间隙由 `decide +kernel` 在显式系数上检查）；
+  `example_after_theorem_1_1`（Theorem 1.1 之后未编号的例子）。
+
 论文 §4 末尾的评注（`m` 偶且无平方因子时的进一步说明）与 §5 末尾 `m = 2` 的一句话没有单独形式化。
 
 ## 证明思路（照论文，个别处改写）
@@ -2405,6 +2410,278 @@ theorem prop_5_2 {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 2 < m) (hev
   · rintro (hi' | hi')
     · exact ⟨_, (hc i hi' _).mpr (Or.inl (Nat.ModEq.refl _))⟩
     · exact ⟨_, (hdd i hi' hi _).mpr (Or.inl (Nat.ModEq.refl _))⟩
+
+/-! ## 论文中的例子（Example 3.1、Example 4.2，以及 Theorem 1.1 之后的例子） -/
+
+theorem squarefree_105 : Squarefree 105 := by
+  rw [show (105 : ℕ) = 3 * 5 * 7 by norm_num, Nat.squarefree_mul_iff, Nat.squarefree_mul_iff]
+  exact ⟨by norm_num, ⟨by norm_num, (by norm_num : Nat.Prime 3).squarefree,
+    (by norm_num : Nat.Prime 5).squarefree⟩, (by norm_num : Nat.Prime 7).squarefree⟩
+
+theorem squarefree_15 : Squarefree 15 := by
+  rw [show (15 : ℕ) = 3 * 5 by norm_num, Nat.squarefree_mul_iff]
+  exact ⟨by norm_num, (by norm_num : Nat.Prime 3).squarefree,
+    (by norm_num : Nat.Prime 5).squarefree⟩
+
+theorem oddRad_30 : oddRad 30 = 15 := by
+  unfold oddRad
+  rw [show (30 : ℕ) = 2 * 3 * 5 by norm_num, Nat.primeFactors_mul (by norm_num) (by norm_num),
+    Nat.primeFactors_mul (by norm_num) (by norm_num), (by norm_num : Nat.Prime 2).primeFactors,
+    (by norm_num : Nat.Prime 3).primeFactors, (by norm_num : Nat.Prime 5).primeFactors]
+  decide
+
+theorem oddRad_60 : oddRad 60 = 15 := by
+  unfold oddRad
+  rw [show (60 : ℕ) = 2 ^ 2 * 3 * 5 by norm_num, Nat.primeFactors_mul (by norm_num) (by norm_num),
+    Nat.primeFactors_mul (by norm_num) (by norm_num), Nat.primeFactors_pow _ (by norm_num),
+    (by norm_num : Nat.Prime 2).primeFactors, (by norm_num : Nat.Prime 3).primeFactors,
+    (by norm_num : Nat.Prime 5).primeFactors]
+  decide
+
+/-- **Example 3.1**：`m = 105 = 3·5·7`，`p = 211`。`d = 48`，`D = 10080`，`Q = 2`，四个最大间隙按顺序为
+`(57, 105)`、`(162, 210)`、`(9870, 9918)`、`(9975, 10023)`。 -/
+theorem example_3_1 :
+    maxGap (cyclotomic (105 * 211) ℤ) = 48 ∧ numMaxGaps (cyclotomic (105 * 211) ℤ) = 4 ∧
+      maxGaps 105 211 = {(57, 105), (162, 210), (9870, 9918), (9975, 10023)} := by
+  have hp : Nat.Prime 211 := by norm_num
+  have hpm : ¬ 211 ∣ 105 := by norm_num
+  have hodd : Odd 105 := by decide
+  have htot : Nat.totient 105 = 48 := by decide
+  obtain ⟨h1, h2⟩ := theorem_1_1_ii hp hpm (by norm_num) hodd squarefree_105 (by norm_num)
+  refine ⟨by rw [h1, htot], by rw [h2], ?_⟩
+  ext ⟨a, b⟩
+  simp only [maxGaps, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff,
+    Prod.mk.injEq]
+  rw [isGap_totient_iff hp hpm (by norm_num) hodd squarefree_105, htot]
+  constructor
+  · rintro ⟨j, hj1, hj2, h⟩
+    have hj2' : j ≤ 2 := by omega
+    interval_cases j <;> omega
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+    · exact ⟨1, by omega⟩
+    · exact ⟨2, by omega⟩
+    · exact ⟨2, by omega⟩
+    · exact ⟨1, by omega⟩
+
+/-- **Example 4.2（第一句）**：`m = 30`，`p = 17`：`r = 15`，`d = 8`，`D = 128`；最大间隙为
+`(7, 15)` 与 `(113, 121)`，端点系数分别为 `(1, -1)` 与 `(-1, 1)`。 -/
+theorem example_4_2_m30 :
+    maxGap (cyclotomic (30 * 17) ℤ) = 8 ∧ maxGaps 30 17 = {(7, 15), (113, 121)} ∧
+      (cyclotomic (30 * 17) ℤ).coeff 7 = 1 ∧ (cyclotomic (30 * 17) ℤ).coeff 15 = -1 ∧
+      (cyclotomic (30 * 17) ℤ).coeff 113 = -1 ∧ (cyclotomic (30 * 17) ℤ).coeff 121 = 1 := by
+  have hp : Nat.Prime 17 := by norm_num
+  have hpm : ¬ 17 ∣ 30 := by norm_num
+  have hev : Even 30 := by decide
+  have htot : Nat.totient 30 = 8 := by decide
+  have hr : 1 < oddRad 30 := by rw [oddRad_30]; norm_num
+  obtain ⟨-, -, hg⟩ := theorem_4_1 hp hpm (by norm_num) hev
+  obtain ⟨c1, c2, c3, c4⟩ := theorem_4_1_coeff hp hpm (by norm_num) hev hr (j := 1) le_rfl
+    (by rw [oddRad_30])
+  rw [htot] at c1 c3 c4
+  norm_num at c1 c2 c3 c4
+  refine ⟨by rw [hg.mpr (by rw [oddRad_30]; norm_num), htot], ?_, c1, c2, c3, c4⟩
+  ext ⟨a, b⟩
+  simp only [maxGaps, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff,
+    Prod.mk.injEq]
+  rw [theorem_4_1_iff hp hpm (by norm_num) hev hr, oddRad_30, htot]
+  constructor
+  · rintro ⟨j, hj1, hj2, h⟩
+    have : j = 1 := by omega
+    subst this; omega
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+    · exact ⟨1, by omega⟩
+    · exact ⟨1, by omega⟩
+
+/-- **Example 4.2（第二句）**：`m = 60`，`p = 17`：`r = 15`，`h = 2`；最大间隙为
+`(14, 30)` 与 `(226, 242)`，端点系数同上。 -/
+theorem example_4_2_m60 :
+    maxGap (cyclotomic (60 * 17) ℤ) = 16 ∧ maxGaps 60 17 = {(14, 30), (226, 242)} ∧
+      (cyclotomic (60 * 17) ℤ).coeff 14 = 1 ∧ (cyclotomic (60 * 17) ℤ).coeff 30 = -1 ∧
+      (cyclotomic (60 * 17) ℤ).coeff 226 = -1 ∧ (cyclotomic (60 * 17) ℤ).coeff 242 = 1 := by
+  have hp : Nat.Prime 17 := by norm_num
+  have hpm : ¬ 17 ∣ 60 := by norm_num
+  have hev : Even 60 := by decide
+  have htot : Nat.totient 60 = 16 := by decide
+  have hr : 1 < oddRad 60 := by rw [oddRad_60]; norm_num
+  obtain ⟨-, -, hg⟩ := theorem_4_1 hp hpm (by norm_num) hev
+  obtain ⟨c1, c2, c3, c4⟩ := theorem_4_1_coeff hp hpm (by norm_num) hev hr (j := 1) le_rfl
+    (by rw [oddRad_60])
+  rw [htot] at c1 c3 c4
+  norm_num at c1 c2 c3 c4
+  refine ⟨by rw [hg.mpr (by rw [oddRad_60]; norm_num), htot], ?_, c1, c2, c3, c4⟩
+  ext ⟨a, b⟩
+  simp only [maxGaps, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff,
+    Prod.mk.injEq]
+  rw [theorem_4_1_iff hp hpm (by norm_num) hev hr, oddRad_60, htot]
+  constructor
+  · rintro ⟨j, hj1, hj2, h⟩
+    have : j = 1 := by omega
+    subst this; omega
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+    · exact ⟨1, by omega⟩
+    · exact ⟨1, by omega⟩
+
+/-! ### 显式计算 `Φ_195`（Example 4.2 第三句与 Theorem 1.1 之后的例子需要） -/
+
+theorem cyclotomic_three_eq : cyclotomic 3 ℤ = X ^ 2 + X + 1 := by
+  rw [cyclotomic_prime ℤ 3]; simp [Finset.sum_range_succ]; ring
+
+theorem cyclotomic_fifteen_eq :
+    cyclotomic 15 ℤ = X ^ 8 - X ^ 7 + X ^ 5 - X ^ 4 + X ^ 3 - X + 1 := by
+  have h := cyclotomic_expand_eq_cyclotomic_mul (p := 5) (n := 3) (by norm_num) (by norm_num) ℤ
+  rw [cyclotomic_three_eq, show 3 * 5 = 15 by norm_num] at h
+  simp only [map_add, map_pow, expand_X, map_one] at h
+  have hne : (X ^ 2 + X + 1 : ℤ[X]) ≠ 0 := by
+    intro h0; have := congrArg (eval 0) h0; simp at this
+  apply mul_right_cancel₀ hne
+  rw [← h]; ring
+
+/-- `Φ_195` 系数为 `1` 的指数。 -/
+def S195p : Finset ℕ :=
+  {0, 1, 2, 16, 17, 18, 19, 31, 32, 33, 34, 39, 40, 41, 47, 48, 49, 55, 56, 57, 62, 63, 64, 65,
+    77, 78, 79, 80, 94, 95, 96}
+/-- `Φ_195` 系数为 `-1` 的指数。 -/
+def S195m : Finset ℕ :=
+  {5, 6, 7, 13, 14, 21, 22, 28, 29, 36, 37, 43, 45, 51, 53, 59, 60, 67, 68, 74, 75, 82, 83, 89,
+    90, 91}
+/-- `Φ_195` 系数为 `-2` 的指数。 -/
+def S195t : Finset ℕ := {44, 52}
+
+/-- `Φ_195` 的显式形式。 -/
+def phi195 : ℤ[X] :=
+  ∑ k ∈ S195p, X ^ k - ∑ k ∈ S195m, X ^ k - C 2 * ∑ k ∈ S195t, X ^ k
+
+/-- `Φ_195`（`= Φ_15(x^13)/Φ_15(x)`）的显式计算。 -/
+theorem cyclotomic_195_eq : cyclotomic 195 ℤ = phi195 := by
+  have h := cyclotomic_expand_eq_cyclotomic_mul (p := 13) (n := 15) (by norm_num) (by norm_num) ℤ
+  rw [cyclotomic_fifteen_eq, show 15 * 13 = 195 by norm_num] at h
+  simp only [map_add, map_sub, map_pow, expand_X, map_one] at h
+  have hne : (X ^ 8 - X ^ 7 + X ^ 5 - X ^ 4 + X ^ 3 - X + 1 : ℤ[X]) ≠ 0 := by
+    intro h0; have := congrArg (eval 0) h0; simp at this
+  apply mul_right_cancel₀ hne
+  rw [← h]
+  simp (config := { decide := true }) only [phi195, S195p, S195m, S195t, Finset.sum_insert,
+    Finset.mem_insert, Finset.mem_singleton, Finset.sum_singleton]
+  have h2 : (C 2 : ℤ[X]) = 2 := by simp
+  rw [h2]
+  ring
+
+/-- `Φ_195` 的系数函数（可判定）。 -/
+def c195 (k : ℕ) : ℤ :=
+  (if k ∈ S195p then 1 else 0) - (if k ∈ S195m then 1 else 0) - 2 * (if k ∈ S195t then 1 else 0)
+
+theorem coeff_phi195 (k : ℕ) : phi195.coeff k = c195 k := by
+  simp only [phi195, c195, coeff_sub, coeff_C_mul, finsetSum_coeff, coeff_X_pow,
+    Finset.sum_ite_eq]
+
+theorem c195_support {k : ℕ} (hk : c195 k ≠ 0) : k ≤ 96 := by
+  have hp : ∀ x ∈ S195p, x ≤ 96 := by decide +kernel
+  have hm : ∀ x ∈ S195m, x ≤ 96 := by decide +kernel
+  have ht : ∀ x ∈ S195t, x ≤ 96 := by decide +kernel
+  by_contra hlt
+  apply hk
+  simp only [c195]
+  rw [ite_eq_right (fun h => by have := hp k h; omega),
+    ite_eq_right (fun h => by have := hm k h; omega),
+    ite_eq_right (fun h => by have := ht k h; omega)]
+  norm_num
+
+/-- `Φ_195` 的间隙：长度都 `≤ 6`；长度为 `6` 的恰为 `(7,13)`、`(22,28)`、`(68,74)`、`(83,89)`。 -/
+theorem gaps_cyclotomic_195 :
+    (∀ a b, IsGap (cyclotomic 195 ℤ) a b → b - a ≤ 6) ∧
+      ∀ a b, (IsGap (cyclotomic 195 ℤ) a b ∧ b - a = 6 ↔
+        (a, b) ∈ ({(7, 13), (22, 28), (68, 74), (83, 89)} : Finset (ℕ × ℕ))) := by
+  have hiff : ∀ a b, IsGap (cyclotomic 195 ℤ) a b ↔
+      (a < b ∧ c195 a ≠ 0 ∧ c195 b ≠ 0 ∧ ∀ k, a < k → k < b → c195 k = 0) := by
+    intro a b
+    simp only [IsGap, cyclotomic_195_eq, coeff_phi195]
+  have hG1 : ∀ a < 91, c195 a ≠ 0 → ∃ i < 6, c195 (a + 1 + i) ≠ 0 := by decide +kernel
+  have hG2 : ∀ a < 91, (c195 a ≠ 0 ∧ c195 (a + 6) ≠ 0 ∧ ∀ i < 5, c195 (a + 1 + i) = 0) →
+      a = 7 ∨ a = 22 ∨ a = 68 ∨ a = 83 := by decide +kernel
+  refine ⟨fun a b h => ?_, fun a b => ?_⟩
+  · rw [hiff] at h
+    obtain ⟨hab, ha, hb, hmid⟩ := h
+    have hb96 := c195_support hb
+    by_contra hcon
+    obtain ⟨i, hi, hci⟩ := hG1 a (by omega) ha
+    exact hci (hmid _ (by omega) (by omega))
+  · rw [hiff]
+    simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq]
+    constructor
+    · rintro ⟨⟨hab, ha, hb, hmid⟩, hlen⟩
+      have hb96 := c195_support hb
+      obtain rfl : b = a + 6 := by omega
+      rcases hG2 a (by omega) ⟨ha, hb, fun i hi => hmid _ (by omega) (by omega)⟩ with
+        rfl | rfl | rfl | rfl <;> simp
+    · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;>
+        refine ⟨⟨by norm_num, by decide +kernel, by decide +kernel, fun k hk1 hk2 => ?_⟩,
+          by norm_num⟩ <;>
+        interval_cases k <;> decide +kernel
+
+/-- `Φ_195` 的最大间隙为 `6`，共 `4` 个（论文引自 Zhang [5, Theorem 0.1]）。 -/
+theorem maxGap_cyclotomic_195 :
+    maxGap (cyclotomic 195 ℤ) = 6 ∧ numMaxGaps (cyclotomic 195 ℤ) = 4 := by
+  obtain ⟨h1, h2⟩ := gaps_cyclotomic_195
+  have hg : maxGap (cyclotomic 195 ℤ) = 6 :=
+    maxGap_eq_of h1 ⟨7, 13, ((h2 7 13).mpr (by decide)).1, rfl⟩
+  refine ⟨hg, ?_⟩
+  unfold numMaxGaps
+  rw [hg]
+  have : {x : ℕ × ℕ | IsGap (cyclotomic 195 ℤ) x.1 x.2 ∧ x.2 - x.1 = 6} =
+      ↑({(7, 13), (22, 28), (68, 74), (83, 89)} : Finset (ℕ × ℕ)) := by
+    ext ⟨a, b⟩
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe]
+    exact h2 a b
+  rw [this, Set.ncard_coe_finset]
+  rfl
+
+/-- **Example 4.2（第三句）**：`m = 30`，`p = 13`：`Φ_390(x) = Φ_195(-x)`，最大间隙长度为 `6`（`< d = 8`），
+共 `4` 个，即 `(7,13)`、`(22,28)`、`(68,74)`、`(83,89)`。 -/
+theorem example_4_2_m30_p13 :
+    maxGap (cyclotomic (30 * 13) ℤ) = 6 ∧ numMaxGaps (cyclotomic (30 * 13) ℤ) = 4 ∧
+      ∀ a b, (IsGap (cyclotomic (30 * 13) ℤ) a b ∧ b - a = 6 ↔
+        (a, b) ∈ ({(7, 13), (22, 28), (68, 74), (83, 89)} : Finset (ℕ × ℕ))) := by
+  obtain ⟨-, -, -, -, -, -, hF, -⟩ :=
+    even_setup (m := 30) (p := 13) (by norm_num) (by norm_num) (by norm_num) (by decide)
+  rw [oddRad_30, show 30 / (2 * 15) = 1 by norm_num, expand_one,
+    show 15 * 13 = 195 by norm_num] at hF
+  have hiff : ∀ a b, IsGap (cyclotomic (30 * 13) ℤ) a b ↔ IsGap (cyclotomic 195 ℤ) a b := by
+    intro a b; rw [hF, isGap_comp_neg_X_iff]
+  have hmax : maxGap (cyclotomic (30 * 13) ℤ) = maxGap (cyclotomic 195 ℤ) := by
+    simp only [maxGap, hiff]
+  refine ⟨by rw [hmax, maxGap_cyclotomic_195.1], ?_, fun a b => by
+    rw [hiff]; exact gaps_cyclotomic_195.2 a b⟩
+  have := maxGap_cyclotomic_195.2
+  simp only [numMaxGaps, hmax, hiff] at this ⊢
+  exact this
+
+/-- **Theorem 1.1 之后的例子**（论文未编号）：`m = 15`，`d = 8`。`p = 13 < 15` 时 `Φ_195` 的最大间隙为
+`6 < 8`，出现 `4` 次；`p = 17 > 15` 时 `Φ_255` 的两个长度为 `8` 的间隙是从 `-x^7` 到 `+x^15`、
+从 `+x^113` 到 `-x^121`。 -/
+theorem example_after_theorem_1_1 :
+    maxGap (cyclotomic (15 * 13) ℤ) = 6 ∧ numMaxGaps (cyclotomic (15 * 13) ℤ) = 4 ∧
+      maxGaps 15 17 = {(7, 15), (113, 121)} ∧
+      (cyclotomic (15 * 17) ℤ).coeff 7 = -1 ∧ (cyclotomic (15 * 17) ℤ).coeff 15 = 1 ∧
+      (cyclotomic (15 * 17) ℤ).coeff 113 = 1 ∧ (cyclotomic (15 * 17) ℤ).coeff 121 = -1 := by
+  have hp : Nat.Prime 17 := by norm_num
+  have hpm : ¬ 17 ∣ 15 := by norm_num
+  have hodd : Odd 15 := by decide
+  have htot : Nat.totient 15 = 8 := by decide
+  obtain ⟨c1, c2, c3, c4⟩ := coeff_endpoints hp hpm (by norm_num) hodd (j := 1) le_rfl (by norm_num)
+  rw [htot] at c1 c3 c4
+  norm_num at c1 c2 c3 c4
+  refine ⟨maxGap_cyclotomic_195.1, maxGap_cyclotomic_195.2, ?_, c1, c2, c3, c4⟩
+  ext ⟨a, b⟩
+  simp only [maxGaps, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff,
+    Prod.mk.injEq]
+  rw [isGap_totient_iff hp hpm (by norm_num) hodd squarefree_15, htot]
+  constructor
+  · rintro ⟨j, hj1, hj2, h⟩
+    have : j = 1 := by omega
+    subst this; omega
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
+    · exact ⟨1, by omega⟩
+    · exact ⟨1, by omega⟩
 
 end
 

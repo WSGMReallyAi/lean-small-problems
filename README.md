@@ -157,7 +157,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 **题目**：整系数多项式 `F` 的**间隙**是支撑（非零系数的指数）中相邻的两个指数 `(a, b)`，长度 `b − a`；`g(F)` 为最大间隙长度，`N(F)` 为最大间隙个数。设 `m > 1` 为奇的无平方因子数，`p ∤ m` 为素数，`d = φ(m)`，`D = d(p−1)`。
 
-**论文**：Qi-Yang Zheng，*The totient bound and extremal gaps in cyclotomic polynomials*，[arXiv:2611.22795](https://arxiv.org/abs/2611.22795) v1（2026-11-17，math.NT，6 页）。本项目形式化了论文**全部带编号的结果**：Prop 2.1、Lemma 2.2、Theorem 1.1、Corollary 1.2、Theorem 4.1、式 (5.1)、Proposition 5.1、Proposition 5.2，以及由 Theorem 1.1 推出的 Conjecture 1.1（Ambrosino–Hong–Lee）与 Conjecture 1.2（Zhang）。**形式化过程中没有发现论文陈述有误。**
+**论文**：Qi-Yang Zheng，*The totient bound and extremal gaps in cyclotomic polynomials*，[arXiv:2611.22795](https://arxiv.org/abs/2611.22795) v1（2026-11-17，math.NT，6 页）。本项目形式化了论文**全部带编号的结果**：Prop 2.1、Lemma 2.2、Theorem 1.1、Corollary 1.2、Theorem 4.1、式 (5.1)、Proposition 5.1、Proposition 5.2、Example 3.1、Example 4.2，以及由 Theorem 1.1 推出的 Conjecture 1.1（Ambrosino–Hong–Lee）与 Conjecture 1.2（Zhang）；Theorem 1.1 之后未编号的例子也已形式化。**形式化过程中没有发现论文陈述有误。**
 
 **论文 Theorem 1.1**：
 - `p < m` 时 `g(Φ_{mp}) < d`；
@@ -185,6 +185,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | §5 式 (5.1)：在 `ℤ[x]/(x^m − 1)` 中 `G_i = U(x)P_i(x^p)`，`t ≤ w ≤ t + d − 1` 时 `[x^t]Φ_{mp} = G_{⌊w/p⌋}[t]` | Lean | `coeff_eq_blk` |
 | Prop 5.1（`m` 奇且无平方因子）：没有块含 `d` 个循环连续零；含 `d − 1` 个的恰为 `G_0`、`G_{d−1}`，每周期各一段，止于 `−1`、`dp − 1` | Lean | `prop_5_1` |
 | Prop 5.2（`m > 2` 偶）：含 `d − 1` 个循环连续零的恰为 `i < h` 与 `i ≥ d − h`，每周期各两段，止于 `−1, L − 1` 与 `dp − 1, dp + L − 1` | Lean | `prop_5_2` |
+| Example 3.1（`m = 105`、`p = 211` 的四个最大间隙）；Example 4.2（`m = 30, 60`、`p = 17` 的最大间隙与端点系数；`m = 30`、`p = 13` 时最大间隙为 6、共 4 个）；Theorem 1.1 之后未编号的例子（`m = 15`、`p = 13, 17`） | Lean | `example_3_1`、`example_4_2_m30`、`example_4_2_m60`、`example_4_2_m30_p13`、`example_after_theorem_1_1` |
+| `Φ_195` 的显式形式（由 `Φ_15(x^13) = Φ_195(x)Φ_15(x)` 用 `ring` 验证后约去 `Φ_15`）及其间隙（`decide +kernel` 在显式系数上检查，不用 `native_decide`） | Lean + 内核计算 | `cyclotomic_195_eq`、`gaps_cyclotomic_195`、`maxGap_cyclotomic_195` |
 | 未形式化的两处无编号评注：§4 末尾关于"`m` 偶且无平方因子、`p < r` 时的实际最大间隙"的说明；§5 末尾"`m = 2` 时唯一的块是 `1 − x`"的一句话 | 文献（未形式化） | — |
 | Thm 1.1：`m < 80`（奇、无平方因子）、`p < 260` 的 1717 组；Cor 1.2：`m < 130`（奇、有平方因子）、`p < 200` 的 535 组；Thm 4.1：`m < 130`（偶）、`p < 200` 的 2810 组（含论文 Example 4.2）；§5：`m < 70`、`p < 60` 的 936 组（式 (5.1) 与两个命题中零段的起点集合）。直接计算 `Φ_{mp}` 的系数，陈述全部吻合；`Φ₂₅₅` 的最大间隙为 `(7,15)`、`(113,121)`，与论文例子一致 | 外部计算 | `scripts/cyclotomic_gap/check_gaps.py` |
 
