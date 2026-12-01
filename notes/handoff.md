@@ -9,10 +9,9 @@
   - 结论：边界情形已有更短的先例；k = 6 已由 MaxwellLaw 用计算机辅助证明（Lean 未完成）。这条线已告一段落。
 - `LeanSmallProblems/Erdos216.lean`：**Horton 定理**（k ≥ 7 时空凸 k 边形的 g(k) 不存在），已完整证明，只用三条标准公理。笔记见 `notes/erdos216.md`。
   - 另一个 AI 实例已复核：编译、公理、陈述含义。
-  - 用户待办：README 中 216 的"使用模型"一栏由用户自己填（会话规则不允许 AI 把型号写进仓库）；"人工核对"一栏待用户读完定义后修改。
+  - README 的"使用模型""人工核对"两栏已按用户要求填写（2026-12-01）。
   - 是否在 formal-conjectures PR #6775 下留评论，由用户决定。不要代发。
 - `LeanSmallProblems/CyclotomicGap.lean`：arXiv:2611.22795（分圆多项式最大间隙）的 Theorem 1.1 与 Ambrosino–Hong–Lee、Zhang 两个猜想，已完整证明，只用三条标准公理。笔记见 `notes/cyclotomic-gap.md`。
-  - 用户待办：README 中该行的"使用模型"和"人工核对"两栏。
   - Cor 1.2、Thm 4.1（偶数 `m`）、§5（零段，Prop 5.1/5.2 与式 (5.1)）也已证明，论文编号的结果全部完成（约 2400 行）。
   - 撞车检查（2026-12-01）：没有发现别人的形式化，详见 `notes/cyclotomic-gap.md` 末尾。
 - `notes/arxiv-candidates.md`：2026-11-17 至 12-01 的 arXiv math.NT/math.CO 选题候选（#1 已完成）。
