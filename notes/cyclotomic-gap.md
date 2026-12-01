@@ -3,7 +3,7 @@
 2026-12-01。选题理由见 `notes/arxiv-candidates.md`（候选 #1）。
 
 ## 结果
-- `LeanSmallProblems/CyclotomicGap.lean`，约 1560 行，`lake build` 通过。
+- `LeanSmallProblems/CyclotomicGap.lean`，约 2400 行，`lake build` 通过。
 - 无 `sorry`、无 `native_decide`、无自定义 `axiom`。
 - 主要定理的 `#print axioms` 只有 `propext`、`Classical.choice`、`Quot.sound`：`gap_le_totient`、`theorem_1_1_i`、`theorem_1_1_ii`、`isGap_totient_iff`、`coeff_endpoints`、`ncard_maxGaps`、`ambrosino_hong_lee`、`zhang`。
 - 覆盖论文的 Prop 2.1、Lemma 2.2、Theorem 1.1 全部内容（(i)、(ii)、位置、端点系数、个数），以及由它推出的 Ambrosino–Hong–Lee 猜想与 Zhang 猜想。
@@ -13,7 +13,12 @@
 - 第三轮补上了 §4 的 Theorem 4.1（`m` 为偶数）：`theorem_4_1`、`theorem_4_1_iff`、`theorem_4_1_coeff`、`theorem_4_1_ncard`、`theorem_4_1_r_one`，新增 351 行（事前估计 350–450 行）。
   - 新引理：`Φ_{2k}(x) = Φ_k(−x)`（`k > 1` 奇；`−ζ` 是本原 `2k` 次根，`Φ_k(−x)` 首一且次数为 `φ(2k)`，用极小多项式整除再比次数）；`[x^n] f(−x) = (−1)^n [x^n] f`；`g(F(x^h)) = h·g(F)`。
   - 论文中的 `r`（不同奇素因子之积）定义为 `oddRad m = ∏_{q ∈ primeFactors m \ {2}} q`，`h = m/(2r)`。
-- **未做**：§5（周期系数块里的零段）、§4 末尾的评注。
+- 第四轮补上了 §5（周期块中的零段）：`coeff_eq_blk`（式 (5.1)）、`prop_5_1`、`prop_5_2`，新增 834 行（事前估计 700–1000 行）。
+  - 记号：`cyc m f t` 是 `f %ₘ (x^m − 1)` 在 `t mod m` 处的系数（论文的 `G[t]`）；`blockU m = (1 − x^m) /ₘ Φ_m`；`blk m p i t` 是 `G_i = U(x)P_i(x^p)` 的 `G_i[t]`。零段用"从 `t` 起连续 `ℓ` 个循环位置为零"表示，论文的"止于 `e`"即起点 `e − ℓ + 1`。
+  - 基础设施：`cyc` 可加、`ℤ`-线性，乘 `x^s` 是循环移位（`cyc_X_pow_mul`，对单项式归纳）。
+  - 窗口引理 `window_dvd`：把零段旋转到最高位，代表元被 `U` 整除且次数 `< m − ℓ`，于是要么为零、要么是 `U` 的常数倍，得到 `Φ_m ∣ x^s A − c`（论文 (5.2) 与 Prop 5.1 证明中的论证）。
+  - Prop 5.2 用到：`Φ_m(x) = Φ_r(−x^h)`、`P_i` 与 `expand`/`comp(−X)` 交换、`−η` 是本原 `r` 次根（`η` 为本原 `2r` 次根）、`Φ_m ∣ x^{m/2} + 1`（于是 `x^L U ≡ −U`）、整数 `c = ζ^s` 推出 `m ∣ 2s`。
+- **未单独形式化**：§4 末尾的评注（偶且无平方因子的 `m`，`p < r` 时实际最大值），§5 末尾 `m = 2` 的一句话。论文编号的结果（Prop 2.1、Lemma 2.2、Thm 1.1、Cor 1.2、Thm 4.1、Prop 5.1、Prop 5.2、式 (5.1)）已全部形式化。
 
 ## 和论文证明的差别
 1. **Lemma 2.2 的写法**：论文证 `|P_i(η)|² ∉ ℚ`。这里改为证 `P_i(η)·P_i(η⁻¹) ≠ C`（`C ∈ ℤ`），这样不用碰复共轭。
@@ -39,6 +44,7 @@
   - `Φ₂₅₅` 的两个最大间隙为 `(7,15)`、`(113,121)`，与论文的例子一致。
   - Cor 1.2：`m < 130` 奇且有平方因子、`p < 200`，共 535 组，阈值换成 `rad(m)`，同样全部吻合。
   - Thm 4.1：`m < 130` 偶、`p < 200`，共 2810 组，全部吻合；论文 Example 4.2（`m = 30, 60`，`p = 17`）的位置与符号一致。
+  - §5：`m < 70`（奇数时要求无平方因子）、`p < 60`，共 936 组：直接算出各块 `G_i` 的循环系数，核对式 (5.1)、无长为 `d` 的零段、长为 `d − 1` 的零段的起点集合，全部吻合。
   - 脚本用 Möbius 乘积 `∏(x^d − 1)^{μ(n/d)}` 计算 `Φ_n`（不依赖 `Φ_{mp}(x) = Φ_{sp}(x^h)`，与 Lean 证明的路线独立）。
 
 ## 可能的后续
@@ -56,4 +62,5 @@
   - Al-Kateeb–Ambrosino–Hong–Lee（arXiv:1911.11667，JNT 229 (2021)）证明了 `p > m` 时 `g = φ(m)`；
   - Involve 19(1)（2026-01）有一篇证明 `Φ_{3pq}` 情形的 Zhang 个数猜想，可能就是论文引用的 Benoist–Perucca [8]（全文付费，未核实）；
   - Zheng（本论文）完成了 `p < m` 的严格不等式和一般个数公式。
-- 局限：GitHub 代码搜索够不到本会话以外的仓库，没搜代码内容；Lean Zulip 没查。
+- Lean Zulip（2026-12-01 补查）：三次网络搜索（限定 leanprover-community.github.io）只找到 2020–2021 年关于分圆多项式定义、分圆域的讨论和 Mathlib 的 `Cyclotomic105` 反例页；直接下载归档中 maths、Is there code for X?、new members、mathlib4、general 五个频道的话题列表，按 cyclotomic/palindrom/reciprocal 筛选，命中的都是分圆域、分圆特征、定义方式、不可约因子等，没有关于系数间隙、回文性或 `Φ_{2n}(x) = Φ_n(−x)` 的话题。只查了话题标题，没查消息正文。
+- 局限：GitHub 代码搜索够不到本会话以外的仓库，没搜代码内容。

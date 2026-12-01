@@ -122,3 +122,53 @@ for m in range(2, 130, 2):
 print("Thm 4.1: checked", cnt3, "pairs (m even < 130, p < 200), mismatches:", bad3)
 F = cyc(30 * 17); print("m=30,p=17 max gaps:", sorted((a, b, F[a], F[b]) for a, b in gaps_of(F) if b - a == 8))
 F = cyc(60 * 17); print("m=60,p=17 max gaps:", sorted((a, b, F[a], F[b]) for a, b in gaps_of(F) if b - a == 16))
+
+# §5：块 G_i = U(x) P_i(x^p) mod (x^m - 1)，U = (1 - x^m)/Φ_m
+def polymul(a, b):
+    r = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b):
+                r[i + j] += x * y
+    return r
+def blocks(m, p):
+    Phi = list(cyc(m)); d = len(Phi) - 1
+    U = polydiv([1] + [0] * (m - 1) + [-1], Phi)  # (1 - x^m) / Φ_m
+    G = []
+    for i in range(d):
+        Pxp = [0] * (p * i + 1)
+        for j in range(i + 1): Pxp[p * j] = Phi[j]
+        W = polymul(U, Pxp); g = [0] * m
+        for k, c in enumerate(W): g[k % m] += c
+        G.append(g)
+    return d, G
+def windows(g, ell):  # 起点 t（0 ≤ t < m），使 g[t], …, g[t+ell-1]（循环）全为零
+    m = len(g)
+    return {t for t in range(m) if all(g[(t + u) % m] == 0 for u in range(ell))}
+bad5 = 0; cnt5 = 0
+for m in range(3, 70):
+    for p in range(2, 60):
+        if not isprime(p) or m % p == 0: continue
+        if m % 2 == 1 and not sqfree(m): continue
+        d, G = blocks(m, p); F = cyc(m * p); D = d * (p - 1)
+        ok = True
+        # (5.1)
+        for t in range(D + 1):
+            for w in range(t, min(t + d - 1, D) + 1):
+                ok &= F[t] == G[w // p][t % m] if w // p < d else True
+        for i in range(d):
+            ok &= not windows(G[i], d)
+        if m % 2 == 1:
+            exp = {0: {(m - d + 1) % m}, d - 1: {(m - d + 1 + d * p) % m}}
+            for i in range(d):
+                ok &= windows(G[i], d - 1) == exp.get(i, set())
+        elif m > 2:
+            r = rad(m) // 2; h = m // (2 * r); L = m // 2
+            for i in range(d):
+                W = windows(G[i], d - 1); e = set()
+                if i < h: e |= {(m - d + 1) % m, (m - d + 1 + L) % m}
+                if i >= d - h: e |= {(m - d + 1 + d * p) % m, (m - d + 1 + d * p + L) % m}
+                ok &= W == e
+        cnt5 += 1
+        if not ok: bad5 += 1; print("MISMATCH (§5)", m, p)
+print("§5: checked", cnt5, "pairs (m < 70, p < 60; odd m squarefree), mismatches:", bad5)

@@ -7,7 +7,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | --- | --- | --- | --- | --- | --- | --- |
 | Erdős #677：`lcm(m+1..m+k) ≠ lcm(n+1..n+k)`（`m ≥ n+k`） | [`LeanSmallProblems/Erdos677.lean`](LeanSmallProblems/Erdos677.lean) | [erdosproblems.com/677](https://www.erdosproblems.com/677)（Erdős 1979） | 取自 [formal-conjectures `ErdosProblems/677.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean)（`lcmInterval` 定义与 `erdos_677` 陈述逐字照搬） | 主猜想：仅陈述（含 `sorry`，开放问题）；已证明 k ≤ 2、k = 4、边界情形 `m = n+k`（所有 k）、两种表述等价等部分结果（见下文） | Claude Opus 5.5 | 定理陈述经用户和另一个独立的 AI 实例核对，并在本地重新编译、检查了公理（2026-11-30） |
 | Erdős #216：k ≥ 7 时 g(k) 不存在（空凸 k 边形，Horton 集） | [`LeanSmallProblems/Erdos216.lean`](LeanSmallProblems/Erdos216.lean) | [erdosproblems.com/216](https://www.erdosproblems.com/216)（状态 disproved；Horton 1983） | 定义照抄 formal-conjectures **未合并的** [PR #6775](https://github.com/google-deepmind/formal-conjectures/pull/6775)（`HasEmptyConvexNGon`、`cardSet`；`ConvexIndep`、`NonTrilinear` 按 `FormalConjecturesForMathlib` 的定义展开） | 已证明：`cardSet_eq_empty`（n ≥ 7 时 `cardSet n = ∅`，即 PR 中的 `erdos_216.variants.horton`）与 `erdos_216`（主问题的否定答案）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Code（云端会话） | 另一个独立的 AI 实例复核（2026-12-01）：从头编译通过，三个定理只依赖三条标准公理，逐条读过定义与最终定理的含义；人工逐条核对定义：待用户 |
-| 分圆多项式系数的最大间隙（arXiv:2611.22795 Thm 1.1；Ambrosino–Hong–Lee 猜想、Zhang 猜想） | [`LeanSmallProblems/CyclotomicGap.lean`](LeanSmallProblems/CyclotomicGap.lean) | Qi-Yang Zheng, [arXiv:2611.22795](https://arxiv.org/abs/2611.22795)（2026-11-17） | 自己写的（`IsGap`、`maxGap`、`numMaxGaps` 按论文定义；论文未附 Lean 代码） | 已证明：Prop 2.1、Thm 1.1 (i)(ii)（含位置、端点系数、个数 `2⌊p/m⌋`）、两个猜想、Cor 1.2（`m` 奇但有平方因子）、Thm 4.1（`m` 为偶数）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。论文的 §5 未做 | Claude Code（云端会话） | 陈述待用户核对；已用 Python 对奇数 `m` 的 `(m, p)` 数值核对陈述（2026-12-01） |
+| 分圆多项式系数的最大间隙（arXiv:2611.22795 Thm 1.1；Ambrosino–Hong–Lee 猜想、Zhang 猜想） | [`LeanSmallProblems/CyclotomicGap.lean`](LeanSmallProblems/CyclotomicGap.lean) | Qi-Yang Zheng, [arXiv:2611.22795](https://arxiv.org/abs/2611.22795)（2026-11-17） | 自己写的（`IsGap`、`maxGap`、`numMaxGaps` 按论文定义；论文未附 Lean 代码） | 已证明：Prop 2.1、Thm 1.1 (i)(ii)（含位置、端点系数、个数 `2⌊p/m⌋`）、两个猜想、Cor 1.2（`m` 奇但有平方因子）、Thm 4.1（`m` 为偶数）、§5 的式 (5.1) 与 Prop 5.1、5.2（零段）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。论文全部编号结果均已形式化 | Claude Code（云端会话） | 陈述待用户核对；已用 Python 对奇数 `m` 的 `(m, p)` 数值核对陈述（2026-12-01） |
 
 ## Erdős #677 详细说明
 
@@ -159,7 +159,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 这完成了 Ambrosino–Hong–Lee 猜想（`g = φ(m)` 当且仅当 `p > m`），并证明了 Zhang 猜想（`N = 2⌊p/m⌋`）。
 
-**本项目的结果**（`LeanSmallProblems/CyclotomicGap.lean`，约 1560 行）：
+**本项目的结果**（`LeanSmallProblems/CyclotomicGap.lean`，约 2400 行）：
 
 | 结论 | 可信度 | Lean 名称 |
 | --- | --- | --- |
@@ -176,9 +176,12 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | `h` 的素因子都整除 `n` 时 `Φ_n(x^h) = Φ_{nh}(x)` | Lean | `expand_cyclotomic_of_prime_dvd` |
 | Thm 4.1：`m` 偶，`r` 为 `m` 的不同奇素因子之积，`h = m/(2r)`，`L = m/2`：`g(Φ_{mp}) = h·g(Φ_{rp}) ≤ φ(m)`，`g = φ(m) ↔ p > r`；`r > 1` 时最大间隙为 `(jL − d, jL)`、`(D − jL, D − jL + d)`（`1 ≤ j ≤ ⌊p/r⌋`），端点系数 `((−1)^{j+1}, (−1)^j)`、`((−1)^j, (−1)^{j+1})`，共 `2⌊p/r⌋` 个；`r = 1` 时间隙恰为 `(kh, (k+1)h)`，共 `p − 1` 个 | Lean | `theorem_4_1`、`theorem_4_1_iff`、`theorem_4_1_coeff`、`theorem_4_1_ncard`、`theorem_4_1_r_one` |
 | `k > 1` 奇时 `Φ_{2k}(x) = Φ_k(−x)`（Mathlib 中没有） | Lean | `cyclotomic_two_mul_of_odd` |
-| §5（周期块中的零段）、§4 末尾的评注 | 文献（本项目未形式化） | — |
-| Thm 1.1：`m < 80`（奇、无平方因子）、`p < 260` 的 1717 组；Cor 1.2：`m < 130`（奇、有平方因子）、`p < 200` 的 535 组；Thm 4.1：`m < 130`（偶）、`p < 200` 的 2810 组（含论文 Example 4.2）。直接计算 `Φ_{mp}` 的系数，陈述全部吻合；`Φ₂₅₅` 的最大间隙为 `(7,15)`、`(113,121)`，与论文例子一致 | 外部计算 | `scripts/cyclotomic_gap/check_gaps.py` |
+| §5 式 (5.1)：在 `ℤ[x]/(x^m − 1)` 中 `G_i = U(x)P_i(x^p)`，`t ≤ w ≤ t + d − 1` 时 `[x^t]Φ_{mp} = G_{⌊w/p⌋}[t]` | Lean | `coeff_eq_blk` |
+| Prop 5.1（`m` 奇且无平方因子）：没有块含 `d` 个循环连续零；含 `d − 1` 个的恰为 `G_0`、`G_{d−1}`，每周期各一段，止于 `−1`、`dp − 1` | Lean | `prop_5_1` |
+| Prop 5.2（`m > 2` 偶）：含 `d − 1` 个循环连续零的恰为 `i < h` 与 `i ≥ d − h`，每周期各两段，止于 `−1, L − 1` 与 `dp − 1, dp + L − 1` | Lean | `prop_5_2` |
+| §4 末尾的评注、§5 末尾关于 `m = 2` 的一句话 | 文献（未单独形式化） | — |
+| Thm 1.1：`m < 80`（奇、无平方因子）、`p < 260` 的 1717 组；Cor 1.2：`m < 130`（奇、有平方因子）、`p < 200` 的 535 组；Thm 4.1：`m < 130`（偶）、`p < 200` 的 2810 组（含论文 Example 4.2）；§5：`m < 70`、`p < 60` 的 936 组（式 (5.1) 与两个命题中零段的起点集合）。直接计算 `Φ_{mp}` 的系数，陈述全部吻合；`Φ₂₅₅` 的最大间隙为 `(7,15)`、`(113,121)`，与论文例子一致 | 外部计算 | `scripts/cyclotomic_gap/check_gaps.py` |
 
 **陈述的忠实性**：`IsGap f a b` 定义为 `a < b`、两端系数非零、中间系数全为零，与论文"支撑中相邻两元素"一致；`maxGap` 是间隙长度集合的上确界，`numMaxGaps` 是长度等于 `maxGap` 的间隙个数。主定理不需要论文猜想中"`p` 是 `n` 的最大素因子"这一条件（论文的 Theorem 1.1 本身也不需要）。
 
-**先例检索**（2026-12-01，选题时和完成后各查一次）：open-math-agents、formal-conjectures、Mathlib 的 PR/issue，以及 GitHub 仓库搜索（编号、"cyclotomic gap"、"Ambrosino" 等关键词），都没有这篇论文或这些猜想的 Lean 形式化；网络搜索也没有找到。论文没有附代码。数学上的先例：`p > m` 时的长度公式由 Al-Kateeb–Ambrosino–Hong–Lee（[arXiv:1911.11667](https://arxiv.org/abs/1911.11667)，JNT 2021）证明，`m = 3q` 时的个数由 Benoist–Perucca 证明（论文 [8]）。详见 [`notes/arxiv-candidates.md`](notes/arxiv-candidates.md) 与 [`notes/cyclotomic-gap.md`](notes/cyclotomic-gap.md)。
+**先例检索**（2026-12-01，选题时和完成后各查一次）：open-math-agents、formal-conjectures、Mathlib 的 PR/issue，以及 GitHub 仓库搜索（编号、"cyclotomic gap"、"Ambrosino" 等关键词），都没有这篇论文或这些猜想的 Lean 形式化；网络搜索也没有找到；Lean Zulip 归档中没有关于分圆多项式系数间隙、回文性或 `Φ_{2n}(x) = Φ_n(−x)` 的话题（只查了话题标题）。论文没有附代码。数学上的先例：`p > m` 时的长度公式由 Al-Kateeb–Ambrosino–Hong–Lee（[arXiv:1911.11667](https://arxiv.org/abs/1911.11667)，JNT 2021）证明，`m = 3q` 时的个数由 Benoist–Perucca 证明（论文 [8]）。详见 [`notes/arxiv-candidates.md`](notes/arxiv-candidates.md) 与 [`notes/cyclotomic-gap.md`](notes/cyclotomic-gap.md)。

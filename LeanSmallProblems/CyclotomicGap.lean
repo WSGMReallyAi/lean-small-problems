@@ -39,7 +39,15 @@ public import Mathlib
   做法：`Φ_{2k}(x) = Φ_k(-x)`（`k > 1` 奇，`cyclotomic_two_mul_of_odd`，Mathlib 中没有），
   于是 `Φ_{mp}(x) = Φ_{rp}(-x^h)`；`x ↦ -x` 不改变支撑，只给系数乘 `(-1)^a`。
 
-论文 §4 末尾的评注（`m` 偶且无平方因子时的进一步说明）和 §5（周期块中的零段）**没有**形式化。
+* §5（周期块中的零段）：在 `ℤ[x]/(x^m - 1)` 中取 `U = (1 - x^m)/Φ_m`（`blockU`），块
+  `G_i = U(x)P_i(x^p)`，`blk m p i t` 是其代表元在剩余类 `t mod m` 处的系数（`cyc`）。
+  `coeff_eq_blk`（式 (5.1)：`t ≤ w ≤ t + d - 1` 时 `[x^t]Φ_{mp} = G_{⌊w/p⌋}[t]`）；
+  `prop_5_1`（`m` 奇且无平方因子：没有块含 `d` 个循环连续零；含 `d - 1` 个的恰为 `G_0`、`G_{d-1}`，
+  每周期各一段，止于 `-1` 与 `dp - 1`）；`prop_5_2`（`m > 2` 偶：含 `d - 1` 个的恰为 `i < h` 与
+  `i ≥ d - h`，每周期各两段，止于 `-1, L - 1` 与 `dp - 1, dp + L - 1`）。
+  关键是窗口引理 `window_dvd`：块中 `ℓ ≥ d - 1` 个循环连续零经旋转后给出 `Φ_m ∣ x^s A - c`。
+
+论文 §4 末尾的评注（`m` 偶且无平方因子时的进一步说明）与 §5 末尾 `m = 2` 的一句话没有单独形式化。
 
 ## 证明思路（照论文，个别处改写）
 
@@ -1559,6 +1567,844 @@ theorem theorem_4_1_r_one {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 0 
     intro k k' hkk
     simp only [Prod.mk.injEq] at hkk
     exact Nat.eq_of_mul_eq_mul_right hh hkk.1
+
+/-! ## §5：周期块中的零段
+
+在 `R = ℤ[x]/(x^m - 1)` 中工作。`cyc m f t` 是 `f` 模 `x^m - 1` 的代表元（次数 `< m`）
+在剩余类 `t mod m` 处的系数，即论文中的 `G[t]`。乘以 `x` 是循环移位（`cyc_X_pow_mul`）。 -/
+
+theorem monic_X_pow_sub_one {m : ℕ} (hm : 0 < m) : (X ^ m - 1 : ℤ[X]).Monic := by
+  simpa using monic_X_pow_sub_C (1 : ℤ) hm.ne'
+
+theorem natDegree_X_pow_sub_one {m : ℕ} : (X ^ m - 1 : ℤ[X]).natDegree = m := by
+  rw [show (X ^ m - 1 : ℤ[X]) = X ^ m - C 1 by simp, natDegree_X_pow_sub_C]
+
+/-- 论文中的 `G[t]`：`f` 模 `x^m - 1` 的代表元在剩余类 `t mod m` 处的系数。 -/
+def cyc (m : ℕ) (f : ℤ[X]) (t : ℕ) : ℤ := (f %ₘ (X ^ m - 1)).coeff (t % m)
+
+theorem cyc_mod (m : ℕ) (f : ℤ[X]) (t : ℕ) : cyc m f (t % m) = cyc m f t := by
+  simp [cyc]
+
+theorem cyc_congr {m : ℕ} (f : ℤ[X]) {t t' : ℕ} (h : t % m = t' % m) : cyc m f t = cyc m f t' := by
+  simp [cyc, h]
+
+theorem cyc_add (m : ℕ) (f g : ℤ[X]) (t : ℕ) : cyc m (f + g) t = cyc m f t + cyc m g t := by
+  simp [cyc, add_modByMonic]
+
+theorem cyc_neg (m : ℕ) (f : ℤ[X]) (t : ℕ) : cyc m (-f) t = -cyc m f t := by
+  simp [cyc, neg_modByMonic]
+
+theorem cyc_sub (m : ℕ) (f g : ℤ[X]) (t : ℕ) : cyc m (f - g) t = cyc m f t - cyc m g t := by
+  simp [cyc, sub_modByMonic]
+
+theorem cyc_finset_sum (m : ℕ) {ι : Type*} (s : Finset ι) (f : ι → ℤ[X]) (t : ℕ) :
+    cyc m (∑ i ∈ s, f i) t = ∑ i ∈ s, cyc m (f i) t := by
+  have : (∑ i ∈ s, f i) %ₘ (X ^ m - 1) = ∑ i ∈ s, (f i %ₘ (X ^ m - 1)) :=
+    map_sum (modByMonicHom (X ^ m - 1)) f s
+  simp [cyc, this]
+
+/-- `x^m - 1` 的倍数在 `R` 中为零。 -/
+theorem cyc_of_dvd {m : ℕ} (hm : 0 < m) {f : ℤ[X]} (h : X ^ m - 1 ∣ f) (t : ℕ) : cyc m f t = 0 := by
+  simp [cyc, (modByMonic_eq_zero_iff_dvd (monic_X_pow_sub_one hm)).mpr h]
+
+/-- 次数 `< m` 的多项式就是自己的代表元。 -/
+theorem cyc_of_natDegree_lt {m : ℕ} (hm : 0 < m) {f : ℤ[X]} (hf : f.natDegree < m) {t : ℕ}
+    (ht : t < m) : cyc m f t = f.coeff t := by
+  have : f %ₘ (X ^ m - 1) = f := by
+    rw [modByMonic_eq_self_iff (monic_X_pow_sub_one hm)]
+    rw [degree_eq_natDegree (monic_X_pow_sub_one hm).ne_zero, natDegree_X_pow_sub_one]
+    exact (degree_le_natDegree).trans_lt (by exact_mod_cast hf)
+  simp [cyc, this, Nat.mod_eq_of_lt ht]
+
+/-- 单项式：`cyc m (a x^k) t = a`（`k ≡ t mod m`）或 `0`。 -/
+theorem cyc_C_mul_X_pow {m : ℕ} (hm : 0 < m) (a : ℤ) (k t : ℕ) :
+    cyc m (C a * X ^ k) t = if k % m = t % m then a else 0 := by
+  have hdvd : X ^ m - 1 ∣ C a * X ^ k - C a * X ^ (k % m) := by
+    have hk : (X : ℤ[X]) ^ k = X ^ (k % m) * (X ^ m) ^ (k / m) := by
+      rw [← pow_mul, ← pow_add, Nat.mod_add_div]
+    have : C a * X ^ k - C a * X ^ (k % m) =
+        C a * X ^ (k % m) * ((X ^ m) ^ (k / m) - 1 ^ (k / m)) := by
+      rw [hk, one_pow]; ring
+    rw [this]
+    exact Dvd.dvd.mul_left (sub_dvd_pow_sub_pow _ _ _) _
+  have hmod : (C a * X ^ k) %ₘ (X ^ m - 1) = C a * X ^ (k % m) := by
+    rw [modByMonic_eq_of_dvd_sub (monic_X_pow_sub_one hm) hdvd,
+      modByMonic_eq_self_iff (monic_X_pow_sub_one hm),
+      degree_eq_natDegree (monic_X_pow_sub_one hm).ne_zero, natDegree_X_pow_sub_one]
+    exact (degree_C_mul_X_pow_le _ _).trans_lt (by exact_mod_cast Nat.mod_lt k hm)
+  simp only [cyc, hmod, coeff_C_mul_X_pow]
+  by_cases h : k % m = t % m
+  · rw [ite_eq_left h.symm, ite_eq_left h]
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
+
+/-- 乘以 `x^s` 是循环移位：`G'[t + s] = G[t]`。 -/
+theorem cyc_X_pow_mul {m : ℕ} (hm : 0 < m) (s : ℕ) (f : ℤ[X]) (t : ℕ) :
+    cyc m (X ^ s * f) (t + s) = cyc m f t := by
+  induction f using Polynomial.induction_on' with
+  | add f g hf hg => rw [mul_add, cyc_add, cyc_add, hf, hg]
+  | monomial k a =>
+    rw [← C_mul_X_pow_eq_monomial, show X ^ s * (C a * X ^ k) = C a * X ^ (k + s) by ring,
+      cyc_C_mul_X_pow hm, cyc_C_mul_X_pow hm]
+    have : (k + s) % m = (t + s) % m ↔ k % m = t % m :=
+      ⟨fun h => Nat.ModEq.add_right_cancel' s h, fun h => Nat.ModEq.add_right s h⟩
+    by_cases h : k % m = t % m
+    · rw [ite_eq_left h, ite_eq_left (this.mpr h)]
+    · rw [ite_eq_right h, ite_eq_right (mt this.mp h)]
+
+/-- 论文中的 `U = (1 - x^m)/Φ_m`。 -/
+def blockU (m : ℕ) : ℤ[X] := (1 - X ^ m) /ₘ cyclotomic m ℤ
+
+theorem cyclotomic_mul_blockU (m : ℕ) : cyclotomic m ℤ * blockU m = 1 - X ^ m := by
+  have h := modByMonic_add_div (1 - X ^ m : ℤ[X]) (q := cyclotomic m ℤ)
+  have hdvd : cyclotomic m ℤ ∣ 1 - X ^ m := by
+    rw [← neg_sub]; exact (cyclotomic.dvd_X_pow_sub_one m ℤ).neg_right
+  rw [(modByMonic_eq_zero_iff_dvd (cyclotomic.monic m ℤ)).mpr hdvd, zero_add] at h
+  exact h
+
+theorem blockU_props {m : ℕ} (hm : 1 < m) :
+    blockU m ≠ 0 ∧ (blockU m).natDegree = m - m.totient ∧ (blockU m).coeff 0 = 1 := by
+  obtain ⟨U, hU, hdeg, h0, -⟩ := exists_U hm
+  have hUeq : blockU m = U :=
+    mul_left_cancel₀ (cyclotomic.monic m ℤ).ne_zero ((cyclotomic_mul_blockU m).trans hU.symm)
+  rw [hUeq]
+  refine ⟨fun h => by rw [h, coeff_zero] at h0; exact zero_ne_one h0, hdeg, h0⟩
+
+/-- `U ∣ x^m - 1`。 -/
+theorem blockU_dvd (m : ℕ) : blockU m ∣ X ^ m - 1 :=
+  ⟨-cyclotomic m ℤ, by rw [mul_neg, mul_comm, cyclotomic_mul_blockU]; ring⟩
+
+/-- 论文中的块 `G_i = U(x) P_i(x^p)`（在 `R` 中），`blk m p i t = G_i[t]`。 -/
+def blk (m p i : ℕ) (t : ℕ) : ℤ :=
+  cyc m (blockU m * expand ℤ p (psum (cyclotomic m ℤ) i)) t
+
+/-- (5.2) 的一个方向：`U·A ≡ U·B (mod x^m - 1)` 推出 `Φ_m ∣ A - B`。 -/
+theorem cyclotomic_dvd_of_blockU_mul {m : ℕ} (hm : 1 < m) {A B : ℤ[X]}
+    (h : X ^ m - 1 ∣ blockU m * A - blockU m * B) : cyclotomic m ℤ ∣ A - B := by
+  obtain ⟨q, hq⟩ := h
+  have hU0 := (blockU_props hm).1
+  have : blockU m * (A - B) = blockU m * (-cyclotomic m ℤ * q) := by
+    rw [mul_sub, hq, ← mul_assoc, mul_neg, mul_comm (blockU m), cyclotomic_mul_blockU]; ring
+  rw [mul_left_cancel₀ hU0 this]
+  exact ⟨-q, by ring⟩
+
+theorem aeval_eq_zero_of_cyclotomic_dvd {m : ℕ} (hm : 0 < m) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ m)
+    {f : ℤ[X]} (h : cyclotomic m ℤ ∣ f) : aeval ζ f = 0 := by
+  obtain ⟨g, rfl⟩ := h
+  rw [map_mul, aeval_cyclotomic_eq_zero hm hζ, zero_mul]
+
+/-- **窗口引理**：若 `G = U·A` 在剩余类 `t, t+1, …, t+ℓ-1` 处为零（`φ(m) - 1 ≤ ℓ ≤ m`），
+则存在 `s`（使 `t + s ≡ m - ℓ`）和整数 `c`，使 `Φ_m ∣ x^s A - c`；`ℓ ≥ φ(m)` 时 `c = 0`。
+证明：把零段旋转到最高的 `ℓ` 个位置，代表元被 `U` 整除、次数 `< m - ℓ ≤ deg U + 1`。 -/
+theorem window_dvd {m : ℕ} (hm : 1 < m) (A : ℤ[X]) {t ℓ : ℕ} (hℓ : m.totient - 1 ≤ ℓ)
+    (hℓ1 : 1 ≤ ℓ) (hℓm : ℓ ≤ m) (hz : ∀ u < ℓ, cyc m (blockU m * A) (t + u) = 0) :
+    ∃ s c, (t + s) % m = m - ℓ ∧ cyclotomic m ℤ ∣ X ^ s * A - C c ∧ (m.totient ≤ ℓ → c = 0) := by
+  have hm0 : 0 < m := by omega
+  obtain ⟨hU0, hUdeg, -⟩ := blockU_props hm
+  have hd : m.totient < m := Nat.totient_lt m hm
+  have hdpos : 0 < m.totient := Nat.totient_pos.mpr hm0
+  -- 选 `s` 使 `t + s ≡ m - ℓ`
+  obtain ⟨s, hs⟩ : ∃ s, (t + s) % m = m - ℓ := by
+    have h1 : t + 1 ≤ m * (t + 1) := Nat.le_mul_of_pos_left _ hm0
+    refine ⟨(m - ℓ) + m * (t + 1) - t, ?_⟩
+    have : t + ((m - ℓ) + m * (t + 1) - t) = (m - ℓ) + m * (t + 1) := by omega
+    rw [this, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by omega)]
+  have hmod : t + s ≡ m - ℓ [MOD m] := by
+    unfold Nat.ModEq; rw [hs, Nat.mod_eq_of_lt (by omega)]
+  set R := (X ^ s * (blockU m * A)) %ₘ (X ^ m - 1) with hR
+  -- `R` 的高位系数为零
+  have hRhigh : ∀ k, m - ℓ ≤ k → R.coeff k = 0 := by
+    intro k hk
+    rcases Nat.lt_or_ge k m with hkm | hkm
+    · obtain ⟨u, rfl⟩ : ∃ u, k = m - ℓ + u := ⟨k - (m - ℓ), by omega⟩
+      have hu : u < ℓ := by omega
+      have h1 : cyc m (X ^ s * (blockU m * A)) (t + u + s) = 0 := by
+        rw [cyc_X_pow_mul hm0, hz u hu]
+      have h2 : (t + u + s) % m = (m - ℓ + u) % m := by
+        rw [show t + u + s = t + s + u by ring]
+        exact Nat.ModEq.add_right u hmod
+      rw [cyc_congr _ h2] at h1
+      rw [hR]
+      simpa [cyc, Nat.mod_eq_of_lt hkm] using h1
+    · rw [hR]
+      apply coeff_eq_zero_of_natDegree_lt
+      have := natDegree_modByMonic_lt (X ^ s * (blockU m * A)) (monic_X_pow_sub_one hm0)
+        (by
+          intro h
+          have := congrArg natDegree h
+          rw [natDegree_X_pow_sub_one, natDegree_one] at this
+          omega)
+      rw [natDegree_X_pow_sub_one] at this
+      omega
+  -- `U ∣ R`
+  have hUR : blockU m ∣ R := by
+    rw [hR, modByMonic_eq_sub_mul_div _ _]
+    exact dvd_sub (Dvd.dvd.mul_left (dvd_mul_right _ _) _) (Dvd.dvd.mul_right (blockU_dvd m) _)
+  obtain ⟨q, hq⟩ := hUR
+  -- `q` 是常数 `c`；`ℓ ≥ d` 时 `q = 0`
+  have hqc : q = C (q.coeff 0) ∧ (m.totient ≤ ℓ → q = 0) := by
+    by_cases hq0 : q = 0
+    · rw [hq0]; simp
+    · have hRdeg : R.natDegree = (m - m.totient) + q.natDegree := by
+        rw [hq, natDegree_mul hU0 hq0, hUdeg]
+      have hR0 : R ≠ 0 := by rw [hq]; exact mul_ne_zero hU0 hq0
+      have hlead : R.coeff R.natDegree ≠ 0 := leadingCoeff_ne_zero.mpr hR0
+      have hlt : R.natDegree < m - ℓ := by
+        by_contra hcon
+        exact hlead (hRhigh _ (by omega))
+      refine ⟨eq_C_of_natDegree_eq_zero (by omega), fun h => absurd hlt (by omega)⟩
+  refine ⟨s, q.coeff 0, hs, ?_, fun h => by rw [hqc.2 h, coeff_zero]⟩
+  apply cyclotomic_dvd_of_blockU_mul hm
+  have h1 := modByMonic_add_div (X ^ s * (blockU m * A)) (q := X ^ m - 1)
+  rw [← hR, hq, hqc.1] at h1
+  refine ⟨(X ^ s * (blockU m * A)) /ₘ (X ^ m - 1), ?_⟩
+  linear_combination -h1
+
+/-- `P_0 = 1`（`m > 1`）。 -/
+theorem psum_zero_eq_one {m : ℕ} (hm : 1 < m) : psum (cyclotomic m ℤ) 0 = 1 := by
+  simp [psum, cyclotomic_coeff_zero ℤ hm]
+
+/-- `P_{d-1} = Φ_m - x^d`。 -/
+theorem psum_totient_sub_one {m : ℕ} (hm : 0 < m) :
+    psum (cyclotomic m ℤ) (m.totient - 1) = cyclotomic m ℤ - X ^ m.totient := by
+  have hd : 0 < m.totient := Nat.totient_pos.mpr hm
+  ext k
+  rw [coeff_psum, coeff_sub, coeff_X_pow]
+  by_cases hk : k ≤ m.totient - 1
+  · rw [ite_eq_left hk, ite_eq_right (by omega), sub_zero]
+  · rw [ite_eq_right hk]
+    by_cases hkd : k = m.totient
+    · rw [ite_eq_left hkd, hkd, ← natDegree_cyclotomic m ℤ, (cyclotomic.monic m ℤ).coeff_natDegree,
+        sub_self]
+    · rw [ite_eq_right hkd, sub_zero, coeff_eq_zero_of_natDegree_lt]
+      rw [natDegree_cyclotomic]; omega
+
+/-- **Prop 5.1 / 5.2 的共同部分**（任意 `m > 1`、`p ∤ m`）：没有块含 `φ(m)` 个循环连续的零。 -/
+theorem blk_no_long_window {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 1 < m) {i : ℕ}
+    (hi : i < m.totient) (t : ℕ) : ¬ ∀ u < m.totient, blk m p i (t + u) = 0 := by
+  intro hz
+  have hm0 : 0 < m := by omega
+  obtain ⟨s, c, -, hdvd, hc⟩ :=
+    window_dvd hm (expand ℤ p (psum (cyclotomic m ℤ) i)) (by omega)
+      (Nat.totient_pos.mpr hm0) (Nat.totient_le m) hz
+  rw [hc le_rfl, C_0, sub_zero] at hdvd
+  obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ m := ⟨_, Complex.isPrimitiveRoot_exp m hm0.ne'⟩
+  have h := aeval_eq_zero_of_cyclotomic_dvd hm0 hζ hdvd
+  rw [map_mul, map_pow, aeval_X, expand_aeval] at h
+  have hη : IsPrimitiveRoot (ζ ^ p) m :=
+    hζ.pow_of_coprime p ((Nat.Prime.coprime_iff_not_dvd hp).mpr hpm)
+  refine aeval_ne_zero_of_natDegree_lt hm0 hη ?_ ((natDegree_psum_le _ _).trans_lt hi)
+    ((mul_eq_zero.mp h).resolve_left (pow_ne_zero _ (hζ.ne_zero hm0.ne')))
+  intro h0
+  have := congrArg (fun f => f.coeff 0) h0
+  simp only [coeff_psum, zero_le, ite_true, coeff_zero] at this
+  exact coeff_zero_cyclotomic_ne_zero hm0 this
+
+/-- 块 `G_0 = U`。 -/
+theorem blk_zero {m p : ℕ} (hm : 1 < m) (t : ℕ) : blk m p 0 t = cyc m (blockU m) t := by
+  simp [blk, psum_zero_eq_one hm]
+
+/-- 块 `G_{d-1} ≡ -x^{dp} U`。 -/
+theorem blk_last {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 1 < m) (t : ℕ) :
+    blk m p (m.totient - 1) (t + m.totient * p) = -cyc m (blockU m) t := by
+  have hm0 : 0 < m := by omega
+  unfold blk
+  rw [psum_totient_sub_one hm0, map_sub, cyclotomic_expand_eq_cyclotomic_mul hp hpm, mul_sub,
+    cyc_sub, cyc_of_dvd hm0, zero_sub, map_pow, expand_X, ← pow_mul, mul_comm (blockU m),
+    mul_comm p, cyc_X_pow_mul hm0]
+  refine ⟨-cyclotomic (m * p) ℤ, ?_⟩
+  rw [show blockU m * (cyclotomic (m * p) ℤ * cyclotomic m ℤ) =
+    cyclotomic (m * p) ℤ * (cyclotomic m ℤ * blockU m) by ring, cyclotomic_mul_blockU]
+  ring
+
+/-- `U` 在剩余类 `m - d + 1, …, m - 1` 处为零（`deg U = m - d`）。 -/
+theorem blockU_window {m : ℕ} (hm : 1 < m) {u : ℕ} (hu : u < m.totient - 1) :
+    cyc m (blockU m) (m - m.totient + 1 + u) = 0 := by
+  obtain ⟨-, hdeg, -⟩ := blockU_props hm
+  have hd : m.totient < m := Nat.totient_lt m hm
+  rw [cyc_of_natDegree_lt (by omega) (by omega) (by omega)]
+  exact coeff_eq_zero_of_natDegree_lt (by omega)
+
+theorem cyc_C_mul (m : ℕ) (a : ℤ) (f : ℤ[X]) (t : ℕ) : cyc m (C a * f) t = a * cyc m f t := by
+  have : (C a * f) %ₘ (X ^ m - 1) = C a * (f %ₘ (X ^ m - 1)) := by
+    rw [← smul_eq_C_mul, ← smul_eq_C_mul, smul_modByMonic]
+  unfold cyc
+  rw [this, coeff_C_mul]
+
+/-- 由窗口得到的整除关系在本原根处的形式：`ζ^s A(ζ) = c`。 -/
+theorem aeval_of_window {m : ℕ} (hm : 0 < m) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ m) {A : ℤ[X]}
+    {s : ℕ} {c : ℤ} (h : cyclotomic m ℤ ∣ X ^ s * A - C c) : ζ ^ s * aeval ζ A = c := by
+  have := aeval_eq_zero_of_cyclotomic_dvd hm hζ h
+  rw [map_sub, map_mul, map_pow, aeval_X, aeval_C, algebraMap_int_eq, eq_intCast] at this
+  linear_combination this
+
+/-! ### 式 (5.1)：`Φ_{mp}` 的系数由块读出 -/
+
+/-- `deg W < t + m` 时，`[x^t](W · ∑_{h ≤ t} x^{hm}) = W` 在剩余类 `t` 处的循环系数。 -/
+theorem coeff_mul_geom_eq_cyc {m : ℕ} (hm : 0 < m) {W : ℤ[X]} {t : ℕ}
+    (hW : W.natDegree < t + m) :
+    (W * ∑ h ∈ range (t + 1), (X ^ m) ^ h).coeff t = cyc m W t := by
+  conv_lhs => rw [as_sum_range_C_mul_X_pow' W hW]
+  conv_rhs => rw [as_sum_range_C_mul_X_pow' W hW]
+  rw [cyc_finset_sum, Finset.sum_mul, finsetSum_coeff]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  rw [Finset.mem_range] at hk
+  rw [cyc_C_mul_X_pow hm, mul_assoc, coeff_C_mul, Finset.mul_sum, finsetSum_coeff]
+  simp only [← pow_mul, ← pow_add, coeff_X_pow]
+  by_cases hkt : k % m = t % m
+  · rw [ite_eq_left hkt]
+    have hkle : k ≤ t := by
+      by_contra hcon
+      have h1 : (k - t) % m = 0 := Nat.sub_mod_eq_zero_of_mod_eq hkt
+      have h2 : 0 < k - t := by omega
+      have h3 : k - t < m := by omega
+      rw [Nat.mod_eq_of_lt h3] at h1
+      omega
+    obtain ⟨h₀, hh₀⟩ : m ∣ t - k := Nat.dvd_of_mod_eq_zero (Nat.sub_mod_eq_zero_of_mod_eq hkt.symm)
+    have hh₀N : h₀ < t + 1 := by
+      have : h₀ ≤ m * h₀ := Nat.le_mul_of_pos_left _ hm
+      omega
+    rw [Finset.sum_eq_single h₀]
+    · rw [ite_eq_left (by omega), mul_one]
+    · intro h _ hne
+      rw [ite_eq_right]
+      intro heq
+      apply hne
+      apply Nat.eq_of_mul_eq_mul_left hm
+      omega
+    · intro h; exact absurd (Finset.mem_range.mpr hh₀N) h
+  · rw [ite_eq_right hkt]
+    apply mul_eq_zero_of_right
+    apply Finset.sum_eq_zero
+    intro h _
+    rw [ite_eq_right]
+    intro heq
+    apply hkt
+    rw [heq, Nat.add_mul_mod_self_left]
+
+/-- **(5.1) 的 `w = t` 情形**：`[x^t]Φ_{mp} = G_{⌊t/p⌋}[t]`。 -/
+theorem coeff_eq_blk_self {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 1 < m) (t : ℕ) :
+    (cyclotomic (m * p) ℤ).coeff t = blk m p (t / p) t := by
+  have hm0 : 0 < m := by omega
+  obtain ⟨hU0, hUdeg, -⟩ := blockU_props hm
+  have hd : 0 < m.totient := Nat.totient_pos.mpr hm0
+  set W := blockU m * expand ℤ p (psum (cyclotomic m ℤ) (t / p)) with hW
+  have hWdeg : W.natDegree < t + m := by
+    rw [hW]
+    have h1 := natDegree_mul_le (p := blockU m) (q := expand ℤ p (psum (cyclotomic m ℤ) (t / p)))
+    rw [natDegree_expand] at h1
+    have h2 : (psum (cyclotomic m ℤ) (t / p)).natDegree * p ≤ t / p * p :=
+      Nat.mul_le_mul_right p (natDegree_psum_le _ _)
+    have h3 : t / p * p ≤ t := Nat.div_mul_le_self t p
+    omega
+  unfold blk
+  rw [← hW, ← coeff_mul_geom_eq_cyc hm0 hWdeg]
+  -- `x^{t+1} ∣ Φ_{mp} - W · ∑ x^{hm}`
+  have hmain : X ^ (t + 1) ∣ cyclotomic m ℤ *
+      (cyclotomic (m * p) ℤ - W * ∑ h ∈ range (t + 1), (X ^ m) ^ h) := by
+    have heq : cyclotomic m ℤ * (cyclotomic (m * p) ℤ - W * ∑ h ∈ range (t + 1), (X ^ m) ^ h) =
+        expand ℤ p (cyclotomic m ℤ - psum (cyclotomic m ℤ) (t / p)) +
+          (X ^ m) ^ (t + 1) * expand ℤ p (psum (cyclotomic m ℤ) (t / p)) := by
+      rw [hW, map_sub, cyclotomic_expand_eq_cyclotomic_mul hp hpm]
+      have := cyclotomic_mul_blockU m
+      have hg := mul_neg_geom_sum (X ^ m : ℤ[X]) (t + 1)
+      linear_combination (-(expand ℤ p) (psum (cyclotomic m ℤ) (t / p)) *
+        ∑ h ∈ range (t + 1), (X ^ m) ^ h) * this -
+        (expand ℤ p) (psum (cyclotomic m ℤ) (t / p)) * hg
+    rw [heq]
+    apply dvd_add
+    · rw [X_pow_dvd_iff]
+      intro k hk
+      rw [coeff_expand hp.pos, coeff_sub, coeff_psum]
+      split_ifs with h1 h2
+      · ring
+      · exfalso; exact h2 (Nat.div_le_div_right (by omega))
+      · rfl
+    · rw [← pow_mul]
+      exact Dvd.dvd.mul_right (pow_dvd_pow X (by nlinarith)) _
+  have hX : ¬ X ∣ cyclotomic m ℤ := by
+    rw [X_dvd_iff]; exact coeff_zero_cyclotomic_ne_zero hm0
+  have h := prime_X.pow_dvd_of_dvd_mul_left (t + 1) hX hmain
+  rw [X_pow_dvd_iff] at h
+  have := h t (by omega)
+  rwa [coeff_sub, sub_eq_zero] at this
+
+/-- **式 (5.1)**：`t ≤ w ≤ t + d - 1` 时 `[x^t]Φ_{mp} = G_{⌊w/p⌋}[t]`。 -/
+theorem coeff_eq_blk {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 1 < m) {t w : ℕ}
+    (htw : t ≤ w) (hwt : w ≤ t + (m.totient - 1)) :
+    (cyclotomic (m * p) ℤ).coeff t = blk m p (w / p) t := by
+  have hm0 : 0 < m := by omega
+  obtain ⟨-, hUdeg, -⟩ := blockU_props hm
+  have hdm : m.totient < m := Nat.totient_lt m hm
+  rw [coeff_eq_blk_self hp hpm hm]
+  have hle : t / p + 1 ≤ w / p + 1 := by have := Nat.div_le_div_right (c := p) htw; omega
+  -- `P_{⌊w/p⌋} = P_{⌊t/p⌋} + ∑_{⌊t/p⌋ < j ≤ ⌊w/p⌋} u_j x^j`
+  have hsplit : psum (cyclotomic m ℤ) (w / p) = psum (cyclotomic m ℤ) (t / p) +
+      ∑ j ∈ Finset.Ico (t / p + 1) (w / p + 1), monomial j ((cyclotomic m ℤ).coeff j) := by
+    unfold psum
+    rw [Finset.sum_range_add_sum_Ico _ hle]
+  unfold blk
+  rw [hsplit, map_add, mul_add, cyc_add, map_sum, Finset.mul_sum, cyc_finset_sum]
+  have hzero : ∀ j ∈ Finset.Ico (t / p + 1) (w / p + 1),
+      cyc m (blockU m * expand ℤ p (monomial j ((cyclotomic m ℤ).coeff j))) t = 0 := by
+    intro j hj
+    rw [Finset.mem_Ico] at hj
+    have hjp1 : t < j * p := by
+      have := Nat.lt_div_mul_add (a := t) hp.pos
+      have : (t / p + 1) * p ≤ j * p := Nat.mul_le_mul_right p (by omega)
+      nlinarith
+    have hjp2 : j * p ≤ w := by
+      have : j ≤ w / p := by omega
+      exact (Nat.mul_le_mul_right p this).trans (Nat.div_mul_le_self w p)
+    rw [expand_monomial, ← C_mul_X_pow_eq_monomial, mul_left_comm, cyc_C_mul, mul_comm (blockU m)]
+    have hrot : cyc m (X ^ (j * p) * blockU m) t = cyc m (X ^ (j * p) * blockU m)
+        ((t + m - j * p) + j * p) := cyc_congr _ (by
+          rw [show t + m - j * p + j * p = t + m by omega, Nat.add_mod_right])
+    rw [hrot, cyc_X_pow_mul hm0, cyc_of_natDegree_lt hm0 (by omega) (by omega),
+      coeff_eq_zero_of_natDegree_lt (p := blockU m) (by omega), mul_zero]
+  rw [Finset.sum_eq_zero hzero, add_zero]
+
+/-! ### Prop 5.1：`m` 奇且无平方因子 -/
+
+/-- `G_0` 中长为 `d - 1` 的零段恰好起于剩余类 `m - d + 1`（即止于 `-1`）。 -/
+theorem blk_zero_window_iff {m p : ℕ} (hm : 1 < m) (hodd : Odd m) (t : ℕ) :
+    (∀ u < m.totient - 1, blk m p 0 (t + u) = 0) ↔ t ≡ m - m.totient + 1 [MOD m] := by
+  have hm0 : 0 < m := by omega
+  have hd2 := two_le_totient_of_odd hm hodd
+  have hdm : m.totient < m := Nat.totient_lt m hm
+  constructor
+  · intro hz
+    have hz' : ∀ u < m.totient - 1, cyc m (blockU m * expand ℤ p (psum (cyclotomic m ℤ) 0))
+        (t + u) = 0 := hz
+    obtain ⟨s, c, hs, hdvd, -⟩ := window_dvd hm _ le_rfl (by omega) (by omega) hz'
+    obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ m := ⟨_, Complex.isPrimitiveRoot_exp m hm0.ne'⟩
+    have h := aeval_of_window hm0 hζ hdvd
+    rw [psum_zero_eq_one hm, map_one, map_one, mul_one] at h
+    obtain ⟨-, k, hk⟩ := eq_one_of_intCast_eq_pow hodd hζ h.symm
+    unfold Nat.ModEq
+    rw [hk, Nat.add_mul_mod_self_left] at hs
+    rw [hs, Nat.mod_eq_of_lt (by omega : m - m.totient + 1 < m)]
+    omega
+  · intro ht u hu
+    rw [blk_zero hm, cyc_congr _ (Nat.ModEq.add_right u ht), blockU_window hm hu]
+
+/-- `G_{d-1}` 中长为 `d - 1` 的零段恰好起于剩余类 `m - d + 1 + dp`（即止于 `dp - 1`）。 -/
+theorem blk_last_window_iff {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 1 < m) (hodd : Odd m)
+    (t : ℕ) :
+    (∀ u < m.totient - 1, blk m p (m.totient - 1) (t + u) = 0) ↔
+      t ≡ m - m.totient + 1 + m.totient * p [MOD m] := by
+  have hm0 : 0 < m := by omega
+  have hd2 := two_le_totient_of_odd hm hodd
+  have hdm : m.totient < m := Nat.totient_lt m hm
+  constructor
+  · intro hz
+    have hz' : ∀ u < m.totient - 1, cyc m (blockU m * expand ℤ p
+        (psum (cyclotomic m ℤ) (m.totient - 1))) (t + u) = 0 := hz
+    obtain ⟨s, c, hs, hdvd, -⟩ := window_dvd hm _ le_rfl (by omega) (by omega) hz'
+    obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ m := ⟨_, Complex.isPrimitiveRoot_exp m hm0.ne'⟩
+    have hη : IsPrimitiveRoot (ζ ^ p) m :=
+      hζ.pow_of_coprime p ((Nat.Prime.coprime_iff_not_dvd hp).mpr hpm)
+    have h := aeval_of_window hm0 hζ hdvd
+    rw [expand_aeval, aeval_psum_eq (i := m.totient - 1) (k := 0) hm (by omega) hη,
+      psum_zero_eq_one hm, map_one, mul_one] at h
+    have h' : ((-c : ℤ) : ℂ) = ζ ^ (s + m.totient * p) := by
+      push_cast
+      rw [pow_add, mul_comm m.totient p, pow_mul]
+      linear_combination h
+    obtain ⟨-, k, hk⟩ := eq_one_of_intCast_eq_pow hodd hζ h'
+    -- `t + s ≡ m - d + 1`，`s + dp ≡ 0`
+    unfold Nat.ModEq
+    have e1 : (t + (s + m.totient * p)) % m = t % m := by rw [hk, Nat.add_mul_mod_self_left]
+    have e2 : (t + (s + m.totient * p)) % m = (m - (m.totient - 1) + m.totient * p) % m := by
+      rw [← add_assoc, Nat.add_mod, hs, ← Nat.mod_eq_of_lt (by omega : m - (m.totient - 1) < m),
+        ← Nat.add_mod]
+      congr 1
+      rw [Nat.mod_eq_of_lt (by omega : m - (m.totient - 1) < m)]
+    rw [← e1, e2]
+    congr 1; omega
+  · intro ht u hu
+    have h1 : t + u ≡ m - m.totient + 1 + u + m.totient * p [MOD m] := by
+      have := Nat.ModEq.add_right u ht
+      rwa [show m - m.totient + 1 + m.totient * p + u = m - m.totient + 1 + u + m.totient * p by
+        ring] at this
+    unfold blk at *
+    rw [cyc_congr _ h1]
+    have := blk_last hp hpm hm (m - m.totient + 1 + u)
+    unfold blk at this
+    rw [this, blockU_window hm hu, neg_zero]
+
+/-- **Prop 5.1**：`m > 1` 为奇的无平方因子数，`p ∤ m` 为素数，`d = φ(m)`，`G_i = U(x)P_i(x^p)`
+（在 `ℤ[x]/(x^m - 1)` 中）。
+(a) 没有 `G_i`（`i < d`）含 `d` 个循环连续的零；
+(b) 含 `d - 1` 个循环连续零的 `G_i` 恰为 `i = 0` 与 `i = d - 1`；
+(c) 每个周期中这样的零段在 `G_0` 中恰有一段，起于 `m - d + 1`（止于 `-1`），
+在 `G_{d-1}` 中恰有一段，起于 `m - d + 1 + dp`（止于 `dp - 1`）。 -/
+theorem prop_5_1 {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 1 < m) (hodd : Odd m)
+    (hsq : Squarefree m) :
+    (∀ i < m.totient, ∀ t, ¬ ∀ u < m.totient, blk m p i (t + u) = 0) ∧
+      (∀ i < m.totient, (∃ t, ∀ u < m.totient - 1, blk m p i (t + u) = 0) ↔
+        (i = 0 ∨ i = m.totient - 1)) ∧
+      (∀ t, (∀ u < m.totient - 1, blk m p 0 (t + u) = 0) ↔ t ≡ m - m.totient + 1 [MOD m]) ∧
+      (∀ t, (∀ u < m.totient - 1, blk m p (m.totient - 1) (t + u) = 0) ↔
+        t ≡ m - m.totient + 1 + m.totient * p [MOD m]) := by
+  have hm0 : 0 < m := by omega
+  have hd2 := two_le_totient_of_odd hm hodd
+  refine ⟨fun i hi t => blk_no_long_window hp hpm hm hi t, fun i hi => ⟨?_, ?_⟩,
+    blk_zero_window_iff hm hodd, blk_last_window_iff hp hpm hm hodd⟩
+  · rintro ⟨t, hz⟩
+    by_contra hcon
+    push Not at hcon
+    obtain ⟨s, c, -, hdvd, -⟩ := window_dvd hm _ le_rfl (by omega) (by
+      have := Nat.totient_le m; omega) hz
+    obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ m := ⟨_, Complex.isPrimitiveRoot_exp m hm0.ne'⟩
+    have hζ0 : ζ ≠ 0 := hζ.ne_zero hm0.ne'
+    have hη : IsPrimitiveRoot (ζ ^ p) m :=
+      hζ.pow_of_coprime p ((Nat.Prime.coprime_iff_not_dvd hp).mpr hpm)
+    have h1 := aeval_of_window hm0 hζ hdvd
+    have h2 := aeval_of_window hm0 hζ.inv hdvd
+    rw [expand_aeval] at h1 h2
+    have hprod : aeval (ζ ^ p) (psum (cyclotomic m ℤ) i) *
+        aeval (ζ ^ p)⁻¹ (psum (cyclotomic m ℤ) i) = ((c ^ 2 : ℤ) : ℂ) := by
+      rw [← inv_pow]
+      have i1 : (ζ ^ s)⁻¹ * ζ ^ s = 1 := inv_mul_cancel₀ (pow_ne_zero _ hζ0)
+      have i2 : ζ⁻¹ ^ s * ζ ^ s = 1 := by rw [← mul_pow, inv_mul_cancel₀ hζ0, one_pow]
+      have e1 : aeval (ζ ^ p) (psum (cyclotomic m ℤ) i) = c * (ζ ^ s)⁻¹ := by
+        linear_combination (ζ ^ s)⁻¹ * h1 - aeval (ζ ^ p) (psum (cyclotomic m ℤ) i) * i1
+      have e2 : aeval (ζ⁻¹ ^ p) (psum (cyclotomic m ℤ) i) = c * ζ ^ s := by
+        linear_combination ζ ^ s * h2 - aeval (ζ⁻¹ ^ p) (psum (cyclotomic m ℤ) i) * i2
+      rw [e1, e2, mul_mul_mul_comm, i1]
+      push_cast
+      ring
+    exact psum_prod_ne hm hsq hη (by omega) (by omega) (c ^ 2) hprod
+  · rintro (rfl | rfl)
+    · exact ⟨m - m.totient + 1, (blk_zero_window_iff hm hodd _).mpr (Nat.ModEq.refl _)⟩
+    · exact ⟨_, (blk_last_window_iff hp hpm hm hodd _).mpr (Nat.ModEq.refl _)⟩
+
+/-! ### Prop 5.2：`m > 2` 为偶数 -/
+
+theorem psum_expand (G : ℤ[X]) {h : ℕ} (hh : 0 < h) (i : ℕ) :
+    psum (expand ℤ h G) i = expand ℤ h (psum G (i / h)) := by
+  ext k
+  rw [coeff_psum, coeff_expand hh, coeff_expand hh, coeff_psum]
+  by_cases hk : h ∣ k
+  · obtain ⟨q, rfl⟩ := hk
+    rw [ite_eq_left (dvd_mul_right h q), ite_eq_left (dvd_mul_right h q),
+      Nat.mul_div_cancel_left q hh]
+    have : h * q ≤ i ↔ q ≤ i / h := by rw [mul_comm, Nat.le_div_iff_mul_le hh]
+    by_cases hq : q ≤ i / h
+    · rw [ite_eq_left (this.mpr hq), ite_eq_left hq]
+    · rw [ite_eq_right (mt this.mp hq), ite_eq_right hq]
+  · simp [hk]
+
+theorem psum_comp_neg_X (G : ℤ[X]) (j : ℕ) :
+    psum (G.comp (-X)) j = (psum G j).comp (-X) := by
+  ext k
+  rw [coeff_psum, coeff_comp_neg_X, coeff_comp_neg_X, coeff_psum]
+  split_ifs <;> simp
+
+theorem cyclotomic_eq_expand_rad {m : ℕ} (hm : 1 < m) :
+    cyclotomic m ℤ = expand ℤ (m / rad m) (cyclotomic (rad m) ℤ) := by
+  have hs1 := one_lt_rad hm
+  have hmh : m = rad m * (m / rad m) := (Nat.mul_div_cancel' (rad_dvd m)).symm
+  have hh : 0 < m / rad m := Nat.div_pos (Nat.le_of_dvd (by omega) (rad_dvd m)) (by omega)
+  have hprim : ∀ q, q.Prime → q ∣ m / rad m → q ∣ rad m := fun q hq hqh =>
+    prime_dvd_rad hq ((hqh.mul_left (rad m)).trans hmh.symm.dvd) (by omega)
+  rw [expand_cyclotomic_of_prime_dvd _ hh hprim, ← hmh]
+
+/-- `η` 是本原 `2r` 次单位根（`r` 奇）时，`-η` 是本原 `r` 次单位根。 -/
+theorem isPrimitiveRoot_neg_of_two_mul {r : ℕ} (hodd : Odd r) {η : ℂ}
+    (hη : IsPrimitiveRoot η (2 * r)) : IsPrimitiveRoot (-η) r := by
+  have hr0 : 0 < r := hodd.pos
+  have h1 : IsPrimitiveRoot (η ^ r) 2 := hη.pow (by omega) (by ring)
+  have h2 : η ^ r = -1 := h1.eq_neg_one_of_two_right
+  have h3 : IsPrimitiveRoot (η ^ 2) r := hη.pow (by omega) rfl
+  obtain ⟨k, hk⟩ := hodd
+  have hneg : -η = (η ^ 2) ^ (k + 1) := by
+    rw [← pow_mul, show 2 * (k + 1) = r + 1 by omega, pow_succ, h2]; ring
+  rw [hneg]
+  apply h3.pow_of_coprime
+  rw [hk, Nat.Coprime]
+  rw [show 2 * k + 1 = k + (k + 1) by ring, Nat.gcd_add_self_right, Nat.gcd_comm,
+    show k + 1 = 1 + k by ring, Nat.gcd_add_self_right, Nat.gcd_one_right]
+
+/-- `m` 为偶数时 `Φ_m ∣ x^{m/2} + 1`。 -/
+theorem cyclotomic_dvd_X_pow_half_add_one {m : ℕ} (hm : 0 < m) (heven : Even m) :
+    cyclotomic m ℤ ∣ X ^ (m / 2) + 1 := by
+  obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ m := ⟨_, Complex.isPrimitiveRoot_exp m hm.ne'⟩
+  have h1 : IsPrimitiveRoot (ζ ^ (m / 2)) 2 :=
+    hζ.pow hm (by obtain ⟨k, hk⟩ := heven; omega)
+  have h2 := h1.eq_neg_one_of_two_right
+  have hroot : aeval ζ (X ^ (m / 2) + 1 : ℤ[X]) = 0 := by simp [h2]
+  have := minpoly.isIntegrallyClosed_dvd (hζ.isIntegral hm) hroot
+  rwa [← cyclotomic_eq_minpoly hζ hm] at this
+
+/-- `x^{m/2} U ≡ -U`，即 `U[k + m/2] = -U[k]`。 -/
+theorem cyc_blockU_add_half {m : ℕ} (hm : 1 < m) (heven : Even m) (k : ℕ) :
+    cyc m (blockU m) (k + m / 2) = -cyc m (blockU m) k := by
+  have hm0 : 0 < m := by omega
+  obtain ⟨g, hg⟩ := cyclotomic_dvd_X_pow_half_add_one hm0 heven
+  have hdvd : X ^ m - 1 ∣ X ^ (m / 2) * blockU m + blockU m := by
+    refine ⟨-g, ?_⟩
+    have := cyclotomic_mul_blockU m
+    calc X ^ (m / 2) * blockU m + blockU m = (X ^ (m / 2) + 1) * blockU m := by ring
+      _ = (cyclotomic m ℤ * blockU m) * g := by rw [hg]; ring
+      _ = (X ^ m - 1) * -g := by rw [this]; ring
+  have h1 := cyc_of_dvd hm0 hdvd (k + m / 2)
+  rw [cyc_add, cyc_X_pow_mul hm0] at h1
+  linarith
+
+/-- 若整数 `c = ζ^s`（`ζ` 为本原 `m` 次根），则 `m ∣ 2s`。 -/
+theorem dvd_two_mul_of_intCast_eq_pow {m : ℕ} (hm : 0 < m) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ m)
+    {c : ℤ} {s : ℕ} (h : (c : ℂ) = ζ ^ s) : m ∣ 2 * s := by
+  have hcm : c ^ m = 1 := by
+    have : ((c ^ m : ℤ) : ℂ) = 1 := by
+      rw [Int.cast_pow, h, ← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
+    exact_mod_cast this
+  have hc2 : c ^ 2 = 1 := by
+    have h1 : |c| ^ m = 1 := by rw [← abs_pow, hcm, abs_one]
+    have h2 : |c| = 1 := (pow_eq_one_iff_of_nonneg (abs_nonneg c) hm.ne').mp h1
+    rw [← sq_abs, h2, one_pow]
+  apply hζ.dvd_of_pow_eq_one
+  rw [mul_comm, pow_mul, ← h]
+  exact_mod_cast hc2
+
+theorem modEq_of_window {m t s a s' : ℕ} (h1 : (t + s) % m = a % m) (h2 : (s + s') % m = 0) :
+    t ≡ a + s' [MOD m] := by
+  have e1 : t + s + s' ≡ a + s' [MOD m] := Nat.ModEq.add_right s' h1
+  have e2 : t + (s + s') ≡ t + 0 [MOD m] :=
+    Nat.ModEq.add_left t (by unfold Nat.ModEq; rw [Nat.zero_mod]; exact h2)
+  rw [add_zero, ← add_assoc] at e2
+  exact e2.symm.trans e1
+
+/-- `m` 为偶数、`t + s ≡ a`、`m ∣ 2s`：`t ≡ a` 或 `t ≡ a + m/2`。 -/
+theorem residues_of_dvd {m t s a : ℕ} (heven : Even m) (hs : (t + s) % m = a % m)
+    (hdvd : m ∣ 2 * s) : t ≡ a [MOD m] ∨ t ≡ a + m / 2 [MOD m] := by
+  obtain ⟨L, hL⟩ := heven
+  have hL2 : m / 2 = L := by omega
+  rw [hL2]
+  have hLs : L ∣ s := by
+    rw [hL, show L + L = 2 * L by ring] at hdvd
+    exact Nat.dvd_of_mul_dvd_mul_left (by norm_num) hdvd
+  obtain ⟨k, hk⟩ := hLs
+  rcases Nat.even_or_odd k with ⟨q, hq⟩ | ⟨q, hq⟩
+  · left
+    have := modEq_of_window (s' := 0) hs (by
+      rw [add_zero, hk, hq, show L * (q + q) = (L + L) * q by ring, ← hL, Nat.mul_mod_right])
+    rwa [add_zero] at this
+  · right
+    exact modEq_of_window hs (by
+      rw [hk, hq, show L * (2 * q + 1) + L = (L + L) * (q + 1) by ring, ← hL, Nat.mul_mod_right])
+
+/-- `Φ_m` 的系数只在 `h = m / rad(m)` 的倍数处非零。 -/
+theorem coeff_cyclotomic_eq_zero_of_not_dvd {m : ℕ} (hm : 1 < m) {j : ℕ} (hj : ¬ m / rad m ∣ j) :
+    (cyclotomic m ℤ).coeff j = 0 := by
+  have hs1 := one_lt_rad hm
+  have hh : 0 < m / rad m := Nat.div_pos (Nat.le_of_dvd (by omega) (rad_dvd m)) (by omega)
+  rw [cyclotomic_eq_expand_rad hm, coeff_expand hh, ite_eq_right hj]
+
+/-- `i < h` 时 `P_i = 1`。 -/
+theorem psum_eq_one_of_lt {m : ℕ} (hm : 1 < m) {i : ℕ} (hi : i < m / rad m) :
+    psum (cyclotomic m ℤ) i = 1 := by
+  ext k
+  rw [coeff_psum, coeff_one]
+  by_cases hk0 : k = 0
+  · subst hk0; simp [cyclotomic_coeff_zero ℤ hm]
+  · rw [ite_eq_right hk0]
+    split_ifs with hk
+    · exact coeff_cyclotomic_eq_zero_of_not_dvd hm (Nat.not_dvd_of_pos_of_lt (by omega) (by omega))
+    · rfl
+
+/-- `d - h ≤ i < d` 时 `P_i = Φ_m - x^d`。 -/
+theorem psum_eq_last {m : ℕ} (hm : 1 < m) (hdh : m / rad m ∣ m.totient) {i : ℕ}
+    (hi1 : m.totient - m / rad m ≤ i) (hi2 : i < m.totient) :
+    psum (cyclotomic m ℤ) i = cyclotomic m ℤ - X ^ m.totient := by
+  have hm0 : 0 < m := by omega
+  rw [← psum_totient_sub_one hm0]
+  ext k
+  rw [coeff_psum, coeff_psum]
+  by_cases hk : k ≤ i
+  · rw [ite_eq_left hk, ite_eq_left (by omega)]
+  · rw [ite_eq_right hk]
+    split_ifs with hk'
+    · symm
+      apply coeff_cyclotomic_eq_zero_of_not_dvd hm
+      rintro ⟨a, rfl⟩
+      obtain ⟨b, hb⟩ := hdh
+      have hh : 0 < m / rad m := Nat.pos_of_ne_zero (by rintro h0; rw [h0, zero_mul] at hb; omega)
+      have h1 : m / rad m * a < m / rad m * b := by omega
+      have h2 : m / rad m * (b - 1) < m / rad m * a := by
+        rw [Nat.mul_sub, mul_one]; omega
+      have := Nat.lt_of_mul_lt_mul_left h1
+      have := Nat.lt_of_mul_lt_mul_left h2
+      omega
+    · rfl
+
+/-- 偶数 `m` 的 `Φ_m = Φ_r(-x^h)`（`r > 1`）。 -/
+theorem cyclotomic_even_eq {m : ℕ} (hm : 0 < m) (heven : Even m) (hr : 1 < oddRad m)
+    (hrodd : Odd (oddRad m)) :
+    cyclotomic m ℤ = expand ℤ (m / (2 * oddRad m)) ((cyclotomic (oddRad m) ℤ).comp (-X)) := by
+  have hm1 : 1 < m := by obtain ⟨t, rfl⟩ := heven; omega
+  rw [cyclotomic_eq_expand_rad hm1, rad_eq_two_mul_oddRad hm.ne' heven,
+    cyclotomic_two_mul_of_odd hr hrodd]
+
+/-- **Prop 5.2**：`m > 2` 为偶数，`p ∤ m` 为素数，`d = φ(m)`，`r = oddRad m`，`h = m/(2r)`，`L = m/2`。
+(a) 没有 `G_i`（`i < d`）含 `d` 个循环连续的零；
+(b) 含 `d - 1` 个循环连续零的 `G_i` 恰为 `0 ≤ i < h` 与 `d - h ≤ i < d`；
+(c) 前一组中，这样的零段每个周期恰有两段，起于 `m - d + 1` 与 `m - d + 1 + L`（止于 `-1`、`L - 1`）；
+(d) 后一组中起于 `m - d + 1 + dp` 与 `m - d + 1 + dp + L`（止于 `dp - 1`、`dp + L - 1`）。
+`m` 是 2 的幂（`r = 1`）时 `h = d`，两组都是全部 `i`。 -/
+theorem prop_5_2 {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 2 < m) (heven : Even m) :
+    (∀ i < m.totient, ∀ t, ¬ ∀ u < m.totient, blk m p i (t + u) = 0) ∧
+      (∀ i < m.totient, (∃ t, ∀ u < m.totient - 1, blk m p i (t + u) = 0) ↔
+        (i < m / (2 * oddRad m) ∨ m.totient - m / (2 * oddRad m) ≤ i)) ∧
+      (∀ i < m / (2 * oddRad m), ∀ t, (∀ u < m.totient - 1, blk m p i (t + u) = 0) ↔
+        (t ≡ m - m.totient + 1 [MOD m] ∨ t ≡ m - m.totient + 1 + m / 2 [MOD m])) ∧
+      (∀ i, m.totient - m / (2 * oddRad m) ≤ i → i < m.totient → ∀ t,
+        (∀ u < m.totient - 1, blk m p i (t + u) = 0) ↔
+          (t ≡ m - m.totient + 1 + m.totient * p [MOD m] ∨
+            t ≡ m - m.totient + 1 + m.totient * p + m / 2 [MOD m])) := by
+  have hm1 : 1 < m := by omega
+  have hm0 : 0 < m := by omega
+  obtain ⟨hh, hmh, hrodd, hrsq, hpr, -, -, htot⟩ := even_setup hp hpm hm0 heven
+  have hrad := rad_eq_two_mul_oddRad hm0.ne' heven
+  have hd2 : 2 ≤ m.totient := by
+    have := Nat.totient_even hm
+    have := Nat.totient_pos.mpr hm0
+    obtain ⟨k, hk⟩ := Nat.totient_even hm
+    omega
+  have hdm : m.totient < m := Nat.totient_lt m hm1
+  have hhrad : m / rad m = m / (2 * oddRad m) := by rw [hrad]
+  have hdh : m / rad m ∣ m.totient := by rw [hhrad, htot]; exact dvd_mul_left _ _
+  obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ m := ⟨_, Complex.isPrimitiveRoot_exp m hm0.ne'⟩
+  have hζ0 : ζ ≠ 0 := hζ.ne_zero hm0.ne'
+  have hη : IsPrimitiveRoot (ζ ^ p) m :=
+    hζ.pow_of_coprime p ((Nat.Prime.coprime_iff_not_dvd hp).mpr hpm)
+  -- 块的值只依赖 `P_i`
+  have hblk : ∀ i i', psum (cyclotomic m ℤ) i = psum (cyclotomic m ℤ) i' →
+      ∀ t, blk m p i t = blk m p i' t := fun i i' h t => by unfold blk; rw [h]
+  have hlow : ∀ i < m / (2 * oddRad m), ∀ t, blk m p i t = cyc m (blockU m) t := by
+    intro i hi t
+    rw [hblk i 0 (by rw [psum_eq_one_of_lt hm1 (by rw [hhrad]; exact hi),
+      psum_zero_eq_one hm1]), blk_zero hm1]
+  have hhigh : ∀ i, m.totient - m / (2 * oddRad m) ≤ i → i < m.totient → ∀ t,
+      blk m p i t = blk m p (m.totient - 1) t := by
+    intro i hi1 hi2 t
+    exact hblk i _ (by rw [psum_eq_last hm1 hdh (by rw [hhrad]; exact hi1) hi2,
+      psum_totient_sub_one hm0]) t
+  -- (c)
+  have hc : ∀ i < m / (2 * oddRad m), ∀ t, (∀ u < m.totient - 1, blk m p i (t + u) = 0) ↔
+      (t ≡ m - m.totient + 1 [MOD m] ∨ t ≡ m - m.totient + 1 + m / 2 [MOD m]) := by
+    intro i hi t
+    simp only [hlow i hi]
+    constructor
+    · intro hz
+      have hz' : ∀ u < m.totient - 1, cyc m (blockU m * 1) (t + u) = 0 := by
+        simpa using hz
+      obtain ⟨s, c, hs, hdvd, -⟩ := window_dvd hm1 1 le_rfl (by omega) (by omega) hz'
+      have h := aeval_of_window hm0 hζ hdvd
+      rw [map_one, mul_one] at h
+      have := residues_of_dvd heven (a := m - (m.totient - 1))
+        (by rw [hs, Nat.mod_eq_of_lt (by omega)]) (dvd_two_mul_of_intCast_eq_pow hm0 hζ h.symm)
+      rwa [show m - (m.totient - 1) = m - m.totient + 1 by omega] at this
+    · rintro (ht | ht) u hu
+      · rw [cyc_congr _ (Nat.ModEq.add_right u ht), blockU_window hm1 hu]
+      · have e : t + u ≡ m - m.totient + 1 + u + m / 2 [MOD m] := by
+          have := Nat.ModEq.add_right u ht
+          rwa [show m - m.totient + 1 + m / 2 + u = m - m.totient + 1 + u + m / 2 by ring] at this
+        rw [cyc_congr _ e, cyc_blockU_add_half hm1 heven, blockU_window hm1 hu, neg_zero]
+  -- (d)
+  have hdd : ∀ i, m.totient - m / (2 * oddRad m) ≤ i → i < m.totient → ∀ t,
+      (∀ u < m.totient - 1, blk m p i (t + u) = 0) ↔
+        (t ≡ m - m.totient + 1 + m.totient * p [MOD m] ∨
+          t ≡ m - m.totient + 1 + m.totient * p + m / 2 [MOD m]) := by
+    intro i hi1 hi2 t
+    simp only [hhigh i hi1 hi2]
+    constructor
+    · intro hz
+      have hz' : ∀ u < m.totient - 1, cyc m (blockU m * expand ℤ p
+          (psum (cyclotomic m ℤ) (m.totient - 1))) (t + u) = 0 := hz
+      obtain ⟨s, c, hs, hdvd, -⟩ := window_dvd hm1 _ le_rfl (by omega) (by omega) hz'
+      have h := aeval_of_window hm0 hζ hdvd
+      rw [expand_aeval, aeval_psum_eq (i := m.totient - 1) (k := 0) hm1 (by omega) hη,
+        psum_zero_eq_one hm1, map_one, mul_one] at h
+      have h' : ((-c : ℤ) : ℂ) = ζ ^ (s + m.totient * p) := by
+        push_cast
+        rw [pow_add, mul_comm m.totient p, pow_mul]
+        linear_combination h
+      have hmod : t + s ≡ m - (m.totient - 1) [MOD m] := by
+        unfold Nat.ModEq; rw [hs, Nat.mod_eq_of_lt (by omega)]
+      have hs' : (t + (s + m.totient * p)) % m = (m - (m.totient - 1) + m.totient * p) % m := by
+        rw [← add_assoc]; exact Nat.ModEq.add_right _ hmod
+      have := residues_of_dvd heven hs' (dvd_two_mul_of_intCast_eq_pow hm0 hζ h')
+      rwa [show m - (m.totient - 1) = m - m.totient + 1 by omega] at this
+    · have key : ∀ k, blk m p (m.totient - 1) (k + m.totient * p) = -cyc m (blockU m) k :=
+        blk_last hp hpm hm1
+      rintro (ht | ht) u hu
+      · have e : t + u ≡ m - m.totient + 1 + u + m.totient * p [MOD m] := by
+          have := Nat.ModEq.add_right u ht
+          rwa [show m - m.totient + 1 + m.totient * p + u =
+            m - m.totient + 1 + u + m.totient * p by ring] at this
+        unfold blk at key ⊢
+        rw [cyc_congr _ e, key, blockU_window hm1 hu, neg_zero]
+      · have e : t + u ≡ m - m.totient + 1 + u + m / 2 + m.totient * p [MOD m] := by
+          have := Nat.ModEq.add_right u ht
+          rwa [show m - m.totient + 1 + m.totient * p + m / 2 + u =
+            m - m.totient + 1 + u + m / 2 + m.totient * p by ring] at this
+        unfold blk at key ⊢
+        rw [cyc_congr _ e, key, cyc_blockU_add_half hm1 heven, blockU_window hm1 hu, neg_zero,
+          neg_zero]
+  refine ⟨fun i hi t => blk_no_long_window hp hpm hm1 hi t, fun i hi => ⟨?_, ?_⟩, hc, hdd⟩
+  · rintro ⟨t, hz⟩
+    by_contra hcon
+    push Not at hcon
+    obtain ⟨hcon1, hcon2⟩ := hcon
+    -- 此时 `r > 1`
+    have hr1 : 1 < oddRad m := by
+      by_contra hr
+      have hr' : oddRad m = 1 := by have := hrodd.pos; omega
+      rw [hr', Nat.totient_one, one_mul] at htot
+      rw [hr'] at hcon1 hcon2
+      omega
+    obtain ⟨s, c, -, hdvd, -⟩ := window_dvd hm1 _ le_rfl (by omega) (by omega) hz
+    have h1 := aeval_of_window hm0 hζ hdvd
+    have h2 := aeval_of_window hm0 hζ.inv hdvd
+    rw [expand_aeval] at h1 h2
+    -- `P_i(y) = Q(-y^h)`，`Q` 是 `Φ_r` 的前 `⌊i/h⌋ + 1` 项
+    have hP : ∀ y : ℂ, aeval y (psum (cyclotomic m ℤ) i) =
+        aeval (-(y ^ (m / (2 * oddRad m)))) (psum (cyclotomic (oddRad m) ℤ)
+          (i / (m / (2 * oddRad m)))) := by
+      intro y
+      rw [cyclotomic_even_eq hm0 heven hr1 hrodd, psum_expand _ hh, psum_comp_neg_X, expand_aeval,
+        aeval_comp, map_neg, aeval_X]
+    rw [hP] at h1 h2
+    have hηr : IsPrimitiveRoot (-((ζ ^ p) ^ (m / (2 * oddRad m)))) (oddRad m) := by
+      apply isPrimitiveRoot_neg_of_two_mul hrodd
+      exact hη.pow hm0 (by rw [mul_comm]; exact hmh)
+    have i1 : (ζ ^ s)⁻¹ * ζ ^ s = 1 := inv_mul_cancel₀ (pow_ne_zero _ hζ0)
+    have i2 : ζ⁻¹ ^ s * ζ ^ s = 1 := by rw [← mul_pow, inv_mul_cancel₀ hζ0, one_pow]
+    set Q := psum (cyclotomic (oddRad m) ℤ) (i / (m / (2 * oddRad m))) with hQ
+    have e1 : aeval (-((ζ ^ p) ^ (m / (2 * oddRad m)))) Q = c * (ζ ^ s)⁻¹ := by
+      linear_combination (ζ ^ s)⁻¹ * h1 - aeval (-((ζ ^ p) ^ (m / (2 * oddRad m)))) Q * i1
+    have e2 : aeval (-(ζ⁻¹ ^ p) ^ (m / (2 * oddRad m))) Q = c * ζ ^ s := by
+      linear_combination ζ ^ s * h2 - aeval (-(ζ⁻¹ ^ p) ^ (m / (2 * oddRad m))) Q * i2
+    have hinv : (-(ζ⁻¹ ^ p) ^ (m / (2 * oddRad m))) =
+        (-((ζ ^ p) ^ (m / (2 * oddRad m))))⁻¹ := by
+      rw [inv_pow, inv_pow, neg_inv]
+    rw [hinv] at e2
+    have hprod : aeval (-((ζ ^ p) ^ (m / (2 * oddRad m)))) Q *
+        aeval (-((ζ ^ p) ^ (m / (2 * oddRad m))))⁻¹ Q = ((c ^ 2 : ℤ) : ℂ) := by
+      rw [e1, e2, mul_mul_mul_comm, i1]
+      push_cast
+      ring
+    have hj1 : 1 ≤ i / (m / (2 * oddRad m)) := (Nat.le_div_iff_mul_le hh).mpr (by omega)
+    have hj2 : i / (m / (2 * oddRad m)) + 2 ≤ (oddRad m).totient := by
+      have : i / (m / (2 * oddRad m)) < (oddRad m).totient - 1 := by
+        rw [Nat.div_lt_iff_lt_mul hh, Nat.sub_mul, one_mul, ← htot]
+        omega
+      omega
+    exact psum_prod_ne hr1 hrsq hηr hj1 hj2 (c ^ 2) hprod
+  · rintro (hi' | hi')
+    · exact ⟨_, (hc i hi' _).mpr (Or.inl (Nat.ModEq.refl _))⟩
+    · exact ⟨_, (hdd i hi' hi _).mpr (Or.inl (Nat.ModEq.refl _))⟩
 
 end
 
