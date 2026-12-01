@@ -30,7 +30,16 @@ public import Mathlib
   做法：`h = m/s` 的素因子都整除 `s`，所以 `Φ_{mp}(x) = Φ_{sp}(x^h)`（`expand_cyclotomic_of_prime_dvd`），
   间隙整体放大 `h` 倍（`isGap_expand_iff`）。
 
-论文的 §4（`m` 为偶数）、§5（零段）**没有**形式化。
+* Theorem 4.1（`m` 为偶数；`r = oddRad m` 是 `m` 的不同奇素因子之积，`h = m/(2r)`，`L = m/2`）：
+  `theorem_4_1`（`g(Φ_{mp}) = h·g(Φ_{rp}) ≤ φ(m)`，`g = φ(m) ↔ p > r`）；`r > 1` 时
+  `theorem_4_1_iff`（长度为 `d` 的间隙恰为 `(jL - d, jL)` 与 `(D - jL, D - jL + d)`，`1 ≤ j ≤ ⌊p/r⌋`）、
+  `theorem_4_1_coeff`（端点系数 `((-1)^{j+1}, (-1)^j)` 与 `((-1)^j, (-1)^{j+1})`）、
+  `theorem_4_1_ncard`（共 `2⌊p/r⌋` 个）；`r = 1` 时 `theorem_4_1_r_one`（间隙恰为 `(kh, (k+1)h)`，
+  `0 ≤ k ≤ p - 2`，系数 `(-1)^k`，共 `p - 1` 个）。
+  做法：`Φ_{2k}(x) = Φ_k(-x)`（`k > 1` 奇，`cyclotomic_two_mul_of_odd`，Mathlib 中没有），
+  于是 `Φ_{mp}(x) = Φ_{rp}(-x^h)`；`x ↦ -x` 不改变支撑，只给系数乘 `(-1)^a`。
+
+论文 §4 末尾的评注（`m` 偶且无平方因子时的进一步说明）和 §5（周期块中的零段）**没有**形式化。
 
 ## 证明思路（照论文，个别处改写）
 
@@ -1198,6 +1207,358 @@ theorem cor_1_2 {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 1 < m) (hodd
     unfold numMaxGaps
     rw [hg]
     exact cor_1_2_ncard hp hpm hm hodd
+
+/-! ## §4：`m` 为偶数（论文 Theorem 4.1） -/
+
+/-- `f(-x)` 的系数：`[x^n] f(-x) = (-1)^n [x^n] f`。 -/
+theorem coeff_comp_neg_X (f : ℤ[X]) (n : ℕ) : (f.comp (-X)).coeff n = (-1) ^ n * f.coeff n := by
+  rw [show (-X : ℤ[X]) = C (-1) * X by simp, comp_C_mul_X_coeff, mul_comm]
+
+/-- `k` 为奇数时，`ζ` 是本原 `k` 次单位根蕴含 `-ζ` 是本原 `2k` 次单位根。 -/
+theorem isPrimitiveRoot_neg {k : ℕ} (hodd : Odd k) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ k) :
+    IsPrimitiveRoot (-ζ) (2 * k) := by
+  have h1 : IsPrimitiveRoot (-1 : ℂ) 2 := IsPrimitiveRoot.neg_one 0 (by norm_num)
+  rw [IsPrimitiveRoot.iff_orderOf] at h1 hζ ⊢
+  rw [neg_eq_neg_one_mul, (Commute.all _ _).orderOf_mul_eq_mul_orderOf_of_coprime, h1, hζ]
+  rw [h1, hζ]
+  exact Nat.coprime_two_left.mpr hodd
+
+/-- `k > 1` 为奇数时 `Φ_{2k}(x) = Φ_k(-x)`（Mathlib 中没有）。 -/
+theorem cyclotomic_two_mul_of_odd {k : ℕ} (hk : 1 < k) (hodd : Odd k) :
+    cyclotomic (2 * k) ℤ = (cyclotomic k ℤ).comp (-X) := by
+  have hk0 : 0 < k := by omega
+  have hev : Even k.totient := Nat.totient_even (by obtain ⟨r, rfl⟩ := hodd; omega)
+  obtain ⟨ζ, hζ⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ k := ⟨_, Complex.isPrimitiveRoot_exp k hk0.ne'⟩
+  have hμ := isPrimitiveRoot_neg hodd hζ
+  have hdegX : (-X : ℤ[X]).natDegree = 1 := by rw [natDegree_neg, natDegree_X]
+  have hmonic : ((cyclotomic k ℤ).comp (-X)).Monic := by
+    rw [Monic, leadingCoeff_comp (by rw [hdegX]; norm_num), (cyclotomic.monic k ℤ).leadingCoeff,
+      leadingCoeff_neg, leadingCoeff_X, natDegree_cyclotomic, hev.neg_one_pow, one_mul]
+  have hroot : aeval (-ζ) ((cyclotomic k ℤ).comp (-X)) = 0 := by
+    rw [aeval_comp, map_neg, aeval_X, neg_neg, aeval_cyclotomic_eq_zero hk0 hζ]
+  have hdvd : cyclotomic (2 * k) ℤ ∣ (cyclotomic k ℤ).comp (-X) := by
+    have := minpoly.isIntegrallyClosed_dvd (hμ.isIntegral (by omega)) hroot
+    rwa [← cyclotomic_eq_minpoly hμ (by omega)] at this
+  refine (eq_of_monic_of_dvd_of_natDegree_le (cyclotomic.monic _ ℤ) hmonic hdvd ?_).symm
+  rw [natDegree_comp, hdegX, mul_one, natDegree_cyclotomic, natDegree_cyclotomic,
+    Nat.totient_mul (Nat.coprime_two_left.mpr hodd), Nat.totient_two, one_mul]
+
+/-- `x ↦ -x` 不改变支撑，因而不改变间隙。 -/
+theorem isGap_comp_neg_X_iff {f : ℤ[X]} {a b : ℕ} : IsGap (f.comp (-X)) a b ↔ IsGap f a b := by
+  have hc : ∀ n, (f.comp (-X)).coeff n = 0 ↔ f.coeff n = 0 := fun n => by
+    rw [coeff_comp_neg_X, mul_eq_zero, or_iff_right (pow_ne_zero n (by norm_num))]
+  simp only [IsGap, ne_eq, hc]
+
+theorem maxGap_comp_neg_X (f : ℤ[X]) : maxGap (f.comp (-X)) = maxGap f := by
+  simp only [maxGap, isGap_comp_neg_X_iff]
+
+theorem gapLen_bddAbove (f : ℤ[X]) : BddAbove {n | ∃ a b, IsGap f a b ∧ b - a = n} := by
+  refine ⟨f.natDegree, ?_⟩
+  rintro n ⟨a, b, hg, rfl⟩
+  have := le_natDegree_of_ne_zero hg.2.2.1
+  omega
+
+/-- 所有间隙长度 `≤ d` 时 `g(F) ≤ d`。 -/
+theorem maxGap_le_of {f : ℤ[X]} {d : ℕ} (hle : ∀ a b, IsGap f a b → b - a ≤ d) :
+    maxGap f ≤ d := by
+  unfold maxGap
+  rcases Set.eq_empty_or_nonempty {n | ∃ a b, IsGap f a b ∧ b - a = n} with he | hne
+  · rw [he, csSup_empty, bot_eq_zero]; exact Nat.zero_le d
+  · apply csSup_le hne
+    rintro n ⟨a, b, hg, rfl⟩
+    exact hle a b hg
+
+/-- `x ↦ x^h` 下间隙的对应（不限长度）。 -/
+theorem isGap_expand_iff' {G : ℤ[X]} {h : ℕ} (hh : 0 < h) (a b : ℕ) :
+    IsGap (expand ℤ h G) a b ↔ ∃ a' b', a = h * a' ∧ b = h * b' ∧ IsGap G a' b' := by
+  constructor
+  · intro hg
+    obtain ⟨⟨a', rfl⟩, ⟨b', rfl⟩⟩ := dvd_of_isGap_expand hh hg
+    exact ⟨a', b', rfl, rfl, (isGap_expand_iff hh).mp hg⟩
+  · rintro ⟨a', b', rfl, rfl, hg⟩
+    exact (isGap_expand_iff hh).mpr hg
+
+/-- `x ↦ x^h` 下间隙的对应（长度乘以 `h`）。 -/
+theorem isGap_expand_len_iff {G : ℤ[X]} {h : ℕ} (hh : 0 < h) (ℓ a b : ℕ) :
+    (IsGap (expand ℤ h G) a b ∧ b - a = ℓ * h) ↔
+      ∃ a' b', a = h * a' ∧ b = h * b' ∧ IsGap G a' b' ∧ b' - a' = ℓ := by
+  rw [isGap_expand_iff' hh]
+  constructor
+  · rintro ⟨⟨a', b', rfl, rfl, hg⟩, hlen⟩
+    refine ⟨a', b', rfl, rfl, hg, ?_⟩
+    rw [← Nat.mul_sub, mul_comm] at hlen
+    exact Nat.eq_of_mul_eq_mul_right hh hlen
+  · rintro ⟨a', b', rfl, rfl, hg, hlen⟩
+    exact ⟨⟨a', b', rfl, rfl, hg⟩, by rw [← Nat.mul_sub, hlen, mul_comm]⟩
+
+/-- `g(F(x^h)) = h · g(F)`。 -/
+theorem maxGap_expand (f : ℤ[X]) {h : ℕ} (hh : 0 < h) :
+    maxGap (expand ℤ h f) = h * maxGap f := by
+  have hS : {n | ∃ a b, IsGap (expand ℤ h f) a b ∧ b - a = n} =
+      (h * ·) '' {n | ∃ a b, IsGap f a b ∧ b - a = n} := by
+    ext n
+    simp only [Set.mem_ofPred_eq, Set.mem_image]
+    constructor
+    · rintro ⟨a, b, hg, rfl⟩
+      obtain ⟨a', b', rfl, rfl, hg'⟩ := (isGap_expand_iff' hh a b).mp hg
+      exact ⟨b' - a', ⟨a', b', hg', rfl⟩, Nat.mul_sub h b' a'⟩
+    · rintro ⟨_, ⟨a, b, hg, rfl⟩, rfl⟩
+      exact ⟨h * a, h * b, (isGap_expand_iff hh).mpr hg, (Nat.mul_sub h b a).symm⟩
+  unfold maxGap
+  rw [hS]
+  rcases Set.eq_empty_or_nonempty {n | ∃ a b, IsGap f a b ∧ b - a = n} with he | hne
+  · rw [he, Set.image_empty, csSup_empty, bot_eq_zero, mul_zero]
+  · apply IsGreatest.csSup_eq
+    refine ⟨⟨_, Nat.sSup_mem hne (gapLen_bddAbove f), rfl⟩, ?_⟩
+    rintro _ ⟨n, hn, rfl⟩
+    exact Nat.mul_le_mul_left h (le_csSup (gapLen_bddAbove f) hn)
+
+/-- `m` 的不同奇素因子之积（论文 §4 的 `r`）。 -/
+def oddRad (m : ℕ) : ℕ := ∏ q ∈ m.primeFactors.erase 2, q
+
+theorem rad_eq_two_mul_oddRad {m : ℕ} (hm : m ≠ 0) (heven : Even m) : rad m = 2 * oddRad m :=
+  (Finset.mul_prod_erase _ (fun q => q)
+    (Nat.mem_primeFactors.mpr ⟨Nat.prime_two, heven.two_dvd, hm⟩)).symm
+
+/-- §4 的记号：`m` 为偶数，`p ∤ m` 为素数，`r = oddRad m`，`h = m / (2r)`。则 `h > 0`，`m = 2rh`，
+`r` 奇且无平方因子，`p ∤ r`，`p` 为奇数，`Φ_{mp}(x) = Φ_{rp}(-x^h)`，`φ(m) = φ(r) h`。 -/
+theorem even_setup {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 0 < m) (heven : Even m) :
+    0 < m / (2 * oddRad m) ∧ m = 2 * oddRad m * (m / (2 * oddRad m)) ∧ Odd (oddRad m) ∧
+      Squarefree (oddRad m) ∧ ¬ p ∣ oddRad m ∧ Odd p ∧
+      cyclotomic (m * p) ℤ =
+        expand ℤ (m / (2 * oddRad m)) ((cyclotomic (oddRad m * p) ℤ).comp (-X)) ∧
+      m.totient = (oddRad m).totient * (m / (2 * oddRad m)) := by
+  have hm1 : 1 < m := by obtain ⟨t, rfl⟩ := heven; omega
+  obtain ⟨h, hh, hmh, hps, hF, htot⟩ := rad_setup hpm hm1
+  have hrad := rad_eq_two_mul_oddRad hm.ne' heven
+  have hsq := squarefree_rad m
+  rw [hrad] at hmh hps hF htot hsq
+  obtain ⟨r, hr⟩ : ∃ r, r = oddRad m := ⟨_, rfl⟩
+  rw [← hr] at hmh hps hF htot hsq ⊢
+  have hr0 : r ≠ 0 := by rintro rfl; rw [mul_zero, zero_mul] at hmh; omega
+  have hh' : m / (2 * r) = h := Nat.div_eq_of_eq_mul_left (by omega) (hmh.trans (by ring))
+  rw [hh']
+  have hrodd : Odd r := by
+    rw [Nat.odd_iff]
+    by_contra hcon
+    obtain ⟨t, ht⟩ : 2 ∣ r := by omega
+    have := hsq 2 ⟨t, by rw [ht]; ring⟩
+    exact absurd (Nat.isUnit_iff.mp this) (by norm_num)
+  have hrsq : Squarefree r := hsq.of_mul_right
+  have hpr : ¬ p ∣ r := fun hd => hps (dvd_mul_of_dvd_right hd 2)
+  have hpodd : Odd p := hp.odd_of_ne_two (by rintro rfl; exact hpm heven.two_dvd)
+  have hrp : 1 < r * p := by
+    have := hp.two_le
+    have : 1 ≤ r := Nat.pos_of_ne_zero hr0
+    nlinarith
+  rw [show 2 * r * p = 2 * (r * p) by ring, cyclotomic_two_mul_of_odd hrp (hrodd.mul hpodd)] at hF
+  rw [Nat.totient_mul (Nat.coprime_two_left.mpr hrodd), Nat.totient_two, one_mul] at htot
+  exact ⟨hh, hmh, hrodd, hrsq, hpr, hpodd, hF, htot⟩
+
+theorem neg_one_pow_congr {x y : ℕ} (h : x % 2 = y % 2) : (-1 : ℤ) ^ x = (-1) ^ y := by
+  rw [neg_one_pow_eq_pow_mod_two, h, ← neg_one_pow_eq_pow_mod_two]
+
+/-- **Theorem 4.1（最大间隙）**：`m` 为偶数，`p ∤ m` 为素数，`r = oddRad m`，`h = m/(2r)`。则
+`g(Φ_{mp}) = h · g(Φ_{rp}) ≤ φ(m)`，且 `g(Φ_{mp}) = φ(m)` 当且仅当 `p > r`。 -/
+theorem theorem_4_1 {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 0 < m) (heven : Even m) :
+    maxGap (cyclotomic (m * p) ℤ) = m / (2 * oddRad m) * maxGap (cyclotomic (oddRad m * p) ℤ) ∧
+      maxGap (cyclotomic (m * p) ℤ) ≤ m.totient ∧
+      (maxGap (cyclotomic (m * p) ℤ) = m.totient ↔ oddRad m < p) := by
+  obtain ⟨hh, -, hrodd, hrsq, hpr, -, hF, htot⟩ := even_setup hp hpm hm heven
+  have hg : maxGap (cyclotomic (m * p) ℤ) =
+      m / (2 * oddRad m) * maxGap (cyclotomic (oddRad m * p) ℤ) := by
+    rw [hF, maxGap_expand _ hh, maxGap_comp_neg_X]
+  refine ⟨hg, maxGap_le_of fun a b h => gap_le_totient hp hpm hm h, ?_⟩
+  rw [← ambrosino_hong_lee hp hpr hrodd.pos hrodd hrsq, hg, htot, mul_comm]
+  exact ⟨fun h => Nat.eq_of_mul_eq_mul_right hh h, fun h => by rw [h]⟩
+
+/-- `(a, b)` 是 `Φ_{mp}` 长度为 `φ(m)` 的间隙，当且仅当 `(a, b) = (h a', h b')`，
+`(a', b')` 是 `Φ_{rp}` 长度为 `φ(r)` 的间隙（`m` 为偶数）。 -/
+theorem isGap_totient_iff_even {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 0 < m)
+    (heven : Even m) (a b : ℕ) :
+    (IsGap (cyclotomic (m * p) ℤ) a b ∧ b - a = m.totient) ↔
+      ∃ a' b', a = m / (2 * oddRad m) * a' ∧ b = m / (2 * oddRad m) * b' ∧
+        IsGap (cyclotomic (oddRad m * p) ℤ) a' b' ∧ b' - a' = (oddRad m).totient := by
+  obtain ⟨hh, -, -, -, -, -, hF, htot⟩ := even_setup hp hpm hm heven
+  rw [hF, htot, isGap_expand_len_iff hh]
+  simp only [isGap_comp_neg_X_iff]
+
+/-- **Theorem 4.1（`r > 1` 时的最大间隙位置）**：记 `L = m/2`，`d = φ(m)`，`D = d(p-1)`。
+长度为 `d` 的间隙恰为 `(jL - d, jL)` 与 `(D - jL, D - jL + d)`，`1 ≤ j ≤ ⌊p/r⌋`。 -/
+theorem theorem_4_1_iff {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 0 < m) (heven : Even m)
+    (hr : 1 < oddRad m) (a b : ℕ) :
+    (IsGap (cyclotomic (m * p) ℤ) a b ∧ b - a = m.totient) ↔
+      ∃ j, 1 ≤ j ∧ j ≤ p / oddRad m ∧
+        ((a = j * (m / 2) - m.totient ∧ b = j * (m / 2)) ∨
+          (a = m.totient * (p - 1) - j * (m / 2) ∧
+            b = m.totient * (p - 1) - j * (m / 2) + m.totient)) := by
+  obtain ⟨hh, hmh, hrodd, hrsq, hpr, -, -, htot⟩ := even_setup hp hpm hm heven
+  rw [isGap_totient_iff_even hp hpm hm heven]
+  obtain ⟨h, hhdef⟩ : ∃ h, h = m / (2 * oddRad m) := ⟨_, rfl⟩
+  obtain ⟨r, hrdef⟩ : ∃ r, r = oddRad m := ⟨_, rfl⟩
+  rw [← hhdef] at hh hmh htot ⊢
+  rw [← hrdef] at hmh htot hrodd hrsq hpr hr hhdef ⊢
+  have hL : m / 2 = r * h := by rw [hmh, mul_assoc, Nat.mul_div_cancel_left _ (by norm_num)]
+  rw [hL]
+  have e1 : ∀ j, h * (j * r) = j * (r * h) := fun j => by ring
+  have e2 : h * r.totient = m.totient := by rw [htot]; ring
+  have e3 : h * (r.totient * (p - 1)) = m.totient * (p - 1) := by rw [htot]; ring
+  constructor
+  · rintro ⟨a', b', rfl, rfl, hg, hlen⟩
+    obtain ⟨j, hj1, hj2, h'⟩ := (isGap_totient_iff hp hpr hr hrodd hrsq a' b').mp ⟨hg, hlen⟩
+    refine ⟨j, hj1, hj2, ?_⟩
+    rcases h' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · exact Or.inl ⟨by rw [Nat.mul_sub h, e1, e2], e1 j⟩
+    · exact Or.inr ⟨by rw [Nat.mul_sub h, e1, e3], by rw [mul_add, Nat.mul_sub h, e1, e3, e2]⟩
+  · rintro ⟨j, hj1, hj2, h'⟩
+    rcases h' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · refine ⟨j * r - r.totient, j * r, by rw [Nat.mul_sub h, e1, e2], (e1 j).symm, ?_⟩
+      exact (isGap_totient_iff hp hpr hr hrodd hrsq _ _).mpr ⟨j, hj1, hj2, Or.inl ⟨rfl, rfl⟩⟩
+    · refine ⟨r.totient * (p - 1) - j * r, r.totient * (p - 1) - j * r + r.totient,
+        by rw [Nat.mul_sub h, e1, e3], by rw [mul_add, Nat.mul_sub h, e1, e3, e2], ?_⟩
+      exact (isGap_totient_iff hp hpr hr hrodd hrsq _ _).mpr ⟨j, hj1, hj2, Or.inr ⟨rfl, rfl⟩⟩
+
+/-- **Theorem 4.1（`r > 1` 时的端点系数）**：第一族端点系数为 `((-1)^{j+1}, (-1)^j)`，
+第二族为 `((-1)^j, (-1)^{j+1})`。 -/
+theorem theorem_4_1_coeff {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 0 < m) (heven : Even m)
+    (hr : 1 < oddRad m) {j : ℕ} (hj : 1 ≤ j) (hjp : j ≤ p / oddRad m) :
+    (cyclotomic (m * p) ℤ).coeff (j * (m / 2) - m.totient) = (-1) ^ (j + 1) ∧
+      (cyclotomic (m * p) ℤ).coeff (j * (m / 2)) = (-1) ^ j ∧
+      (cyclotomic (m * p) ℤ).coeff (m.totient * (p - 1) - j * (m / 2)) = (-1) ^ j ∧
+      (cyclotomic (m * p) ℤ).coeff (m.totient * (p - 1) - j * (m / 2) + m.totient) =
+        (-1) ^ (j + 1) := by
+  obtain ⟨hh, hmh, hrodd, -, hpr, -, hF, htot⟩ := even_setup hp hpm hm heven
+  obtain ⟨c1, c2, c3, c4⟩ := coeff_endpoints hp hpr hr hrodd hj hjp
+  have hd2 := two_le_totient_of_odd hr hrodd
+  have hjp' : j * oddRad m ≤ p := (Nat.le_div_iff_mul_le (by omega)).mp hjp
+  have hdm : (oddRad m).totient ≤ j * oddRad m := by
+    have := Nat.totient_le (oddRad m)
+    have : oddRad m ≤ j * oddRad m := Nat.le_mul_of_pos_left _ hj
+    omega
+  have hpD : j * oddRad m ≤ (oddRad m).totient * (p - 1) := by
+    have h1 : 2 * (p - 1) ≤ (oddRad m).totient * (p - 1) := Nat.mul_le_mul_right _ hd2
+    have := hp.two_le
+    omega
+  rw [hF]
+  obtain ⟨h, hhdef⟩ : ∃ h, h = m / (2 * oddRad m) := ⟨_, rfl⟩
+  obtain ⟨r, hrdef⟩ : ∃ r, r = oddRad m := ⟨_, rfl⟩
+  rw [← hhdef] at hh hmh htot ⊢
+  rw [← hrdef] at hmh htot hrodd hpr hr hhdef c1 c2 c3 c4 hd2 hjp' hdm hpD ⊢
+  have hL : m / 2 = r * h := by rw [hmh, mul_assoc, Nat.mul_div_cancel_left _ (by norm_num)]
+  rw [hL]
+  have e1 : h * (j * r) = j * (r * h) := by ring
+  have e2 : h * r.totient = m.totient := by rw [htot]; ring
+  have e3 : h * (r.totient * (p - 1)) = m.totient * (p - 1) := by rw [htot]; ring
+  -- 奇偶性：`r` 奇，`φ(r)` 与 `φ(r)(p-1)` 偶
+  have hjr : (j * r) % 2 = j % 2 := by
+    rw [Nat.mul_mod, Nat.odd_iff.mp hrodd, mul_one, Nat.mod_mod]
+  have hφ : r.totient % 2 = 0 := Nat.even_iff.mp (Nat.totient_even (by
+    obtain ⟨t, rfl⟩ := hrodd; omega))
+  have hD : (r.totient * (p - 1)) % 2 = 0 := by rw [Nat.mul_mod, hφ, zero_mul, Nat.zero_mod]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [← e1, ← e2, ← Nat.mul_sub, coeff_expand_mul hh, coeff_comp_neg_X, c1,
+      neg_one_pow_congr (y := j) (by omega), pow_succ]
+  · rw [← e1, coeff_expand_mul hh, coeff_comp_neg_X, c2, mul_one,
+      neg_one_pow_congr (y := j) (by omega)]
+  · rw [← e1, ← e3, ← Nat.mul_sub, coeff_expand_mul hh, coeff_comp_neg_X, c3, mul_one,
+      neg_one_pow_congr (y := j) (by omega)]
+  · rw [← e1, ← e3, ← e2, ← Nat.mul_sub, ← mul_add, coeff_expand_mul hh, coeff_comp_neg_X, c4,
+      neg_one_pow_congr (y := j) (by omega), pow_succ]
+
+/-- **Theorem 4.1（`r > 1` 时的个数）**：长度为 `φ(m)` 的间隙恰有 `2⌊p/r⌋` 个；
+`p > r` 时即 `N(Φ_{mp}) = 2⌊p/r⌋`。 -/
+theorem theorem_4_1_ncard {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 0 < m) (heven : Even m)
+    (hr : 1 < oddRad m) :
+    (maxGaps m p).ncard = 2 * (p / oddRad m) ∧
+      (oddRad m < p → numMaxGaps (cyclotomic (m * p) ℤ) = 2 * (p / oddRad m)) := by
+  obtain ⟨hh, -, hrodd, hrsq, hpr, -, -, -⟩ := even_setup hp hpm hm heven
+  have hset : maxGaps m p = (fun x : ℕ × ℕ => (m / (2 * oddRad m) * x.1,
+      m / (2 * oddRad m) * x.2)) '' maxGaps (oddRad m) p := by
+    ext ⟨a, b⟩
+    simp only [maxGaps, Set.mem_ofPred_eq, Set.mem_image, Prod.mk.injEq, Prod.exists]
+    rw [isGap_totient_iff_even hp hpm hm heven]
+    constructor
+    · rintro ⟨a', b', ha, hb, hg⟩
+      exact ⟨a', b', hg, ha.symm, hb.symm⟩
+    · rintro ⟨a', b', hg, ha, hb⟩
+      exact ⟨a', b', ha.symm, hb.symm, hg⟩
+  have hinj : Function.Injective (fun x : ℕ × ℕ => (m / (2 * oddRad m) * x.1,
+      m / (2 * oddRad m) * x.2)) := by
+    rintro ⟨a, b⟩ ⟨a', b'⟩ hab
+    simp only [Prod.mk.injEq] at hab ⊢
+    exact ⟨Nat.eq_of_mul_eq_mul_left hh hab.1, Nat.eq_of_mul_eq_mul_left hh hab.2⟩
+  have hcard : (maxGaps m p).ncard = 2 * (p / oddRad m) := by
+    rw [hset, Set.ncard_image_of_injective _ hinj, ncard_maxGaps hp hpr hr hrodd hrsq]
+  refine ⟨hcard, fun hlt => ?_⟩
+  have hg := ((theorem_4_1 hp hpm hm heven).2.2).mpr hlt
+  unfold numMaxGaps
+  rw [hg]
+  exact hcard
+
+theorem coeff_cyclotomic_prime {p : ℕ} (hp : p.Prime) (k : ℕ) :
+    (cyclotomic p ℤ).coeff k = if k < p then 1 else 0 := by
+  have _ := Fact.mk hp
+  rw [cyclotomic_prime, finsetSum_coeff]
+  simp [coeff_X_pow]
+
+/-- `Φ_p` 的间隙恰为 `(k, k+1)`，`k + 1 < p`。 -/
+theorem isGap_cyclotomic_prime_iff {p : ℕ} (hp : p.Prime) (a b : ℕ) :
+    IsGap (cyclotomic p ℤ) a b ↔ b = a + 1 ∧ b < p := by
+  simp only [IsGap, coeff_cyclotomic_prime hp]
+  constructor
+  · rintro ⟨hab, -, hb, hmid⟩
+    have hbp : b < p := by by_contra h; exact hb (ite_eq_right h)
+    refine ⟨?_, hbp⟩
+    by_contra hne
+    have := hmid (a + 1) (by omega) (by omega)
+    rw [ite_eq_left (by omega)] at this
+    exact one_ne_zero this
+  · rintro ⟨rfl, hbp⟩
+    refine ⟨by omega, by rw [ite_eq_left (by omega)]; norm_num,
+      by rw [ite_eq_left hbp]; norm_num, fun k hk1 hk2 => by omega⟩
+
+/-- **Theorem 4.1（`r = 1`，即 `m` 是 2 的幂）**：`φ(m) = m/2 = h`；`Φ_{mp}` 的间隙恰为
+`(kh, (k+1)h)`，`0 ≤ k ≤ p - 2`，共 `p - 1` 个，长度都是 `h`；`[x^{kh}]Φ_{mp} = (-1)^k`（`k < p`）。 -/
+theorem theorem_4_1_r_one {m p : ℕ} (hp : p.Prime) (hpm : ¬ p ∣ m) (hm : 0 < m) (heven : Even m)
+    (hr : oddRad m = 1) :
+    m.totient = m / 2 ∧
+      (∀ a b, IsGap (cyclotomic (m * p) ℤ) a b ↔
+        ∃ k, k + 2 ≤ p ∧ a = k * (m / 2) ∧ b = (k + 1) * (m / 2)) ∧
+      (∀ k, k < p → (cyclotomic (m * p) ℤ).coeff (k * (m / 2)) = (-1) ^ k) ∧
+      {x : ℕ × ℕ | IsGap (cyclotomic (m * p) ℤ) x.1 x.2}.ncard = p - 1 := by
+  obtain ⟨hh, hmh, -, -, -, -, hF, htot⟩ := even_setup hp hpm hm heven
+  rw [hr, one_mul] at hF
+  rw [hr, Nat.totient_one, one_mul] at htot
+  rw [hr, mul_one] at hh hmh
+  obtain ⟨h, hhdef⟩ : ∃ h, h = m / 2 := ⟨_, rfl⟩
+  rw [← hhdef] at hh hmh hF htot ⊢
+  have hgap : ∀ a b, IsGap (cyclotomic (m * p) ℤ) a b ↔
+      ∃ k, k + 2 ≤ p ∧ a = k * h ∧ b = (k + 1) * h := by
+    intro a b
+    rw [hF, isGap_expand_iff' hh]
+    simp only [isGap_comp_neg_X_iff, isGap_cyclotomic_prime_iff hp]
+    constructor
+    · rintro ⟨a', b', rfl, rfl, rfl, hb⟩
+      exact ⟨a', by omega, mul_comm _ _, mul_comm _ _⟩
+    · rintro ⟨k, hk, rfl, rfl⟩
+      exact ⟨k, k + 1, mul_comm _ _, mul_comm _ _, rfl, by omega⟩
+  refine ⟨htot, hgap, fun k hk => ?_, ?_⟩
+  · rw [hF, mul_comm, coeff_expand_mul hh, coeff_comp_neg_X, coeff_cyclotomic_prime hp,
+      ite_eq_left hk, mul_one]
+  · have hset : {x : ℕ × ℕ | IsGap (cyclotomic (m * p) ℤ) x.1 x.2} =
+        ((Finset.range (p - 1)).image fun k => (k * h, (k + 1) * h) : Set (ℕ × ℕ)) := by
+      ext ⟨a, b⟩
+      simp only [Set.mem_ofPred_eq, coe_image, coe_range, Set.mem_image, Set.mem_Iio,
+        Prod.mk.injEq, hgap]
+      constructor
+      · rintro ⟨k, hk, rfl, rfl⟩
+        exact ⟨k, by omega, rfl, rfl⟩
+      · rintro ⟨k, hk, rfl, rfl⟩
+        exact ⟨k, by omega, rfl, rfl⟩
+    rw [hset, Set.ncard_coe_finset, Finset.card_image_of_injective, Finset.card_range]
+    intro k k' hkk
+    simp only [Prod.mk.injEq] at hkk
+    exact Nat.eq_of_mul_eq_mul_right hh hkk.1
 
 end
 

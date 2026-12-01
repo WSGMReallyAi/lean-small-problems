@@ -92,3 +92,33 @@ for m in range(9, 130, 2):
         cnt2 += 1
         if not ok: bad2 += 1; print("MISMATCH (Cor 1.2)", m, p)
 print("Cor 1.2: checked", cnt2, "pairs (m odd non-squarefree < 130, p < 200), mismatches:", bad2)
+
+# §4 Theorem 4.1：m 为偶数，r = m 的不同奇素因子之积，h = m/(2r)，L = m/2
+def gaps_of(F):
+    S = [k for k, c in enumerate(F) if c != 0]
+    return [(S[i], S[i + 1]) for i in range(len(S) - 1)]
+bad3 = 0; cnt3 = 0
+for m in range(2, 130, 2):
+    d = phi(m); r = rad(m) // 2; h = m // (2 * r); L = m // 2
+    for p in range(3, 200):
+        if not isprime(p) or m % p == 0: continue
+        F = cyc(m * p); D = d * (p - 1); G = gaps_of(F)
+        g = max(b - a for a, b in G)
+        gr = max(b - a for a, b in gaps_of(cyc(r * p)))
+        ok = g == h * gr and g <= d and ((g == d) == (p > r))
+        if r > 1:
+            Q = p // r
+            mx = {(a, b) for a, b in G if b - a == d}
+            exp = {(j*L-d, j*L) for j in range(1, Q+1)} | {(D-j*L, D-j*L+d) for j in range(1, Q+1)}
+            ok &= mx == exp and len(mx) == 2 * Q
+            for j in range(1, Q + 1):
+                ok &= (F[j*L-d] == (-1)**(j+1) and F[j*L] == (-1)**j
+                       and F[D-j*L] == (-1)**j and F[D-j*L+d] == (-1)**(j+1))
+        else:
+            ok &= d == L and set(G) == {(k*h, (k+1)*h) for k in range(p - 1)}
+            ok &= all(F[k*h] == (-1)**k for k in range(p))
+        cnt3 += 1
+        if not ok: bad3 += 1; print("MISMATCH (Thm 4.1)", m, p)
+print("Thm 4.1: checked", cnt3, "pairs (m even < 130, p < 200), mismatches:", bad3)
+F = cyc(30 * 17); print("m=30,p=17 max gaps:", sorted((a, b, F[a], F[b]) for a, b in gaps_of(F) if b - a == 8))
+F = cyc(60 * 17); print("m=60,p=17 max gaps:", sorted((a, b, F[a], F[b]) for a, b in gaps_of(F) if b - a == 16))

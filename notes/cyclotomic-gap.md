@@ -3,16 +3,17 @@
 2026-12-01。选题理由见 `notes/arxiv-candidates.md`（候选 #1）。
 
 ## 结果
-- `LeanSmallProblems/CyclotomicGap.lean`，约 1200 行，`lake build` 通过。
+- `LeanSmallProblems/CyclotomicGap.lean`，约 1560 行，`lake build` 通过。
 - 无 `sorry`、无 `native_decide`、无自定义 `axiom`。
 - 主要定理的 `#print axioms` 只有 `propext`、`Classical.choice`、`Quot.sound`：`gap_le_totient`、`theorem_1_1_i`、`theorem_1_1_ii`、`isGap_totient_iff`、`coeff_endpoints`、`ncard_maxGaps`、`ambrosino_hong_lee`、`zhang`。
 - 覆盖论文的 Prop 2.1、Lemma 2.2、Theorem 1.1 全部内容（(i)、(ii)、位置、端点系数、个数），以及由它推出的 Ambrosino–Hong–Lee 猜想与 Zhang 猜想。
 - 第二轮补上了 Cor 1.2（`m` 为奇数但有平方因子，`s = rad(m)`）：`cor_1_2`、`cor_1_2_iff`、`cor_1_2_coeff`、`cor_1_2_ncard`，公理同样只有三条标准公理。
   - 做法：`h = m/s` 的素因子都整除 `s`，反复用 Mathlib 的 `cyclotomic_expand_eq_cyclotomic` 得 `Φ_{mp}(x) = Φ_{sp}(x^h)`；
   - 间隙在 `x ↦ x^h` 下一一对应、长度乘 `h`（`isGap_expand_iff`）；比较次数得 `φ(m) = h·φ(s)`，不用 totient 的乘法公式。
-- **未做**：
-  - §4（偶数 `m`，用 `Φ_{2n}(x) = ±Φ_n(−x)`）；
-  - §5（周期系数块里的零段）。
+- 第三轮补上了 §4 的 Theorem 4.1（`m` 为偶数）：`theorem_4_1`、`theorem_4_1_iff`、`theorem_4_1_coeff`、`theorem_4_1_ncard`、`theorem_4_1_r_one`，新增 351 行（事前估计 350–450 行）。
+  - 新引理：`Φ_{2k}(x) = Φ_k(−x)`（`k > 1` 奇；`−ζ` 是本原 `2k` 次根，`Φ_k(−x)` 首一且次数为 `φ(2k)`，用极小多项式整除再比次数）；`[x^n] f(−x) = (−1)^n [x^n] f`；`g(F(x^h)) = h·g(F)`。
+  - 论文中的 `r`（不同奇素因子之积）定义为 `oddRad m = ∏_{q ∈ primeFactors m \ {2}} q`，`h = m/(2r)`。
+- **未做**：§5（周期系数块里的零段）、§4 末尾的评注。
 
 ## 和论文证明的差别
 1. **Lemma 2.2 的写法**：论文证 `|P_i(η)|² ∉ ℚ`。这里改为证 `P_i(η)·P_i(η⁻¹) ≠ C`（`C ∈ ℤ`），这样不用碰复共轭。
@@ -37,10 +38,10 @@
   - 检查项：最大间隙、长度为 `φ(m)` 的间隙集合、个数 `2⌊p/m⌋`、端点系数，全部吻合；
   - `Φ₂₅₅` 的两个最大间隙为 `(7,15)`、`(113,121)`，与论文的例子一致。
   - Cor 1.2：`m < 130` 奇且有平方因子、`p < 200`，共 535 组，阈值换成 `rad(m)`，同样全部吻合。
+  - Thm 4.1：`m < 130` 偶、`p < 200`，共 2810 组，全部吻合；论文 Example 4.2（`m = 30, 60`，`p = 17`）的位置与符号一致。
   - 脚本用 Möbius 乘积 `∏(x^d − 1)^{μ(n/d)}` 计算 `Φ_n`（不依赖 `Φ_{mp}(x) = Φ_{sp}(x^h)`，与 Lean 证明的路线独立）。
 
 ## 可能的后续
-- §4（偶数 `m`）：需要 `Φ_{2n}(x) = Φ_n(−x)`（`n` 奇，`n > 1`），Mathlib 里可能要自己证。估计 300–500 行。
 - 论文是两周内的预印本，Lean 证明可以算作对 Theorem 1.1 的独立核实。是否联系作者或对外发布，由用户决定。
 
 ## 撞车检查（2026-12-01，完成后）
