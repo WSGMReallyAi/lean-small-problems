@@ -20,6 +20,8 @@
 ## 候选（按推荐顺序）
 
 ### 1. arXiv:2611.22795 — 分圆多项式的最大间隙（math.NT，6 页，单作者）
+
+> **已完成（2026-12-01）**：Theorem 1.1 及两个猜想已在 Lean 中证明，见 `LeanSmallProblems/CyclotomicGap.lean` 与 `notes/cyclotomic-gap.md`。实际约 950 行。
 - **主定理（Thm 1.1）**：设 m > 1 为奇的无平方因子数，p ∤ m 为素数，d = φ(m)。
   - 若 p < m，则 Φ_{mp} 系数支撑的最大间隙 < d；
   - 若 p > m，则最大间隙恰为 d，恰好出现 2⌊p/m⌋ 次，并给出位置和端点系数。
