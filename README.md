@@ -1,9 +1,16 @@
 # lean-small-problems
 AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24714306.svg)](https://doi.org/10.5281/zenodo.24714306)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24717597.svg)](https://doi.org/10.5281/zenodo.24717597)
 
-**存档与引用**：v1.0.0 版本已存档于 Zenodo，DOI [10.5281/zenodo.24714306](https://doi.org/10.5281/zenodo.24714306)（标题 "Lean formalizations: Erdős 677 boundary case, Erdős 216 (Horton), and arXiv:2611.22795"，元数据见 [`.zenodo.json`](.zenodo.json)）。v1.0.0 之后的提交不在该存档内。
+**存档与引用**：已存档于 Zenodo（标题 "Lean formalizations: Erdős 677 boundary case, Erdős 216 (Horton), and arXiv:2611.22795"，元数据见 [`.zenodo.json`](.zenodo.json)）。
+
+| 版本 | DOI | 对应提交 | 说明 |
+| --- | --- | --- | --- |
+| v1.1（最新） | [10.5281/zenodo.24717597](https://doi.org/10.5281/zenodo.24717597) | `2bec90f` | 含 arXiv:2611.22795 的 Example 3.1、Example 4.2（论文全部带编号的结果） |
+| v1.0.0 | [10.5281/zenodo.24714306](https://doi.org/10.5281/zenodo.24714306) | `66b55d8` | 不含上述两个例子 |
+
+各版本之后的提交不在对应存档内。
 
 ## 题目记录
 
