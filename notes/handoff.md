@@ -29,6 +29,8 @@
 - `gh api` 只能访问本仓库；查别的仓库的 PR 可用 `gh api search/issues`（查询里要带 `is:pull-request`），或者 `git fetch origin pull/<N>/head`。
 
 ## 下一个方向：Legendre 三平方定理
+
+> **更新（2026-12-01）**：检索已完成，Lean 中已有完整证明（Mathlib PR #46696，未合并）。详见 `notes/three-squares-search.md`。
 用户想形式化三平方定理：正整数 n 能写成三个整数的平方和，当且仅当 n 不是 4^a(8b+7) 的形式。
 
 **第一步：先查有没有现成的形式化，查完向用户报告，再决定是否动手。** 已知线索：
