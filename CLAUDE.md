@@ -8,6 +8,15 @@
 
 - 改动直接提交并推送到 `main`，不开新分支。
 
+## 给外部仓库（Google 等要求签 CLA 的项目）的提交
+
+- 适用于给 google-deepmind/formal-conjectures 等需要签 CLA 的仓库准备的 commit（推送到用户自己的 fork，由用户在网页上创建 PR）。
+- commit 作者用用户本人的名字和已签 Google CLA 的 outlook 邮箱（开始前向用户确认，本文件不写邮箱，因为仓库是公开的）。
+- **不要**加 `Co-Authored-By: Claude …`、`Claude-Session: …` 等尾注：CLA 检查会核对每个 commit 的作者和共同作者，Claude 的邮箱无法签 CLA，会卡住合并。
+- AI 的参与要在 PR 描述里如实写明：改动由 AI 代理（Claude Code）完成，用户负责检查。PR 描述草稿交给用户。
+- 本仓库（lean-small-problems）自己的 commit 照常保留 Claude 署名尾注。
+- 不在外部仓库发评论、开 issue 或 PR，除非用户明确要求。
+
 ## 题目组织
 
 - 每道题放在 `LeanSmallProblems/` 下的单独文件里，并在 `LeanSmallProblems.lean` 中 import。
