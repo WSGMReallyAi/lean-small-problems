@@ -8,11 +8,13 @@
 
 - 改动直接提交并推送到 `main`，不开新分支。
 
-## Google 项目的 commit 不加共同作者
+## Google 项目的 commit 用用户本人的身份
 
-- 凡是给 Google 的项目（如 google-deepmind/formal-conjectures）做的 commit，**不要**加 `Co-Authored-By: Claude …` 和 `Claude-Session: …` 尾注。
-- 原因：Google 的 CLA 检查会核对 commit 的作者和共同作者，Claude 的邮箱无法签 CLA，检查会失败，导致无法合并。commit 作者用用户本人已签 CLA 的身份。
-- AI 的参与在 PR 描述里说明。
+- 凡是给 Google 的项目（如 google-deepmind/formal-conjectures，包括用户 fork 上准备合并进去的分支）做的 commit：
+  - **作者（author）和提交者（committer）都设为用户本人**，即用户签了 Google CLA 的那个名字和邮箱（开始前向用户确认；本仓库公开，这里不写邮箱）。可用 `git -c user.name=… -c user.email=… commit`，必要时同时设 `GIT_COMMITTER_NAME/EMAIL`。
+  - **不要**加 `Co-Authored-By: Claude …`、`Claude-Session: …` 尾注。
+- 原因：Google 的 CLA 检查会核对每个 commit 的作者、提交者和共同作者，只有用户本人签了 CLA；出现 Claude 的身份或邮箱，检查就会失败，PR 无法合并。
+- AI 的参与在 PR 描述里如实说明。
 - 本仓库（lean-small-problems）的 commit 照常保留 Claude 尾注。
 
 ## 题目组织
