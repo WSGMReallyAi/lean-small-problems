@@ -12,9 +12,14 @@
 - Zenodo 存档（README 顶部有表）：v1.1 DOI 10.5281/zenodo.24717597（提交 `2bec90f`，含全部例子）；v1.0.0 DOI 10.5281/zenodo.24714306。元数据 `.zenodo.json`，作者 WSGMReallyAi，Apache-2.0，含 AI 使用说明。
 
 ## 进行中 / 待用户决定
-1. **给 Zheng 的邮件**：完整草稿已在对话中给用户，由用户本人发送。作者邮箱 zhengqy29@mail2.sysu.edu.cn（来自其 2022–2023 年论文，不确定仍有效；2611.22795 本身没写邮箱）。不要代发。
+1. **给 Zheng 的邮件**：用户已本人发出（2026-12-03 用户告知；原交接写"由用户发送"是待办，实际已完成）。收件地址 zhengqy29@mail2.sysu.edu.cn。是否有回复未知，有回复时以用户告知为准。
 2. **formal-conjectures PR #6775（Erdős 216）**：用户在下面评论过（只有这一条评论，没有 fork、没有 commit）。PR 仍开放未合并，标签 `erdos-problems`、`formal-proof`、`awaiting-author`。`formal-proof` 不是自动化加的，大概是维护者看到形式证明后手动加的，在等 PR 作者 AItoBit 修改。
-3. **Palomar 条目**（`notes/palomar.md`）：formal-conjectures 要求 `research solved` 的 `formal_proof` 链接必须指向 Palomar 条目。Palomar 上目前没有 Horton/216 条目。建议为 216 单独建一个小仓库（Challenge.lean 只 import Mathlib、Solution.lean、comparator.json、formalization.yaml、LICENSE）；作者栏只能写人（用户），AI 写在 `automation.methods`。用户还没决定是否做；提交必须由用户在浏览器里完成，注册前要用户明确同意。
+3. **Palomar 条目**（`notes/palomar.md`）：两个独立仓库已按 PalomarTemplate 布局准备好（2026-12-03），**尚未提交到 Palomar**：
+   - [WSGMReallyAi/erdos-216-horton](https://github.com/WSGMReallyAi/erdos-216-horton)：Horton 定理，3 个对外定理（`horton`、`cardSet_eq_empty`、`erdos_216`），定义照抄 PR #6775；
+   - [WSGMReallyAi/cyclotomic-extremal-gaps](https://github.com/WSGMReallyAi/cyclotomic-extremal-gaps)：arXiv:2611.22795 全部编号结果，26 个对外定理；
+   - 两者都在 `claude/palomer-handoff-7pepwi` 分支（还没合到 main）。Challenge.lean 只 import Mathlib，所有 Lean 文件都是 module；本地 `lake build`、`validate-formalization.rb`、`verify-comparator.sh`（Lean 内核 + nanoda + con-ron）全部通过；另做了负面测试（改 Challenge 的定理或定义，comparator 都会报错）。
+   - `formalization.yaml` 作者和维护者写的是 `WSGMReallyAi`（GitHub 名），AI 写在 `automation.methods`，`review.status: agent-reviewed`；如用户想用真名要改。
+   - 提交必须由用户在 submit.palomar-registry.org 填仓库和完整 commit SHA、用 GitHub 登录；审查结果出来后由用户决定是否注册。
 4. **formal-conjectures 贡献调查**（`notes/fc-contrib.md`）：带误形式化标签的开放 issue 只有 17 个，几乎都已有 PR 或已认领，没有现成的小修复可接。要贡献得自己审计新问题。该项目遵循 Mathlib 的 AI 规定：PR 描述必须说明 AI 使用，贡献者要能不借助 AI 解释每个设计选择，不要用 LLM 写评论。
 5. **open-math-agents**：查过，三类结果都没有对应的未解题（677 的 k=4 已被别人证掉，216 和 arXiv 论文不在题库）。暂不投稿。
 
