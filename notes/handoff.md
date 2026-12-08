@@ -4,17 +4,18 @@
 
 ## 仓库现状
 - Lean 4 + Mathlib（v4.37.0-rc1）项目，`lake build` 通过。唯一的 `sorry` 是开放问题 `erdos_677` 本身。
-- 三个题目文件，主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
+- 四个题目文件，主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
   - `LeanSmallProblems/Erdos677.lean`：Erdős 677 的部分结果（k ≤ 2、k = 4、边界情形 m = n+k、≥/> 两种写法等价）。这条线已结束，笔记 `notes/erdos677.md`。
   - `LeanSmallProblems/Erdos216.lean`：Horton 定理（k ≥ 7 时 g(k) 不存在）。笔记 `notes/erdos216.md`。
   - `LeanSmallProblems/CyclotomicGap.lean`（约 2700 行）：arXiv:2611.22795（Qi-Yang Zheng，分圆多项式最大间隙）**全部带编号的结果**：Prop 2.1、Lemma 2.2、Thm 1.1、Cor 1.2、Thm 4.1、式 (5.1)、Prop 5.1、5.2、Example 3.1、4.2，以及 Ambrosino–Hong–Lee、Zhang 两个猜想。Example 4.2 第三句用显式计算的 Φ₁₉₅（`decide +kernel`，不用 `native_decide`）。未形式化的只有两处无编号评注。笔记 `notes/cyclotomic-gap.md`；Python 核对脚本 `scripts/cyclotomic_gap/check_gaps.py`（共 5998 组）。
+  - `LeanSmallProblems/PowerSemigroup.lean`（约 800 行，2026-12-08）：arXiv:2611.40845（Li–Tringali–Wang，消去半群的幂半群同构）全部带编号的结果（Lemma 2.2 只做论文用到的 n = 4）。说明在 README 的对应小节。
 - README：三行的"使用模型"和"人工核对"已按用户要求填写。CyclotomicGap 的独立复核据用户告知在另一个会话中进行，仓库里没有记录（README 已注明）。注意：那次复核早于 Example 3.1/4.2 的加入。
 - Zenodo 存档（README 顶部有表）：v1.1 DOI 10.5281/zenodo.24717597（提交 `2bec90f`，含全部例子）；v1.0.0 DOI 10.5281/zenodo.24714306。元数据 `.zenodo.json`，作者 WSGMReallyAi，Apache-2.0，含 AI 使用说明。
 
 ## 进行中 / 待用户决定
 1. **给 Zheng 的邮件**：用户已本人发出（2026-12-03）。收件地址 zhengqy29@mail2.sysu.edu.cn。
    - **Zheng 已回复，态度非常正面**（2026-12-08 用户告知）：表示很受鼓舞，并问用户希望用什么署名，看来打算在论文里引用本仓库。用户已回复。回信原文不在仓库里，细节以用户告知为准。
-   - 待用户决定：`cyclotomic-extremal-gaps/formalization.yaml` 里 `author_endorsement: other` 和 "any response is not reflected" 的说明，是否改成反映作者已回复（属于对外信息，改前先问）。
+   - 已按用户要求（2026-12-08）把 `cyclotomic-extremal-gaps` 的 `formalization.yaml` 来源说明和 README 改成"作者已回复，态度正面"（并注明这不代表作者审阅或认可了 Lean 代码）；`author_endorsement` 仍为 `other`。提交 `64fa75f`，在 `claude/palomer-handoff-7pepwi` 分支，已推送，通过 v0.4 schema 校验。
    - 用户的结论："找新论文 → 形式化 → 联系作者"这条路线效果好，继续找论文。
 2. **formal-conjectures PR #6775（Erdős 216）**：用户在下面评论过（只有这一条评论，没有 fork、没有 commit）。PR 仍开放未合并，标签 `erdos-problems`、`formal-proof`、`awaiting-author`。`formal-proof` 不是自动化加的，大概是维护者看到形式证明后手动加的，在等 PR 作者 AItoBit 修改。
 3. **Palomar 条目**（`notes/palomar.md`）：两个独立仓库已按 PalomarTemplate 布局准备好（2026-12-03），**尚未提交到 Palomar**：
@@ -25,7 +26,9 @@
    - 提交必须由用户在 submit.palomar-registry.org 填仓库和完整 commit SHA、用 GitHub 登录；审查结果出来后由用户决定是否注册。
 4. **formal-conjectures 贡献调查**（`notes/fc-contrib.md`）：带误形式化标签的开放 issue 只有 17 个，几乎都已有 PR 或已认领，没有现成的小修复可接。要贡献得自己审计新问题。该项目遵循 Mathlib 的 AI 规定：PR 描述必须说明 AI 使用，贡献者要能不借助 AI 解释每个设计选择，不要用 LLM 写评论。
 5. **open-math-agents**：查过，三类结果都没有对应的未解题（677 的 k=4 已被别人证掉，216 和 arXiv 论文不在题库）。暂不投稿。
-6. **第二轮选题**（2026-12-08）：`notes/arxiv-candidates-2026-12-08.md`。推荐 2611.40845（消去半群的幂半群同构，可完整形式化），其次 2612.10552（Hida–Kiyota 类大小不等式）、2612.06367（Tephnadze 引理最优常数）。乘子猜想反例已有 atlas-lean、trureturing 在做，已排除。**尚未动手，等用户选。**
+6. **第二轮选题**（2026-12-08）：`notes/arxiv-candidates-2026-12-08.md`。推荐 2611.40845（消去半群的幂半群同构，可完整形式化），其次 2612.10552（Hida–Kiyota 类大小不等式）、2612.06367（Tephnadze 引理最优常数）。乘子猜想反例已有 atlas-lean、trureturing 在做，已排除。
+   - 用户选了 A，然后 B（2026-12-08，用户去睡觉，小决定由 Claude 自己做）。
+   - **A 已完成**：`LeanSmallProblems/PowerSemigroup.lean`（约 800 行），Lemma 2.1、Lemma 2.2（n = 4）、Prop 2.3、Prop 3.1、Thm 3.2、Cor 3.3、Examples 1.3、1.4 全部证明，只用标准公理。动手前又查过一次 GitHub，没有先例。尚未独立复核、尚未联系作者。
 
 ## 规则（CLAUDE.md 和用户要求）
 - 中文交流；改动直接提交并推送到 `main`（会话分支也推一份，否则停止钩子会提醒）。

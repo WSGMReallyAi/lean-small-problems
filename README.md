@@ -19,6 +19,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | Erdős #677：`lcm(m+1..m+k) ≠ lcm(n+1..n+k)`（`m ≥ n+k`） | [`LeanSmallProblems/Erdos677.lean`](LeanSmallProblems/Erdos677.lean) | [erdosproblems.com/677](https://www.erdosproblems.com/677)（Erdős 1979） | 取自 [formal-conjectures `ErdosProblems/677.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean)（`lcmInterval` 定义与 `erdos_677` 陈述逐字照搬） | 主猜想：仅陈述（含 `sorry`，开放问题）；已证明 k ≤ 2、k = 4、边界情形 `m = n+k`（所有 k）、两种表述等价等部分结果（见下文） | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例阅读核对，该实例从零重新编译、对主要定理运行了 `#print axioms`（2026-11-30）；用户没有逐行审阅 Lean 代码 |
 | Erdős #216：k ≥ 7 时 g(k) 不存在（空凸 k 边形，Horton 集） | [`LeanSmallProblems/Erdos216.lean`](LeanSmallProblems/Erdos216.lean) | [erdosproblems.com/216](https://www.erdosproblems.com/216)（状态 disproved；Horton 1983） | 定义照抄 formal-conjectures **未合并的** [PR #6775](https://github.com/google-deepmind/formal-conjectures/pull/6775)（`HasEmptyConvexNGon`、`cardSet`；`ConvexIndep`、`NonTrilinear` 按 `FormalConjecturesForMathlib` 的定义展开） | 已证明：`cardSet_eq_empty`（n ≥ 7 时 `cardSet n = ∅`，即 PR 中的 `erdos_216.variants.horton`）与 `erdos_216`（主问题的否定答案）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例阅读核对，该实例从零重新编译、对主要定理运行了 `#print axioms`（2026-12-01）；用户没有逐行审阅 Lean 代码 |
 | 分圆多项式系数的最大间隙（arXiv:2611.22795 Thm 1.1；Ambrosino–Hong–Lee 猜想、Zhang 猜想） | [`LeanSmallProblems/CyclotomicGap.lean`](LeanSmallProblems/CyclotomicGap.lean) | Qi-Yang Zheng, [arXiv:2611.22795](https://arxiv.org/abs/2611.22795)（2026-11-17） | 自己写的（`IsGap`、`maxGap`、`numMaxGaps` 按论文定义；论文未附 Lean 代码） | 已证明：Prop 2.1、Thm 1.1 (i)(ii)（含位置、端点系数、个数 `2⌊p/m⌋`）、两个猜想、Cor 1.2（`m` 奇但有平方因子）、Thm 4.1（`m` 为偶数）、§5 的式 (5.1) 与 Prop 5.1、5.2（零段）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。论文全部编号结果均已形式化 | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例阅读核对，该实例从零重新编译、对主要定理运行了 `#print axioms`（2026-12-01）（据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
+| 消去半群的幂半群同构（arXiv:2611.40845 Thm 3.2、Cor 3.3；回答 García-Sánchez–Tringali 的问题） | [`LeanSmallProblems/PowerSemigroup.lean`](LeanSmallProblems/PowerSemigroup.lean) | Lingxi Li、Salvatore Tringali、Chen Wang，[arXiv:2611.40845](https://arxiv.org/abs/2611.40845)（2026-11-30） | 自己写的（`large`、`finitary`、`IsHereditaryUnionClosed` 按论文定义；论文未附 Lean 代码） | 已证明：Lemma 2.1、Lemma 2.2 的 `n = 4` 情形（论文只用到这一情形）、Prop 2.3、Prop 3.1、Thm 3.2、Cor 3.3、Examples 1.3、1.4；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 尚未人工核对，也还没有独立 AI 实例复核（2026-12-08） |
 
 ## Erdős #677 详细说明
 
@@ -210,3 +211,32 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 **陈述的忠实性**：`IsGap f a b` 定义为 `a < b`、两端系数非零、中间系数全为零，与论文"支撑中相邻两元素"一致；`maxGap` 是间隙长度集合的上确界，`numMaxGaps` 是长度等于 `maxGap` 的间隙个数。主定理不需要论文猜想中"`p` 是 `n` 的最大素因子"这一条件（论文的 Theorem 1.1 本身也不需要）。
 
 **先例检索**（2026-12-01，选题时和完成后各查一次）：open-math-agents、formal-conjectures、Mathlib 的 PR/issue，以及 GitHub 仓库搜索（编号、"cyclotomic gap"、"Ambrosino" 等关键词），都没有这篇论文或这些猜想的 Lean 形式化；网络搜索也没有找到；Lean Zulip 归档中没有关于分圆多项式系数间隙、回文性或 `Φ_{2n}(x) = Φ_n(−x)` 的话题（只查了话题标题）。论文没有附代码。数学上的先例：`p > m` 时的长度公式由 Al-Kateeb–Ambrosino–Hong–Lee（[arXiv:1911.11667](https://arxiv.org/abs/1911.11667)，JNT 2021）证明，`m = 3q` 时的个数由 Benoist–Perucca 证明（论文 [8]）。详见 [`notes/arxiv-candidates.md`](notes/arxiv-candidates.md) 与 [`notes/cyclotomic-gap.md`](notes/cyclotomic-gap.md)。
+
+## 消去半群的幂半群同构（arXiv:2611.40845）详细说明
+
+**题目**：半群 `S` 的**大幂半群** `P(S)` 是 `S` 的全体非空子集，乘法为逐点乘积 `XY = {xy : x ∈ X, y ∈ Y}`；`P_fin(S)` 是其中的有限子集。Tamura 的幂半群同构问题问：`P(H) ≅ P(K)` 是否推出 `H ≅ K`。García-Sánchez 与 Tringali（Proc. AMS 153 (2025)）问：对消去半群，`P(H) ≅ P(K)` 或 `P_fin(H) ≅ P_fin(K)` 是否推出 `H ≅ K`。
+
+**论文**：Lingxi Li、Salvatore Tringali、Chen Wang，*On cancellativity and power semigroups*，[arXiv:2611.40845](https://arxiv.org/abs/2611.40845) v1（2026-11-30，math.RA，9 页）。论文对消去半群给出肯定回答，而且更强：任一同构都把单点集映成单点集。论文附有 AI 声明（关键想法来自与 AI 的对话）。
+
+**本项目的结果**（`LeanSmallProblems/PowerSemigroup.lean`，约 800 行）：
+
+| 结论 | 可信度 | Lean 名称 |
+| --- | --- | --- |
+| Lemma 2.1：`D` 遗传、并封闭，`AX = B` 在 `D` 中至少两个解，`C` 至少两个元素 ⇒ `AX = BC` 在 `D` 中至少三个解 | Lean | `lemma_2_1` |
+| Lemma 2.2（`n = 4`）：`a` 无限阶时 `{a, a²}X = {a, a², a³, a⁴}b` 的解恰为 `{b, a²b}`、`{b, ab, a²b}`；在 `D` 中恰有 2 个解 | Lean | `mul_eq_iff`、`encard_sol_eq_two` |
+| Prop 2.3：`S` 有无限阶元 `a`（且 `{a} ∈ D`）时，`Y ∈ D` 是单点集 ⟺ 条件 (6) | Lean | `prop_2_3` |
+| Prop 3.1：遗传子幺半群（成员之并为 `S`）的单位元是 `{1_S}`，可逆元恰是 `S` 的可逆元组成的单点集 | Lean | `prop_3_1` |
+| **Thm 3.2**：消去半群 `H`、`K`，`D`、`E` 遗传、并封闭，同构 `D ≃* E` 把单点集映成单点集（另有 ⟺ 形式） | Lean | `theorem_3_2`、`theorem_3_2_iff` |
+| **Cor 3.3**：`P(H) ≃* P(K)` 或 `P_fin(H) ≃* P_fin(K)` 的任一同构都由某个 `f : H ≃* K` 在单点集上诱导；特别地 `H ≅ K` | Lean | `cor_3_3_large`、`cor_3_3_finitary`、`globally_determined`（一般形式 `exists_mulEquiv`） |
+| Example 1.3：`P_{≤κ}(S)`、`P_{<κ}(S)`（`κ` 无限基数）是遗传、并封闭子半群 | Lean | `example_1_3_le`、`example_1_3_lt` |
+| Example 1.4：`ℓ(xy) ≤ ℓ(x) + ℓ(y)` 时 `B_ℓ(S)` 是遗传、并封闭子半群 | Lean | `example_1_4` |
+| Lemma 2.2 一般 `n` 的 Fibonacci 计数（论文引自 Liu–Tringali） | 文献（未形式化；论文的证明只用到 `n = 4`） | — |
+
+**和论文证明的不同之处**（结论相同）：
+1. Theorem 3.2：论文先把 `H` 换成 `⋃D`，再按"`H` 的元素是否都是有限阶"分两种情形（都有限阶时 `H` 是群，用 Prop 3.1）。这里改为对给定的单点集 `{x}` 按 `x` 的阶分情形：`x` 无限阶时用条件 (6)（取 `A = {x, x²}`）；`x` 有限阶时 `x` 的某个幂是 `H` 的单位元，`{x}` 在 `D` 中可逆，而遗传子半群中的可逆元必是单点集。省去了"有限阶消去半群是群"这一步。
+2. 半群里没有 `a⁰`，用 `apow a n c = aⁿc`（`n ≥ 0`）表示幂。
+3. Prop 2.3 的正方向需要 `{a, a²} ∈ D`；论文通过 `H = ⋃D` 隐含保证，这里写成显式假设 `{a} ∈ D`。
+
+**陈述的忠实性**：`IsHereditaryUnionClosed D` 要求 `D` 的成员都非空、对二元并封闭、含有成员的所有非空子集，与论文第 1 节的定义一致。`large S`、`finitary S` 就是 `P(S)`、`P_fin(S)`。消去性用 Mathlib 的 `IsCancelMul`。同构用 `MulEquiv`（`D`、`E` 作为子半群的子类型）。
+
+**先例检索**（2026-12-08，选题时和动手前各查一次）：按 arXiv 编号和关键词（"power semigroup"、cancellative、"globally determined" 等）查 GitHub 的 PR/issue 与仓库，没有找到这篇论文的 Lean 形式化；open-math-agents 没有对应 PR。检索只覆盖 GitHub 已索引的内容。详见 [`notes/arxiv-candidates-2026-12-08.md`](notes/arxiv-candidates-2026-12-08.md)。
