@@ -21,6 +21,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | 分圆多项式系数的最大间隙（arXiv:2611.22795 Thm 1.1；Ambrosino–Hong–Lee 猜想、Zhang 猜想） | [`LeanSmallProblems/CyclotomicGap.lean`](LeanSmallProblems/CyclotomicGap.lean) | Qi-Yang Zheng, [arXiv:2611.22795](https://arxiv.org/abs/2611.22795)（2026-11-17） | 自己写的（`IsGap`、`maxGap`、`numMaxGaps` 按论文定义；论文未附 Lean 代码） | 已证明：Prop 2.1、Thm 1.1 (i)(ii)（含位置、端点系数、个数 `2⌊p/m⌋`）、两个猜想、Cor 1.2（`m` 奇但有平方因子）、Thm 4.1（`m` 为偶数）、§5 的式 (5.1) 与 Prop 5.1、5.2（零段）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。论文全部编号结果均已形式化 | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例阅读核对，该实例从零重新编译、对主要定理运行了 `#print axioms`（2026-12-01）（据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
 | 消去半群的幂半群同构（arXiv:2611.40845 Thm 3.2、Cor 3.3；回答 García-Sánchez–Tringali 的问题） | [`LeanSmallProblems/PowerSemigroup.lean`](LeanSmallProblems/PowerSemigroup.lean) | Lingxi Li、Salvatore Tringali、Chen Wang，[arXiv:2611.40845](https://arxiv.org/abs/2611.40845)（2026-11-30） | 自己写的（`large`、`finitary`、`IsHereditaryUnionClosed` 按论文定义；论文未附 Lean 代码） | 已证明：Lemma 2.1、Lemma 2.2 的 `n = 4` 情形（论文只用到这一情形）、Prop 2.3、Prop 3.1、Thm 3.2、Cor 3.3、Examples 1.3、1.4；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 尚未人工核对，也还没有独立 AI 实例复核（2026-12-08） |
 | 有限群共轭类大小之积的下界（arXiv:2612.10552 Thm 1.1；Hida–Kiyota 类大小不等式） | [`LeanSmallProblems/ClassSizeProduct.lean`](LeanSmallProblems/ClassSizeProduct.lean) | Louai Harouni，[arXiv:2612.10552](https://arxiv.org/abs/2612.10552)（2026-12-03） | 自己写的（`classSize`、`classSizeProd`、`commPairs`、`M`、`q` 等按论文定义；论文未附 Lean 代码） | 类大小一侧已证明：Lemma 2.1、Prop 2.2（含严格性）、Thm 1.1 的类大小不等式 `(N/k)^{k/2} ≤ C(G)`（取等当且仅当交换）、Cor 2.3 前两式、Prop 3.2 与 Cor 3.1 的类大小部分、Prop 4.1 的互信息公式、§5 例子的类大小数据。特征标一侧（`D(G) ≤ (N/k)^{k/2}`、`h(G) > 1`、Cor 3.1、Prop 3.2、Prop 4.1 等）是**条件定理**：Mathlib 没有 `Irr(G)`，次数平方和公式等作为假设。Cor 3.3 未形式化。`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 尚未人工核对，也还没有独立 AI 实例复核（2026-12-08） |
+| Tephnadze 单位根和引理的最优常数（arXiv:2612.06367 Theorem 1） | [`LeanSmallProblems/TephnadzeLemma.lean`](LeanSmallProblems/TephnadzeLemma.lean) | Oleksiy Karlovych，[arXiv:2612.06367](https://arxiv.org/abs/2612.06367)（2026-12-01） | 自己写的（`Lambda` 按论文定义；论文未附 Lean 代码） | 已证明：Theorem 1 的上界 `Λ_m(q) ≤ (2/ln 2) ln(1 + min{q, m−q})`、式 (9)、`Λ_m(m−1) = 2 − 2/m`、常数 `2/ln 2` 最优（`IsLeast`）、Tephnadze 原估计（`C_T = 7/2`）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。论文全部结果均已形式化 | Claude Opus 5.5（Claude Code 云端会话） | 尚未人工核对，也还没有独立 AI 实例复核（2026-12-08） |
 
 ## Erdős #677 详细说明
 
@@ -248,7 +249,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 **论文**：Louai Harouni，*Commuting pairs and Harada numbers of finite nilpotent groups*，[arXiv:2612.10552](https://arxiv.org/abs/2612.10552) v1（2026-12-03，math.GR，6 页）。Theorem 1.1：`D(G) ≤ (N/k)^{k/2} ≤ C(G)`，任一处取等当且仅当 `G` 交换；由此得到幂零群的 Harada 猜想 II。证明的核心是数有序交换对：每个共轭类在交换对的每个坐标上恰出现 `N` 次，再用几何–算术平均不等式。
 
-**本项目的结果**（`LeanSmallProblems/ClassSizeProduct.lean`，约 1150 行）：
+**本项目的结果**（`LeanSmallProblems/ClassSizeProduct.lean`，约 1200 行）：
 
 | 结论 | 可信度 | Lean 名称 |
 | --- | --- | --- |
@@ -275,3 +276,29 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 **陈述的忠实性**：`classSize x` 是 `x` 所在共轭类的元素个数，`classSizeProd G` 是全体共轭类大小之积（每个类一个因子，与论文式 (1) 一致），`commPairs G` 是有序交换对的集合（含对角线和含单位元的对）。没有读到 Hida–Kiyota 的原文（RIMS 講究録 2148），Hida–Kiyota 不等式按本论文的转述理解。
 
 **先例检索**（2026-12-08，选题时和动手前各查一次）：按 arXiv 编号和关键词（Hida Kiyota、Harada conjecture、Harouni、"class sizes" conjugacy product）查 GitHub 的 PR/issue 与仓库，没有找到这篇论文或 Hida–Kiyota 不等式的 Lean 形式化。检索只覆盖 GitHub 已索引的内容。
+
+## Tephnadze 单位根和引理的最优常数（arXiv:2612.06367）详细说明
+
+**题目**：对 `m ≥ 2`、`0 ≤ q ≤ m − 1`，`Λ_m(q) = (1/m) Σ_{j=0}^{m-1} |Σ_{k=1}^{q} exp(2πijk/m)|`。Tephnadze 在估计 Vilenkin 系的 Lebesgue 常数时证明了 `Λ_m(q) ≤ C_T ln(1 + min{q, m − q})`，`C_T = 7/2`。
+
+**论文**：Oleksiy Karlovych，*Sharp version of Tephnadze's lemma on some sums of roots of unity*，[arXiv:2612.06367](https://arxiv.org/abs/2612.06367) v1（2026-12-01，math.GM，5 页）。Theorem 1：上述不等式对 `C_opt = 2/ln 2 ≈ 2.89` 成立，且这个常数最优。论文附 AI 声明（使用了 AI 工具，论证由作者核对）。
+
+**本项目的结果**（`LeanSmallProblems/TephnadzeLemma.lean`，约 470 行）：
+
+| 结论 | 可信度 | Lean 名称 |
+| --- | --- | --- |
+| **Theorem 1（上界）**：`Λ_m(q) ≤ (2/ln 2) ln(1 + d)`，`d = min{q, m − q}`；`q ≥ 1` 时严格 | Lean | `theorem_1`、`theorem_1_lt` |
+| 式 (9)：`1 ≤ q ≤ m − 1` 时 `Λ_m(q) ≤ q/m + 1 + ln d < 2 + ln d` | Lean | `Lambda_le_aux`、`Lambda_lt` |
+| **Theorem 1（最优性）**：`Λ_m(m − 1) = 2 − 2/m`；若不等式对常数 `C` 恒成立则 `C ≥ 2/ln 2`；`2/ln 2` 是最小的可行常数 | Lean | `Lambda_pred`、`optimal`、`isLeast_constant` |
+| Tephnadze 原估计（`C_T = 7/2`） | Lean | `tephnadze` |
+| 证明各步：内层和的三个估计（式 (2)）、Jordan 不等式（式 (5)）、`j` 与 `m − j` 配对（式 (4)）、和–积分比较（式 (6)–(7)）、`∫_0^{m/2} f = (m/2)(1 + ln d)`（式 (8)） | Lean | `norm_geom_le_card`、`norm_geom_le_sub`、`norm_geom_root_le`、`jordan'`、`sum_pair_le`、`sum_F_le`、`integral_F` |
+
+**和论文证明的不同之处**（结论相同）：
+1. 论文先用 `Σ_{k=1}^{m} ω^k = 0` 把 `q` 换成 `d`（式 (1)）；这里不做替换，直接证明内层和的模 `≤ q` 和 `≤ m − q`，合起来即 `≤ d`。
+2. `f(t) = min{d, m/(2t)}` 写成分段函数（`t ≤ m/(2d)` 时取 `d`，否则取 `m/(2t)`），`t > 0` 时与原式相同（`F_eq_min`），避免 `t = 0` 处的 `m/0`。
+3. 最后一步 `2 + ln d ≤ (2/ln 2) ln(1 + d)`：论文对 `g(x)` 求导；这里用 `x ≤ ((1+x)/2)²` 得 `ln x ≤ 2(ln(1+x) − ln 2)`，再用 `ln x ≥ 0`、`ln 2 < 1`。
+4. `theorem_1` 不需要 `m ≥ 2`（`m = 1` 时只有 `q = 0`，两边都是 0）；`isLeast_constant` 的条件照论文写 `m ≥ 2`。
+
+**陈述的忠实性**：`Lambda m q` 逐字按论文定义（`(1/m) Σ_{j ∈ range m} ‖Σ_{k ∈ Icc 1 q} exp(2πijk/m)‖`，`q = 0` 时内层为空和）。最优性用 `IsLeast` 表述：集合是"对所有 `m ≥ 2`、`q ≤ m − 1` 都有 `Λ_m(q) ≤ C ln(1 + d)` 的常数 `C`"。
+
+**先例检索**（2026-12-08，选题时和动手前各查一次）：按 arXiv 编号和关键词（Tephnadze 等）查 GitHub 的 PR/issue 与仓库，没有找到这篇论文的 Lean 形式化。检索只覆盖 GitHub 已索引的内容。
