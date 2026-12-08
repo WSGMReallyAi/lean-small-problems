@@ -20,6 +20,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | Erdős #216：k ≥ 7 时 g(k) 不存在（空凸 k 边形，Horton 集） | [`LeanSmallProblems/Erdos216.lean`](LeanSmallProblems/Erdos216.lean) | [erdosproblems.com/216](https://www.erdosproblems.com/216)（状态 disproved；Horton 1983） | 定义照抄 formal-conjectures **未合并的** [PR #6775](https://github.com/google-deepmind/formal-conjectures/pull/6775)（`HasEmptyConvexNGon`、`cardSet`；`ConvexIndep`、`NonTrilinear` 按 `FormalConjecturesForMathlib` 的定义展开） | 已证明：`cardSet_eq_empty`（n ≥ 7 时 `cardSet n = ∅`，即 PR 中的 `erdos_216.variants.horton`）与 `erdos_216`（主问题的否定答案）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例阅读核对，该实例从零重新编译、对主要定理运行了 `#print axioms`（2026-12-01）；用户没有逐行审阅 Lean 代码 |
 | 分圆多项式系数的最大间隙（arXiv:2611.22795 Thm 1.1；Ambrosino–Hong–Lee 猜想、Zhang 猜想） | [`LeanSmallProblems/CyclotomicGap.lean`](LeanSmallProblems/CyclotomicGap.lean) | Qi-Yang Zheng, [arXiv:2611.22795](https://arxiv.org/abs/2611.22795)（2026-11-17） | 自己写的（`IsGap`、`maxGap`、`numMaxGaps` 按论文定义；论文未附 Lean 代码） | 已证明：Prop 2.1、Thm 1.1 (i)(ii)（含位置、端点系数、个数 `2⌊p/m⌋`）、两个猜想、Cor 1.2（`m` 奇但有平方因子）、Thm 4.1（`m` 为偶数）、§5 的式 (5.1) 与 Prop 5.1、5.2（零段）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。论文全部编号结果均已形式化 | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例阅读核对，该实例从零重新编译、对主要定理运行了 `#print axioms`（2026-12-01）（据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
 | 消去半群的幂半群同构（arXiv:2611.40845 Thm 3.2、Cor 3.3；回答 García-Sánchez–Tringali 的问题） | [`LeanSmallProblems/PowerSemigroup.lean`](LeanSmallProblems/PowerSemigroup.lean) | Lingxi Li、Salvatore Tringali、Chen Wang，[arXiv:2611.40845](https://arxiv.org/abs/2611.40845)（2026-11-30） | 自己写的（`large`、`finitary`、`IsHereditaryUnionClosed` 按论文定义；论文未附 Lean 代码） | 已证明：Lemma 2.1、Lemma 2.2 的 `n = 4` 情形（论文只用到这一情形）、Prop 2.3、Prop 3.1、Thm 3.2、Cor 3.3、Examples 1.3、1.4；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 尚未人工核对，也还没有独立 AI 实例复核（2026-12-08） |
+| 有限群共轭类大小之积的下界（arXiv:2612.10552 Thm 1.1；Hida–Kiyota 类大小不等式） | [`LeanSmallProblems/ClassSizeProduct.lean`](LeanSmallProblems/ClassSizeProduct.lean) | Louai Harouni，[arXiv:2612.10552](https://arxiv.org/abs/2612.10552)（2026-12-03） | 自己写的（`classSize`、`classSizeProd`、`commPairs`、`M`、`q` 等按论文定义；论文未附 Lean 代码） | 类大小一侧已证明：Lemma 2.1、Prop 2.2（含严格性）、Thm 1.1 的类大小不等式 `(N/k)^{k/2} ≤ C(G)`（取等当且仅当交换）、Cor 2.3 前两式、Prop 3.2 与 Cor 3.1 的类大小部分、Prop 4.1 的互信息公式、§5 例子的类大小数据。特征标一侧（`D(G) ≤ (N/k)^{k/2}`、`h(G) > 1`、Cor 3.1、Prop 3.2、Prop 4.1 等）是**条件定理**：Mathlib 没有 `Irr(G)`，次数平方和公式等作为假设。Cor 3.3 未形式化。`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 尚未人工核对，也还没有独立 AI 实例复核（2026-12-08） |
 
 ## Erdős #677 详细说明
 
@@ -240,3 +241,37 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 **陈述的忠实性**：`IsHereditaryUnionClosed D` 要求 `D` 的成员都非空、对二元并封闭、含有成员的所有非空子集，与论文第 1 节的定义一致。`large S`、`finitary S` 就是 `P(S)`、`P_fin(S)`。消去性用 Mathlib 的 `IsCancelMul`。同构用 `MulEquiv`（`D`、`E` 作为子半群的子类型）。
 
 **先例检索**（2026-12-08，选题时和动手前各查一次）：按 arXiv 编号和关键词（"power semigroup"、cancellative、"globally determined" 等）查 GitHub 的 PR/issue 与仓库，没有找到这篇论文的 Lean 形式化；open-math-agents 没有对应 PR。检索只覆盖 GitHub 已索引的内容。详见 [`notes/arxiv-candidates-2026-12-08.md`](notes/arxiv-candidates-2026-12-08.md)。
+
+## 有限群共轭类大小之积的下界（arXiv:2612.10552）详细说明
+
+**题目**：有限群 `G`，`N = |G|`，`k` 为共轭类个数，`C(G) = ∏_{K ∈ Cl(G)} |K|`，`D(G) = ∏_{χ ∈ Irr(G)} χ(1)`，Harada 数 `h(G) = C(G)/D(G)`。Harada 猜想 II 问 `h(G)` 是否总是整数。Hida 与 Kiyota 对 `p`-群提出类大小不等式 `C(G) ≥ (N/k)^{k/2}`，并认为它对所有有限群成立。
+
+**论文**：Louai Harouni，*Commuting pairs and Harada numbers of finite nilpotent groups*，[arXiv:2612.10552](https://arxiv.org/abs/2612.10552) v1（2026-12-03，math.GR，6 页）。Theorem 1.1：`D(G) ≤ (N/k)^{k/2} ≤ C(G)`，任一处取等当且仅当 `G` 交换；由此得到幂零群的 Harada 猜想 II。证明的核心是数有序交换对：每个共轭类在交换对的每个坐标上恰出现 `N` 次，再用几何–算术平均不等式。
+
+**本项目的结果**（`LeanSmallProblems/ClassSizeProduct.lean`，约 1150 行）：
+
+| 结论 | 可信度 | Lean 名称 |
+| --- | --- | --- |
+| Lemma 2.1：第一（第二）坐标落在共轭类 `K` 的交换对恰有 `N` 个；`\|Ω\| = Nk`；式 (3)（计数形式与边缘分布） | Lean | `lemma_2_1_fst`、`lemma_2_1_snd`、`card_commPairs`、`card_commPairs_fst_eq`、`lawFst_eq` 等 |
+| Prop 2.2：`C(G)^{-2/k} ≤ M(G) ≤ k/N`，不交换时两处都严格 | Lean | `prop_2_2`、`prop_2_2_strict` |
+| **Thm 1.1（类大小部分，Hida–Kiyota 不等式）**：`(N/k)^{k/2} ≤ C(G)`，取等当且仅当 `G` 交换；整数形式 `N^k ≤ k^k C(G)²` | Lean | `theorem_1_1`、`theorem_1_1_lt`、`theorem_1_1_eq_iff`、`pow_le_mul_sq`、`pow_eq_mul_sq_iff` |
+| Cor 2.3：`M(G) = (k/N) q(G)`，`C(G)^{2/k} ≥ N/(k q(G))` | Lean | `M_eq_q`、`cor_2_3` |
+| Prop 3.2 的类大小部分：`C(A × B) = C(A)^{k(B)} C(B)^{k(A)}`、`k(A × B) = k(A) k(B)` | Lean | `classSizeProd_prod`、`card_conjClasses_prod` |
+| Cor 3.1 的类大小部分：`p`-群的 `C(P)` 是 `p` 的幂 | Lean | `classSizeProd_eq_prime_pow` |
+| Prop 4.1 的类大小一侧：`I(X;Y) = (2/k) log C(G) − log(N/k)`；`I ≥ 0`，`I = 0` 当且仅当交换 | Lean | `mutualInfo_eq`、`mutualInfo_nonneg`、`mutualInfo_eq_zero_iff` |
+| §5 例子：`k(D₈) = 5`、`\|Ω\| = 40`、`C(D₈) = 8`、`M(D₈) = 19/40`、`q(D₈) = 19/25`、`8^{-2/5} < 19/40 < 5/8` | Lean + 内核计算 | `dihedral4_card_conjClasses`、`dihedral4_classSizeProd`、`dihedral4_M`、`dihedral4_q`、`dihedral4_prop_2_2` |
+| Thm 1.1（次数部分）：`D(G) ≤ (N/k)^{k/2}`，取等当且仅当交换；`D(G) ≤ C(G)`；`h(G) > 1` 当且仅当不交换 | Lean（条件定理，见下） | `degree_le`、`degree_eq_iff`、`theorem_1_1_full`、`degree_lt_classSizeProd_iff` |
+| Cor 2.3 第三式 `h(G) ≥ q(G)^{-k/2}`；Prop 3.2 `h(A × B) = h(A)^{k(B)} h(B)^{k(A)}`；Cor 3.1（`p`-群 `h(P) = p^e`，`e > 0` 当且仅当不交换）；Prop 4.1 `(2/k) log h = I + D_KL` | Lean（条件定理） | `cor_2_3_harada`、`prop_3_2`、`cor_3_1`、`klDiv_eq`、`prop_4_1` |
+| Cor 3.3（幂零群的 Harada 猜想 II）；§4 经 Cambie–Dong–Mazzamurro 定理的另一证明；§5 例子的特征标部分（`D(D₈) = 2`、`h(D₈) = 4`、`h(D₈ × C₃) = 64`） | 文献（未形式化） | — |
+
+**条件定理的假设**：Mathlib 目前没有有限群不可约复特征标的集合 `Irr(G)`，也没有 `|Irr(G)| = k(G)`、次数平方和公式 `Σ χ(1)² = |G|`、`χ(1) ∣ |G|`、直积的特征标是外张量积等结论。条件定理把这些写成假设 `IsDegreeFamily G d`：`d : ι → ℕ` 是一族正整数，`|ι| = k(G)`，`Σ dᵢ² = |G|`，其中某个 `dᵢ = 1`；Cor 3.1 另假设 `dᵢ ∣ |G|`，Prop 3.2 用 `(i, j) ↦ dᵢ eⱼ` 作为 `A × B` 的次数族。对真正的不可约特征标次数，这些假设由特征标理论保证，但本项目没有证明这一点。
+
+**和论文的不同之处**（结论相同）：
+1. "`G` 交换"写成 `∀ x y : G, Commute x y`。
+2. 式 (3) 的概率写成计数形式和边缘分布 `lawFst`、`lawSnd`。
+3. `q(G)` 按论文证明中的公式定义为 `Σ_{(x,y) ∈ Ω} 1/(k² a(x) a(y))`，并证明这些权重在 `G × G` 上总和为 1（`sum_univ_sampling`）。
+4. 互信息非负、"为零当且仅当独立"是信息论的一般事实（论文引 Cover–Thomas），本项目没有形式化这个一般事实，而是对本题直接证明 `I ≥ 0` 与 `I = 0 ⟺ G` 交换（由 Thm 1.1 推出）。
+
+**陈述的忠实性**：`classSize x` 是 `x` 所在共轭类的元素个数，`classSizeProd G` 是全体共轭类大小之积（每个类一个因子，与论文式 (1) 一致），`commPairs G` 是有序交换对的集合（含对角线和含单位元的对）。没有读到 Hida–Kiyota 的原文（RIMS 講究録 2148），Hida–Kiyota 不等式按本论文的转述理解。
+
+**先例检索**（2026-12-08，选题时和动手前各查一次）：按 arXiv 编号和关键词（Hida Kiyota、Harada conjecture、Harouni、"class sizes" conjugacy product）查 GitHub 的 PR/issue 与仓库，没有找到这篇论文或 Hida–Kiyota 不等式的 Lean 形式化。检索只覆盖 GitHub 已索引的内容。

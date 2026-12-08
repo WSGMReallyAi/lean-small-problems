@@ -4,11 +4,12 @@
 
 ## 仓库现状
 - Lean 4 + Mathlib（v4.37.0-rc1）项目，`lake build` 通过。唯一的 `sorry` 是开放问题 `erdos_677` 本身。
-- 四个题目文件，主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
+- 五个题目文件，主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
   - `LeanSmallProblems/Erdos677.lean`：Erdős 677 的部分结果（k ≤ 2、k = 4、边界情形 m = n+k、≥/> 两种写法等价）。这条线已结束，笔记 `notes/erdos677.md`。
   - `LeanSmallProblems/Erdos216.lean`：Horton 定理（k ≥ 7 时 g(k) 不存在）。笔记 `notes/erdos216.md`。
   - `LeanSmallProblems/CyclotomicGap.lean`（约 2700 行）：arXiv:2611.22795（Qi-Yang Zheng，分圆多项式最大间隙）**全部带编号的结果**：Prop 2.1、Lemma 2.2、Thm 1.1、Cor 1.2、Thm 4.1、式 (5.1)、Prop 5.1、5.2、Example 3.1、4.2，以及 Ambrosino–Hong–Lee、Zhang 两个猜想。Example 4.2 第三句用显式计算的 Φ₁₉₅（`decide +kernel`，不用 `native_decide`）。未形式化的只有两处无编号评注。笔记 `notes/cyclotomic-gap.md`；Python 核对脚本 `scripts/cyclotomic_gap/check_gaps.py`（共 5998 组）。
   - `LeanSmallProblems/PowerSemigroup.lean`（约 800 行，2026-12-08）：arXiv:2611.40845（Li–Tringali–Wang，消去半群的幂半群同构）全部带编号的结果（Lemma 2.2 只做论文用到的 n = 4）。说明在 README 的对应小节。
+  - `LeanSmallProblems/ClassSizeProduct.lean`（约 1150 行，2026-12-08）：arXiv:2612.10552（Harouni，共轭类大小之积的下界 / Hida–Kiyota 不等式）。类大小一侧全部无条件证明；特征标一侧是条件定理（次数平方和公式等作为假设 `IsDegreeFamily`）；Cor 3.3 未做。
 - README：三行的"使用模型"和"人工核对"已按用户要求填写。CyclotomicGap 的独立复核据用户告知在另一个会话中进行，仓库里没有记录（README 已注明）。注意：那次复核早于 Example 3.1/4.2 的加入。
 - Zenodo 存档（README 顶部有表）：v1.1 DOI 10.5281/zenodo.24717597（提交 `2bec90f`，含全部例子）；v1.0.0 DOI 10.5281/zenodo.24714306。元数据 `.zenodo.json`，作者 WSGMReallyAi，Apache-2.0，含 AI 使用说明。
 
@@ -29,6 +30,8 @@
 6. **第二轮选题**（2026-12-08）：`notes/arxiv-candidates-2026-12-08.md`。推荐 2611.40845（消去半群的幂半群同构，可完整形式化），其次 2612.10552（Hida–Kiyota 类大小不等式）、2612.06367（Tephnadze 引理最优常数）。乘子猜想反例已有 atlas-lean、trureturing 在做，已排除。
    - 用户选了 A，然后 B（2026-12-08，用户去睡觉，小决定由 Claude 自己做）。
    - **A 已完成**：`LeanSmallProblems/PowerSemigroup.lean`（约 800 行），Lemma 2.1、Lemma 2.2（n = 4）、Prop 2.3、Prop 3.1、Thm 3.2、Cor 3.3、Examples 1.3、1.4 全部证明，只用标准公理。动手前又查过一次 GitHub，没有先例。尚未独立复核、尚未联系作者。
+   - **B 已完成**：`LeanSmallProblems/ClassSizeProduct.lean`。动手前又查过一次 GitHub，没有先例。尚未独立复核、尚未联系作者。
+   - 用户随后要求再做 C（2612.06367，Tephnadze 引理的最优常数），做完 C 就停，等用户确认。
 
 ## 规则（CLAUDE.md 和用户要求）
 - 中文交流；改动直接提交并推送到 `main`（会话分支也推一份，否则停止钩子会提醒）。
