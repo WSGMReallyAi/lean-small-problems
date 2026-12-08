@@ -1,13 +1,14 @@
 # lean-small-problems
 AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24717597.svg)](https://doi.org/10.5281/zenodo.24717597)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24989354.svg)](https://doi.org/10.5281/zenodo.24989354)
 
-**存档与引用**：已存档于 Zenodo（标题 "Lean formalizations: Erdős 677 boundary case, Erdős 216 (Horton), and arXiv:2611.22795"，元数据见 [`.zenodo.json`](.zenodo.json)）。
+**存档与引用**：已存档于 Zenodo（v1.2 标题 "Lean formalizations: Erdős 677 boundary case, Erdős 216 (Horton), and four recent arXiv papers (2611.22795, 2611.40845, 2612.10552, 2612.06367)"，元数据见 [`.zenodo.json`](.zenodo.json)）。引用具体版本请用下表中该版本的 DOI；概念 DOI [10.5281/zenodo.24714305](https://doi.org/10.5281/zenodo.24714305) 总是指向最新版本。
 
 | 版本 | DOI | 对应提交 | 说明 |
 | --- | --- | --- | --- |
-| v1.1（最新） | [10.5281/zenodo.24717597](https://doi.org/10.5281/zenodo.24717597) | `2bec90f` | 含 arXiv:2611.22795 的 Example 3.1、Example 4.2（论文全部带编号的结果） |
+| v1.2（最新） | [10.5281/zenodo.24989354](https://doi.org/10.5281/zenodo.24989354) | `1d3c2ec` | 新增 arXiv:2611.40845、2612.10552、2612.06367 |
+| v1.1 | [10.5281/zenodo.24717597](https://doi.org/10.5281/zenodo.24717597) | `2bec90f` | 含 arXiv:2611.22795 的 Example 3.1、Example 4.2（论文全部带编号的结果） |
 | v1.0.0 | [10.5281/zenodo.24714306](https://doi.org/10.5281/zenodo.24714306) | `66b55d8` | 不含上述两个例子 |
 
 各版本之后的提交不在对应存档内。

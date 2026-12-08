@@ -12,7 +12,7 @@
   - `LeanSmallProblems/ClassSizeProduct.lean`（约 1200 行，2026-12-08）：arXiv:2612.10552（Harouni，共轭类大小之积的下界 / Hida–Kiyota 不等式）。类大小一侧全部无条件证明；特征标一侧是条件定理（次数平方和公式等作为假设 `IsDegreeFamily`）；Cor 3.3 未做。
   - `LeanSmallProblems/TephnadzeLemma.lean`（约 470 行，2026-12-08）：arXiv:2612.06367（Karlovych，Tephnadze 单位根和引理的最优常数 2/ln 2）全部结果，含最优性（`IsLeast`）。
 - README：三行的"使用模型"和"人工核对"已按用户要求填写。CyclotomicGap 的独立复核据用户告知在另一个会话中进行，仓库里没有记录（README 已注明）。注意：那次复核早于 Example 3.1/4.2 的加入。
-- Zenodo 存档（README 顶部有表）：v1.1 DOI 10.5281/zenodo.24717597（提交 `2bec90f`，含全部例子）；v1.0.0 DOI 10.5281/zenodo.24714306。元数据 `.zenodo.json`，作者 WSGMReallyAi，Apache-2.0，含 AI 使用说明。
+- Zenodo 存档（README 顶部有表）：v1.2 DOI 10.5281/zenodo.24989354（提交 `1d3c2ec`，2026-12-09，新增 A、B、C）；v1.1 DOI 10.5281/zenodo.24717597（提交 `2bec90f`，含 2611.22795 全部例子）；v1.0.0 DOI 10.5281/zenodo.24714306。元数据 `.zenodo.json`，作者 WSGMReallyAi，Apache-2.0，含 AI 使用说明。
 
 ## 进行中 / 待用户决定
 1. **给 Zheng 的邮件**：用户已本人发出（2026-12-03）。收件地址 zhengqy29@mail2.sysu.edu.cn。
@@ -36,7 +36,7 @@
    - 用户随后要求再做 C（2612.06367，Tephnadze 引理的最优常数），做完 C 就停，等用户确认。
    - **C 已完成**：`LeanSmallProblems/TephnadzeLemma.lean`。动手前又查过一次 GitHub，没有先例。
    - **独立复核**：用户在另一个新会话里让一个独立的 Claude 实例复核了 A、B、C，该实例认为定义和陈述都没有问题（2026-12-08，用户告知；本仓库没有该次复核的记录）。README 三行的"人工核对"列已相应更新。用户没有逐行审阅 Lean 代码。
-   - **给 A 作者的邮件**：用户要求起草（2026-12-08），草稿只放在会话 scratchpad，不提交进本仓库，由用户本人决定是否发送。
+   - **给 A 作者的邮件**：用户要求起草（2026-12-08）。邮件是用户的私人信件，正文不放进本仓库（给 Zheng 的邮件也没放）；由用户本人发送。邮件里提到 Prop 2.3 按原文陈述缺一个条件（反例 S = (ℤ, +)、D = {{0}}），代码链接用 v1.2 的 DOI 和提交 `1d3c2ec`。
    - B、C 还没有联系作者；是否联系、是否做 Palomar 条目，等用户决定。
 
 ## 规则（CLAUDE.md 和用户要求）
