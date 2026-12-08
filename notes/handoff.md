@@ -1,4 +1,4 @@
-# 交接（2026-12-03，写给下一个会话）
+# 交接（2026-12-03 起，12-08 更新；写给下一个会话）
 
 先读本文件，再按需读其他笔记。`notes/handoff-open-math-agents.md` 已作废，只作历史记录。
 
@@ -12,7 +12,10 @@
 - Zenodo 存档（README 顶部有表）：v1.1 DOI 10.5281/zenodo.24717597（提交 `2bec90f`，含全部例子）；v1.0.0 DOI 10.5281/zenodo.24714306。元数据 `.zenodo.json`，作者 WSGMReallyAi，Apache-2.0，含 AI 使用说明。
 
 ## 进行中 / 待用户决定
-1. **给 Zheng 的邮件**：用户已本人发出（2026-12-03 用户告知；原交接写"由用户发送"是待办，实际已完成）。收件地址 zhengqy29@mail2.sysu.edu.cn。是否有回复未知，有回复时以用户告知为准。
+1. **给 Zheng 的邮件**：用户已本人发出（2026-12-03）。收件地址 zhengqy29@mail2.sysu.edu.cn。
+   - **Zheng 已回复，态度非常正面**（2026-12-08 用户告知）：表示很受鼓舞，并问用户希望用什么署名，看来打算在论文里引用本仓库。用户已回复。回信原文不在仓库里，细节以用户告知为准。
+   - 待用户决定：`cyclotomic-extremal-gaps/formalization.yaml` 里 `author_endorsement: other` 和 "any response is not reflected" 的说明，是否改成反映作者已回复（属于对外信息，改前先问）。
+   - 用户的结论："找新论文 → 形式化 → 联系作者"这条路线效果好，继续找论文。
 2. **formal-conjectures PR #6775（Erdős 216）**：用户在下面评论过（只有这一条评论，没有 fork、没有 commit）。PR 仍开放未合并，标签 `erdos-problems`、`formal-proof`、`awaiting-author`。`formal-proof` 不是自动化加的，大概是维护者看到形式证明后手动加的，在等 PR 作者 AItoBit 修改。
 3. **Palomar 条目**（`notes/palomar.md`）：两个独立仓库已按 PalomarTemplate 布局准备好（2026-12-03），**尚未提交到 Palomar**：
    - [WSGMReallyAi/erdos-216-horton](https://github.com/WSGMReallyAi/erdos-216-horton)：Horton 定理，3 个对外定理（`horton`、`cardSet_eq_empty`、`erdos_216`），定义照抄 PR #6775；
@@ -22,6 +25,7 @@
    - 提交必须由用户在 submit.palomar-registry.org 填仓库和完整 commit SHA、用 GitHub 登录；审查结果出来后由用户决定是否注册。
 4. **formal-conjectures 贡献调查**（`notes/fc-contrib.md`）：带误形式化标签的开放 issue 只有 17 个，几乎都已有 PR 或已认领，没有现成的小修复可接。要贡献得自己审计新问题。该项目遵循 Mathlib 的 AI 规定：PR 描述必须说明 AI 使用，贡献者要能不借助 AI 解释每个设计选择，不要用 LLM 写评论。
 5. **open-math-agents**：查过，三类结果都没有对应的未解题（677 的 k=4 已被别人证掉，216 和 arXiv 论文不在题库）。暂不投稿。
+6. **第二轮选题**（2026-12-08）：`notes/arxiv-candidates-2026-12-08.md`。推荐 2611.40845（消去半群的幂半群同构，可完整形式化），其次 2612.10552（Hida–Kiyota 类大小不等式）、2612.06367（Tephnadze 引理最优常数）。乘子猜想反例已有 atlas-lean、trureturing 在做，已排除。**尚未动手，等用户选。**
 
 ## 规则（CLAUDE.md 和用户要求）
 - 中文交流；改动直接提交并推送到 `main`（会话分支也推一份，否则停止钩子会提醒）。
