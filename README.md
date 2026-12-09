@@ -23,6 +23,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | 消去半群的幂半群同构（arXiv:2611.40845 Thm 3.2、Cor 3.3；回答 García-Sánchez–Tringali 的问题） | [`LeanSmallProblems/PowerSemigroup.lean`](LeanSmallProblems/PowerSemigroup.lean) | Lingxi Li、Salvatore Tringali、Chen Wang，[arXiv:2611.40845](https://arxiv.org/abs/2611.40845)（2026-11-30） | 自己写的（`large`、`finitary`、`IsHereditaryUnionClosed` 按论文定义；论文未附 Lean 代码） | 已证明：Lemma 2.1、Lemma 2.2 的 `n = 4` 情形（论文只用到这一情形）、Prop 2.3、Prop 3.1、Thm 3.2、Cor 3.3、Examples 1.3、1.4；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例复核，该实例认为没有问题（2026-12-08，据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
 | 有限群共轭类大小之积的下界（arXiv:2612.10552 Thm 1.1；Hida–Kiyota 类大小不等式） | [`LeanSmallProblems/ClassSizeProduct.lean`](LeanSmallProblems/ClassSizeProduct.lean) | Louai Harouni，[arXiv:2612.10552](https://arxiv.org/abs/2612.10552)（2026-12-03） | 自己写的（`classSize`、`classSizeProd`、`commPairs`、`M`、`q` 等按论文定义；论文未附 Lean 代码） | 类大小一侧已证明：Lemma 2.1、Prop 2.2（含严格性）、Thm 1.1 的类大小不等式 `(N/k)^{k/2} ≤ C(G)`（取等当且仅当交换）、Cor 2.3 前两式、Prop 3.2 与 Cor 3.1 的类大小部分、Prop 4.1 的互信息公式、§5 例子的类大小数据。特征标一侧（`D(G) ≤ (N/k)^{k/2}`、`h(G) > 1`、Cor 3.1、Prop 3.2、Prop 4.1 等）是**条件定理**：Mathlib 没有 `Irr(G)`，次数平方和公式等作为假设。Cor 3.3 未形式化。`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例复核，该实例认为没有问题（2026-12-08，据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
 | Tephnadze 单位根和引理的最优常数（arXiv:2612.06367 Theorem 1） | [`LeanSmallProblems/TephnadzeLemma.lean`](LeanSmallProblems/TephnadzeLemma.lean) | Oleksiy Karlovych，[arXiv:2612.06367](https://arxiv.org/abs/2612.06367)（2026-12-01） | 自己写的（`Lambda` 按论文定义；论文未附 Lean 代码） | 已证明：Theorem 1 的上界 `Λ_m(q) ≤ (2/ln 2) ln(1 + min{q, m−q})`、式 (9)、`Λ_m(m−1) = 2 − 2/m`、常数 `2/ln 2` 最优（`IsLeast`）、Tephnadze 原估计（`C_T = 7/2`）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。论文全部结果均已形式化 | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例复核，该实例认为没有问题（2026-12-08，据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
+| Cusick 数字和不等式只在二进制成立（arXiv:2612.12249 Thm 1.1、Thm 4.1、Obs 4.2） | [`LeanSmallProblems/CusickBaseTwo.lean`](LeanSmallProblems/CusickBaseTwo.lean) | Dawid Tarłowski，[arXiv:2612.12249](https://arxiv.org/abs/2612.12249)（2026-12-08） | 自己写的（`s`、`delta`、`HasDensity`、`H`、`c`、`mu`、`IsMedian` 按论文定义；论文未附 Lean 代码） | `b ≥ 3` 的部分全部无条件证明：Thm 1.1、Thm 4.1 中 `b = 3, 4, ≥ 5` 的行及证明中的数值表和三个显式测度、Obs 4.2、无公共中位数、式 (2.1)–(2.6)、(3.1)、(3.2)。`b = 2` 的部分（`T_≤(2) = ∞`、Obs 4.2 的 `b = 2`、公共中位数 ⇔ `b = 2`）是**条件定理**：把已有他人证明的 Cusick 猜想 (1.2) 与 (1.3) 的第二部分作为显式假设 `CusickConjecture`、`CusickLower`。周期计数由内核 `decide +kernel` 检查。`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 尚未人工核对；用户没有逐行审阅 Lean 代码 |
 
 ## Erdős #677 详细说明
 
@@ -303,3 +304,59 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 **陈述的忠实性**：`Lambda m q` 逐字按论文定义（`(1/m) Σ_{j ∈ range m} ‖Σ_{k ∈ Icc 1 q} exp(2πijk/m)‖`，`q = 0` 时内层为空和）。最优性用 `IsLeast` 表述：集合是"对所有 `m ≥ 2`、`q ≤ m − 1` 都有 `Λ_m(q) ≤ C ln(1 + d)` 的常数 `C`"。
 
 **先例检索**（2026-12-08，选题时和动手前各查一次）：按 arXiv 编号和关键词（Tephnadze 等）查 GitHub 的 PR/issue 与仓库，没有找到这篇论文的 Lean 形式化。检索只覆盖 GitHub 已索引的内容。
+
+## Cusick 数字和不等式只在二进制成立（arXiv:2612.12249）详细说明
+
+**题目**：记 `s_b(n)` 为 `n` 的 `b` 进制数字和，`Δ_t(n) = s_b(n+t) − s_b(n)`。`μ_t^{(b)}(d)` 为 `{n : Δ_t(n) = d}` 的渐近密度，`c_t^{(b)} = μ_t^{(b)}(ℕ)` 为 `{n : Δ_t(n) ≥ 0}` 的渐近密度。Cusick 猜想（已由 Spiegelhofer–Wallner 等证明）：`b = 2` 时对一切 `t ≥ 1` 有 `c_t > 1/2`。
+
+**论文**：Dawid Tarłowski，*Cusick's sum-of-digits inequality characterizes base two*，[arXiv:2612.12249](https://arxiv.org/abs/2612.12249) v1（2026-12-08，math.NT，6 页）。
+- Theorem 1.1：`b ≥ 3` 时，`c_t < 1/2` 和 `c_t > 1/2` 各有无穷多个 `t`。因此"所有 `μ_t` 有公共中位数"当且仅当 `b = 2`。
+- Theorem 4.1：给出使 `c_t ≤ 1/2`、`c_t < 1/2` 的最小 `t`。
+- Observation 4.2：存在 `t` 使 `c_t = 1/2`，当且仅当 `b` 是 ≥ 4 的偶数。
+
+**本项目的结果**（`LeanSmallProblems/CusickBaseTwo.lean`，约 1650 行）：
+
+| 结论 | 可信度 | Lean 名称 |
+| --- | --- | --- |
+| **Theorem 1.1**：`b ≥ 3` 时 `{t ≥ 1 : c_t < 1/2}` 与 `{t ≥ 1 : c_t > 1/2}` 都是无穷集 | Lean | `theorem_1_1` |
+| **Theorem 4.1**，`b = 3`：`T_≤(3) = T_<(3) = 23` | Lean + 内核计算 | `theorem_4_1_three` |
+| **Theorem 4.1**，`b = 4`：`T_≤(4) = 2`，`T_<(4) = 11` | Lean + 内核计算 | `theorem_4_1_four` |
+| **Theorem 4.1**，`b ≥ 5`：`T_≤(b) = ⌈b/2⌉`，`T_<(b) = ⌊b/2⌋ + 1` | Lean | `theorem_4_1_ge_five` |
+| Theorem 4.1 证明中的数值表（`b = 3` 的 16 个值、`b = 4` 的 9 个值） | Lean + 内核计算 | `table_three`、`table_four` |
+| Theorem 4.1 证明中的显式测度 `μ_23^{(3)}`、`μ_2^{(4)}`、`μ_11^{(4)}`（原子、几何尾部、其余为 0） | Lean + 内核计算 | `mu_three_23`、`mu_four_2`、`mu_four_11` |
+| 式 (3.1) `c_11^{(4)} = 13/32`、(3.2) `c_23^{(3)} = 110/243` | Lean + 内核计算 | `c_four_11`、`c_three_23` |
+| **Observation 4.2**，`b ≥ 3`：存在 `t ≥ 1` 使 `c_t = 1/2` ⇔ `b` 是偶数且 `b ≥ 4`；`H_t(x) ∈ ℤ[1/b]` | Lean | `observation_4_2`、`H_eq_div` |
+| `b ≥ 3` 时所有 `μ_t`（`t ≥ 1`）没有公共中位数 | Lean | `no_common_median` |
+| 式 (2.1)：`μ_1(1 − (b−1)j) = (b−1)/b^{j+1}`，其余为 0 | Lean | `mu_one_eq`、`mu_one_eq_zero` |
+| 式 (2.2)、(2.3)：`μ_{tb+r₀}`、`H_{tb+r₀}` 的递推（论文引用为已知） | Lean | `mu_recursion`、`H_recursion` |
+| 式 (2.4)、(2.5)、(2.6)，`μ_{bt} = μ_t` | Lean | `H_one`、`H_small`、`c_small`、`c_pred`、`mu_mul`、`H_mul` |
+| 对一切 `b ≥ 2`、`t`、`x`、`d`，`H_t(x)`、`c_t`、`μ_t(d)` 作为密度存在；`c_t = Σ_{0≤d≤s(t)} μ_t(d)` | Lean | `hasDensity_H`、`hasDensity_c`、`hasDensity_mu`、`c_eq_sum_mu` |
+| **Theorem 4.1**，`b = 2`：`T_≤(2) = T_<(2) = ∞` | Lean（条件定理，假设 `CusickConjecture`） | `theorem_4_1_two` |
+| **Observation 4.2**，`b = 2`：没有 `t ≥ 1` 使 `c_t = 1/2` | Lean（条件定理，假设 `CusickConjecture`） | `observation_4_2_two` |
+| 所有 `μ_t` 有公共中位数 ⇔ `b = 2`（`b ≥ 2`） | Lean（条件定理，假设 `CusickConjecture`、`CusickLower`；`b ≥ 3` 一侧不用假设） | `common_median_iff` |
+| 式 (1.2)（Cusick 猜想）、式 (1.3) 的第二部分 `μ_t^{(2)}(−ℕ) ≥ 1/2` | 文献（他人已证明；本项目未形式化，作为显式假设） | `CusickConjecture`、`CusickLower`；论文引用 Spiegelhofer–Wallner、Cheng [arXiv:2606.23398](https://arxiv.org/abs/2606.23398)、Tarłowski [arXiv:2608.24948](https://arxiv.org/abs/2608.24948) 等 |
+| `μ_t` 是概率测度（`Σ_d μ_t(d) = 1`）且均值为 0 | 文献（论文第 1 页称为已知或容易；本项目未形式化） | — |
+
+**`b = 2` 的假设**（写在文件中，均为 `Prop`，只在条件定理中作为前提出现）：
+- `CusickConjecture : ∀ t, 1 ≤ t → 1/2 < c 2 t`，即论文式 (1.2)；
+- `CusickLower : ∀ t, 1 ≤ t → 1/2 ≤ density {n | delta 2 t n ≤ 0}`，即论文式 (1.3) 的第二部分。
+
+**和论文证明的不同之处**（结论相同）：
+1. 论文用测度递推 (2.2) 计算 `c_t`。这里先证明**周期性**：若 `t < b^L`、`L ≤ M` 且 `s(t) − (M−L)(b−1) < x`，则 `Δ_t(n) ≥ x` 只依赖于 `n mod b^M`（`ge_iff_mod`、`delta_carry`）。于是相应集合是周期集，密度等于一个周期内的计数除以 `b^M`（`hasDensity_of_periodic`）。
+2. 具体数值因此化为有限计数。计数用结构递归的 `ds`、`cnt` 写成，由内核 `decide +kernel` 检查（最大周期 `3^7 = 2187`，整个文件编译约 40 秒），没有用 `native_decide`。`ds_eq` 证明 `ds` 与 `Nat.digits` 的数字和一致。
+3. 递推 (2.2)、(2.3) 在论文中是引用的已知结果，这里给出证明（`hasDensity_tb`，基于按余数分解密度的 `hasDensity_residue`）。
+4. `T_≤(b)`、`T_<(b)` 用 `IsLeast` 表述；`b ≥ 5` 时 `⌈b/2⌉` 写成自然数除法 `(b + 1)/2`。
+5. 显式测度的几何尾部用 `mu_tail` 证明：在不进位的余数上 `Δ_t` 足够大、进位修正量足够大时，`μ_t(d − (b−1)) = μ_t(d)/b`。
+
+**陈述的忠实性**：
+- `s b n = (Nat.digits b n).sum`；`delta b t n = s b (n+t) − s b n`（整数）。
+- 渐近密度 `HasDensity A δ` 定义为 `|A ∩ [0, N)| / N → δ`；`density` 是这个极限（`limUnder`）。文件证明了用到的所有极限都存在。
+- `c b t` 是 `{n : Δ_t(n) ≥ 0}` 的密度，即论文的 `H_t(0) = μ_t(ℕ)`。
+- 中位数 `IsMedian b t m` 用 `{n : Δ_t(n) ≤ m}` 和 `{n : Δ_t(n) ≥ m}` 的密度表述。
+
+**数值核对与论文的问题**：
+- 用 Python 暴力计算核对了 `b = 3, 4` 表中全部 `c_t`、`b = 5…9` 的 (2.6)，以及三个显式测度，与论文一致。
+- Lean 证明中这些值也全部通过。
+- 没有发现论文陈述有问题。
+
+**先例检索**（2026-12-09，选题时和动手前各查一次）：按 arXiv 编号和关键词（Cusick、sum of digits 等）查了 GitHub 的 PR、issue 与代码，也查了 rainwangphy/aftd-platform、google-deepmind/formal-papers-2026，没有找到这篇论文的 Lean 形式化。google-deepmind/formal-conjectures 中有 `TuDengConjecture.lean`（相关的 Tu–Deng 猜想），不是本文结果。检索只覆盖 GitHub 已索引的内容。
