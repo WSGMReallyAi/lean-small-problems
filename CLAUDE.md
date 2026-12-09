@@ -33,53 +33,116 @@
 
 ## 给论文作者写邮件
 
-用户要求联系论文作者时，按下面的规则和格式起草。
+用户要求联系论文作者时，严格按本节的规则和模板起草。模板里固定的句子照抄，`<…>` 是要填的内容，`[可选：…]` 视情况保留或删除。段落顺序不要变。
+
+### 规则
 
 - **只起草，不发送。** 邮件由用户本人发出。
 - **邮件正文直接写在对话里**，不要只给文件（用户的网络打不开会话里的文件）。
 - **邮件正文不放进本仓库**（仓库公开，邮件是用户的私人信件）。交接笔记里只记"已起草 / 已发出 / 已回复"，不写回信内容，也不写对回信态度的评价。
-- **收件地址照抄论文**（通常在最后一页或首页脚注）。论文里没有就不要猜，请用户在 arXiv 摘要页 "Submission history" 里点 "view email" 查看。
-- **语言**：默认英文；作者是中文母语者时问用户用中文还是英文。
-- **署名** `WSGMReallyAi`。提醒用户检查发件邮箱的**显示名**是不是真名。
-- **代码链接**用 Zenodo 版本 DOI，加上固定到某个提交的 GitHub 链接（不要用 `main`）。如果形式化在最新存档之后，先更新 `.zenodo.json`，再请用户发 release 生成新 DOI。用户发 release 后，用 GitHub API 确认 release 已发布、不是草稿。
-- **开头一句就把限制说清楚**，不要写成"全部结果都已形式化"，然后在后文才补充例外。
-- **论文陈述有问题**（缺条件、反例等）时写进邮件：给出具体反例，说明对主定理有没有影响，以及 Lean 版是怎么处理的。没有发现问题就明说没有发现。
+- **收件地址照抄论文**（通常在最后一页的作者信息里，或首页脚注）。论文里没有就不要猜，也不要按学校邮箱规律拼，请用户在 arXiv 摘要页 "Submission history" 里点 "view email" 查看。
+- **语言**：默认英文。作者是中文母语者时，问用户用中文还是英文（中文模板见下）。
+- **署名** `WSGMReallyAi`。每次都提醒用户检查发件邮箱的**显示名**是不是真名。
+- **称呼**用作者全名（"Dear <全名>,"），不猜 Prof./Dr. 等头衔。多位作者写成 "Dear A, B, and C,"。
+- **代码链接**用 Zenodo **版本** DOI，加上固定到完整提交哈希的 GitHub 链接（不要用 `main`）。如果这篇的形式化在最新存档之后，先更新 `.zenodo.json`（标题、简介、关键词、`related_identifiers`），再请用户发 release 生成新 DOI。用户发 release 后，用 GitHub API 确认 release 已发布、不是草稿，并更新 README 顶部的存档表。
+- **开头一段就把限制说清楚**，不要写成"全部结果都已形式化"，然后在后文才补充例外。
+- **论文陈述有问题**（缺条件、反例等）时必须写进邮件：给出具体、可以手算验证的反例，说明对主定理有没有影响，以及 Lean 版是怎么处理的。没有发现问题就明说没有发现。不写琐碎的排版问题（如页眉），除非用户要求。
+- **定义名、定理名**必须是 Lean 文件里真实存在的名字，写之前用 grep 核对。
 - 如实说明 AI 的作用：证明由 AI 代理写，用户负责选题和运行代理，用户本人不能讲清代码的每个细节。
+- 起草后在对话里附上简短的中文说明：收件地址出处，邮件里提到的问题（如有），需要用户决定的地方。
 
-格式（按需增删段落）：
+### 英文模板
+
+段落顺序：① 开场致歉 → ② 形式化了什么（含限制） → ③ 存档与代码链接 → ④ 编译与公理 → ⑤ 论文陈述的问题（或"未发现问题"） → [⑥ 条件定理的假设] → ⑦ 建议先核对的定义和定理 → ⑧ 与原文写法或证明的不同 → ⑨ 未形式化的部分 → ⑩ AI 说明 → ⑪ 许可与结尾 → ⑫ 署名。
 
 ```
-To: <论文中的地址>
+To: <论文里的邮箱地址；多位作者用逗号分隔>
 Subject: Lean 4 formalization of "<论文标题>" (arXiv:<编号>)
 
-Dear <作者全名，多位作者用逗号和 and 连接>,
+Dear <作者全名>,
 
 I apologize for writing out of the blue. I found this email address in your arXiv preprint; I hope this message is not an intrusion.
+[多位作者时改成 "these email addresses"；地址来自 arXiv 的 "view email" 时改成 "I found your contact through your arXiv preprint"。]
 
-<第一段：哪些结果在 Lean 4（based on Mathlib）中形式化了，限制在同一句里说明；然后列出覆盖的结果，以及主定理的形式化表述。>
+<② 二选一：>
+<全部做完：> All results of your paper "<论文标题>" (arXiv:<编号> v<版本>) have been formalized and verified in Lean 4 (based on Mathlib).
+<有限制：> All numbered results of your paper "<论文标题>" (arXiv:<编号> v<版本>) have been formalized in Lean 4 (based on Mathlib), with <数量> qualifications explained below: <限制 1>, and <限制 2>.
+<接着：> This includes <逐项列出带编号的结果，如 Lemma 2.1, Proposition 2.3, Theorem 3.2 …>. <主定理在 Lean 里的表述，一两句。> [<推论或附带结果，如 "X follows as a corollary.">]
+[结果多、需要逐条写出具体公式时，改用列表：]
+[• <结果编号>: <公式或一句话说明>;]
 
-Archived snapshot (DOI): https://doi.org/10.5281/zenodo.<版本号>
-Code: https://github.com/WSGMReallyAi/lean-small-problems/blob/<完整提交哈希>/LeanSmallProblems/<文件名>.lean
+Archived snapshot (DOI): https://doi.org/10.5281/zenodo.<版本 DOI 号>
+Code: https://github.com/WSGMReallyAi/lean-small-problems/blob/<完整 40 位提交哈希>/LeanSmallProblems/<文件名>.lean
 
 The file compiles in full, with no sorry and no native_decide. Running #print axioms on the main theorems shows that they depend only on Lean's three standard axioms (propext, Classical.choice, Quot.sound).
 
-<论文陈述的问题（具体反例、对主定理的影响、Lean 版的处理）；或者 "No problems with the statements in the paper were found during the formalization."。>
+<⑤ 二选一：>
+<未发现问题：> No problems with the statements in the paper were found during the formalization.
+<发现问题：> During the formalization I noticed one point in the statement of <结果编号>. As stated, <论文的写法>. However, <缺了什么、为什么不成立>. For example, take <具体反例>. Then <验证过程>, so <结论不成立>. This does not affect <主定理>, because <原因>. In the Lean version, I added the hypothesis <假设> to <结果编号> (<为什么这个假设够用>). Apart from this, I found no problems with the statements in the paper.
+[若影响主定理，如实说明影响范围，不要淡化。]
+
+[⑥ 有条件定理时：]
+[On <哪一侧>: Mathlib currently has neither <缺少的概念> nor <缺少的定理>. The formalization therefore takes these as an explicit hypothesis, <Lean 名>. This hypothesis says that <假设的内容>. <各结果额外的假设>. Under these hypotheses the following are proved: <列出条件定理>. For <真正的对象> these hypotheses are standard facts of <理论>, but they are not proved in Lean.]
 
 If you have time to check whether the formal statements match your intent, I suggest starting with the following:
 
-• Definitions: <Lean 定义名（对应论文里的什么）>;
-• Main theorems: <Lean 定理名>.
+• Definitions: <Lean 定义名> (<对应论文里的什么>), <Lean 定义名> (<…>), …;
+• Main theorems: <Lean 定理名>, <Lean 定理名>, ….
 
 There are a few places where the formalization differs from the paper in presentation or proof:
 
-• <和论文写法或证明不同的地方，每条一项>
+• <不同 1：论文怎么写 / 怎么证，Lean 版怎么写 / 怎么证，为什么>;
+• <不同 2>;
+• <…>.
 
-<没有形式化的部分及原因。>
+[⑨ 有未形式化的部分时：]
+[<结果编号>: only <做了的情形> is formalized: <具体说明>. <没做的部分>, which <论文引自哪里 / 为什么没做>, is not formalized.]
+[或：Not formalized: <结果 1> (<原因>); <结果 2>; ….]
 
-I should be candid: the Lean proofs were written by an AI agent (Claude Code); my role was to choose the paper and run the agent. The definitions and theorem statements were also checked by an independent AI instance. I cannot explain every detail of the code myself. <如果文件注释是中文：> Also, the comments in the file are in Chinese; I can provide a version with English comments if that would help.
+I should be candid: the Lean proofs were written by an AI agent (Claude Code); my role was to choose the paper and run the agent. The definitions and theorem statements were also checked by an independent AI instance. I cannot explain every detail of the code myself. [文件注释是中文时：] Also, the comments in the file are in Chinese; I can provide a version with English comments if that would help.
 
 The repository is under the Apache 2.0 license, and you are free to cite or use it. If any definition or statement in the formalization differs from what you intended, I would be glad to hear about it.
 
 Best regards,
+WSGMReallyAi
+```
+
+### 中文模板
+
+段落顺序与英文模板相同。
+
+```
+收件人：<论文里的邮箱地址>
+主题：论文《<论文标题>》（arXiv:<编号>）的 Lean 4 形式化
+
+<作者全名> 您好：
+
+冒昧打扰。这个邮箱地址是我从您的 arXiv 论文中找到的，不确定是否仍在使用；如果打扰到您，还请见谅。
+
+您的论文《<论文标题>》（arXiv:<编号> v<版本>）中<所有带编号的结果 / 限制说明>，已在 Lean 4（基于 Mathlib）中完成形式化验证，包括 <逐项列出>。<主定理的形式化表述或附带结果。>
+
+代码（固定版本 <版本号>）：
+https://github.com/WSGMReallyAi/lean-small-problems/blob/<完整提交哈希>/LeanSmallProblems/<文件名>.lean
+Zenodo 存档：DOI 10.5281/zenodo.<版本 DOI 号>
+
+文件可完整编译，没有 sorry，也没有使用 native_decide；对各主要定理运行 #print axioms，结果都只依赖 Lean 的三个标准公理（propext、Classical.choice、Quot.sound）。<形式化过程中没有发现论文陈述有问题。/ 发现的问题：具体反例、影响、Lean 版的处理。>
+
+如果您有时间核对形式化陈述是否符合原意，建议先看以下几处：
+
+• 定义：<Lean 定义名（对应论文里的什么）>；
+• 主要定理：<Lean 定理名>。
+
+有几处与原文的写法或证明不同：
+
+• <不同 1>；
+• <不同 2>。
+
+<未形式化的部分及原因。>
+
+需要如实说明：Lean 证明由 AI 代理（Claude Code）完成，我负责选题和运行代理。定义和定理陈述另外由一个独立的 AI 实例复查过。代码的细节我自己并不能都讲清楚。
+
+仓库采用 Apache 2.0 协议，您可以自由引用或使用。如果形式化中的某些定义或陈述与您的原意有出入，欢迎指出。
+
+祝好！
 WSGMReallyAi
 ```
