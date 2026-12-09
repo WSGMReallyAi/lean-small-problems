@@ -46,6 +46,7 @@
 8. **第三轮选题**（2026-12-09 的 arXiv 列表）：`notes/arxiv-candidates-2026-12-09.md`。候选：2612.12249（Tarłowski，Cusick 不等式只在二进制成立；b ≥ 3 部分可无条件完成，约 1 个会话）、2612.12832（Zhang–Ma，Tărnăuceanu 循环子群图猜想；依赖 Amiri 双射定理，只能条件形式化）、2612.13067（Newton–Yang，N(C_n) 公式；依赖 Gao 等的界）。A、B、C 的重复检查已复查（2026-12-09），没有发现别人的形式化。用户选了 2612.12249。**已完成**（2026-12-09）：`LeanSmallProblems/CusickBaseTwo.lean`，约 1650 行；b ≥ 3 部分无条件，b = 2 部分以 Cusick 猜想 (1.2)、(1.3) 第二部分为显式假设；无 sorry、无 native_decide，标准三公理；尚未人工核对；另一个 Claude 实例复核了定义和陈述，未发现问题（2026-12-09，据用户告知，在另一个会话中进行）。已进入 Zenodo 存档 v1.3（DOI 10.5281/zenodo.25010068，对应提交 `34406bd`，release 2026-12-09 发布）。给作者的邮件：已发出（2026-12-09，用户本人发送；只发到论文所列的学校邮箱）。2612.13067 用户决定暂不做。Gao 等人上下界的评估已写进候选笔记（2026-12-09）：A_m 公式、下界构造可以初等完成；B ≤ A + 1 不初等，但 Newton–Yang 的 Thm 1 可以绕开它；上界和 (1.3) 出自 Gao 等 II（JNT 241），原文无公开版本，没读到，难度无法判断。按用户要求停在这里，没有写 2612.13067 的 Lean。
 
 ## 规则（CLAUDE.md 和用户要求）
+- **arXiv 每日筛选同时记录论文里提出的开放问题**（用户要求，2026-12-09）：读论文时，把文末或文中的 Question / Problem / Conjecture 记进候选笔记。优先记"可能被小反例推翻"的问题，即可在有限对象里穷举、找到反例后能用内核 `decide` 验证的那类。记录时注明：原文出处、问题是否已被后续工作回答、Lean 陈述大概怎么写。冷门问题来源（不在 formal-conjectures / OMA 里，2026-12-09 核对过 OMA 题库）：AIM Problem Lists（aimpl.org）、Dniester Notebook、Sverdlovsk Notebook、The Open Problems Project（计算几何）。Open Problem Garden 已以链接形式收入 OMA（351 条），不算冷门。
 - 中文交流；改动直接提交并推送到 `main`（会话分支也推一份，否则停止钩子会提醒）。
 - **给 Google 项目（如 formal-conjectures）的 commit**：作者和提交者都用用户本人签了 CLA 的身份（邮箱开始前问用户，不写进公开仓库），**不加** `Co-Authored-By: Claude` 和 `Claude-Session` 尾注，AI 使用写在 PR 描述里。本仓库的 commit 照常加 Claude 尾注。
 - 只用标准公理，不用 `native_decide`、不加 `axiom`；可信度如实标注。
