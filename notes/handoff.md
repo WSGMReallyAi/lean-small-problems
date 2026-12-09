@@ -41,7 +41,8 @@
    - **给 B 作者的邮件**：用户要求按同一格式起草（2026-12-09），同样不放进本仓库。论文里没有作者邮箱，网上也没查到可确认的地址，请用户在 arXiv 摘要页用 "view email" 查。
    - 写邮件的规则和格式已写进 `CLAUDE.md` 的"给论文作者写邮件"一节（2026-12-09，用户要求）。
    - A、B、C 是否做 Palomar 条目，等用户决定。
-7. **Hilton 猜想论文评估**（arXiv:2611.37859，2026-12-09）：`notes/hilton-2611.37859-assessment.md`。只评估没写证明。要点：Hilton 猜想已由 2611.12199（Peng–Yan–Zhao）先证，并已在 rainwangphy/aftd-platform 形式化；本文 Theorem 1.2 的主要情形也已在那里形式化；没人做的是 Theorem 1.4。全文可无条件形式化（只依赖 Mathlib 已有的 Harris–Kleitman），估计 3500–5800 行、4–6 个会话，§5 风险高。做不做、做哪几期，等用户决定。
+7. **Hilton 猜想论文评估**（arXiv:2611.37859，2026-12-09）：`notes/hilton-2611.37859-assessment.md`。只评估没写证明。要点：Hilton 猜想已由 2611.12199（Peng–Yan–Zhao）先证，并已在 rainwangphy/aftd-platform 形式化；本文 Theorem 1.2 的主要情形也已在那里形式化；没人做的是 Theorem 1.4。全文可无条件形式化（只依赖 Mathlib 已有的 Harris–Kleitman），估计 3500–5800 行、4–6 个会话，§5 风险高。做不做、做哪几期，等用户决定。用户已决定放弃（2026-12-09），改为找更新的论文。
+8. **第三轮选题**（2026-12-09 的 arXiv 列表）：`notes/arxiv-candidates-2026-12-09.md`。候选：2612.12249（Tarłowski，Cusick 不等式只在二进制成立；b ≥ 3 部分可无条件完成，约 1 个会话）、2612.12832（Zhang–Ma，Tărnăuceanu 循环子群图猜想；依赖 Amiri 双射定理，只能条件形式化）、2612.13067（Newton–Yang，N(C_n) 公式；依赖 Gao 等的界）。A、B、C 的重复检查已复查（2026-12-09），没有发现别人的形式化。等用户选择。
 
 ## 规则（CLAUDE.md 和用户要求）
 - 中文交流；改动直接提交并推送到 `main`（会话分支也推一份，否则停止钩子会提醒）。
