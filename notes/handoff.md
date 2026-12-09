@@ -29,7 +29,7 @@
    - `formalization.yaml` 作者和维护者写的是 `WSGMReallyAi`（GitHub 名；用户 2026-12-08 确认就用这个），AI 写在 `automation.methods`，`review.status: agent-reviewed`。
    - 提交必须由用户在 submit.palomar-registry.org 填仓库和完整 commit SHA、用 GitHub 登录；审查结果出来后由用户决定是否注册。
 4. **formal-conjectures 贡献调查**（`notes/fc-contrib.md`）：带误形式化标签的开放 issue 只有 17 个，几乎都已有 PR 或已认领，没有现成的小修复可接。要贡献得自己审计新问题。该项目遵循 Mathlib 的 AI 规定：PR 描述必须说明 AI 使用，贡献者要能不借助 AI 解释每个设计选择，不要用 LLM 写评论。
-5. **open-math-agents**：查过，三类结果都没有对应的未解题（677 的 k=4 已被别人证掉，216 和 arXiv 论文不在题库）。暂不投稿。
+5. **open-math-agents**：查过，三类结果都没有对应的未解题（677 的 k=4 已被别人证掉，216 和 arXiv 论文不在题库）。暂不投稿。（2026-12-09 又按用户要求筛了一遍开放题：`notes/oma-open-screen-2026-12-09.md`。结论：没有可做的简单开放题，不建议作为主要方向。）
 6. **第二轮选题**（2026-12-08）：`notes/arxiv-candidates-2026-12-08.md`。推荐 2611.40845（消去半群的幂半群同构，可完整形式化），其次 2612.10552（Hida–Kiyota 类大小不等式）、2612.06367（Tephnadze 引理最优常数）。乘子猜想反例已有 atlas-lean、trureturing 在做，已排除。
    - 用户选了 A，然后 B（2026-12-08，用户去睡觉，小决定由 Claude 自己做）。
    - **A 已完成**：`LeanSmallProblems/PowerSemigroup.lean`（约 800 行），Lemma 2.1、Lemma 2.2（n = 4）、Prop 2.3、Prop 3.1、Thm 3.2、Cor 3.3、Examples 1.3、1.4 全部证明，只用标准公理。动手前又查过一次 GitHub，没有先例。
