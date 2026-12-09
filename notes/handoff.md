@@ -19,6 +19,7 @@
    - **Zheng 已回复**（2026-12-08 用户告知），用户也已回信。回信内容不记录在本仓库（本仓库公开）。
    - `cyclotomic-extremal-gaps` 的 `formalization.yaml` 来源说明和 README 只写"作者已回复"（并注明这不代表作者审阅或认可了 Lean 代码）；`author_endorsement` 仍为 `other`。用户要求不写对回信的评价，因为这些文件公开（2026-12-08，提交 `73ba737`，在 `claude/palomer-handoff-7pepwi` 分支，已推送，通过 v0.4 schema 校验；之前的提交 `64fa75f` 的说明里还有旧措辞，没有改写历史）。
    - 署名：用户确认继续用 `WSGMReallyAi`（2026-12-08）。
+   - 2026-12-09：用户误点"创建 PR"，在 `cyclotomic-extremal-gaps` 开出 PR #1（`claude/palomer-handoff-7pepwi` → `main`）。按用户要求已关闭（GitHub 不能删除 PR），没有合并，分支保留。是否合并 Palomar 分支仍待用户决定。
    - 用户的结论："找新论文 → 形式化 → 联系作者"这条路线效果好，继续找论文。
 2. **formal-conjectures PR #6775（Erdős 216）**：用户在下面评论过（只有这一条评论，没有 fork、没有 commit）。PR 仍开放未合并，标签 `erdos-problems`、`formal-proof`、`awaiting-author`。`formal-proof` 不是自动化加的，大概是维护者看到形式证明后手动加的，在等 PR 作者 AItoBit 修改。
 3. **Palomar 条目**（`notes/palomar.md`）：两个独立仓库已按 PalomarTemplate 布局准备好（2026-12-03），**尚未提交到 Palomar**：
@@ -42,7 +43,7 @@
    - 写邮件的规则和格式已写进 `CLAUDE.md` 的"给论文作者写邮件"一节（2026-12-09，用户要求）。
    - A、B、C 是否做 Palomar 条目，等用户决定。
 7. **Hilton 猜想论文评估**（arXiv:2611.37859，2026-12-09）：`notes/hilton-2611.37859-assessment.md`。只评估没写证明。要点：Hilton 猜想已由 2611.12199（Peng–Yan–Zhao）先证，并已在 rainwangphy/aftd-platform 形式化；本文 Theorem 1.2 的主要情形也已在那里形式化；没人做的是 Theorem 1.4。全文可无条件形式化（只依赖 Mathlib 已有的 Harris–Kleitman），估计 3500–5800 行、4–6 个会话，§5 风险高。做不做、做哪几期，等用户决定。用户已决定放弃（2026-12-09），改为找更新的论文。
-8. **第三轮选题**（2026-12-09 的 arXiv 列表）：`notes/arxiv-candidates-2026-12-09.md`。候选：2612.12249（Tarłowski，Cusick 不等式只在二进制成立；b ≥ 3 部分可无条件完成，约 1 个会话）、2612.12832（Zhang–Ma，Tărnăuceanu 循环子群图猜想；依赖 Amiri 双射定理，只能条件形式化）、2612.13067（Newton–Yang，N(C_n) 公式；依赖 Gao 等的界）。A、B、C 的重复检查已复查（2026-12-09），没有发现别人的形式化。用户选了 2612.12249。**已完成**（2026-12-09）：`LeanSmallProblems/CusickBaseTwo.lean`，约 1650 行；b ≥ 3 部分无条件，b = 2 部分以 Cusick 猜想 (1.2)、(1.3) 第二部分为显式假设；无 sorry、无 native_decide，标准三公理；尚未人工核对，尚未进入 Zenodo 存档（最新存档 v1.2 不含此文件），也没有起草给作者的邮件。Gao 等人上下界的评估已写进候选笔记（2026-12-09）：A_m 公式、下界构造可以初等完成；B ≤ A + 1 不初等，但 Newton–Yang 的 Thm 1 可以绕开它；上界和 (1.3) 出自 Gao 等 II（JNT 241），原文无公开版本，没读到，难度无法判断。按用户要求停在这里，没有写 2612.13067 的 Lean。
+8. **第三轮选题**（2026-12-09 的 arXiv 列表）：`notes/arxiv-candidates-2026-12-09.md`。候选：2612.12249（Tarłowski，Cusick 不等式只在二进制成立；b ≥ 3 部分可无条件完成，约 1 个会话）、2612.12832（Zhang–Ma，Tărnăuceanu 循环子群图猜想；依赖 Amiri 双射定理，只能条件形式化）、2612.13067（Newton–Yang，N(C_n) 公式；依赖 Gao 等的界）。A、B、C 的重复检查已复查（2026-12-09），没有发现别人的形式化。用户选了 2612.12249。**已完成**（2026-12-09）：`LeanSmallProblems/CusickBaseTwo.lean`，约 1650 行；b ≥ 3 部分无条件，b = 2 部分以 Cusick 猜想 (1.2)、(1.3) 第二部分为显式假设；无 sorry、无 native_decide，标准三公理；尚未人工核对；另一个 Claude 实例复核了定义和陈述，未发现问题（2026-12-09，据用户告知，在另一个会话中进行）。`.zenodo.json` 已加入此篇（2026-12-09），等用户发 release（v1.3）生成新 DOI，之后要更新 README 顶部存档表。给作者的邮件：已起草（2026-12-09），待用户发 release 后填入 DOI 和提交哈希再发出。2612.13067 用户决定暂不做。Gao 等人上下界的评估已写进候选笔记（2026-12-09）：A_m 公式、下界构造可以初等完成；B ≤ A + 1 不初等，但 Newton–Yang 的 Thm 1 可以绕开它；上界和 (1.3) 出自 Gao 等 II（JNT 241），原文无公开版本，没读到，难度无法判断。按用户要求停在这里，没有写 2612.13067 的 Lean。
 
 ## 规则（CLAUDE.md 和用户要求）
 - 中文交流；改动直接提交并推送到 `main`（会话分支也推一份，否则停止钩子会提醒）。
