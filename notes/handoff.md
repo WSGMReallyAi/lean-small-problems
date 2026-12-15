@@ -8,7 +8,7 @@
   - `LeanSmallProblems/Erdos677.lean`：Erdős 677 的部分结果（k ≤ 2、k = 4、边界情形 m = n+k、≥/> 两种写法等价）。这条线已结束，笔记 `notes/erdos677.md`。
   - `LeanSmallProblems/Erdos216.lean`：Horton 定理（k ≥ 7 时 g(k) 不存在）。笔记 `notes/erdos216.md`。
   - `LeanSmallProblems/CyclotomicGap.lean`（约 2700 行）：arXiv:2611.22795（Qi-Yang Zheng，分圆多项式最大间隙）**全部带编号的结果**：Prop 2.1、Lemma 2.2、Thm 1.1、Cor 1.2、Thm 4.1、式 (5.1)、Prop 5.1、5.2、Example 3.1、4.2，以及 Ambrosino–Hong–Lee、Zhang 两个猜想。Example 4.2 第三句用显式计算的 Φ₁₉₅（`decide +kernel`，不用 `native_decide`）。未形式化的只有两处无编号评注。笔记 `notes/cyclotomic-gap.md`；Python 核对脚本 `scripts/cyclotomic_gap/check_gaps.py`（共 5998 组）。
-  - `LeanSmallProblems/PowerSemigroup.lean`（约 800 行，2026-12-08）：arXiv:2611.40845（Li–Tringali–Wang，消去半群的幂半群同构）全部带编号的结果（Lemma 2.2 只做论文用到的 n = 4）。说明在 README 的对应小节。
+  - `LeanSmallProblems/PowerSemigroup.lean`（约 1840 行，2026-12-08 初版，2026-12-15 按 v2 更新）：arXiv:2611.40845（Li–Tringali–Wang，消去半群的幂半群同构）v2 全部带编号的结果（含一般 m ≤ n 的 Prop 2.3、只需一边可消去的 Lemma 3.1 / Thm 3.2 / Cor 3.3），v1 的结果也保留。说明在 README 的对应小节。
   - `LeanSmallProblems/ClassSizeProduct.lean`（约 1200 行，2026-12-08）：arXiv:2612.10552（Harouni，共轭类大小之积的下界 / Hida–Kiyota 不等式）。类大小一侧全部无条件证明；特征标一侧是条件定理（次数平方和公式等作为假设 `IsDegreeFamily`）；Cor 3.3 未做。
   - `LeanSmallProblems/TephnadzeLemma.lean`（约 470 行，2026-12-08）：arXiv:2612.06367（Karlovych，Tephnadze 单位根和引理的最优常数 2/ln 2）全部结果，含最优性（`IsLeast`）。
 - README：三行的"使用模型"和"人工核对"已按用户要求填写。CyclotomicGap 的独立复核据用户告知在另一个会话中进行，仓库里没有记录（README 已注明）。注意：那次复核早于 Example 3.1/4.2 的加入。
@@ -37,7 +37,10 @@
    - 用户随后要求再做 C（2612.06367，Tephnadze 引理的最优常数），做完 C 就停，等用户确认。
    - **C 已完成**：`LeanSmallProblems/TephnadzeLemma.lean`。动手前又查过一次 GitHub，没有先例。
    - **独立复核**：用户在另一个新会话里让一个独立的 Claude 实例复核了 A、B、C，该实例认为定义和陈述都没有问题（2026-12-08，用户告知；本仓库没有该次复核的记录）。README 三行的"人工核对"列已相应更新。用户没有逐行审阅 Lean 代码。
-   - **给 A 作者的邮件**：用户要求起草（2026-12-08）。邮件是用户的私人信件，正文不放进本仓库（给 Zheng 的邮件也没放）；由用户本人发送。邮件里提到 Prop 2.3 按原文陈述缺一个条件（反例 S = (ℤ, +)、D = {{0}}），代码链接用 v1.2 的 DOI 和提交 `1d3c2ec`。已发出；作者已回复（2026-12-10 用户告知）。回信内容不记录在本仓库。待办：arXiv 上出现 2611.40845 的新版本后，对照新版本核对 Prop 2.3 的陈述，再更新 README 的说明（只引用公开版本里的内容）。
+   - **给 A 作者的邮件**：用户要求起草（2026-12-08）。邮件是用户的私人信件，正文不放进本仓库（给 Zheng 的邮件也没放）；由用户本人发送。邮件里提到 Prop 2.3 按原文陈述缺一个条件（反例 S = (ℤ, +)、D = {{0}}），代码链接用 v1.2 的 DOI 和提交 `1d3c2ec`。已发出；作者已回复（2026-12-10 用户告知）。回信内容不记录在本仓库。
+     - **v2**（2026-12-14 上 arXiv，作者来信告知）：v1 Prop 2.3 的问题已修正（删去该命题，Thm 3.2 加覆盖假设）。核对 v2 时发现 Prop 2.2 末句 "C 是单点集 ⟺ N_D(A, BC) = 2" 只有一个方向成立（反例 S = (ℤ, +)、D = P_fin(ℤ)、A = {0,1}、B = {0..4}、C = {0}），不影响主结果；另一个会话的检查也指出了同一处。回信已起草（2026-12-15，指出这一处），由用户本人发送。
+     - Lean 已按 v2 更新（2026-12-15）：`prop_2_2`、`prop_2_2_eq_singleton`、`prop_2_2_converse_counterexample`、`prop_2_3_v2`（Fibonacci 计数自证）、`lemma_3_1`、`theorem_3_2_v2`、`cor_3_3_large_v2`、`cor_3_3_finitary_v2`、Examples 1.5、1.6 的补充；标准三公理，无 sorry。`.zenodo.json` 已更新。
+     - 待办：用户发 Zenodo release（v1.4）后确认 release 已发布、更新 README 存档表；然后起草给作者的第二封短信，附新 DOI 和固定提交链接；v2 新增陈述尚未经独立实例复核。
    - **给 C 作者的邮件**：用户要求按同一格式起草（2026-12-09），同样不放进本仓库，由用户本人发送；代码链接同样用 v1.2 的 DOI 和提交 `1d3c2ec`。形式化中没有发现论文陈述有问题。
    - **给 B 作者的邮件**：用户要求按同一格式起草（2026-12-09），同样不放进本仓库。论文里没有作者邮箱，网上也没查到可确认的地址，请用户在 arXiv 摘要页用 "view email" 查。
    - 写邮件的规则和格式已写进 `CLAUDE.md` 的"给论文作者写邮件"一节（2026-12-09，用户要求）。
