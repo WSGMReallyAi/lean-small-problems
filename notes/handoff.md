@@ -44,14 +44,14 @@
      - v2 新增陈述已由另一个 Claude 实例复核（2026-12-15，据用户告知，在另一个会话中进行，在提交 `9f27cd8` 上重新编译并检查公理，未发现问题）。该实例改了邮件措辞；邮件已由用户本人发出（2026-12-15）。
    - **给 C 作者的邮件**：用户要求按同一格式起草（2026-12-09），同样不放进本仓库，由用户本人发送；代码链接同样用 v1.2 的 DOI 和提交 `1d3c2ec`。形式化中没有发现论文陈述有问题。
    - **给 B 作者的邮件**：用户要求按同一格式起草（2026-12-09），同样不放进本仓库。论文里没有作者邮箱，网上也没查到可确认的地址，请用户在 arXiv 摘要页用 "view email" 查。
-   - 写邮件的规则和格式已写进 `CLAUDE.md` 的"给论文作者写邮件"一节（2026-12-09，用户要求）。
+   - 写邮件的规则和格式见 [`AGENTS.md`](../AGENTS.md) 的"给论文作者写邮件"一节（2026-12-09，用户要求）。
    - A、B、C 是否做 Palomar 条目，等用户决定。
 7. **Hilton 猜想论文评估**（arXiv:2611.37859，2026-12-09）：`notes/hilton-2611.37859-assessment.md`。只评估没写证明。要点：Hilton 猜想已由 2611.12199（Peng–Yan–Zhao）先证，并已在 rainwangphy/aftd-platform 形式化；本文 Theorem 1.2 的主要情形也已在那里形式化；没人做的是 Theorem 1.4。全文可无条件形式化（只依赖 Mathlib 已有的 Harris–Kleitman），估计 3500–5800 行、4–6 个会话，§5 风险高。做不做、做哪几期，等用户决定。用户已决定放弃（2026-12-09），改为找更新的论文。
 8. **第三轮选题**（2026-12-09 的 arXiv 列表）：`notes/arxiv-candidates-2026-12-09.md`。候选：2612.12249（Tarłowski，Cusick 不等式只在二进制成立；b ≥ 3 部分可无条件完成，约 1 个会话）、2612.12832（Zhang–Ma，Tărnăuceanu 循环子群图猜想；依赖 Amiri 双射定理，只能条件形式化）、2612.13067（Newton–Yang，N(C_n) 公式；依赖 Gao 等的界）。A、B、C 的重复检查已复查（2026-12-09），没有发现别人的形式化。用户选了 2612.12249。**已完成**（2026-12-09）：`LeanSmallProblems/CusickBaseTwo.lean`，约 1650 行；b ≥ 3 部分无条件，b = 2 部分以 Cusick 猜想 (1.2)、(1.3) 第二部分为显式假设；无 sorry、无 native_decide，标准三公理；尚未人工核对；另一个 Claude 实例复核了定义和陈述，未发现问题（2026-12-09，据用户告知，在另一个会话中进行）。已进入 Zenodo 存档 v1.3（DOI 10.5281/zenodo.25010068，对应提交 `34406bd`，release 2026-12-09 发布）。给作者的邮件：已发出（2026-12-09，用户本人发送；只发到论文所列的学校邮箱）。2612.13067 用户决定暂不做。Gao 等人上下界的评估已写进候选笔记（2026-12-09）：A_m 公式、下界构造可以初等完成；B ≤ A + 1 不初等，但 Newton–Yang 的 Thm 1 可以绕开它；上界和 (1.3) 出自 Gao 等 II（JNT 241），原文无公开版本，没读到，难度无法判断。按用户要求停在这里，没有写 2612.13067 的 Lean。
 
 9. **OpenAI 的 `openai/math` 仓库**（2026-12-15 查看，提交 `d8a83e9`）：12 月 11–14 日发布了"算术张量几何"（arithmetic tensor geometry）系列，声称给出 Schanuel 猜想、abc（含显式常数）、Dedekind zeta 的扩展黎曼猜想、Beal 猜想（从而 FLT）等的证明，并配有 Lean 库 `lean/OAI`（约 21 万个 .lean 文件，Lean v4.34.1，Mathlib `d13f23b`，Apache-2.0；`OAI/` 下没有 `axiom` 声明和 `native_decide`，有 5 个文件含 `sorry`）。社区独立核查还在进行，本项目没有核对其证明。对本项目的意义：不是通用的证明加速工具；可能的用处是将来把依赖 RH/GRH/abc 等的条件定理改成依赖其 Lean 库（需先解决版本差异，并在 README 如实标注依赖）。另：`OAI/RepresentationTheory/FiniteUnitary/Characters.lean` 的 `sum_dimension_sq` 在"给定两两不等价、个数不少于共轭类数的不可约表示族"前提下证明次数平方和公式，但不证明这样的族存在，所以还不能把 B（2612.10552）的特征标部分变成无条件。
 
-## 规则（CLAUDE.md 和用户要求）
+## 规则（AGENTS.md 和用户要求）
 - **arXiv 每日筛选同时记录论文里提出的开放问题**（用户要求，2026-12-09）：读论文时，把文末或文中的 Question / Problem / Conjecture 记进候选笔记。优先记"可能被小反例推翻"的问题，即可在有限对象里穷举、找到反例后能用内核 `decide` 验证的那类。记录时注明：原文出处、问题是否已被后续工作回答、Lean 陈述大概怎么写。冷门问题来源（不在 formal-conjectures / OMA 里，2026-12-09 核对过 OMA 题库）：AIM Problem Lists（aimpl.org）、Dniester Notebook、Sverdlovsk Notebook、The Open Problems Project（计算几何）。Open Problem Garden 已以链接形式收入 OMA（351 条），不算冷门。
 - 中文交流；改动直接提交并推送到 `main`（会话分支也推一份，否则停止钩子会提醒）。
 - **给 Google 项目（如 formal-conjectures）的 commit**：作者和提交者都用用户本人签了 CLA 的身份（邮箱开始前问用户，不写进公开仓库），**不加** `Co-Authored-By: Claude` 和 `Claude-Session` 尾注，AI 使用写在 PR 描述里。本仓库的 commit 照常加 Claude 尾注。
