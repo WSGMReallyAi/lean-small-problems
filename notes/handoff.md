@@ -2,6 +2,8 @@
 
 先读本文件，再按需读其他笔记。`notes/handoff-open-math-agents.md` 已作废，只作历史记录。
 
+Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md` 引用该文件。给论文作者的中英文邮件模板按实际参与情况填写 Claude Code 或 OpenAI Codex。有实质进展的任务结束前更新本笔记，随对应改动提交并推送到 `main`。只有笔记更新时单独提交。
+
 ## 仓库现状
 - Lean 4 + Mathlib（v4.37.0-rc1）项目，`lake build` 通过。唯一的 `sorry` 是开放问题 `erdos_677` 本身。
 - 六个题目文件，主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
