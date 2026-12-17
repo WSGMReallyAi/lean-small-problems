@@ -6,7 +6,7 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 ## 跨学科选题
 
-用户希望以后找形式化论文时扩大到数学以外的学科，包括算法和理论物理。筛选原则见 [AGENTS.md](../AGENTS.md#寻找可形式化的论文)。本次仅记录偏好，未选定新论文。
+用户希望以后找形式化论文时扩大到数学以外的学科，包括算法和理论物理。筛选原则见 [AGENTS.md](../AGENTS.md#寻找可形式化的论文)。[第一轮跨学科筛查](cross-domain-candidates.md)：首推 Anderson 等加权 MED 尾界，快速试题为 Chouldechova 式 (2.4)。Pleiss 等 Theorem 1 的 distinct 含义需核对，已用有理数验算候选反例。已初查公开 Lean 项目，未选定、未写 Lean、未枚举。
 
 ## 仓库现状
 - Lean 4 + Mathlib（v4.37.0-rc1）项目，之前的七题已通过 `lake build`。唯一的 `sorry` 是开放问题 `erdos_677` 本身。
