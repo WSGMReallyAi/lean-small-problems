@@ -10,7 +10,7 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [校准与等成本](calibration.md)：已完成 LeanSmallProblems/Calibration.lean。宽解释有反例，窄解释成立，对固定基准率下所有有限加权分布给出行列式充要判据。据用户转述，另一 AI 复核 6498a49 源码后建议处理同分合箱。已新增 [CalibrationBounds](../LeanSmallProblems/CalibrationBounds.lean)，覆盖按分数校准、定理 9 宽解释反例、近似界、精确校准下最优常数与多群体非零子式判据。两模块专题构建通过，抽查仅标准三公理，未全仓重建、未搜索枚举。英文六页工作稿留在会话工作区，含一般分布、部分比较图和固定数据的纸笔推导。据用户转述，另一 AI 复核了 a94d98d 的源码和数学推导，未独立编译或审稿。
 
-[第二轮研究](calibration-lp.md)：CalibrationLP 已证明同分合箱下可实现性、统一 LP 上界等价、均值偏差等价与给定对偶证书。专题编译通过，纸笔补充全方形最小校准偏差及固定容差二阶锥表示。[总表](calibration-round2.md) 含图论与归一化设计。CalibrationDesign 的十项标量结论专题构建通过。新增部分待复核。暂缓其他选题，不宣称首创，不联系作者、不存档、不投稿。
+[第二轮研究](calibration-lp.md)：CalibrationLP 已证明同分合箱下可实现性、统一 LP 上界等价、均值偏差等价与给定对偶证书。专题编译通过，纸笔补充全方形最小校准偏差及固定容差二阶锥表示。[总表](calibration-round2.md) 含图论与归一化设计。CalibrationDesign 的十项标量结论专题构建通过。十二项初筛和文献对照已记录，新增部分待复核。工作区保留六页初稿和十三页英文修订稿的 PDF、LaTeX 及复核包，未将稿件上传 GitHub。后续优先审查修订稿定理 4–6。暂缓其他选题，不宣称首创，不联系作者、不存档、不投稿。
 
 ## 仓库现状
 - Lean 4 + Mathlib（v4.37.0-rc1）项目，之前的七题已通过 `lake build`。唯一的 `sorry` 是开放问题 `erdos_677` 本身。
