@@ -6,11 +6,13 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 ## 跨学科选题
 
-用户希望以后找形式化论文时扩大到数学以外的学科，包括算法和理论物理。筛选原则见 [AGENTS.md](../AGENTS.md#寻找可形式化的论文)。[第一轮跨学科筛查](cross-domain-candidates.md)：首推 Anderson 等加权 MED 尾界，快速试题为 Chouldechova 式 (2.4)。Pleiss 等 Theorem 1 的 distinct 含义需核对，已用有理数验算候选反例。已初查公开 Lean 项目，未选定、未写 Lean、未枚举。
+用户希望以后找形式化论文时扩大到数学以外的学科，包括算法和理论物理。筛选原则见 [AGENTS.md](../AGENTS.md#寻找可形式化的论文)。[第一轮跨学科筛查](cross-domain-candidates.md)：首推 Anderson 等加权 MED 尾界，快速试题为 Chouldechova 式 (2.4)。Pleiss 等 Theorem 1 的 distinct 含义需核对，已用有理数验算候选反例。用户已优先选 C，A、B 暂缓。
+
+[校准与等成本](calibration.md)：已完成 LeanSmallProblems/Calibration.lean。宽解释有反例，窄解释成立，对固定基准率下所有有限加权分布给出行列式充要判据。专题构建通过，八项结论仅用标准三公理，未全仓重建，未搜索枚举。后续优先独立复核定义与文献，不宣称首创，不联系作者。未存档。
 
 ## 仓库现状
 - Lean 4 + Mathlib（v4.37.0-rc1）项目，之前的七题已通过 `lake build`。唯一的 `sorry` 是开放问题 `erdos_677` 本身。
-- 八个题目文件，主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
+- 原有八个题目（新增校准专题见上），主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
   - `LeanSmallProblems/RingPatterns.lean` 和 `LeanSmallProblems/RingPatterns/`（OpenAI Codex，Zenodo v1.4 之后）：用户将范围扩大到整篇。Villegas arXiv:2612.25891v1 的定理 1、引理 2、3、定理 4、推论 5 和计数已完成。`lake build LeanSmallProblems.RingPatterns.Appendix` 通过，45 个声明公理检查通过，证书重建一致。邮件可注明附录 B 的外部交叉核对已完成。对 ℤ/9ℤ 和 𝔽₃ × 𝔽₃ 的乘法表各穷举 25,621,596 个五格子集，展开观察顺序后分别得到 59,446 和 59,686 种有序图案，交集 59,206 种。两个集合均与分类结果逐项一致。此项由外部程序完成，今后枚举前按 AGENTS.md 先征得用户同意。证明差异见 README。据用户提供的报告，另一 AI 已独立复核 `f1487be` 的 RingPatterns.lean（定理 1 的 p = 2 分支），其余模块待复核。按用户要求，独立 AI 复核情况记入 README，邮件默认省略。
   - `LeanSmallProblems/CusickBaseTwo.lean`：arXiv:2612.12249，见下文第三轮选题记录。
   - `LeanSmallProblems/Erdos677.lean`：Erdős 677 的部分结果（k ≤ 2、k = 4、边界情形 m = n+k、≥/> 两种写法等价）。这条线已结束，笔记 `notes/erdos677.md`。
