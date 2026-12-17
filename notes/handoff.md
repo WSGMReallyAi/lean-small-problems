@@ -7,7 +7,7 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 ## 仓库现状
 - Lean 4 + Mathlib（v4.37.0-rc1）项目，之前的七题已通过 `lake build`。唯一的 `sorry` 是开放问题 `erdos_677` 本身。
 - 八个题目文件，主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
-  - `LeanSmallProblems/RingPatterns.lean` 和 `LeanSmallProblems/RingPatterns/`（OpenAI Codex，Zenodo v1.4 之后）：用户将范围扩大到整篇。Villegas arXiv:2612.25891v1 的定理 1、引理 2、3、定理 4、推论 5 和计数已完成。`lake build LeanSmallProblems.RingPatterns.Appendix` 通过，45 个声明公理检查通过，证书重建一致。邮件可注明附录 B 的外部交叉核对已完成。对 ℤ/9ℤ 和 𝔽₃ × 𝔽₃ 的乘法表各穷举 25,621,596 个五格子集，展开观察顺序后分别得到 59,446 和 59,686 种有序图案，交集 59,206 种。两个集合均与分类结果逐项一致。此项由外部程序完成，今后枚举前按 AGENTS.md 先征得用户同意。证明差异见 README，待独立复核。
+  - `LeanSmallProblems/RingPatterns.lean` 和 `LeanSmallProblems/RingPatterns/`（OpenAI Codex，Zenodo v1.4 之后）：用户将范围扩大到整篇。Villegas arXiv:2612.25891v1 的定理 1、引理 2、3、定理 4、推论 5 和计数已完成。`lake build LeanSmallProblems.RingPatterns.Appendix` 通过，45 个声明公理检查通过，证书重建一致。邮件可注明附录 B 的外部交叉核对已完成。对 ℤ/9ℤ 和 𝔽₃ × 𝔽₃ 的乘法表各穷举 25,621,596 个五格子集，展开观察顺序后分别得到 59,446 和 59,686 种有序图案，交集 59,206 种。两个集合均与分类结果逐项一致。此项由外部程序完成，今后枚举前按 AGENTS.md 先征得用户同意。证明差异见 README。据用户提供的报告，另一 AI 已独立复核 `f1487be` 的 RingPatterns.lean（定理 1 的 p = 2 分支），其余模块待复核。按用户要求，独立 AI 复核情况记入 README，邮件默认省略。
   - `LeanSmallProblems/CusickBaseTwo.lean`：arXiv:2612.12249，见下文第三轮选题记录。
   - `LeanSmallProblems/Erdos677.lean`：Erdős 677 的部分结果（k ≤ 2、k = 4、边界情形 m = n+k、≥/> 两种写法等价）。这条线已结束，笔记 `notes/erdos677.md`。
   - `LeanSmallProblems/Erdos216.lean`：Horton 定理（k ≥ 7 时 g(k) 不存在）。笔记 `notes/erdos216.md`。

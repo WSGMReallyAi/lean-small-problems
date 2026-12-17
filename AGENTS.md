@@ -36,6 +36,7 @@
   - **形式化陈述出处**：Lean 陈述是自己写的，还是取自已有项目（附链接）
   - **验证状态**：例如 未开始 / 仅陈述（含 `sorry`）/ 已证明（`lake build` 通过且无 `sorry`）
   - **使用模型**：参与证明的 AI 模型
+  - **独立 AI 复核**：在 README 表格记录复核范围、提交和结论，省略复核模型名。给作者的邮件默认省略独立 AI 复核情况。
   - **人工核对情况**：陈述是否经人工核对与原题一致、核对人与日期
 
 ## 构建
@@ -112,7 +113,7 @@ There are a few places where the formalization differs from the paper in present
 [<结果编号>: only <做了的情形> is formalized: <具体说明>. <没做的部分>, which <论文引自哪里 / 为什么没做>, is not formalized.]
 [或：Not formalized: <结果 1> (<原因>); <结果 2>; ….]
 
-I should be candid: the Lean proofs were written by an AI agent (<Claude Code / OpenAI Codex>); my role was to choose the paper and run the agent. The definitions and theorem statements were also checked by an independent AI instance. I cannot explain every detail of the code myself. [文件注释是中文时：] Also, the comments in the file are in Chinese; I can provide a version with English comments if that would help.
+I should be candid: the Lean proofs were written by an AI agent (<Claude Code / OpenAI Codex>); my role was to choose the paper and run the agent. I cannot explain every detail of the code myself. [文件注释是中文时：] Also, the comments in the file are in Chinese; I can provide a version with English comments if that would help.
 
 The repository is under the Apache 2.0 license, and you are free to cite or use it. If any definition or statement in the formalization differs from what you intended, I would be glad to hear about it.
 
@@ -152,7 +153,7 @@ Zenodo 存档：DOI 10.5281/zenodo.<版本 DOI 号>
 
 <未形式化的部分及原因。>
 
-需要如实说明：Lean 证明由 AI 代理（<Claude Code / OpenAI Codex>）完成，我负责选题和运行代理。定义和定理陈述另外由一个独立的 AI 实例复查过。代码的细节我自己并不能都讲清楚。
+需要如实说明：Lean 证明由 AI 代理（<Claude Code / OpenAI Codex>）完成，我负责选题和运行代理。代码的细节我自己并不能都讲清楚。
 
 仓库采用 Apache 2.0 协议，您可以自由引用或使用。如果形式化中的某些定义或陈述与您的原意有出入，欢迎指出。
 
