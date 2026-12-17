@@ -20,7 +20,7 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 ## 进行中 / 待用户决定
 
-- Villegas：已准备新版 `.zenodo.json`。等用户发 release 并提供 DOI，再核对 GitHub 正式发布、标签提交和 Zenodo 版本，更新 README 后按用户要求在对话里起草邮件。论文没有列邮箱，请用户从 arXiv 的 view email 取得。起草时按实际复核情况填写，详述 README 中的方法差异。
+- Villegas：邮件已起草。GitHub v1.5 已正式发布，标签指向 `f1487be`。待核实 Zenodo 版本 DOI 后更新 README。今后给作者的代码链接按 AGENTS.md 直达对应 Lean 文件。
 
 1. **给 Zheng 的邮件**：用户已本人发出（2026-12-03）。收件地址 zhengqy29@mail2.sysu.edu.cn。
    - **Zheng 已回复**（2026-12-08 用户告知），用户也已回信。回信内容不记录在本仓库（本仓库公开）。
