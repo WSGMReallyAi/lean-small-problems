@@ -55,7 +55,9 @@
 - **语言**：默认英文。作者是中文母语者时，问用户用中文还是英文（中文模板见下）。
 - **署名** `WSGMReallyAi`。每次都提醒用户检查发件邮箱的**显示名**是不是真名。
 - **称呼**用作者全名（"Dear <全名>,"），不猜 Prof./Dr. 等头衔。多位作者写成 "Dear A, B, and C,"。
-- **代码链接**用 Zenodo **版本** DOI，加上固定到完整提交哈希的 GitHub 链接。每个代码链接都要直达对应的 `.lean` 文件，优先用 `#L行号` 定位定义或定理。跨文件时按内容分别给链接。如果这篇的形式化在最新存档之后，先更新 `.zenodo.json`（标题、简介、关键词、`related_identifiers`），再请用户发 release 生成新 DOI。用户发 release 后，用 GitHub API 确认 release 已发布、不是草稿，并更新 README 顶部的存档表。
+- **代码链接**用 Zenodo **版本** DOI，加上固定到完整提交哈希的 GitHub 链接。
+- **每次写邮件，包括先单独提供代码链接时，都要直达对应的 `.lean` 文件。** 按固定提交核对文件路径和行号，用 `#L行号` 定位相关定义或定理。涉及多个文件时，按内容分别列出直达链接。
+- **存档更新**：如果这篇的形式化在最新存档之后，先更新 `.zenodo.json`（标题、简介、关键词、`related_identifiers`），再请用户发 release 生成新 DOI。用户发 release 后，用 GitHub API 确认 release 已发布、不是草稿，并更新 README 顶部的存档表。
 - **开头一段就把限制说清楚**，不要写成"全部结果都已形式化"，然后在后文才补充例外。
 - **论文陈述有问题**（缺条件、反例等）时必须写进邮件：给出具体、可以手算验证的反例，说明对主定理有没有影响，以及 Lean 版是怎么处理的。没有发现问题就明说没有发现。不写琐碎的排版问题（如页眉），除非用户要求。
 - **定义名、定理名**必须是 Lean 文件里真实存在的名字，写之前用 grep 核对。
@@ -83,7 +85,7 @@ I apologize for writing out of the blue. I found this email address in your arXi
 [• <结果编号>: <公式或一句话说明>;]
 
 Archived snapshot (DOI): https://doi.org/10.5281/zenodo.<版本 DOI 号>
-Code: https://github.com/WSGMReallyAi/lean-small-problems/blob/<完整 40 位提交哈希>/LeanSmallProblems/<文件名>.lean
+Code: https://github.com/WSGMReallyAi/lean-small-problems/blob/<完整 40 位提交哈希>/<仓库内相对路径>.lean#L<行号>
 
 The file compiles in full, with no sorry and no native_decide. Running #print axioms on the main theorems shows that they depend only on Lean's three standard axioms (propext, Classical.choice, Quot.sound).
 
@@ -133,7 +135,7 @@ WSGMReallyAi
 您的论文《<论文标题>》（arXiv:<编号> v<版本>）中<所有带编号的结果 / 限制说明>，已在 Lean 4（基于 Mathlib）中完成形式化验证，包括 <逐项列出>。<主定理的形式化表述或附带结果。>
 
 代码（固定版本 <版本号>）：
-https://github.com/WSGMReallyAi/lean-small-problems/blob/<完整提交哈希>/LeanSmallProblems/<文件名>.lean
+https://github.com/WSGMReallyAi/lean-small-problems/blob/<完整 40 位提交哈希>/<仓库内相对路径>.lean#L<行号>
 Zenodo 存档：DOI 10.5281/zenodo.<版本 DOI 号>
 
 文件可完整编译，没有 sorry，也没有使用 native_decide；对各主要定理运行 #print axioms，结果都只依赖 Lean 的三个标准公理（propext、Classical.choice、Quot.sound）。<形式化过程中没有发现论文陈述有问题。/ 发现的问题：具体反例、影响、Lean 版的处理。>
