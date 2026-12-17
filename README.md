@@ -26,6 +26,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 | 有限群共轭类大小之积的下界（arXiv:2612.10552 Thm 1.1；Hida–Kiyota 类大小不等式） | [`LeanSmallProblems/ClassSizeProduct.lean`](LeanSmallProblems/ClassSizeProduct.lean) | Louai Harouni，[arXiv:2612.10552](https://arxiv.org/abs/2612.10552)（2026-12-03） | 自己写的（`classSize`、`classSizeProd`、`commPairs`、`M`、`q` 等按论文定义；论文未附 Lean 代码） | 类大小一侧已证明：Lemma 2.1、Prop 2.2（含严格性）、Thm 1.1 的类大小不等式 `(N/k)^{k/2} ≤ C(G)`（取等当且仅当交换）、Cor 2.3 前两式、Prop 3.2 与 Cor 3.1 的类大小部分、Prop 4.1 的互信息公式、§5 例子的类大小数据。特征标一侧（`D(G) ≤ (N/k)^{k/2}`、`h(G) > 1`、Cor 3.1、Prop 3.2、Prop 4.1 等）是**条件定理**：Mathlib 没有 `Irr(G)`，次数平方和公式等作为假设。Cor 3.3 未形式化。`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例复核，该实例认为没有问题（2026-12-08，据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
 | Tephnadze 单位根和引理的最优常数（arXiv:2612.06367 Theorem 1） | [`LeanSmallProblems/TephnadzeLemma.lean`](LeanSmallProblems/TephnadzeLemma.lean) | Oleksiy Karlovych，[arXiv:2612.06367](https://arxiv.org/abs/2612.06367)（2026-12-01） | 自己写的（`Lambda` 按论文定义；论文未附 Lean 代码） | 已证明：Theorem 1 的上界 `Λ_m(q) ≤ (2/ln 2) ln(1 + min{q, m−q})`、式 (9)、`Λ_m(m−1) = 2 − 2/m`、常数 `2/ln 2` 最优（`IsLeast`）、Tephnadze 原估计（`C_T = 7/2`）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。论文全部结果均已形式化 | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例复核，该实例认为没有问题（2026-12-08，据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
 | Cusick 数字和不等式只在二进制成立（arXiv:2612.12249 Thm 1.1、Thm 4.1、Obs 4.2） | [`LeanSmallProblems/CusickBaseTwo.lean`](LeanSmallProblems/CusickBaseTwo.lean) | Dawid Tarłowski，[arXiv:2612.12249](https://arxiv.org/abs/2612.12249)（2026-12-08） | 自己写的（`s`、`delta`、`HasDensity`、`H`、`c`、`mu`、`IsMedian` 按论文定义；论文未附 Lean 代码） | `b ≥ 3` 的部分全部无条件证明：Thm 1.1、Thm 4.1 中 `b = 3, 4, ≥ 5` 的行及证明中的数值表和三个显式测度、Obs 4.2、无公共中位数、式 (2.1)–(2.6)、(3.1)、(3.2)。`b = 2` 的部分（`T_≤(2) = ∞`、Obs 4.2 的 `b = 2`、公共中位数 ⇔ `b = 2`）是**条件定理**：把已有他人证明的 Cusick 猜想 (1.2) 与 (1.3) 的第二部分作为显式假设 `CusickConjecture`、`CusickLower`。周期计数由内核 `decide +kernel` 检查。`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例复核，该实例认为没有问题（2026-12-09，据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
+| 重标号乘法表的最小区分格数（定理 1，`p = 2`） | [`LeanSmallProblems/RingPatterns.lean`](LeanSmallProblems/RingPatterns.lean) | Manny Villegas, [arXiv:2612.25891v1](https://arxiv.org/html/2612.25891v1#S1) | 按论文 §1 自写，`same_iff_injection` 证明相等关系与标签单射等价 | 两个方向均为 4，模块构建通过，主定理仅用标准三公理 | GPT-6（OpenAI Codex） | 待人工核对 |
 
 ## Erdős #677 详细说明
 
@@ -368,3 +369,13 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 - 没有发现论文陈述有问题。
 
 **先例检索**（2026-12-09，选题时和动手前各查一次）：按 arXiv 编号和关键词（Cusick、sum of digits 等）查了 GitHub 的 PR、issue 与代码，也查了 rainwangphy/aftd-platform、google-deepmind/formal-papers-2026，没有找到这篇论文的 Lean 形式化。google-deepmind/formal-conjectures 中有 `TuDengConjecture.lean`（相关的 Tu–Deng 猜想），不是本文结果。检索只覆盖 GitHub 已索引的内容。
+
+## 重标号乘法表的最小区分格数（arXiv:2612.25891v1）
+
+Manny Villegas 的 *Five-cell patterns in relabelled ring multiplication tables* 允许行、列和符号各自独立重标号。只计算填入的格子数。`RingPatterns.theorem_1_p_two` 证明定理 1 的 `p = 2` 情形，两个方向的最小值都是 4。
+
+- 在 ℤ/4ℤ 中，行和列都取 1、3，得到棋盘格 `[[1,3],[3,1]]`。在 𝔽₂ × 𝔽₂ 中，两条对角线各自恒定会迫使四格相同（`checkerboard_R`、`not_checkerboard_S`）。
+- 在 𝔽₂ × 𝔽₂ 中，行取 (1,1)、(0,1)，列取 (1,1)、(1,0)，四个乘积各不相同。ℤ/4ℤ 中的任意两行两列都做不到（`rainbow_S`、`not_rainbow_R`）。
+- `at_most_three` 证明至多三格的任意图案都能在两个环中实现。三个格子的行、列和符号各有五种相等关系。Lean 内核检查全部 125 种组合，对同一位置的符号一致的每种组合，验证两边各有一组可用的行列赋值。重复列出已有格子即可覆盖一格、两格，空图案单独处理。
+
+范围限于 `p = 2`，奇素数部分和附录分类尚未形式化。此项在 Zenodo v1.4 之后加入。

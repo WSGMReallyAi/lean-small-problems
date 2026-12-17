@@ -5,8 +5,10 @@
 Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md` 引用该文件。给论文作者的中英文邮件模板按实际参与情况填写 Claude Code 或 OpenAI Codex。有实质进展的任务结束前更新本笔记，随对应改动提交并推送到 `main`。只有笔记更新时单独提交。
 
 ## 仓库现状
-- Lean 4 + Mathlib（v4.37.0-rc1）项目，`lake build` 通过。唯一的 `sorry` 是开放问题 `erdos_677` 本身。
-- 六个题目文件，主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
+- Lean 4 + Mathlib（v4.37.0-rc1）项目，之前的七题已通过 `lake build`。唯一的 `sorry` 是开放问题 `erdos_677` 本身。
+- 八个题目文件，主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
+  - `LeanSmallProblems/RingPatterns.lean`（OpenAI Codex，Zenodo v1.4 之后）：完成 Villegas arXiv:2612.25891v1 定理 1 的 p = 2 情形。`theorem_1_p_two` 用棋盘格和四个不同符号的矩形区分两个环，`at_most_three` 证明任意至多三格图案两边都能实现。已运行 `lake build LeanSmallProblems.RingPatterns` 和 `#print axioms`，主定理仅用标准三公理。待人工核对。用户要求暂缓奇素数情形和附录分类。
+  - `LeanSmallProblems/CusickBaseTwo.lean`：arXiv:2612.12249，见下文第三轮选题记录。
   - `LeanSmallProblems/Erdos677.lean`：Erdős 677 的部分结果（k ≤ 2、k = 4、边界情形 m = n+k、≥/> 两种写法等价）。这条线已结束，笔记 `notes/erdos677.md`。
   - `LeanSmallProblems/Erdos216.lean`：Horton 定理（k ≥ 7 时 g(k) 不存在）。笔记 `notes/erdos216.md`。
   - `LeanSmallProblems/CyclotomicGap.lean`（约 2700 行）：arXiv:2611.22795（Qi-Yang Zheng，分圆多项式最大间隙）**全部带编号的结果**：Prop 2.1、Lemma 2.2、Thm 1.1、Cor 1.2、Thm 4.1、式 (5.1)、Prop 5.1、5.2、Example 3.1、4.2，以及 Ambrosino–Hong–Lee、Zhang 两个猜想。Example 4.2 第三句用显式计算的 Φ₁₉₅（`decide +kernel`，不用 `native_decide`）。未形式化的只有两处无编号评注。笔记 `notes/cyclotomic-gap.md`；Python 核对脚本 `scripts/cyclotomic_gap/check_gaps.py`（共 5998 组）。

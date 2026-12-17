@@ -7,4 +7,5 @@ public import LeanSmallProblems.CyclotomicGap
 public import LeanSmallProblems.Erdos216
 public import LeanSmallProblems.Erdos677
 public import LeanSmallProblems.PowerSemigroup
+public import LeanSmallProblems.RingPatterns
 public import LeanSmallProblems.TephnadzeLemma
