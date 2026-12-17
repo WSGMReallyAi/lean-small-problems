@@ -7,7 +7,7 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 ## 仓库现状
 - Lean 4 + Mathlib（v4.37.0-rc1）项目，之前的七题已通过 `lake build`。唯一的 `sorry` 是开放问题 `erdos_677` 本身。
 - 八个题目文件，主要定理都只依赖 `propext`、`Classical.choice`、`Quot.sound`：
-  - `LeanSmallProblems/RingPatterns.lean`（OpenAI Codex，Zenodo v1.4 之后）：完成 Villegas arXiv:2612.25891v1 定理 1 的 p = 2 情形。`theorem_1_p_two` 用棋盘格和四个不同符号的矩形区分两个环，`at_most_three` 证明任意至多三格图案两边都能实现。已运行 `lake build LeanSmallProblems.RingPatterns` 和 `#print axioms`，主定理仅用标准三公理。待人工核对。用户要求暂缓奇素数情形和附录分类。
+  - `LeanSmallProblems/RingPatterns.lean` 和 `LeanSmallProblems/RingPatterns/`（OpenAI Codex，Zenodo v1.4 之后）：用户将范围扩大到整篇。Villegas arXiv:2612.25891v1 的定理 1、引理 2、3、定理 4、推论 5 和计数已完成。`lake build LeanSmallProblems.RingPatterns.Appendix` 通过，45 个声明公理检查通过，证书重建一致。两个九阶表的外部交叉核对已结束，用户要求停止进一步枚举。证明差异见 README，待独立复核。
   - `LeanSmallProblems/CusickBaseTwo.lean`：arXiv:2612.12249，见下文第三轮选题记录。
   - `LeanSmallProblems/Erdos677.lean`：Erdős 677 的部分结果（k ≤ 2、k = 4、边界情形 m = n+k、≥/> 两种写法等价）。这条线已结束，笔记 `notes/erdos677.md`。
   - `LeanSmallProblems/Erdos216.lean`：Horton 定理（k ≥ 7 时 g(k) 不存在）。笔记 `notes/erdos216.md`。
@@ -19,6 +19,9 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 - Zenodo 存档（README 顶部有表）：v1.4 DOI 10.5281/zenodo.25243807（提交 `9f27cd8`，2026-12-15，arXiv:2611.40845 按 v2 更新）；v1.3 DOI 10.5281/zenodo.25010068（提交 `34406bd`，2026-12-09，新增 2612.12249）；v1.2 DOI 10.5281/zenodo.24989354（提交 `1d3c2ec`，2026-12-09，新增 A、B、C）；v1.1 DOI 10.5281/zenodo.24717597（提交 `2bec90f`，含 2611.22795 全部例子）；v1.0.0 DOI 10.5281/zenodo.24714306。元数据 `.zenodo.json`，作者 WSGMReallyAi，Apache-2.0，含 AI 使用说明。
 
 ## 进行中 / 待用户决定
+
+- Villegas：已准备新版 `.zenodo.json`。等用户发 release 并提供 DOI，再核对 GitHub 正式发布、标签提交和 Zenodo 版本，更新 README 后按用户要求在对话里起草邮件。论文没有列邮箱，请用户从 arXiv 的 view email 取得。起草时按实际复核情况填写，详述 README 中的方法差异。
+
 1. **给 Zheng 的邮件**：用户已本人发出（2026-12-03）。收件地址 zhengqy29@mail2.sysu.edu.cn。
    - **Zheng 已回复**（2026-12-08 用户告知），用户也已回信。回信内容不记录在本仓库（本仓库公开）。
    - `cyclotomic-extremal-gaps` 的 `formalization.yaml` 来源说明和 README 只写"作者已回复"（并注明这不代表作者审阅或认可了 Lean 代码）；`author_endorsement` 仍为 `other`。用户要求不写对回信的评价，因为这些文件公开（2026-12-08，提交 `73ba737`，在 `claude/palomer-handoff-7pepwi` 分支，已推送，通过 v0.4 schema 校验；之前的提交 `64fa75f` 的说明里还有旧措辞，没有改写历史）。
