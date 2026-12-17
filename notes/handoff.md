@@ -8,7 +8,7 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 用户希望以后找形式化论文时扩大到数学以外的学科，包括算法和理论物理。筛选原则见 [AGENTS.md](../AGENTS.md#寻找可形式化的论文)。[第一轮跨学科筛查](cross-domain-candidates.md)：首推 Anderson 等加权 MED 尾界，快速试题为 Chouldechova 式 (2.4)。Pleiss 等 Theorem 1 的 distinct 含义需核对，已用有理数验算候选反例。用户已优先选 C，A、B 暂缓。
 
-[校准与等成本](calibration.md)：已完成 LeanSmallProblems/Calibration.lean。宽解释有反例，窄解释成立，对固定基准率下所有有限加权分布给出行列式充要判据。专题构建通过，八项结论仅用标准三公理，未全仓重建，未搜索枚举。后续优先独立复核定义与文献，不宣称首创，不联系作者。未存档。
+[校准与等成本](calibration.md)：已完成 LeanSmallProblems/Calibration.lean。宽解释有反例，窄解释成立，对固定基准率下所有有限加权分布给出行列式充要判据。据用户转述，另一 AI 复核 6498a49 源码后建议处理同分合箱。已新增 [CalibrationBounds](../LeanSmallProblems/CalibrationBounds.lean)，覆盖按分数校准、定理 9 宽解释反例、近似界、精确校准下最优常数与多群体非零子式判据。两模块专题构建通过，抽查仅标准三公理，未全仓重建、未搜索枚举。英文六页工作稿留在会话工作区，含一般分布、部分比较图和固定数据的纸笔推导。新增内容待独立复核和进一步查重。暂缓其他选题，不宣称首创，不联系作者、不存档、不投稿。
 
 ## 仓库现状
 - Lean 4 + Mathlib（v4.37.0-rc1）项目，之前的七题已通过 `lake build`。唯一的 `sorry` 是开放问题 `erdos_677` 本身。

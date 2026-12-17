@@ -2,6 +2,7 @@ module
 
 public import LeanSmallProblems.Basic
 public import LeanSmallProblems.Calibration
+public import LeanSmallProblems.CalibrationBounds
 public import LeanSmallProblems.ClassSizeProduct
 public import LeanSmallProblems.CusickBaseTwo
 public import LeanSmallProblems.CyclotomicGap
