@@ -7,6 +7,7 @@ public import LeanSmallProblems.CalibrationLP
 public import LeanSmallProblems.CalibrationSquare
 public import LeanSmallProblems.CalibrationRigidity
 public import LeanSmallProblems.CalibrationDesign
+public import LeanSmallProblems.CalibrationMinimax
 public import LeanSmallProblems.ClassSizeProduct
 public import LeanSmallProblems.CusickBaseTwo
 public import LeanSmallProblems.CyclotomicGap
