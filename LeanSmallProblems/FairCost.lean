@@ -124,7 +124,7 @@ theorem trimCost_iff_certificate (hu : ∀ i, Monotone (u i)) :
     exact (trimCost_le_excess hu safe step B).trans (by omega)
 
 omit [Finite G] in
-private lemma charge {w : Set G → ℕ} (sup : Super w) (hx : Feasible Y)
+lemma charge {w : Set G → ℕ} (sup : Super w) (hx : Feasible Y)
     {a : I → ℕ} (cost : ∀ i, a i ≤ w (Y i)) (s : Finset I) (T : Set G)
     (hd : ∀ i ∈ s, Y i ⊆ T) : (∑ i ∈ s, a i) ≤ w T := by
   classical

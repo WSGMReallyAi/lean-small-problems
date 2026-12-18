@@ -19,6 +19,7 @@ public import LeanSmallProblems.FairFive
 public import LeanSmallProblems.FairTwoExtra
 public import LeanSmallProblems.FairBlocks
 public import LeanSmallProblems.FairCost
+public import LeanSmallProblems.FairGrowing
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.PowerSemigroup
