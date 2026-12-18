@@ -2,7 +2,7 @@
 
 先读本文件，再按需读其他笔记。`notes/handoff-open-math-agents.md` 已作废，只作历史记录。
 
-Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md` 引用该文件。给论文作者的中英文邮件模板按实际参与情况填写 Claude Code 或 OpenAI Codex。有实质进展的任务结束前更新本笔记，随对应改动提交并推送到 `main`。只有笔记更新时单独提交。
+Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md` 引用该文件。邮件草稿和邮件所需链接改用仓库外的纯文本附件交付，勿直接贴进对话，交付前按 AGENTS.md 检查不可见字符。给论文作者的中英文邮件模板按实际参与情况填写 Claude Code 或 OpenAI Codex。有实质进展的任务结束前更新本笔记，随对应改动提交并推送到 `main`。只有笔记更新时单独提交。
 
 ## 跨学科选题
 
