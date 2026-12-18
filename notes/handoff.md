@@ -12,6 +12,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [多人版](fair-many.md) 已在 FairMany 证明 m≤n+k 时统一删除 EFk 与 PO 可兼得（k≥1），并证明不限 m 的充分条件 residual。专题构建无警告，五项仅标准三公理，未枚举、未全仓重建。[FairFive](../LeanSmallProblems/FairFive.lean) 进一步证明三人至多五件时统一删除 EF1 与 PO 可兼得，含单件同价。专题构建无警告，MCP 和导入后公理检查均仅标准三公理，未枚举。[FairTwoExtra](fair-extra.md) 已统一推广到任意有限正人数 n、正额度 k、m≤n+k+1，含 EF1 的 m≤n+2。关键为等价交换与 no_gap 空位移动。新模块和 FairFive 专题构建通过，两项新定理经 MCP 和导入后公理检查仅标准三公理。未枚举、未全仓重建。EF1 反例至少 n+3 件，尚未确定精确界，待独立复核与查重。
 
+[多空位和新增参与者](fair-blocks.md) 已证明任意空位交换、带假设的 m≤n+k+h 界、n+2k 的不交物品对判据，以及一种将任意两人 4k+4 件实例延拓为有解三人实例的方法。FairBlocks 与 FairPadding 专题构建无警告，八项仅标准三公理。未枚举。一般 n+2k 下界、n+4k+1 上界仍未证明。下一步可研究不交对不足时的剩余结构。
+
 用户希望以后找形式化论文时扩大到数学以外的学科，包括算法和理论物理。筛选原则见 [AGENTS.md](../AGENTS.md#寻找可形式化的论文)。[第一轮跨学科筛查](cross-domain-candidates.md)：首推 Anderson 等加权 MED 尾界，快速试题为 Chouldechova 式 (2.4)。Pleiss 等 Theorem 1 的 distinct 含义需核对，已用有理数验算候选反例。此前优先选 C，B 暂缓。
 
 [新选题：MED 合并](med-merge.md)：重查 A 的预印本 v2，构造定理 5 式 (8) 反例（4 > 7/2，固定算例已复算），推导合并树最优分母、整数权固定减计数次数的精确极值及引理 3 扫描间隔修正。已立项。[精确极值复核](med-extrema.md) 已核 IMC 正式版 Theorem 3.1、Lemma 2.1，纸笔推导固定树形、异构表按接收表次数的极值、取等判据、至多两表达到最坏值及单流误差与扫描同时取极值。四个固定算例通过，未枚举、未写 Lean。优先继续查重与独立复核，暂不写论文或开展大规模形式化。
