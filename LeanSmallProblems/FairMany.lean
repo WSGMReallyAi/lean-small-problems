@@ -106,7 +106,7 @@ private lemma pool_exists (u : I → Set G → R) (h : Nat.card I ≤ Nat.card G
   · intro x hx i hi
     exact lt_of_not_ge fun h' ↦ hi (swap x hx i h').2
 
-private lemma extend [Nonempty I] (hu : ∀ i, StrictMono (u i)) {Z : I → Set G}
+lemma extend [Nonempty I] (hu : ∀ i, StrictMono (u i)) {Z : I → Set G}
     (hz : Feasible Z) :
     ∃ X, Feasible X ∧ (∀ x, ∃ i, x ∈ X i) ∧ Efficient u X ∧ ∀ i, u i (Z i) ≤ u i (X i) := by
   classical
@@ -132,7 +132,7 @@ private lemma extend [Nonempty I] (hu : ∀ i, StrictMono (u i)) {Z : I → Set 
     · simp [Y, hj]
   exact hi.not_ge (by simpa [Y] using hp Y hy h i)
 
-private lemma large {X : I → Set G} (hx : Feasible X) (hne : ∀ i, (X i).Nonempty)
+lemma large {X : I → Set G} (hx : Feasible X) (hne : ∀ i, (X i).Nonempty)
     {k : ℕ} (hm : Nat.card G ≤ Nat.card I + k) {j : I} (hj : k < (X j).ncard) :
     (X j).ncard = k + 1 ∧ ∃ r : I → G, Injective r ∧ ∀ i, i ≠ j → X i = {r i} := by
   choose r hr using hne
