@@ -6,6 +6,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 ## 跨学科选题
 
+[第二轮跨学科筛查](cross-domain-candidates-2.md) 首推 Teh 两人公平分配 Lemma 4.3，另有同步自动机、Zagreb 指数短题。推导了[严格递增估值下不对称 EFk 与 PO 的候选精确阈值](efk-threshold.md)，含次模反例。对称预算时为 4k+3 / 4k+4。仅纸笔推导，未独立复核、未形式化、未枚举，待查重。
+
 用户希望以后找形式化论文时扩大到数学以外的学科，包括算法和理论物理。筛选原则见 [AGENTS.md](../AGENTS.md#寻找可形式化的论文)。[第一轮跨学科筛查](cross-domain-candidates.md)：首推 Anderson 等加权 MED 尾界，快速试题为 Chouldechova 式 (2.4)。Pleiss 等 Theorem 1 的 distinct 含义需核对，已用有理数验算候选反例。此前优先选 C，B 暂缓。
 
 [新选题：MED 合并](med-merge.md)：重查 A 的预印本 v2，构造定理 5 式 (8) 反例（4 > 7/2，固定算例已复算），推导合并树最优分母、整数权固定减计数次数的精确极值及引理 3 扫描间隔修正。已立项。[精确极值复核](med-extrema.md) 已核 IMC 正式版 Theorem 3.1、Lemma 2.1，纸笔推导固定树形、异构表按接收表次数的极值、取等判据、至多两表达到最坏值及单流误差与扫描同时取极值。四个固定算例通过，未枚举、未写 Lean。优先继续查重与独立复核，暂不写论文或开展大规模形式化。
