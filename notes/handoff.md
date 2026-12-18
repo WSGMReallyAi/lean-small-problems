@@ -12,7 +12,7 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [多人版](fair-many.md) 已在 FairMany 证明 m≤n+k 时统一删除 EFk 与 PO 可兼得（k≥1），并证明不限 m 的充分条件 residual。专题构建无警告，五项仅标准三公理，未枚举、未全仓重建。[FairFive](../LeanSmallProblems/FairFive.lean) 进一步证明三人至多五件时统一删除 EF1 与 PO 可兼得，含单件同价。专题构建无警告，MCP 和导入后公理检查均仅标准三公理，未枚举。[FairTwoExtra](fair-extra.md) 已统一推广到任意有限正人数 n、正额度 k、m≤n+k+1，含 EF1 的 m≤n+2。关键为等价交换与 no_gap 空位移动。新模块和 FairFive 专题构建通过，两项新定理经 MCP 和导入后公理检查仅标准三公理。未枚举、未全仓重建。EF1 反例至少 n+3 件，尚未确定精确界，待独立复核与查重。
 
-[多空位和新增参与者](fair-blocks.md) 已证明任意空位交换、带假设的 m≤n+k+h 界、n+2k 的不交物品对判据，以及一种将任意两人 4k+4 件实例延拓为有解三人实例的方法。FairBlocks 与 FairPadding 专题构建无警告，八项仅标准三公理。未枚举。一般 n+2k 下界、n+4k+1 上界仍未证明。下一步可研究不交对不足时的剩余结构。
+[多空位和新增参与者](fair-blocks.md) 已证明任意空位交换、带假设的 m≤n+k+h 界、n+2k 的不交物品对判据，以及一种将任意两人 4k+4 件实例延拓为有解三人实例的方法。FairBlocks 与 FairPadding 专题构建无警告，八项仅标准三公理。未枚举。一般 n+2k 下界、n+4k+1 上界仍未证明。[最少删除数与人数归约](fair-cost.md) 在 FairCost、FairLift 和 FairPadding 新增超可加权重判据、两档分组和人数归约。m=n+2k 时可用 k+1≤bh≤2k 的分组，允许不交强对不足。若除两人外可匹配到各自严格偏好的高档单件，two_core 在所列条件下保证至 n+4k+1。全仓构建通过（已有 Erdos677 警告），17 项新增结果仅标准三公理，另用 Lean MCP 抽查。未枚举，待独立复核与查重。下一步可研究移去高档物品后，剩余人的最佳小集合都与已占用块相交时如何交换。
 
 用户希望以后找形式化论文时扩大到数学以外的学科，包括算法和理论物理。筛选原则见 [AGENTS.md](../AGENTS.md#寻找可形式化的论文)。[第一轮跨学科筛查](cross-domain-candidates.md)：首推 Anderson 等加权 MED 尾界，快速试题为 Chouldechova 式 (2.4)。Pleiss 等 Theorem 1 的 distinct 含义需核对，已用有理数验算候选反例。此前优先选 C，B 暂缓。
 

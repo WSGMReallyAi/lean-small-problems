@@ -1,6 +1,6 @@
 module
 
-public import LeanSmallProblems.FairMany
+public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairDivision
 
 /-! Extending a fair two-agent allocation when additional agents have
@@ -276,5 +276,91 @@ theorem padding_escape {v : Bool → Set G → ℕ} (hv : ∀ b, StrictMono (v b
     refine ⟨{some x}, by simp [Z,B], by simpa, ?_⟩
     intro y hy
     simpa [Z] using And.intro (low true y hy) (low false y hy)
+
+/-- Keep a two-agent core and match the other agents to distinguished goods.
+Only comparisons with *residual* bundles of at most q+1 goods are required. -/
+theorem two_core [Finite I] {q : ℕ} (hij : i ≠ j)
+    (hm : Nat.card G = Nat.card I + q) (hk : 0 < k)
+    (lo : k < q + 2) (hi : q ≤ 4 * k + 1) (hu : ∀ l, StrictMono (u l))
+    (f : (↥({i,j} : Set I)ᶜ) ≃ (↥Pᶜ))
+    (high : ∀ l : ↥({i,j} : Set I)ᶜ, ∀ T, T ⊆ P → T.ncard ≤ q + 1 →
+      u l.val T < u l.val {(f l).val}) :
+    ∃ X, Feasible X ∧ (∀ x, ∃ l, x ∈ X l) ∧ Efficient u X ∧
+      (∀ l, (X l).Nonempty) ∧ UniformEF k u X := by
+  classical
+  let S := ({i,j} : Set I)ᶜ
+  have si : i ∉ S := by simp [S]
+  have sj : j ∉ S := by simp [S]
+  have cases (l) : l ∉ S → l = i ∨ l = j := by simp [S]; tauto
+  have hc : S.ncard = Pᶜ.ncard := by
+    simpa only [Nat.card_coe_set_eq] using Nat.card_congr f
+  have size : P.ncard = q + 2 := by
+    have hs : 2 + S.ncard = Nat.card I := by
+      simpa only [ncard_pair hij] using ncard_add_ncard_compl ({i,j} : Set I)
+    have := ncard_add_ncard_compl P
+    omega
+  obtain ⟨A,B,ha,hb,hd,hp,h₁,h₂,hopt⟩ :=
+    pair_on (P := P) hk (by omega) (by omega) (hu i) (hu j)
+  let Z (l : I) := if h : l ∈ S then ({(f ⟨l,h⟩).val} : Set G)
+    else if l = i then A else B
+  have zi : Z i = A := by simp [Z,si]
+  have zj : Z j = B := by simp [Z,sj,hij.symm]
+  have zs (l) (hl : l ∈ S) : Z l = {(f ⟨l,hl⟩).val} := by simp [Z,hl]
+  have sub (l) (hl : l ∉ S) : Z l ⊆ P := by
+    rw [← hp]
+    rcases cases l hl with rfl | rfl
+    · rw [zi]; exact subset_union_left
+    · rw [zj]; exact subset_union_right
+  have hz : Feasible Z := by
+    intro l r x hl hr
+    by_cases h : l ∈ S
+    · rw [zs _ h,mem_singleton_iff] at hl
+      subst x
+      by_cases g : r ∈ S
+      · rw [zs _ g,mem_singleton_iff] at hr
+        exact congrArg Subtype.val (f.injective (Subtype.ext hr))
+      exact False.elim ((f ⟨l,h⟩).property (sub r g hr))
+    by_cases g : r ∈ S
+    · rw [zs _ g,mem_singleton_iff] at hr
+      subst x
+      exact False.elim ((f ⟨r,g⟩).property (sub l h hl))
+    rcases cases l h with rfl | rfl <;> rcases cases r g with rfl | rfl
+    · rfl
+    · exact False.elim (disjoint_left.mp hd (zi ▸ hl) (zj ▸ hr))
+    · exact False.elim (disjoint_left.mp hd (zi ▸ hr) (zj ▸ hl))
+    · rfl
+  refine lift_group hu hk hm.le ⟨i,si⟩ hc hz ?_ ?_ sub ?_ ?_
+  · intro l
+    by_cases h : l ∈ S
+    · rw [zs l h]; simp
+    rcases cases l h with rfl | rfl
+    · rwa [zi]
+    · rwa [zj]
+  · intro l hl T ht hn
+    rw [zs l hl]
+    exact high ⟨l,hl⟩ T ht hn
+  · intro Y hy hsub hv l hl
+    have hB : Y j ⊆ P \ Y i := fun _ he ↦
+      ⟨hsub j sj he,fun h ↦ hij (hy h he)⟩
+    have val := (hu j).monotone hB
+    obtain ⟨ea,eb⟩ := hopt (Y i) (hsub i si) (by rw [← zi]; exact hv i si)
+      (by rw [← zj]; exact (hv j sj).trans val)
+    rcases cases l hl with rfl | rfl
+    · rwa [zi]
+    · rw [zj]; exact val.trans eb
+  · intro l hl
+    rcases cases l hl with rfl | rfl
+    · obtain ⟨D,hd,hk',he⟩ := h₂
+      rw [zi]
+      refine ⟨D,hd,hk',fun r hr ↦ ?_⟩
+      rcases cases r hr with rfl | rfl
+      · rw [zi]; exact (hu _).monotone sdiff_subset
+      · rwa [zj]
+    · obtain ⟨D,hd,hk',he⟩ := h₁
+      rw [zj]
+      refine ⟨D,hd,hk',fun r hr ↦ ?_⟩
+      rcases cases r hr with rfl | rfl
+      · rwa [zi]
+      · rw [zj]; exact (hu _).monotone sdiff_subset
 
 end FairMany
