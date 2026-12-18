@@ -1,5 +1,7 @@
 # 加权 MED 的合并误差和扫描间隔
 
+后续已核正式版，见[精确极值复核](med-extrema.md)。以下保留初筛推导。
+
 初筛基于 Anderson 等 [arXiv:1705.07001v2](https://arxiv.org/pdf/1705.07001v2)，§2.1、§3.2，尤其第 14 页。以下是纸笔推导。按原文取偶数容量 k，记 r = k*，研究 1 ≤ r < k。只分析确定性的 Algorithm 3、5。
 
 ## 定理 5 式 (8) 的反例
@@ -40,6 +42,6 @@ k = 4，r = 2（默认中位数），j = 1。左流依次为 A:5、B:4、C:1、D
 
 ## 查重与 Lean 范围
 
-[IMC 2017 DOI](https://doi.org/10.1145/3131365.3131407) 书目信息已核，ACM PDF 返回 403。[Thaler 主页](https://people.cs.georgetown.edu/jthaler/) 该条链接指向 arXiv。alphaXiv 初搜未定位到上述纠错或整数极值，未排除已有结果。只对预印本作判断。形式化相邻工作见[第一轮 A](cross-domain-candidates.md)，GitHub 仓库搜索 “Misra-Gries” language:Lean 未找到直接匹配，未核尽源码。
+[IMC 2017 DOI](https://doi.org/10.1145/3131365.3131407) 书目信息已核，ACM PDF 返回 403。[Thaler 主页](https://people.cs.georgetown.edu/jthaler/) 该条链接指向 arXiv。alphaXiv 初搜未定位到上述纠错或整数极值，未排除已有结果。初筛时仅核预印本。形式化相邻工作见[第一轮 A](cross-domain-candidates.md)，GitHub 仓库搜索 “Misra-Gries” language:Lean 未找到直接匹配，未核尽源码。
 
 建议先做具体反例与阈值规格，再以有限映射表示计数、单独记录占槽集合，按更新列表和合并树归纳，证明任意 Finset S 的尾界。预计反例半个会话，通用上界 2–3 个会话，整数取等构造另需约 2–3 个会话。均无需搜索枚举。尚未写 Lean，未独立复核。
