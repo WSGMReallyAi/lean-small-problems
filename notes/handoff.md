@@ -6,7 +6,7 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 ## 跨学科选题
 
-[第二轮跨学科筛查](cross-domain-candidates-2.md) 首推 Teh 两人公平分配 Lemma 4.3，另有同步自动机、Zagreb 指数短题。推导了[严格递增估值下不对称 EFk 与 PO 的候选精确阈值](efk-threshold.md)，含次模反例。对称预算时为 4k+3 / 4k+4。仅纸笔推导，未独立复核、未形式化、未枚举，待查重。
+[第二轮跨学科筛查](cross-domain-candidates-2.md) 已选 A。[两人公平分配](efk-threshold.md) 已完成 Lean 模块 FairDivision。任意允许删除集合族的充要判据、不对称预算精确界（含单侧或双侧零预算）、归一化整数次模反例均已验证。正对称预算时为 4k+3 / 4k+4。专题构建无警告，11 项仅标准三公理，未枚举、未全仓重建。按类别额度的推论仅纸笔，待独立复核和查重。
 
 用户希望以后找形式化论文时扩大到数学以外的学科，包括算法和理论物理。筛选原则见 [AGENTS.md](../AGENTS.md#寻找可形式化的论文)。[第一轮跨学科筛查](cross-domain-candidates.md)：首推 Anderson 等加权 MED 尾界，快速试题为 Chouldechova 式 (2.4)。Pleiss 等 Theorem 1 的 distinct 含义需核对，已用有理数验算候选反例。此前优先选 C，B 暂缓。
 
