@@ -2,6 +2,8 @@
 
 [Lean 源码](../LeanSmallProblems/FairMany.lean)。来源为 [Teh v1 结尾](https://arxiv.org/pdf/2607.23367v1) 对三人及以上首次不相容物品数的提问。以下是对该问题的部分结果。检索过 EF1 / EFk、Pareto、few goods、strictly increasing、strong EF1 和 n+1 等组合，未确认文献优先权。未做枚举。
 
+最新的[任意人数推广](fair-extra.md)已把下文的 m≤n+k 保证提高至 m≤n+k+1，覆盖三人五件。以下保留早期证明。
+
 ## 数量保证
 
 n≥1 人、m 件物品、正整数 k。估值对严格包含严格递增，允许不同的单件物品同价。若 m≤n+k，存在完整分配 X，帕累托最优且满足

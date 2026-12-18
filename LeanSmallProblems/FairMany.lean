@@ -42,12 +42,12 @@ private lemma embed (h : Nat.card I ≤ Nat.card G) : Nonempty (I ↪ G) := by
 
 /-- Each pool item can be left unused without changing singleton values or
 moving anyone whose initial item is outside the pool. -/
-private def Pool (u : I → Set G → R) (f : I → G) (P : Set G) : Prop :=
+def Pool (u : I → Set G → R) (f : I → G) (P : Set G) : Prop :=
   ∀ x ∈ P, ∃ g : I → G, Injective g ∧ x ∉ range g ∧
     (∀ i, u i {g i} = u i {f i}) ∧ ∀ i, f i ∉ P → g i = f i
 
-private lemma pool_exists (u : I → Set G → R) (h : Nat.card I ≤ Nat.card G) :
-    ∃ (f : I → G) (P : Set G), Injective f ∧ Pᶜ ⊆ range f ∧
+lemma pool_exists (u : I → Set G → R) (h : Nat.card I ≤ Nat.card G) :
+    ∃ (f : I → G) (P : Set G), Injective f ∧ Pool u f P ∧ Pᶜ ⊆ range f ∧
       (∀ x ∈ P, ∀ i, u i {x} ≤ u i {f i}) ∧
       ∀ x ∈ P, ∀ i, f i ∉ P → u i {x} < u i {f i} := by
   classical
@@ -98,7 +98,7 @@ private lemma pool_exists (u : I → Set G → R) (h : Nat.card I ≤ Nat.card G
     · intro j hj
       have hji : j ≠ i := by rintro rfl; exact hj (mem_insert _ _)
       simpa [l, hji] using ho j (fun h' ↦ hj (Or.inr h'))
-  refine ⟨f, P, hf, ?_, ?_, ?_⟩
+  refine ⟨f, P, hf, hp, ?_, ?_, ?_⟩
   · intro x hx
     exact Classical.byContradiction fun h' ↦ hx (add x f hf h' (fun _ ↦ rfl) (fun _ _ ↦ rfl))
   · intro x hx i
@@ -170,7 +170,7 @@ prefers to their own bundle. This remains true after Pareto improvements. -/
 theorem few [Nonempty I] (hu : ∀ i, StrictMono (u i)) {k : ℕ} (hk : 0 < k)
     (hn : Nat.card I ≤ Nat.card G) (hm : Nat.card G ≤ Nat.card I + k) :
     ∃ X, Feasible X ∧ (∀ x, ∃ i, x ∈ X i) ∧ Efficient u X ∧ UniformEF k u X := by
-  obtain ⟨f, P, hf, hr, hw, hs⟩ := pool_exists u hn
+  obtain ⟨f, P, hf, _, hr, hw, hs⟩ := pool_exists u hn
   let F := f ⁻¹' P
   have hz : Feasible (fun i ↦ {f i}) := by
     intro i j x hi hj

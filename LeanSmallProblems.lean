@@ -16,6 +16,7 @@ public import LeanSmallProblems.Erdos677
 public import LeanSmallProblems.FairDivision
 public import LeanSmallProblems.FairMany
 public import LeanSmallProblems.FairFive
+public import LeanSmallProblems.FairTwoExtra
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RingPatterns.Appendix
 public import LeanSmallProblems.TephnadzeLemma
