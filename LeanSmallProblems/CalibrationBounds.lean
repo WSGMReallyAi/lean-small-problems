@@ -260,4 +260,41 @@ theorem optimal (b c : Base) (u v : Policy) (K : ℝ) :
         ((abs_nonneg _).trans (le_max_left _ _))
       _ = _ := by unfold e; ring
 
+
+/-- The two-group criterion using score-level calibration with arbitrary ties. -/
+theorem score_criterion (b c : Base) (u v : Policy) :
+    (∀ X : Law b, ∀ Y : Law c, X.ScoreCal → Y.ScoreCal → Equal u X Y → Equal v X Y →
+      X.Perfect ∧ Y.Perfect) ↔ det b c u v ≠ 0 := by
+  constructor
+  · exact fun h => (criterion b c u v).mp fun X Y f g =>
+      h X Y (X.score_of_cal f) (Y.score_of_cal g)
+  · intro hd X Y f g hu hv
+    rw [Equal, score_factor f, score_factor g] at hu hv
+    have e : det b c u v * X.t = 0 := by
+      unfold det
+      linear_combination v.2.k c * hu - u.2.k c * hv
+    have x := (mul_eq_zero.mp e).resolve_left hd
+    rw [x, mul_zero] at hu
+    have y := (mul_eq_zero.mp hu.symm).resolve_left (u.2.k_pos c).ne'
+    exact ⟨by simpa [Law.Perfect, x] using of_score f,
+      by simpa [Law.Perfect, y] using of_score g⟩
+
+/-- Inequivalence witnessed after grouping identical scores suffices. -/
+theorem score_narrow {u v : Policy} (h : A.ScoreCal) (g : B.ScoreCal)
+    (hu : Equal u A B) (hv : Equal v A B)
+    (diff : ∃ X : Law b, ∃ Y : Law c, X.ScoreCal ∧ Y.ScoreCal ∧ ¬ (Equal u X Y ↔ Equal v X Y)) :
+    A.Perfect ∧ B.Perfect := by
+  refine (score_criterion b c u v).mpr ?_ A B h g hu hv
+  intro hd
+  obtain ⟨X,Y,f,k,ne⟩ := diff
+  apply ne
+  simp only [Equal, score_factor f, score_factor k]
+  unfold det at hd
+  constructor
+  · intro e
+    apply mul_left_cancel₀ (u.1.k_pos b).ne'
+    linear_combination v.1.k b * e - Y.t * hd
+  · intro e
+    apply mul_left_cancel₀ (v.1.k_pos b).ne'
+    linear_combination u.1.k b * e + Y.t * hd
 end Calibration
