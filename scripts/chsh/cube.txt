@@ -1,0 +1,160 @@
+@[reducible] def CHSH.Quantum.Shared.Cube.T : Type :=
+Cube.Input → ℂ
+def CHSH.Quantum.Shared.Cube.bit : Cube.Input → ℂ :=
+fun x => ite.{1} (Eq.{1} (x 0) true) 1 (-1)
+def CHSH.Quantum.Shared.Cube.up : Cube.T → Cube.T :=
+fun u x => u (Cube.tail x)
+def CHSH.Quantum.Shared.Cube.alt : Cube.T → Cube.T :=
+fun u x => HMul.hMul.{0, 0, 0} (Cube.bit x) (u (Cube.tail x))
+def CHSH.Quantum.Shared.Cube.act : ℂ → ℂ → Cube.T → Cube.T :=
+fun a b u => HAdd.hAdd.{0, 0, 0} (HSMul.hSMul.{0, 0, 0} a (Cube.up u)) (HSMul.hSMul.{0, 0, 0} b (Cube.alt u))
+def CHSH.Quantum.Shared.Cube.Disk : ℂ → ℂ → Prop :=
+fun a b => LE.le.{0} (norm.{0} (HAdd.hAdd.{0, 0, 0} a b)) 1 ∧ LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} a b)) 1
+def CHSH.Quantum.Shared.Cube.Mask : ℕ → Set.{0} Cube.T :=
+fun x => Nat.brecOn.{1} x Cube.Mask._f
+def CHSH.Quantum.Shared.Cube.Atoms : ℕ → Set.{0} Cube.T :=
+fun x => Nat.brecOn.{1} x Cube.Atoms._f
+def CHSH.Quantum.Shared.Cube.K : ℕ → Set.{0} Cube.T :=
+fun n => (convexHull.{0, 0} ℝ) (Cube.Atoms n)
+def CHSH.Quantum.Shared.Cube.Step : ℝ → ℝ → Cube.T → Cube.T :=
+fun p q u => Cube.act (↑p) (HMul.hMul.{0, 0, 0} Complex.I ↑q) u
+def CHSH.Quantum.Shared.Cube.wave : List.{0} (Prod.{0, 0} ℝ ℝ) → Cube.T :=
+fun x => List.brecOn.{1, 0} x Cube.wave._f
+def CHSH.Quantum.Shared.Cube.eo : List.{0} (Prod.{0, 0} ℝ ℝ) → Prod.{0, 0} ℝ ℝ :=
+fun x => List.brecOn.{1, 0} x Cube.eo._f
+def CHSH.Quantum.Shared.Cube.Pos : List.{0} (Prod.{0, 0} ℝ ℝ) → Prop :=
+fun l => ∀ (x : Prod.{0, 0} ℝ ℝ), Membership.mem.{0, 0} l x → LE.le.{0} 0 x.1 ∧ LE.le.{0} 0 x.2
+def CHSH.Quantum.Shared.Cube.Link : ℕ → Cube.T → Cube.T → Prop :=
+fun n u v =>
+  ∀ (a b : ℂ),
+    Cube.Disk a b →
+      Membership.mem.{0, 0} (Cube.K n) (HAdd.hAdd.{0, 0, 0} (HSMul.hSMul.{0, 0, 0} a u) (HSMul.hSMul.{0, 0, 0} b v))
+def CHSH.Quantum.Shared.Cube.W : ℂ → ℕ → Cube.T → ℂ :=
+fun z x x_1 => Nat.brecOn.{1} (motive := fun x => Cube.T → ℂ) x (Cube.W._f z) x_1
+def CHSH.Quantum.Shared.Cube.score : ℕ → Cube.T → ℝ :=
+fun n u =>
+  HAdd.hAdd.{0, 0, 0} (Complex.normSq (Cube.W Complex.I n u)) (Complex.normSq (Cube.W (Neg.neg.{0} Complex.I) n u))
+def CHSH.Quantum.Shared.Cube.pm : List.{0} (Prod.{0, 0} ℝ ℝ) → ℝ → ℝ :=
+fun l d => List.prod.{0} (List.map.{0, 0} (fun x => HAdd.hAdd.{0, 0, 0} x.1 (HMul.hMul.{0, 0, 0} d x.2)) l)
+def CHSH.Quantum.Shared.Plane.block : ℝ → ℝ → ℝ → ℝ → Plane.Table :=
+fun p q r u i j =>
+  ite.{1} (Eq.{1} i true) (ite.{1} (Eq.{1} j true) { re := p, im := q } { re := r, im := u })
+    (ite.{1} (Eq.{1} j true) { re := r, im := Neg.neg.{0} u } { re := p, im := Neg.neg.{0} q })
+def CHSH.Quantum.Shared.Plane.gap : ℝ → ℝ → ℝ :=
+fun r q =>
+  HDiv.hDiv.{0, 0, 0}
+    (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} r q)
+      √(HSub.hSub.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} r q) 2)))
+    2
+@Cube.factor : ∀ {l : List.{0} (Prod.{0, 0} ℝ ℝ)},
+  Cube.Pos l →
+    LE.le.{0} 0 (Cube.eo l).1 ∧
+      LE.le.{0} 0 (Cube.eo l).2 ∧
+        ∃ u,
+          Membership.mem.{0, 0} (Cube.S (List.length.{0} l)) u ∧
+            ∃ v,
+              Membership.mem.{0, 0} (Cube.S (List.length.{0} l)) v ∧
+                Cube.Link (List.length.{0} l) u v ∧
+                  Eq.{1} (Cube.wave l)
+                    (HAdd.hAdd.{0, 0, 0} (HSMul.hSMul.{0, 0, 0} (Cube.eo l).1 u)
+                      (HSMul.hSMul.{0, 0, 0} Complex.I (HSMul.hSMul.{0, 0, 0} (Cube.eo l).2 v)))
+@Cube.score_bound : ∀ {n : ℕ} {u : Cube.T}, Membership.mem.{0, 0} (Cube.K n) u → LE.le.{0} (Cube.score n u) 2
+@Cube.visibility : ∀ {l : List.{0} (Prod.{0, 0} ℝ ℝ)},
+  Cube.Pos l →
+    ∀ (t : ℝ),
+      Membership.mem.{0, 0} (Cube.K (List.length.{0} l)) (HSMul.hSMul.{0, 0, 0} t (Cube.wave l)) ↔
+        LE.le.{0}
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2)
+            (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (Cube.eo l).1 2) (HPow.hPow.{0, 0, 0} (Cube.eo l).2 2)))
+          1
+@Cube.product_iff : ∀ {l : List.{0} (Prod.{0, 0} ℝ ℝ)},
+  Cube.Pos l →
+    ∀ (t : ℝ),
+      Membership.mem.{0, 0} (Cube.K (List.length.{0} l)) (HSMul.hSMul.{0, 0, 0} t (Cube.wave l)) ↔
+        LE.le.{0}
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2)
+            (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (Cube.pm l 1) 2) (HPow.hPow.{0, 0, 0} (Cube.pm l (-1)) 2)))
+          2
+def CHSH.Quantum.Shared.Cube.trig : List.{0} ℝ → List.{0} (Prod.{0, 0} ℝ ℝ) :=
+fun l => List.map.{0, 0} (fun x => Prod.mk.{0, 0} (Real.cos x) (Real.sin x)) l
+Cube.angle_iff : ∀ (l : List.{0} ℝ),
+  (∀ (a : ℝ), Membership.mem.{0, 0} l a → LE.le.{0} 0 a ∧ LE.le.{0} a (HDiv.hDiv.{0, 0, 0} Real.pi 4)) →
+    ∀ (t : ℝ),
+      Membership.mem.{0, 0} (Cube.K (List.length.{0} l)) (HSMul.hSMul.{0, 0, 0} t (Cube.wave (Cube.trig l))) ↔
+        LE.le.{0}
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2)
+            (HAdd.hAdd.{0, 0, 0}
+              (List.prod.{0} (List.map.{0, 0} (fun a => HAdd.hAdd.{0, 0, 0} 1 (Real.sin (HMul.hMul.{0, 0, 0} 2 a))) l))
+              (List.prod.{0}
+                (List.map.{0, 0} (fun a => HSub.hSub.{0, 0, 0} 1 (Real.sin (HMul.hMul.{0, 0, 0} 2 a))) l))))
+          2
+@Plane.block_iff : ∀ {p q r u : ℝ},
+  LE.le.{0} (abs.{0} p) r →
+    LE.le.{0} (abs.{0} u) q →
+      (Membership.mem.{0, 0} Plane.Switch (Plane.block p q r u) ↔
+        LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) (HPow.hPow.{0, 0, 0} q 2)) 1)
+@Plane.unequal_distance : ∀ {p q r u : ℝ},
+  LE.le.{0} (abs.{0} p) r →
+    LE.le.{0} (abs.{0} u) q →
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} p 2) (HPow.hPow.{0, 0, 0} q 2)) 1 →
+        LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) (HPow.hPow.{0, 0, 0} u 2)) 1 →
+          LE.le.{0} 1 (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) (HPow.hPow.{0, 0, 0} q 2)) →
+            IsLeast.{0}
+              (Set.ofPred.{0} fun d => ∃ Q, Membership.mem.{0, 0} Plane.Switch Q ∧ Plane.Near (Plane.block p q r u) Q d)
+              (Plane.gap r q)
+'CHSH.Quantum.Shared.Cube.factor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cube.score_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cube.visibility' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cube.product_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cube.angle_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.block_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.unequal_distance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Width.phase : ℝ → ℂ :=
+fun x => Complex.exp (HMul.hMul.{0, 0, 0} (↑x) Complex.I)
+@Width.phase_variance.{u_1} : ∀ {ι : Type u_1} (s : Finset.{u_1} ι) (p x : ι → ℝ),
+  (∀ (i : ι), Membership.mem.{u_1, u_1} s i → LE.le.{0} 0 (p i)) →
+    Eq.{1} (∑ i ∈ s, p i) 1 →
+      ∀ (m : ℝ),
+        Eq.{1} (∑ i ∈ s, HMul.hMul.{0, 0, 0} (p i) (x i)) m →
+          LE.le.{0}
+            (norm.{0} (HSub.hSub.{0, 0, 0} (∑ i ∈ s, HMul.hMul.{0, 0, 0} (↑(p i)) (Width.phase (x i))) (Width.phase m)))
+            (HDiv.hDiv.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} (∑ i ∈ s, HMul.hMul.{0, 0, 0} (p i) (HPow.hPow.{0, 0, 0} (x i) 2))
+                (HPow.hPow.{0, 0, 0} m 2))
+              2)
+@Width.round_var.{u_1} : ∀ {ι : Type u_1} (s : Finset.{u_1} ι) (p x : ι → ℝ),
+  (∀ (i : ι), Membership.mem.{u_1, u_1} s i → LE.le.{0} 0 (p i) ∧ LE.le.{0} (p i) 1) →
+    (∀ (i : ι), Membership.mem.{u_1, u_1} s i → LE.le.{0} (abs.{0} (x i)) 1) →
+      ∀ (b : ℝ),
+        ∃ e,
+          (∀ (i : ι), Membership.mem.{u_1, u_1} s i → Eq.{1} (abs.{0} (e i)) 1) ∧
+            LE.le.{0}
+              (HSub.hSub.{0, 0, 0} (∑ i ∈ s, HMul.hMul.{0, 0, 0} (p i) (HPow.hPow.{0, 0, 0} (x i) 2))
+                (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} b (∑ i ∈ s, HMul.hMul.{0, 0, 0} (p i) (x i))) 2))
+              (HSub.hSub.{0, 0, 0} (∑ i ∈ s, p i)
+                (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} b (∑ i ∈ s, HMul.hMul.{0, 0, 0} (p i) (e i))) 2))
+@Width.balanced.{u_1} : ∀ {ι : Type u_1} (s : Finset.{u_1} ι) (p x : ι → ℝ) (A B : ℝ),
+  (∀ (i : ι), Membership.mem.{u_1, u_1} s i → LE.le.{0} 0 (p i)) →
+    Eq.{1} (∑ i ∈ s, p i) 1 →
+      (∀ (i : ι), Membership.mem.{u_1, u_1} s i → LE.le.{0} (abs.{0} (x i)) 1) →
+        (∀ (e : ι → ℝ),
+            (∀ (i : ι), Membership.mem.{u_1, u_1} s i → Eq.{1} (abs.{0} (e i)) 1) →
+              LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (∑ i ∈ s, HMul.hMul.{0, 0, 0} (p i) (e i)) 2))
+                (HMul.hMul.{0, 0, 0} 4 B)) →
+          LE.le.{0}
+            (norm.{0}
+              (HSub.hSub.{0, 0, 0} (∑ i ∈ s, HMul.hMul.{0, 0, 0} (↑(p i)) (Width.phase (HMul.hMul.{0, 0, 0} A (x i))))
+                (Width.phase (∑ i ∈ s, HMul.hMul.{0, 0, 0} (p i) (HMul.hMul.{0, 0, 0} A (x i))))))
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} A 2)) B)
+@Width.synchronized_gap : ∀ {a b : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} a b) 1 →
+        LE.le.{0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) b)
+            (HSub.hSub.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} a b)))
+          (Plane.gap (Real.cos (HSub.hSub.{0, 0, 0} a b)) (Real.sin (HAdd.hAdd.{0, 0, 0} a b)))
+'CHSH.Quantum.Shared.Width.phase_variance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Width.round_var' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Width.balanced' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Width.synchronized_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

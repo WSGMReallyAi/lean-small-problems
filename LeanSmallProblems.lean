@@ -31,6 +31,9 @@ public import LeanSmallProblems.CHSHSpinModulus
 public import LeanSmallProblems.CHSHSpinCluster
 public import LeanSmallProblems.CHSHJointParity
 public import LeanSmallProblems.CHSHSharedFixed
+public import LeanSmallProblems.CHSHSharedCube
+public import LeanSmallProblems.CHSHSharedAsym
+public import LeanSmallProblems.CHSHSharedWidth
 public import LeanSmallProblems.CHSHSharedGame
 public import LeanSmallProblems.ClassSizeProduct
 public import LeanSmallProblems.CusickBaseTwo
