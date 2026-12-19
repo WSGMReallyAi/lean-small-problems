@@ -1,0 +1,429 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Universal single-receiver compression of Clifford correlations},pdfauthor={WSGMReallyAi | Independent review draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{4d24ee50e3b6605948602485855297d0587a5844}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\footnotesize\sffamily\color{muted}LEAN 4\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}REVIEW DRAFT\enspace 01}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{Main result}{start}
+{\color{teal}\sffamily\bfseries RESEARCH NOTE \enspace / \enspace FOR INDEPENDENT REVIEW\par}
+\vspace{6pt}
+{\fontsize{26}{31}\selectfont\sffamily\bfseries\color{ink}Universal single-receiver compression of Clifford correlations\par}
+\vspace{5pt}
+{\sffamily\color{muted}WSGMReallyAi \quad $\cdot$ \quad AI-assisted derivation and Lean 4 formalization\par}
+\bigskip
+
+Alice measures a specified family of Clifford observables. For each label we record one correlation with one receiver. When can we reproduce every such table while allowing only one receiver to use nonscalar operators? Two independent obstructions arise. Three mutually orthogonal axes fail the cap test. Four independent axes can fail compression even inside a common cap.
+
+\barbox{\textbf{\color{teal}Classification.} Let $(n_j)_{j\in J}$ be unit vectors in a real inner product space $E$. Universal compression holds exactly when
+\[
+ \dim\bspan\{n_j:j\in J\}\le 3,\qquad
+ \exists z\in E,\quad \|z\|\le1,\quad
+ |\ip{n_j}{z}|\ge 1/\sqrt2\quad(j\in J).
+\]
+It suffices to test two receivers, each given a copy of the same subfamily of at most four axes. Neither the ambient dimension nor the cardinalities of the index sets are bounded.}
+
+For a nonempty family, normalizing $z$ and choosing the signs of the axes puts them in a closed spherical cap of half-angle $45^\circ$. An empty family satisfies both conditions. The dimension refers to the measured directions, even when Alice must represent all of $E$.
+
+\step{What a reviewer can check first.}
+The weighted inequality on page~\pageref{weighted} proves the three-dimensional bound. The four-axis argument on pages~\pageref{contact}--\pageref{cubic} uses a mixed cubic coefficient. An explicit $8\times2\times2$ example on page~\pageref{example} can be checked independently of that argument. The final page gives a reproducible Lean audit.
+
+\step{Scope.}
+The theorem concerns real commuting strategies, freely chosen representations and one real number per label. It makes no assertion about preserving an entire probability law. The review includes a comparison with earlier results and makes no priority claim.
+
+\entry{\src{SpinReview}{Global.compress\_strategy} and \src{SpinReview}{Global.obstruction} give the two implications. All source links are pinned to a single revision.}
+
+\page{Model and theorem}\label{model}
+Let $f:L\to J$ select axes, with repetitions allowed, and let $o:L\to I$ assign each label to a receiver. Write $u_\ell=n_{f(\ell)}$. A strategy consists of a real inner product space $H$, a unit vector $w$, a real-linear map $\G:E\to\operatorname{End}(H)$ and operators $B_\ell$ on $H$. All operators are symmetric, $\|B_\ell\|_{\op}\le1$, and
+\begin{align}
+ \G(x)\G(y)+\G(y)\G(x)&=2\ip{x}{y}I_H, \label{cliff}\\
+ [\G(x),B_\ell]&=0,\qquad [B_\ell,B_m]=0\ \text{if }o(\ell)\ne o(m).\nonumber
+\end{align}
+Here $x,y$ range over all of $E$. The symbol $I_H$ denotes the identity. Labels of a single receiver need not commute. Equation~\eqref{cliff} gives $\|\G(x)v\|=\|x\|\|v\|$.
+
+A table $t:L\to\R$ is \emph{feasible} if some strategy realizes
+\[
+ t_\ell=\ip{\G(u_\ell)w}{B_\ell w}.
+\]
+It is \emph{compressed} if such a strategy exists with $B_\ell=b_\ell I_H$, $|b_\ell|\le1$, for all labels outside at most one receiver. The exception is common to the whole table. The state space, vector and operators may change. Neither completeness nor finite dimension is required of $H$.
+
+\step{Theorem 1.}
+For every unit family $(n_j)$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For all $L,I,f,o$, every feasible table is compressed.
+\item For $L=\{0,1\}\times J$, $f(i,j)=j$ and $o(i,j)=i$, every feasible table is compressed.
+\item For every $F\subseteq J$ with $|F|\le4$, the test in (b) with $F$ in place of $J$ passes, still using the original space $E$.
+\item The dimension and cap conditions on the first page hold.
+\end{enumerate}
+\step{Structure of the proof.}
+(a) implies (b). For (b) to imply (c), extend a given strategy by assigning zero operators to the omitted labels, then restrict the compressed answer. Sections~\ref{branch}--\ref{geometric} prove (d) implies (a). Sections~\ref{mix}--\ref{cubic} prove that each tested subfamily in (c) satisfies (d). Section~\ref{local} passes to the full family.
+
+\barbox{\textbf{Quantifier check.} Condition (c) tests \emph{all feasible target values} on each doubled subfamily. It gives no test for a specified table based only on its four-label restrictions. One test here can contain eight correlations.}
+\entry{\src{SpinModel}{Spin.Strategy}, \src{SpinGlobal}{Global.classification}, \src{SpinLocal}{Global.universal\_iff\_four}. Here and below names omit the prefix \texttt{CHSH.Quantum}.}
+
+\page{One active receiver as a vector inequality}\label{branch}
+Fix labels whose directions lie in a finite-dimensional subspace $V\subseteq E$. The label set can be infinite. Write $k=\ast$ when no receiver is active.
+
+\step{Lemma 2.}
+A table is compressed exactly when there are $k\in I\cup\{\ast\}$ and $r\in V$, $\|r\|\le1$, with
+\begin{equation}
+ t_\ell^2\le\ip{u_\ell}{r}^2+
+ \Id_{\{o(\ell)=k\}}(1-\sq{r}) \qquad(\ell\in L). \label{branchEq}
+\end{equation}
+Call such a table a branch.
+
+\step{Necessity.}
+Represent $x\mapsto\ip{w}{\G(x)w}$ on $V$ by $r$. Its norm is at most one. Scalar replies give the first term. For any other label put $u=u_\ell$, $h=r-\ip{u}{r}u$. If $h\ne0$, the vectors $\G(h/\|h\|)w$ and $\G(u)B_\ell w$ are orthogonal. Indeed the product of the two Clifford generators is skew-symmetric and commutes with $B_\ell$. The first vector has norm one, the second has norm at most one. Their inner products with $w$ are $\|h\|$ and $t_\ell$, so $\sq{h}+t_\ell^2\le1$. For $h=0$ use $|t_\ell|\le1$.
+
+\step{A convenient representation on all of $E$.}
+This is the left and right regular Clifford construction in coordinates (compare the trace inner product in \cite{rob}). Choose an ordered orthonormal basis of the completion of $E$. On the real Hilbert space with orthonormal basis $e_S$ indexed by finite subsets of that basis, let $A_i$ toggle membership of $i$ in $S$ with sign $(-1)^{|\{j\in S:j<i\}|}$. Define $C_i$ using $j>i$ instead. Each is a symmetric involution. Two distinct toggles within either family anticommute, since reversing their order changes exactly one sign. Across families both signs change or neither does. Thus $[A_i,C_j]=0$, including $i=j$. Extend both families linearly and then by operator norm continuity, using $\|A(x)\|_{\op}=\|C(x)\|_{\op}=\|x\|$ on finite sums. With $\Omega=e_\varnothing$ we have $A(x)\Omega=C(x)\Omega\perp\Omega$.
+
+\step{Sufficiency.}
+Take $\G=A$, $a^2=(1+\sqrt{1-\sq r})/2$, $a>0$, $b=1/(2a)$ and $w=a\Omega+bA(r)\Omega$. Then $a^2+b^2\sq r=1$. Expanding with \eqref{cliff}, using that odd products change subset parity, gives
+\[
+ \ip{A(u)w}{w}=\ip{u}{r},\qquad
+ \ip{A(u)w}{C(v)w}=\ip{(a^2-b^2\sq r)u+2b^2\ip{u}{r}r}{v}.
+\]
+The vector paired with $v$ has squared norm $1-\sq r+\ip{u}{r}^2$ for unit $u$. Choose $v$ in the unit ball along this vector with the required signed scale, using zero for zero target. All other replies are scalar contractions. This proves the lemma.
+\entry{\src{SpinModel}{Spin.single\_iff}, \src{SpinResponse}{Spin.respond}, \src{SpinExtension}{Limit.extend}. The signed toggles give a shorter paper construction. Lean uses a recursive pair and an extension, described on page~\pageref{audit}.}
+
+\page{The three-dimensional weighted bound}\label{weighted}
+Assume $\dim E=3$. Take finitely many labels with arbitrary weights $\mu_\ell\ge0$. Put $M_i=\sum_{o(\ell)=i}\mu_\ell u_\ell u_\ell^\top$ and $M=\sum_i M_i$. Ignore unused receivers.
+\step{Lemma 3.} Every feasible table satisfies
+\begin{equation}
+ \sum_\ell\mu_\ell t_\ell^2\le
+ \max\{\|M\|_{\op},\ \max_i\tr M_i,\ \tfrac12\tr M\}. \label{weight}
+\end{equation}
+The empty and zero-weight cases are immediate. Normalize the right side to one. Put $F(u)=\G(u)w$, $U_i=\bspan\{B_\ell w:o(\ell)=i\}$ and $f_i=P_{U_i}F$. Then $t_\ell^2\le\sq{f_{o(\ell)}(u_\ell)}$. Since the tuple $X_i=M_i$ is admissible, it suffices to bound $D(X)=\sum_i\tr(f_i^*f_i X_i)$ by one for $X_i\succeq0$ with $\sum X_i\preceq I_E$, $\tr X_i\le1$ and $\sum\tr X_i\le2$.
+
+\step{Extreme point.}
+If $D>1$, scale all blocks by $(1+D)/(2D)$. The violation persists and the total trace is strictly below two. Fix these new individual traces and maximize $D$ at an extreme point of this compact convex slice. The slack $S=I_E-\sum X_i$ has trace greater than one and $0\preceq S\preceq I_E$, hence rank at least two. If two owner blocks also had rank at least two, choose a plane in the range of each of these three blocks. The three spaces of traceless symmetric perturbations on these planes have total dimension six. Their sum lies in a space of dimension five. A nonzero kernel vector gives a perturbation in both signs, preserving positivity for small steps since each block is positive definite on its range. This contradicts extremality. This rank step also follows from Chiribella's bound \cite{chi}.
+
+\step{Projection estimate.}
+Choose $k$ so that $X_i=\alpha_i u_i' {u_i'}^\top$, $\|u_i'\|=1$, for $i\ne k$. Write $p_i=f_i(u_i')$, $W=\bspan\{p_i:i\ne k\}$ and $g=P_W F$. We use
+\begin{equation}
+ \ip{\G(u)x}{\G(v)y}=\ip{u}{v}\ip{x}{y}. \label{cross}
+\end{equation}
+This holds for $x=y$ by \eqref{cliff}, and for $x\in U_i,y\in U_j$, $i\ne j$, by moving the two commuting replies together and symmetrizing in $u,v$. Hence it holds on $W\times W$ and $U_k\times W$, since only one vector per other owner enters $W$.
+
+For an orthonormal basis $(e_a)$ put $d=\sum_a\G(e_a)g(e_a)$, $w'=w-d$. By \eqref{cross}, $\ip{\G(u)x}{d}=\ip{x}{g(u)}$ for $x\in W$ or $U_k$. Thus $\G(u)w'\perp W$ and $\sq d=\ip{w}{d}=\tr(g^*g)$. Now $\sq{p_i}=\ip{p_i}{g(u_i')}$, so $\|p_i\|\le\|g(u_i')\|$. Also $f_k(u)=P_{U_k}(g(u)+\G(u)w')$ with orthogonal summands inside. Consequently
+\[
+ D(X)\le\tr\big(g^*g\textstyle\sum_i X_i\big)+\tr(X_k)\sq{w'}
+ \le\tr(g^*g)+\sq{w'}=1,
+\]
+a contradiction.
+\entry{\src{SpinThree}{Rank.weighted}, \src{RankReduction}{Rank.reduce}, \src{SpinReduction}{Rank.projection\_bound}.}
+
+\page{Recovering one branch from all weights}\label{geometric}
+If the axes lie in the signed cap, then $\tr M/2\le\ip{z}{Mz}\le\|M\|_{\op}$. Thus the last term in \eqref{weight} drops out. We now show why the remaining tests suffice.
+
+\step{Lemma 4.}
+In a finite-dimensional direction space with a signed cap, \eqref{branchEq} is equivalent to the following inequalities for every finitely supported $\mu\ge0$.
+\begin{equation}
+ \sum_\ell\mu_\ell t_\ell^2\le \max\{\|M\|_{\op},\ \max_i\tr M_i\}. \label{test}
+\end{equation}
+Summing \eqref{branchEq} proves necessity even without a cap. Conversely take a finite set of labels. The compact convex set of nonnegative $y$ satisfying
+\[
+ y_\ell\le u_\ell^\top X u_\ell+\lambda_{o(\ell)},\qquad
+ X\succeq0,\quad \lambda_i\ge0,\quad \tr X+\sum_i\lambda_i\le1
+\]
+has support function equal to the right side of \eqref{test} for nonnegative weights. Spend the entire budget on a top eigenvector or a largest owner mass. Downward closure lets us replace negative coefficients of any separating functional by zero, since its support value stays unchanged. Hence $y_\ell=t_\ell^2$ belongs to this set.
+
+\step{Concentrate the owner budget.}
+Let $b=\sum_i\lambda_i$. If each $\lambda_i\le b/2$, add $bzz^\top$ to $X$ and erase the owner terms. Otherwise there is one $k$ with $\lambda_k>b/2$. Add $2(b-\lambda_k)zz^\top$ and keep just $2\lambda_k-b$ at $k$. The bound for each label can only increase, and total cost cannot increase. Write $Y$ for the new matrix.
+
+\step{Replace the matrix by a vector.}
+Sign the axes towards $z$, making their pairwise inner products nonnegative by Cauchy--Schwarz on $z^\perp$ after normalizing $z$. We seek $\sq r\le\tr Y$ with $\ip{u_\ell}{r}\ge\|Y^{1/2}u_\ell\|$. Separating the image of that ball minus the positive orthant reduces this to
+\[
+ \sum_\ell h_\ell\|Y^{1/2}u_\ell\|\le\sqrt{\tr Y}\,\big\|\sum_\ell h_\ell u_\ell\big\|
+ \quad(h_\ell\ge0).
+\]
+Indeed the left side pairs $Y^{1/2}$ with $\sum h_\ell v_\ell u_\ell^\top$ in Hilbert--Schmidt norm, where $v_\ell$ is the normalized $Y^{1/2}u_\ell$ or zero. Expanding the latter squared norm and replacing $\ip{v_\ell}{v_m}$ by one gives the bound. This proves \eqref{branchEq}.
+
+\step{Arbitrary labels.}
+Take the product of the closed unit ball and the one-point compactification of the discrete owner set, with $\ast$ as extra point. Each constraint is closed, since the active condition uses a clopen singleton. The finite intersection property gives a common solution. For finite owner sets take the extra point isolated.
+\entry{\src{CapCompact}{Cap.all\_iff} treats Hilbert directions via weak compactness. Lean merges vectors in pairs in \src{CapMerge}{Cap.merge}, avoiding a matrix square root.}
+
+\page{Sufficiency and the necessity of the cap}\label{mix}
+
+\step{Completing (d) $\Rightarrow$ (a).}
+Restrict Alice to the span $V$ of the measured family and project the cap centre onto $V$. Normalize the projected centre when the family is nonempty. If $\dim V<3$, add directions one at a time until dimension three. With
+\[
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ |+\rangle=(1,1)^\top/\sqrt2,
+\]
+replace $\G(v)$ by $\widetilde\G(s,v)=sZ\otimes I+X\otimes\G(v)$, each reply by $I\otimes B_\ell$, and $w$ by $|+\rangle\otimes w$. The Clifford relation follows from $ZX=-XZ$. Since $X|+\rangle=|+\rangle$, all original correlations are unchanged.
+
+Lemma 3 applied to every finite restriction now gives \eqref{test}. Lemma 4 yields one branch. Project its vector back onto $V$, keeping all measured inner products and decreasing its norm. Lemma 2 realizes the table on the full ambient space. This also covers an empty family, or one can simply use the empty strategy on the representation of Section~\ref{branch}.
+
+\step{Lemma 5.}
+If the doubled test passes on a nonempty finite family, the family has a signed cap. Put
+\[
+ p=\max_{\substack{x\in V\\\|x\|\le1}}\min_j|\ip{x}{n_j}|.
+\]
+Compactness gives an optimizer $x$. Suppose $p^2<1/2$. For $0\le a\le1$ set $r=ax$ and $b=\sqrt{1-a^2+a^2p^2}$. Lemma 2 realizes a table with one entire copy equal to $b$ and the other equal to $ap$. Exchange the receivers and average the two strategies by a direct sum, with state $(w_1,w_2)/\sqrt2$. This gives the constant \emph{signed correlation} $(b+ap)/2$ on both copies.
+
+For $a=2p^2$ the identity $b^2-(2p-ap)^2=(1-2p^2)^2$ gives $(b+ap)/2>p$. Any compressed strategy has at least one wholly scalar copy, contradicting the definition of $p$ by Lemma 2. This includes $p=0$.
+
+\barbox{\textbf{A quantitative check.} In this family of mixtures the optimal parameter is $a=p/\sqrt{1-p^2}$. Indeed $(\sqrt{1-p^2}\,a,b)$ is a unit vector. Cauchy--Schwarz gives the optimal common value $1/(2\sqrt{1-p^2})$, attained at this $a$. This optimizes only the displayed construction. This refinement is a paper calculation.}
+\entry{\src{SpinClass}{Spin.force\_cap}, \src{SpinMix}{Spin.midpoint}, \src{SpinGlobal}{Global.suffices\_small}. Lean uses $a=2p^2$ and the strict polynomial gap.}
+
+\page{Four independent axes give an obstruction}\label{contact}
+\step{Lemma 6.}
+Let $u_1,u_2,u_3,u_4$ be independent unit vectors in a signed cap. Assign the first pair to Bob and the second to Charlie. There is a feasible four-entry table that cannot be compressed.
+
+\step{Contact weights.}
+Write $Q_1=(u_1u_1^\top+u_2u_2^\top)/2$ and define $Q_2$ from the second pair. Both have norm strictly less than one, by independence. The cap gives $\|Q_1+Q_2\|_{\op}\ge1$ by testing its centre. By continuity, for some $0<\beta\le1$,
+\[
+ Q_1+\beta Q_2\preceq I,\qquad (Q_1+\beta Q_2)e=e,\quad\|e\|=1.
+\]
+Work on the four-dimensional span to choose $e$. Set
+\[
+ x_j=\ip{u_j}{e},\quad a=Q_1 e,\quad b=\beta Q_2 e,\quad f=a-b,\quad
+ \alpha=\ip{a}{e},\quad m=\ip{b}{e}.
+\]
+Both $\alpha,m$ are positive, since neither block has norm one, and $\alpha+m=1$. Put
+\[
+ c=\frac{-x_2u_1+x_1u_2}{2\sqrt\alpha},\qquad
+ d=\frac{\beta}{2}(-x_4u_3+x_3u_4).
+\]
+Each within-pair change of basis is invertible, so $e=a+b,f,c,d$ are independent. Direct expansion gives $c\perp e$ and $\sq a+\alpha\sq c=\alpha$. Since $f=2a-e$,
+\begin{equation}
+ R:=1-\sq f=4\alpha\sq c=2(1+\ip e f)\sq c>0. \label{bal}
+\end{equation}
+
+\step{A necessary quadratic bound.}
+Assume all such tables compress. Use the weights $\mu=(1,1,\beta,\beta)/2$. By the necessary part of \eqref{test}, $\sum\mu_j t_j^2\le1$ for every strategy. Use any nonzero Clifford module for $E$ with two real receiver qubits appended. For arbitrary $t,s\in\R$ take unnormalized replies $L_j=x_j Z+h_j X$ on the corresponding qubit, where
+\[
+ (h_1,h_2)=t(-x_2,x_1)/\sqrt\alpha,\qquad (h_3,h_4)=s(-x_4,x_3).
+\]
+Their norms are $\rho_j=\sqrt{x_j^2+h_j^2}$. Use $L_j/\rho_j$ as the actual reply, or zero when $\rho_j=0$. The operator $N=\sum_j\mu_j\G(u_j)L_j$ must satisfy, for all state vectors $W$,
+\begin{equation}
+ 2\ip W{NW}\le (2+t^2+ms^2)\sq W. \label{bound}
+\end{equation}
+Indeed for unit $W$ sum $2\rho_j t_j\le t_j^2+\rho_j^2$ with weights $\mu_j$, using $\sum\mu_j\rho_j^2=1+t^2+ms^2$. Homogeneity gives the rest.
+\entry{\src{Contact}{Contact.weights}, \src{SpinTrial}{Tilt.trial}, \src{SpinCollect}{Tilt.collect}, \src{SpinAxes}{Tilt.four\_gap}.}
+
+\page{Why the cubic term cannot vanish}\label{cubic}
+Write $P=\G(e)$, $F=\G(f)$, $C=\G(c)$, $D=\G(d)$. In receiver order $00,01,10,11$ the operator in \eqref{bound} is
+\[
+ N=\begin{pmatrix}
+ P&sD&tC&0\\ sD&F&0&tC\\ tC&0&-F&sD\\0&tC&sD&-P
+ \end{pmatrix}.
+\]
+Take arbitrary $Pv=v$, $Py=-y$, and put
+\[
+ x=(I+F)Cy/R,\qquad z=(I-F)Cv/R,\qquad W=(v,tx,tz,y),\quad s=t^2.
+\]
+Since $F^2=\sq f I$, we have $(I-F)x=Cy$, $(I+F)z=Cv$. For $Ph=\epsilon h$, $\epsilon=\pm1$, equation~\eqref{cliff} gives $\ip h{Fh}=\epsilon\ip e f\sq h$. Also $PC=-CP$. Applying this identity to $Cy,Cv$ and using \eqref{bal} yields
+\[
+ \ip x{Cy}+\ip z{Cv}=
+ \frac{(1+\ip e f)\sq c}{R}(\sq v+\sq y)=\tfrac12(\sq v+\sq y).
+\]
+Thus the terms of orders zero and two cancel exactly. With $A_0=\sq v+\sq y$, $A_2=\sq x+\sq z$, \eqref{bound} becomes
+\[
+ 4t^3(\ip x{Dv}+\ip z{Dy})\le (A_2+m A_0)t^4+m A_2t^6.
+\]
+Both signs of arbitrarily small $t$ are allowed. The cubic coefficient must vanish. Multiplying by $R$ and expanding gives
+\[
+ 0=\ip y{(CD+DC+CFD-DFC)v}=\ip y{Tv},\qquad T=CFD-DFC,
+\]
+since $CD+DC$ is scalar and $y\perp v$. The skew-symmetric $T$ has zero off-diagonal blocks between the two eigenspaces of $P$, so $PT=TP$.
+
+\step{Contradiction by dual directions.}
+For $h\in\{e,c,f,d\}$ let $H_h$ be the Clifford generator of its dual vector within their span. Thus $\{H_h,\G(k)\}=2\delta_{hk}I$, where braces denote anticommutators. Since $H_e$ anticommutes with $T$,
+\[
+ 0=[H_e,PT-TP]=4T.
+\]
+Now $\{H_c,T\}=2(FD-DF)$, hence $[H_f,FD-DF]=4D=0$, contradicting $\{H_d,D\}=2I$. This proves Lemma 6. Filling the unused labels with zero replies embeds its obstruction into the doubled test.
+\entry{\src{SpinTilt}{Tilt.mixed\_zero}, \src{SpinTriple}{Tilt.nonzero}. The argument uses a nonzero representation and no assumption on chirality or spectral multiplicity.}
+
+\page{From four-axis tests to a global centre}\label{local}
+Assume (c). By Lemma 5, each tested subfamily lies in a signed cap. Lemma 6 excludes four independent axes in it. Hence the full family spans a space $V$ of dimension at most three, since otherwise we could successively choose four independent members. Project all local centres onto $V$.
+
+\step{A rigidity identity.}
+Put $q=1/\sqrt2$. For unit $x,y$ with $\ip x z,\ip y z\ge q$ and $\|z\|\le1$, expansion gives
+\begin{equation}
+ 0\le\sq{z-q(x+y)}\le\ip x y. \label{corner}
+\end{equation}
+In particular orthogonal axes determine the centre once their signs are fixed.
+
+\step{An orthogonal pair.}
+If $x,y$ in the family are orthogonal, fix the sign of the centre so that its projection on $x$ is positive. The only possible centres are $q(x+y)$ and $q(x-y)$. If both fail globally, choose a rejecting axis for each. The pair together with these two axes violates the local condition. Thus one centre works globally.
+
+\step{No orthogonal pair.}
+For a nonempty family choose an anchor $x$ and sign every $u$ so that $\ip x u>0$. For a subfamily consisting of $x,u,v$, choose a local centre with $\ip x z\ge q$. If $\ip u z\le-q$, applying \eqref{corner} to $x,-u$ contradicts $\ip x u>0$. The same holds for $v$, so \eqref{corner} gives $\ip u v\ge0$. The entire signed family is pairwise nonnegative.
+
+For any local centre $z$ use the closed cone $K=\{r\in V:\ip u r\ge0\text{ for every signed }u\}$ and put $p=P_K z$. The projection inequality gives $\ip{z-p}p=0$ by testing $0,2p$, and $\ip{z-p}u\le0$ by testing $p+u\in K$. Consequently
+\[
+ \|2p-z\|=\|z\|,\qquad \ip u{2p-z}\ge|\ip u z| .
+\]
+Thus each group of at most four constraints has a centre for the \emph{fixed} global signs. The compact convex sets $\{r\in V:\|r\|\le1,\ \ip u r\ge q\}$ intersect by Helly's theorem on each finite family and compactness for the full family. This proves (d). For the empty family take $z=0$.
+
+\barbox{\textbf{Sharpness.} Every three axes taken from a common cap pass, since their span has dimension at most three. The example on the next page shows that replacing four by three in the universal test would change the result.}
+\entry{\src{SpinLocal}{Global.corner}, \src{Balance}{Balance.reflect}, \src{SpinLocal}{Global.cap\_of\_local}, \src{SpinLocal}{Global.four\_iff}.}
+
+\page{An exact four-dimensional counterexample}\label{example}
+This instance needs only four correlations. It also checks the boundary of the closed cap. Let $E=\R^4$. Bob takes the first pair and Charlie the second,
+\[
+ u_\pm=\frac{(2,1,\pm\sqrt3,0)}{\sqrt8},\qquad
+ v_\pm=\frac{(2,-1,0,\pm\sqrt3)}{\sqrt8}.
+\]
+All four have first coordinate $1/\sqrt2$, and pair sums and differences show independence. Their frame operator is
+\[
+ \sum_{\sigma=\pm}(u_\sigma u_\sigma^\top+v_\sigma v_\sigma^\top)
+ =\operatorname{diag}(2,1/2,3/4,3/4).
+\]
+Each owner has mass two at unit weights. By \eqref{test}, necessary for every branch, four equal correlations $t$ must obey $4t^2\le2$.
+
+\step{Real tensor product.}
+Use $\R^8\otimes\R^2\otimes\R^2$ for Alice, Bob and Charlie. With the $Z,X$ of Section~\ref{mix} and identities suppressed on other parties, take
+\[
+ \G(p,q,c,d)=p\,ZII+q\,XZI+c\,XXZ+d\,XXX,\qquad
+ B_\pm=C_\pm=(4Z\pm\sqrt3 X)/\sqrt{19}.
+\]
+Juxtaposition of three letters denotes a tensor product. The four Alice terms are symmetric pairwise anticommuting involutions. Each reply is a symmetric involution on its own factor.
+
+Write the unnormalized vector $\Psi$ as four Alice columns in the receiver basis.
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$00$ & $01$ & $10$ & $11$\\\midrule
+$4|000\rangle$ & $|111\rangle-|011\rangle$ & $|110\rangle+|010\rangle$ & $4|101\rangle$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The squared norm is $16+2+2+16=36$. For a reply $T=aZ+bX$, multiplication gives
+\begin{align*}
+ \ip{\G(p,q,c,d)\Psi}{T_B\Psi}&=a(32p+4q)+16bc,\\
+ \ip{\G(p,q,c,d)\Psi}{T_C\Psi}&=a(32p-4q)+16bd .
+\end{align*}
+Substitute the matching signs and divide by $36$ to use the state $\Psi/6$. For either pair, the numerator is $4(64+4)+16\cdot3=320$.
+\barbox{\centering $\displaystyle t=\frac{320}{36\sqrt8\sqrt{19}},\qquad
+ t^2=\frac{800}{1539}=\frac12+\frac{61}{3078}>\frac12.$\par
+ The same four signed entries violate the single-receiver bound.}
+\entry{\src{TensorState}{Spin.raw\_bob}, \src{TensorState}{Spin.raw\_charlie}, \src{TensorGap}{Spin.value\_gap}, \src{SpinClass}{Spin.four}.}
+
+\page{Relationship to earlier results}\label{prior}
+\step{The nearest operational comparison.}
+Schleppy and Soljanin \cite{game} consider a randomly selected player guessing a referee's outcome. In their binary setting (Definition 5, p.~15), guessing probabilities are affine in correlations. The benchmark that decouples the referee from the remaining players after one is traced out has a close relation to scalar spectators. Indeed the remaining players' correlations factor, so their replies can be replaced by scalars while keeping the referee and the selected exceptional player. In a spatial strategy scalar spectators can conversely be put on independent systems. Theorem IV.1 gives $5/6$ and a strict advantage over that benchmark for two equally likely players and three Pauli bases.
+
+The three orthogonal axes cannot fit a signed cap, since three squared projections of at least $1/2$ cannot sum to at most one. The game thus supplies an important earlier obstruction. Its objective weights settings and owners by $p_\Theta(\theta)q_i$ and fixes the referee. Theorem 1 asks for equality of entire sets of signed tables with a freely chosen Clifford representation. A single optimum and equality of these sets have different quantifiers. Our four-axis violation does not assert a gap for all product-weight games.
+
+\step{Monogamy and uncertainty.}
+Toner and Verstraete \cite{tv} characterize a pair of CHSH scores. Kurzyński et al.\ \cite{kur} derive monogamy from anticommutation. Reid \cite{reid} gives multi-observer inference-variance inequalities, including Eq.~(13) for three settings. These provide antecedents for quadratic bounds. The projection step in Lemma 3 keeps the owner matrices and their separate trace restrictions. Xu, Schwonnek and Winter \cite{theta} identify a graph-based squared expectation body in Theorem 6. A graph representation there need not factor as a fixed Clifford family times commuting receiver operators.
+
+\step{Rank reduction and support functions.}
+Chiribella's Corollary 2, Eq.~(21) \cite{chi}, already implies the rank obstruction in Lemma 3. On the three varying blocks, prescribe their sum and two traces. The real bound is $\sum r_i(r_i+1)\le3\cdot4+2\cdot2=16$, whereas three ranks of at least two would give at least 18. Oszmaniec et al.\ \cite{osz} use related perturbations in Lemma 7. McNulty et al.\ \cite{pauli} optimize weighted expectations for fixed Pauli families in Eqs.~(34)--(36). Here receiver measurements are variables.
+
+\step{Open priority question.}
+The sources reviewed did not yield the full equivalence of Theorem 1. Equivalent formulations via spin systems, guessing, or broadcasting remain relevant. A missing search match cannot establish priority.
+\vfill{\small\color{muted}The following page lists the primary sources and four questions for referees.}
+
+\clearpage
+\phantomsection\pdfbookmark[1]{References and review questions}{refs}
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{5pt}
+\bibitem{game} M. Schleppy and E. Soljanin.
+\emph{One-at-a-Time Quantum Guessing: Multipartite Entanglement Beyond MoE Games}. \arx{2608.17201}. Definition 5, bipartite value on p.~15, Theorems III.2 and IV.1.
+\bibitem{tv} B. F. Toner and F. Verstraete.
+\emph{Monogamy of Bell correlations and Tsirelson's bound}. \arx{quant-ph/0611001}. Theorem 1.
+\bibitem{kur} P. Kurzyński, T. Paterek, R. Ramanathan, W. Laskowski and D. Kaszlikowski.
+\emph{Correlation complementarity yields Bell monogamy relations}. \arx{1010.2012}.
+\bibitem{reid} M. D. Reid.
+\emph{Monogamy inequalities for the EPR paradox and quantum steering}. \arx{1310.2729}. Result (3) and Eq.~(13).
+\bibitem{theta} Z.-P. Xu, R. Schwonnek and A. Winter.
+\emph{Bounding the joint numerical range of Pauli strings by graph parameters}. \arx{2308.00753}. Theorem 6.
+\bibitem{chi} G. Chiribella.
+\emph{Extreme quantum states and processes, and extreme points of general spectrahedra in finite dimensional algebras}. \arx{2311.10929}. Corollary 2, Eq.~(21).
+\bibitem{osz} M. Oszmaniec, L. Guerini, P. Wittek and A. Acín.
+\emph{Simulating positive-operator-valued measures with projective measurements}. \arx{1609.06139}. Lemma 7.
+\bibitem{pauli} D. McNulty, P. Facchi and S. Pascazio.
+\emph{Compatibility of Pauli Observables}. \arx{2611.06592}. Theorem 1 and Eqs.~(34)--(36).
+\bibitem{rob} P. L. Robinson.
+\emph{The Clifford algebra and its antidual}. \arx{1707.00188}. Trace and adjoint identities on p.~1.
+\end{thebibliography}
+
+\bigskip
+{\large\sffamily\bfseries\color{ink}Questions for an independent report\par}
+\begin{enumerate}
+\item Can you identify a gap in the equivalences of Theorem 1, or a hidden hypothesis in the proof for infinite families? Check that the same exceptional receiver serves all labels.
+\item Does the use of \eqref{cross} ever require two independent responses of the same owner to commute? Check the trace budget at the extreme point.
+\item Recompute the coefficient in Section~\ref{cubic} from the block matrix, then check the explicit four-axis example independently. Do the tensor orders and signs agree?
+\item Does an earlier result imply the full statement after translation? Please give the theorem number, the reduction and any hypothesis that is lost.
+\end{enumerate}
+\barbox{Please distinguish an error in the mathematical argument, a mismatch with a formal definition, and an attribution issue. For each concern, cite a page, equation or declaration and supply the smallest correction or counterexample you can justify.}
+
+\page{Reproducing the formal check}\label{audit}
+\textbf{Source.} \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{WSGMReallyAi/lean-small-problems}\quad
+Lean and Mathlib \texttt{v4.37.0-rc1}.\\
+\textbf{Revision.} \texttt{\rev}
+
+\step{Definitions to inspect first.}
+Open \src{SpinModel}{Spin.Strategy}, \texttt{Strategy.single}, \texttt{Strategy.table} and \texttt{Feasible}. Then compare the definitions of \src{SpinGlobal}{Global.Small}, \texttt{Compressed}, \texttt{Two}, \texttt{Universal} and \src{SpinLocal}{Global.FourTests}. The rank condition requires a finite-dimensional containing space. This avoids interpreting Lean's infinite-dimensional \texttt{finrank} as a finite dimension.
+
+\step{Universe levels.}
+For $E$ in \texttt{Type u}, \texttt{Compressed} asks for an output space in \texttt{Type u}. The predicate \texttt{Universal} fixes the label universe to that of $J$ and takes owners in \texttt{Type 0}. Read the two \src{SpinReview}{SpinReview} implications as well. \texttt{Global.compress\_strategy} allows arbitrary universes for labels, owners and input state spaces. \texttt{Global.obstruction} excludes candidate compressed strategies in an independently chosen universe. Its proof restricts any candidate to the finite span, rebuilds it and extends it back.
+
+\step{The formal route to arbitrary dimension.}
+\src{SpinBell}{Spin.hasBell} constructs a commuting pair in finite dimension. For extension from a finite subspace $V$ start with $R=I-P_V$ and $\G$ precomposed with $P_V$. The partial anticommutator is $2(\ip x y-\ip{Rx}{Ry})I$. For a unit residual direction $u$ replace
+\[
+ Rv\longmapsto Rv-\ip u{Rv}u,\qquad
+ \G(v)\longmapsto Z\otimes\ip u{Rv}I+X\otimes\G(v).
+\]
+The lift in Section~\ref{mix} preserves scalar replies and correlations.\par
+\src{SpinPartial}{Limit.Partial.approximate} removes the residual on finite sets. The proof of \src{SpinExtension}{Limit.extend} uses an ultrafilter refining the tails of finite subsets. It quotients eventually bounded vector families by zero limiting norm. Each pair of directions satisfies the exact relation eventually. This route does not require a separate completion theorem for $H$.
+
+\step{Commands in a fresh checkout with Git and Elan.}
+{\small
+\begin{verbatim}
+git clone https://github.com/WSGMReallyAi/lean-small-problems.git
+cd lean-small-problems
+git checkout --detach 4d24ee50e3b6605948602485855297d0587a5844
+lake exe cache get
+lake build LeanSmallProblems.CHSHSpinReview
+lake env lean scripts/chsh/Review.lean
+\end{verbatim}
+}
+\href{\base/scripts/chsh/Review.lean}{The audit script} prints the dependencies of 165 declarations. At this revision each reported only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. These checks apply to the Lean statements. The paper's alternative derivations and the correspondence with the intended model remain open to review.
+
+{\footnotesize\color{muted}Prepared with OpenAI Codex (GPT-6). Independent mathematical and human review pending. No endorsement by the cited authors is implied.\par}
+\label{last}
+\end{document}
