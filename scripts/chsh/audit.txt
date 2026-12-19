@@ -1,0 +1,175 @@
+structure CHSH.Quantum.Paper.Model.{u, v, u_2, u_3} {E : Type u} [NormedAddCommGroup.{u} E]
+  [InnerProductSpace.{0, u} ℝ E] {L : Type u_2} {I : Type u_3} {H : Type v} [NormedAddCommGroup.{v} H]
+  [InnerProductSpace.{0, v} ℝ H] (o : L → I) (a : L → E) (t : L → ℝ)
+  (A : LinearMap.{0, 0, u, v} (RingHom.id.{0} ℝ) E (LinearMap.{0, 0, v, v} (RingHom.id.{0} ℝ) H H))
+  (B : L → LinearMap.{0, 0, v, v} (RingHom.id.{0} ℝ) H H) (ψ : H) : Prop
+number of parameters: 14
+fields:
+  CHSH.Quantum.Paper.Model.unit.{u, v, u_2, u_3} : Eq.{1} (norm.{v} ψ) 1
+  CHSH.Quantum.Paper.Model.symA.{u, v, u_2,
+    u_3} : ∀ (x : E) (v w : H), Eq.{1} (inner.{0, v} ℝ ((A x) v) w) (inner.{0, v} ℝ v ((A x) w))
+  CHSH.Quantum.Paper.Model.clifford.{u, v, u_2,
+    u_3} : ∀ (x y : E) (v : H),
+      Eq.{v + 1} (HAdd.hAdd.{v, v, v} ((A x) ((A y) v)) ((A y) ((A x) v)))
+        (HSMul.hSMul.{0, v, v} (HMul.hMul.{0, 0, 0} 2 (inner.{0, u} ℝ x y)) v)
+  CHSH.Quantum.Paper.Model.symB.{u, v, u_2,
+    u_3} : ∀ (j : L) (v w : H), Eq.{1} (inner.{0, v} ℝ ((B j) v) w) (inner.{0, v} ℝ v ((B j) w))
+  CHSH.Quantum.Paper.Model.contraction.{u, v, u_2, u_3} : ∀ (j : L) (v : H), LE.le.{0} (norm.{v} ((B j) v)) (norm.{v} v)
+  CHSH.Quantum.Paper.Model.commute.{u, v, u_2,
+    u_3} : ∀ (j : L) (x : E) (v : H), Eq.{v + 1} ((A x) ((B j) v)) ((B j) ((A x) v))
+  CHSH.Quantum.Paper.Model.cross.{u, v, u_2,
+    u_3} : ∀ (j k : L), Ne.{u_3 + 1} (o j) (o k) → ∀ (v : H), Eq.{v + 1} ((B j) ((B k) v)) ((B k) ((B j) v))
+  CHSH.Quantum.Paper.Model.expectation.{u, v, u_2,
+    u_3} : ∀ (j : L), Eq.{1} (t j) (inner.{0, v} ℝ ψ ((A (a j)) ((B j) ψ)))
+constructor:
+  CHSH.Quantum.Paper.Model.mk.{u, v, u_2, u_3} {E : Type u} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E]
+    {L : Type u_2} {I : Type u_3} {H : Type v} [NormedAddCommGroup.{v} H] [InnerProductSpace.{0, v} ℝ H] {o : L → I}
+    {a : L → E} {t : L → ℝ}
+    {A : LinearMap.{0, 0, u, v} (RingHom.id.{0} ℝ) E (LinearMap.{0, 0, v, v} (RingHom.id.{0} ℝ) H H)}
+    {B : L → LinearMap.{0, 0, v, v} (RingHom.id.{0} ℝ) H H} {ψ : H} (unit : Eq.{1} (norm.{v} ψ) 1)
+    (symA : ∀ (x : E) (v w : H), Eq.{1} (inner.{0, v} ℝ ((A x) v) w) (inner.{0, v} ℝ v ((A x) w)))
+    (clifford :
+      ∀ (x y : E) (v : H),
+        Eq.{v + 1} (HAdd.hAdd.{v, v, v} ((A x) ((A y) v)) ((A y) ((A x) v)))
+          (HSMul.hSMul.{0, v, v} (HMul.hMul.{0, 0, 0} 2 (inner.{0, u} ℝ x y)) v))
+    (symB : ∀ (j : L) (v w : H), Eq.{1} (inner.{0, v} ℝ ((B j) v) w) (inner.{0, v} ℝ v ((B j) w)))
+    (contraction : ∀ (j : L) (v : H), LE.le.{0} (norm.{v} ((B j) v)) (norm.{v} v))
+    (commute : ∀ (j : L) (x : E) (v : H), Eq.{v + 1} ((A x) ((B j) v)) ((B j) ((A x) v)))
+    (cross : ∀ (j k : L), Ne.{u_3 + 1} (o j) (o k) → ∀ (v : H), Eq.{v + 1} ((B j) ((B k) v)) ((B k) ((B j) v)))
+    (expectation : ∀ (j : L), Eq.{1} (t j) (inner.{0, v} ℝ ψ ((A (a j)) ((B j) ψ)))) :
+    Paper.Model.{u, v, u_2, u_3} o a t A B ψ
+def CHSH.Quantum.Paper.OnlyOne.{v, u_2, u_3} : {L : Type u_2} →
+  {I : Type u_3} →
+    {H : Type v} →
+      [inst : NormedAddCommGroup.{v} H] →
+        [inst_1 : InnerProductSpace.{0, v} ℝ H] →
+          (L → I) → (L → LinearMap.{0, 0, v, v} (RingHom.id.{0} ℝ) H H) → Prop :=
+fun {L} {I} {H} [NormedAddCommGroup.{v} H] [InnerProductSpace.{0, v} ℝ H] o B =>
+  ∀ (j k : L),
+    Ne.{u_3 + 1} (o j) (o k) →
+      (∃ b, LE.le.{0} (abs.{0} b) 1 ∧ ∀ (v : H), Eq.{v + 1} ((B j) v) (HSMul.hSMul.{0, v, v} b v)) ∨
+        ∃ b, LE.le.{0} (abs.{0} b) 1 ∧ ∀ (v : H), Eq.{v + 1} ((B k) v) (HSMul.hSMul.{0, v, v} b v)
+def CHSH.Quantum.Paper.Realizes.{u, w, u_2, u_3} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] →
+    [InnerProductSpace.{0, u} ℝ E] → {L : Type u_2} → {I : Type u_3} → Prop → (L → I) → (L → E) → (L → ℝ) → Prop :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {L} {I} compressed o a t =>
+  ∃ K x x_1 A B ψ, Paper.Model.{u, w, u_2, u_3} o a t A B ψ ∧ (compressed → Paper.OnlyOne.{w, u_2, u_3} o B)
+def CHSH.Quantum.Paper.Region.{u, u_1} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] → [InnerProductSpace.{0, u} ℝ E] → {J : Type u_1} → (J → E) → Prop :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J} n =>
+  LE.le.{u + 1} (Module.rank.{0, u} ℝ ↥(Submodule.span.{0, u} ℝ (Set.range.{u, u_1 + 1} n))) 3 ∧
+    ∃ z, LE.le.{0} (norm.{u} z) 1 ∧ ∀ (j : J), LE.le.{0} (HDiv.hDiv.{0, 0, 0} 1 √2) (abs.{0} (inner.{0, u} ℝ (n j) z))
+def CHSH.Quantum.Paper.Universal.{u, v, w, l, i, u_1} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] → [InnerProductSpace.{0, u} ℝ E] → {J : Type u_1} → (J → E) → Prop :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J} n =>
+  ∀ (L : Type l) (I : Type i) (f : L → J) (o : L → I) (t : L → ℝ),
+    Paper.Realizes.{u, max u v, l, i} False o (Function.comp.{l + 1, u_1 + 1, u + 1} n f) t →
+      Paper.Realizes.{u, max u w, l, i} True o (Function.comp.{l + 1, u_1 + 1, u + 1} n f) t
+def CHSH.Quantum.Paper.Doubled.{u, v, w, u_1} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] → [InnerProductSpace.{0, u} ℝ E] → {J : Type u_1} → (J → E) → Prop :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J} n =>
+  ∀ (t : Prod.{0, u_1} Bool J → ℝ),
+    Paper.Realizes.{u, max u v, u_1, 0} False Prod.fst.{0, u_1} (fun j => n j.2) t →
+      Paper.Realizes.{u, max u w, u_1, 0} True Prod.fst.{0, u_1} (fun j => n j.2) t
+def CHSH.Quantum.Paper.Four.{u, v, w, u_1} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] → [InnerProductSpace.{0, u} ℝ E] → {J : Type u_1} → (J → E) → Prop :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J} n =>
+  ∀ (F : Finset.{u_1} J), LE.le.{0} (Finset.card.{u_1} F) 4 → Paper.Doubled.{u, v, w, u_1} fun j => n ↑j
+@Paper.single_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {L : Type u_3}
+  {I : Type u_4} {H : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H]
+  {o : L → I} (s : Spin.Strategy.{u_3, u_4, u_1, u_2} E H o),
+  Spin.Strategy.single.{u_3, u_4, u_1, u_2} s ↔ Paper.OnlyOne.{u_2, u_3, u_4} o (Spin.Strategy.B.{u_3, u_4, u_1, u_2} s)
+@Paper.realizes_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {L : Type u_3}
+  {I : Type u_4} {o : L → I} {a : L → E} {t : L → ℝ} {p : Prop},
+  Paper.Realizes.{u_1, u_2, u_3, u_4} p o a t ↔
+    ∃ K x x_1 s,
+      (p → Spin.Strategy.single.{u_3, u_4, u_1, u_2} s) ∧ Eq.{u_3 + 1} (Spin.Strategy.table.{u_3, u_4, u_1, u_2} s a) t
+@Paper.region_iff.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_2}
+  {n : J → E}, Paper.Region.{u_1, u_2} n ↔ Global.Small.{u_1, u_2} n ∧ Spin.Covered.{u_2, u_1} n
+@Paper.sufficient.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_3}
+  {L : Type u_4} {I : Type u_5} {o : L → I} {t : L → ℝ} {n : J → E},
+  (∀ (j : J), Eq.{1} (norm.{u_1} (n j)) 1) →
+    Paper.Region.{u_1, u_3} n →
+      ∀ (f : L → J),
+        Paper.Realizes.{u_1, u_2, u_4, u_5} False o (Function.comp.{u_4 + 1, u_3 + 1, u_1 + 1} n f) t →
+          Paper.Realizes.{u_1, u_1, u_4, u_5} True o (Function.comp.{u_4 + 1, u_3 + 1, u_1 + 1} n f) t
+@Paper.obstruction.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_3}
+  {n : J → E},
+  (∀ (j : J), Eq.{1} (norm.{u_1} (n j)) 1) →
+    ¬Paper.Region.{u_1, u_3} n →
+      ∃ F,
+        LE.le.{0} (Finset.card.{u_3} F) 4 ∧
+          ∃ t,
+            Paper.Realizes.{u_1, u_1, u_3, 0} False Prod.fst.{0, u_3} (fun j => n ↑j.2) t ∧
+              ¬Paper.Realizes.{u_1, u_2, u_3, 0} True Prod.fst.{0, u_3} (fun j => n ↑j.2) t
+@Paper.classification.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_6}
+  {n : J → E},
+  (∀ (j : J), Eq.{1} (norm.{u_1} (n j)) 1) →
+    (Paper.Universal.{u_1, u_2, u_3, u_4, u_5, u_6} n ↔ Paper.Doubled.{u_1, u_2, u_3, u_6} n) ∧
+      (Paper.Doubled.{u_1, u_2, u_3, u_6} n ↔ Paper.Four.{u_1, u_2, u_3, u_6} n) ∧
+        (Paper.Four.{u_1, u_2, u_3, u_6} n ↔ Paper.Region.{u_1, u_6} n)
+@Spin.perfect_table.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_2}
+  {n : J → E} [FiniteDimensional.{0, u_1} ℝ ↥(Submodule.span.{0, u_1} ℝ (Set.range.{u_1, u_2 + 1} n))],
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) → Spin.Feasible.{u_1, u_2, 0, u_1} (fun x => ()) n fun x => 1
+@Spin.scalar_lower.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_3}
+  {I : Type u_4} {n : J → E} {o : J → I} {H : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H]
+  [FiniteDimensional.{0, u_1} ℝ ↥(Submodule.span.{0, u_1} ℝ (Set.range.{u_1, u_3 + 1} n))],
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    ∀ (s : Spin.Strategy.{u_3, u_4, u_1, u_2} E H o),
+      (∀ (j : J), Spin.Scalar.{u_2} (Spin.Strategy.B.{u_3, u_4, u_1, u_2} s j)) →
+        ∀ {δ : ℝ},
+          (∀ (j : J), LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} 1 (Spin.Strategy.table.{u_3, u_4, u_1, u_2} s n j))) δ) →
+            ∃ r,
+              LE.le.{0} (norm.{u_1} r) 1 ∧
+                ∀ (j : J), LE.le.{0} (HSub.hSub.{0, 0, 0} 1 δ) (abs.{0} (inner.{0, u_1} ℝ (n j) r))
+@Spin.scalar_threshold.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_4}
+  {n : J → E} [FiniteDimensional.{0, u_1} ℝ ↥(Submodule.span.{0, u_1} ℝ (Set.range.{u_1, u_4 + 1} n))]
+  [Nonempty.{u_4 + 1} J],
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    ∀ {δ : ℝ},
+      LE.le.{0} 0 δ →
+        LE.le.{0} δ 1 →
+          ((∀ (I : Type u_3) (o : J → I) (K : Type (max u_1 u_2)) [inst_4 : NormedAddCommGroup.{max u_1 u_2} K]
+              [inst_5 : InnerProductSpace.{0, max u_1 u_2} ℝ K] (s : Spin.Strategy.{u_4, u_3, u_1, max u_1 u_2} E K o),
+              ∃ q,
+                Eq.{max (u_1 + 1) (u_2 + 1)} (Spin.Strategy.A.{u_4, u_3, u_1, max u_1 u_2} q)
+                    (Spin.Strategy.A.{u_4, u_3, u_1, max u_1 u_2} s) ∧
+                  (∀ (j : J), Spin.Scalar.{max u_1 u_2} (Spin.Strategy.B.{u_4, u_3, u_1, max u_1 u_2} q j)) ∧
+                    ∀ (j : J),
+                      LE.le.{0}
+                        (abs.{0}
+                          (HSub.hSub.{0, 0, 0} (Spin.Strategy.table.{u_4, u_3, u_1, max u_1 u_2} s n j)
+                            (Spin.Strategy.table.{u_4, u_3, u_1, max u_1 u_2} q n j)))
+                        δ) ↔
+            ∃ z,
+              Eq.{1} (inner.{0, u_1} ℝ z z) 1 ∧
+                ∀ (j : J), LE.le.{0} (HSub.hSub.{0, 0, 0} 1 δ) (abs.{0} (inner.{0, u_1} ℝ z (n j))))
+'CHSH.Quantum.Paper.single_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.inner_unit' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.realizes_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.feasible_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.compressed_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.region_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.raiseSpace' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.relabel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.sufficient' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.obstruction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.universal_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.four_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.doubled_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Paper.classification' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Spin.Strategy.scalar_center' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Spin.perfect_table' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Spin.scalar_lower' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Spin.unit_center' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Spin.scalar_threshold' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
