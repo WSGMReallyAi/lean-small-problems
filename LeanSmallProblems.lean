@@ -197,6 +197,9 @@ public import LeanSmallProblems.RotationPairs
 public import LeanSmallProblems.RotationDecision
 public import LeanSmallProblems.RotationPivot
 public import LeanSmallProblems.RotationDetuning
+public import LeanSmallProblems.RotationCutoff
+public import LeanSmallProblems.RotationTernary
+public import LeanSmallProblems.RotationMixedBound
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear

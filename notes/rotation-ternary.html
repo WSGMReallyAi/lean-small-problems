@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三个临界方向 · 一个可拖动的例子</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#17374b;font:16px/1.68 system-ui,sans-serif}
+main{width:min(850px,100%);padding:32px 20px;margin:auto}header{border-top:4px solid #066e71;color:#066e71;font-weight:bold;padding-top:14px;letter-spacing:.1em}
+h1{font-size:clamp(23px,5vw,36px);margin:9px 0 0;letter-spacing:-.025em}
+section{background:white;border:1px solid #d5dfda;border-radius:14px;padding:17px 22px;margin:18px 0;overflow:hidden}
+svg{width:100%;display:block;color:#17374b;font:20px system-ui,sans-serif}line{stroke:#859da5;stroke-width:1.6}text{fill:currentColor}
+label{display:flex;align-items:center;gap:12px;font-size:18px;white-space:nowrap}output{font-variant-numeric:tabular-nums;min-width:60px;text-align:right}
+input{accent-color:#087678;width:100%;margin:0;height:30px}nav{display:flex;justify-content:space-between;gap:6px;margin:6px 0 12px}
+button{border-radius:20px;border:1px solid #aac6c9;background:white;color:#0b5460;font:inherit;font-size:14px;cursor:pointer;padding:6px 14px}button:focus-visible,button:hover{background:#ecf8f5}
+p{margin:6px 0 0}article{background:#e3f3ec;margin:18px -22px -17px;padding:18px 22px;border-top:3px solid currentColor}h2{font-size:20px;margin:0}small{color:#446374;font-size:14px;display:block;margin-top:12px}
+@media(max-width:520px){main{padding:18px 12px}section{padding:12px}article{margin:12px -12px -12px;padding:12px}button{padding:5px 10px}svg{font-size:27px}label{font-size:16px}}
+</style>
+<main>
+<header>旋转黑洞　/　三个临界方向</header>
+<h1>电荷何时可以独立调节？</h1>
+<p>拖动参数，看蓝线在横轴上方有没有一小段被两侧的负值隔开。这个例子里，有这段区域就能实现所有足够小的电荷变化。</p>
+<section>
+<label>参数 m<input type="range" id="m" min="-100" max="100" value="80" step="1"><output for="m"></output></label>
+<nav><button data-m="-80">只有一个根</button><button data-m="0">恰在尖点</button><button data-m="80">三个根</button></nav>
+<svg viewBox="0 0 700 366" role="img" aria-label="三次多项式 X³−mX 的图像，金色区域标记有界的正值区间">
+<defs><clipPath id="box"><rect x="12" width="676" height="320"/></clipPath></defs>
+<g clip-path="url(#box)">
+<path id="fill" fill="#ffcc65"/><line x1="12" x2="688" y1="161" y2="161"/><line x1="350" x2="350" y1="8" y2="318"/>
+<path id="curve" stroke="#096b82" stroke-width="4.5" fill="none"/>
+</g>
+<text x="24" y="31">P(X) = X³ − mX</text><text x="664" y="194">X</text>
+<g fill="#0e5260" stroke="#fff" stroke-width="2">
+<circle cx="350" cy="161" r="6"/><circle id="l" cy="161" r="6"/><circle id="r" cy="161" r="6"/></g>
+<text id="interval" x="21" y="354"></text></svg>
+<article aria-live="polite"><h2></h2><p id="reason"></p></article>
+</section>
+<b>这张图如何连接到黑洞？</b>
+<p>这里取三次能量 H = x³ − mxz² − y²z。在 z &lt; 0 的方向上，写 X = x/z，Y = y/z，能量为负等价于 Y² &lt; P(X)。有界正值区间产生独立的一块负能量方向，加入足够小的电荷变化后，仍能在附近找到解。</p>
+<small>m 描述三次项的形状。滑块不代表电荷或耦合强度。每次判定都固定该模型的耦合、杆长和角动量。适用条件为基准背景三个方向同时首临界，四次项在三次梯度为零的单位方向上严格为正。详见证明稿 §§2–9。图中曲线是解析三次 Bézier 曲线。</small>
+</main>
+<script>
+const el=s=>document.querySelector(s),slider=el('#m');
+function draw(){
+ const i=Number(slider.value),m=i/100,a=Math.sqrt(Math.max(0,m));
+ el('output').textContent=m.toFixed(2);
+ const X=x=>350+240*x,Y=x=>161-320*(x*x*x-m*x),D=x=>-320*(3*x*x-m);
+ function curve(u,v){
+  const d=(v-u)/3;
+  return 'M'+X(u)+' '+Y(u)+' C'+X(u+d)+' '+(Y(u)+d*D(u))+' '+X(v-d)+' '+(Y(v)-d*D(v))+' '+X(v)+' '+Y(v);
+ }
+ el('#curve').setAttribute('d',curve(-1.5,1.5));
+ el('#fill').setAttribute('d',i>0?curve(-a,0)+' Z':'M0 0');
+ el('#l').setAttribute('cx',X(-a));el('#r').setAttribute('cx',X(a));
+ el('#interval').textContent=i>0?'金色区间约为 (−'+a.toFixed(3)+', 0)':'没有独立的正值区间';
+ el('article').style.color=i>0?'#006152':'#863a28';
+ el('article').style.background=i>0?'#e3f3ec':'#fdf0e7';
+ el('h2').textContent=i>0?'可以独立调节':'有方向无法实现';
+ el('#reason').textContent=i>0?'判别式 4m³ 为正，三个不同的实根围出一段独立的正值区间。':i===0?'判别式为零，三个根合在一起。三次能量沿 x 的导数为 3x²，结合四次项的正性，可以排除一侧的电荷变化。':'判别式 4m³ 为负。沿 x 的导数为 3x² + |m|z²，无法响应某一侧的电荷变化。';
+}
+slider.oninput=draw;document.querySelectorAll('button').forEach(b=>b.onclick=()=>{slider.value=b.dataset.m;draw()});draw();
+</script></html>
