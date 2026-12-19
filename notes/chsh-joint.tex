@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={One active receiver for full joint laws},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{9f7347525be4ba3e5daefcd950ebd0e4302afbc6}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}LEAN 4\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}FULL JOINT LAWS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\capq}{q}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cH}{\widehat E}
+\newcommand{\Dloc}{D_4}
+\newcommand{\draft}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/fed54b7952ba7535cde0851b0818933d94ecf9aa/notes/chsh-review.pdf}{Review Draft 02}}
+\begin{document}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\err}{\mathcal E}
+{\sffamily\color{teal}\bfseries QUANTUM INFORMATION\quad / \quad RESEARCH NOTE}\par
+{\sffamily\color{ink}\bfseries\LARGE One active receiver for full joint laws\par}
+\medskip
+\textit{Scalar responses force independence. We characterize exact compression, give an attained optimization for uniform total variation, and compute a family of sharp errors invisible to all tests involving a bounded number of receivers.}
+
+\step{Model.}
+Alice measures $\G(x)$ for unit $x\in U\subset E$, where $E$ is a real inner product space and $\G$ is real linear with symmetric values satisfying
+\[
+ \G(x)\G(y)+\G(y)\G(x)=2\ip xy I .
+\]
+Each receiver $i\in I$ has settings $s$ with finite outcome measurements $M_{i,s,b}\ge0$, $\sum_b M_{i,s,b}=I_H$. Effects commute with Alice and across receivers. For a finite subset $F$ of receivers choose one setting per receiver. In a unit vector $w$ the law is
+\[
+ P_F(a,b\mid x,s)=
+ \left\langle w,\frac{I_H+a\G(x)}2\prod_{i\in F} M_{i,s_i,b_i}\,w\right\rangle,
+ \qquad a\in\{-1,1\}.
+\]
+Allow Alice to be omitted, replacing her effect by the identity. These finite experiments define what we compare, even with infinitely many parties. There is no joint measurement of incompatible settings. Bounded operators may be extended to the Hilbert completion. In the binary model $M_{i,s,b}=(I_H+bB_{i,s})/2$ as in \draft.
+
+\step{Compression.}
+One fixed $k\in I\cup\{*\}$ may retain arbitrary measurements. All other effects must be scalar on the entire space. The symbol $*$ leaves no active receiver. The state and representation may change. There is no additional shared random seed outside the model.
+
+\barbox{\textbf{Exact criterion.} A feasible law compresses if and only if one $k$ works in every context, with settings suppressed,
+\[
+ P_F=P_{A,F\cap\{k\}}\prod_{i\in F\setminus\{k\}}P_i .\tag{1}
+\]
+Here $A$ is included only when measured. All factors on the right are the observed marginals.}
+Necessity follows by pulling scalar effects outside the expectation. For sufficiency keep the original state, Alice and $k$, and replace every other effect by $P_i(b\mid s)I_H$. This preserves every requested joint law at once.
+\entry{\src{Joint}{Joint.classification} and \src{Joint}{Joint.necessary} prove (1) for binary measurements, including the case of an alternative state space in an independent universe.}
+
+\page{The smallest obstruction}
+Fix any allowed axis $u$. Let $R$ be a fair sign. Both receivers output $R$, and Alice on input $x$ has conditional mean $R\ip xu$. This law is feasible. Use a commuting Bell pair $A,C,\Omega$ with $A(x)\Omega=C(x)\Omega$ and zero means (\draft, Lemma 2). Let both receivers measure the same involution $C(u)$. Its spectral projections multiply to zero for opposite outcomes, and
+\[
+ P(a,b,c\mid x)=\mathbf1_{b=c}\,\frac{1+ab\ip xu}{4}.
+\]
+For $x=u$ all three signs agree. The original single-axis correlation problem has zero universal error. In the joint problem the receiver marginal already forces a positive error.
+
+\step{Error convention.}
+Let $\err(P)$ be the infimum, over compressed laws $Q$, of the supremum over finite contexts of
+\[
+ \tv(P_F,Q_F)=\tfrac12\sum_z|P_F(z)-Q_F(z)|
+ =1-\sum_z\min\{P_F(z),Q_F(z)\}.
+\]
+\barbox{\textbf{Sharp value.} For this law $\err(P)=\sqrt2-1$, even if Alice has arbitrarily many other settings.}
+
+Indeed, the compressed receiver pair has independent plus probabilities $p,q$. Put $t=(p+q)/2$. Its overlap with the fair shared bit is at most
+\[
+ \min\{1/2,pq\}+\min\{1/2,(1-p)(1-q)\}
+ \le \min\{1/2,t^2\}+\min\{1/2,(1-t)^2\}.
+\]
+Reflect to $t\ge1/2$. The last expression increases to $t=1/\sqrt2$ and then decreases. The maximum is $2-\sqrt2$. Conversely use independent signs with both plus probabilities $1/\sqrt2$. Keep the first receiver active and draw Alice conditionally on its sign $b$ with mean $b\ip xu$. This is physical by mixing the two normalized projections of $\Omega$ onto the $C(u)$ eigenspaces, with the new probabilities, using a direct sum. The same conditional kernel is attached to both laws, so their full distance is exactly their receiver distance. Marginalization cannot increase it.
+
+\step{Universal consequence.}
+For nonempty $U$ and binary receivers with at least one setting each, universal exact compression holds precisely when there is at most one receiver. Additional parties can be ignored in the obstruction. With a free shared seed this particular example is classical and compressible. That relaxation changes (1) and the rest of this analysis.
+\entry{\src{JointGap}{Joint.witness}, \src{JointGap}{compressed\_gap} and \src{JointGap}{product\_attains} cover the obstruction and sharp product calculation. The conditional lift is proved above.}
+
+\page{An exact optimization for an arbitrary law}
+Let $V$ be the closed span of $U$ in the Hilbert completion of $E$. For each candidate $k$, choose $r\in V$ and for each setting and outcome numbers $p_{i,s,b}$ and vectors $v_{i,s,b}\in V$. For every setting require
+\[
+ \|r\|\le1,\quad \sum_b p_{i,s,b}=1,\quad \sum_b v_{i,s,b}=r,\quad
+ \|v_{i,s,b}\|\le p_{i,s,b},\qquad v_{i,s,b}=p_{i,s,b}r\quad(i\ne k).
+\]
+Writing $p_i,v_i$ for the chosen setting and outcome in a context, define
+\[
+ Q_F(a,b\mid x,s)=
+ \begin{cases}
+ \tfrac12(p_k+a\ip x{v_k})\prod_{i\in F\setminus\{k\}}p_i & k\in F,\\[2pt]
+ \tfrac12(1+a\ip xr)\prod_{i\in F}p_i & k\notin F .
+ \end{cases}\tag{2}
+\]
+Without Alice use $\prod_{i\in F}p_i$. Empty products equal one.
+
+\barbox{\textbf{Optimization theorem.} The minimum of $\sup_F\tv(P_F,Q_F)$ over these parameters equals $\err(P)$, with the supremum including setting choices. The minimum exists. For finite data use the span of the measured axes. With $k$ and spectator probabilities fixed, the remaining problem is a second-order cone program after removing spectator vectors.}
+
+\step{Necessity.}
+Take $r$ representing the mean of $\G$ on $V$. For each effect $M$, take $p=\ip w{Mw}$ and $v$ representing $x\mapsto\ip w{\G(x)Mw}$. Since $M$ commutes with $\G(x)$ and $-\|x\|I_H\le\G(x)\le\|x\|I_H$, the functional has norm at most $p$. The relations follow by summing effects and using scalarity.
+
+\step{Realization.}
+Take a commuting Bell pair $A,C,\Omega$ on the completed direction space. Let $D=I_H+C(r)$ and $D_b=p_b I_H+C(v_b)$ for an active setting. These are positive by the Clifford relations and $\sum_bD_b=D$. Use $w=D^{1/2}\Omega$, of norm one. Let $R$ be the inverse square root on the support of $D$, zero on its kernel. It is bounded since $D$ has at most two spectral values. The effects $R D_b R$ sum to the support projection. Add the complementary projection to one outcome. Every effect commutes with Alice and
+\[
+ D^{1/2}M_b D^{1/2}=D_b
+\]
+because $0\le D_b\le D$. Consequently the outcome has probability $p_b$ and signed Alice moment $\ip{A(x)\Omega}{D_b\Omega}=\ip x{v_b}$. This works simultaneously for all settings, including $\|r\|=1$. Use scalar effects for all spectators and restrict Alice to $E$.
+\entry{Paper proof. The Bell pair input is available as \src{SpinFullBell}{Limit.fullBell}. The positive-effect reconstruction and optimization theorem have not been formalized.}
+
+\page{Finite restrictions and a factor of two}
+\step{Attainment and local tests.}
+Give the unit ball of $V$ its weak topology. Take the product of these compact balls for all vectors, copies of $[0,1]$ for the probabilities and the one-point compactification of the discrete receiver set for $k$. The norm inequalities are closed by weak lower semicontinuity. All vector equalities are weakly closed, including the spectator condition since each individual receiver is clopen in the compactification. The point at infinity represents $*$. Formula (2) is continuous in each finite experiment as a function of the full parameter tuple. The supremum of its continuous distances attains its minimum by compactness and lower semicontinuity.
+
+For a finite list $T$ of contexts let $\err_T$ minimize the maximum distance on that list. The same argument and the finite intersection property give
+\[
+ \boxed{\err(P)=\sup_{T\text{ finite}}\err_T(P).}
+\]
+One can project vectors onto the finite span in $T$, fill unused settings by deterministic effects and treat an unused owner as $*$. Thus each test is genuinely finite. There is no bound here on the number of parties in a single context. For finite algebraic data, (2) with a TV tolerance is a finite system of real polynomial constraints after splitting into choices of $k$ and introducing absolute-value bounds. Joint optimization over spectator probabilities need not be convex.
+
+\step{A simpler comparison.}
+For feasible $P$, define $C(P)$ by keeping the actual marginal on Alice and $k$ and optimizing over $k$ and independent spectator probabilities $q_i(b_i\mid s_i)$. Each spectator uses the same probabilities in every context containing that setting. The resulting law is feasible by scalar replacement.
+
+\barbox{\textbf{Uniform comparison.} For any number of parties and settings,
+\[
+ \err(P)\le C(P)\le 2\err(P).
+\]
+There is no factor growing with the number of spectators.}
+In a fixed context write $X$ for the retained outcomes and $Y$ for the spectator tuple. Any candidate has the form $p\otimes q$, with $q$ a product on the spectators. Then
+\[
+ \begin{aligned}
+ \tv(P,P_X\otimes q)
+ &\le \tv(P,p\otimes q)+\tv(p\otimes q,P_X\otimes q)\\
+ &=\tv(P,p\otimes q)+\tv(p,P_X)
+ \le 2\tv(P,p\otimes q).
+ \end{aligned}
+\]
+The replacement is simultaneous in every context. Take the supremum and then the infimum. Optimizing $q$ is important here. Replacing all spectator probabilities by their observed marginals was only needed for the exact criterion.
+\entry{\src{JointTV}{Joint.freeze} proves the finite-context estimate for arbitrary finite alphabets. The compactness and optimization arguments are paper proofs.}
+
+\page{Why the factor two is optimal}
+It can be necessary to change Alice's marginal even when she has just one setting. In this example $E=\mathbb R$, $\G(1)$ has signs $+1,-1$, and $n\ge3$ receivers each have one binary setting. Encode all outcomes as bits. Put $\eta=2^{-n}$, and write $0^n,1^n$ for the constant strings.
+
+Start from the product law $P^0$ in which Alice always outputs zero and the receiver string $Y$ is uniform. Move the entire atom of mass $\eta$ at $(0,0^n)$ to $(1,1^n)$, leaving all other atoms unchanged. Call the resulting law $P$. A diagonal representation on the classical sample space realizes this law. Take Alice's sign observable diagonal, extend it linearly on $\mathbb R$, and use diagonal receiver projections. The vector consists of the square roots of the atom masses.
+
+\barbox{\textbf{Sharpness theorem.} Along these laws,
+\[
+ \lim_{n\to\infty}\frac{C(P)}{\err(P)}=2.
+\]
+Thus no smaller uniform comparison constant works for the restricted optimization that keeps the original Alice and active-receiver marginal.}
+
+The all-scalar candidate $P^0$ gives $\err(P)\le\eta$, hence $C(P)\le2\eta$. The full context dominates all its marginals. Let $Q$ minimize the restricted problem, which is compact here. Each spectator bit has probability $1/2+\eta$ of being one under $P$, so both its probabilities under $Q$ are in
+$[1/2-3\eta,1/2+3\eta]$.
+
+If there is a retained receiver $k$, the mass $Q(A=0,Y_k=0)$ is exactly $1/2-\eta$. With no retained receiver the Alice mass $Q(A=0)$ is $1-\eta$. In either case independence of the remaining coins gives
+\[
+ Q(A=0,Y=0^n)\ge (1/2-3\eta)^n .
+\]
+Also $Q(A=1)=\eta$ and at least $n-1$ independent spectator coins must all be one to produce $1^n$. Hence
+\[
+ Q(A=1,Y\ne1^n)\ge \eta\big[1-(1/2+3\eta)^{n-1}\big].
+\]
+These two disjoint events have zero $P$-mass. Testing their union yields
+\[
+ 2\ge\frac{C(P)}{\eta}\ge (1-6\eta)^n+1-(1/2+3\eta)^{n-1}
+ \longrightarrow 2 ,
+\]
+since $n\eta\to0$. The inequalities $C(P)/2\le\err(P)\le\eta$ finish the proof.
+\entry{Paper proof. The claim concerns the specific optimization on page 4. It gives no lower bound on the cost of an unrestricted computational algorithm.}
+
+\page{Exact errors hidden from small marginals}
+Fix $m\ge2$ and $N\ge1$. Arrange $mN$ binary receivers into $N$ rows of size $m$. Draw each row independently and uniformly from the even-parity strings. Use one setting per receiver, with Alice independent. This is a commuting strategy: take a finite direct sum of copies of Alice's strategy indexed by the array, with the square roots of the probabilities as amplitudes and deterministic diagonal replies. Any set of at most $m-1$ receivers has the independent fair law, even jointly with Alice. In fact this holds for every subset missing at least one entry of each row.
+
+\barbox{\textbf{Block theorem.} For the full law $P$,
+\[
+ \err(P)\ge 1-2^{-N(m-1)/m},\qquad
+ \err(P)=1-2^{-N(m-1)/m}\quad\text{if }m\mid N .
+\]}
+\step{Lower bound.}
+Regard each column as a string $x_i\in Y=(\mathbb Z/2)^N$. The support is $S=\{x:\sum_i x_i=0\}$. Deleting any column is a bijection onto $Y^{m-1}$. Thus the target has constant mass $a=2^{-N(m-1)}$ on $S$. Forget Alice. The receiver marginal of any compressed law is independent, hence has the form $Q(x)=\prod_i q_i(x_i)$ even after grouping into columns. Write $f_i(x)=\prod_{j\ne i}q_j(x_j)$. By the bijections, $\sum_{x\in S}f_i(x)=1$. Pointwise on $S$,
+\[
+ \min(a,Q(x))\le a^{1/m}Q(x)^{(m-1)/m}
+ =a^{1/m}\Big(\prod_i f_i(x)\Big)^{1/m}
+ \le \frac{a^{1/m}}m\sum_i f_i(x).
+\]
+Summing gives overlap at most $a^{1/m}$. Marginalization bounds the full error from below.
+
+\step{Attainment.}
+When $h=N(m-1)/m$ is integral, make all bits in $h$ rows independent and fair, fixing the other rows to zero. Keep Alice's independent law. This all-scalar candidate has mass $2^{-mh}=a$ on its support. Its first $h$ rows all pass parity with probability $2^{-h}$, which is exactly the overlap. Thus the lower bound is attained.
+
+For three receivers per row and six rows, every pair looks independent while the best full-law error is $15/16$. For any fixed marginal size choose a larger $m$ and let $N$ grow through multiples of $m$. This forces the worst optimal error to have supremum one, already with a single Alice axis and classical receiver data.
+\entry{\src{JointParity}{Joint.puncture}, \src{JointParity}{parity\_overlap} and \src{JointParity}{parity\_attains} treat the column law and equality construction for finite abelian groups. The grouping and operational interpretation are paper arguments.}
+
+\page{Balanced projections and infinite families}
+\step{A general equality family.}
+Let $T\subseteq Y^m$ be a set of words over a finite alphabet of size $b\ge2$. Suppose there are $l$ subsets of $d$ coordinates, $0<d<m$, such that projection onto each is bijective from $T$ onto $Y^d$. Suppose also that each coordinate occurs in exactly $c$ subsets. Counting gives $c/l=d/m$ and $|T|=b^d$. Uniformly and independently sample $N$ words. Use one receiver per symbol, one setting each and Alice independent.
+
+\barbox{For the full law, if $m$ divides $Nd$ then
+\[
+ \err(P)=1-b^{-Nd(1-d/m)}.
+\]
+The same expression is a lower bound for all $N$.}
+
+Indeed, on $T^N$ the target mass is $a=b^{-Nd}$. Write $Q$ for the product of the compressed column probabilities after ignoring Alice. For each projection $j$, let $f_j$ be the product restricted to its selected columns. Then $\sum_{T^N}f_j=1$ and $\prod_j f_j=Q^c$. Applying the arithmetic-geometric mean inequality to these $l$ factors gives
+\[
+ \sum_{T^N}\min(a,Q)\le
+ a^{1-c/l}\sum_{T^N}\Big(\prod_j f_j\Big)^{1/l}\le a^{1-d/m}.
+\]
+For $h=Nd/m$ integral use independent uniform symbols in $h$ rows, fixing every other row at any one word of $T$. The candidate has atom mass $b^{-mh}=a$ and overlap $(b^{d-m})^h$. This proves equality. The argument uses only independence across individual receivers for the candidate and a classical distribution for the input.
+
+\step{One infinite example.}
+For fixed $m$ take countably many independent even-parity rows from page 6. On the real $L^2$ space of their product probability measure use the constant vector $1$ and the coordinate indicator functions as multiplication projections. Tensor with any independent Alice strategy. Every compressed candidate has error at least $1-2^{-N(m-1)/m}$ on the first $N$ rows for every $N$. Hence $\err(P)=1$ for this single law in the finite-context metric. Every marginal on fewer than $m$ receivers still compresses exactly.
+
+\step{Scope of verification.}
+The Lean scripts below audit the binary operator criterion and the indicated finite probability inequalities. They do not certify the entire manuscript. The comparison constant is sharp by page 5. Priority has not been assessed.
+\entry{\src{JointCover}{Joint.cover\_bound} proves the general overlap inequality under the mass and multiplicity conditions. \href{\base/scripts/chsh/Joint.lean}{Audit script} \quad / \quad \href{\base/scripts/chsh/joint.txt}{Types and axiom dependencies}.}
+\label{last}
+\end{document}
