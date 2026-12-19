@@ -1,6 +1,6 @@
 # Sun–Zhu 的阈值问题复核与查重
 
-复核对象是 [df7f420 的 TopKVoting.lean](https://github.com/WSGMReallyAi/lean-small-problems/blob/df7f420094d18e6362ace22996463694d86fb7a0/LeanSmallProblems/TopKVoting.lean)。这次由同一会话重读、重新验证并补等价性证明，未做独立 AI 或人工复核。本笔记也收录对 6fdbcfc 的续查。[最小阈值及直接证明](top-k-golden.md)已取代[初次线性上下界](top-k-linear.md)。
+复核对象是 [df7f420 的 TopKVoting.lean](https://github.com/WSGMReallyAi/lean-small-problems/blob/df7f420094d18e6362ace22996463694d86fb7a0/LeanSmallProblems/TopKVoting.lean)。这次由同一会话重读、重新验证并补等价性证明，未做独立 AI 或人工复核。本笔记也收录对 6fdbcfc 的续查。[最小阈值及直接证明](top-k-golden.md)已取代[初次线性上下界](top-k-linear.md)。后续见[两问的文献重合与 JAIR 条件上界核查](top-k-priority.md)。
 
 ## 原题到底要求什么
 
@@ -36,7 +36,7 @@
 | --- | --- |
 | [Sun–Zhu v2](https://arxiv.org/pdf/2607.03564v2)，Theorem 2、Corollaries 4–5、Lemma 10、§6 | 一般下界和循环票已有。k=2 的精确阈值为 5（即从 n=6 起）。Lemma 10 的 n=5 最坏票型也用一个集中上榜的候选人和一个首选对手。新反例沿用这一思路，推广为任意 k 的有限整数构造，未声称发现原型。[作者代码](https://github.com/xyzqm/top2-voting)是 LP 与证书，不是一般 k 的 Lean 证明 |
 | [Kempe](https://arxiv.org/pdf/1911.08129) §5 | 已有按上榜率分层、对高频候选人建图的思路，并有同阶的上下界。本文的具体分界与逐人估计另证 |
-| [Anagnostides–Fotakis–Patsilinakos](https://arxiv.org/pdf/2107.02489) Theorem 4.5、Conjecture 4.6、Proposition 4.7 | 一般上界 6n/k+1（换成本题变量）。猜想的同一选民子集上的匹配若成立可给 4n/k−1。我们的匹配用全体选民的短名单标签，未证明这个匹配猜想 |
+| [Anagnostides–Fotakis–Patsilinakos](https://arxiv.org/pdf/2107.02489) Theorem 4.5、Conjecture 4.6、Proposition 4.7 | 一般上界 6n/k+1（换成本题变量）。猜想的同一选民子集上的匹配若成立可给 4n/k−1。四组票下界已排除该数值保证，匹配定义的适用范围见[续查](top-k-priority.md) |
 | [Kizilkaya–Kempe](https://arxiv.org/pdf/2206.07098) Algorithm 1、Theorem 1 | 否决过程和最后标签的匹配论证均有直接先例。新证明按上榜率筛选、给未列候选人并列末位，并额外证明何时可从部分选票得到所需距离比较。不能直接套用完整排序的失真 3 |
 | [k-ApprovalVeto](https://aamas.csc.liv.ac.uk/Proceedings/aamas2025/pdfs/p1127.pdf) | 同样用上榜票和否决，但其否决步骤需要知道剩余候选人中谁排最后，通常不能仅由前 k 名获知 |
 | [Borodin 等](https://www.ijcai.org/proceedings/2022/17)、[Ebadian 等](https://www.ijcai.org/proceedings/2024/0309.pdf) | 前者研究效用福利，后者研究可选的成对比较查询。输入或目标不同 |
