@@ -2,6 +2,8 @@
 
 [Lean 源码](../LeanSmallProblems/CHSHMany.lean) · [双接收者问题](chsh.md)
 
+后续见[深入查重与一般路径定理先例](chsh-literature.md)及[量子投影](chsh-quantum.md)。
+
 ## 结论
 
 固定一位 Alice，接收者以任意类型 I 编号，允许不可数。Alice 输入 x，接收者各自输入 yᵢ，均为比特。输出为 ±1，Alice 的输出为 A，接收者为 Bᵢ。Sᵢ 是 Alice 和 i 的 CHSH 分数，四个系数为 +++−。每个输入组合指定一张联合概率分布。
