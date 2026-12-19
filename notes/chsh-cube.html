@@ -16,7 +16,7 @@ h2{font-size:18px;margin:0 0 15px}input{accent-color:var(--a);width:100%;margin:
 </style><main>
 <header><small>量子信息　／　共享随机性　·　离线公式计算器</small><h1>多一位候选接收者，能提高多少可见度？</h1>
 <p>每位接收者有两个测量方向，Alice 可以测整个赤道。种子在看到输入前选定一位活动接收者。角度指两条无向测量轴的夹角，等于论文中的 2α。</p></header>
-<aside><button data-set="12,12,1,1,2,1000">小角度双人</button><button data-set="15,52,1,1,2,900">不等夹角</button><button data-set="2,3,4,5,4,1000">多位候选人</button><button data-set="90,45,1,2,2,1000">正交端点</button></aside>
+<aside><button data-set="6,0.2,2,1,2,1000">名单外角宽小</button><button data-set="6,1,2,1,2,1000">名单外角宽大</button><button data-set="12,12,1,1,2,1000">小角度双人</button><button data-set="15,52,1,1,2,900">不等夹角</button><button data-set="2,3,4,5,4,1000">多位候选人</button><button data-set="90,45,1,2,2,1000">正交端点</button></aside>
 <section><article><h2>设置两组接收者</h2>
 <div id="inputs"></div><small>组内每人有相同的夹角，仍可独立选择测量输入。把两组人数都设成 1 可查看精确 TV 误差。</small>
 </article><article aria-live="polite">
@@ -26,7 +26,7 @@ h2{font-size:18px;margin:0 0 15px}input{accent-color:var(--a);width:100%;margin:
 <h2 id="heading"></h2><div id="detail"></div>
 <small id="explain"></small>
 </article></section>
-<footer>阈值越高，越能保留 GHZ 关联。TV 表示最坏输入下完整联合分布的总变差距离，越小越好。公式见研究稿第 4、7、9–11 页。数值用双精度浮点计算，显示值有舍入。所有计算均在本地完成。</footer>
+<footer>阈值越高，越能保留 GHZ 关联。TV 表示最坏输入下完整联合分布的总变差距离，越小越好。公式见研究稿第 4、7、9–14 页。数值用双精度浮点计算，显示值有舍入。所有计算均在本地完成。</footer>
 </main>
 <script>
 'use strict';
@@ -69,18 +69,32 @@ function update(){
    $('detail').innerHTML=row('总半角宽 A',fmt(A))+row('剩余半角宽 R',fmt(R));
    $('explain').textContent='上方可见度阈值仍然精确。下方的稳定性界只针对纯态，请把目标可见度调到 1 查看。';
   }else{
-   const exactP=a===b?Math.floor(N*N/4)*a*a:null;
-   const lo=exactP??(A*R/4),hi=exactP??Math.min(A*R,A*A/4);
+   const split=(g,h)=>{
+    const L=g*a+h*b,S=(g-1)*a+h*b;
+    const exact=!h||!b?Math.floor(g*g/4)*a*a:a===b?Math.floor((g+h)**2/4)*a*a:a>=S?a*S:g%2===0&&h===1?(L*L-b*b)/4:g%2===0&&h%2===0?L*L/4:null;
+    return [exact??(L*S/4),exact??Math.min(L*S,L*L/4),exact];
+   };
+   const [lo,hi,exactP]=split(m,n);
+
    const small=A<Math.PI/6;
    const [fl,fh,sl,sh]=small?[(Math.cos(R)+Math.sin(R)-1)/(2*Math.SQRT2),R/(2*Math.SQRT2)+R*R/4,(1-A)*lo,hi]:[Math.min(1,R)/24,Math.min(.5,R),Math.min(1,A*R)/144,Math.min(.5,4*hi)];
    const interval=(l,h)=>'['+fmt(Math.max(0,l))+', '+fmt(h)+']';
-   $('detail').innerHTML=row('总半角宽 A',fmt(A))+row('最佳固定 TV',interval(fl,fh))+row('全员切换 TV',interval(sl,Math.min(sh,fh)));
-   $('explain').textContent=(small?'使用小角度界。':'使用全尺度界。')+(exactP===null?'两组角度不等时，用 AR/4 ≤ P ≤ min(AR, A²/4) 代替精确分组优化。':'角度相同时，最大分组乘积可直接算出。')+' 区间端点按近似值显示。';
+   const g=Math.min(k,m),h=k-g,C=(m-g)*a+(n-h)*b;
+   const [dl,dh,dp]=split(g,h);
+   const H=B=>C<=B?Math.hypot(B,C):(B+C)/Math.SQRT2;
+   const lower=Math.max(sl,C>=1?1/24:C/24,small?(1-A)*H(2*dl)/2:0);
+   const upper=Math.min(fh,C+4*dh,small?(1+A)*H(2*dh)/2:.5);
+   const list=k===1?interval(fl,fh):k===N?interval(sl,Math.min(sh,fh)):interval(lower,upper);
+   $('detail').innerHTML=row('总半角宽 A',fmt(A))+row('最佳固定 TV',interval(fl,fh))+row('全员切换 TV',interval(sl,Math.min(sh,fh)))+row('前 '+k+' 人名单 TV',list)+row('名单外半角宽 C',fmt(C));
+   if(small){
+    $('detail').innerHTML+=row('名单内 B',dp===null?interval(2*dl,2*dh):fmt(2*dp))+row('名单 TV 首项',dp===null?interval(H(2*dl)/2,H(2*dh)/2):fmt(H(2*dp)/2));
+   }
+   $('explain').textContent=(small?(C<=2*dl?'C ≤ B，首项为两者平方和开根号后除以 2。':C>2*dh?'C > B，首项为两者之和除以 2√2。':'B 的估计区间跨过了切换点 C。')+' 首项的相对偏差以首项为基准，至多 '+(100*A).toFixed(2)+'%。':'使用全尺度界。')+' 名单按角宽从大到小选取。'+(exactP===null||dp===null?'分组乘积不确定时，用总宽与剩余宽乘积的四分之一作下界。':'')+' 区间端点为近似值。';
   }
  }
 }
 function preset(s){let l=s.split(',').map(Number);$('k').max=l[2]+l[3];inputs.forEach(([i],j)=>$(i).value=l[j]);update()}
 document.querySelectorAll('button').forEach(b=>b.onclick=()=>preset(b.dataset.set));
 $('inputs').oninput=update;
-preset('12,12,1,1,2,1000');
+preset('6,0.2,2,1,2,1000');
 </script>

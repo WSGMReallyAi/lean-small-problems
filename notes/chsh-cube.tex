@@ -3,14 +3,14 @@
 \usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
 \usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
 \usepackage[scaled=.91]{helvet}
-\usepackage{titlesec}
+\usepackage{titlesec,tikz}
 \definecolor{ink}{HTML}{162F46}
 \definecolor{teal}{HTML}{006E69}
 \definecolor{mist}{HTML}{EBF5F2}
 \definecolor{muted}{HTML}{506779}
 \usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Switching the active receiver in a shared-randomness model},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
 \input{glyphtounicode}\pdfgentounicode=1
-\newcommand{\rev}{98ff3cd9e32ec6636851b3fc55cc569acd5f9a63}
+\newcommand{\rev}{24943a6658d78087171e9f5d0f7a2fa1bb9fd038}
 \newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
 \newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
@@ -81,7 +81,7 @@ The best fixed choice has error of order $\min(1,R)$ and switching has error of 
  E_{\fix}=\frac{R}{2\sqrt2}+O(R^2).
 \]}
 The estimates are uniform even when the number of receivers grows or the diameters have very different scales. Along positive-error sequences the ratio $E_{\fix}/E_{\sw}$ tends to infinity exactly when $A\to0$.
-\entry{Scope on page 11. This note distinguishes theorems checked on vector tables from the operational arguments on paper. No priority claim is made.}
+\entry{Restricted pools on pages 11--14. Prior results on pages 15--16. Verification on page 17. No priority claim is made.}
 
 \page{The operational distance}
 Let $m\ge1$ be finite. Each of the $m$ receivers has a nonempty set of angles $\Theta_i$, possibly infinite, and a binary output $b_i$. Alice chooses $|x|=1$ and outputs $a=\pm1$. For $Z$ valued in the closed complex disk $\U$, define
@@ -107,7 +107,7 @@ With $E$ the minimum over simulations of the supremum over all settings of TV, w
 Indeed, refine all spectator coins into the seed. In a branch the expectation of the Alice--active product is a real linear functional of $x$ of norm at most one. Thus its vector is in $\U$. The full product expectation changes by at most twice TV. Maximizing over $x$ yields the lower bound.
 
 Conversely the maximally entangled qubit pair with transposed planar observables on the active side realizes every $u$ simultaneously, using the effects $(I\pm B)/2$ for a contraction $B$. Give each receiver an independent fair random sign and Alice their product, and multiply outputs by those signs. This preserves full parity and makes all proper marginals uniform. Alice's flip is absorbed in the representation. Summing absolute differences gives equality in (1).
-\entry{For infinite menus use probability measures on the compact product of all sign and disk choices, with a finite disjoint union over $k$. Evaluation is continuous. Finite intersection compactness yields the minimum and allows passage from finite restrictions. See also \refpaper, pp.~4 and 6.}
+\entry{\src{SharedParity}{Parity.physical\_fits\_iff} covers finite mixtures. For infinite menus use probability measures on the compact product of all sign and disk choices, with a finite disjoint union over $k$. Evaluation is continuous. Finite intersection compactness yields the minimum and allows passage from finite restrictions. See also \refpaper, pp.~4 and 6.}
 
 \page{The geometry of binary settings}
 Reducing each angle modulo $\pi$ amounts to flipping a local output. A simultaneous phase rotation of the table preserves every comparison class. Swapping local inputs is also harmless. With two settings we may therefore take
@@ -178,7 +178,7 @@ If only axes in a nonempty set $D$ may become active, the graph splits into disj
           \left(1+\prod_{i\in D}\frac{1-s_i}{1+s_i}\right).
 \]
 With a budget of $k$ candidate receivers, taking the $k$ largest $s_i$ is optimal.
-\entry{\src{SharedCube}{Cube.angle\_iff} checks the trigonometric criterion. The Lean upper bound uses the equivalent pair of probes obtained by evaluating the multilinear extension at $(\pm\ii,\dots,\pm\ii)$. The sum of the two squared moduli is at most two on every atom.}
+\entry{\src{SharedCube}{Cube.angle\_iff} checks the criterion. \src{SharedBridge}{Bridge.ghz\_sphere\_iff} proves the full-law equivalence for binary settings and unrestricted switching. The Lean upper bound uses the equivalent pair of probes obtained by evaluating the multilinear extension at $(\pm\ii,\dots,\pm\ii)$. The sum of the two squared moduli is at most two on every atom.}
 
 \page{Exact error on the cube}
 \step{Theorem 2.}
@@ -208,7 +208,7 @@ For GHZ, $C_j=t\binom mj\cos^{m-j}\alpha\sin^j\alpha$. The number of variables a
 \page{A test for arbitrary symmetric tables}
 No product assumption is needed for this membership test. Use a conjugate-symmetric table with dephased coefficients $c_v$ as on page 5. The graph may be the full cube or just the edges in a nonempty set of allowed directions. Put $w_v=|c_v|$ and $y_v=1$ on even vertices, $0$ on odd vertices.
 
-\step{Theorem 2a.}
+\step{Proposition 2a (application of isotonic regression).}
 Compute any weighted isotonic regression
 \[
  \min_{0\le h_v\le1}\sum_v w_v(h_v-y_v)^2,\qquad
@@ -231,7 +231,7 @@ On an interior level take any collection $D$ of its even vertices and all their 
 \]
 By the weighted Hall criterion (or max-flow min-cut), the two normalized weight laws admit a coupling on level edges. As on page 4 assign the two totals at the endpoints with their prescribed signs. The cost is the Euclidean norm of the totals. A level at 0 or 1 needs only singleton contributions, realized on any incident edge. Summing proves the formula, even with zero weights.
 
-\entry{The edge cost is the latent graph Lasso norm of \href{https://arxiv.org/abs/1110.0413}{Obozinski, Jacob and Vert}, \S9. Their Lemma 18 gives the four-cycle formula used implicitly on page 7. The weighted neighborhood condition also occurs in the bipartite entropy decomposition of \href{https://doi.org/10.1137/0401008}{K\"orner and Marton}, cf.\ \href{https://arxiv.org/abs/1311.6561}{Theorem 2.7}. Here the level cost is Euclidean. The proof works on any finite bipartite graph without isolated vertices.}
+\entry{The edge cost is the latent graph Lasso norm of \href{https://arxiv.org/abs/1110.0413}{Obozinski, Jacob and Vert}, \S9. Their Lemma 18 gives the four-cycle formula used implicitly on page 7. The weighted neighborhood condition also occurs in the bipartite entropy decomposition of \href{https://doi.org/10.1137/0401008}{K\"orner and Marton}, cf.\ \href{https://arxiv.org/abs/1311.6561}{Theorem 2.7}. See page 16 for two derivations from existing optimization results.}
 
 \page{Two unequal menus}
 Take half-angles $a,b\in[0,\pi/4]$. Write
@@ -342,7 +342,7 @@ Set $c=\pi/12$. From any group of total width $w$ select a subcollection of widt
 For a fair independent partition the mean product is $(A^2-\sum_i\alpha_i^2)/4\ge AR/4$, so $P\ge AR/4$. If $A\le\pi/4$, the synchronized lower bound on page 9 applies to pairs alone and gives $(1-\pi/4)AR/4$. Otherwise, if a widest site has width at least $c$, take it and select from the rest. If all are smaller, accumulate to $c$, leaving at least $c$, and select again. The two groups have widths $a,b\le\pi/4$ satisfying $ab\ge c^2\min(1,R)$. Page 7 yields $E_{\sw}\ge\sin(2a)\sin(2b)/8\ge 2ab/\pi^2$. Finally $\min(1,AR)\le2\min(1,R)$ since $A\le R+\pi/4$.
 \entry{All constants are absolute. The two-sided estimates imply exact simulation at unit visibility precisely when at most one menu is nonconstant modulo $\pi$.}
 
-\page{Consequences and verification}
+\page{Consequences and restricted pools}
 \step{When is switching much better?}
 For $R>0$ the bounds imply
 \[
@@ -357,14 +357,190 @@ Repeatedly select disjoint groups as on page 10 while the remaining width is at 
 \]
 Both distances tend to $1/2$ as $A\to\infty$. Here $m$ may grow, but each tested GHZ experiment has finitely many receivers.
 
-\step{Verification record.}
-The \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{Lean source at \texttt{98ff3cd}} uses the first $m$ bits of an infinite stream as the input type. \texttt{Cube.K} is the convex hull of recursively generated masks and a single disk-valued site. Its level zero allows a constant disk value. \texttt{Cube.angle\_iff} tests membership of a scaled product table. \texttt{Plane.unequal\_distance} minimizes the maximum of four Euclidean distances. \texttt{Width.balanced} uses probabilities $p_i$ and a signed-variance bound $4B$ with $B=P/A^2$. The \href{\base/scripts/chsh/cube.txt}{declarations and axiom audit} cover 11 results. Reproduce with
-\begin{quote}\small\ttfamily
-lake build\\
-lake env lean scripts/chsh/Cube.lean\\
-lake env leanchecker -v LeanSmallProblems.CHSHShared\{Cube,Asym,Width\}
-\end{quote}
-The operational reduction, symmetry program, isotonic formula, three-setting comparison, global stability conclusions and links to prior work are mathematical arguments in this note. General multi-setting closed distance formulas remain open here.
+\step{Restricted pools at every scale.}
+Let $D$ be a nonempty set of eligible receivers. Set $C=\sum_{i\notin D}\alpha_i$, the total half-width of the permanent spectators. Let $E_D$ be the best TV error when only receivers in $D$ may be chosen. At visibility one,
+\[
+       \frac{\min(1,C+AR)}{168}\le E_D\le\min(1/2,C+4AR).
+\]
+Indeed $E_D\ge E_{\sw}$, and synchronizing permanent spectators as on page 10 also gives $E_D\ge\min(1,C)/24$. Add the bounds after multiplying by 144 and 24 respectively. For the upper bound ignore the outside rotations after centering at menu points, at cost at most $C$. Apply the switched upper bound within $D$, where neither total nor residual width can increase.
+\entry{For the sharper local result on the next pages use the same projective half-widths as on page 9. The candidate list is chosen once, while the seed chooses a member of that list separately on each run.}
+
+\page{A transition for restricted switching}
+Take $A<\pi/6$ and $t=1$. Write $a=A-C$ for the width inside $D$. Let $P_D$ be the maximum product of the two group widths in a partition of $D$, allowing empty groups. Put $B=2P_D$ and
+\[
+ H(B,C)=\min_{v\ge0}\sqrt{(B+v)^2+(C-v)_+^2}
+  =\begin{cases}
+     \sqrt{B^2+C^2} & C\le B,\\
+     (B+C)/\sqrt2 & C>B .
+   \end{cases}
+\]
+The minimizing mass is $v_*=(C-B)_+/2$, by completing the square on $[0,C]$. For larger $v$ the objective increases.
+
+\barbox{\textbf{Theorem 6.} For every nonempty candidate list, uniformly in the number and size of the setting menus,
+\[
+               (1-A)H(B,C)\ \le\ 2E_D\ \le\ (1+A)H(B,C).
+\]
+The relative estimates include zero widths by direct substitution.}
+
+\step{What the transition means.}
+At $C=0$ the leading TV error is $P_D$. For one eligible site $B=0$ and the leading error is $C/(2\sqrt2)$. A permanent spectator of width comparable to $P_D$ changes the leading coefficient. In that regime it is essential to distinguish the two branches of $H$.
+
+\step{Choosing a list of size at most $k$.}
+For $1\le k\le m$ let $C_k$ be the sum of widths after removing the $k$ largest. Put $B_0=2P$ for the entire population. Then the best error $E_k^*$ obeys
+\[
+ \frac{1-A}{1+2\sqrt2 A}\,H(B_0,C_k)
+     \ \le\ 2E_k^*\ \le\ (1+A)H(B_0,C_k).
+\]
+Indeed $0\le B_0-B\le 2AC$. Restrict a maximizing cut to $D$ and charge each lost cross term to an outside vertex. The function $H$ is nondecreasing in both arguments, is 1-Lipschitz in the first, and satisfies $H(B,C)\ge C/\sqrt2$. Thus $H(B_0,C_k)\le(1+2\sqrt2 A)H(B,C)$ for each admissible $D$. The upper bound uses the $k$ largest widths.
+
+As $A\to0$ with $P>0$, $E_k^*/E_{\sw}\to1$ exactly when $C_k=o(P)$, by homogeneity and strict increase in $C$. Page 4 gives exact selection for binary visibility.
+\entry{\src{SharedBudget}{Budget.optimum} and \src{SharedBudget}{Budget.formula} give the optimizer and closed form. Theorem 6 and the selection argument use these scalar facts plus the constructions on pages 13--14.}
+
+\page{Proof of the lower bound}
+Synchronize the permanent spectators at their two extreme angles. After centering, their total phase is $\pm C$. For any fixed eligible profile $s$ of phase $\theta$, the target is $e^{\ii\theta}(\cos C\pm\ii\sin C)$. As before, endpoints in the closure suffice by continuity of the estimates. With no outside sites simply repeat the same input twice.
+
+\step{Two classes of seeds.}
+On these two inputs the product of the permanent spectator signs is either equal or opposite. This classification is independent of $s$. Absorb the first sign into the active vector. If the opposite class has probability $v$, any approximation has the form $U_s\pm V_s$ where $U$ is an eligible switched table of mass $1-v$ and $|V_s|\le v$. For vector error $d$ set
+\[
+ x=\sup_s|\cos C\,e^{\ii\theta}-U_s|,\qquad y=(\sin C-v)_+ .
+\]
+The parallelogram identity applied at each $s$ gives $x^2+y^2\le d^2$. In particular $y\ge C-v-C^3/6$.
+
+\step{The loss of effective mass.}
+Divide $D$ into two groups with widths $p,q$ such that $p+q=a$ and $2pq=B$. Synchronize each group to obtain the probe from page 7. Write $r=\cos(p-q)$, $s_0=\sin(p+q)$ and $z$ for its unit-visibility vector gap. Then $(R,Q)=(r-z,s_0-z)$ is a nonnegative unit vector. Put $M=R+Q$, so $1\le M\le 1+a$. By page 9, $z\ge(1-a)B$.
+
+The probe of $U$ has norm at most $1-v$ and each coordinate differs from $(r,s_0)\cos C$ by at most $x$. Taking its scalar product with $(R,Q)$ gives
+\[
+ Mx\ge(1+Mz)\cos C-(1-v)
+ \ \ge\ Mz+v-MC^2/2,
+\]
+since $1+Mz=Rr+Qs_0\le M$. Hence $x\ge(1-a)(B+v)-C^2/2$. For $B=0$ the same inequality follows from $|U_s|\le1-v$.
+
+\step{Combining the two components.}
+With $v'=\min(v,C)$ the nonnegative vector $(x+C^2/2,y+C^3/6)$ dominates $(1-a)(B+v',C-v')$ coordinatewise. Therefore
+\[
+ d\ge (1-a)H(B,C)-C^2/2-C^3/6\ge(1-A)H(B,C),
+\]
+using $C\le1$ and $H(B,C)\ge 2C/3$. Now apply (1).
+\entry{\src{SharedBudget}{Budget.probe\_lower} proves the estimate from the scaled probe disk, coordinate bounds, the sine bound on the other component and the parallelogram constraint. Grouping the strategies is a paper argument.}
+
+\page{Proof of the upper bound}
+Write $\theta=\sum_{i\in D}\theta_i$ and $\zeta=\sum_{i\notin D}\theta_i$ in centered coordinates, so $|\theta|\le a$ and $|\zeta|\le C$. The target is $e^{\ii(\theta+\zeta)}$. Set $v=v_*$, which is at most $C/2<1$.
+
+\step{A strategy inside the list.}
+As on page 9 use the eligible width-proportional rule, with total width $a$. The resulting table $Z=\av e^{\ii Y}$ has $\av Y=\theta$, $|Y|\le a$, and $\operatorname{Var}(Y)\le4P_D=2B$. For $a=0$ take $Z=1$. In a frame rotated by $-\theta$, write $e^{-\ii\theta}Z=1-h+\ii j$. Then
+\[
+ 0\le h\le \tfrac12\av(Y-\theta)^2\le B,\qquad
+ |j|\le\tfrac16\av |Y-\theta|^3\le 2aB/3 .
+\]
+The imaginary estimate uses the centered first moment and $|\sin u-u|\le |u|^3/6$.
+
+\step{Using the permanent spectators.}
+With probability $1-v$ use $Z$. With probability $v$ use a constant active vector $\ii$ at any eligible site. In this second branch select an outside site with probability $\alpha_i/C$. Its local sign has mean $\theta_i/\alpha_i$ and every other spectator gives $+1$. The site and the random sign rule can be sampled before the settings. The resulting table is
+\[
+                    (1-v)Z+\ii v\,\zeta/C .
+\]
+Omit the second branch for $C=0$. Zero widths never need division.
+
+\step{Error estimate.}
+In the rotated frame replace $e^{\ii\zeta}$ by $1+\ii\zeta$ at cost $\le C^2/2$, and replace $e^{-\ii\theta}\ii v\zeta/C$ by $\ii v\zeta/C$ at cost $\le av$. Discarding the imaginary residual of $Z$ costs at most $2aB/3$. The remaining real error is $v+(1-v)h\le v+B$, and the absolute imaginary error is bounded by $C-v$. Thus the total vector error is at most
+\[
+ H(B,C)+C^2/2+av+2aB/3\le(1+A)H(B,C)
+\]
+since $B+v\le H(B,C)$ and $C/2\le H(B,C)$. The shared parity flips on page 2 turn the vector estimate into the claimed full-law bound.
+
+\step{Three receivers.}
+Let the half-widths be $\varepsilon,\varepsilon,2c\varepsilon^2$, with only the first two eligible. As $\varepsilon\downarrow0$ for fixed $c\ge0$, $E_D/\varepsilon^2\to H(1,c)$. Here is the geometry of the optimizer in units of $B=2\varepsilon^2$.
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=1cm,font=\footnotesize]
+\draw[->,muted](0,0)--(3.35,0) node[right] {$1+v/B$};
+\draw[->,muted](0,0)--(0,2.45) node[above] {$c-v/B$};
+\draw[dashed,muted](0,0)--(1.5,1.5);
+\draw[very thick,ink](1,2)--(3,0);
+\draw[very thick,teal](0,0)--(1.5,1.5);
+\fill[teal](1.5,1.5)circle(2pt) node[above right] {optimum};
+\fill[ink](1,2)circle(1.6pt) node[above] {$(1,2)$};
+\draw[very thick,ink](1,.5)--(1.5,0);
+\draw[very thick,teal](0,0)--(1,.5);
+\fill[teal](1,.5)circle(2pt) node[above right] {$(1,1/2)$};
+\node[anchor=west,text width=8.6cm,align=left] at (5,1.15) {Each dark segment allows $0\le v\le C$. Its nearest point to the origin gives the leading error.\\[5pt]
+For $c=1/2$, the best point stays at the initial endpoint and the limit is $\sqrt5/2$.\\[5pt]
+For $c=2$, the closest point is $(3/2,3/2)$ and the limit is $3/\sqrt2$. The second branch now receives positive mass.};
+\end{tikzpicture}
+\end{center}
+\entry{\src{SharedBudget}{Budget.upper} checks the final scalar comparison. The choice of the two branches, the rotation estimate and the cancellation of the first moment are explained here independently of Lean.}
+
+
+\page{What is already known in quantum information?}
+\step{The scalar value.}
+Equation (12) of \WW\ gives the full set of scalar inequalities used on page 8. It already implies the numerical upper bound for $t_{\sw}$. Another occurrence of the same polynomial follows from \href{https://arxiv.org/abs/1702.06845v3}{Kaniewski, \emph{Self-testing of binary observables based on commutation}}, eq.~(6) and Prop.~B.1. For the normalized MABK operator the bound on its square involves
+\[
+ \sum_{|S|\ {\rm even}}\ \bigotimes_{i\in S}
+       \frac{|[A_{i0},A_{i1}]|}{2},
+\]
+with identity operators elsewhere. For a planar Pauli pair at separation $2\alpha_i$ the local factor equals $s_i I$. Thus the bound is $t_{\sw}^{-2}I$ by the even part of the product expansion. The operator bound concerns an $m$-party Bell operator. Our simulation requires a single lottery over edges that recovers a vector for every input of the receivers, simultaneously for all of Alice's directions.
+
+\step{What a conditional test certifies.}
+\href{https://arxiv.org/abs/1603.05247v2}{Taddei, Nery and Aolita} optimize a trusted qubit measurement for Bell violations given a multipartite assemblage. In the present problem the entire circle of Alice measurements is prescribed. Page 8 asks whether local descriptions of the receivers for each separate conditioning can be chosen consistently. The elementary three-setting example separates the quantifiers. The equispaced sign strategy itself is discussed in the \href{https://github.com/WSGMReallyAi/lean-small-problems/blob/c1dfa74/notes/chsh-shared-prior.pdf}{earlier review}.
+
+\step{Which branches count?}
+For comparison, the biseparable assemblage decomposition in \href{https://arxiv.org/abs/1604.00501v2}{Cavalcanti and Skrzypczyk}, eq.~(60), also admits a sector with entanglement between the two untrusted parties. That sector is excluded here. The measurement decomposition of \href{https://arxiv.org/abs/2603.25345v1}{Porto et al.}, eq.~(10), is a statement about measurements across states. We ask for agreement with a particular behavior. The active choice may vary with the seed.
+
+\step{Approximation.}
+\href{https://arxiv.org/abs/2611.31941v2}{Chen et al., \emph{Hybrid correlation generation with finite shared randomness}}, study a prescribed two-qubit resource and a limit on classical labels. In our estimates the seed size is unrestricted. The constrained resource is the set of possible quantum partners. The error uses the worst input and TV on the complete output alphabet.
+\entry{These comparisons identify earlier bounds and different models. A search for equivalent formulations cannot establish priority. The graph calculation on page 6 has particularly close antecedents, detailed next.}
+
+\page{Two routes through existing optimization results}
+\step{The graph norm.}
+After the Walsh reduction, the mass on page 6 is exactly the latent graph Lasso norm of \href{https://arxiv.org/abs/1110.0413}{Obozinski, Jacob and Vert}, \S9, with unit edge weights. See also their Lemma 18 for the four-cycle. For any signed allocation, at each vertex align all contributions with its coefficient and shrink by the ratio of the absolute coefficient to the sum of the absolute contributions. A zero coefficient can be removed. This gives a nonnegative splitting of the weights without raising any edge cost.
+
+\step{Route 1. Isotonic regression.}
+By polarity, maximize $\sum_v w_v r_v$ for $r_v\ge0$, $r_e^2+r_o^2\le1$ on every edge. With no isolated vertices $r_v\le1$. Write
+\[
+ F(p)=\frac{p}{\sqrt{p^2+(1-p)^2}},\qquad
+ r_e=F(h_e),\quad r_o=F(1-h_o).
+\]
+Then $h\in[0,1]^V$ and the constraints become $h_e\le h_o$. The objective is the weighted spherical reward for binary labels $y$. Its negative has derivative
+\[
+ \frac{d}{dp}\left[-y F(p)-(1-y)F(1-p)\right]
+   =\frac{p-y}{[p^2+(1-p)^2]^{3/2}} .
+\]
+This loss is consistent for the mean. Isotonic least squares on a partial order simultaneously minimizes such losses by \href{https://doi.org/10.1007/s10463-021-00808-0}{Jordan, M\"uhlemann and Ziegel}, \S4, condition (6), Proposition 2 and Lemma 3. One can restrict to the positive weights with inherited order, then extend monotonically by taking the largest fitted predecessor value, default zero. Each positive level has fitted value $E_\lambda/(E_\lambda+O_\lambda)$, giving the formula on page 6.
+
+\step{Route 2. Closest refinements.}
+When the two sides have positive total weights $E,O$, normalize each separately. A splitting is a pair of probability laws $p,q$ on edges with the prescribed endpoint sums. The cost less its lower bound is
+\[
+ \sum_f\sqrt{(E p_f)^2+(O q_f)^2}-\sqrt{E^2+O^2}.
+\]
+It decreases under a common stochastic map by the triangle inequality. Thus \href{https://doi.org/10.4230/LIPIcs.ITCS.2025.35}{Chan and Xue, ITCS 2025}, Theorems 2 and 37, give an optimizer for positive weights. Pass to zero weights by continuity, since the graph norm is bounded by $\ell_1$. If either side vanishes the cost is the total mass.
+\entry{See also \href{https://arxiv.org/abs/2604.10274v2}{Chan, Theorem 1.1}, for finite measures. Page 6 provides a direct proof for convenience. We treat its optimization formula as an application of prior theory.}
+
+\page{What was checked in Lean?}
+\step{Operational statement.}
+The \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{source at \texttt{24943a6}} uses the namespace \texttt{CHSH.Quantum.Shared}. In \src{SharedParity}{Parity.Physical} a single convex hull on \emph{entire probability tables} gives finite mixtures. Each branch chooses $k\in D$, a deterministic response table for the spectators, local output flips, a real inner product space in \texttt{Type 0}, a linear Clifford family, a unit vector and commuting-with-Alice positive binary effects summing to identity. The probabilities are Born expressions. The comparison law need not have uniform marginals.
+
+For any finite receiver type, a common nonempty setting type, finite-dimensional real direction space and $\delta\ge0$, \src{SharedParity}{Parity.physical\_fits\_iff} proves
+\[
+ \exists P\in{\rm Physical}(D)\ \forall s,\|x\|=1:\quad
+  \tv(P_Z,P)\le\delta
+ \quad\Longleftrightarrow\quad
+ \exists W\in K_D\ \forall s:\ \|Z_s-W_s\|\le2\delta .
+\]
+Here $K_D$ uses finite mixtures as well. The setting type may be infinite. Different menus can be indexed by a common type via surjections. \src{SharedParity}{Parity.target\_law} assumes unit-ball vectors. \src{SharedParity}{Parity.physical\_law} validates every comparison distribution.
+
+\step{Binary bridge.}
+\src{SharedBridge}{Bridge.binary\_iff} identifies finite profiles with the first $m$ bits in \src{SharedCube}{Cube.K}. For a nonempty list of half-angles in $[0,\pi/4]$, \src{SharedBridge}{Bridge.ghz\_sphere\_iff} proves existence of one physical simulation agreeing at every unit Alice input exactly when the page 1 inequality holds. \src{SharedBridge}{Bridge.ghz\_law} verifies normalization and positivity for $0\le t\le1$.
+
+\step{Scope and reproduction.}
+The tensor GHZ preparation, passage to general seed measures, restricted-list visibility formula, graph reductions and assembly of the stability results are paper arguments. The \href{\base/scripts/chsh/cube.txt}{11 vector results}, \href{\base/scripts/chsh/parity.txt}{13 parity and bridge results} and \href{\base/scripts/chsh/budget.txt}{6 restricted-pool results} have type and axiom logs. Run from the repository root in Bash.
+{\small\begin{verbatim}
+lake build
+for n in Cube Parity Budget; do
+  lake env lean scripts/chsh/$n.lean | diff -u scripts/chsh/${n,,}.txt -
+done
+lake env leanchecker -v \
+  LeanSmallProblems.CHSHShared{Cube,Asym,Width,Parity,Bridge,Budget}
+\end{verbatim}}
 \label{last}
-\entry{Background and earlier derivations are collected in \refpaper\ and its \href{https://github.com/WSGMReallyAi/lean-small-problems/blob/c1dfa74/notes/chsh-shared-prior.pdf}{literature review}. That review predates the present results.}
+\entry{The audited statements use only standard Lean axioms. This does not certify correspondence to the intended physical model, the prose arguments, or novelty. See also \refpaper\ for the full-law framework.}
 \end{document}
