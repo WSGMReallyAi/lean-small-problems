@@ -1,5 +1,7 @@
 # 固定间隔下 aⁿbⁿ 的渐近阶
 
+[英文研究说明](gill-two-runs.pdf) · [LaTeX 源文件](gill-two-runs.tex) · [代码提交](https://github.com/WSGMReallyAi/lean-small-problems/tree/7afdecec3ad76c45228edaabe7fe22565d0d4f98)
+
 沿用 [Gill](gill.md) 的概率自动机和严格间隔定义。固定不同字母 a,b 和 0 < δ < 1。令 K(n) = A_{P,δ}(aⁿbⁿ)。得到
 
     K(n) = Θδ((log n)² / log log n)，n → ∞。

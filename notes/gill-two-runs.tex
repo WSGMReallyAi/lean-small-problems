@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\definecolor{sea}{HTML}{00645F}
+\definecolor{ink}{HTML}{16334B}
+\usepackage[colorlinks,allcolors=sea,pdftitle={Fixed-gap probabilistic automatic complexity of two equal runs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Probabilistic automatic complexity}}
+\fancyhead[R]{\small\color{sea}Research note \enspace / \enspace December 2026}
+\fancyfoot[L]{\small\color{ink}Draft for mathematical review \enspace $\cdot$ \enspace Lean 4}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\shaG}{7afdecec3ad76c45228edaabe7fe22565d0d4f98}
+\newcommand{\baseG}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\shaG}
+\newcommand{\src}[2]{\href{\baseG/LeanSmallProblems/Gill#1.lean}{\texttt{#2}}}
+\begin{document}
+{\LARGE\bfseries\color{ink} Fixed-gap probabilistic automatic\\[3pt] complexity of two equal runs\par}
+\smallskip
+\lead{Theorem.} Fix a finite alphabet $\Sigma$, distinct $a,b\in\Sigma$ and $0<\delta<1$.
+With the strict gap of Gill [1, Definitions 1.1--1.3],
+\[
+  \boxed{\displaystyle A_{P,\delta}(a^n b^n)
+      =\Theta_\delta\!\left(\frac{(\log n)^2}{\log\log n}\right)
+      \quad(n\to\infty).}
+\]
+In particular, the fixed-positive-gap part of Question 1.4 in [1] has an affirmative
+answer over every alphabet with at least two letters. All logarithms are natural.
+The constants below do not depend on the alphabet.
+
+\lead{Model.} A $k$-state machine has a probability row vector $\mu$, row-stochastic
+matrices $P_c$ for $c\in\Sigma$, and a column $\eta\in\{0,1\}^k$. Write
+$\rho(w)=\mu P_{w_1}\cdots P_{w_{|w|}}\eta$. We minimize $k$ over machines satisfying
+\[
+ \rho(w)-\rho(v)>\delta\qquad(v\in\Sigma^{|w|},\ v\ne w).
+\]
+The machine may depend on $n$. Other lengths impose no conditions.
+At gap zero, Gill's binary classification gives two states for $0^n1^n$ when $n\ge1$,
+and Kjos-Hanssen [2] gives three states for arbitrary words. The distinction
+between a positive advantage and a prescribed advantage is essential.
+
+\sect{1\quad Upper bound by a random modulus}
+Put $x=\log n$, $L=\lceil x\rceil$ and $H=ML$. Fix an integer $M\ge1$ large enough that
+\[
+ (1-\delta)(M\log 2/2-4)\ge2.
+\]
+Use the $q=\pi(H)-\pi(L)$ primes in $(L,H]$. For large $n$, $M\le L$, so
+$\log H\le2\log L$. Chebyshev's estimates $z\log 2\le\pi(z)\log z\le4z$ for
+sufficiently large integers $z$ yield
+\[
+ (M\log 2/2-4)L\le q\log L\le4H.
+\]
+Set $t=\lfloor x/\log L\rfloor+1$. Then $L^t>n$ and
+$t\log L\le x+\log L\le2L$, hence $t\le(1-\delta)q$.
+
+Choose a prime $p$ uniformly at initialization. Count the initial $a$'s modulo $p$.
+On the first $b$, enter the accepting state if the residue is $n\bmod p$.
+Only further $b$'s preserve acceptance. All failed tests enter a rejecting sink.
+Each branch uses at most $H+2$ states. The target is accepted with probability one.
+
+If any branch accepts a different word of length $2n$, the word is $a^rb^s$ with
+$s\ge1$ and $1\le |r-n|\le n$. Every accepting prime divides $|r-n|$.
+Even $t$ such primes would have product at least $L^t>n$, an impossibility.
+Thus the rival's acceptance probability is strictly below $t/q\le1-\delta$.
+Finally $q(H+2)\log x\le8H^2\le32M^2x^2$ for large $n$.
+
+\newpage
+\sect{2\quad A uniform finite-time period estimate}
+Let $P$ be a $k$-state stochastic matrix and $x_{t+1}=Px_t$, where $x_0\in[0,1]^k$.
+All inequalities on vectors are coordinatewise.
+
+\lead{Lemma.} Given $N,T\in\NN$ and $R\ge0$, there is a multiset of positive integers
+of sum at most $k$ such that every positive multiple $d$ of its least common
+multiple with $N+k+d\le T$ satisfies, for every $i$,
+\begin{equation}
+ NR\big(x_{N+k+d}(i)-x_{N+k}(i)\big)^2
+ \le 4k(k+d)^2R^2+(N+T)k. \label{e:bound}
+\end{equation}
+The empty multiset has least common multiple one. The multiset can depend on
+the data, including $x_0$ and the time window.
+
+\lead{Proof.} Define
+\[
+ U(i)=\sum_{t<T}x_t(i)^2,\qquad c(i,j)=\sum_{t<T}(x_{t+1}(i)-x_t(j))^2.
+\]
+Expanding the squares and using the recurrence gives
+\[
+ \sum_j P_{ij}c(i,j)=(PU)(i)-U(i)+x_0(i)^2-x_T(i)^2
+ \le 1+(PU)(i)-U(i).
+\]
+Draw $i\to j$ when $c(i,j)\le R$, even if $P_{ij}=0$. The sets of starting
+vertices of walks of length $r$ decrease and stabilize by $r=k$, since equality
+persists and there are only $k$ vertices. Call the stable set $S$. On $S$ choose
+a successor $f(i)\in S$ and elsewhere set $f(i)=i$. Take the cycle lengths of $f$.
+They sum to $k$ and $f^{k+d}=f^k$ for the indicated multiples $d$.
+
+For $i\in S$ and $N+m\le T$, telescope along the walk of length $m$. Cauchy--Schwarz
+gives
+\[
+ \sum_{t<N}\big(x_{t+m}(i)-x_t(f^m(i))\big)^2\le m^2R,
+\]
+since each of the $m$ shifted edge sums is at most $R$. Write
+$Z_t=(x_{t+k+d}-x_{t+k})^2$ with coordinatewise squares, and
+$B_t=\sum_{i\in S}Z_t(i)$. The walks of lengths $k$ and $k+d$ end together.
+Consequently $\sum_{t<N}B_t\le4k(k+d)^2R$.
+
+Set $E=\sum_{r<k}P^rU$, so $0\le E\le kT\one$. From outside $S$ any $k$-step
+trajectory uses an edge of cost greater than $R$. Summing the expected costs
+using the displayed drift inequality gives
+$R\one_{S^c}\le k\one+PE-E$. As $0\le Z_t\le\one$, this implies
+\[
+ RZ_t\le (RB_t+k)\one+PE-E .
+\]
+By convexity $Z_{t+1}\le PZ_t$. Apply $P^{N-t}$ and sum for $0\le t<N$.
+The left side dominates $NRZ_N$. The potential terms sum to
+$P^{N+1}E-PE\le kT\one$, proving \eqref{e:bound}. \hfill$\square$
+
+\newpage
+\sect{3\quad Moving letters across the boundary}
+Suppose a $k$-state machine witnesses the required gap, so $k\ge1$. Put
+\[
+ N=\lfloor n/2\rfloor,\qquad T=2N,\qquad D=16/\delta^2,\qquad R=Dk .
+\]
+Apply the lemma separately to $P_a^tP_b^n\eta$ and $P_b^t\eta$.
+Let $d$ be the least common multiple of the union of the two multisets,
+whose total sum is at most $2k$. The same shift now works for both runs.
+
+If $k+d\le N$ and $4k(k+d)^2R^2<N$, the right side of \eqref{e:bound}
+is less than $N(3k+1)\le NR(\delta/2)^2$.
+In either sequence, the entries at times $N+k$ and $N+k+d$ differ by at
+most $\delta/2$. Multiplication on the left by the initial distribution and
+any common prefix preserves that bound. For the first comparison use the
+prefix $a^{n-N-k}$, and for the second use $a^{n+d}b^{n-d-N-k}$. This gives
+\[
+ \rho(a^nb^n)\le\rho(a^{n+d}b^n)+\delta/2
+ \le\rho(a^{n+d}b^{n-d})+\delta .
+\]
+Only the last word competes with the target. It has length $2n$ and differs
+from the target because $d>0$ and $a\ne b$. This contradicts the strict gap.
+As $n\le2N+1$, failure of at least one of the two conditions implies
+\begin{equation}
+ n\le2(k+d)+8k(k+d)^2R^2\le (4+32D^2)k^5d^2. \label{e:period}
+\end{equation}
+The second inequality uses $k+d\le2kd$.
+
+\sect{4\quad Bounding the least common multiple}
+For any $y>0$, lengths at most $y$ divide $\lcm(1,\ldots,\lfloor y\rfloor)$,
+whose logarithm is at most $7y$ by Chebyshev's bound on $\psi$.
+There are at most $2k/y$ larger lengths, each at most $2k$. Thus
+\begin{equation}
+ y\log d\le 7y^2+2k\log(2k). \label{e:cut}
+\end{equation}
+Let $x=\log n$ again. For large $n$ we have
+$\log(4+32D^2)\le x/4$, $10\log x\le x/4$ and $\log x\ge1$.
+If $k\le x^2$, taking logarithms in \eqref{e:period} gives $\log d\ge x/4$.
+Also $\log(2k)\le3\log x$. Set $y=x/56$ in \eqref{e:cut} to obtain
+\[
+ \frac{x^2}{448}\le 6k\log x,\qquad
+ k\ge\frac{(\log n)^2}{2688\log\log n}.
+\]
+This last lower bound also holds when $k>x^2$. Together with Section 1 this
+proves the theorem. The threshold for $n$ may depend on $\delta$. \hfill$\square$
+
+\newpage
+\sect{5\quad Scope and verification}
+The estimate concerns a separate optimization at each length. In particular,
+a matrix with a transient state that moves to an absorbing state with
+probability $1/n$ on each step can still have mass $(1-1/n)^n$ in the
+transient state after $n$ steps. Knowledge of the limiting cycle alone
+does not give the required comparison. The lemma estimates the difference
+between two finite times directly. It imposes no uniform positive lower
+bound on nonzero transition probabilities.
+
+The use of random modular tests has precedents in work on unary promise
+problems [3]. For unary languages with isolated cut point, [4,5] relate
+eventual periods and state counts. Here a long enough modular product
+separates every possible displacement of the boundary, and a finite-time
+period estimate supplies the converse. Priority for the resulting bound
+has not been established.
+
+\lead{Lean sources.} The links below point to a single revision. The top-level
+statement uses Mathlib's \texttt{IsTheta} at infinity. In Lean the alphabet
+may be any type with two specified distinct elements. For a finite alphabet
+and $n\ge1$, comparing with every rival is equivalent to the minimum-gap
+definition in [1].
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Declaration in namespace \texttt{Gill}\\
+\midrule
+Machine and strict comparison & \src{}{PFA.Wins}, \src{}{Can}\\
+Exact minimum & \src{Gap}{Exact}, \src{Growth}{states\_exact}\\
+Modular construction and counting & \src{Mod}{Modular.upper}, \src{Upper}{Growth.upper}\\
+Finite-time bound & \src{Period}{Period.approx}\\
+Common shift and size estimate & \src{Landau}{landau}, \src{Lower}{Growth.lcm\_cutoff}, \src{Lower}{Growth.lower}\\
+Asymptotic theorem & \src{Growth}{two\_runs\_theta}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Reproduction.} With Lean 4.37.0-rc1 and the pinned Mathlib revision, run
+the following from the \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\shaG}{repository at \texttt{7afdece}}.
+The \href{\baseG/scripts/gill/Check.lean}{audit script} checks minimality and the gap convention and reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for the ten results inspected.
+\begin{verbatim}
+lake exe cache get
+lake build LeanSmallProblems.GillGrowth
+lake env lean scripts/gill/Check.lean
+\end{verbatim}
+{\small This note and the Lean development were prepared with OpenAI Codex (GPT-6).
+The correspondence to the original problem awaits independent review.}
+\sect{References}
+{\small\raggedright
+[1] K. Gill. \href{https://arxiv.org/pdf/2402.13376v4}{Probabilistic automatic complexity of finite strings}. arXiv:2402.13376v4, 2024.
+
+[2] B. Kjos-Hanssen. \href{https://arxiv.org/pdf/2607.26275v1}{Every string has probabilistic automatic complexity at most three}.
+arXiv:2607.26275v1, 2026.
+
+[3] A. Gainutdinova and A. Yakary{\i}lmaz. \href{https://arxiv.org/pdf/1502.01462v2}{Unary probabilistic and quantum automata on promise problems}. Theorems 4.2--4.3.
+
+[4] M. Milani and G. Pighizzini. \href{https://doi.org/10.25596/jalc-2001-481}{Tight bounds on the simulation of unary probabilistic automata by deterministic automata}. 2001.
+
+[5] C. Mereghetti, B. Palano and G. Pighizzini. \href{https://doi.org/10.1051/ita:2001106}{Note on the succinctness of deterministic, nondeterministic, probabilistic and quantum finite automata}. 2001, Theorems 2.7--2.8.\par
+}
+\end{document}
