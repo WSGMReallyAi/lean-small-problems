@@ -148,6 +148,8 @@ public import LeanSmallProblems.HomAugment
 public import LeanSmallProblems.HomNewton
 public import LeanSmallProblems.HomStrip
 public import LeanSmallProblems.HomOrient
+public import LeanSmallProblems.HomForest
+public import LeanSmallProblems.HomBudget
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
