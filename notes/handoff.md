@@ -102,6 +102,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [公平分配查重与弱 PO](fair-literature.md) 核对第三轮 C 的贪心 Lean 证明，属于加性 MMS 有序实例还原。统一删除 k=1 已称 sEF1，Teh 已有两人 k=1 精确界，两人一般正向 4k+3 可较短地从 Chandramouleeswaran–Nimbhorkar 的证明推出。未定位覆盖多人 n+6 与分段界的公开结果，仍不主张首创。受 Jung 的弱 PO 讨论启发，FairWeak 用字典序细化把任意删除族判据、两人不对称精确界和多人分段保证移植到单调估值加弱 PO。全仓构建通过，9 项仅标准公理，Lean MCP 抽查通过。未枚举，待独立复核与人工核对。普通 PO 主线仍是 k=4。
 
+[单层替换与共同补偿](fair-layer.md) 新增 12 个模块并推广 FairReturn。FairOneLayer.twice_one_layer（命名空间 FairMany）给出任意 n 的 n+2k，只需恰好 k 件层的单件替换方向一致，等号无需 k+1 件层。mixed_layers 在 m≤n+k+d、2≤d≤k 时允许每人各选 d 至 k 中的一层。FairPackageOrder 允许整包排序。FairOutside.maximal_quiet 给出无排序的统一反例结构，Schedule.shared_stock 将双人单件冲突接到补偿。FairDemandCut、FairRates 另给任意规模的补偿条件与三倍预算界。无条件 n+10 未解，下一步针对 maximal_quiet 的每件外部物品，处理超出下界却未胜过实际包的需求。全仓构建通过，58 项仅标准公理，Lean MCP 重点核查，专题无 sorry，未枚举，未存档，待独立 AI 复核、人工核对和进一步查重。
+
 [两份替代包与共同 Hall 缺口](fair-twins.md) 新增 14 个模块。FairTwinHall.twin_hall（命名空间 FairMany.Growing）在同一组下界上给出至少两位不同的失败主人。每位各有固定分配和两份互不相交的替代包，覆盖全部索要者及任意部分重分配。n+10 时两包合计至多七件。FairTwin、FairBand 给出个人比较门槛及逆序包判据，exempt_owner 允许豁免一人，其余六件严格胜三件即可。FairConsensus、FairPrivate 给出任意 n、m 的 sEF1 及一般 k 与 PO 充分条件。无条件 n+10 未解，下一步追踪替代包切开的持有人及其补包。全仓构建通过，71 项仅标准公理，Lean MCP 核查 twin_hall，专题无 sorry，未枚举，未存档，待独立 AI 复核、人工核对及查重。
 
 [任意部分分配与共同效用下界](fair-owner.md) 在 FairThresholds、FairCritical、FairAllMenus、FairExchange、FairReversal、FairOwner、FairQuota、FairOwnerPacking 和 FairSupplements 中完成。Limited.all_menus 对原保护目标给出极小人群，放宽后恰为所有 Hall 缺口共同支持集的最小者。owner_floors 对任意 n、m 给出同一组效用下界，每人分别有自己的 PO 失败包，其最高真子集价值恰等于本人的下界。quota_bound、owner_packing 合并不同人的见证。任意人数 n+10 的充分条件包括两人各自通过三件对五件的比较、多人短包集中于少数物品、分层反向比较检验。无条件 n+10 未解。下一步用不同包主见证中至多一个大于三件的外部包，研究小包的跨分配重组。共同下界不保证两件上限参考分配的严格提升，不能直接使用 s≥3。全仓 lake build 通过，仅原 Erdos677 警告。Lean MCP 诊断并抽查，32 项仅标准三公理。未枚举，待独立复核、人工核对及查重。

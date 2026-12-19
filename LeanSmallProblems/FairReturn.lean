@@ -106,13 +106,14 @@ lemma Claim.swap (h : Claim u Y k i q A) (hy : Feasible Y) (base : Meets u F Y)
   rw [rest l e f]; exact base l
 
 omit [Nonempty I] in
-lemma Returns.next (hu : ∀ l, StrictMono (u l)) (avail : Available u k Picks)
-    (ref : Returns Picks u k F) (paid : Paid u k F)
+lemma Returns.progress (hu : ∀ l, StrictMono (u l))
+    (ref : Returns Picks u k F)
     (hy : Partitioned Y) (po : Efficient u Y) (base : Meets u F Y)
     (bad : Fails u Y k (Y i)) :
-    ∃ q ∈ Raisable u F, ∃ A, Claim u Y k i q A ∧ Picks Y i q A := by
+    (∀ l, l ∈ Raisable u F) ∨ ∃ q ∈ Raisable u F, ∃ A, Claim u Y k i q A ∧ Picks Y i q A := by
   obtain ⟨P,a|⟨q,A,h,r,e⟩,p⟩ := ref Y hy po base i bad
-  · obtain ⟨q,A,h,r⟩ := avail Y hy po (paid.up base) i bad
+  · left
+    intro q
     obtain ⟨W,⟨hw,c,g⟩,e⟩ := reflow_trim (u := u) hy.1 a.1
       (show P.ncard + 1 ≤ (Y i).ncard from ncard_lt_ncard a)
     have v : Meets u F W := by
@@ -121,7 +122,8 @@ lemma Returns.next (hu : ∀ l, StrictMono (u l)) (avail : Available u k Picks)
       · rwa [z,e]
       exact (base l).trans (g l z)
     obtain ⟨X,hx,t,w,_⟩ := boost hw hu {q} (by rwa [ncard_singleton])
-    exact ⟨q,⟨X,hx,fun l ↦ (v l).trans (t l),(v q).trans_lt (w q rfl)⟩,A,h,r⟩
+    exact ⟨X,hx,fun l ↦ (v l).trans (t l),(v q).trans_lt (w q rfl)⟩
+  right
   rcases e with e|⟨W,hw,e,preserve,better⟩
   · exact ⟨q,h.swap hy.1 base (by rwa [← e]),A,h,r⟩
   refine ⟨q,⟨W,hw,?_,(base q).trans_lt better⟩,A,h,r⟩
@@ -130,10 +132,21 @@ lemma Returns.next (hu : ∀ l, StrictMono (u l)) (avail : Available u k Picks)
   · rwa [z,e]
   exact (base l).trans (preserve l z)
 
+omit [Nonempty I] in
+lemma Returns.next (hu : ∀ l, StrictMono (u l)) (avail : Available u k Picks)
+    (ref : Returns Picks u k F) (paid : Paid u k F)
+    (hy : Partitioned Y) (po : Efficient u Y) (base : Meets u F Y)
+    (bad : Fails u Y k (Y i)) :
+    ∃ q ∈ Raisable u F, ∃ A, Claim u Y k i q A ∧ Picks Y i q A := by
+  rcases ref.progress hu hy po base bad with all|e
+  · obtain ⟨q,A,h,r⟩ := avail Y hy po (paid.up base) i bad
+    exact ⟨q,all q,A,h,r⟩
+  exact e
+
 /-- A maximal system of floors. The set of raisable agents is nonempty
 and each of them has a row whose owner cannot get above their floor
 by any direct return or any selected full bilateral exchange. -/
-theorem return_rows (hu : ∀ l, StrictMono (u l)) (avail : Available u k Picks)
+theorem filtered_rows (hu : ∀ l, StrictMono (u l)) (Picks : FilterClaims I G)
     (no : ¬ ∃ Y, Partitioned Y ∧ Efficient u Y ∧ UniformEF k u Y) :
     ∃ F, Returns Picks u k F ∧ Paid u k F ∧ (Raisable u F).Nonempty ∧
       ∀ i ∈ Raisable u F, ∃ Y, Partitioned Y ∧ Efficient u Y ∧ Meets u F Y ∧
@@ -168,8 +181,8 @@ theorem return_rows (hu : ∀ l, StrictMono (u l)) (avail : Available u k Picks)
     obtain ⟨Y,hy,full,po,v⟩ := extend hu hw
     obtain ⟨i,bad⟩ := not_forall.mp (show ¬ UniformEF k u Y from
       fun g ↦ no ⟨Y,⟨hy,full⟩,po,g⟩)
-    obtain ⟨q,a,_⟩ := Returns.next hu avail ref pay ⟨hy,full⟩ po
-      (fun l ↦ (z l).trans (v l)) (i := i) bad
+    rcases ref.progress hu ⟨hy,full⟩ po (fun l ↦ (z l).trans (v l)) (i := i) bad with all|⟨q,a,_⟩
+    · exact ⟨i,all i⟩
     exact ⟨q,a⟩
   refine ⟨F,ref,pay,active,?_⟩
   rintro i ⟨X,hx,w,g⟩
@@ -203,5 +216,15 @@ theorem return_rows (hu : ∀ l, StrictMono (u l)) (avail : Available u k Picks)
   have raised : u i A ≤ u i (Y i) := by simpa [H] using v i
   exact ⟨Y,hy,po,base,bad,h.trans_le raised,fun B b ↦ le_of_not_gt fun y ↦
     (strict B b).not_ge (by simpa [H] using least _ y)⟩
+
+/-- Original interface. The availability argument is now redundant. -/
+theorem return_rows (hu : ∀ l, StrictMono (u l)) (avail : Available u k Picks)
+    (no : ¬ ∃ Y, Partitioned Y ∧ Efficient u Y ∧ UniformEF k u Y) :
+    ∃ F, Returns Picks u k F ∧ Paid u k F ∧ (Raisable u F).Nonempty ∧
+      ∀ i ∈ Raisable u F, ∃ Y, Partitioned Y ∧ Efficient u Y ∧ Meets u F Y ∧
+        Fails u Y k (Y i) ∧ u i (F i) < u i (Y i) ∧
+        ∀ P, ReturnOption Picks u Y k i P → u i P ≤ u i (F i) := by
+  have _ := avail
+  exact filtered_rows hu Picks no
 
 end FairMany.Growing
