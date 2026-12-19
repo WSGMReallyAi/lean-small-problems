@@ -14,6 +14,66 @@ open Set Function
 variable {I G R : Type*} [LinearOrder R] [Finite I] [Finite G]
   {u : I → Set G → R} {Z Y : I → Set G} {i j : I} {k r d : ℕ}
 
+/-- Recovery on the multi-item agents alone. The omitted position q
+may differ from the owner of the failing bundle. -/
+theorem recover_core {q : I} (hu : ∀ l, StrictMono (u l)) (hz : Best u Z)
+    (hy : Feasible Y) (hv : ∀ l, u l (Z l) ≤ u l (Y l))
+    (parts : ∀ l, l ≠ j → Piece u Z (Y l))
+    (low : ∀ x ∈ Y j, ∀ l, u l {x} < u l (Z l))
+    (bad : Fails u Y k (Y j)) (size : (Y j).ncard = k + r)
+    (free : ∀ l ∉ Big Z, Disjoint (Z l) (Y j))
+    (high : ∀ l ∉ Big Z, ∀ A ⊆ Y j, A.ncard ≤ r → u l A ≤ u l (Z l))
+    (n : 3 ≤ (Big Z).ncard) (gate : q ∈ Reach u Z Y j)
+    (bq : q ∈ Big Z) (bi : i ∈ Big Z)
+    (budget : (Big Z).ncard * r ≤ k + r + 2) (rk : r ≤ k) (ji : q ≠ i) :
+    ∃ A ⊆ Y j, A.ncard ≤ r ∧ u i (Z i) ≤ u i A := by
+  by_contra! no
+  have avoid (C : Set G) (c : C ⊆ Y j) (p : Piece u Z C) (a : C.ncard ≤ r) :
+      ∀ l ∈ ({q,i} : Set I), u l C < u l (Z l) := by
+    intro l h
+    rcases h with e|e
+    · rw [e]; exact no_cheap_fill hu hz hy hv parts bad size low gate
+        c p (a.trans rk)
+    rw [show l = i from e]; exact no C c a
+  have bj : ({q,i} : Set I) ⊆ Big Z := insert_subset bq (singleton_subset_iff.mpr bi)
+  have lt (l) (h : l ∈ ({q,i} : Set I)) : (Y j ∩ Z l).ncard < r := by
+    by_contra! t
+    obtain ⟨s,e⟩ := hit_quota hz.toGood hv bad size (bj h) t
+    exact (avoid _ s (hz.toGood.piece l) e.le l h).false
+  let S := Big Z \ {q,i}
+  let V := Y j \ (Z q ∪ Z i)
+  have sc : S.ncard + 2 = (Big Z).ncard := by
+    have eq := ncard_sdiff_add_ncard_of_subset bj
+    rw [ncard_pair ji] at eq
+    exact eq
+  have sub : V ⊆ Items Z S ∪ Free Z := by
+    apply unreserved
+    intro l h
+    by_cases g : l ∈ Big Z
+    · have t : l = q ∨ l = i := by
+        exact not_not.mp (fun e ↦ h ⟨g,e⟩)
+      rcases t with e|e
+      · rw [e]; exact disjoint_left.mpr fun _ x v ↦ v.2 (.inl x)
+      rw [e]; exact disjoint_left.mpr fun _ x v ↦ v.2 (.inr x)
+    exact (free l g).mono_right sdiff_subset
+  have lim := parts_limit (P := Sᶜ) hu hz hv bad size
+    (fun _ h _ _ a ↦ h (not_not.mp a)) ((ncard_pos (by toFinite_tac)).mp (by omega))
+    (fun _ h ↦ h.1) sdiff_subset sub (fun x h ↦ low x h.1)
+    (fun C c p a l h ↦ by
+      by_cases g : l ∈ Big Z
+      · exact (avoid C (c.trans sdiff_subset) p a l
+          (by_contradiction fun t ↦ h ⟨g,t⟩)).le
+      exact high l g C (c.trans sdiff_subset) a)
+  have prod := congrArg (fun b ↦ b * r) sc
+  change (S.ncard + 2) * r = (Big Z).ncard * r at prod
+  rw [Nat.add_mul] at prod
+  have cnt := ncard_inter_add_ncard_sdiff_eq_ncard (Y j) (Z q ∪ Z i)
+  rw [inter_union_distrib_left] at cnt
+  have := ncard_union_le (Y j ∩ Z q) (Y j ∩ Z i)
+  have := lt q (by simp)
+  have := lt i (by simp)
+  omega
+
 /-- When every original block is multi-item, any two distinct agents
 can be excluded as sources of the desired pieces only if the remaining
 stock is too small. In particular each outside recipient can be
@@ -26,53 +86,17 @@ theorem recover (hu : ∀ l, StrictMono (u l)) (hz : Best u Z)
     (big : Big Z = univ) (n : 3 ≤ Nat.card I)
     (budget : Nat.card I * r ≤ k + r + 2) (rk : r ≤ k) (ji : j ≠ i) :
     ∃ A ⊆ Y j, A.ncard ≤ r ∧ u i (Z i) ≤ u i A := by
-  have bj (l) : l ∈ Big Z := by rw [big]; trivial
-  by_contra! no
-  have avoid (C : Set G) (c : C ⊆ Y j) (p : Piece u Z C) (a : C.ncard ≤ r) :
-      ∀ l ∈ ({j,i} : Set I), u l C < u l (Z l) := by
-    intro l h
-    rcases h with e|e
-    · rw [e]; exact no_cheap_fill hu hz hy hv parts bad size low (root_mem _ _ _ _)
-        c p (a.trans rk)
-    rw [show l = i from e]; exact no C c a
-  have lt (l) (h : l ∈ ({j,i} : Set I)) : (Y j ∩ Z l).ncard < r := by
-    by_contra! t
-    obtain ⟨s,e⟩ := hit_quota hz.toGood hv bad size (bj l) t
-    exact (avoid _ s (hz.toGood.piece l) e.le l h).false
-  let S := ({j,i} : Set I)ᶜ
-  let V := Y j \ (Z j ∪ Z i)
-  have sc : S.ncard + 2 = Nat.card I := by
-    unfold S; rw [ncard_compl,ncard_insert_of_notMem (by simp [ji]),ncard_singleton]
-    omega
-  have sub : V ⊆ Items Z S ∪ Free Z := by
-    apply unreserved
-    intro l h
-    have t : l = j ∨ l = i := by
-      simpa only [S,mem_compl_iff,not_not,mem_insert_iff,mem_singleton_iff] using h
-    rcases t with e|e
-    · rw [e]; exact disjoint_left.mpr fun _ x v ↦ v.2 (.inl x)
-    rw [e]; exact disjoint_left.mpr fun _ x v ↦ v.2 (.inr x)
-  have lim := parts_limit (P := {j,i}) hu hz hv bad size
-    (fun _ h _ _ a ↦ h a) ((ncard_pos (by toFinite_tac)).mp (by omega))
-    (fun l _ ↦ bj l) sdiff_subset sub (fun x h ↦ low x h.1)
-    (fun C c p a l h ↦ (avoid C (c.trans sdiff_subset) p a l h).le)
-  have prod := congrArg (fun b ↦ b * r) sc
-  change (S.ncard + 2) * r = Nat.card I * r at prod
-  rw [Nat.add_mul] at prod
-  have cnt := ncard_inter_add_ncard_sdiff_eq_ncard (Y j) (Z j ∪ Z i)
-  rw [inter_union_distrib_left] at cnt
-  have := ncard_union_le (Y j ∩ Z j) (Y j ∩ Z i)
-  have := lt j (by simp)
-  have := lt i (by simp)
-  omega
+  exact recover_core hu hz hy hv parts low bad size (by simp [big]) (by simp [big])
+    (by rwa [big,ncard_univ]) (root_mem _ _ _ _) (by simp [big]) (by simp [big])
+    (by rwa [big,ncard_univ]) rk ji
 
 omit [Finite I] in
 /-- Give j the pair containing her favorite item, or a pair inside her
 own bundle. The displaced recipient, if any, gets a capped substitute. -/
-theorem seed_from_pairs (hu : ∀ l, StrictMono (u l)) (hy : Partitioned Y)
+theorem seed_from_gap (hu : ∀ l, StrictMono (u l)) (hy : Partitioned Y)
     (hr : 2 ≤ r) (large : 2 ≤ (Y j).ncard)
     (pairs : ∀ l, l ≠ j → (Y l).ncard = 2)
-    (low : ∀ l x, u l {x} < u l (Y l))
+    (low : ∀ l, l ≠ j → ∀ x, u l {x} < u l (Y l))
     (spare : ∀ i, j ≠ i → ∃ A ⊆ Y j, A.ncard ≤ r ∧ ∀ x, u i {x} < u i A) :
     Seed u r := by
   classical
@@ -107,9 +131,18 @@ theorem seed_from_pairs (hu : ∀ l, StrictMono (u l)) (hy : Partitioned Y)
       have t := pairs i (Ne.symm e)
       simpa [X,e,f] using And.intro (t.le.trans hr) (high _ hi t)
     rw [show X l = Y l by simp [X,e,f,Equiv.swap_apply_def,h]]
-    exact ⟨(pairs l h).le.trans hr,low l⟩
+    exact ⟨(pairs l h).le.trans hr,low l h⟩
   exact ⟨X,fun l t _ h v ↦ f.injective (hy.1 (sub l h) (sub t v)),
     fun l ↦ (good l).1,fun l ↦ (good l).2⟩
+
+omit [Finite I] in
+theorem seed_from_pairs (hu : ∀ l, StrictMono (u l)) (hy : Partitioned Y)
+    (hr : 2 ≤ r) (large : 2 ≤ (Y j).ncard)
+    (pairs : ∀ l, l ≠ j → (Y l).ncard = 2)
+    (low : ∀ l x, u l {x} < u l (Y l))
+    (spare : ∀ i, j ≠ i → ∃ A ⊆ Y j, A.ncard ≤ r ∧ ∀ x, u i {x} < u i A) :
+    Seed u r := by
+  exact seed_from_gap hu hy hr large pairs (fun l _ ↦ low l) spare
 
 variable [Nonempty I]
 

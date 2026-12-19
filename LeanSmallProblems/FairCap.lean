@@ -221,8 +221,8 @@ lemma unreserved {S : Set I} (h : ∀ i ∉ S, Disjoint (Z i) V) :
 omit [Finite I] [Finite G] in
 /-- Put j back on her old bundle, put q on A and keep all other final
 bundles. Every other recipient must tie. -/
-lemma Capped.splice (hz : Capped u Z r) (hy : Feasible Y)
-    (hv : ∀ i, u i (Z i) ≤ u i (Y i)) (jq : j ≠ q)
+lemma Capped.splice_off (hz : Capped u Z r) (hy : Feasible Y)
+    (hv : ∀ i, i ≠ j → u i (Z i) ≤ u i (Y i)) (jq : j ≠ q)
     (small : ∀ i, i ≠ j → (Y i).ncard ≤ r)
     (avoid : ∀ i, i ≠ j → i ≠ q → Disjoint (Z j) (Y i))
     (sub : A ⊆ Y j \ Z j) (a : A.ncard ≤ r) (g : u q (Z q) ≤ u q A) :
@@ -243,7 +243,7 @@ lemma Capped.splice (hz : Capped u Z r) (hy : Feasible Y)
     · rw [e,xj]
     by_cases f : l = q
     · rwa [f,xq]
-    rw [rest l e f]; exact hv _
+    rw [rest l e f]; exact hv _ e
   have apart (l) (e : l ≠ j) : Disjoint (Z j) (X l) := by
     by_cases f : l = q
     · rw [f,xq]; exact disjoint_left.mpr fun _ t v ↦ (sub v).2 t
@@ -267,6 +267,15 @@ lemma Capped.splice (hz : Capped u Z r) (hy : Feasible Y)
   have opt := hz.opt X hx cap val
   exact ⟨by rw [← xq]; exact opt _,fun l e f ↦ by rw [← rest l e f]; exact opt _⟩
 
+omit [Finite I] [Finite G] in
+lemma Capped.splice (hz : Capped u Z r) (hy : Feasible Y)
+    (hv : ∀ i, u i (Z i) ≤ u i (Y i)) (jq : j ≠ q)
+    (small : ∀ i, i ≠ j → (Y i).ncard ≤ r)
+    (avoid : ∀ i, i ≠ j → i ≠ q → Disjoint (Z j) (Y i))
+    (sub : A ⊆ Y j \ Z j) (a : A.ncard ≤ r) (g : u q (Z q) ≤ u q A) :
+    u q A ≤ u q (Z q) ∧ ∀ i, i ≠ j → i ≠ q → u i (Y i) ≤ u i (Z i) := by
+  exact hz.splice_off hy (fun i _ ↦ hv i) jq small avoid sub a g
+
 omit [Finite I] in
 lemma wanted_elsewhere (hu : ∀ i, StrictMono (u i)) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
     (bad : Fails u Y k (Y j)) (size : (Y j).ncard = k + s)
@@ -279,14 +288,14 @@ lemma wanted_elsewhere (hu : ∀ i, StrictMono (u i)) (hv : ∀ i, u i (Z i) ≤
   exact ⟨i,fun e ↦ g.not_ge (by rw [e]; exact (hu j).monotone sub),(hv i).trans_lt g⟩
 
 
-/-- No failing bundle can leave all other recipients within the cap.
-The first stock bound leaves at most one conflict with Zⱼ. The second
-bound, after reserving that recipient, forces a whole block inside. -/
-theorem Capped.barrier (hu : ∀ i, StrictMono (u i)) (hz : Capped u Z r)
+/-- The slot j may be completely unserved. Every other agent must meet
+the reference threshold. Test strict demand only outside the gap. -/
+theorem Capped.gap_barrier (hu : ∀ i, StrictMono (u i)) (hz : Capped u Z r)
     (n : 3 ≤ Nat.card I) (rk : r ≤ k) (budget : (Nat.card I - 1) * r ≤ k + 2)
-    (part : Partitioned Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
-    (sink : ∀ i, u i (Y i) ≤ u i (Z i) → ∀ l, u i (Z l) ≤ u i (Z i))
-    (bad : Fails u Y k (Y j)) (size : (Y j).ncard = k + s) (sr : s ≤ r)
+    (hy : Feasible Y) (hv : ∀ i, i ≠ j → u i (Z i) ≤ u i (Y i))
+    (sink : ∀ i, i ≠ j → u i (Y i) ≤ u i (Z i) → ∀ l, u i (Z l) ≤ u i (Z i))
+    (want : ∀ A ⊆ Y j, A.ncard = s → ∃ i, i ≠ j ∧ u i (Z i) < u i A)
+    (size : (Y j).ncard = k + s) (sr : s ≤ r)
     (small : ∀ i, i ≠ j → (Y i).ncard ≤ r) : False := by
   let V := Y j \ Z j
   have sub : V ⊆ Y j := sdiff_subset
@@ -301,25 +310,25 @@ theorem Capped.barrier (hu : ∀ i, StrictMono (u i)) (hz : Capped u Z r)
     have t := hz.stock_limit (S := ({j} : Set I)ᶜ) (V := V)
       ((ncard_pos (by toFinite_tac)).mp (by rw [ncard_compl,ncard_singleton]; omega))
       sr (unreserved (by simpa using dis))
-      (fun _ a c ↦ wanted_elsewhere hu hv bad size (a.trans sub) c)
+      (fun _ a c ↦ want _ (a.trans sub) c)
     rwa [ncard_compl,ncard_singleton] at t
   have cnt' := ncard_inter_add_ncard_sdiff_eq_ncard (Z j) (Y j)
   rw [inter_comm] at cnt'
-  have outside : (Z j \ Y j).Nonempty := by
-    by_contra hn
+  have clash : ∃ q, q ≠ j ∧ ∃ x ∈ Z j, x ∈ Y q := by
+    by_contra! hn
     obtain ⟨A,a,_,c⟩ := exists_subset_ncard_eq room
-    obtain ⟨l,h,g⟩ := wanted_elsewhere hu hv bad size (a.trans sub) c
+    obtain ⟨l,h,g⟩ := want _ (a.trans sub) c
     apply g.not_ge
-    refine (hz.splice part.1 hv (Ne.symm h) small ?_ a (c.le.trans sr) g.le).1
-    exact fun i hi _ ↦ disjoint_left.mpr fun x t v ↦ hn ⟨x,t,fun e ↦ hi (part.1 v e)⟩
-  obtain ⟨x,hx⟩ := outside
-  obtain ⟨q,hq⟩ := part.2 x
-  have jq : j ≠ q := fun h ↦ hx.2 (h.symm ▸ hq)
+    refine (hz.splice_off hy hv (Ne.symm h) small ?_ a (c.le.trans sr) g.le).1
+    exact fun i hi _ ↦ disjoint_left.mpr fun x t ↦ hn i hi x t
+  obtain ⟨q,qj,x,xj,hq⟩ := clash
+  have jq := Ne.symm qj
+  have hx : x ∈ Z j \ Y j := ⟨xj,fun h ↦ qj (hy hq h)⟩
   have unique := (ncard_le_one (s := Z j \ Y j) (by toFinite_tac)).mp (by omega)
   have avoid (i) (hi : i ≠ j) (e : i ≠ q) : Disjoint (Z j) (Y i) := by
     refine disjoint_left.mpr fun y t v ↦ ?_
-    have eq := unique y ⟨t,fun f ↦ hi (part.1 v f)⟩ x hx
-    exact e (part.1 (eq ▸ v : x ∈ Y i) hq)
+    have eq := unique y ⟨t,fun f ↦ hi (hy v f)⟩ x hx
+    exact e (hy (eq ▸ v : x ∈ Y i) hq)
   let S := ({j,q} : Set I)ᶜ
   have sc : S.ncard = Nat.card I - 2 := by
     unfold S; rw [ncard_compl,ncard_insert_of_notMem (by simp [jq]),ncard_singleton]
@@ -333,11 +342,11 @@ theorem Capped.barrier (hu : ∀ i, StrictMono (u i)) (hz : Capped u Z r)
       · rw [e]; exact dis.mono_right sdiff_subset
       rw [e]; exact disjoint_left.mpr fun _ x v ↦ v.2 x
     intro A a c
-    obtain ⟨i,hi,g⟩ := wanted_elsewhere hu hv bad size (a.trans (sdiff_subset.trans sub)) c
+    obtain ⟨i,hi,g⟩ := want _ (a.trans (sdiff_subset.trans sub)) c
     refine ⟨i,?_,g⟩
     have ne : i ≠ q := by
       rintro rfl
-      exact g.not_ge (hz.splice part.1 hv jq small avoid (a.trans sdiff_subset)
+      exact g.not_ge (hz.splice_off hy hv jq small avoid (a.trans sdiff_subset)
         (c.le.trans sr) g.le).1
     simp [S,hi,ne]
   have rel : (Nat.card I - 1) * r = S.ncard * r + r := by
@@ -350,36 +359,52 @@ theorem Capped.barrier (hu : ∀ i, StrictMono (u i)) (hz : Capped u Z r)
     have e := eq_of_subset_of_ncard_le (show V ∩ Z q ⊆ Z q from inter_subset_right)
       (by omega)
     exact e ▸ inter_subset_left (s := V) (t := Z q)
-  have ties := (hz.splice part.1 hv jq small avoid full cQ le_rfl).2
+  have ties := (hz.splice_off hy hv jq small avoid full cQ le_rfl).2
   obtain ⟨A,a,_,e⟩ := exists_subset_ncard_eq (show s ≤ (Z q).ncard by omega)
-  obtain ⟨l,hl,g⟩ := wanted_elsewhere hu hv bad size (a.trans (full.trans sub)) e
+  obtain ⟨l,hl,g⟩ := want _ (a.trans (full.trans sub)) e
   have en := g.trans_le ((hu l).monotone a)
   have ne : l ≠ q := by rintro rfl; exact en.false
-  exact en.not_ge (sink l (ties l hl ne) q)
+  exact en.not_ge (sink l hl (ties l hl ne) q)
 
 
-lemma pair_sum (hy : Feasible Y) (two : ∀ i, 2 ≤ (Y i).ncard) (ij : i ≠ j) :
-    (Y i).ncard + (Y j).ncard + (Nat.card I - 2) * 2 ≤ Nat.card G := by
+/-- No failing bundle can leave all other recipients within the cap.
+The first stock bound leaves at most one conflict with Zⱼ. The second
+bound, after reserving that recipient, forces a whole block inside. -/
+theorem Capped.barrier (hu : ∀ i, StrictMono (u i)) (hz : Capped u Z r)
+    (n : 3 ≤ Nat.card I) (rk : r ≤ k) (budget : (Nat.card I - 1) * r ≤ k + 2)
+    (part : Partitioned Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
+    (sink : ∀ i, u i (Y i) ≤ u i (Z i) → ∀ l, u i (Z l) ≤ u i (Z i))
+    (bad : Fails u Y k (Y j)) (size : (Y j).ncard = k + s) (sr : s ≤ r)
+    (small : ∀ i, i ≠ j → (Y i).ncard ≤ r) : False := by
+  exact hz.gap_barrier hu n rk budget part.1 (fun i _ ↦ hv i) (fun i _ ↦ sink i)
+    (fun _ a c ↦ wanted_elsewhere hu hv bad size a c) size sr small
+
+omit [Finite G] in
+lemma pair_charge {w : Set G → ℕ} (sup : Super w) (hy : Feasible Y)
+    (two : ∀ i, i ≠ j → 2 ≤ w (Y i)) (ij : i ≠ j) :
+    w (Y i) + w (Y j) + (Nat.card I - 2) * 2 ≤ w univ := by
   classical
   let := Fintype.ofFinite I
-  have sup : Super (Set.ncard : Set G → ℕ) :=
-    fun _ _ h ↦ (ncard_union_eq h).ge
   have c := charge sup hy (fun _ ↦ le_rfl) Finset.univ univ
     (fun _ _ ↦ subset_univ _)
-  rw [ncard_univ] at c
   let S := Finset.univ.erase j
   have mem : i ∈ S := by simp [S,ij]
-  have sub : ∑ _l ∈ S.erase i, 2 ≤ ∑ l ∈ S.erase i, (Y l).ncard :=
-    Finset.sum_le_sum fun l _ ↦ two l
+  have sub : ∑ _l ∈ S.erase i, 2 ≤ ∑ l ∈ S.erase i, w (Y l) :=
+    Finset.sum_le_sum fun l h ↦ two l (Finset.mem_erase.mp (Finset.mem_erase.mp h).2).1
   simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_erase_of_mem mem] at sub
-  have c1 := Finset.sum_erase_add S (fun l ↦ (Y l).ncard) mem
-  have c2 : ∑ l ∈ S, (Y l).ncard + (Y j).ncard = ∑ l, (Y l).ncard :=
+  have c1 := Finset.sum_erase_add S (fun l ↦ w (Y l)) mem
+  have c2 : ∑ l ∈ S, w (Y l) + w (Y j) = ∑ l, w (Y l) :=
     Finset.sum_erase_add _ _ (Finset.mem_univ j)
   have cs : S.card = Nat.card I - 1 := by simp [S,Nat.card_eq_fintype_card]
   rw [cs] at sub
-  change (Nat.card I - 1 - 1) * 2 ≤ ∑ l ∈ S.erase i, (Y l).ncard at sub
-  change ∑ l, (Y l).ncard ≤ Nat.card G at c
+  change (Nat.card I - 1 - 1) * 2 ≤ ∑ l ∈ S.erase i, w (Y l) at sub
+  change ∑ l, w (Y l) ≤ w univ at c
   omega
+
+lemma pair_sum (hy : Feasible Y) (two : ∀ i, 2 ≤ (Y i).ncard) (ij : i ≠ j) :
+    (Y i).ncard + (Y j).ncard + (Nat.card I - 2) * 2 ≤ Nat.card G := by
+  simpa only [ncard_univ] using pair_charge (w := Set.ncard)
+    (fun _ _ h ↦ (ncard_union_eq h).ge) hy (fun l _ ↦ two l) ij
 
 /-- The capped method for any number of agents. -/
 theorem Seed.solve [Nonempty I] (hu : ∀ i, StrictMono (u i)) (seed : Seed u r)

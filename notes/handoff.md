@@ -38,6 +38,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [公平分配查重与弱 PO](fair-literature.md) 核对第三轮 C 的贪心 Lean 证明，属于加性 MMS 有序实例还原。统一删除 k=1 已称 sEF1，Teh 已有两人 k=1 精确界，两人一般正向 4k+3 可较短地从 Chandramouleeswaran–Nimbhorkar 的证明推出。未定位覆盖多人 n+6 与分段界的公开结果，仍不主张首创。受 Jung 的弱 PO 讨论启发，FairWeak 用字典序细化把任意删除族判据、两人不对称精确界和多人分段保证移植到单调估值加弱 PO。全仓构建通过，9 项仅标准公理，Lean MCP 抽查通过。未枚举，待独立复核与人工核对。普通 PO 主线仍是 k=4。
 
+[单件换手与多人归约](fair-detach.md) 在 FairDetach、FairRestart 及 FairCap、FairFrontier 完成。Capped.gap_safe 允许留空一人且不要求完整。detach 从缩小问题的 Seed 同时分离多位单件持有人，最终 PO 允许特殊物品任意换手。detach_product、detach_surplus 从 Best 的失败包自动构造 Seed。detach_eight 对任意 n、m≤n+8，若有一个 Best 中所有单件持有人都严格偏好自己单件胜过任意至多三件普通物品（原多件包至少四份时只需两件），则统一 EF4 与 PO 成立。singleton_alternative 给出下一族反例的必要条件，四人十二件每个 Best 的唯一单件持有人必须接受某个普通双件或三件包。下一步研究该替代包占用他人物品时的同时重组。四人十二件、一般 n+8 和 n+2k 仍未无条件解决。全仓构建及 Lean MCP 检查通过，28 项只用标准公理。未枚举，待独立复核、人工核对和查重。
+
 [受限分配与多人新下界](fair-frontier.md) 在 FairCap、FairFrontier、FairThree 无条件证明三人十一件统一 EF4 和 PO，以及 n≥3、(n−1)²≤k+2 时 m≤n+k+min(k,n−2+⌊(k+2)/(n−1)⌋)。其余参数沿用 shiftedGuarantee。关键是用旧 Best 的失败包构造每份至多 r 件且严格胜过所有单件的起点，在可行分配中受限优化，优先给可能嫉妒原包的人加物品。另证一般单调估值弱 PO 与集合覆盖版本。one_singleton 对下一族给出原单件保留，四人十二件只剩 7、2、2、1，尚未处理单件位置变动，一般 n+8、n+2k 仍未解决。全仓与 Lean MCP 检查通过，28 个公开结果只用标准三公理。未枚举，待独立复核、人工核对和查重。以下三人最大包条目为历史进度。
 
 [分别留空的重组证明](fair-rematch.md) 在 FairRematch 证明任意人数的 rematch_safe、rematch_cost，与覆盖的 rematch_corner、forced_corners。FairShift 提取 Best.edges。三人 m=3r+2、k=2r−2、r≥3 若无解，则每个 Best 都无单件且最大包恰为 r+1，任一完整 PO 弱改善须将该大包持有人的原包分成 r−1、1、1。三人十一件原包必须四件，最终 7、2、2 各拿其中 2、1、1。含同价，尚未排除这种残余情况。下一步可尝试受限包大小的极大化，须重新证明单件与交换条件。全仓与 Lean MCP 检查通过，导入后 34 项仅标准三公理。未枚举，待独立复核、人工核对与文献优先权确认。

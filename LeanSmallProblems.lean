@@ -41,6 +41,8 @@ public import LeanSmallProblems.FairRematch
 public import LeanSmallProblems.FairCap
 public import LeanSmallProblems.FairFrontier
 public import LeanSmallProblems.FairThree
+public import LeanSmallProblems.FairDetach
+public import LeanSmallProblems.FairRestart
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.PowerSemigroup
