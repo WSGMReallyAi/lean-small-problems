@@ -158,6 +158,9 @@ public import LeanSmallProblems.RotationFirst
 public import LeanSmallProblems.RotationRadialGap
 public import LeanSmallProblems.RotationAngularGap
 public import LeanSmallProblems.RotationWindow
+public import LeanSmallProblems.RotationCompression
+public import LeanSmallProblems.RotationParity
+public import LeanSmallProblems.RotationMotion
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear

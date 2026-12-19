@@ -38,7 +38,9 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [有限旋转下的强耦合、零模式与局部分叉](rotation-strength.md) 从实际 Kerr–Newman 梯度和 √x 比较得 4(s_max²−1)₊q² < P(√h+√k)² 的充分条件，统一允许 s_max²≤5/4。原旋转例改为 ±2 时任意实单位电荷方向充分半径 1/21553496640。固定带电平衡背景缩放耦合时，纸笔通过赤道试探和紧自伴消元得到非零加权耦合下无穷多个离散临界点，§7–8 给出允许耦合变化的局部分叉论证。RotationStrength、Absorb、StrongExample、Spectrum、Schur、Crossing 共 32 项仅标准三公理，Lean MCP 抽查和全仓构建通过，无枚举。优先独立复核 §4 的二次变分、§6 的弱核及衰减、§7 的作用量与余核配对。待定位首个临界值和分析固定临界耦合下的独立电荷扰动，不宣称动力学失稳或固定质量非唯一。
 
-[首个临界耦合](rotation-first.md) 固定平衡双电荷 M=1、a=4/5、q=1/2，耦合 ±s。按前稿谱与弱核对应，有 3<s₁≤s₊<6.27，分别为定常轴对称及其保赤道反射子空间的首个核。径向 Riccati 比较及移动电磁标架给下界，固定多项式试探场给上界。脚本 scripts/rotation_first.py 用 SymPy 精确求积，已逐位比对两个积分的六个整数。RotationFirst、RadialGap、AngularGap、Window 由 Lean MCP 核查主定理，全仓构建通过，21 项仅标准三公理。未作参数枚举。优先独立复核 §3 的角向转动、§5 扭转项及前稿弱核对应。后续比较两种反射奇偶性、收紧夹界并核查重数，未确定首值或失稳。
+[首个临界耦合](rotation-first.md) 固定平衡双电荷 M=1、a=4/5、q=1/2，耦合 ±s。按前稿谱与弱核对应，有 3<s₁≤s₊<6.27，分别为定常轴对称及其保赤道反射子空间的首个核。径向 Riccati 比较及移动电磁标架给下界，固定多项式试探场给上界。脚本 scripts/rotation_first.py 用 SymPy 精确求积，已逐位比对两个积分的六个整数。RotationFirst、RadialGap、AngularGap、Window 由 Lean MCP 核查主定理，全仓构建通过，21 项仅标准三公理。未作参数枚举。优先独立复核 §3 的角向转动、§5 扭转项及前稿弱核对应。后续夹界、反射性与重数见下一条，仍未判定动力学失稳。
+
+[首个零模式与独立电荷](rotation-parity.md) 在前稿输入下，双电荷算例满足 6.265370 < s₁ = s₊ < 6.265383，首次核一维、保赤道反射。固定 h、J、s₁ 穿过背景的可微解曲线必有电荷差导数为零。§8 另给任意有限耦合及任意平衡背景的局部连续选解，允许 h 或 J 之一微调，含临界点。脚本 scripts/rotation_parity.py 修正电磁通量、配方交叉项与梯度下界后，以 Jacobi 对角比较和 288 位 Arb 验证 30、33、33、1 维矩阵的符号，不扫描参数。RotationCompression、Parity、Motion 用 Lean MCP 检查，全仓构建通过，13 项仅标准三公理。具体 PDE、区间证书与 Lean 假设的连接待独立核对。下一步核对 §3–6、极点重标度与前稿弱核对应，再估计固定参数核约化后电荷差的三次项，尚无固定全部参数时的连续存在结论。
 
 [有序 top-k 投票的精确阈值](top-k-golden.md) 已完成。TopKGolden 用最早达标深度和前一档做两票比较，复用 TopKLinear.two_sets、TopKPaper、TopKBarrier。对 2≤k≤n，exact_iff 证明 Wₖ(n)=2n/k−1 当且仅当 n≥(3+√5)k/2，least_cutoff 给 Nₖ=⌈(3+√5)k/2⌉−1，plurality 给 N₁=0。分界以下有统一上界 2+√5。[查重及定义复核](top-k-review.md)已修正，Frank–Peters 2608.28340v1 定理 3 加短计数论证直接蕴含充分性，不能声称首解。必要性见[一般整数反例](top-k-linear.md)和两张相反票。未定位整个判据的在先陈述。全仓构建通过（原 Erdős #677 警告），五模块隔离重编后 60 项公理输出与仓内一致，均在标准三公理内。MCP 初次检查曾报 sorryAx，重启后复查 least_cutoff 和 plurality 正常。未枚举。待独立复核、人工核对及必要性的进一步查重。分界以下的精确失真仍待研究。
 
