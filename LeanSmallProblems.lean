@@ -136,6 +136,8 @@ public import LeanSmallProblems.HomChannels
 public import LeanSmallProblems.HomLeaves
 public import LeanSmallProblems.HomWords
 public import LeanSmallProblems.HomMoments
+public import LeanSmallProblems.HomSieve
+public import LeanSmallProblems.HomPorts
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix

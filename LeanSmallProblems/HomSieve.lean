@@ -1,0 +1,317 @@
+module
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+
+/-!
+# Sparse tests on shifted power sums
+
+The algebraic input is a short block realizing finitely many prescribed
+moments while keeping other moments nonzero. The sieve uses no bound on
+the numerical size of the indices or on the degrees of the monomials.
+-/
+@[expose] public section
+namespace HomSieve
+open Finset Polynomial
+variable {K E : Type*} [Field K]
+
+/-- The value at zero and the first possible nonconstant term, of order n. -/
+private def Jet (n : ℕ) (p : K[X]) (a b : K) : Prop :=
+  ∃ r : K[X], p = C a + X^n * (C b + X*r)
+
+private theorem constJet (n : ℕ) (a : K) : Jet n (C a) a 0 :=
+  ⟨0, by simp⟩
+
+private theorem Jet.mul {n : ℕ} (hn : 0 < n) {p q : K[X]} {a b c d : K}
+    (hp : Jet n p a b) (hq : Jet n q c d) : Jet n (p*q) (a*c) (b*c+a*d) := by
+  obtain ⟨r,rfl⟩ := hp
+  obtain ⟨s,rfl⟩ := hq
+  refine ⟨r*C c+C a*s+X^(n-1)*(C b+X*r)*(C d+X*s), ?_⟩
+  rw [map_add, map_mul, map_mul, map_mul]
+  have h : (X:K[X])^n = X^(n-1)*X := by rw [← pow_succ, Nat.sub_add_cancel hn]
+  rw [h]
+  ring
+
+private theorem Jet.add {n : ℕ} {p q : K[X]} {a b c d : K}
+    (hp : Jet n p a b) (hq : Jet n q c d) : Jet n (p+q) (a+c) (b+d) := by
+  obtain ⟨r,rfl⟩ := hp
+  obtain ⟨s,rfl⟩ := hq
+  exact ⟨r+s, by simp only [map_add]; ring⟩
+
+private theorem Jet.nonzero {n : ℕ} (hn : 0 < n) {p : K[X]} {a b : K}
+    (hp : Jet n p a b) (h : b ≠ 0) : p ≠ 0 := by
+  obtain ⟨r,rfl⟩ := hp
+  intro e
+  have ha : a = 0 := by
+    simpa [zero_pow hn.ne'] using congrArg (eval (0:K)) e
+  have he : C b + X*r = 0 := by
+    rw [ha, map_zero, zero_add] at e
+    exact (mul_eq_zero.mp e).resolve_left (pow_ne_zero _ X_ne_zero)
+  have := congrArg (eval (0:K)) he
+  exact h (by simpa using this)
+
+private noncomputable def arc (x u : ℕ → K) (i : ℕ) : K[X] := C (x i) + X^i * C (u i)
+
+private theorem prodJet (D : Finset ℕ) (i : ℕ) (hi : 0 < i)
+    (x u : ℕ → K) (hxi : x i ≠ 0) (e : ℕ → ℕ) (low : ∀ j ∈ D, j < i → e j = 0) :
+    Jet i (∏ j ∈ D, arc x u j ^ e j) (∏ j ∈ D, x j ^ e j)
+      ((if i ∈ D then (e i : K) else 0) * (u i / x i) * ∏ j ∈ D, x j ^ e j) := by
+  induction D using Finset.induction_on with
+  | empty => simpa using constJet i (1:K)
+  | @insert j D hj ih =>
+    have hD := ih (fun k hk => low k (mem_insert_of_mem hk))
+    rw [prod_insert hj, prod_insert hj]
+    by_cases h : j = i
+    · subst j
+      have ha : Jet i (arc x u i) (x i) (u i) := ⟨0, by simp [arc]⟩
+      have hpow (l : ℕ) : Jet i (arc x u i ^ l) (x i ^ l)
+          ((l:K) * (u i / x i) * x i ^ l) := by
+        induction l with
+        | zero => simpa using constJet i (1:K)
+        | succ l hl =>
+          rw [pow_succ, pow_succ, Nat.cast_succ]
+          convert Jet.mul hi hl ha using 1
+          field_simp
+      simpa [hj, mul_assoc] using Jet.mul hi (hpow (e i)) hD
+    · have ha : Jet i (arc x u j ^ e j) (x j ^ e j) 0 := by
+        rcases lt_or_gt_of_ne h with lt | gt
+        · rw [low j (mem_insert_self ..) lt]
+          simpa using constJet i (1:K)
+        · have hb : Jet i (arc x u j) (x j) 0 := by
+            refine ⟨X^(j-i-1)*C (u j), ?_⟩
+            have he : (X:K[X])^j = X^i * X * X^(j-i-1) := by
+              rw [← pow_succ, ← pow_add, show i+1+(j-i-1) = j by omega]
+            rw [arc, he, map_zero, zero_add]
+            ring
+          generalize e j = m
+          induction m with
+          | zero => simpa using constJet i (1:K)
+          | succ m hm => simpa [pow_succ] using Jet.mul hi hm hb
+      simpa [Ne.symm h, mul_left_comm, mul_comm, mul_assoc] using Jet.mul hi ha hD
+
+def value (s : Finset E) (D : Finset ℕ) (e : E → ℕ → ℕ) (c : E → K) (x : ℕ → K) :=
+  ∑ a ∈ s, c a * ∏ j ∈ D, x j ^ e a j
+
+private noncomputable def poly (s : Finset E) (D : Finset ℕ) (e : E → ℕ → ℕ)
+    (c : E → K) (x u : ℕ → K) :=
+  ∑ a ∈ s, C (c a) * ∏ j ∈ D, arc x u j ^ e a j
+
+private theorem sumJet (s : Finset E) (D : Finset ℕ) (i : ℕ) (hi : 0 < i) (mem : i ∈ D)
+    (e : E → ℕ → ℕ) (c : E → K) (x u : ℕ → K) (hxi : x i ≠ 0)
+    (low : ∀ a ∈ s, ∀ j ∈ D, j < i → e a j = 0) :
+    Jet i (poly s D e c x u) (value s D e c x)
+      (u i / x i * value s D e (fun a => c a * (e a i : K)) x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa [poly,value] using constJet i (0:K)
+  | @insert a s ha ih =>
+    have h := Jet.mul hi (constJet i (c a))
+      (prodJet D i hi x u hxi (e a) (low a (mem_insert_self ..)))
+    have r := h.add (ih (fun b hb => low b (mem_insert_of_mem hb)))
+    simp only [poly,value,sum_insert ha,mem, ↓reduceIte] at r ⊢
+    convert r using 1
+    ring
+
+def ps (l : List K) (j : ℕ) := (l.map fun y => y ^ j).sum
+
+/-- Short moment interpolation with an avoidance condition. -/
+def Blocks (K : Type*) [Field K] (D : Finset ℕ) (d B : ℕ) : Prop :=
+  ∀ (Z : Finset ℕ), Z ⊆ D → Z.card ≤ d → ∀ b : ℕ → K,
+    ∃ l : List K, l.length ≤ B ∧ ∀ j ∈ D, (b j + ps l j = 0 ↔ j ∈ Z)
+
+private theorem join (l t : List K) (z : K) (j : ℕ) :
+    ps (l ++ t.map (z * ·)) j = ps l j + z ^ j * ps t j := by
+  simp only [ps, List.map_append, List.sum_append, List.map_map]
+  congr 1
+  induction t with
+  | nil => simp
+  | cons a t h => simp only [List.map_cons, List.sum_cons, Function.comp_apply,
+      mul_pow, h, mul_add]
+
+variable [CharZero K]
+
+private theorem extend (s : Finset E) (D Z : Finset ℕ) (e : E → ℕ → ℕ)
+    (c : E → K) (x u : ℕ → K) (m : ℕ → ℕ)
+    (pos : ∀ j ∈ D, 0 < j) (hu : ∀ j ∈ D, u j = 0 ↔ j ∈ Z)
+    (hx : ∀ j ∈ Z, x j = 0) (mz : ∀ j ∈ Z, m j = 0)
+    (le : ∀ a ∈ s, ∀ j ∈ D, m j ≤ e a j)
+    (nz : poly s D (fun a j => e a j - m j) c x u ≠ 0) :
+    ∃ z : K, (∀ j ∈ D, x j + z ^ j * u j = 0 ↔ j ∈ Z) ∧
+      value s D e c (fun j => x j + z ^ j * u j) ≠ 0 := by
+  let U := D \ Z
+  let R := poly s D (fun a j => e a j - m j) c x u
+  have ha : ∀ j ∈ U, arc x u j ≠ 0 := by
+    intro j hj h
+    obtain ⟨mem,notmem⟩ := mem_sdiff.mp hj
+    have eq := (pos j mem).ne'
+    have := congrArg (fun p : K[X] => p.coeff j) h
+    exact notmem ((hu j mem).mp (by simpa [arc, coeff_C,eq,Ne.symm eq] using this))
+  have hn : R * ∏ j ∈ U, arc x u j ≠ 0 :=
+    mul_ne_zero nz (prod_ne_zero_iff.mpr ha)
+  obtain ⟨z,hz⟩ : ∃ z : K, eval z (R * ∏ j ∈ U, arc x u j) ≠ 0 := by
+    by_contra! h
+    exact hn (Polynomial.funext fun z => by rw [h, eval_zero])
+  rw [eval_mul,eval_prod] at hz
+  let y := fun j => x j + z ^ j * u j
+  have good (j : ℕ) (hj : j ∈ D) : y j = 0 ↔ j ∈ Z := by
+    by_cases hh : j ∈ Z
+    · simp [y, hx j hh, (hu j hj).mpr hh, hh]
+    · have hne := prod_ne_zero_iff.mp (right_ne_zero_of_mul hz) j (mem_sdiff.mpr ⟨hj,hh⟩)
+      simpa [arc,y,hh,mul_comm (z^j) (u j)] using hne
+  refine ⟨z,good,?_⟩
+  have hm : ∏ j ∈ D, y j ^ m j ≠ 0 := by
+    refine prod_ne_zero_iff.mpr fun j hj => ?_
+    by_cases hh : j ∈ Z
+    · simp [mz j hh]
+    exact pow_ne_zero _ (mt (good j hj).mp hh)
+  have id : value s D e c y = eval z R * ∏ j ∈ D, y j ^ m j := by
+    simp only [R, poly, value, eval_finsetSum, eval_mul, eval_C, eval_prod, eval_pow,
+      arc, eval_add, eval_X, sum_mul]
+    refine sum_congr rfl fun a ha' => ?_
+    rw [mul_assoc, ← prod_mul_distrib]
+    congr 1
+    exact prod_congr rfl fun j hj => by rw [← pow_add, Nat.sub_add_cancel (le a ha' j hj)]
+  rw [show value s D e c (fun j => x j + z ^ j * u j) = _ from id]
+  exact mul_ne_zero (left_ne_zero_of_mul hz) hm
+
+private theorem sieve (D : Finset ℕ) (pos : ∀ j ∈ D, 0 < j) (b : ℕ → K)
+    {d B : ℕ} (blocks : Blocks K D d B)
+    (h : ℕ) (Z : Finset ℕ) (zsub : Z ⊆ D) (budget : Z.card + h ≤ d)
+    (s : Finset E) (hs : s.Nonempty) (size : s.card < 2 ^ (h + 1))
+    (e : E → ℕ → ℕ) (c : E → K) (cz : ∀ a ∈ s, c a ≠ 0)
+    (dist : ∀ a ∈ s, ∀ a' ∈ s, a ≠ a' → ∃ j ∈ D, e a j ≠ e a' j)
+    (ze : ∀ a ∈ s, ∀ j ∈ Z, e a j = 0) :
+    ∃ l : List K, l.length ≤ (h+1)*B ∧
+      (∀ j ∈ D, b j + ps l j = 0 ↔ j ∈ Z) ∧
+      value s D e c (fun j => b j + ps l j) ≠ 0 := by
+  classical
+  by_cases big : 1 < s.card
+  case neg =>
+    obtain ⟨l,hl,hx⟩ := blocks Z zsub (by omega) b
+    refine ⟨l,hl.trans (by rw [Nat.succ_mul]; omega),hx,?_⟩
+    obtain ⟨a,ha⟩ := hs
+    have eq : s = {a} := eq_singleton_iff_unique_mem.mpr
+      ⟨ha,fun a' h' => card_le_one.mp (by omega : s.card ≤ 1) a' h' a ha⟩
+    have cn := cz a ha
+    have en := ze a ha
+    rw [eq,value,sum_singleton]
+    refine mul_ne_zero cn (prod_ne_zero_iff.mpr fun j hj => ?_)
+    by_cases h0 : j ∈ Z
+    · simp [en j h0]
+    exact pow_ne_zero _ (mt (hx j hj).mp h0)
+  cases h with
+  | zero => norm_num at size; omega
+  | succ h =>
+    let m := fun j => s.inf' hs (fun a => e a j)
+    let f := fun a j => e a j - m j
+    have le (a) (ha : a ∈ s) (j) : m j ≤ e a j := inf'_le _ ha
+    have eqe (a) (ha : a ∈ s) (j) : f a j + m j = e a j := Nat.sub_add_cancel (le a ha j)
+    have fd : ∀ a ∈ s, ∀ a' ∈ s, a ≠ a' → ∃ j ∈ D, f a j ≠ f a' j := by
+      intro a ha a' ha' ne
+      obtain ⟨j,hj,hne⟩ := dist a ha a' ha' ne
+      exact ⟨j,hj,fun he => hne (by rw [← eqe a ha j, ← eqe a' ha' j, he])⟩
+    have fz (a) (ha : a ∈ s) (j) (hj : j ∈ Z) : f a j = 0 := by
+      simp [f,ze a ha j hj]
+    have mz (j) (hj : j ∈ Z) : m j = 0 := by
+      obtain ⟨a,ha⟩ := hs
+      exact Nat.eq_zero_of_le_zero ((le a ha j).trans (ze a ha j hj).le)
+    let U := D.filter fun j => ∃ a ∈ s, f a j ≠ 0
+    have un : U.Nonempty := by
+      obtain ⟨a,ha,a',ha',ne⟩ := one_lt_card.mp big
+      obtain ⟨j,hj,hn⟩ := fd a ha a' ha' ne
+      refine ⟨j,mem_filter.mpr ⟨hj,?_⟩⟩
+      by_cases h0 : f a j = 0
+      · exact ⟨a',ha',hn.symm.trans_eq h0⟩
+      exact ⟨a,ha,h0⟩
+    let i := U.min' un
+    have ii : i ∈ U := min'_mem U un
+    obtain ⟨hi,a,ha,hn⟩ := mem_filter.mp ii
+    have ni : i ∉ Z := fun h0 => hn (fz a ha i h0)
+    have low : ∀ a ∈ s, ∀ j ∈ D, j < i → f a j = 0 := by
+      intro v hv j hj lt
+      by_contra h'
+      exact lt.not_ge (min'_le U j (mem_filter.mpr ⟨hj,v,hv,h'⟩))
+    obtain ⟨t,ht,hu⟩ := blocks Z zsub (by omega) (fun _ => 0)
+    simp only [zero_add] at hu
+    have lift (l : List K) (hl : l.length ≤ (h+1)*B)
+        (hx : ∀ j ∈ Z, b j + ps l j = 0)
+        (nz : poly s D f c (fun j => b j + ps l j) (ps t) ≠ 0) :
+        ∃ l : List K, l.length ≤ (h+1+1)*B ∧
+          (∀ j ∈ D, b j + ps l j = 0 ↔ j ∈ Z) ∧
+          value s D e c (fun j => b j + ps l j) ≠ 0 := by
+      obtain ⟨z,hz,nz'⟩ := extend s D Z e c (fun j => b j + ps l j) (ps t) m
+        pos hu hx mz (fun a ha j _ => le a ha j) nz
+      refine ⟨l ++ t.map (z * ·),?_,?_,?_⟩
+      · rw [List.length_append,List.length_map,Nat.succ_mul]
+        exact Nat.add_le_add hl ht
+      · simpa only [join,← add_assoc] using hz
+      · simpa only [join,← add_assoc] using nz'
+    rw [pow_succ] at size
+    by_cases small : 2 * (s.filter fun a => f a i ≠ 0).card ≤ s.card
+    · let A := s.filter fun a => f a i ≠ 0
+      have sub : A ⊆ s := filter_subset _ _
+      have card : A.card < 2^(h+1) := by unfold A; omega
+      let c' := fun a => c a * (f a i : K)
+      obtain ⟨l,hl,hx,nz⟩ := sieve D pos b blocks h Z zsub (by omega) A
+        ⟨a,mem_filter.mpr ⟨ha,hn⟩⟩ card f c'
+        (fun v hv => mul_ne_zero (cz v (sub hv)) (Nat.cast_ne_zero.mpr (mem_filter.mp hv).2))
+        (fun v hv w hw => fd v (sub hv) w (sub hw)) (fun v hv => fz v (sub hv))
+      have ne := mt (hx i hi).mp ni
+      refine lift l hl (fun j hj => (hx j (zsub hj)).mpr hj) ?_
+      apply Jet.nonzero (pos i hi) (sumJet s D i (pos i hi) hi f c _ (ps t) ne low)
+      apply mul_ne_zero (div_ne_zero (mt (hu i hi).mp ni) ne)
+      unfold value
+      rw [← sum_subset sub (fun v hv h => ?_)]
+      · exact nz
+      · have he : f v i = 0 := by_contra fun ne' => h (mem_filter.mpr ⟨hv,ne'⟩)
+        simp [he]
+    · let A := s.filter fun a => f a i = 0
+      have sub : A ⊆ s := filter_subset _ _
+      have ha0 : A.Nonempty := by
+        obtain ⟨v,hv,he⟩ := exists_mem_eq_inf' hs (fun v => e v i)
+        exact ⟨v,mem_filter.mpr ⟨hv,Nat.sub_eq_zero_of_le he.ge⟩⟩
+      have card : A.card < 2^(h+1) := by
+        have htotal := s.card_filter_add_card_filter_not (fun a => f a i = 0)
+        change ¬ 2 * (s.filter fun a => ¬ f a i = 0).card ≤ s.card at small
+        unfold A
+        omega
+      have iz : insert i Z ⊆ D := insert_subset hi zsub
+      obtain ⟨l,hl,hx,nz⟩ := sieve D pos b blocks h (insert i Z) iz
+        (by rw [card_insert_of_notMem ni]; omega) A ha0 card f c (fun v hv => cz v (sub hv))
+        (fun v hv w hw => fd v (sub hv) w (sub hw)) (by
+          intro v hv j hj
+          rcases mem_insert.mp hj with rfl | hj'
+          · exact (mem_filter.mp hv).2
+          exact fz v (sub hv) j hj')
+      refine lift l hl (fun j hj => (hx j (zsub hj)).mpr (mem_insert_of_mem hj)) ?_
+      have eq : eval (0:K) (poly s D f c (fun j => b j + ps l j) (ps t)) =
+          value A D f c (fun j => b j + ps l j) := by
+        unfold value poly
+        rw [eval_finsetSum,← sum_subset sub (fun v hv h => ?_)]
+        · refine sum_congr rfl fun v _ => ?_
+          rw [eval_mul,eval_C,eval_prod]
+          congr 1
+          exact prod_congr rfl fun j hj => by simp [arc,zero_pow (pos j hj).ne']
+        · have he : f v i ≠ 0 := fun ne' => h (mem_filter.mpr ⟨hv,ne'⟩)
+          rw [eval_mul,eval_prod,prod_eq_zero hi, mul_zero]
+          simp [arc,zero_pow (pos i hi).ne',(hx i hi).mpr (mem_insert_self ..),zero_pow he]
+      exact fun h0 => nz (by rw [← eq,h0,eval_zero])
+termination_by h
+
+/-- A nonzero polynomial with fewer than 2^(d+1) monomials survives on at
+most (d+1)*B rows, for arbitrary additive shifts. Only short moment
+interpolation is assumed. See notes/hom-pins.md for its geometric proof. -/
+theorem sparse (D : Finset ℕ) (pos : ∀ j ∈ D, 0 < j) (b : ℕ → K)
+    {d B : ℕ} (blocks : Blocks K D d B)
+    (s : Finset E) (hs : s.Nonempty) (size : s.card < 2 ^ (d + 1))
+    (e : E → ℕ → ℕ) (c : E → K) (cz : ∀ a ∈ s, c a ≠ 0)
+    (dist : ∀ a ∈ s, ∀ a' ∈ s, a ≠ a' → ∃ j ∈ D, e a j ≠ e a' j) :
+    ∃ l : List K, l.length ≤ (d+1)*B ∧
+      value s D e c (fun j => b j + ps l j) ≠ 0 := by
+  obtain ⟨l,hl,_,nz⟩ := sieve D pos b blocks d ∅ (empty_subset _) (by simp)
+    s hs size e c cz dist (by simp)
+  exact ⟨l,hl,nz⟩
+
+end HomSieve
