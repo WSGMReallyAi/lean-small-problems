@@ -180,23 +180,24 @@ omit [Finite G] in
 /-- If each original block can use some unused goods to form a disjoint,
 strictly desired piece, one can improve along a cycle. Agents off the
 cycle retain their original bundles. -/
-theorem block_cycle (hz : Best u Z) (acc : Accessible u Z)
-    (non : (Big Z).Nonempty) (hx : Feasible X)
+theorem block_cycle_on {S P : Set I} (hz : Best u Z)
+    (acc : ∀ U, S ⊆ U → SinglesClosed u Z U → ∀ i ∉ P, i ∈ U)
+    (non : S.Nonempty) (hx : Feasible X)
     (hs : ∀ i, X i ⊆ Z i ∪ Free Z)
     (keep : ∀ i ∉ Big Z, X i = Z i)
-    (hp : ∀ i, Piece u Z (X i)) (want : ∀ i ∈ Big Z, ∃ q, u q (Z q) < u q (X i)) :
+    (hp : ∀ i, Piece u Z (X i)) (want : ∀ i ∈ S, ∃ q ∉ P, u q (Z q) < u q (X i)) :
     False := by
   classical
   let Rch := Reach u Z X
-  let U := {l | ∃ i ∈ Big Z, l ∈ Rch i}
-  have big : Big Z ⊆ U := fun i hi ↦ ⟨i,hi,root_mem u Z X i⟩
+  let U := {l | ∃ i ∈ S, l ∈ Rch i}
+  have big : S ⊆ U := fun i hi ↦ ⟨i,hi,root_mem u Z X i⟩
   have cu : SinglesClosed u Z U := by
     rintro i ⟨j,hj,he⟩ l hl hv
     exact ⟨j,hj,closed_reach u Z X j i he l (by rwa [keep l hl])⟩
-  obtain ⟨p,hi,maximal⟩ := Set.Finite.exists_maximalFor Rch (Big Z)
+  obtain ⟨p,hi,maximal⟩ := Set.Finite.exists_maximalFor Rch S
     (by toFinite_tac) non
-  obtain ⟨q,hq⟩ := want p hi
-  obtain ⟨l,hl,he⟩ := acc U big cu q
+  obtain ⟨q,hn,hq⟩ := want p hi
+  obtain ⟨l,hl,he⟩ := acc U big cu q hn
   have sub : Rch l ⊆ Rch p :=
     maximal hl (nested (closed_reach u Z X l q he p hq.le))
   obtain ⟨f,hf,eq,hw⟩ := move (sub he)
@@ -231,6 +232,16 @@ theorem block_cycle (hz : Best u Z) (acc : Accessible u Z)
     exact hf (hx hi hl)
   exact hq.not_ge (by rw [← aq]; exact (hz.opt A (good_of_pieces ha pieces val) val).1 q)
 
+
+omit [Finite G] in
+theorem block_cycle (hz : Best u Z) (acc : Accessible u Z)
+    (non : (Big Z).Nonempty) (hx : Feasible X)
+    (hs : ∀ i, X i ⊆ Z i ∪ Free Z)
+    (keep : ∀ i ∉ Big Z, X i = Z i)
+    (hp : ∀ i, Piece u Z (X i)) (want : ∀ i ∈ Big Z, ∃ q, u q (Z q) < u q (X i)) :
+    False := by
+  apply block_cycle_on (P := ∅) hz (fun U a b i _ ↦ acc U a b i) non hx hs keep hp
+  simpa using want
 
 /-- Complete each part lying in an initial bundle to r goods, using
 only the common free pool. The parts need not cover B. -/
@@ -311,6 +322,66 @@ lemma desired_piece (hu : ∀ i, StrictMono (u i))
   exact ⟨C,hs,⟨ne,fun _ ↦ ⟨proper,fun x hx ↦ low x (hs hx)⟩⟩,i,hi⟩
 
 
+/-- Complete a selected family of blocks from V. Only agents who can
+strictly prefer a candidate piece have to be accessible from the family. -/
+theorem parts_limit {S P : Set I} {V : Set G}
+    (hu : ∀ i, StrictMono (u i)) (hz : Best u Z)
+    (hv : ∀ i, u i (Z i) ≤ u i (Y i))
+    (bad : Fails u Y k B) (size : B.ncard = k + r)
+    (acc : ∀ U, S ⊆ U → SinglesClosed u Z U → ∀ i ∉ P, i ∈ U)
+    (non : S.Nonempty) (sm : S ⊆ Big Z) (vb : V ⊆ B)
+    (sub : V ⊆ Items Z S ∪ Free Z)
+    (low : ∀ x ∈ V, ∀ i, u i {x} < u i (Z i))
+    (avoid : ∀ C ⊆ V, Piece u Z C → C.ncard ≤ r → ∀ q ∈ P, u q C ≤ u q (Z q)) :
+    V.ncard < S.ncard * r := by
+  classical
+  by_contra! room
+  have cap (i) (hi : i ∈ S) : (V ∩ Z i).ncard ≤ r := by
+    by_contra! h
+    obtain ⟨A,ha,_,hc⟩ := exists_subset_ncard_eq h.le
+    have lt : A ⊂ Z i := by
+      refine ⟨ha.trans inter_subset_right,fun he ↦ ?_⟩
+      have := ncard_le_ncard (show V ∩ Z i ⊆ A from inter_subset_right.trans he)
+      omega
+    exact threat hv bad size (ha.trans (inter_subset_left.trans vb)) hc.ge
+      (hz.proper i (sm hi) A lt)
+  obtain ⟨A,ha,hp⟩ := complete_parts Z S V room sub cap
+  have pick (i) (hi : i ∈ S) :
+      ∃ C ⊆ A i, Piece u Z C ∧ ∃ q, u q (Z q) < u q C :=
+    desired_piece hu (fun x hx ↦ low x ((hp i hi).1 hx).1)
+      (threat hv bad size ((hp i hi).1.trans (inter_subset_left.trans vb))
+        (hp i hi).2.ge)
+  choose! C cs cp cw using pick
+  let X (i : I) := if i ∈ S then C i else Z i
+  have stay (i) (hi : i ∉ S) : X i = Z i := by simp [X,hi]
+  have inside (i) (hi : i ∈ S) : X i ⊆ A i := by simpa [X,hi] using cs i hi
+  have bound (i) : X i ⊆ Z i ∪ Free Z := by
+    by_cases h : i ∈ S
+    · exact (inside i h).trans ((hp i h).1.trans inter_subset_right)
+    rw [stay i h]; exact subset_union_left
+  have compat (i l x) (hi : x ∈ X i) (hl : x ∈ Z l) : i = l := by
+    rcases bound i hi with h | h
+    · exact hz.alloc h hl
+    exact False.elim (h l hl)
+  have hx : Feasible X := by
+    intro i l x hi hl
+    by_cases a : i ∈ S
+    · by_cases b : l ∈ S
+      · exact ha (inside _ a hi) (inside _ b hl)
+      exact compat _ _ _ hi (stay l b ▸ hl)
+    exact (compat _ _ _ hl (stay i a ▸ hi)).symm
+  apply block_cycle_on hz acc non hx bound (fun i hi ↦ stay i (fun h ↦ hi (sm h)))
+  · intro i
+    by_cases h : i ∈ S
+    · simpa [X,h] using cp i h
+    rw [stay i h]; exact hz.toGood.piece i
+  intro i hi
+  obtain ⟨q,hq⟩ := cw i hi
+  have subC := (cs i hi).trans ((hp i hi).1.trans inter_subset_left)
+  have sizeC := (ncard_le_ncard (cs i hi)).trans (hp i hi).2.le
+  refine ⟨q,fun h ↦ hq.not_ge (avoid _ subC (cp i hi) sizeC q h),?_⟩
+  simpa [X,hi] using hq
+
 /-- A failed bundle cannot contain enough ordinary goods to complete
 every initial block if the original singletons are accessible. -/
 theorem block_limit (hu : ∀ i, StrictMono (u i)) (hz : Best u Z)
@@ -334,46 +405,7 @@ theorem block_limit (hu : ∀ i, StrictMono (u i)) (hz : Best u Z)
     simp only [Free,mem_ofPred_eq,not_forall,not_not] at e
     obtain ⟨i,hi⟩ := e
     exact .inl ⟨i,by_contradiction fun h ↦ hn ⟨i,by simp [h],hi⟩,hi⟩
-  have cap (i) (hi : i ∈ Big Z) : (V ∩ Z i).ncard ≤ r := by
-    by_contra! h
-    obtain ⟨A,ha,_,hc⟩ := exists_subset_ncard_eq h.le
-    have lt : A ⊂ Z i := by
-      refine ⟨ha.trans inter_subset_right,fun he ↦ ?_⟩
-      have := ncard_le_ncard (show V ∩ Z i ⊆ A from inter_subset_right.trans he)
-      omega
-    exact threat hv bad size (ha.trans (inter_subset_left.trans sdiff_subset)) hc.ge
-      (hz.proper i hi A lt)
-  obtain ⟨A,ha,hp⟩ := complete_parts Z (Big Z) V room sub cap
-  have pick (i) (hi : i ∈ Big Z) :
-      ∃ C ⊆ A i, Piece u Z C ∧ ∃ q, u q (Z q) < u q C :=
-    desired_piece hu (fun x hx ↦ low x ((hp i hi).1 hx).1.2)
-      (threat hv bad size ((hp i hi).1.trans (inter_subset_left.trans sdiff_subset))
-        (hp i hi).2.ge)
-  choose! C cs cp cw using pick
-  let X (i : I) := if i ∈ Big Z then C i else Z i
-  have stay (i) (hi : i ∉ Big Z) : X i = Z i := by simp [X,hi]
-  have inside (i) (hi : i ∈ Big Z) : X i ⊆ A i := by simpa [X,hi] using cs i hi
-  have bound (i) : X i ⊆ Z i ∪ Free Z := by
-    by_cases h : i ∈ Big Z
-    · exact (inside i h).trans ((hp i h).1.trans inter_subset_right)
-    rw [stay i h]; exact subset_union_left
-  have compat (i l x) (hi : x ∈ X i) (hl : x ∈ Z l) : i = l := by
-    rcases bound i hi with h | h
-    · exact hz.alloc h hl
-    exact False.elim (h l hl)
-  have hx : Feasible X := by
-    intro i l x hi hl
-    by_cases a : i ∈ Big Z
-    · by_cases b : l ∈ Big Z
-      · exact ha (inside _ a hi) (inside _ b hl)
-      exact compat _ _ _ hi (stay l b ▸ hl)
-    exact (compat _ _ _ hl (stay i a ▸ hi)).symm
-  apply block_cycle hz acc non hx bound stay
-  · intro i
-    by_cases h : i ∈ Big Z
-    · simpa [X,h] using cp i h
-    rw [stay i h]; exact hz.toGood.piece i
-  intro i hi
-  simpa only [X,ite_eq_left hi] using cw i hi
+  exact (parts_limit (P := ∅) hu hz hv bad size (fun U a b i _ ↦ acc U a b i)
+    non Subset.rfl sdiff_subset sub (fun x hx ↦ low x hx.2) (by simp)) |>.not_ge room
 
 end FairMany.Growing
