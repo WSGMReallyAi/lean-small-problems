@@ -80,10 +80,11 @@ private lemma interval (hd : δ < 1) (hL : 4 ≤ L) (hm : 1 ≤ M) (hml : M ≤ 
   · have := mul_le_mul_of_nonneg_left logh (Nat.cast_nonneg (α := ℝ) H.primeCounting)
     exact (sub_le_self _ (mul_nonneg (Nat.cast_nonneg _) h₁.le)).trans (this.trans ph)
 
-private lemma choose_moduli (ab : a ≠ b) (hn : 0 < n) (hL : 1 < L) (lx : log n ≤ L)
+private lemma choose_moduli {m : ℕ} (pos : 0 < m)
+    (ab : a ≠ b) (hn : 0 < n) (hL : 1 < L) (lx : log n ≤ L)
     (S : Finset ℕ) (hs : ∀ p ∈ S, L ≤ p ∧ p ≤ H ∧ Nat.Prime p)
     (budget : 2 * (L : ℝ) ≤ (1 - δ) * (S.card * log L)) :
-    Can (S.card * (H + 2)) (replicate n a ++ replicate n b) δ := by
+    Modular.LocalTest (S.card * (H + 2)) a b m n δ := by
   let e := S.equivFin.symm
   let p := fun i => (e i).val
   have spec (i) : L ≤ p i ∧ p i ≤ H ∧ Nat.Prime (p i) := hs _ (e i).property
@@ -108,15 +109,16 @@ private lemma choose_moduli (ab : a ≠ b) (hn : 0 < n) (hL : 1 < L) (lx : log n
     rw [he, Nat.cast_zero, zero_mul, mul_zero] at budget
     have : 0 < (L : ℝ) := by positivity
     linarith
-  refine Modular.upper ab p ?_ (fun i => (spec i).1) (fun i => (spec i).2.1)
-    (by omega) hn hm hq hg
+  refine Modular.local_test hn ab p ?_ (fun i => (spec i).1) (fun i => (spec i).2.1)
+    (by omega) pos hm hq hg
   intro i j hij
   apply (Nat.coprime_primes (spec i).2.2 (spec j).2.2).mpr
   exact fun h => hij (e.injective (Subtype.ext h))
 
-theorem upper_uniform (hd : δ < 1) :
+theorem local_uniform (hd : δ < 1) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
-      ∀ {A : Type} {a b : A}, a ≠ b → ∃ k, Can k (replicate n a ++ replicate n b) δ ∧
+      ∀ {A : Type} {a b : A}, a ≠ b → ∀ m : ℕ, 0 < m →
+        ∃ k, Modular.LocalTest k a b m n δ ∧
         (k : ℝ) * log (log n) ≤ C * (log n) ^ 2 := by
   obtain ⟨M, hm, sc⟩ := scale hd
   obtain ⟨N, bound⟩ := pi_upper
@@ -140,8 +142,8 @@ theorem upper_uniform (hd : δ < 1) :
     obtain ⟨p₁, p₂⟩ := mem_sdiff.mp hp
     have pr := Nat.mem_primesLE.mp p₁
     exact ⟨le_of_not_ge (fun h => p₂ (Nat.mem_primesLE.mpr ⟨h, pr.2⟩)), pr⟩
-  intro A a b ab
-  refine ⟨_, choose_moduli ab hn (by omega : 1 < L) hl S spec budget, ?_⟩
+  intro A a b ab m pos
+  refine ⟨_, choose_moduli pos ab hn (by omega : 1 < L) hl S spec budget, ?_⟩
   have xx : 0 < log n := by linarith
   have hq := (mul_le_mul_of_nonneg_left (log_le_log xx hl)
     (Nat.cast_nonneg (α := ℝ) S.card)).trans cost
@@ -157,6 +159,17 @@ theorem upper_uniform (hd : δ < 1) :
     _ = 8 * (H : ℝ) ^ 2 := by ring
     _ ≤ 8 * (2 * M * log n) ^ 2 := by gcongr
     _ = _ := by ring
+
+theorem upper_uniform (hd : δ < 1) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
+      ∀ {A : Type} {a b : A}, a ≠ b → ∃ k, Can k (replicate n a ++ replicate n b) δ ∧
+        (k : ℝ) * log (log n) ≤ C * (log n) ^ 2 := by
+  obtain ⟨C,hc,h⟩ := local_uniform hd
+  refine ⟨C,hc,?_⟩
+  filter_upwards [h, eventually_gt_atTop 0] with n hn pos
+  intro A a b ab
+  obtain ⟨k,hw,cost⟩ := hn ab n pos
+  exact ⟨k,hw.can,cost⟩
 
 theorem upper (ab : a ≠ b) (hd : δ < 1) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,

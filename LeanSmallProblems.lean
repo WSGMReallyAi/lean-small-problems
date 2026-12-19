@@ -107,6 +107,15 @@ public import LeanSmallProblems.GillMod
 public import LeanSmallProblems.GillGrowth
 public import LeanSmallProblems.GillSmallGap
 public import LeanSmallProblems.GillPhase
+public import LeanSmallProblems.GillCycles
+public import LeanSmallProblems.GillResidual
+public import LeanSmallProblems.GillFourier
+public import LeanSmallProblems.GillPower
+public import LeanSmallProblems.GillBoundary
+public import LeanSmallProblems.GillVariableLower
+public import LeanSmallProblems.GillMix
+public import LeanSmallProblems.GillDeviation
+public import LeanSmallProblems.GillVariable
 public import LeanSmallProblems.HomProfile
 public import LeanSmallProblems.HomIsolation
 public import LeanSmallProblems.HomChannels

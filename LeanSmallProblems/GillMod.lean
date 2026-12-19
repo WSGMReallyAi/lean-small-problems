@@ -159,14 +159,20 @@ private theorem modulus_count (p : Fin q → ℕ) (cop : Pairwise (fun i j => Na
     _ ≤ d := Nat.le_of_dvd hd prod
     _ ≤ m := le
 
-/-- Pick one of q coprime moduli uniformly. Count the initial a's until
-the first b, then accept exactly the all-b continuations of a correct residue. -/
-theorem upper (ab : a ≠ b) (p : Fin q → ℕ)
+/-- A residue test. Any rival escaping the strict gap must be well formed
+and its boundary must be farther than B from the target. -/
+def LocalTest (k : ℕ) (a b : A) (m B : ℕ) (δ : ℝ) :=
+  ∃ M : PFA A k, M.score (replicate m a ++ replicate m b) = 1 ∧
+    ∀ w : List A, w.length = m + m → w ≠ replicate m a ++ replicate m b →
+      M.score w < 1 - δ ∨
+        ∃ r s, w = replicate r a ++ replicate s b ∧ (m + B < r ∨ r + B < m)
+
+theorem local_test {B : ℕ} (radius : 0 < B) (ab : a ≠ b) (p : Fin q → ℕ)
     (cop : Pairwise (fun i j => Nat.Coprime (p i) (p j)))
     (lo : ∀ i, L ≤ p i) (hi : ∀ i, p i ≤ K) (hl : 0 < L)
-    (pos : 0 < m) (hm : m < L ^ t) (hq : 0 < q)
+    (pos : 0 < m) (hm : B < L ^ t) (hq : 0 < q)
     {δ : ℝ} (gap : (t : ℝ) ≤ (1 - δ) * q) :
-    Can (q * (K + 2)) (replicate m a ++ replicate m b) δ := by
+    LocalTest (q * (K + 2)) a b m B δ := by
   classical
   have hp (i) := hl.trans_le (lo i)
   let init := fun i => (i, res (p i) (hp i) (hi i) 0)
@@ -190,7 +196,14 @@ theorem upper (ab : a ≠ b) (p : Fin q → ℕ)
   have size : Fintype.card (Fin q × State K) = q * (K + 2) := by simp [State, Nat.add_assoc]
   have qp : (0 : ℝ) < q := by exact_mod_cast hq
   rw [← size]
-  refine ⟨machine qp init step ok, fun w hw hn => ?_⟩
+  refine ⟨machine qp init step ok, ?_, ?_⟩
+  · rw [probability]
+    change ((S target).card : ℝ) / q = 1
+    rw [full, card_univ, Fintype.card_fin, div_self qp.ne']
+  intro w hw hn
+  by_cases far : ∃ r s, w = replicate r a ++ replicate s b ∧ (m + B < r ∨ r + B < m)
+  · exact .inr far
+  left
   have small : (S w).card < t := by
     by_cases ne : (S w).Nonempty
     · obtain ⟨r, s, he, _⟩ := (spec w _).mp ne.choose_spec
@@ -204,8 +217,8 @@ theorem upper (ab : a ≠ b) (p : Fin q → ℕ)
         have cnt := congrArg (count a) (he.symm.trans he')
         have cnt : r = u := by simpa [count_replicate, ab.symm] using cnt
         rwa [cnt]
-      rw [he] at hw
-      simp only [length_append, length_replicate] at hw
+      have loB : r ≤ m + B := le_of_not_gt fun h => far ⟨r,s+1,he,.inl h⟩
+      have hiB : m ≤ r + B := le_of_not_gt fun h => far ⟨r,s+1,he,.inr h⟩
       rcases lt_or_gt_of_ne hr with h | h
       · exact modulus_count p cop lo hl hm _ (m-r) (by omega) (by omega)
           fun i hi => (Nat.modEq_iff_dvd' h.le).mp (eq i hi)
@@ -215,9 +228,30 @@ theorem upper (ab : a ≠ b) (p : Fin q → ℕ)
       by_contra! bad
       rw [show t = 0 by omega, pow_zero] at hm
       omega
-  rw [probability, probability]
-  change ((S w).card : ℝ) / q < ((S target).card : ℝ) / q - δ
-  rw [full, card_univ, Fintype.card_fin, div_self qp.ne', div_lt_iff₀ qp]
+  rw [probability]
+  change ((S w).card : ℝ) / q < 1 - δ
+  rw [div_lt_iff₀ qp]
   exact lt_of_lt_of_le (by exact_mod_cast small) gap
+
+theorem LocalTest.can {k : ℕ} {δ : ℝ} (h : LocalTest k a b m m δ) :
+    Can k (replicate m a ++ replicate m b) δ := by
+  obtain ⟨M, full, test⟩ := h
+  refine ⟨M, fun w hw hn => ?_⟩
+  rw [full]
+  simp only [length_append, length_replicate] at hw
+  rcases test w hw hn with h | ⟨r,s,rfl,far⟩
+  · exact h
+  · simp only [length_append, length_replicate] at hw
+    omega
+
+/-- Pick one of q coprime moduli uniformly. Count the initial a's until
+the first b, then accept exactly the all-b continuations of a correct residue. -/
+theorem upper (ab : a ≠ b) (p : Fin q → ℕ)
+    (cop : Pairwise (fun i j => Nat.Coprime (p i) (p j)))
+    (lo : ∀ i, L ≤ p i) (hi : ∀ i, p i ≤ K) (hl : 0 < L)
+    (pos : 0 < m) (hm : m < L ^ t) (hq : 0 < q)
+    {δ : ℝ} (gap : (t : ℝ) ≤ (1 - δ) * q) :
+    Can (q * (K + 2)) (replicate m a ++ replicate m b) δ := by
+  exact (local_test pos ab p cop lo hi hl pos hm hq gap).can
 
 end Gill.Modular

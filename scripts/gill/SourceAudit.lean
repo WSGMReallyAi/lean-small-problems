@@ -1,4 +1,4 @@
-import LeanSmallProblems.GillGrowth
+import LeanSmallProblems.GillVariable
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Data.Finset.Max
@@ -143,6 +143,24 @@ theorem gill_uniform {δ : ℝ} (hδ : 0 < δ) (hd : δ < 1) :
 
 #check gill_uniform
 #print axioms gill_uniform
+
+/-- Variable gaps with both minima taken in the sense of Gill v4. -/
+theorem gill_variable {δ₀ : ℝ} (hd₀ : 0 < δ₀) (hu₀ : δ₀ < 1) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
+    ∀ {Ω : Type} [Finite Ω] {x y : Ω}, x ≠ y → ∀ (n : ℕ), 0 < n →
+      ∀ δ : ℝ, 0 ≤ δ → δ ≤ δ₀ →
+        let m := ((sInf (gillSet (replicate n x ++ replicate n y) δ) : ℕ) : ℝ)
+        let u := (n : ℝ) * sqrt δ
+        c * Gill.Variable.shape u ≤ m ∧ m ≤ C * Gill.Variable.shape u := by
+  obtain ⟨c,C,hc,hC,h⟩ := Gill.Variable.two_runs_uniform hd₀ hu₀
+  refine ⟨c,C,hc,hC,?_⟩
+  intro Ω _ x y hxy n hn δ hδ le
+  dsimp only
+  rw [(gill_min hxy hn (le.trans_lt hu₀)).csInf_eq]
+  exact h hxy n hn δ hδ le
+
+#check gill_variable
+#print axioms gill_variable
 end GillReview
 
 -- Display the actual types together with the dependency report.

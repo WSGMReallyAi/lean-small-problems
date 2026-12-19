@@ -1,5 +1,7 @@
 # 固定间隔下 aⁿbⁿ 的渐近阶
 
+最新结果见[变化间隔第三版](gill-shrinking-v3.pdf)与[形式化复现](#第三版与-lean-复现)。前两版的验证状态按当时进度保留。
+
 [英文研究说明](gill-two-runs.pdf) · [LaTeX 源文件](gill-two-runs.tex) · [代码提交](https://github.com/WSGMReallyAi/lean-small-problems/tree/7afdecec3ad76c45228edaabe7fe22565d0d4f98)
 
 沿用 [Gill](gill.md) 的概率自动机和严格间隔定义。固定不同字母 a,b 和 0 < δ < 1。令 K(n) = A_{P,δ}(aⁿbⁿ)。得到
@@ -114,6 +116,48 @@
 3. 截断到 2t 次多项式。在单位圆上乘 P−z⁻¹I 后只剩两个端点。再取 2t+1 次单位根平均，指数范围 [−2t,2t] 内只有零次项留下。矩阵 H 的像空间至多 k 维，以像空间的标准正交基开始扩充，余下的对角元均为零。得到 ‖Pᵗ(Pᵈ−I)‖∞ ≤ 16386k⁷d/(t+1)。此法包含 t=0、单位圆特征值以及非正规矩阵。
 4. 两侧共同位移后得到 u≤10⁵k⁷d，因为 4√2·16386<10⁵。令 x=log u。对足够大的 u，若 k≤x² 则 x/2≤8√(6k log x)，所以 k≥x²/(1536 log x)。有界 u 只需 k≥1。若 n²δ→∞，即使增长任意慢也有 u→∞，全部估计都在 u 轴上切分。若 n²δ 仅无界，只能沿子序列推出状态数无界，不能推出整列趋于无穷。
 
-#### Lean 覆盖边界
+#### 第二版的 Lean 覆盖边界
 
 执行 `lake build LeanSmallProblems.GillPhase` 和 `lake env lean scripts/gill/Phase.lean`。八个声明均只依赖 propext、Classical.choice、Quot.sound。energy 对应单行能量式，orbit 通过逐行复投影给出轨道逼近，chord_upper、chord_lower、amplify、multiple 证明相位放大，closed_walk 和 from_cycle 合成给定闭游走的结论。from_cycle 明确假设闭游走、起点振幅和误差预算。它尚未构造公共环族。选环存在性、有限傅里叶与秩估计、两侧转移、变化间隔上界和统一换算还需形式化。固定间隔 A 以及很小间隔的两状态结果见[单版本核验](gill-audit.md)。
+
+## 第三版与 Lean 复现
+
+[英文六页证明](gill-shrinking-v3.pdf) · [LaTeX 源码](gill-shrinking-v3.tex) · [主定理](../LeanSmallProblems/GillVariable.lean) · [原定义核验](../scripts/gill/SourceAudit.lean)
+
+固定 $0<\delta_0<1$。存在只依赖于 $\delta_0$ 的正数 $c,C$，对任意有限字母表、不同字母 $a,b$、正整数 $n$ 及 $0\le\delta\le\delta_0$，有
+
+$$
+c F(n\sqrt\delta)\le A_{P,\delta}(a^nb^n)\le C F(n\sqrt\delta),
+\qquad F(u)=\frac{\log^2(e+u)}{\log\log(e^e+u)}.
+$$
+
+下界常数甚至可取绝对常数。核心定理用逐个竞争串的严格不等式，对任意字母表类型成立。有限字母表上，脚本先证明竞争串分差的下确界可取到，再证明可行状态数的最小值就是 states。由此得到 GillReview.gill_variable，常数在字母表之前选取。
+
+Gill.Variable.bounded_iff 对固定字母对的任意指标族证明状态数有界当且仅当 $n^2\delta$ 有界。正向用周期长度总和界直接控制最小公倍数，反向只需控制 $F$ 的分子，分母始终至少为 1。结论覆盖 $\delta=0$，没有处理一般字符串的零间隔无界性，也不主张当 $\delta$ 趋于 1 时上界常数仍然统一。
+
+### 证明对照
+
+| 第三版 | 主要 Lean 声明 | 关键步骤 |
+|---|---|---|
+| 第 2 页与第 6 页 | SmallGap.loss_identity、SmallGap.deviation、Modular.local_test、Growth.local_uniform、PFA.mix_score、Variable.combine | 令 $r=1-1/(2n)$，$q=r^n$。对 $i+j=2n$，两状态分支的分差满足 $2q\Delta=r^{2j}(r^i-q)^2$。远处用该分支，近处及不合格式的串用模数分支。只要求混合机器的总分差严格超过实际间隔。 |
+| 第 3、4 页 | Phase.from_cycle、Phase.periods、Power.residual | 对平方误差选近似最大见证，按高振幅顶点递归删除互不相交的环。先定一张周期表，再对所有共同倍数、单位圆频率和向量证明残差不等式。 |
+| 第 5 页 | Fourier.central、Power.common_period | 用 $3t+1$ 个单位根取离散平均。将矩阵分解为 $UV$，把 $VU$ 的非零特征值转移给 $UV$，再用迹的循环性。无正规性或可对角化假设。 |
+| 第 5、6 页 | Power.boundary、Variable.lower | 两侧等长竞争串共用位移，混合项按原次序相乘。得到 $n\sqrt\delta\le 10^5 k^7d$，周期和至多 $2k$。切分点用 $(\log u)/56$，大参数区间有 $F(u)\le10752k$。 |
+| 第 1、6 页 | Variable.upper、Variable.two_runs_uniform、Variable.bounded_iff | 取 $B=\lceil K(e+u)\rceil$，一次保证素数计数阈值、严格分差和两个对数的比较。无需对实际间隔另取起始长度。 |
+
+表中声明均在 Gill 命名空间。第二版采用六状态平滑测试、紧集极大值和正交基论证，第三版改为上述形式以贴近 Lean。纸面证明以诱导无穷范数表述矩阵引理，Lean 直接对每个复列向量给出同一不等式。
+
+### 同一版本的复编
+
+使用仓库 lean-toolchain 与 lake-manifest.json。若尚无依赖缓存，可先执行 `lake exe cache get`。只复核 Gill 时执行以下命令。
+
+```bash
+set -e
+lake build LeanSmallProblems.GillVariable
+for f in Check SourceAudit Alphabet SmallGap Phase Power Variable
+do
+  lake env lean "scripts/gill/$f.lean"
+done
+```
+
+本轮从暂存树导出 Gill 源码、核验脚本和锁定配置，在新目录中仅复用依赖包，未复用本项目编译输出。20 个 Gill 模块全部重新编译通过。七个脚本依次打印 13、11、5、6、8、7、11 项公理报告，共 61 个不同声明，均只使用 propext、Classical.choice、Quot.sound。全仓另行执行 `lake build` 通过，原有 Erdos677 的 sorry 警告与这些声明无关。此为内部重编，A+ 的独立审稿、人工语义核对和首创性确认仍待完成。
