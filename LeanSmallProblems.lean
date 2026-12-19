@@ -67,6 +67,9 @@ public import LeanSmallProblems.GillLandau
 public import LeanSmallProblems.GillMod
 public import LeanSmallProblems.GillGrowth
 public import LeanSmallProblems.HomProfile
+public import LeanSmallProblems.HomIsolation
+public import LeanSmallProblems.HomChannels
+public import LeanSmallProblems.HomLeaves
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
