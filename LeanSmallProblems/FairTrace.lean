@@ -11,12 +11,18 @@ open Set Function
 variable {I G R : Type*} [LinearOrder R] [Finite I] [Finite G]
   {u : I → Set G → R} {Z Y X : I → Set G} {i j p : I} {k r : ℕ}
 
+/-- A recipient is either an original root or reachable from one via
+a strict first step and weak subsequent singleton trades. -/
+def Traced (u : I → Set G → R) (Z : I → Set G) (i : I) : Prop :=
+    ∃ b ∈ Big Z, b = i ∨ ∃ t ∉ Big Z, u b (Z b) < u b (Z t) ∧
+      i ∈ Reach u Z (singles Z univ) t
+
 omit [Finite G] in
 theorem trace_single (hz : Good u Z) (sat : Saturated Z Y)
     (v : ∀ l, u l (Z l) ≤ u l (Y l)) (up : ∀ l ∈ Big Z, u l (Z l) < u l (Y l))
     (bi : i ∈ Big Y) :
-    ∃ b ∈ Big Z, b = i ∨ ∃ t ∉ Big Z, u b (Z b) < u b (Z t) ∧
-      i ∈ Reach u Z (singles Z univ) t := by
+    Traced u Z i := by
+  unfold Traced
   by_contra! no
   let S := {l | i ∈ Reach u Z (singles Z univ) l} \ Big Z
   have a : i ∈ S := ⟨root_mem _ _ _ _,fun z ↦ (no i z).1 rfl⟩
@@ -36,15 +42,15 @@ theorem trace_single (hz : Good u Z) (sat : Saturated Z Y)
 
 omit [Finite G] in
 /-- The strict edge can start several singleton moves before i gets X p. -/
-lemma trace_guard (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
-    (opt : LocalBest u Z r) (sat : Saturated Z Y)
+lemma Traced.trace_guard (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
+    (opt : LocalBest u Z r) (tr : Traced u Z i)
     (v : ∀ l, u l (Z l) ≤ u l (Y l)) (up : ∀ l ∈ Big Z, u l (Z l) < u l (Y l))
-    (bi : i ∈ Big Y) (hx : Feasible X) (eq : X p = Y i)
+    (hx : Feasible X) (eq : X p = Y i)
     (hs : ∀ l, X l ⊆ Z l ∪ Free Z) (hp : ∀ l, Piece u Z (X l))
     (same : ∀ l ∉ Big Z, X l = Z l)
     (sizes : ∀ l, (X l).ncard ≤ r ∨ ∃ t, X l = Z t)
     (maxi : ∀ b ∈ Big Z, p ∈ Reach u Z X b → b ∈ Reach u Z X p) : False := by
-  obtain ⟨b,bb,e|⟨t,st,g,path⟩⟩ := trace_single hz sat v up bi
+  obtain ⟨b,bb,e|⟨t,st,g,path⟩⟩ := tr
   · subst i
     have gain : u b (Z b) < u b (X p) := by rw [eq]; exact up b bb
     exact cycle_guard hz opt sizes hx hs hp
@@ -56,14 +62,25 @@ lemma trace_guard (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
   exact cycle_guard hz opt sizes hx hs hp (nested pt (maxi b bb (nested tb pt))) gain
 
 omit [Finite G] in
-lemma no_loose (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
+lemma trace_guard (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
     (opt : LocalBest u Z r) (sat : Saturated Z Y)
     (v : ∀ l, u l (Z l) ≤ u l (Y l)) (up : ∀ l ∈ Big Z, u l (Z l) < u l (Y l))
-    (bi : i ∈ Big Y) (pc : Piece u Z (Y i)) (sz : (Y i).ncard ≤ r) :
+    (bi : i ∈ Big Y) (hx : Feasible X) (eq : X p = Y i)
+    (hs : ∀ l, X l ⊆ Z l ∪ Free Z) (hp : ∀ l, Piece u Z (X l))
+    (same : ∀ l ∉ Big Z, X l = Z l)
+    (sizes : ∀ l, (X l).ncard ≤ r ∨ ∃ t, X l = Z t)
+    (maxi : ∀ b ∈ Big Z, p ∈ Reach u Z X b → b ∈ Reach u Z X p) : False :=
+  (trace_single hz sat v up bi).trace_guard hu hz opt v up hx eq hs hp same sizes maxi
+
+omit [Finite G] in
+lemma Traced.no_loose (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
+    (opt : LocalBest u Z r) (tr : Traced u Z i)
+    (v : ∀ l, u l (Z l) ≤ u l (Y l)) (up : ∀ l ∈ Big Z, u l (Z l) < u l (Y l))
+    (pc : Piece u Z (Y i)) (sz : (Y i).ncard ≤ r) :
     ¬ Y i ⊆ Free Z := by
   classical
   intro sub
-  obtain ⟨b,bb,alt⟩ := trace_single hz sat v up bi
+  obtain ⟨b,bb,alt⟩ := tr
   let X l := if l = b then Y i else Z l
   have eq : X b = Y i := by simp [X]
   have same (l) (a : l ∉ Big Z) : X l = Z l := ite_eq_right (fun (e : l = b) ↦ a (e.symm ▸ bb))
@@ -94,25 +111,30 @@ lemma no_loose (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
   have bt := closed_reach _ _ _ _ i it b (by rw [eq]; exact v i)
   exact cycle_guard hz opt sizes hx hs hp bt (by rwa [same _ st])
 
-/-- A genuine mixing obstruction. Some old multi-item block is too small
-inside the failed bundle, and every other bundle touching it also uses
-a good from elsewhere in the original allocation. -/
-theorem mixed_source (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
-    (opt : LocalBest u Z r) (hy : Feasible Y) (sat : Saturated Z Y) (ac : Accessible u Z)
+omit [Finite G] in
+lemma no_loose (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
+    (opt : LocalBest u Z r) (sat : Saturated Z Y)
+    (v : ∀ l, u l (Z l) ≤ u l (Y l)) (up : ∀ l ∈ Big Z, u l (Z l) < u l (Y l))
+    (bi : i ∈ Big Y) (pc : Piece u Z (Y i)) (sz : (Y i).ncard ≤ r) :
+    ¬ Y i ⊆ Free Z :=
+  (trace_single hz sat v up bi).no_loose hu hz opt v up pc sz
+
+/-- Only the selected replacements need a trace. Other singletons may be lost. -/
+theorem mixed_traced (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
+    (opt : LocalBest u Z r) (hy : Feasible Y) (ac : Accessible u Z)
     (v : ∀ l, u l (Z l) ≤ u l (Y l)) (up : ∀ l ∈ Big Z, u l (Z l) < u l (Y l))
     (bad : Fails u Y k (Y j)) {s : ℕ} (size : (Y j).ncard = k + s)
-    (pc : ∀ l ∈ Big Y, l ≠ j → Piece u Z (Y l) ∧ (Y l).ncard ≤ r) :
-    ∃ t ∈ Big Z, (Y j ∩ Z t).ncard < s ∧
-      ∀ l ∈ Big Y, l ≠ j → (Z t ∩ Y l).Nonempty → ¬ Y l ⊆ Z t ∪ Free Z := by
+    (outside : ∀ t ∈ Big Z, (Y j ∩ Z t).ncard < s →
+      ∃ l, (Z t ∩ Y l).Nonempty ∧ Y l ⊆ Z t ∪ Free Z ∧
+        Traced u Z l ∧ Piece u Z (Y l) ∧ (Y l).ncard ≤ r) : False := by
   classical
-  by_contra! no
   let S := {t ∈ Big Z | (Y j ∩ Z t).ncard < s}
-  have pick (t) (e : t ∈ S) := no t e.1 e.2
+  have pick (t) (e : t ∈ S) := outside t e.1 e.2
   have ne : (Big Z).Nonempty := by
     by_contra h
     exact (show j ∉ (∅ : Set I) by simp)
       (ac ∅ (not_nonempty_iff_eq_empty.mp h).subset (by simp [SinglesClosed]) j)
-  choose! f bf nj hit sub using pick
+  choose! f hit sub tr pc sz using pick
   let X t := if t ∈ S then Y (f t) else Z t
   have eq (t) (a : t ∈ S) : X t = Y (f t) := ite_eq_left a
   have off (t) (a : t ∉ S) : X t = Z t := ite_eq_right a
@@ -139,18 +161,18 @@ theorem mixed_source (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
     exact (cross l i y (by rw [eq l g,← fl]; exact w) z).symm
   have hp (t) : Piece u Z (X t) := by
     by_cases a : t ∈ S
-    · rw [eq t a]; exact (pc _ (bf t a) (nj t a)).1
+    · rw [eq t a]; exact pc t a
     rw [off t a]; exact hz.piece _
   have sizes (t) : (X t).ncard ≤ r ∨ ∃ b, X t = Z b := by
     by_cases a : t ∈ S
-    · rw [eq t a]; exact .inl (pc _ (bf t a) (nj t a)).2
+    · rw [eq t a]; exact .inl (sz t a)
     exact .inr ⟨t,off t a⟩
   obtain ⟨p,bp,maxi⟩ := Set.Finite.exists_maximalFor (Reach u Z X) (Big Z)
     (by toFinite_tac) ne
   have back (b) (a : b ∈ Big Z) (h : p ∈ Reach u Z X b) : b ∈ Reach u Z X p :=
     maxi a (nested h) (root_mem _ _ _ _)
   by_cases e : p ∈ S
-  · exact trace_guard hu hz opt sat v up (bf p e) hx (eq p e) hs hp same sizes back
+  · exact (tr p e).trace_guard hu hz opt v up hx (eq p e) hs hp same sizes back
   have c : s ≤ (Y j ∩ Z p).ncard := le_of_not_gt fun h ↦ e ⟨bp,h⟩
   have h := threat v bad size (inter_subset_left (s := Y j) (t := Z p)) c
   have inc : Z p ⊆ Y j ∩ Z p := by_contradiction fun z ↦
@@ -168,5 +190,21 @@ theorem mixed_source (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
   obtain ⟨b,t,y⟩ := ac U big cl q
   exact cycle_guard hz opt sizes hx hs hp
     (nested (back b t (closed_reach _ _ _ _ q y p g.le)) y) g
+
+/-- A genuine mixing obstruction. Some old multi-item block is too small
+inside the failed bundle, and every other bundle touching it also uses
+a good from elsewhere in the original allocation. -/
+theorem mixed_source (hu : ∀ l, StrictMono (u l)) (hz : Good u Z)
+    (opt : LocalBest u Z r) (hy : Feasible Y) (sat : Saturated Z Y) (ac : Accessible u Z)
+    (v : ∀ l, u l (Z l) ≤ u l (Y l)) (up : ∀ l ∈ Big Z, u l (Z l) < u l (Y l))
+    (bad : Fails u Y k (Y j)) {s : ℕ} (size : (Y j).ncard = k + s)
+    (pc : ∀ l ∈ Big Y, l ≠ j → Piece u Z (Y l) ∧ (Y l).ncard ≤ r) :
+    ∃ t ∈ Big Z, (Y j ∩ Z t).ncard < s ∧
+      ∀ l ∈ Big Y, l ≠ j → (Z t ∩ Y l).Nonempty → ¬ Y l ⊆ Z t ∪ Free Z := by
+  by_contra! no
+  apply mixed_traced hu hz opt hy ac v up bad size
+  intro t b small
+  obtain ⟨l,bl,ne,hit,sub⟩ := no t b small
+  exact ⟨l,hit,sub,trace_single hz sat v up bl,pc l bl ne⟩
 
 end FairMany.Growing

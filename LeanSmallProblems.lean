@@ -87,6 +87,10 @@ public import LeanSmallProblems.FairColors
 public import LeanSmallProblems.FairFavorites
 public import LeanSmallProblems.FairPeel
 public import LeanSmallProblems.FairCrowd
+public import LeanSmallProblems.FairWeight
+public import LeanSmallProblems.FairReserve
+public import LeanSmallProblems.FairDemand
+public import LeanSmallProblems.FairTiered
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap

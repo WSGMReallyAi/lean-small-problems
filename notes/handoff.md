@@ -64,7 +64,9 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [公平分配查重与弱 PO](fair-literature.md) 核对第三轮 C 的贪心 Lean 证明，属于加性 MMS 有序实例还原。统一删除 k=1 已称 sEF1，Teh 已有两人 k=1 精确界，两人一般正向 4k+3 可较短地从 Chandramouleeswaran–Nimbhorkar 的证明推出。未定位覆盖多人 n+6 与分段界的公开结果，仍不主张首创。受 Jung 的弱 PO 讨论启发，FairWeak 用字典序细化把任意删除族判据、两人不对称精确界和多人分段保证移植到单调估值加弱 PO。全仓构建通过，9 项仅标准公理，Lean MCP 抽查通过。未枚举，待独立复核与人工核对。普通 PO 主线仍是 k=4。
 
-[多包换手和严格 Hall 条件](fair-crowd.md) 在 FairTrace 至 FairCrowd 的七个模块完成。mixed_source 和 Scene.free_gap 借严格改善路径排除任意个例外包的一类失败。m=n+k+d、0<d≤k 时反例迫使每个两件上限 Limited 可达且多件包数 h<d。necessary_crowd 得到严格 Hall 必要条件，peel_surplus 可逐轮排除单件，matching_bound 的跨组物品只计一次。favorites 允许并列最爱互异匹配，保证 2n+k−1，n≤k 时可到 2n+k。一般 n+10、k=5 仍待解，下一步处理 h=4、删除后余三件的情形。全仓构建通过（原 Erdos677 警告保留），Lean MCP 抽查，33 项仅标准三公理。未枚举，待独立复核、人工核对及查重。
+[闲置物品权重与三件比较](fair-demand.md) 在 FairWeight、FairReserve、FairDemand、FairTiered 完成，并将 FairTrace 和 FairCrowd 的论证拆成可复用引理。m=n+k+d、d≤k，反例中的两件上限 Limited 经全体原双件持有人严格改善后，Limited.residue 迫使失败包余 s≥3 件，至少含 k−d+2s−3 件原闲置物品。necessary_demands 合并严格 Hall 与任意指定一人优先选择。h=d−1 时 Limited.two_triples 迫使两名不同观察者各有三件需求。ten_triples 去掉三件比较条件下的 n−4 层，tiered_surplus 给出分层估值应用。一般 n+10 仍开，下一步研究两个三件需求可能重合及对应不同失败包的问题，h≤3 还需处理更大余量。全仓 lake build 通过（保留原 Erdos677 警告），Lean MCP 诊断和抽查，28 项仅标准三公理。未枚举，待独立复核、人工核对及查重。
+
+[多包换手和严格 Hall 条件](fair-crowd.md) 在 FairTrace 至 FairCrowd 的七个模块完成。mixed_source 和 Scene.free_gap 借严格改善路径排除任意个例外包的一类失败。m=n+k+d、0<d≤k 时反例迫使每个两件上限 Limited 可达且多件包数 h<d。necessary_crowd 得到严格 Hall 必要条件，peel_surplus 可逐轮排除单件，matching_bound 的跨组物品只计一次。favorites 允许并列最爱互异匹配，保证 2n+k−1，n≤k 时可到 2n+k。后续的 h=4 三件判据见上条。全仓构建通过（原 Erdos677 警告保留），Lean MCP 抽查，33 项仅标准三公理。未枚举，待独立复核、人工核对及查重。
 
 [任意人数 n+8 与一般 k 的乘积界](fair-descent.md) 在 FairRim 至 FairSurplus 完成。eight_all 无条件证明任意有限正人数 m≤n+8 的统一 EF4 与全局 PO，允许不可比包同价。peak_surplus 对 0≤d≤k，取 t=min(n−1,⌊(d+1)/2⌋)，t(d+1−t)≤k+2 就能保证 m≤n+k+d。rim_guarantee 解除平方根界 4k+11 的人数限制，product_step 证明两族参数比 singleGuarantee 多一件。关键是 balance_all 迫使两例外各 d 件，Scene.shorten 沿环缩短至少一个，Trim.optimize 保留一例外重启并下降。k=d=4 且有闲置时另用 Shelter.release、Active.unwind。下一步处理多于两个例外和计数未饱和的情况，任意人数 k=5 的 n+10 待解。全仓构建通过（保留 Erdos677 警告），Lean MCP 核查，68 项只用标准公理。未枚举，待独立复核、人工核对及查重。
 

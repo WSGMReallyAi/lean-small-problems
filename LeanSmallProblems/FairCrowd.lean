@@ -57,14 +57,13 @@ end Growing
 
 variable [Nonempty I]
 
-/-- A negative instance would force a large set H satisfying a strict
-Hall inequality on every nonempty subset. It survives every pruning pass. -/
-theorem necessary_crowd (hu : ∀ i, StrictMono (u i)) (hk : 0 < k) (dk : d ≤ k)
+lemma Growing.crowded_optimum (hu : ∀ i, StrictMono (u i)) (hk : 0 < k) (dk : d ≤ k)
     (m : Nat.card G ≤ Nat.card I + k + d)
     (no : ¬ ∃ Y, Partitioned Y ∧ Efficient u Y ∧ UniformEF k u Y) :
-    ∃ H : Set G, Nat.card I < H.ncard + d ∧ H.ncard < Nat.card I ∧
-      (∀ t, H ⊆ survivors u t) ∧
-      ∀ A ⊆ H, A.Nonempty → A.ncard < (admirers u H A).ncard := by
+    ∃ b W, Nat.card G = Nat.card I + k + b ∧ 0 < b ∧ b ≤ d ∧ Limited u W 2 ∧
+      0 < (Big W).ncard ∧ (Big W).ncard < b ∧ Accessible u W ∧
+      (∀ x ∉ Rigid W ∅, ∀ i, u i {x} < u i (W i)) ∧
+      (Rigid W ∅).ncard + (Big W).ncard = Nat.card I := by
   have large : Nat.card I + k + 1 < Nat.card G := by
     by_contra! small
     obtain ⟨Y,h,a,po,z⟩ := extra_goods hk small hu
@@ -89,6 +88,17 @@ theorem necessary_crowd (hu : ∀ i, StrictMono (u i)) (hk : 0 < k) (dk : d ≤ 
       (ac ∅ (not_nonempty_iff_eq_empty.mp h).subset (by simp [SinglesClosed]) l)
   have := (ncard_pos (by toFinite_tac)).mpr ne
   have := ncard_add_ncard_compl (Big W)
+  exact ⟨b,W,e,by omega,by omega,w,by omega,few,ac,low,by omega⟩
+
+/-- A negative instance would force a large set H satisfying a strict
+Hall inequality on every nonempty subset. It survives every pruning pass. -/
+theorem necessary_crowd (hu : ∀ i, StrictMono (u i)) (hk : 0 < k) (dk : d ≤ k)
+    (m : Nat.card G ≤ Nat.card I + k + d)
+    (no : ¬ ∃ Y, Partitioned Y ∧ Efficient u Y ∧ UniformEF k u Y) :
+    ∃ H : Set G, Nat.card I < H.ncard + d ∧ H.ncard < Nat.card I ∧
+      (∀ t, H ⊆ survivors u t) ∧
+      ∀ A ⊆ H, A.Nonempty → A.ncard < (admirers u H A).ncard := by
+  obtain ⟨b,W,e,hb,bd,w,ne,few,ac,low,eq⟩ := crowded_optimum hu hk dk m no
   exact ⟨Rigid W ∅,by omega,by omega,ac.survive low,fun _ a c ↦ ac.strict_hall low a c⟩
 
 theorem hall_surplus (hu : ∀ i, StrictMono (u i)) (hk : 0 < k) (dk : d ≤ k)
