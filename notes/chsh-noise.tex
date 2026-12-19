@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Visibility, error and the choice of a quantum receiver},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{9c2b817a6813175ffb4940a91006f51441342dfc}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}NOISE AND LIST SIZE}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\capq}{q}
+\newcommand{\dist}{\operatorname{dist}}
+
+\newcommand{\sw}{\mathrm{sw}}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\U}{\mathbb D}
+\newcommand{\WW}{\href{https://arxiv.org/abs/quant-ph/0102024}{Werner and Wolf}}
+\newcommand{\BH}{\href{https://arxiv.org/abs/0706.1415}{Busch and Heinosaari}}
+\newcommand{\refpaper}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/c1dfa74/notes/chsh-shared.pdf}{Shared Randomness}}
+\newcommand{\cube}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/07a02d6/notes/chsh-cube.pdf}{\emph{Switching the active receiver}}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cone}{\mathcal L}
+\newcommand{\lam}{\lambda}
+\newcommand{\g}{\gamma}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\N}{\mathcal N}
+\begin{document}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad NOISY EQUATORIAL GHZ LAWS}\par
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Visibility, error and the choice\\[3pt] of a quantum receiver\par}
+\vspace{4pt}
+{\large An exact dual characterization and a uniform small-angle expansion\par}
+\medskip
+
+A shared classical seed chooses one quantum partner for Alice from a fixed list $D$. All other receivers respond locally. How well can the resulting distribution approximate an equatorial GHZ experiment of visibility $t$? We minimize the worst-input total variation distance $E_D(t)$ on \emph{all} outputs. There are finitely many receivers, with arbitrary nonempty menus of directions.
+
+\step{One test for all visibilities.}
+For a normalized linear test $f$, let $u_f$ be its score on the pure vector table and $h_{D,f}$ its highest score on a single eligible branch. With up to $k$ names on the list, Theorem 1 gives
+\barbox{\[
+ 2 E_k^*(t)=\min_{1\le |D|\le k}\sup_f
+                   \pos{t u_f-h_{D,f}}.
+\]}
+The same tests give the exact visibility threshold by taking ratios. For two settings per receiver we also compute the exact right slope at threshold. It can be exponentially small in the number of receivers, for example at binary half-widths $1/m^2$ as $m\to\infty$.
+
+\step{A smaller problem for narrow menus.}
+Let $\alpha_i$ be half the diameter of menu $i$ in the distance $\min_{j\in\mathbb Z}|\theta-\phi-j\pi|$, $A=\sum_i\alpha_i$, $C=\sum_{i\notin D}\alpha_i$ and $W=C+2\sum_{i<j,\ i,j\in D}\alpha_i\alpha_j$. At $t>0$ the natural noise budget is $\lam=t^{-1}-1$. For $A\le1/4$, Theorem 2 gives
+\barbox{\[
+ \left|2E_D(t)/t-\F_D(C,\lam)\right|\le6AW,\qquad
+ (1-A)W\le t_D^{-1}-1\le(1+4A)W .
+\]}
+Here $t_D$ is the exact threshold. The function $\F_D$ is computed by a real cone on signs. Its zero set begins at $\lam=W$. The error estimate is additive and uniform in $t$, list size, angular scales and menu cardinalities. It recovers the pure-state coefficient and yields a selection rule under a bound on list size.
+
+\entry{Pages 2--3 give the exact criterion. Pages 4--8 develop the approximation and its consequences. Pages 9--10 treat the binary threshold and its slope. Page 11 gives examples. Page 12 removes spectators. Page 13 states the verification scope. All angles are in radians.}
+
+\page{Model and reduction to vector tables}
+Let $m\ge1$. Receiver $i$ has a nonempty setting menu $\Theta_i$ of angles. At setting $\theta=(\theta_i)_i$, write $T(\theta)=\exp(\ii\sum_i\theta_i)$. Alice measures the entire unit circle. For $|x|=1$, $a,b_i=\pm1$, and a disk-valued table $Z$, put
+\[
+ P_Z(a,b\mid x,\theta)=2^{-m-1}
+    \left(1+a\prod_i b_i\,\Re(\bar x Z(\theta))\right).
+\]
+The target is $P_{tT}$ for $0\le t\le1$. This is the GHZ state with equatorial Pauli measurements at $-\arg x,\theta_1,\dots,\theta_m$ and white noise. Only the full product flips every bit between the two basis strings. All nonempty proper products have zero expectation.
+
+\step{Comparison model.}
+A seed independent of all settings chooses $j$ from a nonempty list $D$ and a strategy. In that branch Alice measures a linear Clifford family $\Gamma(x)$ with self-adjoint generators and $\Gamma(x)^2=|x|^2I$. Her partner uses binary effects commuting with Alice's operators. Other receivers have local stochastic responses. There is no communication. The list is chosen once for the whole table. We allow arbitrary seed distributions.
+
+Write $K_D$ for mixtures of the atoms
+\[
+ U(\theta)=u(\theta_j)\prod_{i\ne j}d_i(\theta_i),
+ \quad j\in D,\quad |u|\le1,\quad d_i\in\{-1,1\}.
+\]
+On finite menus this is a compact convex hull. In general use probability measures on the compact space of choices, with product topology and a finite disjoint union over $j$.
+
+\step{Operational identity.}
+For worst-input TV minimized over the comparison class,
+\[
+                     2E_D(t)=\min_{Z\in K_D}\|tT-Z\|_\infty . \tag{1}
+\]
+Indeed, absorb local coins into the seed. The Alice--partner product mean is linear in $x$ with norm at most one. The product of all signs changes in expectation by at most twice TV. Taking the supremum over $x$ proves necessity, even for arbitrary approximating marginals.
+
+For sufficiency use a maximally entangled qubit pair with transposed planar contractions on the active side. This realizes every $u$ simultaneously. Give each receiver an independent random sign and Alice their product. Multiplying the respective outputs by these signs preserves the full product and makes all proper marginals uniform. The resulting TV at a fixed input is half the absolute difference of the product means.
+\entry{\src{SharedParity}{Parity.physical\_fits\_iff} covers finite mixtures. For infinite menus each finite strategy extends arbitrarily to missing inputs. Closed constraints on seed measures have the finite intersection property, so the global distance is the supremum over finite restrictions.}
+
+\page{One family of tests}
+Take any finite nonempty submenus and complex weights $f_\theta$ there, with $\sum_\theta|f_\theta|\le1$. Define
+\[
+ u_f=\Re\sum_\theta\bar f_\theta T(\theta),\qquad
+ h_{D,f}=\max_{j\in D}\max_{d_i=\pm1}
+      \sum_y\left|\sum_{\theta:\theta_j=y}
+                 \bar f_\theta\prod_{i\ne j}d_i(\theta_i)\right|.
+\]
+Each $d_i$ is a sign function of its local setting. The sum of moduli results from optimizing the disk-valued response independently at each active setting.
+
+\barbox{\textbf{Theorem 1.} For $1\le k\le m$, $0\le t\le1$ and $\delta\ge0$,
+\[
+ E_k^*(t)\le\delta\quad\Longleftrightarrow\quad
+ \exists D,\ 1\le|D|\le k,\quad
+      \forall f,\quad t u_f\le h_{D,f}+2\delta .
+\]
+For a prescribed list and for the best list respectively,
+\[
+ 2E_D(t)=\sup_f\pos{t u_f-h_{D,f}},\qquad
+ t_D=\inf_{u_f>0} h_{D,f}/u_f,\qquad t_k^*=\max_{1\le|D|\le k}t_D .
+\]}
+
+\step{Proof.}
+On finite settings the real dual of the supremum of complex moduli has norm $\sum|f_\theta|$. Separate $tT$ from $K_D$ plus the closed ball of radius $2\delta$ if (1) fails. The support of the sum is $h_{D,f}+2\delta$ for a norm-one test, proving both directions. The compactness argument on page 2 removes the finite restriction for the same $D$. A single-entry aligned test gives ratio one. Each finite menu can have its settings relabeled using a common finite set by surjections with chosen sections. Finally there are finitely many lists. In particular the list must be fixed before testing all $f$.
+
+\step{Bounds without a small-angle assumption.}
+For finite menus let $N_D$ be the least $\ell_1$ norm of a functional with $h_{D,f}=1$, $u_f=1/t_D$, allowing arbitrary normalization. The atoms span, since products of signs span all scalar tables and global phases are free. Separation at $t_DT$ gives existence. For $t>t_D$,
+\[
+ \frac{t/t_D-1}{N_D}\le 2E_D(t)
+ \le (t-t_D)\min\left(1,\frac{2E_D(1)}{1-t_D}\right).
+\]
+Use the supporting test, the feasible endpoint and convex interpolation. At $t=0$ the zero table is exact. On page 10 we identify $N_D$ explicitly in the binary case.
+\entry{\src{SharedNoise}{Noise.budget\_iff} proves the finite-menu functional statement with arbitrary finite-dimensional real directions. The norm-one formula and infinite-menu passage above are paper arguments.}
+
+\page{A real cone for the entire noise curve}
+Set $a=\sum_{i\in D}\alpha_i$, $C=A-a$, $S=\sum_{i<j,\ i,j\in D}\alpha_i\alpha_j$ and $W=2S+C$. On the eligible sign cube $X=\{-1,1\}^D$ write
+\[
+ g(\sigma)=\sum_{i<j,\ i,j\in D}\alpha_i\alpha_j(1-\sigma_i\sigma_j),
+ \qquad B=\max_X g.
+\]
+Thus $B$ is twice the largest product of group widths for a partition of $D$, and the uniform mean of $g$ is $S$. Write $\chi_J=\prod_{i\in J}\sigma_i$. In the space of real even functions on $X$ let
+\[
+ \cone=\operatorname{cone}\{1\pm\chi_J: |J|\text{ even}\},\qquad
+ R_D(\eta)=\min_{h\in\cone}\|g-\eta+h\|_\infty .
+\]
+The empty character supplies nonnegative constants. For $t>0$ set $\lam=1/t-1$ and
+\[
+ \F_D(C,\lam)=\min_{0\le v\le C}
+     \sqrt{R_D(\lam-v)^2+(C-v)^2}.                         \tag{2}
+\]
+This real program uses only eligible widths and one outside sum. The two residuals measure loss of real amplitude and uncovered imaginary phase.
+
+\barbox{\textbf{Theorem 2.} For $A\le1/4$ and every nonempty $D$,
+\[
+ \big|2E_D(t)/t-\F_D(C,\lam)\big|\le6AW\quad (0<t\le1),
+ \qquad (1-A)W\le t_D^{-1}-1\le(1+4A)W .
+\]
+All constants are independent of the number of receivers and settings.}
+
+\step{Where the leading curve vanishes.}
+A table $h$ belongs to $\cone$ exactly when its constant Walsh coefficient dominates the sum of the absolute nonconstant coefficients. This follows by grouping the generators, then paying for the remaining constant. For $h=\eta-g$ the condition is $\eta-S\ge S$. Consequently $R_D(\eta)=0$ exactly for $\eta\ge2S$, and $\F_D(C,\lam)=0$ exactly for $\lam\ge W$.
+
+\step{Pure state.}
+For $\eta\le0$, $R_D(\eta)=B-\eta$ by nonnegativity. Thus at $t=1$ the minimum is attained at $v=(C-B)_+/2$, giving $\sqrt{B^2+C^2}$ if $C\le B$, and $(B+C)/\sqrt2$ otherwise. This recovers the leading coefficient of \cube, Theorem 6.
+\entry{The estimate controls absolute error in vector units. Within $O(AW)$ of extinction use the exact criterion on page 3. An additive estimate alone cannot prove exact simulation.}
+
+\page{Constructing a simulation for Theorem 2}
+After local flips and a common rotation, write $\theta_i=\alpha_i x_i$, $|x_i|\le1$. Indeed, relative to a reference angle all representatives lie within $2\alpha_i$. Their span is at most $4\alpha_i<\pi-2\alpha_i$, so it is at most $2\alpha_i$. Center this interval and take endpoint limits if necessary. Ignore zero widths in divisions.
+
+\step{Expansion with an implementable remainder.}
+Let $\zeta=\sum_{i\notin D}\alpha_i x_i$, $p_i=\alpha_i/a$ in $D$, and $Z=\sum_{i\in D}p_i e^{\ii a x_i}$. For $a=0$ take $Z=1$ and concentrate $p$ at any eligible site. Write $\|U\|_K$ for the least mass of a representation by atoms. Any monomial in the $x_i$ with a unit complex factor has cost at most one, by independent signs with the specified local means. The same holds for absolutely summable series by compactness. Then
+\[
+ T= Z+G+\ii\zeta+Q,\quad
+ G=\tfrac12\sum_{i<j,\ i,j\in D}\alpha_i\alpha_j(x_i-x_j)^2,
+ \qquad \|Q\|_K\le2AW .                                    \tag{3}
+\]
+In the eligible exponential minus $Z$, degrees zero and one cancel. Degree two gives $G$. Before division by $n!$, the absolute coefficient sum in degree $n\ge3$ equals $2(a^n-\sum_{i\in D}\alpha_i^n)$. This is at most $4(n-1)Sa^{n-2}$ by factoring $a^{n-1}-\alpha_i^{n-1}$. Sum using $\sum_{n\ge3}(n-1)/n!=1/2$. Mixed or outside terms beyond first order cost at most $C(e^A-1)\le2AC$.
+
+\step{The interpolation correction.}
+Extend sign functions by independent signs with means $x_i$, denoting the extension by a tilde. Then
+\[
+ \widetilde g=G+L,\qquad L=\sum_{i\in D}p_i L_i,\qquad
+ L_i=\tfrac12 a(a-\alpha_i)(1-x_i^2),\qquad 0\le L\le S.
+\]
+Choose minimizers $v,h$ in (2) and write $h=b+\sum r_J(1-\epsilon_J\chi_J)$ with $b,r_J\ge0$, $\epsilon_J=\pm1$, using only nonempty even $J$. Put $c=\lam-v-b-\sum r_J$. The mean residual gives $|S-c|\le R_D(\lam-v)\le W$, using $\F_D(C,\lam)\le\F_D(C,0)\le W$ by adding constants. Thus $|c|+S\le2W$.
+\entry{All finite cone minima are attained by closedness and coercivity in the table variable. $R_D$ is 1-Lipschitz and nonincreasing. On the original menus $\widetilde g-G$ can already be of leading order.}
+
+\page{Upper bound and exact visibility bracket}
+Use mass at most $1+\lam$ for the unscaled target $T$. Consider the table
+\[
+ V=\sum_{i\in D}p_i(1+c-L_i)e^{\ii a x_i}
+   +\sum_J r_J\epsilon_J\widetilde\chi_J+\ii v\zeta/C .
+\]
+The last term is omitted when $C=0$. Indeed $1+c-L_i\ge0$ since $W\le A\le1/4$, $|c|\le 2W$ and $L_i\le a^2/2$. For the first sum spend $p_i(1+c)$ on site $i$ with response contracted by $1-L_i/(1+c)$. The characters use local signs. For the last term choose an outside site with probability $\alpha_i/C$, use a sign there with mean $x_i$, and a constant active vector $\ii$. Total mass is $1+\lam-b$. Unused mass may be filled with zero.
+
+Replacing the first sum by $Z+c-L$ costs at most $a(|c|+S)\le2AW$ in $\|\cdot\|_K$. Indeed each residual is a one-site response bounded by $a p_i(|c|+\sup L_i)$, and $\sum p_i\sup L_i\le S$. With (3) we obtain
+\[
+ T-V=\widetilde{g-(\lam-v)+h}
+        +\ii(1-v/C)\zeta+Q',\qquad \|Q'\|_K\le4AW .
+\]
+The real and imaginary terms are bounded separately by $R_D(\lam-v)$ and $C-v$. Hence $\|T-V\|_\infty\le\F_D(C,\lam)+4AW$. Scaling by $t$ gives the desired upper estimate.
+
+\step{A sufficient noise budget for zero error.}
+At $\lam=W$ choose $v=C$, $h=2S-g$. Both explicit residuals vanish. The remainder $Q'$ can itself be synthesized with mass at most $4AW$. This proves $t_D^{-1}\le1+W+4AW$, even on infinite menus.
+
+\step{A necessary budget.}
+Restrict to two endpoints at every site. The binary formula on page 9 gives an outside factor $\prod_{i\notin D}(\cos\alpha_i+\sin\alpha_i)\ge1+(1-A)C$ by the elementary Taylor bounds. The square of the inside factor is at least
+\[
+ 1+\sum_{i<j,\ i,j\in D}\sin(2\alpha_i)\sin(2\alpha_j)
+ \ \ge\ 1+4S(1-2A^2)\ \ge\ (1+2S(1-A))^2 .
+\]
+Use $S\le A^2/2$ and $A\le1/4$. Multiplying proves the other side of the threshold estimate. For missing endpoints take limits of the finite tests.
+\entry{The distinction between the supremum norm and the synthesis cost is essential for proving an upper bound on the required noise for exact agreement.}
+
+\page{Lower bound from the dual cone}
+For a signed measure $\mu$ on the sign cube invariant under global negation, write $m_0=\mu(1)$ and $\nu=\|\mu\|_1$. A dual formula for (2) is
+\[
+ \F_D(C,\lam)=\max\{\mu(g)-\lam m_0+b C:
+   |\mu(\chi_J)|\le m_0\ (|J|\text{ even}),\
+   0\le b\le m_0,\ \nu^2+b^2\le1\}.                         \tag{4}
+\]
+Indeed minimize the norm $\sqrt{\|u\|_\infty^2+y^2}$ of $(g-\lam+v+h,C-v)$ over $h\in\cone$, $v\ge0$. Larger $v$ than $C$ cannot help by monotonicity of $R_D$. Separation from the open ball of optimal radius gives the dual unit ball, nonnegativity on $\cone$, and $m_0-b\ge0$. Zero distance is immediate. Negative $b$ can be replaced by zero. Symmetrize $\mu$ under negation.
+
+\step{A physical test.}
+At eligible inputs $\sigma\in X$ synchronize outside sites to their two endpoints, giving tables $U+V,U-V$ with $U$ the half-sum. If there are no outside sites, repeat the input. For a maximizer in (4) test by
+\[
+ \cos a\,\mu(\Re U)+m_0\sin a\,\Im\frac{U(+)-U(-)}2
+             + b\,\rho(\Im V),                            \tag{5}
+\]
+where $+,-$ denote constant sign strings, and $\rho=|\mu|/\nu$ if $\nu>0$. If $\nu=0$ the lower estimate is trivial. Each atom has score at most $m_0$. Indeed, equal outside signs give $V=0$, and $U$ is a sum of one even and one odd character with complex coefficients $z,w$. The two disk constraints $|z\pm w|\le1$ imply $|z|^2+|w|^2\le1$. The even part contributes at most $m_0\cos a\,|z|$, the odd part at most $m_0\sin a\,|w|$. Opposite outside signs leave only the last term.
+
+\step{Score and sensitivity.}
+For entrywise error $d$ the first and last terms together change by at most $d\sqrt{\nu^2+b^2}$ by the parallelogram identity at each $\sigma$, followed by averaging against $\rho$. The middle term costs at most $ad$. On the model $Z+G+\ii\zeta$ of (3) the score is $m_0+\cos a\,\mu(g)+bC$. The remainder costs at most $(1+a)2AW$ and $(1-\cos a)|\mu(g)|\le AW$. Subtracting the mass bound $(1+\lam)m_0$ gives
+\[
+ (1+a)\,2E_D(t)/t\ \ge\ \F_D(C,\lam)-4AW .
+\]
+Since $\F_D\le W$, this completes Theorem 2.
+\entry{The test uses only endpoint data. For limits, fix the coefficients in (5) and approach each endpoint by actual settings. No continuity of the approximating responses is required.}
+
+\page{How many names are needed?}
+For $1\le k\le m$, let $C_k$ be the sum of all widths left after removing the $k$ largest. Use the sign cone of the full population, denoted by $*$, and put
+\[
+ S_*=\sum_{i<j}\alpha_i\alpha_j,\qquad W_k=2S_*+C_k,\qquad
+ F_k=\F_*(C_k,\lam).
+\]
+The outside sum in this formula is a parameter of (2). It permits comparing all lists using the same function $R_*$.
+
+\barbox{\textbf{Corollary 3.} For $A\le1/4$ and $0<t\le1$,
+\[
+ F_k-28A W_k \le 2E_k^*(t)/t \le F_k+8A W_k,\qquad
+ \frac{1-A}{1+2A}W_k\le (t_k^*)^{-1}-1\le(1+4A)W_k .
+\]
+The list of the $k$ widest menus attains both upper bounds.}
+
+\step{Proof.}
+Adding dummy sign variables leaves $R_D$ unchanged. Average over them for one direction, since a disappearing character leaves a nonnegative constant in its generator. For the other direction ignore them. The full cut function differs by at most $2AC$ from $g_D$, since each lost pair has at least one endpoint outside. Hence $|\F_*(C,\lam)-\F_D(C,\lam)|\le2AC$. Also $0\le S_*-S\le AC$. These bounds and the widest list give both upper bounds. For every admissible $D$, $W_k\le(1+2A)W$, giving the threshold lower bound.
+
+Put $F=\F_*(C,\lam)$. By (4), $F\ge F_k$ and $F\ge(C-\lam)/\sqrt2$ (use uniform positive mass $1/\sqrt2$ and $b=1/\sqrt2$). Thus Theorem 2 yields
+\[
+ 2E_D(t)/t\ge F-8AW .
+\]
+If $\lam\ge W_k$, $F_k=0$ and the desired lower bound is trivial. Otherwise $W\le2W_k+\sqrt2 F$. For $8\sqrt2 A\le1$, substitute and use $F_k\le W_k$. For larger $A$ the asserted lower bound is nonpositive.
+
+\step{Reading the criterion.}
+At a prescribed noise budget the rule $C_k\le\lam-2S_*$ predicts the leading transition to exact agreement. For certified exact conclusions use the threshold bracket or Theorem 1. At $t=1$ this recovers the pure-state rule. At nonzero noise the additive scale matters whenever the leading value is close to zero.
+\entry{Selection by width is proved here to the stated additive accuracy. Exact selection for the binary threshold follows separately on page 9. We make no exact ordering claim for general menus and tolerances.}
+
+\page{The exact threshold for binary settings}
+Write the input as $\sigma\in\{\pm1\}^m$. Take angles $\pm\alpha_i$, $0\le\alpha_i\le\pi/4$, and put $c_i=\cos\alpha_i$, $s_i=\sin\alpha_i$. The complex Walsh coefficients of $T$ are $\ii^{|J|}w_J$ with $w_J=\prod_{i\in J}s_i\prod_{i\notin J}c_i$. Use uniform averages for the Walsh transform. Put
+\[
+ E=\sum_{|J|\ {\rm even}}w^D_J,\qquad O=\sum_{|J|\ {\rm odd}}w^D_J,\qquad
+ G_0=\sqrt{E^2+O^2},
+\]
+where these sums and products use only sites in $D$. Let $p=E/G_0$, $q=O/G_0$.
+
+\step{A reduction to edges.}
+Average the table with the conjugate of its value at $-\sigma$. This preserves the target and feasibility, and cannot increase error. After removing the phase $\ii^{|J|}$ the averaged coefficients are real. A local sign is constant or a signed bit. Each symmetrized atom therefore lives on one cube edge parallel to an eligible axis. Its two real coefficients fill the unit disk, since the two possible active values are, up to phase, $z\pm\ii w$ for real $z,w$. Conversely each such disk is available.
+
+\step{Coupling the parities.}
+Fix the outside subset $L\subseteq D^c$. The weight in this component is the inside product times the outside factor $w_L^{D^c}$. For positive angles inside, couple the normalized even and odd weights by adjacent subsets. Start with the unique edge at one site. Given a coupled pair $(U,V)$, append a site with factors $c,s$. The new even set is $U$ or $V$ with the site appended, with probabilities proportional to $cE,sO$. The new odd set is $V$ or $U$ with the site appended, with probabilities proportional to $cO,sE$. Use independent choices on the same old pair. All four choices give edges. The marginals are correct, and \emph{every} edge obtains positive probability by induction.
+
+Place $p,q$ at the even and odd ends in the inside parity convention. With total mass $G_0 w_L^{D^c}$ this realizes the component. The functional with the same $p,q$ at every corresponding vertex has support one by the edge disk constraint. Thus, including zero angles by continuity of this finite-dimensional norm,
+\[
+ \g_D=t_D^{-1}=G_0\prod_{i\notin D}(c_i+s_i),\quad
+ \g_D^2=\tfrac12\prod_i(1+\sin 2\alpha_i)
+ \left(1+\prod_{i\in D}\frac{1-\sin 2\alpha_i}{1+\sin 2\alpha_i}\right).
+\]
+The last formula gives exact threshold selection by taking the $k$ largest widths.
+\entry{This recalls the binary argument of \cube, pp.~3--4. When a site has only one axis modulo sign it can be deleted by freezing its input, absorbing its sign, and extending back by local flips. A dummy active choice can be transferred to any remaining eligible site using a signed constant vector.}
+
+\page{The first loss beyond exact simulation}
+Assume $0<\alpha_i\le\pi/4$ for every site and $\g_D>1$. Write $n=|D|$. The following derivative is with respect to visibility, for the full law at fixed angles.
+
+\barbox{\textbf{Theorem 4.} With $p,q$ from page 9, define
+\[
+ N_D=\begin{cases}2^{(m-1)/2}&n\text{ odd},\\
+                   2^{m/2-1}(p+q)&n\text{ even}.
+      \end{cases}
+ \qquad
+ \lim_{t\downarrow t_D}\frac{2E_D(t)}{t-t_D}=\frac{\g_D}{N_D}.
+\]
+For odd $n$ this ratio is constant on some nonempty interval just above $t_D$.}
+
+\step{Unique symmetric support.}
+On the conjugate-symmetric subspace a functional is given by real coefficients $y_J$ paired with the dephased table. Support at most one means $y_J^2+y_{J'}^2\le1$ on every eligible edge. The decomposition on page 9 uses every edge positively. Equality at $t_DT$ forces the two coefficients on each edge to be exactly $p,q$ in inside parity order, by equality in Cauchy--Schwarz. Hence the supporting functional of support one is unique on this subspace.
+
+Under the uniform pairing its representing table $Y$ has Walsh coefficients $\ii^{|J|}y_J$. It factors as
+\[
+ \prod_{i\notin D}(1+\ii\sigma_i)\,
+     (p\Re H+\ii q\Im H),\quad H=\prod_{i\in D}(1+\ii\sigma_i).
+\]
+Its norm dual to the maximum modulus is $\av |Y|$, attained by its pointwise direction, which is conjugate-symmetric. The phase of $H$ is $(\pi/4)\sum_{i\in D}\sigma_i$. For odd $n$ the two absolute components of $H$ are equal. For even $n$ it lies on a coordinate axis, with equal frequency on the two axes. This gives the stated $N_D$. Averaging arbitrary tests by the same symmetry can only decrease their norm.
+
+\step{Limit and linear interval.}
+The test $Y/N_D$ gives the lower bound. Take maximizing norm-one tests at $t\downarrow t_D$. Any subsequential limit in the symmetric subspace supports $t_DT$, hence equals $Y/N_D$. Dropping the nonpositive score excess at $t_D$ bounds the upper slope by their limiting score on $T$, proving the limit.
+
+For odd $n$, $|Y|=N_D$ everywhere. Subtract $dY/N_D$ from $tT$, where $d=(t\g_D-1)/N_D$. Reduce each edge mass of its decomposition by $d/(nN_D)$. Each vertex has degree $n$, so the table is correct. The total removed is $2^{m-1}d/N_D=t\g_D-1$. All masses stay positive for small enough $d$.
+\entry{For the optimum over lists take the smallest right slope among threshold-maximizing lists. There are finitely many lists, and the others have strictly positive error at that threshold. The interval length may depend on all angles.}
+
+\page{Explicit profiles and a separation}
+\step{One or two eligible sites.}
+Then $R_D(\eta)=\pos{B-\eta}$. With two sites the even quotient has two cells and the cone is the nonnegative quadrant. With one site $B=0$. Minimizing (2) gives
+\[
+ \F_D(C,\lam)=\begin{cases}
+ \sqrt{(B-\lam)^2+C^2} & C\le B-\lam,\\
+ \pos{B+C-\lam}/\sqrt2 & C>B-\lam.
+ \end{cases}
+\]
+The minimizer is $(C-B+\lam)/2$ clipped to $[0,C]$. This is a leading profile for arbitrary menus. It is distinct from the exact two-receiver formula of \cube, p.~7.
+
+\step{Three eligible sites.}
+On the four sign classes modulo global reversal, $g$ takes values $0,a_1,a_2,a_3$, with $\sum a_i=4S$ and $\max a_i=B$. The nonconstant generators give twice the indicators of all pairs of classes. Their cone consists of nonnegative vectors with no entry exceeding the sum of the other three. Indeed, partition a circle of circumference the total mass into four successive arcs of those lengths. Each arc is at most half the circle. Pair antipodal points to obtain a splitting on distinct pairs. Zero total is trivial.
+
+A box of radius $d$ around $(\eta,\eta-a_1,\eta-a_2,\eta-a_3)$ meets this cone exactly when
+\[
+ d\ge R_D(\eta)=\max(0,B-\eta,S-\eta/2).
+\]
+Nonnegativity and the first polygon inequality give necessity. Take the last three entries at their upper bounds and the first at the smaller of its upper bound and their sum. This gives sufficiency.
+
+\step{Equal pure coefficient, different noise response.}
+Take $D$ to be all three sites. Compare $(2\eps,\eps,0)$ and $(\eps,\eps,\eps)$. Both have $A=3\eps$, $B=4\eps^2$. For $\lam=z\eps^2$, the two limiting values of $2E_D(t)/(t\eps^2)$ as $\eps\to0$ are shown below.
+\begin{center}
+\begin{tikzpicture}[x=.89cm,y=.57cm,font=\footnotesize]
+\draw[->,muted] (0,0)--(7.2,0) node[right] {$z$};
+\draw[->,muted] (0,0)--(0,4.65);
+\draw[muted,dashed] (2,0)--(2,2)--(0,2);
+\draw[very thick,teal] (0,4)--(2,2)--(6,0)--(6.9,0);
+\draw[ink,densely dashed,thick] (0,4)--(4,0)--(6.9,0);
+\node[left] at (0,4){4};\node[left] at (0,2){2};
+\node[below] at (2,0){2};\node[below] at (4,0){4};\node[below] at (6,0){6};
+\node[anchor=west,text width=7.1cm,align=left] at (8.4,2.25)
+{\textcolor{teal}{\textbf{Solid}}\quad Three equal widths.\\
+\textbf{Dashed}\quad One constant menu.\\[4pt]
+At $z=5$ the dashed case is exactly feasible for sufficiently small $\eps$. The solid case has $E_D(t)\sim\eps^2/4$.};
+\end{tikzpicture}
+\end{center}
+\step{Explicit interval for three equal binary half-widths.}
+Let $m=n=3$, $c=\cos\alpha$, $s=\sin\alpha$, $w_j=c^{3-j}s^j$. By permutation averaging, the mass per edge from level $j$ to $j+1$ in the decomposition of $T$ is respectively
+\[
+ b_0=w_0/(3p),\quad b_1=(w_2/p-b_2)/2,\quad b_2=w_3/(3q).
+\]
+Indeed each endpoint at level zero or three has degree three, and each level-two vertex has two edges down and one up. Thus the subtraction on page 10 is feasible whenever
+\[
+ 0\le\g_D-1-\lam\le12\min(b_0,b_1,b_2),
+ \qquad\text{giving}\qquad E_D(t)=(t\g_D-1)/4 .
+\]
+Here $t b_j$ must cover $d/6$. At $\alpha=\pi/120$ and $\lam=5\alpha^2$, the left excess is approximately $0.00067323$ and the available margin is $0.00091781$. This illustrates the solid case above.
+\entry{The strict distinction at $z=5$ uses the threshold bracket for exact feasibility and the error estimate for the positive gap. The pure-state coefficient alone cannot determine the noisy curve.}
+
+\page{Removing permanent spectators}
+There is a further exact simplification for arbitrary angles. Restrict the experiment to the sites in $D$ with all of them eligible. Denote its target by $T_{\rm in}$, threshold by $\tau$, and vector distance by
+\[
+ d_{\rm in}(s)=\min_{U\in K_{\rm in}}\|s T_{\rm in}-U\|_\infty
+ \quad(s\ge0).
+\]
+For $s>1$ this denotes only a distance of vector tables.
+
+\step{Outside constants.}
+At an outside site discard repetitions modulo $\pi$ by relabeling. For a finite menu take the unit phases $z_j$ in angular order on a half-open semicircle, closing with $z_{r+1}=-z_1$. Define
+\[
+ e_j=\frac{z_{j+1}-z_j}{|z_{j+1}-z_j|},\quad e_0=-e_r,\quad
+ g_j=(e_{j-1}-e_j)/2,\qquad
+ L_i=\tfrac12\sum_{j=1}^r|z_{j+1}-z_j|,\quad N_i=\sum_{j=1}^r|g_j|.
+\]
+Set $L=\prod_{i\notin D} L_i$, $N=\prod_{i\notin D} N_i$.
+
+\barbox{\textbf{Proposition 5.} For finite outside menus and arbitrary inside menus,
+\[
+ \frac{d_{\rm in}(tL)}{N}\le 2E_D(t)\le\frac{d_{\rm in}(tL)}{L},
+ \qquad t_D=\tau/L.
+\]
+The threshold identity extends to arbitrary outside menus by taking each $L_i$ as a supremum over finite restrictions.}
+
+\step{Proof.}
+Draw an edge $j$ with probability $|z_{j+1}-z_j|/(2L_i)$ and attach phase $e_j$ to the active vector. Use sign $+1$ at setting $h$ if $j<h$, and $-1$ otherwise. Telescoping gives average $z_h/L_i$. Apply these independent corrections to an inside approximant at scale $tL$. This proves the upper bound.
+
+Conversely $\sum_j\bar g_j z_j=L_i$ by summation by parts. For any signs $d_j$, $|\sum_j d_j g_j|\le1$, because the $e_j$ traverse a semicircle in order and any real projection has total variation at most two. Contract the outside coordinates against the product of conjugated $g_j$. An atom becomes a permitted inside atom, the target becomes $tL T_{\rm in}$ and errors grow by at most $N$. This gives the lower bound and the threshold formula.
+
+For equally spaced outside axes $g_j$ is a positive multiple of $z_j$, so $N=L$ and both bounds coincide. This determines the full error curve from the smaller experiment, even when the eligible menus are irregular.
+\entry{The one-site construction and witness come from \refpaper, p.~9. They apply independently of which member of $D$ the seed selects. The case of no outside sites uses empty products.}
+
+\page{Scope, sources and verification}
+\step{Scope.}
+Theorems 1 and 2 concern finite numbers of receivers, arbitrarily many settings and a shared seed independent of all inputs. They use the worst-setting TV between full output laws of the specified experiment. The all-angle exact result is a variational characterization. For large irregular menus its optimization may be costly. The small-angle expansion uses an additive bound. Theorem 4 takes the visibility limit at fixed strictly positive binary half-widths. It does not assert uniformity as the half-widths shrink.
+
+\step{Relation to prior results.}
+The operational model and the binary threshold proof are developed in \cube\ and its \href{https://github.com/WSGMReallyAi/lean-small-problems/blob/07a02d6/notes/chsh-cube-audit.md}{literature comparisons}. For the scalar two-setting inequalities see \WW, eq.~(12). The same even polynomial occurs in \href{https://arxiv.org/abs/1702.06845v3}{Kaniewski}, Prop.~B.1. The finite support argument is ordinary convex separation. We use the graph norm of \href{https://arxiv.org/abs/1110.0413}{Obozinski, Jacob and Vert}, \S9. The noisy expansion and onset calculation have not undergone a separate priority review.
+
+\step{Machine-checked statements.}
+In \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{revision \texttt{9c2b817}}, \src{SharedNoise}{Noise.noisy\_iff} proves the full-law equivalence with continuous linear functionals of the vector table. The support price is any upper bound on each allowed atom. It uses finite receivers, a common finite nonempty setting type, finite-dimensional real directions and finite mixtures of full Born probability tables. Within a branch the real strategy space is in \texttt{Type 0}. \src{SharedNoise}{Noise.budget\_iff} puts list choice outside the universal tests. Zero tolerance and interpolation are separate checked consequences.
+
+\src{SharedProfile}{Profile.two\_optimum} and \src{SharedProfile}{Profile.two\_zero} solve the scalar minimization on page 11. \src{SharedProfile}{Profile.three\_iff} proves the four-cell box criterion given the polygon inequalities. The sign-cone identification, passage to general menus and seeds, Theorems 2 and 4, Corollary 3 and Proposition 5 rely on the paper proofs. The Lean checks do not certify these further steps.
+
+\step{Reproduce.}
+See the \href{\base/scripts/chsh/noise.txt}{printed definitions, full types and axiom dependencies}. From the repository root in Bash run
+{\small\begin{verbatim}
+lake build
+lake env lean scripts/chsh/Noise.lean | diff -u scripts/chsh/noise.txt -
+lake env leanchecker -v LeanSmallProblems.CHSHShared{Noise,Profile}
+\end{verbatim}}
+\label{last}
+\entry{All nine audited declarations use only standard Lean axioms. The proofs in this note are intended for independent review. No claim of priority is made.}
+\end{document}

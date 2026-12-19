@@ -80,7 +80,9 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [量子算符与任意设置族](chsh-operators.md) 已在 CHSHOperator、CHSHQubit、CHSHRealization、CHSHFamilies、CHSHBias 证明任意维实内积空间自伴压缩的必要性、保留角参数的两比特实现、任意接收者两列设置族三人判据。Alice 均值另用共享符号，参数刻画、分支和符号权重已证。复空间转换、混合的概率空间组装及[任意平面方向无统一检查人数](chsh-directions.md)为纸笔。全仓构建通过（原 Erdős #677 警告仍在），新增 56 项仅标准三公理。MCP 已诊断并抽查公理，未枚举。待独立复核。查重进展见下。
 
-[赤道 GHZ 完整联合分布与候选名单](chsh-cube.md)（[17 页稿](chsh-cube.pdf)、[逐项查重](chsh-cube-audit.md)、[计算器](chsh-cube.html)，Lean 24943a6）。Parity.physical_fits_iff 闭合有限种子整表混合的 Born 概率到 TV 的归约。Bridge.ghz_sphere_iff 闭合任意正有限人数两个设置全员切换判据。Budget 验证候选名单误差的首项最优化、圆盘支撑下界与最后的标量上界。三个审计文件共 30 项仅标准公理，全仓构建、六模块内核重放通过。未枚举，待独立复核。纯态小角度下两倍误差首项为 H(2P_D,C)，限制名额保留全员首项当且仅当名单外总半角宽 C_k=o(P)。完整定理 6、受限名单可见度、测度种子和 GHZ 制备仍为纸笔。图优化改列为已有保序回归及最接近细分的应用。下一步可形式化按名单外符号分组和受限二设置子立方体分解，或求带噪声时的角宽一致误差。不要把有限人数一致界延伸成无穷奇偶积。
+[带噪声的赤道 GHZ 联合分布](chsh-noise.md)（[13 页稿](chsh-noise.pdf)、[三人交互图](chsh-noise.html)，Lean 9c2b817）。Noise.noisy_iff 和 budget_iff 从整表有限混合 Born 概率闭合有限菜单任意 t 的对偶判据，名单在所有检验前固定。Profile 验证两人标量首项最优化、零点和三人四格判据。全仓构建、两模块内核重放通过，9 项仅标准公理。未进行组合枚举。纸笔得到任意菜单 A≤1/4 时整条带噪曲线的一致加性展开和名额界，噪声参数 1/t−1，阈值首项 W=C+2S。另得二设置阈值右斜率、奇数名单的线性区间、任意固定名单的外部角度因子。注意不能从首项消失直接断言精确模拟。下一步优先独立复核与查新第 4–12 页，可继续形式化符号锥的提升和误差余项。既有文献核查不覆盖这些新结论。
+
+[赤道 GHZ 完整联合分布与候选名单](chsh-cube.md)（[17 页稿](chsh-cube.pdf)、[逐项查重](chsh-cube-audit.md)、[计算器](chsh-cube.html)，Lean 24943a6）。Parity.physical_fits_iff 闭合有限种子整表混合的 Born 概率到 TV 的归约。Bridge.ghz_sphere_iff 闭合任意正有限人数两个设置全员切换判据。Budget 验证候选名单误差的首项最优化、圆盘支撑下界与最后的标量上界。三个审计文件共 30 项仅标准公理，全仓构建、六模块内核重放通过。未枚举，待独立复核。纯态小角度下两倍误差首项为 H(2P_D,C)，限制名额保留全员首项当且仅当名单外总半角宽 C_k=o(P)。完整定理 6、受限名单可见度、测度种子和 GHZ 制备仍为纸笔。图优化改列为已有保序回归及最接近细分的应用。下一步可形式化按名单外符号分组和受限二设置子立方体分解。不要把有限人数一致界延伸成无穷奇偶积。
 
 [赤道 GHZ 随机切换与角宽](https://github.com/WSGMReallyAi/lean-small-problems/blob/973efd2/notes/chsh-cube.md)（[原十一页稿](https://github.com/WSGMReallyAi/lean-small-problems/blob/973efd2/notes/chsh-cube.pdf)，Lean 98ff3cd）。已完成任意有限人数各两设置的全员切换阈值、两人不等夹角误差，以及任意菜单的角宽稳定性。全仓构建、三模块内核重放及 11 项公理审计通过，重印输出一致。纸笔部分包括联合律对接、限制候选名单、边锥规划、保序回归、三设置条件局域反例和全尺度定理的整体证明。小角度首项由最大分组乘积决定。注意图上的范数见 Obozinski 等引理 18 和 §9，Körner–Marton 熵分解有相同的加权邻域条件。
 

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>噪声、候选人数与完整联合 TV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f3;color:#132e42;font:16px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;--teal:#006f68;--dim:#4e6775;--orange:#ad4617}
+main{max-width:1110px;padding:32px 4%;margin:auto}h1{font-size:clamp(24px,3.5vw,36px);margin:10px 0 0;line-height:1.35}p{margin:8px 0 15px}header small{font-weight:bold;letter-spacing:1px;color:var(--teal)}
+h2{margin:0 0 13px;font-size:19px}nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}button,input{font:inherit}button{background:white;color:var(--teal);border:1px solid #b5cbc9;border-radius:8px;padding:6px 12px;cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--teal);color:white}
+article{background:white;border:1px solid #d5e0df;border-radius:14px;padding:clamp(12px,2.2vw,24px);min-width:0}section{display:grid;grid-template-columns:1fr 1.6fr;gap:16px}
+label,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+input[type=range]{accent-color:var(--teal);width:100%;margin:8px 0 17px}input[type=number]{max-width:165px;padding:4px 8px;border:1px solid #99b4b5;border-radius:6px;font-size:15px}
+output,strong{font-weight:650;color:var(--teal);font-variant-numeric:tabular-nums}small,footer{font-size:14px;color:var(--dim)}footer{margin-top:17px}
+.row{border-bottom:1px solid #ecf0ef;padding:8px 0}.card{background:#e6f4f0;border-radius:8px;padding:12px;margin:10px 0;font-size:15px}
+svg{width:100%;display:block;margin:10px 0}.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}.key span:before{content:"";display:inline-block;width:18px;border-bottom:3px solid var(--teal);margin:0 6px 4px 0}.key .bound:before{border-bottom:9px solid #cadde4;margin-bottom:0}.key .exact:before{border-bottom:2px dashed var(--orange)}
+@media(max-width:760px){section{grid-template-columns:1fr}main{padding:18px 3%}nav{gap:5px}button{font-size:14px}svg{min-height:170px}}
+</style>
+<main><header><small>量子信息　 /　赤道 GHZ　 /　离线计算</small>
+<h1>加多少噪声，才能由一份名单精确模拟？</h1>
+<p>三位接收者各有两条测量轴，Alice 可测整个赤道。共享种子在看到输入前，从名单中选一位量子伙伴。调节下方参数，观察最坏输入下完整联合概率的总变差距离。</p></header>
+<nav><button data-set="6,3,0,3">实验 A · 一人恒定</button><button data-set="3,3,3,3">实验 B · 等角</button><button data-set="6,6,0.2,2">两人名单</button><button data-set="5,3,2,1">固定一人</button><button data-set="90,80,30,3">大角度</button></nav>
+<section><article><h2>实验参数</h2><div id="axes"></div>
+<label for="k">候选人数上限 <output id="ok"></output></label><input id="k" type="range" min="1" max="3">
+<label for="t">可见度 t <input type="number" id="t" min="0" max="1" step="any"></label>
+<label for="noise" style="margin-top:14px">噪声预算 λ <output id="on"></output></label><input type="range" id="noise" min="0" max="1500" value="500">
+<small>λ = 1/t − 1。滑杆放大了临界点附近，最左端是纯态。可直接输入 0 到 1 的任意可见度。</small>
+<div class="card" id="names"></div><small>角度是两条无向轴的夹角，即 2α。按角宽降序入选可最大化精确阈值。下面的误差和斜率针对这份具体名单。</small>
+</article>
+<article aria-live="polite"><h2>精确阈值与误差</h2><div id="verdict" class="card"></div><div id="out"></div>
+<svg id="plot" viewBox="0 0 525 240" role="img" aria-label="横轴为噪声预算，纵轴为两倍 TV 除以可见度。灰蓝色区域为严格界，绿色线为小角度首项。"></svg>
+<div class="key"><span class="bound">严格界之间</span><span class="exact">精确零误差起点</span><span id="legend">小角度首项</span></div>
+<p id="note"></p><small>图中纵轴为 2 TV / t。橙线及其右侧精确可行。小角度首项有加性误差，可能落在严格界之外。实验 A 与 B 采用相同可见度，便于直接对照。</small></article></section>
+<footer>依据研究稿定理 1、2、4 和第 11 页。所有运算在本地完成。数值为双精度近似，临界点附近按显示精度解读。</footer></main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), lab=['甲','乙','丙'];
+$('axes').innerHTML=lab.map((s,i)=>'<label for="a'+i+'">'+s+'的轴夹角 <output id="o'+i+'"></output></label><input type="range" min="0" max="90" step=".1" id="a'+i+'">').join('');
+const fmt=x=>x===0?'0':x<1e-5?x.toExponential(5):String(+x.toPrecision(8));
+const row=(name,v)=>'<div class="row"><span>'+name+'</span><strong>'+v+'</strong></div>';
+let vis=1;
+function render(mode){
+ let axis=lab.map((key,i)=>{let d=+$('a'+i).value;$('o'+i).textContent=d+'°';return {key,v:d*Math.PI/360}}).sort((a,b)=>b.v-a.v);
+ const k=+$('k').value;$('ok').textContent=k+' 人';
+ let [a,b,c]=axis.map(o=>o.v),A=a+b+c;
+ const C=k===1?b+c:k===2?c:0;
+ const S=k===1?0:k===2?a*b:a*b+a*c+b*c;
+ const B=k===1?0:k===2?2*a*b:2*a*(b+c);
+ const W=2*S+C;
+ const x=Math.sin(2*a),y=Math.sin(2*b),z=Math.sin(2*c);
+ const q=k===1?y+z+y*z:k===2?x*y+z+x*y*z:x*y+x*z+y*z;
+ const gamma=Math.sqrt(1+q),crit=q/(gamma+1),tau=1/gamma;
+ const m=axis.filter(o=>o.v>0).length,n=Math.min(k,m);
+ const N=m===0?1:n%2?Math.pow(2,(m-1)/2):Math.pow(2,m/2-1)*Math.sqrt((1+x)*(1+y)/(1+x*y));
+ const xmax=1.3*Math.max(crit,A<=.25?W:0,1e-9);
+ if(mode==='slider') vis=1/(1+xmax*(+$('noise').value)/1500);
+ if(mode==='type') vis=Math.max(0,Math.min(1,+$('t').value));
+ if(mode==='init') vis=1/(1+0.5*crit);
+ let l=vis===0?Infinity:(1-vis)/vis;
+ if(mode!=='type') $('t').value=String(+vis.toPrecision(13));
+ $('noise').value=Math.min(1500,1500*l/xmax);
+ $('on').textContent=vis?fmt(l):'∞';
+ $('names').textContent='名单内为'+axis.slice(0,k).map(o=>o.key).join('、')+'。名单外总半角宽 C = '+fmt(C)+' 弧度。';
+ let tvlo=Math.max(0,vis*crit-(1-vis))/(2*N),tvhi=Math.max(0,vis*crit-(1-vis))/(2*gamma);
+ let exact=false;
+ if(k===3 && a===c && a>0 && vis>tau){
+  const u=Math.cos(a),v=Math.sin(a);
+  const even=(u**3+3*u*v*v)/gamma,odd=(3*u*u*v+v**3)/gamma;
+  const b0=u**3/(3*even),b2=v**3/(3*odd),b1=(u*v*v/even-b2)/2;
+  exact=crit-l<=12*Math.min(b0,b1,b2);
+ }
+ const F=h=>k===3?Math.max(0,B-h,S-h/2):C<=B-h?Math.hypot(B-h,C):Math.max(0,B+C-h)/Math.SQRT2;
+ const small=A<=.25;
+ let tied=Math.abs(vis-tau)<1e-13&&crit>0;
+ $('verdict').textContent=tied?'当前在阈值的数值精度内。理论上等号可精确模拟。':vis<=tau?'可以精确模拟，完整联合 TV 为零。':'超出阈值。在此人数限制下，任何名单都有正误差。';
+ $('out').innerHTML=row('精确临界可见度',String(+tau.toPrecision(12)))+row(exact?'名单 TV 精确值':'名单 TV 界',exact?fmt(tvlo):vis<=tau?'0':'['+fmt(tvlo)+', '+fmt(tvhi)+']')+row('阈值处 TV 右斜率',crit===0?'无右区间':fmt(gamma/(2*N)))+(small?row('TV 首项',fmt(vis===0?0:vis*F(l)/2)):'');
+ $('legend').style.display=small?'inline':'none';
+ let ytop=1.12*Math.max(crit/gamma,small?F(0):0,1e-9),X=u=>66+424*u/xmax,Y=v=>201-161*v/ytop;
+ let chart='<path d="M66 34V201H503" stroke="#78909c" fill="none"/><g font-size="14" fill="#4e6775"><text x="66" y="21">2 TV / t</text><text x="63" y="224">0</text><text x="496" y="224">λ</text>';
+ if(crit>0){
+  chart+='<polygon fill="#cadde4" points="66,'+Y(crit/gamma)+' 66,'+Y(crit/N)+' '+X(crit)+',201"/><path stroke="#ad4617" stroke-width="2" stroke-dasharray="5 4" d="M'+X(crit)+' 37V201"/><text x="'+X(crit)+'" text-anchor="middle" y="225" fill="#ad4617">'+fmt(crit)+'</text>';
+  if(small){
+   const path=k===3?'M66 '+Y(B)+' L'+X(2*(B-S))+' '+Y(2*S-B)+' L'+X(W)+' 201':B>C?'M66 '+Y(F(0))+Array.from({length:128},(_,j)=>{let u=(B-C)*(j+1)/128;return ' L'+X(u)+' '+Y(F(u))}).join('')+' L'+X(W)+' 201':'M66 '+Y(F(0))+' L'+X(W)+' 201';
+   chart+='<path d="'+path+'" stroke="#006f68" fill="none" stroke-width="3"/>';
+  }
+  if(l<=xmax) chart+='<path stroke="#132e42" d="M'+X(l)+' 35V201"/><circle cx="'+X(l)+'" cy="'+Y(Math.max(0,(crit-l)/gamma))+'" r="4" fill="#132e42"/>';
+  chart+='<text x="67" y="36">'+fmt(ytop)+'</text>';
+ } else chart+='<text x="230" y="125">所有可见度都可精确模拟</text>';
+ $('plot').innerHTML=chart+'</g>';
+ $('note').textContent=(exact?'当前符合三人等角的精确线性区间，TV 等于图中下界。':'')+(small?'TV 首项的绝对误差至多 '+fmt(3*vis*A*W)+'。':'总半角宽大于 1/4 弧度，隐藏小角度估计。')+(crit===0?'':l>xmax?'当前噪声超出图示范围。':'深色竖线表示当前噪声，圆点为上界。');
+}
+$('noise').oninput=()=>render('slider');$('t').onchange=()=>{render('type');$('t').value=vis};
+['a0','a1','a2','k'].forEach(i=>$(i).oninput=()=>render());
+document.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+ let [a,b,c,k]=btn.dataset.set.split(',').map(Number);
+ $('a0').value=a;$('a1').value=b;$('a2').value=c;$('k').value=k;
+ vis=1/(1+5*(Math.PI/120)**2);render(a===3||a===6&&b===3?'pair':'init')
+});
+document.querySelector('button').click()
+</script>
