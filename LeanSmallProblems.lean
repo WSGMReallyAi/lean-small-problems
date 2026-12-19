@@ -21,6 +21,9 @@ public import LeanSmallProblems.CHSHSpinBoundary
 public import LeanSmallProblems.CHSHBalance
 public import LeanSmallProblems.CHSHTight
 public import LeanSmallProblems.CHSHFourSpace
+public import LeanSmallProblems.CHSHContact
+public import LeanSmallProblems.CHSHVolume
+public import LeanSmallProblems.CHSHVolumeBlock
 public import LeanSmallProblems.ClassSizeProduct
 public import LeanSmallProblems.CusickBaseTwo
 public import LeanSmallProblems.CyclotomicGap
