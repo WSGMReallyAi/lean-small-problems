@@ -37,5 +37,6 @@ public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
+public import LeanSmallProblems.RotatingHeat
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
