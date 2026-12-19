@@ -203,6 +203,9 @@ public import LeanSmallProblems.RotationDetuning
 public import LeanSmallProblems.RotationCutoff
 public import LeanSmallProblems.RotationTernary
 public import LeanSmallProblems.RotationMixedBound
+public import LeanSmallProblems.RotationCircuit
+public import LeanSmallProblems.RotationLightSets
+public import LeanSmallProblems.RotationPenta
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear

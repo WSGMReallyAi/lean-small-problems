@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五个临界方向 · 两组权重怎样决定可解性</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18364c;background:#f6f5f0;font:16px/1.65 system-ui,sans-serif}main{max-width:808px;margin:auto;padding:28px 20px}
+header{border-top:4px solid #166b70;color:#166b70;font-weight:600;padding-top:12px;letter-spacing:.1em}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;margin:9px 0}p{margin:6px 0}
+section{border-radius:18px;border:1px solid #d3dfde;background:#fff;margin:20px 0;padding:24px;overflow:hidden}
+label,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}label{font-weight:600}output{font-size:20px;color:#11666d;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:25px;accent-color:#116e76;margin:6px 0}
+nav{display:flex;justify-content:space-between;gap:6px}button{border:1px solid #a8c9ca;background:#fff;color:#145760;border-radius:20px;cursor:pointer;padding:6px 14px;font:inherit;font-size:14px}
+button:hover,button:focus-visible{background:#e9f6ef}
+.board{position:relative;padding-top:28px;margin:25px 0 0}.board:before{content:"50%";position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:14px;font-weight:bold}
+.band{height:36px;display:flex;align-items:stretch;position:relative;margin:5px 0 10px}
+.band:after{content:"";position:absolute;left:50%;top:-7px;bottom:-7px;border-left:2px dashed #112e42}
+.band span{background:#146679;color:white;text-align:center;line-height:36px;font-weight:600;border-radius:6px 0 0 6px}
+.band span+span{background:#ecb456;color:#45300f;border-radius:0 6px 6px 0;flex:1}
+.row{font-size:15px;font-variant-numeric:tabular-nums}
+aside{margin:20px -24px -24px;padding:16px 24px;border-top:3px solid currentColor}
+h2{font-size:20px;line-height:1.4;margin:0}small{display:block;color:#476370;font-size:14px;margin-top:12px}
+@media(max-width:500px){main{padding:20px 14px}section{padding:15px}aside{margin:16px -15px -15px;padding:15px}button{padding:5px 9px}.row{font-size:14px}.board{padding-top:28px;margin-top:16px}.band{font-size:14px}}
+</style>
+<main>
+<header>旋转黑洞　/　五个临界方向</header>
+<h1>两组权重，哪一组先过半？</h1>
+<p>看蓝色的第 1 项和黄色的第 2、3 项之和。这里 A 组的蓝色始终过半。拖动 B 组的第 1 项，看它落在虚线的哪一侧。</p>
+<section>
+<label for="b">B 组第 1 项的权重 <output for="b"></output></label>
+<input id="b" type="range" min="10" max="70" value="20" step="1">
+<nav><button data-b="20">2 · 未过半</button><button data-b="40">4 · 恰好一半</button><button data-b="60">6 · 超过一半</button></nav>
+<div class="board">
+<div class="row"><b>A 组 (4, 1, 1)</b><span>第 1 项占 66.7%</span></div>
+<div class="band"><span style="width:66.666667%">4</span><span>1 + 1</span></div>
+<div class="row"><b id="bt"></b><span id="ratio"></span></div>
+<div class="band"><span id="blue"></span><span>2 + 2</span></div>
+</div>
+<aside aria-live="polite"><h2></h2><p id="why"></p></aside>
+</section>
+<p><b>为什么看这两份名单？</b> 把每组中总重不到一半的子集列成名单。本例只有第 1 项和它的补集可能改变归属。名单不同时，负能量区域出现两种不同维数的洞，尽管拓扑度相消，仍可实现全部小电荷变化。</p>
+<small>这里取三对共轭立方项，系数为 (A + iB)/2。图示使用系数的实部和虚部权重，滑块改变的是模型参数。结论针对固定模型下平衡背景附近的局部解。恰半时还用到四次正性。详见证明稿 §§2–4 和 §§9–11。</small>
+</main>
+<script>
+const el=s=>document.querySelector(s),b=el('#b');
+function render(){
+ const n=Number(b.value),v=n/10,r=100*n/(n+40);
+ el('output').textContent=v.toFixed(1);el('#bt').textContent='B 组 ('+v+', 2, 2)';
+ el('#ratio').textContent='第 1 项占 '+r.toFixed(1)+'%';el('#blue').style.width=r+'%';el('#blue').textContent=v;
+ const level=n<40?0:n===40?1:2;
+ el('aside').style.background=['#e1f4ea','#fff6df','#fff0e9'][level];
+ el('aside').style.color=['#075f4f','#735014','#903b26'][level];
+ el('h2').textContent=['名单不同 · 电荷可独立调节','出现平分 · 电荷仍可独立调节','名单相同 · 有方向无法实现'][level];
+ el('#why').textContent=['第 1 项只在 B 组的名单中，第 2、3 项组成的子集只在 A 组的名单中。','B 组两边都重 4。此时要单独检查奇异方向，在本例的四次正性条件下可以覆盖。','第 1 项在两组中都过半。两份名单完全相同，存在一条电荷变化射线，在背景附近没有解。'][level];
+}
+document.querySelectorAll('button').forEach(x=>x.onclick=()=>{b.value=x.dataset.b;render()});b.oninput=render;render();
+</script>
+</html>
