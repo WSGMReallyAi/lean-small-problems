@@ -52,4 +52,34 @@ theorem two_runs_theta (ab : a ≠ b) (hδ : 0 < δ) (hd : δ < 1) :
     rw [div_le_iff₀ hn]
     exact h _ (states_exact _ hd).1
 
+/-- Both constants and the starting threshold precede the choice of alphabet. -/
+theorem two_runs_uniform (hδ : 0 < δ) (hd : δ < 1) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ {Ω : Type} {x y : Ω}, x ≠ y → ∀ n : ℕ, N ≤ n →
+      (log n) ^ 2 / (2688 * log (log n)) ≤
+        (states (replicate n x ++ replicate n y) δ hd : ℝ) ∧
+      (states (replicate n x ++ replicate n y) δ hd : ℝ) ≤
+        C * (log n) ^ 2 / log (log n) := by
+  obtain ⟨C, hc, hi⟩ := Growth.upper_uniform hd
+  have tend : Tendsto (fun n : ℕ => log (log n)) atTop atTop :=
+    tendsto_log_atTop.comp (tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
+  obtain ⟨N, hN⟩ := eventually_atTop.1
+    (((tend.eventually (eventually_gt_atTop 0)).and (Growth.lower_uniform hδ)).and hi)
+  refine ⟨C, hc, N, ?_⟩
+  intro Ω x y hxy n hn
+  obtain ⟨⟨pos, lo⟩, up⟩ := hN n hn
+  change 0 < log (log n) at pos
+  obtain ⟨k, hk, cost⟩ := up hxy
+  constructor
+  · rw [div_le_iff₀ (by positivity : 0 < 2688 * log (log n)), ← mul_assoc, mul_comm _ 2688]
+    exact lo hxy _ (states_exact _ hd).1
+  · rw [le_div_iff₀ pos]
+    exact (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (states_le hd hk)) pos.le).trans cost
+
+/-- The zero-gap alphabet result stated for the minimum itself. -/
+theorem states_alphabet_independent [Nontrivial A] {B : Type} (e : A ↪ B) (w : List A) :
+    states (w.map e) 0 zero_lt_one = states w 0 zero_lt_one :=
+  le_antisymm
+    (states_le _ ((alphabet_independent e).mpr (states_exact _ zero_lt_one).1))
+    (states_le _ ((alphabet_independent e).mp (states_exact _ zero_lt_one).1))
+
 end Gill

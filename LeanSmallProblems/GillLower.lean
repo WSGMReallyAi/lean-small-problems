@@ -85,8 +85,9 @@ private lemma long_period {x C d k : ℝ} (hc : 0 < C)
   linarith
 
 open List in
-theorem lower (ab : a ≠ b) (hd : 0 < δ) :
-    ∀ᶠ n : ℕ in atTop, ∀ k, Can k (replicate n a ++ replicate n b) δ →
+theorem lower_uniform (hd : 0 < δ) :
+    ∀ᶠ n : ℕ in atTop, ∀ {A : Type} {a b : A}, a ≠ b →
+      ∀ k, Can k (replicate n a ++ replicate n b) δ →
       (log n) ^ 2 ≤ 2688 * k * log (log n) := by
   let D := 16 / δ ^ 2
   let C := 4 + 32 * D ^ 2
@@ -103,7 +104,7 @@ theorem lower (ab : a ≠ b) (hd : 0 < δ) :
   change ‖log x‖ ≤ _ * ‖x‖ at ho
   rw [Real.norm_of_nonneg (show 0 ≤ log x by linarith), Real.norm_of_nonneg
     (show 0 ≤ x by linarith)] at ho
-  intro k h
+  intro A a b ab k h
   have pk : 0 < k := Nat.pos_of_ne_zero fun e => no_zero (e ▸ h)
   have hk : (1 : ℝ) ≤ k := by exact_mod_cast pk
   change x ^ 2 ≤ 2688 * k * log x
@@ -125,5 +126,12 @@ theorem lower (ab : a ≠ b) (hd : 0 < δ) :
     linarith [mul_le_mul_of_nonneg_left ld hy, mul_le_mul_of_nonneg_left hlog
       (Nat.cast_nonneg (α := ℝ) k)]
   · nlinarith [mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg (α := ℝ) k)]
+
+open List in
+theorem lower (ab : a ≠ b) (hd : 0 < δ) :
+    ∀ᶠ n : ℕ in atTop, ∀ k, Can k (replicate n a ++ replicate n b) δ →
+      (log n) ^ 2 ≤ 2688 * k * log (log n) := by
+  filter_upwards [lower_uniform hd] with n h
+  exact h ab
 
 end Gill.Growth

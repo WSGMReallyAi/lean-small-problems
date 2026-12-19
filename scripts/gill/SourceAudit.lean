@@ -3,8 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Data.Finset.Max
 
-/- Additional checks for the Gill code at 7afdece. This file is external to
-the pinned revision. It does not change any definition in that revision. -/
+/- Matrix and double-minimum audit. Run on the same checkout as GillGrowth. -/
 namespace GillReview
 open Gill List Filter Asymptotics Real Matrix
 variable {A : Type} {k : ℕ} (M : PFA A k)
@@ -128,6 +127,22 @@ theorem gill_theta [Finite A] {a b : A} {δ : ℝ} (ab : a ≠ b) (hδ : 0 < δ)
 #print axioms gill_eq
 #print axioms gill_min
 #print axioms gill_theta
+/-- Alphabet-uniform version stated directly with the two minima of Gill v4. -/
+theorem gill_uniform {δ : ℝ} (hδ : 0 < δ) (hd : δ < 1) :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 0 < N ∧
+      ∀ {Ω : Type} [Finite Ω] {x y : Ω}, x ≠ y → ∀ n : ℕ, N ≤ n →
+        let k := sInf (gillSet (replicate n x ++ replicate n y) δ)
+        (log n) ^ 2 / (2688 * log (log n)) ≤ (k : ℝ) ∧
+          (k : ℝ) ≤ C * (log n) ^ 2 / log (log n) := by
+  obtain ⟨C, hc, N, h⟩ := two_runs_uniform hδ hd
+  refine ⟨C, hc, N + 1, by omega, ?_⟩
+  intro Ω _ x y hxy n hn
+  dsimp only
+  rw [(gill_min hxy (show 0 < n by omega) hd).csInf_eq]
+  exact h hxy n (by omega)
+
+#check gill_uniform
+#print axioms gill_uniform
 end GillReview
 
 -- Display the actual types together with the dependency report.

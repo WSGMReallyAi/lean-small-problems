@@ -114,9 +114,9 @@ private lemma choose_moduli (ab : a ≠ b) (hn : 0 < n) (hL : 1 < L) (lx : log n
   apply (Nat.coprime_primes (spec i).2.2 (spec j).2.2).mpr
   exact fun h => hij (e.injective (Subtype.ext h))
 
-theorem upper (ab : a ≠ b) (hd : δ < 1) :
+theorem upper_uniform (hd : δ < 1) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
-      ∃ k, Can k (replicate n a ++ replicate n b) δ ∧
+      ∀ {A : Type} {a b : A}, a ≠ b → ∃ k, Can k (replicate n a ++ replicate n b) δ ∧
         (k : ℝ) * log (log n) ≤ C * (log n) ^ 2 := by
   obtain ⟨M, hm, sc⟩ := scale hd
   obtain ⟨N, bound⟩ := pi_upper
@@ -140,6 +140,7 @@ theorem upper (ab : a ≠ b) (hd : δ < 1) :
     obtain ⟨p₁, p₂⟩ := mem_sdiff.mp hp
     have pr := Nat.mem_primesLE.mp p₁
     exact ⟨le_of_not_ge (fun h => p₂ (Nat.mem_primesLE.mpr ⟨h, pr.2⟩)), pr⟩
+  intro A a b ab
   refine ⟨_, choose_moduli ab hn (by omega : 1 < L) hl S spec budget, ?_⟩
   have xx : 0 < log n := by linarith
   have hq := (mul_le_mul_of_nonneg_left (log_le_log xx hl)
@@ -156,5 +157,14 @@ theorem upper (ab : a ≠ b) (hd : δ < 1) :
     _ = 8 * (H : ℝ) ^ 2 := by ring
     _ ≤ 8 * (2 * M * log n) ^ 2 := by gcongr
     _ = _ := by ring
+
+theorem upper (ab : a ≠ b) (hd : δ < 1) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
+      ∃ k, Can k (replicate n a ++ replicate n b) δ ∧
+        (k : ℝ) * log (log n) ≤ C * (log n) ^ 2 := by
+  obtain ⟨C, hc, h⟩ := upper_uniform hd
+  refine ⟨C, hc, ?_⟩
+  filter_upwards [h] with n hn
+  exact hn ab
 
 end Gill.Growth

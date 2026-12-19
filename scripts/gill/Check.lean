@@ -38,3 +38,8 @@ example {a b : A} (ab : a ≠ b) (hδ : 0 < δ) :
 #print axioms Gill.states_exact
 #print axioms Gill.states_le
 #print axioms Gill.two_runs_theta
+
+#check Gill.two_runs_uniform
+#print axioms Gill.Growth.lower_uniform
+#print axioms Gill.Growth.upper_uniform
+#print axioms Gill.two_runs_uniform
