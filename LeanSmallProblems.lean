@@ -239,3 +239,7 @@ public import LeanSmallProblems.TopKTwoOmissions
 public import LeanSmallProblems.TopKBiasTwo
 public import LeanSmallProblems.TopKCycles
 public import LeanSmallProblems.TopKThreeVoters
+public import LeanSmallProblems.TopKPath
+public import LeanSmallProblems.TopKSquare
+public import LeanSmallProblems.TopKLongCycle
+public import LeanSmallProblems.TopKProjection
