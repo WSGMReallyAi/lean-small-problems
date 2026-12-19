@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两支近邻解怎样合并</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f4;font:16px/1.65 system-ui,sans-serif;color:#163746;font-variant-numeric:tabular-nums}main{max-width:1060px;margin:32px auto;padding:0 20px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,36px)}small,footer{font-size:14px;color:#4b626d}article{margin:20px 0;padding:24px;background:white;border:1px solid #dce6e5;border-radius:18px;display:grid;grid-template-columns:1.65fr 1fr;gap:26px}aside{border-left:1px solid #dce6e5;padding-left:24px}label{display:block}output{float:right;font-weight:650}input{width:100%;accent-color:#126e70;margin:14px 0 18px}button{font:inherit;font-size:14px;color:inherit;border:1px solid #bbcdcd;background:white;border-radius:7px;padding:5px 9px;cursor:pointer;margin:2px 1px}button:hover{background:#eaf4f4}h2{font-size:19px}#result{background:#edf6f4;padding:15px;border-radius:10px;margin-top:16px}#roots{font-size:15px;overflow-wrap:anywhere}#explain{margin:10px 0 0;font-size:15px}svg{width:100%;display:block;font-size:16px;fill:#50636c}b{color:#066761}.bar{color:#ae452c}a{color:#126e70}.legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:14px}
+@media(max-width:780px){main{padding:0 12px;margin:20px auto}article{grid-template-columns:1fr;padding:14px;gap:18px}aside{padding:12px 0 0;border:0;border-top:1px solid #dce6e5}svg{font-size:20px}.legend{gap:8px}}
+</style>
+<main><small>七电荷示例及其推广　/　上临界点的局部方程</small>
+<h1>两支近邻解怎样合并？</h1>
+<p>把电荷变化 ρ 调到零，再把强度偏移 α 移向零。两个交点会在原点相遇。此时稍微增加 ρ，就会出现两个绝对值相同、方向相反的振幅。</p>
+<article><section>
+<h2>局部方程　ρ = s³(α + s)</h2>
+<svg viewBox="0 0 560 360" role="img" aria-label="四次曲线与水平线的交点表示局部方程的实根">
+<defs><clipPath id="plot"><rect x="44" y="20" width="492" height="300"/></clipPath></defs>
+<g stroke="#e0e8e8"><path d="M44 45H536 M44 120H536 M44 195H536 M44 270H536 M110 20V320 M470 20V320"/></g>
+<g text-anchor="end"><text x="38" y="51">0.2</text><text x="38" y="126">0.1</text><text x="38" y="201">0</text><text x="38" y="276">−0.1</text></g>
+<path d="M44 195H541 M290 320V14" stroke="#819aa2" stroke-width="1.6" fill="none"/>
+<text x="302" y="24">ρ</text><text x="544" y="201">s</text>
+<g text-anchor="middle"><text x="110" y="341">−1</text><text x="290" y="341">0</text><text x="470" y="341">1</text></g>
+<g clip-path="url(#plot)"><path id="curve" fill="none" stroke="#08746e" stroke-width="3.4"/>
+<path id="line" stroke="#b2492e" stroke-width="2.4" stroke-dasharray="7 4"/>
+<g id="dots"></g></g></svg>
+<div class="legend"><b>━　振幅曲线</b><b class="bar">┄　给定电荷变化</b><span>●　交点</span></div>
+</section><aside>
+<label for="a">强度偏移 α<output id="oa"></output></label><input id="a" type="range" min="-1000" max="1000" value="840">
+<label for="r">电荷变化 ρ<output id="or"></output></label><input id="r" type="range" min="-1300" max="2000" value="150">
+<div><button id="zero">原电荷</button><button id="merge">合并点</button><button id="split">四次方根</button><button id="fold">最低点</button></div>
+<div id="result" aria-live="polite"><h2 id="count"></h2><div id="roots"></div><div id="explain"></div></div>
+</aside></article>
+<p>图中 s 是换元后的有符号振幅，α 与实际强度相对特殊值的偏移局部同阶。横轴与纵轴可按同一个小参数的一次方和四次方缩放。数值为局部坐标示意，不能直接代入物理耦合矩阵。</p>
+<footer>只显示所选电荷路径与节点方向附近的分支。负电荷变化侧可能另有其他方向的解。<a href="https://github.com/WSGMReallyAi/lean-small-problems/blob/main/notes/rotation-fifth.md">证明稿 §§16–18</a></footer></main>
+<script>
+const id=s=>document.getElementById(s),X=x=>290+180*x,Y=y=>195-750*y
+function draw(snap=false){
+ const a=+id('a').value/1000,c=-.75*a, F=x=>x*x*x*(a+x),m=F(c)
+ const r=snap?m:+id('r').value/10000
+ if(snap)id('r').value=10000*r
+ id('oa').value=a.toFixed(3);id('or').value=snap?r.toPrecision(6):r.toFixed(4)
+ let path=''
+ for(let pixel=44;pixel<=536;pixel++)path+=(path?'L':'M')+pixel+' '+Y(F((pixel-290)/180))
+ id('curve').setAttribute('d',path);id('line').setAttribute('d','M44 '+Y(r)+'H536')
+ function root(l,h,up){for(let j=0;j<64;j++){const x=(l+h)/2;if((F(x)<r)===up)l=x;else h=x}return (l+h)/2}
+ let roots=r===m?[c]:r<m?[]:r===0?[0,-a].sort((x,y)=>x-y):[root(-1.36,c,false),root(c,1.36,true)]
+ id('dots').innerHTML=roots.map(x=>'<circle cx="'+X(x)+'" cy="'+Y(r)+'" r="6" fill="#102c42" stroke="white" stroke-width="2"/>').join('')
+ id('count').textContent=roots.length+' 个不同的局部实根'
+ id('roots').textContent=roots.length?'s ≈ '+roots.map(x=>x.toFixed(6)).join('，'):'水平线位于曲线下方。'
+ id('explain').textContent=r===0?(a===0?'两支在原点合并，原点为四重根。':'一个根在原点，另一个位于 −α。'):r===m?'两个根相切于最低点。':r<0?'最低电荷值约为 '+m.toPrecision(5)+'。':a===0?'两根为正负四次方根。':'固定非零偏移并减小 ρ，两根分别靠近 0 和 −α。'
+}
+id('a').oninput=id('r').oninput=()=>draw()
+id('zero').onclick=()=>{id('r').value=0;draw()}
+id('merge').onclick=()=>{id('a').value=0;id('r').value=0;draw()}
+id('split').onclick=()=>{id('a').value=0;id('r').value=625;draw()}
+id('fold').onclick=()=>{if(!+id('a').value)id('a').value=840;draw(true)}
+draw()
+</script></html>

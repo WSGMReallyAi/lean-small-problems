@@ -222,6 +222,10 @@ public import LeanSmallProblems.RotationHinge
 public import LeanSmallProblems.RotationMixedJet
 public import LeanSmallProblems.RotationChargeWall
 public import LeanSmallProblems.RotationWallBounds
+public import LeanSmallProblems.RotationNodeInverse
+public import LeanSmallProblems.RotationFifthSign
+public import LeanSmallProblems.RotationFifthBounds
+public import LeanSmallProblems.RotationFourthFold
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
