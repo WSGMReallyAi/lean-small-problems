@@ -2,7 +2,7 @@
 
 接续[三维加权界](chsh-three.md)、[英文证明](chsh-three-proof.md)、[四轴体积项](chsh-volume.md)。以下为自行推导、自写的形式化，尚待独立复核和人工核对。优先权仍待确定。
 
-[英文复核稿](chsh-review.pdf) · [源码](chsh-review.tex) · [查重与独立复核说明](chsh-review.md)。后续 [SpinReview](../LeanSmallProblems/CHSHSpinReview.lean) 补足更大宇宙候选输出的排除，合计 24 模块、165 项公理检查。文末保留前一阶段核验记录。
+[英文复核稿](chsh-review.pdf) · [源码](chsh-review.tex) · [第一版查重](chsh-review.md) · [第二版审稿回复及标量近似界](chsh-round2.md)。后续 [SpinReview](../LeanSmallProblems/CHSHSpinReview.lean) 补足更大宇宙候选输出的排除，合计 24 模块、165 项公理检查。文末保留前一阶段核验记录。
 
 ## 总定理
 
