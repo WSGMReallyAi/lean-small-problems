@@ -1,0 +1,213 @@
+def CHSH.Quantum.Shared.Parity.K.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J → Set.{max (max u_3 u_2) u_1} (Parity.Table.{u_1, u_2, u_3} J Y E) :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D =>
+  (convexHull.{0, max (max u_1 u_2) u_3} ℝ)
+    (Set.ofPred.{max (max u_1 u_2) u_3} fun Z =>
+      ∃ k,
+        Membership.mem.{u_1, u_1} D k ∧
+          ∃ d u,
+            (∀ (y : Y), LE.le.{0} (norm.{u_3} (u y)) 1) ∧
+              Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} Z (Parity.atom.{u_1, u_2, u_3} k d u))
+def CHSH.Quantum.Shared.Parity.Physical.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J → Set.{max (max u_3 u_2) u_1} (Parity.Law.{u_1, u_2, u_3} J Y E) :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D =>
+  (convexHull.{0, max (max u_1 u_2) u_3} ℝ)
+    (Set.ofPred.{max (max u_1 u_2) u_3} fun P =>
+      ∃ k,
+        Membership.mem.{u_1, u_1} D k ∧
+          ∃ d g V x x_1 A w M,
+            CHSH.Quantum.Rank.Clifford.{u_3, 0} A ∧
+              Eq.{1} (inner.{0, 0} ℝ w w) 1 ∧
+                (∀ (y : Y) (c : Bool) (v z : V), Eq.{1} (inner.{0, 0} ℝ v ((M y c) z)) (inner.{0, 0} ℝ ((M y c) v) z)) ∧
+                  (∀ (y : Y) (c : Bool) (v : V), LE.le.{0} 0 (inner.{0, 0} ℝ v ((M y c) v))) ∧
+                    (∀ (y : Y) (v : V), Eq.{1} (∑ c, (M y c) v) v) ∧
+                      (∀ (y : Y) (c : Bool) (x_2 : E), Function.Commute.{0} ⇑(A x_2) ⇑(M y c)) ∧
+                        Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} P (Parity.born.{u_1, u_2, u_3, 0} k d g A w M))
+def CHSH.Quantum.Shared.Parity.target.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] → Parity.Table.{u_1, u_2, u_3} J Y E → Parity.Law.{u_1, u_2, u_3} J Y E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] Z s x a b =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0} 1
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Parity.sign a) (Parity.chi.{u_1} b)) (inner.{0, u_3} ℝ x (Z s))))
+    (HMul.hMul.{0, 0, 0} 2 ↑(Fintype.card.{u_1} (Parity.Out.{u_1} J)))
+def CHSH.Quantum.Shared.Noise.Works.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] → Set.{u_1} J → Parity.Table.{u_1, u_2, u_3} J Y E → ℝ → ℝ → Prop :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D T t δ =>
+  ∃ P,
+    Membership.mem.{max (max u_1 u_3) u_2, max (max u_3 u_2) u_1} (Parity.Physical.{u_1, u_2, u_3} D) P ∧
+      ∀ (s : J → Y) (x : E),
+        Eq.{1} (norm.{u_3} x) 1 →
+          LE.le.{0}
+            (Parity.dist.{u_1}
+              (Parity.target.{u_1, u_2, u_3} (HSMul.hSMul.{0, max (max u_1 u_2) u_3, max (max u_1 u_2) u_3} t T) s x)
+              (P s x))
+            δ
+def CHSH.Quantum.Shared.Noise.Prices.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [inst_1 : InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J →
+                ContinuousLinearMap.{0, 0, max (max u_3 u_2) u_1, 0} (RingHom.id.{0} ℝ)
+                    (Parity.Table.{u_1, u_2, u_3} J Y E) ℝ →
+                  ℝ → Prop :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D f c =>
+  ∀ (k : J),
+    Membership.mem.{u_1, u_1} D k →
+      ∀ (d : J → Y → Bool) (u : Y → E),
+        (∀ (y : Y), LE.le.{0} (norm.{u_3} (u y)) 1) → LE.le.{0} (f (Parity.atom.{u_1, u_2, u_3} k d u)) c
+def CHSH.Quantum.Shared.Profile.cost : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun B C l v =>
+  √(HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (max.{0} 0 (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} B l) v)) 2)
+      (HPow.hPow.{0, 0, 0} (max.{0} 0 (HSub.hSub.{0, 0, 0} C v)) 2))
+def CHSH.Quantum.Shared.Profile.value : ℝ → ℝ → ℝ → ℝ :=
+fun B C l =>
+  ite.{1} (LE.le.{0} C (HSub.hSub.{0, 0, 0} B l))
+    (√(HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} B l) 2) (HPow.hPow.{0, 0, 0} C 2)))
+    (HDiv.hDiv.{0, 0, 0} (max.{0} 0 (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} B C) l)) √2)
+def CHSH.Quantum.Shared.Profile.Four : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun x y z w =>
+  LE.le.{0} 0 x ∧
+    LE.le.{0} 0 y ∧
+      LE.le.{0} 0 z ∧
+        LE.le.{0} 0 w ∧
+          LE.le.{0} x (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} y z) w) ∧
+            LE.le.{0} y (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} x z) w) ∧
+              LE.le.{0} z (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} x y) w) ∧
+                LE.le.{0} w (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} x y) z)
+def CHSH.Quantum.Shared.Profile.Box : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun a b c l d =>
+  ∃ x y z w,
+    Profile.Four x y z w ∧
+      LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} x l)) d ∧
+        LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} y a) l)) d ∧
+          LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} z b) l)) d ∧
+            LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} w c) l)) d
+@Noise.compact_K.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] [FiniteDimensional.{0, u_3} ℝ E]
+  [Finite.{u_2 + 1} Y] (D : Set.{u_1} J), IsCompact.{max (max u_1 u_2) u_3} (Parity.K.{u_1, u_2, u_3} D)
+@Noise.support_iff.{u_1} : ∀ {V : Type u_1} [inst : NormedAddCommGroup.{u_1} V] [inst_1 : NormedSpace.{0, u_1} ℝ V]
+  [FiniteDimensional.{0, u_1} ℝ V] {S : Set.{u_1} V},
+  IsCompact.{u_1} ((convexHull.{0, u_1} ℝ) S) →
+    ∀ {z : V} {r : ℝ},
+      LE.le.{0} 0 r →
+        ((∃ w,
+            Membership.mem.{u_1, u_1} ((convexHull.{0, u_1} ℝ) S) w ∧
+              LE.le.{0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} z w)) r) ↔
+          ∀ (f : ContinuousLinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) V ℝ) (c : ℝ),
+            (∀ (u : V), Membership.mem.{u_1, u_1} S u → LE.le.{0} (f u) c) →
+              LE.le.{0} (f z) (HAdd.hAdd.{0, 0, 0} c (HMul.hMul.{0, 0, 0} r (norm.{u_1} f))))
+@Noise.noisy_iff.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : Fintype.{u_2} Y] [inst_3 : NormedAddCommGroup.{u_3} E] [inst_4 : InnerProductSpace.{0, u_3} ℝ E]
+  [FiniteDimensional.{0, u_3} ℝ E] {D : Set.{u_1} J} {T : Parity.Table.{u_1, u_2, u_3} J Y E} {δ : ℝ}
+  [Nonempty.{u_2 + 1} Y] (t : ℝ),
+  LE.le.{0} 0 δ →
+    (Noise.Works.{u_1, u_2, u_3} D T t δ ↔
+      ∀
+        (f :
+          ContinuousLinearMap.{0, 0, max (max u_3 u_2) u_1, 0} (RingHom.id.{0} ℝ) (Parity.Table.{u_1, u_2, u_3} J Y E)
+            ℝ)
+        (c : ℝ),
+        Noise.Prices.{u_1, u_2, u_3} D f c →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} t (f T))
+            (HAdd.hAdd.{0, 0, 0} c (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 δ) (norm.{max (max u_1 u_2) u_3} f))))
+@Noise.threshold_iff.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] [FiniteDimensional.{0, u_3} ℝ E]
+  {D : Set.{u_1} J} {T : Parity.Table.{u_1, u_2, u_3} J Y E} [Nonempty.{u_2 + 1} Y] [Finite.{u_2 + 1} Y] (t : ℝ),
+  Noise.Works.{u_1, u_2, u_3} D T t 0 ↔
+    ∀
+      (f :
+        ContinuousLinearMap.{0, 0, max (max u_3 u_2) u_1, 0} (RingHom.id.{0} ℝ) (Parity.Table.{u_1, u_2, u_3} J Y E) ℝ)
+      (c : ℝ), Noise.Prices.{u_1, u_2, u_3} D f c → LE.le.{0} (HMul.hMul.{0, 0, 0} t (f T)) c
+@Noise.budget_iff.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : Fintype.{u_2} Y] [inst_3 : NormedAddCommGroup.{u_3} E] [inst_4 : InnerProductSpace.{0, u_3} ℝ E]
+  [FiniteDimensional.{0, u_3} ℝ E] {T : Parity.Table.{u_1, u_2, u_3} J Y E} {δ : ℝ} [Nonempty.{u_2 + 1} Y] (t : ℝ),
+  LE.le.{0} 0 δ →
+    ∀ (n : ℕ),
+      (∃ D, Set.Nonempty.{u_1} D ∧ LE.le.{0} (Set.ncard.{u_1} D) n ∧ Noise.Works.{u_1, u_2, u_3} D T t δ) ↔
+        ∃ D,
+          Set.Nonempty.{u_1} D ∧
+            LE.le.{0} (Set.ncard.{u_1} D) n ∧
+              ∀
+                (f :
+                  ContinuousLinearMap.{0, 0, max (max u_3 u_2) u_1, 0} (RingHom.id.{0} ℝ)
+                    (Parity.Table.{u_1, u_2, u_3} J Y E) ℝ)
+                (c : ℝ),
+                Noise.Prices.{u_1, u_2, u_3} D f c →
+                  LE.le.{0} (HMul.hMul.{0, 0, 0} t (f T))
+                    (HAdd.hAdd.{0, 0, 0} c
+                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 δ) (norm.{max (max u_1 u_2) u_3} f)))
+@Noise.interpolate.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] [FiniteDimensional.{0, u_3} ℝ E]
+  {D : Set.{u_1} J} {T : Parity.Table.{u_1, u_2, u_3} J Y E} [Nonempty.{u_2 + 1} Y] [Finite.{u_2 + 1} Y]
+  {t u r s p q : ℝ},
+  Noise.Works.{u_1, u_2, u_3} D T t r →
+    Noise.Works.{u_1, u_2, u_3} D T u s →
+      LE.le.{0} 0 r →
+        LE.le.{0} 0 s →
+          LE.le.{0} 0 p →
+            LE.le.{0} 0 q →
+              Eq.{1} (HAdd.hAdd.{0, 0, 0} p q) 1 →
+                Noise.Works.{u_1, u_2, u_3} D T
+                  (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} p t) (HMul.hMul.{0, 0, 0} q u))
+                  (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} p r) (HMul.hMul.{0, 0, 0} q s))
+@Profile.two_optimum : ∀ {B C l : ℝ},
+  LE.le.{0} 0 C →
+    IsLeast.{0} (Set.ofPred.{0} fun d => ∃ v, LE.le.{0} 0 v ∧ LE.le.{0} v C ∧ Eq.{1} d (Profile.cost B C l v))
+      (Profile.value B C l)
+@Profile.two_zero : ∀ {B C l : ℝ},
+  LE.le.{0} 0 C → (Eq.{1} (Profile.value B C l) 0 ↔ LE.le.{0} (HAdd.hAdd.{0, 0, 0} B C) l)
+@Profile.three_iff : ∀ {l a b c d : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      LE.le.{0} 0 c →
+        (Profile.Box a b c l d ↔
+          LE.le.{0}
+            (max.{0} 0
+              (max.{0} (HSub.hSub.{0, 0, 0} (max.{0} a (max.{0} b c)) l)
+                (HSub.hSub.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) c) 4)
+                  (HDiv.hDiv.{0, 0, 0} l 2))))
+            d)
+'CHSH.Quantum.Shared.Noise.compact_K' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Noise.support_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Noise.noisy_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Noise.threshold_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Noise.budget_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Noise.interpolate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Profile.two_optimum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Profile.two_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Profile.three_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
