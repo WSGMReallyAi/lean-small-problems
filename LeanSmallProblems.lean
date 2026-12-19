@@ -149,6 +149,10 @@ public import LeanSmallProblems.RotationStrongExample
 public import LeanSmallProblems.RotationSpectrum
 public import LeanSmallProblems.RotationSchur
 public import LeanSmallProblems.RotationCrossing
+public import LeanSmallProblems.RotationFirst
+public import LeanSmallProblems.RotationRadialGap
+public import LeanSmallProblems.RotationAngularGap
+public import LeanSmallProblems.RotationWindow
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
