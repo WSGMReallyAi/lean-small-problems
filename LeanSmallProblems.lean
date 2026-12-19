@@ -43,3 +43,6 @@ public import LeanSmallProblems.RingPatterns.Appendix
 public import LeanSmallProblems.RotatingHeat
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
+public import LeanSmallProblems.TopKLinear
+public import LeanSmallProblems.TopKPaper
+public import LeanSmallProblems.TopKBarrier
