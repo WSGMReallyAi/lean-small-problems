@@ -1,6 +1,6 @@
 # 一个活动接收者的最优误差与四轴稳定性
 
-[研究稿 PDF](chsh-stability.pdf) · [LaTeX](chsh-stability.tex) · [初稿 Lean 版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/3137b9f249699870eda8237981532c6d48787ec5) · [类型及公理输出](../scripts/chsh/stability.txt) · [原分类论文](chsh-review.pdf) · [全标量误差](chsh-audit.md)
+[研究稿 PDF](chsh-stability.pdf) · [LaTeX](chsh-stability.tex) · [第二版 Lean 版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/3077bae3030f7a0f04e5aad723d4d3ae3c720cb1) · [第二版类型与公理](../scripts/chsh/modulus.txt) · [初稿 Lean 版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/3137b9f249699870eda8237981532c6d48787ec5) · [初稿类型及公理输出](../scripts/chsh/stability.txt) · [原分类论文](chsh-review.pdf) · [全标量误差](chsh-audit.md)
 
 沿用原论文的实对易模型，只保留每个标签的一项带符号相关值。允许整表重选策略和至多一个活动接收者。用每项绝对误差的上确界衡量损失。
 

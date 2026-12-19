@@ -10,7 +10,7 @@
 \definecolor{muted}{HTML}{506779}
 \usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Optimal error and four-axis stability for Clifford correlations},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
 \input{glyphtounicode}\pdfgentounicode=1
-\newcommand{\rev}{3137b9f249699870eda8237981532c6d48787ec5}
+\newcommand{\rev}{3077bae3030f7a0f04e5aad723d4d3ae3c720cb1}
 \newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
 \newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
@@ -30,7 +30,7 @@
 \titlespacing*{\section}{0pt}{0pt}{12pt}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
-\fancyhead[R]{\sffamily\small\color{muted}STABILITY DRAFT\enspace 01}
+\fancyhead[R]{\sffamily\small\color{muted}STABILITY DRAFT\enspace 02}
 \fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
 \renewcommand{\headrulewidth}{.35pt}
@@ -47,7 +47,7 @@
 {\sffamily\color{teal}\bfseries QUANTUM INFORMATION\quad / \quad RESEARCH NOTE}\par
 {\sffamily\color{ink}\bfseries\LARGE Optimal error and four-axis stability\\[3pt]for Clifford correlations\par}
 \medskip
-\textit{Companion to \draft. The exact error criterion is formalized in Lean. The quantitative four-axis theorem below is a paper proof with selected Lean checks.}
+\textit{Companion to \draft. Lean proofs cover the exact tolerance criterion and the four-axis stability theorem. The moment hierarchy on page 3 is a paper argument.}
 
 \step{Model.}
 Fix a unit family $n:J\to E$ in a real inner product space. For labels $\ell\in L$, write $u_\ell=n_{f(\ell)}$ and $o(\ell)\in I$ for the receiver. A feasible signed table has entries
@@ -67,7 +67,7 @@ Let $q=1/\sqrt2$. Let $d$ be the infimum of $\sup_j\|n_j-m_j\|$ over unit famili
  w_3^{18}\le 2^{39}\Dloc,\qquad
  d\le\sqrt2\big(2w_3+11\Dloc^{1/4}\big).
 \]
-In particular $(d/32)^{18}\le \Dloc$ and $D\le64\Dloc^{1/18}$. The powers and constants are sufficient bounds. We do not know the sharp modulus.}
+In particular $(d/13)^{18}\le \Dloc$ and $D\le26\Dloc^{1/18}$. The powers and constants are sufficient bounds. We do not know the sharp modulus.}
 
 Thus for any sequence of families, even with varying dimensions and cardinalities, $D\to0$, $\Dloc\to0$ and $d\to0$ are equivalent. A separate exact variational formula for $D$ appears on pages 2--3. The four-axis estimate alone does not assert equality of the two errors.
 \step{Example of a degenerating family.}
@@ -193,7 +193,7 @@ The inequality uses $\|a\|^2\ge\alpha^2$. The changes to $(a,c)$ and $(b,d')$ ha
  |\det(e,c,f,d')|=\sqrt{AB\alpha}\,\beta m V.
 \]
 \barbox{The unequal weights give contact even if the four directions fail the exact cap condition. Only a floor of $2/3$ was used. This avoids assuming the conclusion in the stability argument.}
-\entry{The unequal contact weights and determinant estimate are paper arguments. They modify the equal-weight contact construction in \draft.}
+\entry{\src{SpinContactGap}{Bias.weights} gives the unequal contact. \src{SpinGram}{Tilt.change\_both} and \src{SpinVolumeGap}{Bias.det\_rotation} give the Gram determinant factors.}
 
 \page{Exhibiting the mixed term}
 Use weights $\mu=(A,B,\beta/2,\beta/2)$ and assign pairs to distinct receivers. Every feasible four-row table $T$ here has $e(T)\le\delta$ by filling the missing rows with zeros in the doubled test. Every compressed table has weighted sum of squares at most one by contact and the two owner masses. All magnitudes are at most one. Hence
@@ -225,7 +225,7 @@ Since $v\perp y$, $RL=\ip y{(CFD'-D'FC)v}$. The component of $f$ along $e$ contr
  RL=2|\det(e,c,f,d')|,\qquad R L^2/m
  =4AB\alpha\beta^2 m V^2/R\ge\beta^2 V^2/64.
 \]
-\entry{This choice of the two endpoint vectors gives the size of the off-diagonal block. The earlier qualitative nonvanishing proof alone gives no such estimate.}
+\entry{\src{SpinBlade}{Tilt.mixed\_volume} gives the squared matrix element via a Gram determinant. \src{SpinBiased}{Bias.collect} gives the operator bound.}
 
 \page{A quantitative perturbation}
 Take $W=(v,tX_0,tZ_0,y)$. We use the notation from pages 5--6. Put $g=\ip e f=2\alpha-1$. For any $Pu=\sigma u$ with $\sigma=\pm1$, anticommutation gives $\ip u{Fu}=\sigma g\|u\|^2$. Since $PC=-CP$, $Cy$ and $Cv$ have eigenvalues $+1,-1$, respectively. Therefore
@@ -258,10 +258,10 @@ Let $\xi=\beta V^2/1024$, $t=\sqrt{R\xi}$ and $s=tL/(2m)$. Since $V\le1$ we have
 \]
 Letting $r$ tend up to $w_3$ proves the width bound. If $w_3=0$ this part is immediate.}
 This estimate uses a four-row tensor strategy when the floor is at least $2/3$. Below that floor the doubled mixture already gives a fixed positive separation.
-\entry{\src{SpinStability}{Error.tilt\_gap} and \texttt{width\_gap} check the scalar inequalities from the displayed necessary inequality and the input parameter bounds. The Hilbert-space derivation of those hypotheses is a paper proof.}
+\entry{\src{SpinVolumeGap}{Bias.four\_gap} proves the four-axis bound. \src{SpinWidth}{Width.obstruction} and \src{SpinMetrics}{Error.width\_bound} give the width inequality.}
 
 \page{Rounding all directions at once}
-Put $h=\sqrt{3\delta}$ and $\tau=4qh=\sqrt{24\delta}$. For a nonempty family one always has $d\le\sqrt2$ by replacing each axis by the closer sign of a fixed unit vector. This proves the claimed estimate if $\tau\ge1$ or $w_3=1$. Otherwise choose $w_3<r<1$ and a subspace $U$ of dimension at most three approximating every axis to distance at most $r$.
+Put $h=(7/4)\sqrt\delta$ and $\tau=4qh\le5\sqrt\delta$. The empty case is immediate. A constant family gives $d\le2$, which suffices if $w_3=1$ or $\tau\ge1$. Otherwise take $w_3<r<1$ and a subspace $U$ of dimension at most three approximating every axis to distance at most $r$.
 
 For unit $x,y$ with projections at least $q-h$ onto a local centre $z$ of norm at most one,
 \[
@@ -270,32 +270,34 @@ For unit $x,y$ with projections at least $q-h$ onto a local centre $z$ of norm a
 This follows by expanding the square. All subfamilies of up to four directions have a local centre after individual sign choices by page 4.
 
 \step{A nearly orthogonal pair.}
-If $|\ip x y|\le\tau$ for some pair, orient the centre to be positive on $x$. The centre lies within $\sqrt{2\tau}$ of one of $z_\pm=q(x\pm y)$. These two vectors have squared norms in $[1-\tau,1+\tau]$. Normalizing each costs at most $\tau$. At least one normalized candidate has absolute projections at least $q-h-\sqrt{2\tau}-\tau$ on every axis. Otherwise choose one offending direction for each candidate. Together with $x,y$ these give at most four directions. Their local centre is within $\sqrt{2\tau}+\tau$ of one normalized candidate up to sign. The triangle inequality contradicts the choice of the offending direction for that candidate. Project the successful candidate onto $U$, losing at most $r$ in every projection.
+If $|\ip x y|\le\tau$, orient the local centre towards $x$. It lies within $\sqrt{2\tau}$ of one of $z_\pm=q(x\pm y)$. Since $\|z_\pm\|^2\le1+\tau$, the candidates $z_\pm/(1+\tau)$ have norm at most one and move by at most $\tau$. One candidate has absolute projections at least $q-h-\sqrt{2\tau}-\tau$ on every axis. Otherwise choose one offending direction for each candidate. Together with $x,y$ they have a local centre, within $\sqrt{2\tau}+\tau$ of one candidate up to sign, contradicting its offending direction. Project the successful candidate onto $U$, losing at most $r$.
 
 \step{All pairs away from orthogonality.}
 Fix an anchor and sign every direction to have positive inner product with it. In every triple containing the anchor a local centre, oriented towards the anchor, must give positive projections on both others. Otherwise the displayed inequality with the opposite sign contradicts the inner product being greater than $\tau$. Hence every oriented pair has inner product at least $-\tau$, thus strictly greater than $\tau$ by the case assumption. On any local subset the projections must now all have the same sign. Project the oriented local centre onto $U$. The convex constraints $\|z\|\le1$, $\ip{u_j}z\ge q-h-r$ in $U$ for the oriented axes hold jointly by Helly's theorem and compactness of the unit ball of $U$.
 
 \step{Final adjustment.}
-Normalize the projected axes, moving each by at most $\sqrt2 r$. Both cases give a unit centre in $U$ with absolute projections at least $q-\eta$, where $\eta=r+h+\sqrt{2\tau}+\tau$. If positive, normalization of the centre and axes can only improve that floor. If nonpositive, any unit centre in $U$ works. Move each failing axis toward the closer signed centre until its projection reaches $q$. This costs at most $\sqrt2\eta$ since $|(\arccos)'|\le\sqrt2$ on $[0,q]$ and chord length is bounded by arc length. These axes are admissible for $d$. Send $r\downarrow w_3$ and use $h+\sqrt{2\tau}+\tau\le11\delta^{1/4}$. Since $2^{39/18}<5$ and $0\le\delta\le1$, this proves Theorem A.
-\entry{This quantitative sign and projection argument remains a paper proof. See the original Lean classification for the exact zero-error case.}
+Normalize the projected axes. Each moves from its original position by at most $\sqrt2 r$, since $2(1-\|P_Uu\|)\le2(1-\|P_Uu\|^2)$. With $\eta=r+h+\sqrt{2\tau}+\tau$, a unit centre in $U$ gives absolute projections at least $q-\eta$. A positive floor can only increase on normalization. For a nonpositive floor any unit centre works. In the plane of a failing axis and its closer signed centre write the axis as $(t,s)$ with $0\le t<q$, $s=\sqrt{1-t^2}$. Replace it by $(q,q)$. Since $t+s\le2q$, the cost is at most $\sqrt2(q-t)\le\sqrt2\eta$. Send $r\downarrow w_3$ and use $h+\sqrt{2\tau}+\tau\le11\delta^{1/4}$.
+
+\step{Final constants.}
+Put $a=\delta^{1/18}$. If $a\ge1/6$, then $d\le2\le13a$. Otherwise $w_3\le2^{39/18}a\le(9/2)a$ and $\delta^{1/4}=a^{9/2}\le a^4\le a/216$. Thus $d\le\sqrt2(9+11/216)a\le13a$, and $D\le26a$.
+\entry{\src{SpinGlue}{Round.glue}, \src{SpinRounding}{Round.rounding} and \src{SpinModulus}{Error.stability} complete Theorem A.}
 
 \page{Verification and limits}
 \step{How to use the bounds.}
-For a specified signed table use Theorem B. In a signed cap this gives a family of weighted squared inequalities. Outside a cap the single choice of $k,r$ matters. For the worst case over assignments use Theorem C. For a uniform implication from small local errors use Theorem A. For example, if all doubled errors on up to four axes are at most $(\varepsilon/64)^{18}$, then every feasible table admits a compressed realization within $\varepsilon$. This sufficient tolerance is deliberately conservative.
+For a specified signed table use Theorem B. In a signed cap this gives a family of weighted squared inequalities. Outside a cap the single choice of $k,r$ matters. For the worst case over assignments use Theorem C. For a uniform implication from small local errors use Theorem A. For example, if all doubled errors on up to four axes are at most $(\varepsilon/26)^{18}$, then every feasible table admits a compressed realization within $\varepsilon$. This sufficient tolerance is deliberately conservative.
 
 \step{What is machine-checked.}
-The new Lean sources use the prefix \texttt{CHSH.Quantum}. All Lean links point to the same source revision. The following results are proved over the real commuting model.
+The Lean namespace is \texttt{CHSH.Quantum}. All source links use the same revision.
 \begin{itemize}
-\item \src{SpinModel}{Spin.Bell.realize} and \src{SpinFullBell}{Limit.fullBell} construct a strategy from a branch in any dimension. The latter uses finite-span Bell pairs, common ambient projections and a common ultrafilter for the two actions.
-\item \src{SpinError}{Error.Near} specifies a compressed table and a coordinatewise error bound. \texttt{transfer} handles perturbations, and \texttt{nearby\_exact} gives the bound from a specified nearby good family.
-\item \src{SpinUniform}{Error.uniform\_iff} proves the tolerance criterion in the completion. \texttt{finite\_iff} and \texttt{weighted\_uniform\_iff} give two variants. \texttt{optimum} and \texttt{universal\_optimum} give least tolerances. \texttt{zero\_iff} recovers the exact classification with separately chosen label and receiver universes.
-\item \src{SpinTwoRows}{Error.two\_rows} proves the two-row reduction. \src{SpinStability}{Error.cap\_stability} proves the cap estimate on a finite-dimensional span. The scalar perturbation checks on page 7 are conditional on their stated hypotheses.
+\item \src{SpinFullBell}{Limit.fullBell} constructs paired Clifford actions in any dimension. \src{SpinUniform}{Error.uniform\_iff} proves the tolerance criterion in the completion. \texttt{finite\_iff} and \texttt{optimum} give finite restriction and attainment.
+\item \src{SpinTwoRows}{Error.two\_rows} proves the two-row reduction. \src{SpinStability}{Error.cap\_stability} gives the local floor. \src{SpinFourError}{Error.to\_part} transports the doubled tests to the finite span.
+\item \src{SpinModulus}{Error.stability} proves the bounds on page 1. \texttt{Error.from\_four} gives the implication above, including $\varepsilon=0$. The two operational errors are least nonnegative tolerances. The two geometric distances are infima.
 \end{itemize}
-\step{Scope of this draft.}
-The moment hierarchy, the four-volume lower bound on the mixed coefficient and the quantitative rounding argument have not been formalized here. The complete chain in Theorem A needs independent review. We have no optimality proof for the power 18 and no general closed form for finite games. In particular a lower bound for all-scalar approximation cannot be used as a lower bound here. The all-ones table with one owner is already compressed.
+\step{Quantifiers.}
+Let $E$ have Lean universe $u$ and $J$ universe $j$. The doubled tests use input strategy spaces in $u$. The upper bounds allow independent universes for input strategies, labels and receivers. For $\Dloc\le D$ the right side uses $u,j,0$, respectively, so the tests are included literally. These statements give the bounds for the unrestricted supremum. They do not require equality of suprema taken at different fixed universes. Compressed witnesses use universe $u$.
 
-\step{Sources and reproduction.}
-The base article is \draft. For background on moment convergence see M.~Navascués, S.~Pironio and A.~Acín, \href{https://arxiv.org/abs/0803.4290}{\textit{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}} (2008). No priority assessment for this quantitative extension is intended.
-\entry{\href{\base/scripts/chsh/Stability.lean}{Verification script} and \href{\base/scripts/chsh/stability.txt}{type and axiom output}. Build \texttt{LeanSmallProblems.CHSHSpinTwoRows} and run \texttt{lake env lean scripts/chsh/Stability.lean}.}
+\step{Limits and sources.}
+The moment hierarchy is outside the formal proof. Its convergence argument uses the method of M.~Navascués, S.~Pironio and A.~Acín, \href{https://arxiv.org/abs/0803.4290}{\textit{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}} (2008). The sharp exponent, optimal constants and a general closed form for finite games remain open here. Lower bounds for all-scalar approximation need not apply to single-receiver compression. The all-ones table with one owner is already compressed.
+\entry{\href{\base/scripts/chsh/Modulus.lean}{Verification script} and \href{\base/scripts/chsh/modulus.txt}{types and axioms}. Build \texttt{LeanSmallProblems.CHSHSpinModulus} and run \texttt{lake env lean scripts/chsh/Modulus.lean}. Earlier checks use \href{\base/scripts/chsh/Stability.lean}{Stability.lean}.}
 \label{last}
 \end{document}
