@@ -2,6 +2,8 @@
 
 [研究稿 PDF](chsh-stability.pdf) · [LaTeX](chsh-stability.tex) · [第二版 Lean 版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/3077bae3030f7a0f04e5aad723d4d3ae3c720cb1) · [第二版类型与公理](../scripts/chsh/modulus.txt) · [初稿 Lean 版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/3137b9f249699870eda8237981532c6d48787ec5) · [初稿类型及公理输出](../scripts/chsh/stability.txt) · [原分类论文](chsh-review.pdf) · [全标量误差](chsh-audit.md)
 
+**后续结果**　[双分支构造与五次方界](chsh-fifth.md)已将全局误差上界改进到 min(1,1200 D₄^(1/5))。以下记录保留第二版证明。
+
 沿用原论文的实对易模型，只保留每个标签的一项带符号相关值。允许整表重选策略和至多一个活动接收者。用每项绝对误差的上确界衡量损失。
 
 ## 最优误差的精确判据
