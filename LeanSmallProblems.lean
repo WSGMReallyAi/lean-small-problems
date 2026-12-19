@@ -124,3 +124,4 @@ public import LeanSmallProblems.TopKGolden
 public import LeanSmallProblems.TopKPolar
 public import LeanSmallProblems.TopKNonpolar
 public import LeanSmallProblems.TopKBiased
+public import LeanSmallProblems.TopKTwelve
