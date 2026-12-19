@@ -282,6 +282,10 @@ public import LeanSmallProblems.RotationCouplingSimplex
 public import LeanSmallProblems.RotationCouplingLower
 public import LeanSmallProblems.RotationCouplingSigns
 public import LeanSmallProblems.RotationCouplingProfiles
+public import LeanSmallProblems.RotationGlobalInverse
+public import LeanSmallProblems.RotationExponentialFlow
+public import LeanSmallProblems.RotationRegularMass
+public import LeanSmallProblems.RotationFlowComparison
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
