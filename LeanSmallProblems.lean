@@ -278,6 +278,10 @@ public import LeanSmallProblems.RotationPrescribedData
 public import LeanSmallProblems.RotationSpinDomain
 public import LeanSmallProblems.RotationFreeSpin
 public import LeanSmallProblems.RotationFixedBoost
+public import LeanSmallProblems.RotationCouplingSimplex
+public import LeanSmallProblems.RotationCouplingLower
+public import LeanSmallProblems.RotationCouplingSigns
+public import LeanSmallProblems.RotationCouplingProfiles
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
