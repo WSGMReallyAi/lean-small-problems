@@ -1,0 +1,279 @@
+structure CHSH.Quantum.Rank.Clifford.{u_1, u_2} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup.{u_1} E]
+  [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H]
+  (A : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) E (Rank.EndR.{u_2} H)) : Prop
+number of parameters: 7
+fields:
+  CHSH.Quantum.Rank.Clifford.sym.{u_1, u_2} : ∀ (x : E), LinearMap.IsSymmetric.{0, u_2} (A x)
+  CHSH.Quantum.Rank.Clifford.anti.{u_1,
+    u_2} : ∀ (x y : E) (z : H),
+      Eq.{u_2 + 1} (HAdd.hAdd.{u_2, u_2, u_2} ((A x) ((A y) z)) ((A y) ((A x) z)))
+        (HSMul.hSMul.{0, u_2, u_2} (HMul.hMul.{0, 0, 0} 2 (inner.{0, u_1} ℝ x y)) z)
+constructor:
+  CHSH.Quantum.Rank.Clifford.mk.{u_1, u_2} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup.{u_1} E]
+    [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H]
+    {A : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) E (Rank.EndR.{u_2} H)}
+    (sym : ∀ (x : E), LinearMap.IsSymmetric.{0, u_2} (A x))
+    (anti :
+      ∀ (x y : E) (z : H),
+        Eq.{u_2 + 1} (HAdd.hAdd.{u_2, u_2, u_2} ((A x) ((A y) z)) ((A y) ((A x) z)))
+          (HSMul.hSMul.{0, u_2, u_2} (HMul.hMul.{0, 0, 0} 2 (inner.{0, u_1} ℝ x y)) z)) :
+    Rank.Clifford.{u_1, u_2} A
+@[reducible] def CHSH.Quantum.Shared.Parity.Out.{u_1} : Type u_1 → Type u_1 :=
+fun J => J → Bool
+@[reducible] def CHSH.Quantum.Shared.Parity.Law.{u_1, u_2, u_3} : Type u_1 →
+  Type u_2 → Type u_3 → Type (max (max (max u_1 u_2) u_3) u_1) :=
+fun J Y E => (J → Y) → E → Bool → Parity.Out.{u_1} J → ℝ
+def CHSH.Quantum.Shared.Parity.sign : Bool → ℝ :=
+fun c => ite.{1} (Eq.{1} c true) (-1) 1
+def CHSH.Quantum.Shared.Parity.chi.{u_1} : {J : Type u_1} → [Fintype.{u_1} J] → Parity.Out.{u_1} J → ℝ :=
+fun {J} [Fintype.{u_1} J] u => ∏ j, Parity.sign (u j)
+def CHSH.Quantum.Shared.Parity.base.{u_1, u_2} : {J : Type u_1} →
+  {Y : Type u_2} → [DecidableEq.{u_1 + 1} J] → J → (J → Y → Bool) → (J → Y) → Parity.Out.{u_1} J :=
+fun {J} {Y} [DecidableEq.{u_1 + 1} J] k d s j => ite.{1} (Eq.{u_1 + 1} j k) false (d j (s j))
+def CHSH.Quantum.Shared.Parity.kick.{u_1} : {J : Type u_1} →
+  [DecidableEq.{u_1 + 1} J] → J → Bool → Parity.Out.{u_1} J :=
+fun {J} [DecidableEq.{u_1 + 1} J] k c j => ite.{1} (Eq.{u_1 + 1} j k) c false
+def CHSH.Quantum.Shared.Parity.add.{u_1} : {J : Type u_1} →
+  Parity.Out.{u_1} J → Parity.Out.{u_1} J → Parity.Out.{u_1} J :=
+fun {J} u v j => u j ^^ v j
+def CHSH.Quantum.Shared.Parity.born.{u_1, u_2, u_3, u_4} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [inst_1 : InnerProductSpace.{0, u_3} ℝ E] →
+              {H : Type u_4} →
+                [inst_2 : NormedAddCommGroup.{u_4} H] →
+                  [inst_3 : InnerProductSpace.{0, u_4} ℝ H] →
+                    J →
+                      (J → Y → Bool) →
+                        Parity.Out.{u_1} J →
+                          LinearMap.{0, 0, u_3, u_4} (RingHom.id.{0} ℝ) E (Op.{u_4} H) →
+                            H → (Y → Bool → Op.{u_4} H) → Parity.Law.{u_1, u_2, u_3} J Y E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] {H} [NormedAddCommGroup.{u_4} H] [InnerProductSpace.{0, u_4} ℝ H] k d g A w M s x a
+    b =>
+  ∑ c,
+    ite.{1}
+      (Eq.{u_1 + 1} (Parity.add.{u_1} g (Parity.add.{u_1} (Parity.base.{u_1, u_2} k d s) (Parity.kick.{u_1} k c))) b)
+      (HDiv.hDiv.{0, 0, 0}
+        (inner.{0, u_4} ℝ (HAdd.hAdd.{u_4, u_4, u_4} w (HSMul.hSMul.{0, u_4, u_4} (Parity.sign a) ((A x) w)))
+          ((M (s k) c) w))
+        2)
+      0
+def CHSH.Quantum.Shared.Parity.Physical.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J → Set.{max (max u_3 u_2) u_1} (Parity.Law.{u_1, u_2, u_3} J Y E) :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D =>
+  (convexHull.{0, max (max u_1 u_2) u_3} ℝ)
+    (Set.ofPred.{max (max u_1 u_2) u_3} fun P =>
+      ∃ k,
+        Membership.mem.{u_1, u_1} D k ∧
+          ∃ d g V x x_1 A w M,
+            Rank.Clifford.{u_3, 0} A ∧
+              Eq.{1} (inner.{0, 0} ℝ w w) 1 ∧
+                (∀ (y : Y) (c : Bool) (v z : V), Eq.{1} (inner.{0, 0} ℝ v ((M y c) z)) (inner.{0, 0} ℝ ((M y c) v) z)) ∧
+                  (∀ (y : Y) (c : Bool) (v : V), LE.le.{0} 0 (inner.{0, 0} ℝ v ((M y c) v))) ∧
+                    (∀ (y : Y) (v : V), Eq.{1} (∑ c, (M y c) v) v) ∧
+                      (∀ (y : Y) (c : Bool) (x_2 : E), Function.Commute.{0} ⇑(A x_2) ⇑(M y c)) ∧
+                        Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} P (Parity.born.{u_1, u_2, u_3, 0} k d g A w M))
+def CHSH.Quantum.Shared.Parity.IsLaw.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] → [NormedAddCommGroup.{u_3} E] → Parity.Law.{u_1, u_2, u_3} J Y E → Prop :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E] P =>
+  ∀ (s : J → Y) (x : E),
+    Eq.{1} (norm.{u_3} x) 1 →
+      (∀ (a : Bool) (b : Parity.Out.{u_1} J), LE.le.{0} 0 (P s x a b)) ∧ Eq.{1} (∑ a, ∑ b, P s x a b) 1
+def CHSH.Quantum.Shared.Parity.target.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] → Parity.Table.{u_1, u_2, u_3} J Y E → Parity.Law.{u_1, u_2, u_3} J Y E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] Z s x a b =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0} 1
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Parity.sign a) (Parity.chi.{u_1} b)) (inner.{0, u_3} ℝ x (Z s))))
+    (HMul.hMul.{0, 0, 0} 2 ↑(Fintype.card.{u_1} (Parity.Out.{u_1} J)))
+def CHSH.Quantum.Shared.Parity.dist.{u_1} : {J : Type u_1} →
+  [Fintype.{u_1} J] →
+    [DecidableEq.{u_1 + 1} J] → (Bool → Parity.Out.{u_1} J → ℝ) → (Bool → Parity.Out.{u_1} J → ℝ) → ℝ :=
+fun {J} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] P Q =>
+  HDiv.hDiv.{0, 0, 0} (∑ a, ∑ b, abs.{0} (HSub.hSub.{0, 0, 0} (P a b) (Q a b))) 2
+def CHSH.Quantum.Shared.Parity.atom.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] → J → (J → Y → Bool) → (Y → E) → Parity.Table.{u_1, u_2, u_3} J Y E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] k d u s =>
+  HSMul.hSMul.{0, u_3, u_3} (Parity.chi.{u_1} (Parity.base.{u_1, u_2} k d s)) (u (s k))
+def CHSH.Quantum.Shared.Parity.K.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J → Set.{max (max u_3 u_2) u_1} (Parity.Table.{u_1, u_2, u_3} J Y E) :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D =>
+  (convexHull.{0, max (max u_1 u_2) u_3} ℝ)
+    (Set.ofPred.{max (max u_1 u_2) u_3} fun Z =>
+      ∃ k,
+        Membership.mem.{u_1, u_1} D k ∧
+          ∃ d u,
+            (∀ (y : Y), LE.le.{0} (norm.{u_3} (u y)) 1) ∧
+              Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} Z (Parity.atom.{u_1, u_2, u_3} k d u))
+def CHSH.Quantum.Shared.Bridge.ghz : (l : List.{0} ℝ) → ℝ → Bridge.ArrayT (List.length.{0} l) :=
+fun l t s =>
+  HMul.hMul.{0, 0, 0} (↑t)
+    (Complex.exp
+      (HMul.hMul.{0, 0, 0} (↑(∑ j, ite.{1} (Eq.{1} (s j) true) (List.get.{0} l j) (Neg.neg.{0} (List.get.{0} l j))))
+        Complex.I))
+def CHSH.Quantum.Shared.Bridge.liftT : {n : ℕ} → Bridge.ArrayT n → Cube.T :=
+fun {n} Z x => Z (Bridge.takeBits n x)
+def CHSH.Quantum.Shared.Cube.K : ℕ → Set.{0} Cube.T :=
+fun n => (convexHull.{0, 0} ℝ) (Cube.Atoms n)
+def CHSH.Quantum.Shared.Cube.Atoms : ℕ → Set.{0} Cube.T :=
+fun x => Nat.brecOn.{1} x Cube.Atoms._f
+@Parity.target_law.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E]
+  {Z : Parity.Table.{u_1, u_2, u_3} J Y E},
+  (∀ (s : J → Y), LE.le.{0} (norm.{u_3} (Z s)) 1) → Parity.IsLaw.{u_1, u_2, u_3} (Parity.target.{u_1, u_2, u_3} Z)
+@Parity.physical_law.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] {D : Set.{u_1} J}
+  [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_3} ℝ E] {P : Parity.Law.{u_1, u_2, u_3} J Y E},
+  Membership.mem.{max (max u_1 u_2) u_3, max (max u_3 u_2) u_1} (Parity.Physical.{u_1, u_2, u_3} D) P →
+    Parity.IsLaw.{u_1, u_2, u_3} P
+@Parity.extract.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] {D : Set.{u_1} J}
+  {P : Parity.Law.{u_1, u_2, u_3} J Y E},
+  Membership.mem.{max (max u_1 u_2) u_3, max (max u_3 u_2) u_1} (Parity.Sim.{u_1, u_2, u_3} D) P →
+    ∃ Z,
+      Membership.mem.{max (max u_1 u_3) u_2, max (max u_3 u_2) u_1} (Parity.K.{u_1, u_2, u_3} D) Z ∧
+        ∀ (s : J → Y) (x : E), Eq.{1} (Parity.moment.{u_1} (P s x)) (inner.{0, u_3} ℝ x (Z s))
+@Parity.synthesize.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E]
+  {Z : Parity.Table.{u_1, u_2, u_3} J Y E} {D : Set.{u_1} J},
+  Membership.mem.{max (max u_1 u_2) u_3, max (max u_3 u_2) u_1} (Parity.K.{u_1, u_2, u_3} D) Z →
+    Membership.mem.{max (max u_3 u_2) u_1, max (max u_3 u_2) u_1} (Parity.Sim.{u_1, u_2, u_3} D)
+      (Parity.target.{u_1, u_2, u_3} Z)
+@Parity.physical_eq.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] {D : Set.{u_1} J}
+  [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_3} ℝ E],
+  Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} (Parity.Physical.{u_1, u_2, u_3} D) (Parity.Sim.{u_1, u_2, u_3} D)
+@Parity.physical_fits_iff.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E]
+  {Z : Parity.Table.{u_1, u_2, u_3} J Y E} {D : Set.{u_1} J} [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_3} ℝ E]
+  {δ : ℝ},
+  LE.le.{0} 0 δ →
+    ((∃ P,
+        Membership.mem.{max (max u_1 u_3) u_2, max (max u_3 u_2) u_1} (Parity.Physical.{u_1, u_2, u_3} D) P ∧
+          ∀ (s : J → Y) (x : E),
+            Eq.{1} (norm.{u_3} x) 1 → LE.le.{0} (Parity.dist.{u_1} (Parity.target.{u_1, u_2, u_3} Z s x) (P s x)) δ) ↔
+      ∃ W,
+        Membership.mem.{max (max u_1 u_3) u_2, max (max u_3 u_2) u_1} (Parity.K.{u_1, u_2, u_3} D) W ∧
+          ∀ (s : J → Y), LE.le.{0} (norm.{u_3} (HSub.hSub.{u_3, u_3, u_3} (Z s) (W s))) (HMul.hMul.{0, 0, 0} 2 δ))
+@Parity.sphere_iff.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E]
+  {Z : Parity.Table.{u_1, u_2, u_3} J Y E} {D : Set.{u_1} J} [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_3} ℝ E],
+  (∃ P,
+      Membership.mem.{max (max u_1 u_3) u_2, max (max u_3 u_2) u_1} (Parity.Physical.{u_1, u_2, u_3} D) P ∧
+        ∀ (s : J → Y) (x : E), Eq.{1} (norm.{u_3} x) 1 → Eq.{u_1 + 1} (P s x) (Parity.target.{u_1, u_2, u_3} Z s x)) ↔
+    Membership.mem.{max (max u_1 u_2) u_3, max (max u_3 u_2) u_1} (Parity.K.{u_1, u_2, u_3} D) Z
+@Bridge.binary_iff : ∀ {n : ℕ} (Z : Bridge.ArrayT n),
+  LT.lt.{0} 0 n →
+    (Membership.mem.{0, 0} (Parity.K.{0, 0, 0} Set.univ.{0}) Z ↔ Membership.mem.{0, 0} (Cube.K n) (Bridge.liftT Z))
+@Bridge.uniform_iff.{u_1} : ∀ {n : ℕ} {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H],
+  LT.lt.{0} 0 n →
+    ∀ (bell : Spin.Bell.{0, u_1} ℂ H) (Z : Bridge.ArrayT n) {δ : ℝ},
+      LE.le.{0} 0 δ →
+        ((∃ P,
+            Membership.mem.{0, 0} (Parity.QuantumSet.{0, 0, 0, u_1} bell Set.univ.{0}) P ∧
+              ∀ (s : Fin n → Bool) (x : ℂ),
+                Eq.{1} (norm.{0} x) 1 → LE.le.{0} (Parity.dist.{0} (Parity.target.{0, 0, 0} Z s x) (P s x)) δ) ↔
+          ∃ U,
+            Membership.mem.{0, 0} (Cube.K n) U ∧
+              ∀ (x : Cube.Input),
+                LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} (Bridge.liftT Z x) (U x))) (HMul.hMul.{0, 0, 0} 2 δ))
+@Bridge.ghz_iff.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  (bell : Spin.Bell.{0, u_1} ℂ H) (l : List.{0} ℝ),
+  LT.lt.{0} 0 (List.length.{0} l) →
+    (∀ (a : ℝ), Membership.mem.{0, 0} l a → LE.le.{0} 0 a ∧ LE.le.{0} a (HDiv.hDiv.{0, 0, 0} Real.pi 4)) →
+      ∀ (t : ℝ),
+        Membership.mem.{0, 0} (Parity.QuantumSet.{0, 0, 0, u_1} bell Set.univ.{0})
+            (Parity.target.{0, 0, 0} (Bridge.ghz l t)) ↔
+          LE.le.{0}
+            (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2)
+              (HAdd.hAdd.{0, 0, 0}
+                (List.prod.{0}
+                  (List.map.{0, 0} (fun a => HAdd.hAdd.{0, 0, 0} 1 (Real.sin (HMul.hMul.{0, 0, 0} 2 a))) l))
+                (List.prod.{0}
+                  (List.map.{0, 0} (fun a => HSub.hSub.{0, 0, 0} 1 (Real.sin (HMul.hMul.{0, 0, 0} 2 a))) l))))
+            2
+Bridge.physical_ghz_iff : ∀ (l : List.{0} ℝ),
+  LT.lt.{0} 0 (List.length.{0} l) →
+    (∀ (a : ℝ), Membership.mem.{0, 0} l a → LE.le.{0} 0 a ∧ LE.le.{0} a (HDiv.hDiv.{0, 0, 0} Real.pi 4)) →
+      ∀ (t : ℝ),
+        Membership.mem.{0, 0} (Parity.Physical.{0, 0, 0} Set.univ.{0}) (Parity.target.{0, 0, 0} (Bridge.ghz l t)) ↔
+          LE.le.{0}
+            (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2)
+              (HAdd.hAdd.{0, 0, 0}
+                (List.prod.{0}
+                  (List.map.{0, 0} (fun a => HAdd.hAdd.{0, 0, 0} 1 (Real.sin (HMul.hMul.{0, 0, 0} 2 a))) l))
+                (List.prod.{0}
+                  (List.map.{0, 0} (fun a => HSub.hSub.{0, 0, 0} 1 (Real.sin (HMul.hMul.{0, 0, 0} 2 a))) l))))
+            2
+Bridge.ghz_law : ∀ (l : List.{0} ℝ) {t : ℝ},
+  LE.le.{0} 0 t → LE.le.{0} t 1 → Parity.IsLaw.{0, 0, 0} (Parity.target.{0, 0, 0} (Bridge.ghz l t))
+Bridge.ghz_sphere_iff : ∀ (l : List.{0} ℝ),
+  LT.lt.{0} 0 (List.length.{0} l) →
+    (∀ (a : ℝ), Membership.mem.{0, 0} l a → LE.le.{0} 0 a ∧ LE.le.{0} a (HDiv.hDiv.{0, 0, 0} Real.pi 4)) →
+      ∀ (t : ℝ),
+        (∃ P,
+            Membership.mem.{0, 0} (Parity.Physical.{0, 0, 0} Set.univ.{0}) P ∧
+              ∀ (s : Fin (List.length.{0} l) → Bool) (x : ℂ),
+                Eq.{1} (norm.{0} x) 1 → Eq.{1} (P s x) (Parity.target.{0, 0, 0} (Bridge.ghz l t) s x)) ↔
+          LE.le.{0}
+            (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2)
+              (HAdd.hAdd.{0, 0, 0}
+                (List.prod.{0}
+                  (List.map.{0, 0} (fun a => HAdd.hAdd.{0, 0, 0} 1 (Real.sin (HMul.hMul.{0, 0, 0} 2 a))) l))
+                (List.prod.{0}
+                  (List.map.{0, 0} (fun a => HSub.hSub.{0, 0, 0} 1 (Real.sin (HMul.hMul.{0, 0, 0} 2 a))) l))))
+            2
+'CHSH.Quantum.Shared.Parity.target_law' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Parity.physical_law' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Parity.extract' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Parity.synthesize' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Parity.physical_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Parity.physical_fits_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Parity.sphere_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Bridge.binary_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Bridge.uniform_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Bridge.ghz_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Bridge.physical_ghz_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Bridge.ghz_law' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Bridge.ghz_sphere_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
