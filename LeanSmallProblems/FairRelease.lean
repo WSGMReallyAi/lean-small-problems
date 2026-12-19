@@ -11,7 +11,7 @@ variable {I G R : Type*} [LinearOrder R] [Finite I] [Finite G]
   {u : I → Set G → R} {Z Y : I → Set G} {j t : I} {x : G} {k r : ℕ}
 
 omit [Finite G] in
-private lemma cycle_in {S : Set I} (ne : S.Nonempty) (f : I → I) (closed : MapsTo f S S) :
+lemma cycle_in {S : Set I} (ne : S.Nonempty) (f : I → I) (closed : MapsTo f S S) :
     ∃ T ⊆ S, T.Nonempty ∧ MapsTo f T T ∧ InjOn f T := by
   obtain ⟨T,⟨sub,a,b⟩,small⟩ := Set.Finite.exists_minimalFor id
     {T | T ⊆ S ∧ T.Nonempty ∧ MapsTo f T T} (by toFinite_tac) ⟨S,Subset.rfl,ne,closed⟩

@@ -2,6 +2,8 @@
 
 [单件排序判据](../LeanSmallProblems/FairGroups.lean) · [反例的必要条件和其他判据](../LeanSmallProblems/FairObstruction.lean) · [上一轮联合重组](fair-joint.md) · [Teh 的多人问题](https://arxiv.org/abs/2607.23367v1)
 
+后续已[去掉 n+8 的附加条件并得到一般 k 的保证](fair-descent.md)。下文保留当时的中间结论。
+
 ## 可以直接使用的结论
 
 设有有限正人数 n，有限件不可分物品 m≤n+8。每人的估值在真包含下严格递增，不可比集合允许同价。以下任一判据成立，就存在完整分配，同时满足全局帕累托最优和统一 EF4。统一指对每个被比较的包，可选至多四件删去，使所有观察者都不再嫉妒它。不同包可选不同删除集。全局 PO 比较所有可行分配，包括不完整分配。
@@ -56,4 +58,4 @@ Best.two_blocks 给出一个不降低参考效用的完整 PO 分配 Y 和其中
 
 全仓 lake build 通过，原有 Erdos677 的 sorry 警告保留。本轮十个新模块和公开的 four_product 共核查 59 项，仅依赖 propext、Classical.choice、Quot.sound。Lean MCP 诊断通过并抽查 eight_groups、eight_routes、Best.two_blocks。本专题无 sorry、无 native_decide，未枚举。尚待独立 AI 复核、人工核对和进一步查重，不主张首创或最佳性。
 
-下一步可从三件上限的 Limited 向上优化到 Best，追踪哪些单件第一次变得不可达。要证明这种变化必然给出第三个多件起点、可利用的替代包或能避开八件合计的重组。已有条件不能保证换参考分配后保留原来的换手路径。
+当时考虑从三件上限的 Limited 向上优化到 Best，追踪哪些单件第一次变得不可达。要证明这种变化必然给出第三个多件起点、可利用的替代包或能避开八件合计的重组。已有条件不能保证换参考分配后保留原来的换手路径。

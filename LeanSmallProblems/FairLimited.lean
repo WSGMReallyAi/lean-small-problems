@@ -18,7 +18,26 @@ structure Limited (u : I → Set G → R) (Z : I → Set G) (r : ℕ) : Prop ext
   few : ∀ Y, Good u Y → (∀ i, (Y i).ncard ≤ r) → (∀ i, u i (Z i) ≤ u i (Y i)) →
     (Big Y).ncard ≤ (Big Z).ncard → (Full Z r).ncard ≤ (Full Y r).ncard
 
-lemma Limited.pool (hz : Limited u Z r) :
+/-- Optimize against short new bundles and arbitrary retained old bundles. -/
+structure Bench (u : I → Set G → R) (Z : I → Set G) (r : ℕ) : Prop extends Good u Z where
+  hr : 2 ≤ r
+  opt : ∀ Y, Good u Y → (∀ i, (Y i).ncard ≤ r ∨ ∃ j, Y i = Z j) →
+    (∀ i, u i (Z i) ≤ u i (Y i)) →
+    (∀ i, u i (Y i) ≤ u i (Z i)) ∧ (Big Y ⊆ Big Z → Big Z ⊆ Big Y)
+
+omit [Finite I] in
+lemma Limited.bench (hz : Limited u Z r) : Bench u Z r := by
+  refine ⟨hz.toGood,hz.hr,fun Y g c ↦ hz.opt Y g ?_⟩
+  intro i
+  rcases c i with a|⟨j,b⟩
+  · exact a
+  rw [b]; exact hz.cap _
+
+omit [Finite I] in
+lemma Bench.localBest (hz : Bench u Z r) : LocalBest u Z r :=
+  fun Y g c v ↦ (hz.opt Y g c v).1
+
+lemma Bench.pool (hz : Bench u Z r) :
     ∃ T, Disjoint T (Big Z) ∧
       ∀ x, (∀ i, i ∉ Big Z → i ∉ T → x ∉ Z i) →
         (∀ i, u i {x} ≤ u i (Z i)) ∧ (∀ i ∉ T, u i {x} < u i (Z i)) := by
@@ -45,15 +64,15 @@ lemma Limited.pool (hz : Limited u Z r) :
     obtain ⟨A,ha,hv,ai,ao⟩ := replace hy i {x} (singleton_subset_iff.mpr hf)
       (by simp) (by simp) (by rwa [he]) (by simp)
     have val (j) : u j (Z j) ≤ u j (A j) := by rw [← he j]; exact hv j
-    have cap (l) : (A l).ncard ≤ r := by
+    have cap (l) : (A l).ncard ≤ r ∨ ∃ j, A l = Z j := by
       by_cases e : l = i
-      · rw [e,ai,ncard_singleton]; exact le_trans (by decide : 1 ≤ 2) hz.hr
+      · left; rw [e,ai,ncard_singleton]; exact le_trans (by decide : 1 ≤ 2) hz.hr
       rw [ao _ e]
       by_cases q : l ∈ T
       · have t : l ∉ Big Y := by rw [hb]; exact fun g ↦ disjoint_left.mp ht.1 q g
-        rw [show (Y l).ncard = 1 from not_not.mp t]
+        left; rw [show (Y l).ncard = 1 from not_not.mp t]
         exact le_trans (by decide : 1 ≤ 2) hz.hr
-      rw [ho _ q]; exact hz.cap _
+      exact .inr ⟨l,ho _ q⟩
     obtain ⟨le,rev⟩ := hz.opt A ha cap val
     have eq : Big A = Big Z := by
       suffices sub : Big A ⊆ Big Z from Subset.antisymm sub (rev sub)
@@ -85,7 +104,7 @@ lemma Limited.pool (hz : Limited u Z r) :
     fun i hi ↦ lt_of_not_ge fun e ↦ hi (swap i e).2⟩
 
 /-- A strict improvement back to the root would close a Pareto cycle. -/
-lemma Limited.no_return (hz : Limited u Z r) (h : q ∈ Reach u Z Z p) :
+lemma Bench.no_return (hz : Bench u Z r) (h : q ∈ Reach u Z Z p) :
     u q (Z p) ≤ u q (Z q) := by
   obtain ⟨f,hf,he,hw⟩ := move h
   by_contra! g
@@ -95,11 +114,11 @@ lemma Limited.no_return (hz : Limited u Z r) (h : q ∈ Reach u Z Z p) :
     exact (hw i hi).elim (fun e ↦ le_of_eq (congrArg (fun l ↦ u i (Z l)) e)) id
   have good := good_of_pieces (X := Z ∘ f)
     (fun _ _ _ a b ↦ hf (hz.alloc a b)) (fun i ↦ hz.toGood.piece (f i)) val
-  exact g.not_ge (by simpa [he] using (hz.opt _ good (fun i ↦ hz.cap (f i)) val).1 q)
+  exact g.not_ge (by simpa [he] using (hz.opt _ good (fun i ↦ .inr ⟨f i,rfl⟩) val).1 q)
 
 /-- If some agents are inaccessible, a source component consists entirely
 of singleton holders. All outside agents strictly reject those singletons. -/
-lemma Limited.source_group (hz : Limited u Z r) (bad : ¬ Accessible u Z) :
+lemma Bench.source_group (hz : Bench u Z r) (bad : ¬ Accessible u Z) :
     ∃ T : Set I, T.Nonempty ∧ Disjoint T (Big Z) ∧
       ∀ l ∈ T, ∀ i, u i (Z l) ≤ u i (Z i) ∧ (i ∉ T → u i (Z l) < u i (Z i)) := by
   classical
@@ -122,14 +141,14 @@ lemma Limited.source_group (hz : Limited u Z r) (bad : ¬ Accessible u Z) :
     have hi : i ∈ T := nested il hl
     have ri : Reach u Z Z i ⊆ Reach u Z Z p := maximal (out i hi) (nested hi)
     exact ⟨hi,nested hl (ri (root_mem _ _ _ _))⟩
-  exact ⟨le_of_not_gt fun e ↦ e.not_ge (Limited.no_return hz (back e.le).2),
+  exact ⟨le_of_not_gt fun e ↦ e.not_ge (Bench.no_return hz (back e.le).2),
     fun h ↦ lt_of_not_ge fun e ↦ h (back e).1⟩
 
 variable [Finite G]
 
 omit [Finite G] in
 /-- The flexible case and the accessible case exhaust all limited optima. -/
-theorem Limited.pool_or_access (hz : Limited u Z r) :
+theorem Bench.pool_or_access (hz : Bench u Z r) :
     ∃ T, Disjoint T (Big Z) ∧ (T = ∅ → Accessible u Z) ∧
       (∀ x ∉ Rigid Z T, ∀ i, u i {x} ≤ u i (Z i)) ∧
       ∀ x ∉ Rigid Z T, ∀ i ∉ T, u i {x} < u i (Z i) := by
@@ -141,7 +160,7 @@ theorem Limited.pool_or_access (hz : Limited u Z r) :
   · exact ⟨T,ht,e,fun x hx ↦ (pool x hx).1,fun x hx ↦ (pool x hx).2⟩
   push Not at e
   obtain ⟨rfl,bad⟩ := e
-  obtain ⟨S,ne,hs,low⟩ := Limited.source_group hz bad
+  obtain ⟨S,ne,hs,low⟩ := Bench.source_group hz bad
   have h (x) (hx : x ∉ Rigid Z S) (i) :
       u i {x} ≤ u i (Z i) ∧ (i ∉ S → u i {x} < u i (Z i)) := by
     by_cases o : x ∈ Rigid Z ∅
@@ -157,7 +176,7 @@ theorem Limited.pool_or_access (hz : Limited u Z r) :
     fun x hx i ↦ (h x hx i).1,fun x hx i ↦ (h x hx i).2⟩
 
 
-lemma Limited.many {T : Set I} (hz : Limited u Z r) (hu : ∀ i, StrictMono (u i))
+lemma Bench.many {T : Set I} (hz : Bench u Z r) (hu : ∀ i, StrictMono (u i))
     (ht : Disjoint T (Big Z)) (nt : T.Nonempty)
     (strict : ∀ x ∉ Rigid Z T, ∀ i ∉ T, u i {x} < u i (Z i))
     (weak : ∀ x ∉ Rigid Z T, ∀ i, u i {x} ≤ u i (Z i)) :
@@ -210,12 +229,44 @@ lemma Limited.many {T : Set I} (hz : Limited u Z r) (hu : ∀ i, StrictMono (u i
       rw [out i hi] at hb hx
       exact (hz.low i hb x hx j).trans_le (hv j)
   obtain ⟨i,hi⟩ := nt
-  have cap (l) : (Y l).ncard ≤ r := by
+  have cap (l) : (Y l).ncard ≤ r ∨ ∃ j, Y l = Z j := by
     by_cases v : l ∈ T
     · obtain ⟨x,f,e⟩ := ins l v
-      rw [e,ncard_insert_of_notMem (f l),he _ v]
+      left; rw [e,ncard_insert_of_notMem (f l),he _ v]
       exact hz.hr
-    rw [out l v]; exact hz.cap _
+    exact .inr ⟨l,out l v⟩
   exact (up i hi).not_ge ((hz.opt Y good cap hv).1 i)
+
+omit [Finite G] in
+lemma Limited.pool (hz : Limited u Z r) :
+    ∃ T, Disjoint T (Big Z) ∧
+      ∀ x, (∀ i, i ∉ Big Z → i ∉ T → x ∉ Z i) →
+        (∀ i, u i {x} ≤ u i (Z i)) ∧ (∀ i ∉ T, u i {x} < u i (Z i)) :=
+  hz.bench.pool
+
+omit [Finite G] in
+lemma Limited.no_return (hz : Limited u Z r) (h : q ∈ Reach u Z Z p) :
+    u q (Z p) ≤ u q (Z q) :=
+  hz.bench.no_return h
+
+omit [Finite G] in
+lemma Limited.source_group (hz : Limited u Z r) (bad : ¬ Accessible u Z) :
+    ∃ T : Set I, T.Nonempty ∧ Disjoint T (Big Z) ∧
+      ∀ l ∈ T, ∀ i, u i (Z l) ≤ u i (Z i) ∧ (i ∉ T → u i (Z l) < u i (Z i)) :=
+  hz.bench.source_group bad
+
+omit [Finite G] in
+theorem Limited.pool_or_access (hz : Limited u Z r) :
+    ∃ T, Disjoint T (Big Z) ∧ (T = ∅ → Accessible u Z) ∧
+      (∀ x ∉ Rigid Z T, ∀ i, u i {x} ≤ u i (Z i)) ∧
+      ∀ x ∉ Rigid Z T, ∀ i ∉ T, u i {x} < u i (Z i) :=
+  hz.bench.pool_or_access
+
+lemma Limited.many {T : Set I} (hz : Limited u Z r) (hu : ∀ i, StrictMono (u i))
+    (ht : Disjoint T (Big Z)) (nt : T.Nonempty)
+    (strict : ∀ x ∉ Rigid Z T, ∀ i ∉ T, u i {x} < u i (Z i))
+    (weak : ∀ x ∉ Rigid Z T, ∀ i, u i {x} ≤ u i (Z i)) :
+    (Free Z).ncard < T.ncard :=
+  hz.bench.many hu ht nt strict weak
 
 end FairMany.Growing

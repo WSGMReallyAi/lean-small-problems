@@ -70,6 +70,16 @@ public import LeanSmallProblems.FairNarrow
 public import LeanSmallProblems.FairStart
 public import LeanSmallProblems.FairObstruction
 public import LeanSmallProblems.FairGroups
+public import LeanSmallProblems.FairRim
+public import LeanSmallProblems.FairFork
+public import LeanSmallProblems.FairServe
+public import LeanSmallProblems.FairRotate
+public import LeanSmallProblems.FairDescent
+public import LeanSmallProblems.FairShelter
+public import LeanSmallProblems.FairActive
+public import LeanSmallProblems.FairUnwind
+public import LeanSmallProblems.FairEightAll
+public import LeanSmallProblems.FairSurplus
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
