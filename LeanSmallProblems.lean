@@ -143,6 +143,12 @@ public import LeanSmallProblems.RotationEnds
 public import LeanSmallProblems.RotationWeyl
 public import LeanSmallProblems.RotationCorner
 public import LeanSmallProblems.RotationHorizon
+public import LeanSmallProblems.RotationStrength
+public import LeanSmallProblems.RotationAbsorb
+public import LeanSmallProblems.RotationStrongExample
+public import LeanSmallProblems.RotationSpectrum
+public import LeanSmallProblems.RotationSchur
+public import LeanSmallProblems.RotationCrossing
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
