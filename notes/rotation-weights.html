@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四个电荷能否独立调节？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f0;color:#153347;font:16px/1.65 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:40px 22px}small{color:#456271;font-size:14px}header{border-top:4px solid #166a71;padding-top:14px;letter-spacing:.12em;font-weight:600;color:#166a71}h1{font-size:clamp(25px,5vw,40px);margin:8px 0;letter-spacing:-.035em}p{margin:7px 0 15px}section{margin:18px 0;background:white;border:1px solid #d5e0dc;border-radius:16px;overflow:hidden;padding:24px}button{border:1px solid #adc6c6;background:white;color:#145964;cursor:pointer;border-radius:20px;padding:8px 15px;font:inherit;font-size:14px}button:hover,button:focus-visible{background:#e2f1eb}nav{display:flex;flex-wrap:wrap;gap:7px}
+label{display:grid;grid-template-columns:52px 1fr 84px;align-items:center;gap:12px;margin:8px 0;font-variant-numeric:tabular-nums}input{width:100%;height:26px;accent-color:#007c78;cursor:pointer}output{text-align:right}#calc{padding:20px;margin:22px -24px -24px;background:#e3f4ec;border-top:3px solid var(--tone);color:var(--tone)}#calc p{margin-bottom:0}h2{margin:0;font-size:21px}.track{height:27px;background:#dde4e6;display:flex;position:relative;margin:30px 0 10px;border-radius:6px}.track:after{content:"";height:44px;position:absolute;left:50%;border-left:2px dashed #112f41;bottom:-6px}.track:before{content:"50%";position:absolute;left:50%;transform:translateX(-50%);top:-34px;font-size:14px;font-weight:600}.track i:first-child{background:#207080;border-radius:6px 0 0 6px}.track i:last-child{background:#eda746}.key{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;font-weight:600}.key span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;background:#207080}.key span+span:before{background:#eda746}
+@media(max-width:560px){main{padding:22px 14px}section{padding:16px}#calc{margin:20px -16px -16px;padding:16px}.key{gap:7px}label{grid-template-columns:45px 1fr 73px;gap:6px}}
+</style>
+<main>
+<header>旋转黑洞　/　三标量与四个带电场</header>
+<h1>四个电荷能否独立调节？</h1>
+<p>让最大的一份先上秤，再加上最小的一份。看这段橙色能否碰到总量的一半。</p>
+<nav aria-label="示例"><button data-v="2,2,2,4">跨过一半</button><button data-v="1,2,2,3">刚好达到</button><button data-v="1,3,3,3">够不到</button><button data-v="1,1,1,4">最大份已过半</button></nav>
+<section>
+<small>滑块表示各个电荷的平方，右侧为归一化占比。</small>
+<div id="sliders"></div>
+<div class="track" aria-hidden="true"><i></i><i></i></div>
+<div class="key"><span></span><span></span></div>
+<div id="calc" aria-live="polite"><h2></h2><p></p></div>
+</section>
+<p><b>这个判断能用在哪里？</b> 每组滑块对应一组新的平衡背景和配套耦合矩阵。三个标量同时达到首临界值，四个电荷都非零。判定时固定该矩阵、非极端视界杆长和角动量，只问背景附近能否实现所有小的电荷变化。</p>
+<small>R 表示允许的场偏离幅度。平方或立方表示可保证的电荷球半径与该幂次同阶，比例常数依赖各组参数。判定使用整数比较，显示的百分数经过四舍五入。条件证明见《旋转黑洞与任意耦合矩阵的局部可解性》§§6–8、13–14。</small>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const inputs=[1,2,3,4].map(i=>{
+  const label=document.createElement("label");
+  label.innerHTML="Q"+["","₁","₂","₃","₄"][i]+"²<input type=range min=1 max=20 step=1><output></output>";
+  $("#sliders").append(label);
+  return label.querySelector("input");
+});
+function classify(values){
+  const lo=Math.min(...values),hi=Math.max(...values),sum=values.reduce((a,b)=>a+b,0);
+  const l=hi*2-sum,r=(hi+lo)*2-sum;
+  return {lo,hi,sum,kind:l>0?0:r<0?1:l===0||r===0?2:3};
+}
+function render(){
+ const values=inputs.map(x=>Number(x.value)),{lo,hi,sum,kind}=classify(values);
+ const fmt=x=>(100*x/sum).toFixed(2)+"%";
+ inputs.forEach((x,i)=>x.nextElementSibling.textContent=fmt(values[i]));
+ $(".track i").style.width=(100*hi/sum)+"%";
+ $(".track i+i").style.width=(100*lo/sum)+"%";
+ $(".key span").textContent="最大份 "+fmt(hi);
+ $(".key span+span").textContent="最小份 "+fmt(lo);
+ $("#calc").style.setProperty("--tone",["#893a29","#893a29","#805007","#006455"][kind]);
+ $("#calc").style.background=["#fff0ea","#fff0ea","#fff6df","#e3f4ec"][kind];
+ $("#calc h2").textContent=["有方向无法实现","有方向无法实现","可以全调 · 半径与 R³ 同阶","可以全调 · 半径与 R² 同阶"][kind];
+ $("#calc p").textContent=["最大份单独就超过一半。","两份合计 "+fmt(hi+lo)+"，离一半还有差距。","一半恰好落在橙色的端点。此时需要用到下一阶的场响应。","从 "+fmt(hi)+" 增至 "+fmt(hi+lo)+"，严格跨过一半。"][kind];
+}
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>{b.dataset.v.split(",").forEach((x,i)=>inputs[i].value=x);render()});
+inputs.forEach(x=>x.oninput=render);
+$("button").click();
+</script></html>

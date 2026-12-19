@@ -192,6 +192,9 @@ public import LeanSmallProblems.RotationCriticalMoments
 public import LeanSmallProblems.RotationKernelLift
 public import LeanSmallProblems.RotationSimplex
 public import LeanSmallProblems.RotationPairs
+public import LeanSmallProblems.RotationDecision
+public import LeanSmallProblems.RotationPivot
+public import LeanSmallProblems.RotationDetuning
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
