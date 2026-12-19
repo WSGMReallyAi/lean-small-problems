@@ -154,7 +154,7 @@ Ny±√λ y 至少一个非零，任选非零者归一化为 ψ，则 ⟨ψ,Nψ�
 1. [CHSHContact](../LeanSmallProblems/CHSHContact.lean) 的 weights、contact 证明权重存在性、支配不等式和接触向量关系，输入为有限维空间、两对互不平行的单位向量及聚合条件。无需枚举或数值特征向量。
 2. [CHSHVolume](../LeanSmallProblems/CHSHVolume.lean) 的 rotate、cancel、rad_lower、scale、cubic、moment、gain、branch_bound、robust 等覆盖旋转、二阶抵消、特征向量构造、分支上界与严格抗噪余量。
 3. [CHSHVolumeBlock](../LeanSmallProblems/CHSHVolumeBlock.lean) 的 blade、positive_sector、chirality 分别核验简单二向量平方、正手征向量存在、适配基分解下的交叉项。Block.square 及 Block.moments 核验式 (3) 到 r 的计算。separate 在给定 Block、N²、分数表示、权重和几何假设下，推出存在单位态排除所有符合权重限制的主动标签集。
-4. 尚属纸笔的有从四轴独立性到适配基与体积行列式、具体 Pauli 张量积给出 Block 和 N²、各权重与标签的组装、三维矩阵极点论证、无穷族归约及总等价定理。Lean 的 separate 是条件定理。未将整个分类称为机器验证。
+4. 尚属纸笔的有从四轴独立性到适配基与体积行列式、具体 Pauli 张量积给出 Block 和 N²、各权重与标签的组装、无穷族的全局见证归约及总等价定理。[三维极点与算符界](chsh-three.md) 已另行形式化，含无穷离散和。Lean 的 separate 是条件定理。未将整个分类称为机器验证。
 
 ## 先例检查
 

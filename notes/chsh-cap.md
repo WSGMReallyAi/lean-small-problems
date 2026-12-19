@@ -98,6 +98,8 @@
 
 ## 为什么三维对任意量子策略也够
 
+**更新。** [三维加权界与查重](chsh-three.md) 已从算符假设证明下述不等式，含任意标签集的离散和。[英文稿](chsh-three-proof.md) 采用极点缩放和正交投影，取代本节原有的分情形与谱条件化。英文稿还给出上一节支撑论证的简化证明，直接在平方表上用凸分离。下文保留原推导供比较。
+
 方向空间维数至多三，有限个标签，令 h=max(‖M‖, maxⱼ τⱼ, Tr M/2)，则每个量子策略满足 (2)。这里的第三项在闭球冠下自动受第一项控制。同上一节即得三维完整压缩分界。
 
 **第一步，去掉对每个标签原测量的依赖。** 在实化态空间中记 Lⱼ=span{Bᵢw | o(i)=j}，Pⱼ 是其正交投影，定义二次型 Rⱼ[n]=‖PⱼΓ(n)w‖²。显然 tᵢ²≤R_{o(i)}[nᵢ]。归一 h=1，零值平凡。只需对所有实对称矩阵组
@@ -186,9 +188,9 @@ UV 与 PQ 及 QP 对易，(UV)²=−I，PQ+QP=(6/5)W，(PQ)(QP)=I。故 J²=(64/
 
 ## 形式化与查重范围
 
-- [CHSHBalance](../LeanSmallProblems/CHSHBalance.lean) 的 reflect、orient、convex_branch 允许任意维及任意指标集。weighted、cap_trace 检查平方证书在分支上的有效性和球冠迹界。符号图逆向、Clifford 实现、完整球冠分界、紧性和三维极点归约是纸笔。
+- [CHSHBalance](../LeanSmallProblems/CHSHBalance.lean) 的 reflect、orient、convex_branch 允许任意维及任意指标集。weighted、cap_trace 检查平方证书在分支上的有效性和球冠迹界。符号图逆向、Clifford 实现、完整球冠分界和紧性是纸笔。三维极点归约和投影证明见 [CHSHSpinThree](../LeanSmallProblems/CHSHSpinThree.lean) 及其导入模块。
 - [CHSHTight](../LeanSmallProblems/CHSHTight.lean) 的 Design 输入加权核 Tᵢⱼ=d⟨nᵢ,nⱼ⟩、c=1/d、核对称性、对角和加权幂等关系。Spin.Pair 列出反对易、对易和压缩条件。reconstruct 从这些关系推出重构，tradeoff、three、pauli、many 分别证明 (3)、5/6 上界、正交三轴特例和 (4)。只形式化有限共同框架，一般权重推论、积分版、不同框架和取等构造为纸笔。
 - [CHSHFourSpace](../LeanSmallProblems/CHSHFourSpace.lean) 的 gap 从 N² 恒等式、WT=−TW 及共同本征向量出发，证明单位态严格间隙。张量积构造、恒等式推导与共同本征空间存在性为纸笔。
 - [Schleppy–Soljanin, arXiv:2608.17201](https://arxiv.org/pdf/2608.17201) 的 Theorem IV.1 已给三条 Pauli 轴的 5/6、W 型态和数值 NPA 最优性检验，IV.2 另给不等权值。这里贡献候选是直接解析上界及一般化，原数值和态已有先例。(3) 未证明 IV.2 的完整不等权最优曲线。原文 III.1 的设置数阈值针对 MoE，III.2 的 OTG 选人概率主序也与 (4) 的等权推广有关。
 - [Reid 2013](https://doi.org/10.1103/PhysRevA.88.062108) 已有推断方差和多个设置的 steering 单配性。[Oszmaniec 等](https://arxiv.org/abs/1609.06139) 涉及低维 POVM 凸分解。符号图判据、Helly、最邻近点投影和正则表示均用已有工具。按 Pauli / tight frame / guessing game、steering monogamy / inferred variance、spin factor / broadcasting、balanced signed graph、POVM simulability 做了交叉检索，尚未定位三行相同量词的完整结论。尤其三维加权矩阵引理与四维反例需继续比对，不据此宣称首创。
-- 后续优先复核三维秩扰动、条件化与四维算符恒等式。后续[四轴体积项](chsh-volume.md)给出任意维完整分类的纸笔证明。
+- [三维查重](chsh-three.md) 补充了极点秩界的直接出处。仍需独立复核四维算符实现。[四轴体积项](chsh-volume.md)给出任意维完整分类的纸笔证明。
