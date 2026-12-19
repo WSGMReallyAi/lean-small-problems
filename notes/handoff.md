@@ -8,6 +8,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 ## 跨学科选题
 
+[概率自动复杂度及可计算性选题](gill.md) 已在 Gill、GillGap、GillBound 证明 Gill 问题 1.4 的固定正间隔无界性，pumping 对有上下文的两段重复字母给出定量下界，exact_unbounded 用最小状态数。原表至少二元时 alphabet_independent、transfer 和 separation 分别处理零间隔、一般折半和 ab 的 1/2 分界。作者主页稿有一元例外，不能称完整解决 arXiv 猜想 4.15。全仓构建通过（已有 Erdos677 警告），24 项标准三公理，Lean MCP 诊断与抽查通过。未枚举，待独立复核、人工核对和深入查重。后续可做 aⁿbⁿ 增长率、非一元小间隔或天元问题 4 的 k=4 偶数博弈。另核了 VP 与 VNP 分离的 Lean 陈述及可复用的 Hamilton 圈下界，本次未依赖该库。
+
 [理论物理选题与旋转黑洞热响应](rotating-heat.md) 已在 RotatingHeat 从质量公式证明 Kerr–Newman 和 Kerr–Sen 的完整归一化区域、成对等电荷 STU 的符号判据与逐温度最优自旋修正。2610.35264 式 (7) 的直接旋转外推失败，原文讨论静态情形。2207.08833 已含关联质量界的 Kerr 反例。Lean MCP 诊断和主定理验证通过，全仓构建通过（保留原 Erdős #677 警告），24 项仅标准三公理，未枚举。待独立复核、人工核对和深入查重。三等电荷情形已纳入下述四电荷结果。另两题 Myers–Perry 下界和涨落定理同时取等只做了纸笔分析。
 
 [独立电荷与完整取值区域](many-charge-heat.md) 已在 ManyChargeHeat、ChargeThermodynamics、ChargeEnvelope、ChargeStatic 完成。任意有限 n≥2 静态 U(1)ⁿ 的正温区间为 [Lₙ(z),1]，四个独立非负 boost 的旋转 STU 为 [L₄(z),H(z)]。任意 n 等权旋转模型已证 [Lₙ(z),H(z)]，尚无任意 n 旋转时空的证明。0<z<1 时下界随 n 严格下降，另证零温代数边界。全仓构建通过（原 Erdős #677 警告保留），66 项仅标准三公理，Lean MCP 诊断与主定理抽查通过。未枚举，待物理换元、文献优先权和独立复核。

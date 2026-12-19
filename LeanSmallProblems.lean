@@ -45,6 +45,8 @@ public import LeanSmallProblems.FairDetach
 public import LeanSmallProblems.FairRestart
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
+public import LeanSmallProblems.GillGap
+public import LeanSmallProblems.GillBound
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
