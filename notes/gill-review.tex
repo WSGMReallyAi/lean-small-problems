@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=23pt]{geometry}
+\usepackage[most]{tcolorbox}
+\definecolor{ink}{HTML}{16334B}
+\definecolor{sea}{HTML}{006863}
+\definecolor{ice}{HTML}{EFF7F6}
+\definecolor{slate}{HTML}{445F70}
+\usepackage[hypertexnames=false,colorlinks,allcolors=sea,pdftitle={Independent review of fixed-gap probabilistic automatic complexity for two equal runs},pdfauthor={WSGMReallyAi research notes}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}\textbf{AUTOMATA}\quad\color{slate}Probabilistic automatic complexity}
+\fancyhead[R]{\sffamily\small\color{sea}Independent review\quad / \quad A}
+\fancyfoot[L]{\sffamily\small\color{slate}Review copy\quad\textbullet\quad Gill, arXiv:2402.13376v4\quad\textbullet\quad Revision 1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace / \enspace 6}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.045}\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\titlepageA}[2]{\pdfbookmark[1]{#2}{r#1}{\sffamily\bfseries\large\color{sea}#1\enspace{\color{ink}\LARGE #2}\par}\smallskip}
+\newcommand{\step}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\lead}[1]{{\color{sea}\bfseries #1}\enspace}
+\newtcolorbox{focus}{enhanced,sharp corners,boxrule=0pt,borderline west={2.2pt}{0pt}{sea},colback=ice,left=9pt,right=8pt,top=6pt,bottom=6pt,before skip=8pt,after skip=6pt}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rev}{7afdecec3ad76c45228edaabe7fe22565d0d4f98}
+\newcommand{\repo}{https://github.com/WSGMReallyAi/lean-small-problems}
+\newcommand{\linksrc}[2]{\href{\repo/blob/\rev/LeanSmallProblems/Gill#1.lean}{\texttt{#2}}}
+\newcommand{\gill}{\href{https://arxiv.org/pdf/2402.13376v4}{Kenneth Gill, \emph{Probabilistic automatic complexity of finite strings}}}
+\begin{document}
+\pdfbookmark[1]{Claim and review questions}{r1}
+{\sffamily\bfseries\LARGE\color{ink}Fixed-gap probabilistic automatic complexity\\[3pt]of two equal runs\par}
+\smallskip
+\lead{Review request.} Please check the proof independently. First evaluate the mathematics on pages 1--5. Then compare the claim with the formal statement on page 6. Report the earliest unjustified inference, if any, with the relevant equation and a correction or counterexample. A successful build alone cannot settle the correspondence with the original problem.
+
+\begin{focus}
+\lead{Claim A.} Fix a finite alphabet $\Sigma$, two distinct letters $a,b\in\Sigma$ and a real number $0<\delta<1$. As $n$ tends to infinity through the positive integers,
+\[
+  A_{P,\delta}(a^n b^n)=\Theta_\delta\!\left(\frac{(\log n)^2}{\log\log n}\right).
+\]
+All logs are natural. The constants and starting threshold may depend on $\delta$ and can be chosen independently of $\Sigma$.
+\end{focus}
+
+\step{The optimization problem}
+A machine $M$ with $k\ge1$ states has a probability row vector $\mu$, a nonnegative row-stochastic $k\times k$ matrix $P_c$ for each $c\in\Sigma$, and a column $\eta\in\{0,1\}^k$. The probabilities can be arbitrary real numbers. Define
+\[
+  \rho_M(w)=\mu P_{w_1}\cdots P_{w_{|w|}}\eta .
+\]
+For the target $w=a^n b^n$, minimize $k$ over all machines satisfying
+\begin{equation}
+ \rho_M(w)-\rho_M(v)>\delta
+ \quad\text{for every }v\in\Sigma^{2n}\text{ with }v\ne w. \tag{A1}
+\end{equation}
+Each $n$ has its own optimization. One machine must beat all rivals at that $n$. Acceptance at other lengths is unrestricted. An exact-word deterministic automaton shows a minimum exists. The rival set is finite and nonempty for $n\ge1$, so (A1) is equivalent to requiring its minimum difference to exceed $\delta$.
+
+\step{Source and scope}
+\gill, arXiv:2402.13376v4, pp.~2--5. Definitions 1.1--1.3 give the gap and minimum, with a strict inequality in Definition 1.3. Definitions 2.1--2.2 specify the machine. Question 1.4 asks about unboundedness, including for a fixed alphabet and prescribed gap.
+
+Claim A would imply unboundedness for every fixed positive gap below one over every finite alphabet of size at least two. The case $\delta=0$, a gap changing with $n$, optimal leading constants and a worst-case bound over all words are outside the claim.
+
+\step{Requested verdict}
+Give separate findings for the model, upper bound, finite-time lemma, common shift, asymptotic conversion and Lean translation. Mark each as \emph{verified}, \emph{gap}, \emph{false} or \emph{unchecked}. Distinguish an unavailable source from a mathematical error. Please answer in Chinese where convenient.
+
+\newpage
+\titlepageA{02}{Upper bound by a random modulus}
+\lead{Choose the interval.} Put $x=\log n$ and $L=\lceil x\rceil$. Choose a positive integer $M$, depending only on the fixed gap, so large that
+\[
+ (1-\delta)\left(\frac{M\log 2}{2}-4\right)\ge 2.
+\]
+Set $H=ML$ and let $q=\pi(H)-\pi(L)$ count the primes in $(L,H]$. We use Chebyshev estimates in the following weak form for sufficiently large integers $z$,
+\[
+ z\log 2\ \le\ \pi(z)\log z\ \le\ 4z .
+\]
+Eventually $L\ge\max(4,M)$, so $\log L\le\log H\le2\log L$. Apply the lower estimate at $H$ and the upper estimate at $L$ for the left side below, and the upper estimate at $H$ for the right side.
+\begin{equation}
+  \left(\frac{M\log 2}{2}-4\right)L\le q\log L\le4H. \tag{U1}
+\end{equation}
+Thus $q>0$. With $t=\lfloor x/\log L\rfloor+1$, we have
+\begin{equation}
+ L^t>n,\qquad
+ t\log L\le x+\log L\le 2L\le (1-\delta)q\log L. \tag{U2}
+\end{equation}
+
+\lead{Build one machine.} Give each prime $p$ a disjoint branch. Its states are the residues modulo $p$, a single accepting state and a rejecting sink. The initial distribution puts mass $1/q$ at residue zero of each branch. All later transitions are deterministic.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Current state & Read $a$ & Read $b$ & Any other letter\\
+\midrule
+Residue $j$ & $(j+1)\bmod p$ & Accept if $j=n\bmod p$, else sink & Sink\\
+Accept & Sink & Accept & Sink\\
+Sink & Sink & Sink & Sink\\
+\bottomrule
+\end{tabular}
+\end{center}
+The target is accepted with probability one. Every word accepted by even one branch has the form $a^r b^s$, with $r\ge0$ and $s\ge1$. For a different word of length $2n$, this forces $1\le |r-n|\le n$. Every accepting prime divides that same nonzero difference. If at least $t$ primes accepted, the product of any $t$ of them would divide the difference and exceed $n$, contradicting (U2). Thus every rival has probability at most $(t-1)/q<t/q\le1-\delta$.
+
+\lead{Count the states.} The total is at most $q(H+2)$. Padding each branch to $H$ residue states with unreachable states gives this exact count in Lean. For large $n$, $\log x>0$, $H+2\le2H$, $L\le2x$ and $\log x\le\log L$. Hence
+\begin{equation}
+ q(H+2)\log x \le 2Hq\log L\le 8H^2\le32M^2 x^2. \tag{U3}
+\end{equation}
+
+\begin{focus}
+\lead{Check.} Test the all-$b$ rival, the all-$a$ word and an internal return to $a$ after a $b$. In the boundary case $t=(1-\delta)q$, which step still gives the strict inequality in (A1)?
+\end{focus}
+
+\newpage
+\titlepageA{03}{A finite-time period estimate}
+Let $P$ be a row-stochastic $k\times k$ matrix, $x_0\in[0,1]^k$ a column, and $x_{t+1}=Px_t$. Vector inequalities and squares are coordinatewise. Each $x_t$ lies in the unit cube.
+
+\begin{focus}
+\lead{Lemma F.} For nonnegative integers $N,T$ and any real $R\ge0$, there is a multiset of positive integers of sum at most $k$ such that for \emph{every} positive multiple $d$ of its least common multiple satisfying $N+k+d\le T$, and every state $i$,
+\begin{equation}
+ NR\big(x_{N+k+d}(i)-x_{N+k}(i)\big)^2
+ \le 4k(k+d)^2R^2+(N+T)k. \tag{F1}
+\end{equation}
+The multiset may depend on $P,x_0,N,T,R$. Its selection precedes the choice of $d$.
+\end{focus}
+
+\lead{Measure discrepancies.} Write $\one$ for the all-ones column and define
+\[
+ U(i)=\sum_{t=0}^{T-1}x_t(i)^2,\qquad
+ c(i,j)=\sum_{t=0}^{T-1}\big(x_{t+1}(i)-x_t(j)\big)^2.
+\]
+Set $C(i)=\sum_jP_{ij}c(i,j)$. Expanding, the cross term at time $t$ is $-2x_{t+1}(i)^2$ because $\sum_j P_{ij}x_t(j)=x_{t+1}(i)$. Summing in $t$ yields
+\begin{equation}
+ 0\le C(i)=(PU)(i)-U(i)+x_0(i)^2-x_T(i)^2
+ \le 1+(PU)(i)-U(i). \tag{F2}
+\end{equation}
+
+\lead{Choose the cycles.} Draw an arrow $i\to j$ when $c(i,j)\le R$, allowing even pairs with $P_{ij}=0$. Let $S_r$ consist of starts of directed walks of length $r$. Then $S_0$ is the whole state set and $S_{r+1}$ is the set of vertices with a successor in $S_r$. These sets decrease. Equality at one step persists, so after at most $k$ strict decreases $S_k=S_{k+1}$. Put $S=S_k$.
+
+For each $i\in S$ choose a successor $f(i)\in S$. Set $f(i)=i$ off $S$. Take one length per cycle of the function $f$. Distinct cycles are disjoint, so their lengths sum to at most $k$. Every orbit has reached a cycle after $k$ steps. Thus $f^{k+d}(i)=f^k(i)$ for every multiple $d$ in the lemma.
+
+\lead{Sum along a walk.} For $i\in S$, put $i_r=f^r(i)$. Whenever $N+m\le T$,
+\[
+ x_{t+m}(i)-x_t(i_m)=
+ \sum_{r=0}^{m-1}\big(x_{t+m-r}(i_r)-x_{t+m-r-1}(i_{r+1})\big).
+\]
+For each $r$, the indices $t+m-r-1$ with $0\le t<N$ lie in $[0,T-1]$. The squared summands therefore sum over $t$ to at most $R$. By Cauchy--Schwarz,
+\begin{equation}
+ \sum_{t<N}\big(x_{t+m}(i)-x_t(i_m)\big)^2\le m^2R. \tag{F3}
+\end{equation}
+
+\begin{focus}
+\lead{Check.} Confirm that the cycle list is independent of $d$. For (F3), test the last time $t=N-1$ when $N+m=T$ and $N,m\ge1$. Does each cost still control the full shifted sum?
+\end{focus}
+
+\newpage
+\titlepageA{04}{From walks to all starting states}
+\lead{Control the surviving set.} Fix an admissible $d$. Put
+\[
+ Z_t=(x_{t+k+d}-x_{t+k})^2,\qquad B_t=\sum_{i\in S} Z_t(i).
+\]
+For $i\in S$, the two walks of lengths $k$ and $k+d$ end at the same vertex. Subtract $x_t(f^k(i))$ from both terms in the difference. Apply $(u-v)^2\le2u^2+2v^2$ and (F3) twice to obtain
+\begin{equation}
+ \sum_{t<N} B_t \le 2|S|\big(k^2+(k+d)^2\big)R\le 4k(k+d)^2R. \tag{F4}
+\end{equation}
+
+\lead{Control the complement.} Consider the ordinary Markov chain with transition matrix $P$ and initial state $i$. Its expected total cost $c$ over $k$ transitions is $\sum_{r<k}(P^r C)(i)$. If $i\notin S$, every length-$k$ trajectory uses an edge of cost greater than $R$. For $i\in S$ the total cost is nonnegative. By (F2),
+\begin{align}
+ R\one_{S^c}
+ &\le\sum_{r<k}P^r C \le k\one+P^k U-U
+   =k\one+PE-E, \tag{F5}\\[-2pt]
+ E&=\sum_{r<k}P^r U,\qquad 0\le E\le kT\one. \notag
+\end{align}
+The last bound uses $0\le U\le T\one$ and $P\one=\one$. A zero-probability arrow may enter the auxiliary graph on page 3. This can enlarge $S$, but the absence of a length-$k$ walk still forces the cost bound for every actual trajectory from $S^c$.
+
+\lead{Transfer to time $N$.} On $S$, $Z_t(i)\le B_t$. Off $S$, $Z_t(i)\le1$. Thus $Z_t\le B_t\one+\one_{S^c}$ and
+\[
+ RZ_t\le(RB_t+k)\one+PE-E .
+\]
+Convexity of the square applied row by row gives $Z_{t+1}\le PZ_t$. Iteration yields $Z_N\le P^{N-t}Z_t$ for $t<N$. Apply $P^{N-t}$ to the preceding upper bound and sum. The powers run from $N$ down to $1$, so the potential terms telescope as follows.
+\begin{align}
+ NRZ_N
+ &\le\sum_{t<N} R P^{N-t}Z_t \notag\\
+ &\le\left(R\sum_{t<N}B_t+Nk\right)\one+P^{N+1}E-PE \notag\\
+ &\le\big(4k(k+d)^2R^2+(N+T)k\big)\one . \tag{F6}
+\end{align}
+This proves (F1), using (F4) and $0\le P^jE\le kT\one$ for every $j$.
+
+\begin{focus}
+\lead{Check.} Examine $S=\varnothing$, $S$ equal to all states and an arbitrarily slow transient. Verify the direction of the convexity inequality and both endpoints of the telescoping sum. No rate of convergence to a limiting cycle is assumed.
+\end{focus}
+
+\newpage
+\titlepageA{05}{One shift for both runs}
+\lead{Fix a witness.} Let a $k$-state machine satisfy (A1). Set
+\[
+ N=\lfloor n/2\rfloor,\qquad T=2N,\qquad D=16/\delta^2,\qquad R=Dk .
+\]
+Apply Lemma F to $x_t=P_a^t P_b^n\eta$ and separately to $x_t=P_b^t\eta$. Let $d$ be the least common multiple of the union of their cycle multisets, of total sum at most $2k$. Thus $d\ge1$. Suppose both
+\begin{equation}
+ k+d\le N,\qquad 4k(k+d)^2R^2<N . \tag{L1}
+\end{equation}
+The window condition holds. In (F1) the right side is less than $N(3k+1)\le4Nk=NR(\delta/2)^2$. Here $NR>0$. Each of the two column differences has every entry bounded in absolute value by $\delta/2$. Any probability row vector preserves this bound when applied on the left.
+
+\lead{Move the boundary.} Prepend $a^{n-N-k}$ to the first comparison and $a^{n+d}b^{n-d-N-k}$ to the second. The exponents are nonnegative by (L1). Multiplying $\mu$ by the prefix matrices gives probability rows. The two comparisons use the following run lengths.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Column sequence & Word at time $N+k$ with prefix & Word at time $N+k+d$ with prefix\\
+\midrule
+$P_a^tP_b^n\eta$ & $a^nb^n$ & $a^{n+d}b^n$\\
+$P_b^t\eta$ & $a^{n+d}b^{n-d}$ & $a^{n+d}b^n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Read the first row from left to right and the second from right to left. We obtain
+\begin{equation}
+ \rho(a^nb^n)\le\rho(a^{n+d}b^n)+\delta/2
+ \le\rho(a^{n+d}b^{n-d})+\delta. \tag{L2}
+\end{equation}
+Only the final word is a rival. It has length $2n$ and differs at position $n+1$ since $d>0$. This contradicts (A1). If the first part of (L1) fails, $n\le 2N+1<2(k+d)$. If the second fails, $n\le8k(k+d)^2R^2+1$. Since $1\le k,d$ and $k+d\le2kd$, either way
+\begin{equation}
+ n\le 2(k+d)+8k(k+d)^2R^2 \le (4+32D^2)k^5d^2 . \tag{L3}
+\end{equation}
+
+\lead{Bound the common multiple.} For $y>0$, lengths at most $y$ divide $\lcm(1,\ldots,\lfloor y\rfloor)$, with empty lcm equal to 1. The log of this lcm is Chebyshev's $\psi(\lfloor y\rfloor)\le7y$. At most $2k/y$ other lengths occur, each at most $2k$. Multiplying their product by the small lcm gives a multiple of $d$. Hence
+\begin{equation}
+ y\log d\le7y^2+2k\log(2k). \tag{L4}
+\end{equation}
+
+\lead{Invert.} Write $x=\log n$. For large $n$, $\log(4+32D^2)\le x/4$, $10\log x\le x/4$ and $\log x\ge1$. If $k\le x^2$, then (L3) gives $2\log d\ge x-x/4-10\log x\ge x/2$. Since $\log(2k)\le3\log x$, setting $y=x/56$ in (L4) gives
+\[
+ 6k\log x\ge yx/4-7y^2=x^2/448.
+\]
+Thus $k\ge x^2/(2688\log x)$, also immediate if $k>x^2$. This applies to every witness, including a minimum one. Combining with (U3) proves Claim A.
+\begin{focus}
+\lead{Check.} The intermediate word has length $2n+d$. Verify which inequalities use the matrix estimate and which use the hypothesis about equal lengths. Check that the threshold for $n$ is uniform over all machines and state counts $k$.
+\end{focus}
+
+\newpage
+\titlepageA{06}{Formal statement and audit trail}
+\lead{Semantic check.} The Lean development fixes an alphabet type \texttt{A}, letters \texttt{a b}, and a real gap. In namespace \texttt{Gill}, $\texttt{Can}\ k\ w\ \delta$ means that a $k$-state machine exists satisfying \texttt{Wins}. The declarations below are rendered in mathematical notation for offline comparison.
+\begin{align*}
+ M.\mathrm{Wins}(w,\delta)&\ \iff\
+ \forall v,\ |v|=|w|\ \Longrightarrow\ v\ne w\ \Longrightarrow\
+ M.\mathrm{score}(v)<M.\mathrm{score}(w)-\delta,\\
+ \mathrm{Exact}(k,w,\delta)&\ \iff\
+ \mathrm{Can}(k,w,\delta)\ \land\ \forall j<k,\ \neg\mathrm{Can}(j,w,\delta).
+\end{align*}
+The function \texttt{states} chooses an exact minimum using a proof $h_d$ of $\delta<1$. The initial distribution sums to one, so the empty state type cannot witness \texttt{Can}. The recursion consumes the first letter by updating a row distribution. The empty word evaluates its dot product with the binary accepting column.
+
+\begin{focus}
+\lead{Gill.two\_runs\_theta.} Given $a\ne b$, $0<\delta$ and $h_d:\delta<1$, the real-valued function $n\mapsto\mathrm{states}(a^n b^n,\delta,h_d)$ is \texttt{IsTheta} at \texttt{atTop} on $\mathbb N$ of $n\mapsto(\log n)^2/\log(\log n)$. Lean allows any alphabet type. Specialize to a finite one to compare with Gill. Small $n$ where the real formula uses totalized operations have no effect on this eventual statement.
+\end{focus}
+
+\step{Where to check each claim}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Proof step & Source links at the pinned revision, in namespace \texttt{Gill}\\
+\midrule
+A1 and the minimum & \linksrc{}{PFA}, \linksrc{}{PFA.Wins}, \linksrc{}{Can}, \linksrc{Gap}{Exact}, \linksrc{Growth}{states\_exact}\\
+U1--U3 & \linksrc{Mod}{Modular.upper}, \linksrc{Upper}{Growth.upper}\\
+F1--F6 & \linksrc{Period}{Period.cycles}, \linksrc{Period}{Period.approx}\\
+L1--L4 & \linksrc{Landau}{landau}, \linksrc{Lower}{Growth.lcm\_cutoff}, \linksrc{Lower}{Growth.lower}\\
+Claim A & \linksrc{Growth}{states\_le}, \linksrc{Growth}{two\_runs\_theta}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The paper argument for (F5) uses expected cost. Lean proves the same barrier by induction on the walk length. The number-theory inputs are in Mathlib's \texttt{NumberTheory.Chebyshev}, including \texttt{pi\_ge\_of\_four\_le}, \texttt{eventually\_primeCounting\_le} and \texttt{psi\_le\_const\_mul\_self}.
+
+\step{Optional reproduction}
+\href{\repo/tree/\rev}{\texttt{github.com/WSGMReallyAi/lean-small-problems}}\quad
+\href{\repo/blob/\rev/scripts/gill/Check.lean}{\texttt{scripts/gill/Check.lean}}\\
+{\small Revision \texttt{\rev}.\quad Lean 4.37.0-rc1.}
+{\small\begin{verbatim}
+git clone https://github.com/WSGMReallyAi/lean-small-problems.git
+cd lean-small-problems
+git checkout 7afdecec3ad76c45228edaabe7fe22565d0d4f98
+lake exe cache get
+lake build LeanSmallProblems.GillGrowth
+lake env lean scripts/gill/Check.lean
+\end{verbatim}
+}
+{\small The author-side check reported only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} across ten declarations. State explicitly which files you inspected and whether you ran Lean. This draft and its formalization were prepared with OpenAI Codex (GPT-6). Independent review and priority assessment are pending.}
+\end{document}
