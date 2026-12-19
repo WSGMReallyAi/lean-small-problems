@@ -133,8 +133,8 @@ private theorem gap (M : PFA A k) (ab : a ≠ b) (pd : 0 < d)
 
 private theorem shrink {T : Mat k} (d t : ℕ)
     (h : ∀ (r : ℕ) (v : Fin k → ℂ), ‖(T ^ r * (T ^ d - 1)) *ᵥ v‖ ≤
-      16386 * (k : ℝ) ^ 7 * d / (r + 1) * ‖v‖) :
-    Budget T d t (16386 * (k : ℝ) ^ 7 * d / (t + 1)) := by
+      1794 * (k : ℝ) ^ 7 * d / (r + 1) * ‖v‖) :
+    Budget T d t (1794 * (k : ℝ) ^ 7 * d / (t + 1)) := by
   intro r hr v
   unfold diff
   have hh := h r v
@@ -142,7 +142,7 @@ private theorem shrink {T : Mat k} (d t : ℕ)
   exact hh.trans (by gcongr)
 
 private theorem scale (hd : 0 ≤ δ) (s d k : ℕ) (h : d ≤ s)
-    (g : 2 * δ < 4 * (16386 * (k : ℝ) ^ 7 * d / (↑(s / 2 : ℕ) + 1)) ^ 2) :
+    (g : 2 * δ < 4 * (1794 * (k : ℝ) ^ 7 * d / (↑(s / 2 : ℕ) + 1)) ^ 2) :
     (↑(s + d) : ℝ) * Real.sqrt δ ≤ 100000 * (k : ℝ) ^ 7 * d := by
   let t : ℝ := ↑(s / 2 : ℕ) + 1
   have pt : 0 < t := by unfold t; positivity

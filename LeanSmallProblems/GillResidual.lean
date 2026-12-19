@@ -53,8 +53,8 @@ private theorem telescope (st : Stoch P) (z : ℂ) (hz : ‖z‖ = 1) (v : Fin k
 
 private theorem unit_residual (st : Stoch P) (hk : 0 < k) (z : ℂ) (hz : ‖z‖ = 1)
     (v : Fin k → ℂ) (hv : ‖v‖ = 1)
-    (phase : ‖z ^ d - 1‖ ≤ 8192 * (k : ℝ) ^ 6 * d * ‖z • v - mat P *ᵥ v‖) :
-    ‖(mat P ^ d - 1) *ᵥ v‖ ≤ 8193 * (k : ℝ) ^ 6 * d * ‖z • v - mat P *ᵥ v‖ := by
+    (phase : ‖z ^ d - 1‖ ≤ 896 * (k : ℝ) ^ 6 * d * ‖z • v - mat P *ᵥ v‖) :
+    ‖(mat P ^ d - 1) *ᵥ v‖ ≤ 897 * (k : ℝ) ^ 6 * d * ‖z • v - mat P *ᵥ v‖ := by
   rw [sub_mulVec, one_mulVec]
   apply (norm_sub_le_norm_sub_add_norm_sub _ (z ^ d • v) _).trans
   rw [norm_sub_rev (mat P ^ d *ᵥ v), show z ^ d • v - v = (z ^ d - 1) • v by
@@ -69,7 +69,7 @@ private theorem unit_residual (st : Stoch P) (hk : 0 < k) (z : ℂ) (hz : ‖z�
 theorem residual (st : Stoch P) (hk : 0 < k) :
     ∃ L : Multiset ℕ, L.sum ≤ k ∧ 0 < L.lcm ∧ ∀ d : ℕ, L.lcm ∣ d → 0 < d →
       ∀ z : ℂ, ‖z‖ = 1 → ∀ v : Fin k → ℂ,
-      ‖(mat P ^ d - 1) *ᵥ v‖ ≤ 8193 * (k : ℝ) ^ 6 * d * ‖z • v - mat P *ᵥ v‖ := by
+      ‖(mat P ^ d - 1) *ᵥ v‖ ≤ 897 * (k : ℝ) ^ 6 * d * ‖z • v - mat P *ᵥ v‖ := by
   obtain ⟨L,sz,pos,ph⟩ := Phase.periods P hk
   refine ⟨L,sz,pos,?_⟩
   intro d hd hp z hz x

@@ -1,4 +1,4 @@
-import LeanSmallProblems.GillVariable
+import LeanSmallProblems.GillOptimal
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Data.Finset.Max
@@ -161,6 +161,34 @@ theorem gill_variable {δ₀ : ℝ} (hd₀ : 0 < δ₀) (hu₀ : δ₀ < 1) :
 
 #check gill_variable
 #print axioms gill_variable
+/-- Gill §6.2 with the matrix product and inner minimum written out. -/
+def structureFunction (j : ℕ) (w : List A) :=
+  sSup (Set.range fun Q : PFA A j => sInf (gaps Q w))
+
+theorem structure_eq (j : ℕ) (w : List A) :
+    structureFunction j w = Optimal.gamma j w := by
+  simp only [structureFunction, Optimal.gamma, Optimal.gap, Optimal.rivals, gaps, matrix_score]
+
+theorem structure_max [Finite A] {a b : A} (ab : a ≠ b) (hk : 0 < k)
+    {n : ℕ} (hn : 0 < n) :
+    let w := replicate n a ++ replicate n b
+    IsGreatest (Set.range fun Q : PFA A k => sInf (gaps Q w)) (structureFunction k w) := by
+  dsimp only
+  rw [structure_eq]
+  have h := Optimal.gamma_greatest hk (Optimal.two_rival ab hn)
+  simpa only [Optimal.gap, Optimal.rivals, gaps, matrix_score] using h
+
+theorem structure_theta [Finite A] {a b : A} (ab : a ≠ b) (hk : 2 ≤ k) :
+    (fun n : ℕ => structureFunction k (replicate n a ++ replicate n b))
+      =Θ[atTop] (fun n : ℕ => 1 / (n : ℝ) ^ 2) := by
+  simp only [structure_eq]
+  exact Optimal.two_runs_theta ab hk
+
+#check structure_max
+#check structure_theta
+#print axioms structure_eq
+#print axioms structure_max
+#print axioms structure_theta
 end GillReview
 
 -- Display the actual types together with the dependency report.

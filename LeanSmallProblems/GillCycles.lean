@@ -126,7 +126,7 @@ private theorem cost_sum (U : Fin k → ℝ) (f : Fin k → Fin k) (η : ℝ)
     linarith [h (f^[n] x) c]
 
 private theorem budget {ℓ : ℕ} (hl : ℓ ≤ k) (he : 0 < ε)
-    (small : 4096 * (k : ℝ) ^ 6 * ε ≤ 1) (g : ℕ → ℝ)
+    (small : 448 * (k : ℝ) ^ 6 * ε ≤ 1) (g : ℕ → ℝ)
     (cost : ∑ s ∈ range ℓ, g s ^ 2 ≤ ℓ * (7 * (k : ℝ) ^ 2 * ε)) :
     8 * k * ∑ s ∈ range ℓ, g s ≤ 1 := by
   have cs := sum_mul_sq_le_sq_mul_sq (range ℓ) (fun _ => (1 : ℝ)) g
@@ -160,7 +160,7 @@ private theorem repeat_orbit (f : Fin k → Fin k) (x : Fin k) :
 
 /-- Each selected set costs exactly its cardinality in the period list.
 Every member may serve as the base point for the same closed walk. -/
-private theorem block (a : Pair P ε) (he : 0 < ε) (small : 4096 * (k : ℝ) ^ 6 * ε ≤ 1) :
+private theorem block (a : Pair P ε) (he : 0 < ε) (small : 448 * (k : ℝ) ^ 6 * ε ≤ 1) :
     ∃ C : Finset (Fin k), C.Nonempty ∧ (∀ i ∈ C, 1/2 ≤ ‖a.v i‖) ∧
       ∀ c : Pair P ε, ∀ i ∈ C, 1/2 ≤ ‖c.v i‖ → ∀ d : ℕ, C.card ∣ d →
         ∀ r : ℝ, Approx P c.z c.v r → ‖c.z ^ d - 1‖ ≤ 128 * (k : ℝ) ^ 2 * d * r := by
@@ -220,7 +220,7 @@ private theorem block (a : Pair P ε) (he : 0 < ε) (small : 4096 * (k : ℝ) ^ 
   rw [per, sub_self, zero_add] at sum
   exact sum
 
-private theorem pack (he : 0 < ε) (small : 4096 * (k : ℝ) ^ 6 * ε ≤ 1)
+private theorem pack (he : 0 < ε) (small : 448 * (k : ℝ) ^ 6 * ε ≤ 1)
     (S : Finset (Fin k)) :
     ∃ L : Multiset ℕ, L.sum ≤ S.card ∧ 0 < L.lcm ∧
       ∀ c : Pair P ε, (∀ i, 1/2 ≤ ‖c.v i‖ → i ∈ S) →
@@ -254,10 +254,10 @@ theorem periods (P : Fin k → Fin k → ℝ) (hk : 0 < k) :
     ∃ L : Multiset ℕ, L.sum ≤ k ∧ 0 < L.lcm ∧
       ∀ (d : ℕ), L.lcm ∣ d → 0 < d → ∀ (z : ℂ) (v : Fin k → ℂ) (ε : ℝ),
         ‖z‖ = 1 → Approx P z v ε → (∃ i, ‖v i‖ = 1) →
-        ‖z ^ d - 1‖ ≤ 8192 * (k : ℝ) ^ 6 * d * ε := by
-  let t := 1 / (4096 * (k : ℝ) ^ 6)
-  have den : 0 < 4096 * (k : ℝ) ^ 6 := by positivity
-  have budget' : 4096 * (k : ℝ) ^ 6 * t ≤ 1 := by
+        ‖z ^ d - 1‖ ≤ 896 * (k : ℝ) ^ 6 * d * ε := by
+  let t := 1 / (448 * (k : ℝ) ^ 6)
+  have den : 0 < 448 * (k : ℝ) ^ 6 := by positivity
+  have budget' : 448 * (k : ℝ) ^ 6 * t ≤ 1 := by
     unfold t
     rw [mul_one_div, div_self den.ne']
   obtain ⟨L,sz,hp,hl⟩ := pack (P := P) (by positivity : 0 < t) budget' univ
@@ -271,12 +271,12 @@ theorem periods (P : Fin k → Fin k → ℝ) (hk : 0 < k) :
     change ‖z ^ d - 1‖ ≤ 128 * (k : ℝ) ^ 2 * d * ε at h
     have one : (1 : ℝ) ≤ k := by exact_mod_cast hk
     exact h.trans (by gcongr <;> norm_num)
-  have big : 1 ≤ 4096 * (k : ℝ) ^ 6 * ε := by
+  have big : 1 ≤ 448 * (k : ℝ) ^ 6 * ε := by
     rw [mul_comm]
     exact (div_le_iff₀ den).mp (le_of_not_ge tiny)
   have h := norm_sub_le (z ^ d) 1
   rw [norm_pow, hz, one_pow, norm_one] at h
   have one : (1 : ℝ) ≤ d := by exact_mod_cast pos
-  linarith [mul_le_mul_of_nonneg_right one (by positivity : 0 ≤ 4096 * (k : ℝ) ^ 6 * ε)]
+  linarith [mul_le_mul_of_nonneg_right one (by positivity : 0 ≤ 448 * (k : ℝ) ^ 6 * ε)]
 
 end Gill.Phase

@@ -11,3 +11,5 @@ import LeanSmallProblems.GillPower
 #print axioms Gill.Power.polynomial
 #print axioms Gill.Fourier.central
 #print axioms Gill.Power.common_period
+#check Gill.Power.common_period_8193
+#print axioms Gill.Power.common_period_8193

@@ -30,7 +30,7 @@ theorem common_period (st : Stoch P) (hk : 0 < k) :
     ∃ L : Multiset ℕ, L.sum ≤ k ∧ 0 < L.lcm ∧ ∀ d : ℕ, L.lcm ∣ d → 0 < d →
       ∀ (t : ℕ) (v : Fin k → ℂ),
         ‖(mat P ^ t * (mat P ^ d - 1)) *ᵥ v‖ ≤
-          16386 * (k : ℝ) ^ 7 * d / (t + 1) * ‖v‖ := by
+          1794 * (k : ℝ) ^ 7 * d / (t + 1) * ‖v‖ := by
   obtain ⟨L,sz,lp,h⟩ := residual st hk
   refine ⟨L,sz,lp,?_⟩
   intro d hd hp t v
@@ -41,5 +41,17 @@ theorem common_period (st : Stoch P) (hk : 0 < k) :
   rw [mulVec_mulVec, sub_mul, one_mul, ← pow_add, Nat.add_comm d t] at b
   rw [mul_sub, mul_one, ← pow_add, div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
   linarith
+
+/-- The 8193 estimate in the analytic remark also follows from the
+sharper finite proof, without a rational-function derivative inequality. -/
+theorem common_period_8193 (st : Stoch P) (hk : 0 < k) :
+    ∃ L : Multiset ℕ, L.sum ≤ k ∧ 0 < L.lcm ∧ ∀ d : ℕ, L.lcm ∣ d → 0 < d →
+      ∀ (t : ℕ) (v : Fin k → ℂ),
+        ‖(mat P ^ t * (mat P ^ d - 1)) *ᵥ v‖ ≤
+          8193 * (k : ℝ) ^ 7 * d / (t + 1) * ‖v‖ := by
+  obtain ⟨L,sz,hp,h⟩ := common_period st hk
+  refine ⟨L,sz,hp,fun d hd pd t v => (h d hd pd t v).trans ?_⟩
+  gcongr
+  norm_num
 
 end Gill.Power

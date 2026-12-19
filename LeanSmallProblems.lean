@@ -125,6 +125,7 @@ public import LeanSmallProblems.GillVariableLower
 public import LeanSmallProblems.GillMix
 public import LeanSmallProblems.GillDeviation
 public import LeanSmallProblems.GillVariable
+public import LeanSmallProblems.GillOptimal
 public import LeanSmallProblems.HomProfile
 public import LeanSmallProblems.HomIsolation
 public import LeanSmallProblems.HomChannels
