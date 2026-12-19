@@ -10,7 +10,7 @@
 \definecolor{muted}{HTML}{506779}
 \usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Switching the active receiver in a shared-randomness model},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
 \input{glyphtounicode}\pdfgentounicode=1
-\newcommand{\rev}{207099c09b57460e52a94c98d6c1ed954619062f}
+\newcommand{\rev}{98ff3cd9e32ec6636851b3fc55cc569acd5f9a63}
 \newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
 \newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
@@ -358,7 +358,7 @@ Repeatedly select disjoint groups as on page 10 while the remaining width is at 
 Both distances tend to $1/2$ as $A\to\infty$. Here $m$ may grow, but each tested GHZ experiment has finitely many receivers.
 
 \step{Verification record.}
-The \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{Lean source at \texttt{207099c}} uses the first $m$ bits of an infinite stream as the input type. \texttt{Cube.K} is the convex hull of recursively generated masks and a single disk-valued site. Its level zero allows a constant disk value. \texttt{Cube.angle\_iff} tests membership of a scaled product table. \texttt{Plane.unequal\_distance} minimizes the maximum of four Euclidean distances. \texttt{Width.balanced} uses probabilities $p_i$ and a signed-variance bound $4B$ with $B=P/A^2$. The \href{\base/scripts/chsh/cube.txt}{declarations and axiom audit} cover 11 results. Reproduce with
+The \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{Lean source at \texttt{98ff3cd}} uses the first $m$ bits of an infinite stream as the input type. \texttt{Cube.K} is the convex hull of recursively generated masks and a single disk-valued site. Its level zero allows a constant disk value. \texttt{Cube.angle\_iff} tests membership of a scaled product table. \texttt{Plane.unequal\_distance} minimizes the maximum of four Euclidean distances. \texttt{Width.balanced} uses probabilities $p_i$ and a signed-variance bound $4B$ with $B=P/A^2$. The \href{\base/scripts/chsh/cube.txt}{declarations and axiom audit} cover 11 results. Reproduce with
 \begin{quote}\small\ttfamily
 lake build\\
 lake env lean scripts/chsh/Cube.lean\\

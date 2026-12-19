@@ -1,6 +1,6 @@
 # 共享随机性下切换活动接收者
 
-[十一页英文稿](chsh-cube.pdf) · [TeX](chsh-cube.tex) · [离线计算器](chsh-cube.html) · [Lean 版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/207099c09b57460e52a94c98d6c1ed954619062f) · [类型与公理](../scripts/chsh/cube.txt) · [前一稿](chsh-shared.md)
+[十一页英文稿](chsh-cube.pdf) · [TeX](chsh-cube.tex) · [离线计算器](chsh-cube.html) · [Lean 版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/98ff3cd9e32ec6636851b3fc55cc569acd5f9a63) · [类型与公理](../scripts/chsh/cube.txt) · [前一稿](chsh-shared.md)
 
 ## 问题和主要结论
 
