@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六维旋转黑洞 · 单独任意与联合任意</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#18343c;font:16px/1.6 system-ui,sans-serif}main{max-width:990px;margin:auto;padding:32px 22px}small{color:#356465;letter-spacing:.09em;font-weight:650}h1{font:700 clamp(25px,4vw,39px)/1.4 "Noto Serif CJK SC",serif;margin:8px 0}p{margin:6px 0 16px}
+section{background:white;border:1px solid #dde3dd;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:42% auto}.inputs,.results{padding:24px}.results{background:#10333a;color:#f0f8f4}
+label{display:flex;justify-content:space-between;font-weight:600}output{font:600 20px system-ui;font-variant-numeric:tabular-nums}input{width:100%;accent-color:#05736a;margin:12px 0 24px;height:21px}
+nav{display:flex;gap:7px;flex-wrap:wrap}button{border:1px solid #a4bab5;border-radius:8px;padding:9px;background:white;color:#144e4c;cursor:pointer;font-size:14px}button:hover,button:focus{background:#d7f0e6}
+.note,footer{font-size:14px;color:#456165;margin-top:15px}h2{font-size:22px;margin:8px 0}.results small{color:#9be4d6}
+#why{min-height:53px;font-size:15px}#bar{position:relative;border-radius:4px;background:#de9166;height:11px;margin:37px 0 2px}#good{background:#60d6be;height:11px;width:50%;border-radius:4px 0 0 4px}#pin{position:absolute;top:-6px;width:4px;height:24px;background:white;transform:translateX(-2px);box-shadow:0 0 0 1px #18343c}#tick{position:absolute;left:50%;height:20px;top:-4px;border-left:2px dashed #10333a}
+#pin::before{content:"当前";font:13px system-ui;position:absolute;white-space:nowrap;top:-21px;left:-11px;color:white}
+.scale,.stat{display:flex;justify-content:space-between;font-size:14px}.scale{color:#b9d8d6;margin-top:7px;position:relative}.scale b{position:absolute;left:50%;transform:translateX(-50%);color:white}
+.stat{border-top:1px solid #34545a;padding:9px 0;gap:8px}.stat strong{font-variant-numeric:tabular-nums;color:#c1efe4}
+details{padding:12px 17px;border:1px solid #c6d1cb;border-radius:10px;margin-top:17px}summary{cursor:pointer;font-weight:600}a{color:#03635d}#comparison{margin:20px 0 0}
+@media(max-width:700px){section{grid-template-columns:1fr}.inputs,.results{padding:18px}main{padding:17px 14px}input{margin:6px 0 14px}.note{margin:10px 0 0}#why{min-height:0}}
+</style>
+<main>
+<small>六维 · 固定质量 M = 1 · Kaluza–Klein 旋转解族</small>
+<h1>两个方向各自不限，一起转呢？</h1>
+<p>先点「只转一个平面」，再点「两个都转」。保持质量和电荷相同，比较两种选择。</p>
+<section><div class="inputs">
+<label for="x">第一角动量 |J₁|<output id="ox"></output></label><input id="x" type="range" min="0" max="2" step=".01" value="1">
+<label for="y">第二角动量 |J₂|<output id="oy"></output></label><input id="y" type="range" min="0" max="2" step=".01" value="1">
+<label for="q">电荷占上限的比例<output id="oq"></output></label><input id="q" type="range" min="0" max="99" step="1" value="0">
+<nav><button id="one">只转一个平面</button><button id="two">两个都转</button><button id="low">都设为 0.5</button></nav>
+<p class="note">角动量正负不影响判据。滑块显示到 2，单独旋转可超过此值。按钮只改变角动量。</p>
+</div><div class="results" aria-live="polite">
+<small>联合判据 · H / B &lt; 1</small>
+<h2 id="verdict"></h2><div id="why"></div>
+<div id="bar"><div id="good"></div><div id="tick"></div><div id="pin"></div></div>
+<div class="scale"><span>0</span><b>临界值 1</b><span>∞</span></div>
+<div id="comparison">
+<div class="stat">当前比值 H / B<strong id="ratio"></strong></div>
+<div class="stat">只保留第一角动量<strong>无有限上限</strong></div>
+<div class="stat">只保留第二角动量<strong>无有限上限</strong></div>
+<div class="stat">保持当前比例的临界倍数<strong id="limit"></strong></div>
+</div></div></section>
+<details><summary>这个界限是怎么算的？</summary>
+<p>记 S = J₁² + J₂²，P = J₁²J₂²。两个角动量都非零时，令 z = 2P / (√(S² + 12P) + S)，就有 H = (z + J₁²)(z + J₂²) / √z。任一角动量为零时 H = 0。</p>
+<p>电荷总量 q 等于所选比例的 2/3。取 b = 8q² / (1 + √(1 + 4q²))，m = 1 − 3b/4，B = m [m(m+b)]<sup>3/2</sup>。当前 H / B 小于 1 时存在非极端外视界。保持角动量比例，同时放大 t 倍会让比值乘 t³。</p>
+<p>色条把比值 w 映到 w / (1+w)。计算使用浮点数，接近临界时只作提示。电荷必须符合这一解族的耦合条件。</p></details>
+<footer>本页只判断指定解族。其他模型和不同拓扑的黑洞可能有不同限制。参考 <a href="https://arxiv.org/abs/hep-th/0606005">Kunz 等，2006</a>。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), show=(id,s)=>el(id).textContent=s;
+function update(){
+ const x=+el("x").value,y=+el("y").value,r=+el("q").value,q=r/150;
+ show("ox",x.toFixed(2));show("oy",y.toFixed(2));show("oq",r+"%");
+ const S=x*x+y*y,P=x*x*y*y,z=P?2*P/(Math.sqrt(S*S+12*P)+S):0;
+ const H=P?(z+x*x)*(z+y*y)/Math.sqrt(z):0,b=8*q*q/(1+Math.sqrt(1+4*q*q)),m=1-.75*b;
+ const w=H/(m*Math.pow(m*(m+b),1.5)),near=Math.abs(w-1)<1e-7;
+ el("pin").style.left=100*w/(1+w)+"%";
+ show("ratio",w===0?"0":w.toPrecision(5));show("limit",w===0?(S?"无限制":"没有旋转"):(1/Math.cbrt(w)).toPrecision(5)+" 倍");
+ show("verdict",near?"接近临界边界":w<1?"存在非极端外视界":"超出这个解族的范围");
+ show("why",near?"需要更高精度来判定。":!S?"目前没有旋转。":!P?"另一个平面保持静止时，增大这个角动量不会碰到有限上限。":w<1?"这组数据可行。两项同时放大到临界倍数时，外视界退化。":"两项单独都可行，合在一起已经超限。可以调小其中一项，再检查电荷的影响。");
+}
+function setSpin(x,y){el("x").value=x;el("y").value=y;update()}
+el("one").onclick=()=>setSpin(1,0);el("two").onclick=()=>setSpin(1,1);el("low").onclick=()=>setSpin(.5,.5);
+document.addEventListener("input",update); update();
+</script></html>

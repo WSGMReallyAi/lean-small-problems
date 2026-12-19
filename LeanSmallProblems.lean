@@ -275,6 +275,9 @@ public import LeanSmallProblems.RotationVacuumGauge
 public import LeanSmallProblems.RotationUniformResponse
 public import LeanSmallProblems.RotationMassControl
 public import LeanSmallProblems.RotationPrescribedData
+public import LeanSmallProblems.RotationSpinDomain
+public import LeanSmallProblems.RotationFreeSpin
+public import LeanSmallProblems.RotationFixedBoost
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
