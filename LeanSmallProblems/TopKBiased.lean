@@ -162,6 +162,26 @@ theorem quantitative (hk : 3 ≤ k) (hkn : k + 3 ≤ n) :
     ENNReal.ofReal (963 / 277) ≤ W k n :=
   Nonpolar.certificate_le hk hkn _ fun _ hD => guarantee hD
 
+/-- Both numerical lower bounds, the polar upper bound and the strict
+rational gap. No equality of the two larger values is assumed. -/
+theorem bounds (hk : 3 ≤ k) (hkn : k + 3 ≤ n) (hd : 26 * n ≤ 30 * k + 15) :
+    polarW k n ≤ ENNReal.ofReal (869 / 250) ∧
+    ENNReal.ofReal (869 / 250) < ENNReal.ofReal (963 / 277) ∧
+    ENNReal.ofReal (963 / 277) ≤ W k n ∧
+    ENNReal.ofReal (963 / 277) ≤ Paper.W k n := by
+  rw [polar_eq]
+  refine ⟨Polar.upper_dense (by omega) (by omega) (by omega) hd, ?_,
+    quantitative hk hkn, Nonpolar.quantitative hk hkn⟩
+  exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 963 / 277)).mpr (by norm_num)
+
+theorem separation_dense (hk : 3 ≤ k) (hkn : k + 3 ≤ n) (hd : 26 * n ≤ 30 * k + 15) :
+    polarW k n < W k n := by
+  obtain ⟨hu, hgap, hl, _⟩ := bounds hk hkn hd
+  exact lt_of_le_of_lt hu (lt_of_lt_of_le hgap hl)
+
+theorem counterexample19 : polarW 16 19 < W 16 19 :=
+  separation_dense (by norm_num) (by norm_num) (by norm_num)
+
 theorem separation (hk : 3 ≤ k) (hkn : k + 3 ≤ n) (hd : 11 * n ≤ 12 * k) :
     polarW k n < W k n := by
   rw [polar_eq]
