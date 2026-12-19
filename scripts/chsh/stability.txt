@@ -1,0 +1,217 @@
+def CHSH.Quantum.Error.cut : ℝ → ℝ → ℝ :=
+fun δ x => max.{0} (HSub.hSub.{0, 0, 0} (abs.{0} x) δ) 0
+def CHSH.Quantum.Error.Near.{u, u_1, u_2} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] →
+    [InnerProductSpace.{0, u} ℝ E] → {L : Type u_1} → {I : Type u_2} → ℝ → (L → I) → (L → E) → (L → ℝ) → Prop :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {L} {I} δ o a t =>
+  ∃ y, Global.Compressed.{u, u_1, u_2} o a y ∧ ∀ (j : L), LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (t j) (y j))) δ
+def CHSH.Quantum.Error.Guarantee.{u, v, l, i, u_3} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] → [InnerProductSpace.{0, u} ℝ E] → {J : Type u_3} → (J → E) → ℝ → Prop :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J} n δ =>
+  ∀ (L : Type l) (I : Type i) (f : L → J) (o : L → I) (t : L → ℝ),
+    Spin.Feasible.{v, l, i, u} o (Function.comp.{l + 1, u_3 + 1, u + 1} n f) t →
+      Error.Near.{u, l, i} δ o (Function.comp.{l + 1, u_3 + 1, u + 1} n f) t
+def CHSH.Quantum.Cap.Fits.{u_1, u_2, u_3} : {J : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      [inst : NormedAddCommGroup.{u_3} E] → [InnerProductSpace.{0, u_3} ℝ E] → (J → I) → (J → E) → (J → ℝ) → Prop :=
+fun {J} {I} {E} [NormedAddCommGroup.{u_3} E] [InnerProductSpace.{0, u_3} ℝ E] o n w =>
+  ∃ k x,
+    LE.le.{0} (norm.{u_3} x) 1 ∧
+      ∀ (j : J),
+        LE.le.{0} (w j)
+          (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (inner.{0, u_3} ℝ (n j) x) 2)
+            (HMul.hMul.{0, 0, 0} (Cap.flag.{u_2} k (o j))
+              (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} (norm.{u_3} x) 2))))
+def CHSH.Quantum.Cap.Tests.{u_1, u_2, u_3} : {J : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      [inst : NormedAddCommGroup.{u_3} E] →
+        [InnerProductSpace.{0, u_3} ℝ E] →
+          [DecidableEq.{u_2 + 1} I] → (J → I) → (J → E) → (J → ℝ) → [Fintype.{u_1} J] → Prop :=
+fun {J} {I} {E} [NormedAddCommGroup.{u_3} E] [InnerProductSpace.{0, u_3} ℝ E] [DecidableEq.{u_2 + 1} I] o n t
+    [Fintype.{u_1} J] =>
+  ∀ (μ : J → ℝ),
+    (∀ (j : J), LE.le.{0} 0 (μ j)) →
+      (∀ (x : E),
+          LE.le.{0} (∑ j, HMul.hMul.{0, 0, 0} (μ j) (HPow.hPow.{0, 0, 0} (inner.{0, u_3} ℝ (n j) x) 2))
+            (HPow.hPow.{0, 0, 0} (norm.{u_3} x) 2)) →
+        (∀ (i : I), LE.le.{0} (Rank.mass.{u_2, u_1} o μ i) 1) →
+          LE.le.{0} (∑ j, HMul.hMul.{0, 0, 0} (μ j) (HPow.hPow.{0, 0, 0} (t j) 2)) 1
+Limit.fullBell.{u_1} : ∀ (E : Type u_1) [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E],
+  ∃ K x x_1, Nonempty.{u_1 + 1} (Spin.Bell.{u_1, u_1} E K)
+@Error.uniform_iff.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {L : Type u_2}
+  {I : Type u_3} {o : L → I} {a : L → E} {t : L → ℝ} {δ : ℝ},
+  (∀ (j : L), Eq.{1} (inner.{0, u_1} ℝ (a j) (a j)) 1) →
+    LE.le.{0} 0 δ →
+      (Error.Near.{u_1, u_2, u_3} δ o a t ↔
+        Cap.Fits.{u_2, u_3, u_1} o (Function.comp.{u_2 + 1, u_1 + 1, u_1 + 1} (⇑(Error.embed.{u_1} E)) a) fun j =>
+          HPow.hPow.{0, 0, 0} (Error.cut δ (t j)) 2)
+@Error.weighted_uniform_iff.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {L : Type u_2}
+  {I : Type u_3} {o : L → I} {a : L → E} {t : L → ℝ} {δ : ℝ} [inst_2 : DecidableEq.{u_3 + 1} I],
+  (∀ (j : L), Eq.{1} (inner.{0, u_1} ℝ (a j) (a j)) 1) →
+    LE.le.{0} 0 δ →
+      ∀ {z : UniformSpace.Completion.{u_1} E},
+        Eq.{1} (norm.{u_1} z) 1 →
+          (∀ (j : L), LE.le.{0} (1 / 2) (HPow.hPow.{0, 0, 0} (inner.{0, u_1} ℝ ((Error.embed.{u_1} E) (a j)) z) 2)) →
+            (Error.Near.{u_1, u_2, u_3} δ o a t ↔
+              ∀ (F : Finset.{u_2} L),
+                Cap.Tests.{u_2, u_3, u_1} (fun j => o ↑j) (fun j => (Error.embed.{u_1} E) (a ↑j)) fun j =>
+                  Error.cut δ (t ↑j))
+@Error.finite_iff.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {L : Type u_2}
+  {I : Type u_3} {o : L → I} {a : L → E} {t : L → ℝ} {δ : ℝ},
+  (∀ (j : L), Eq.{1} (inner.{0, u_1} ℝ (a j) (a j)) 1) →
+    LE.le.{0} 0 δ →
+      (Error.Near.{u_1, u_2, u_3} δ o a t ↔
+        ∀ (F : Finset.{u_2} L), Error.Near.{u_1, u_2, u_3} δ (fun j => o ↑j) (fun j => a ↑j) fun j => t ↑j)
+@Error.optimum.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {L : Type u_2}
+  {I : Type u_3} {o : L → I} {a : L → E} {t : L → ℝ},
+  (∀ (j : L), Eq.{1} (inner.{0, u_1} ℝ (a j) (a j)) 1) →
+    (∀ (j : L), LE.le.{0} (abs.{0} (t j)) 1) →
+      ∃ d,
+        Membership.mem.{0, 0} (Set.Icc.{0} 0 1) d ∧
+          IsLeast.{0} (Set.ofPred.{0} fun e => LE.le.{0} 0 e ∧ Error.Near.{u_1, u_2, u_3} e o a t) d
+@Error.universal_optimum.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_5}
+  {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    ∃ d,
+      Membership.mem.{0, 0} (Set.Icc.{0} 0 1) d ∧
+        IsLeast.{0} (Set.ofPred.{0} fun e => LE.le.{0} 0 e ∧ Error.Guarantee.{u_1, u_2, u_3, u_4, u_5} n e) d
+@Error.zero_iff.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_5}
+  {n : J → E},
+  (∀ (j : J), Eq.{1} (norm.{u_1} (n j)) 1) →
+    (Error.Guarantee.{u_1, max u_1 u_2, u_3, u_4, u_5} n 0 ↔ Paper.Region.{u_1, u_5} n)
+@Error.two_rows.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {J : Type u_2} {L : Type u_3} {I : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : Fintype.{u_3} L] [inst_3 : DecidableEq.{u_2 + 1} J] {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    ∀ (f : L → J) (o : L → I) (t : L → ℝ),
+      ∃ F,
+        LE.le.{0} (Finset.card.{u_3} F)
+            (HMul.hMul.{0, 0, 0} (Finset.card.{u_2} (Finset.image.{u_3, u_2} f Finset.univ.{u_3})) 2) ∧
+          (∀ (x : J), LE.le.{0} (Finset.card.{u_3} ({j ∈ F | Eq.{u_2 + 1} (f j) x})) 2) ∧
+            ∀ (δ : ℝ),
+              LE.le.{0} 0 δ →
+                (Error.Near.{u_1, u_3, u_4} δ o (Function.comp.{u_3 + 1, u_2 + 1, u_1 + 1} n f) t ↔
+                  Error.Near.{u_1, u_3, u_4} δ (fun j => o ↑j) (fun j => n (f ↑j)) fun j => t ↑j)
+@Error.transfer.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {L : Type u_3}
+  {I : Type u_4} {o : L → I} {a : L → E} {δ : ℝ} {H : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] (s : Spin.Strategy.{u_3, u_4, u_1, u_2} E H o) {b : L → E} {η : ℝ},
+  (∀ (j : L), LE.le.{0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (a j) (b j))) η) →
+    Error.Near.{u_1, u_3, u_4} δ o b (Spin.Strategy.table.{u_3, u_4, u_1, u_2} s b) →
+      Error.Near.{u_1, u_3, u_4} (HAdd.hAdd.{0, 0, 0} δ (HMul.hMul.{0, 0, 0} 2 η)) o a
+        (Spin.Strategy.table.{u_3, u_4, u_1, u_2} s a)
+@Error.nearby_exact.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {L : Type u_3}
+  {I : Type u_4} {J : Type u_5} {o : L → I} {H : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] {n m : J → E},
+  (∀ (j : J), Eq.{1} (norm.{u_1} (m j)) 1) →
+    Paper.Region.{u_1, u_5} m →
+      ∀ {η : ℝ},
+        (∀ (j : J), LE.le.{0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (n j) (m j))) η) →
+          ∀ (f : L → J) (s : Spin.Strategy.{u_3, u_4, u_1, u_2} E H o),
+            Error.Near.{u_1, u_3, u_4} (HMul.hMul.{0, 0, 0} 2 η) o (Function.comp.{u_3 + 1, u_5 + 1, u_1 + 1} n f)
+              (Spin.Strategy.table.{u_3, u_4, u_1, u_2} s (Function.comp.{u_3 + 1, u_5 + 1, u_1 + 1} n f))
+@Error.cap_witness.{u_1,
+    u_2} : ∀ {E : Type u_1} {J : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [FiniteDimensional.{0, u_1} ℝ E] {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    ∀ {x : E} {p : ℝ},
+      LE.le.{0} (norm.{u_1} x) 1 →
+        LE.le.{0} 0 p →
+          LT.lt.{0} (HPow.hPow.{0, 0, 0} p 2) (1 / 2) →
+            (∀ (j : J), LE.le.{0} p (abs.{0} (inner.{0, u_1} ℝ (n j) x))) →
+              (∀ (y : E) (q : ℝ),
+                  LE.le.{0} (norm.{u_1} y) 1 →
+                    LE.le.{0} 0 q →
+                      LE.le.{0} q 1 → (∀ (j : J), LE.le.{0} q (abs.{0} (inner.{0, u_1} ℝ (n j) y))) → LE.le.{0} q p) →
+                ∃ t,
+                  Spin.Feasible.{0, u_2, 0, u_1} Prod.fst.{0, u_2} (fun j => n j.2) t ∧
+                    ∀ (δ : ℝ),
+                      LE.le.{0} 0 δ →
+                        Error.Near.{u_1, u_2, 0} δ Prod.fst.{0, u_2} (fun j => n j.2) t →
+                          LE.le.{0}
+                            (HPow.hPow.{0, 0, 0}
+                              (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} p 2))) 2)
+                            (HMul.hMul.{0, 0, 0} 6 δ)
+@Error.cap_stability.{u_1,
+    u_2} : ∀ {E : Type u_1} {J : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [FiniteDimensional.{0, u_1} ℝ E] {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    ∀ {δ : ℝ},
+      LE.le.{0} 0 δ →
+        (∀ (t : Prod.{0, u_2} Bool J → ℝ),
+            Spin.Feasible.{0, u_2, 0, u_1} Prod.fst.{0, u_2} (fun j => n j.2) t →
+              Error.Near.{u_1, u_2, 0} δ Prod.fst.{0, u_2} (fun j => n j.2) t) →
+          ∃ z,
+            LE.le.{0} (norm.{u_1} z) 1 ∧
+              ∀ (j : J),
+                LE.le.{0} 1
+                  (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} (inner.{0, u_1} ℝ (n j) z) 2))
+                    √(HMul.hMul.{0, 0, 0} 6 δ))
+@Error.tilt_gap : ∀ {β V h R m L δ : ℝ},
+  LE.le.{0} 0 β →
+    LE.le.{0} β 1 →
+      LE.le.{0} (HPow.hPow.{0, 0, 0} V 2) 1 →
+        LT.lt.{0} 0 R →
+          LE.le.{0} R (HMul.hMul.{0, 0, 0} 4 β) →
+            LE.le.{0} (HMul.hMul.{0, 0, 0} h R) 1 →
+              LT.lt.{0} 0 m →
+                LE.le.{0} 0 δ →
+                  LE.le.{0}
+                      (HMul.hMul.{0, 0, 0} m
+                        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} β 2) (HPow.hPow.{0, 0, 0} V 2))
+                          64))
+                      (HMul.hMul.{0, 0, 0} R (HPow.hPow.{0, 0, 0} L 2)) →
+                    (∀ (t s : ℝ),
+                        LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t) s) L)
+                          (HAdd.hAdd.{0, 0, 0}
+                            (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} h (HPow.hPow.{0, 0, 0} t 4))
+                              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} m (HPow.hPow.{0, 0, 0} s 2))
+                                (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} h (HPow.hPow.{0, 0, 0} t 2)))))
+                            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 δ)
+                              (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} h (HPow.hPow.{0, 0, 0} t 2)))))) →
+                      LE.le.{0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} β 3) (HPow.hPow.{0, 0, 0} V 4))
+                        (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 21) δ)
+@Error.width_gap : ∀ {r β V δ : ℝ},
+  LE.le.{0} 0 r →
+    LE.le.{0} (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2) 64) β →
+      LE.le.{0} (HPow.hPow.{0, 0, 0} r 3) V →
+        LE.le.{0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} β 3) (HPow.hPow.{0, 0, 0} V 4))
+            (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 21) δ) →
+          LE.le.{0} (HPow.hPow.{0, 0, 0} r 18) (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 2 39) δ)
+'CHSH.Quantum.Spin.Bell.realize' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Limit.fullBell' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.cut_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.restore' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.near_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.weighted_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.move_entry' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.transfer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.nearby_exact' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.Near.restrict' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.finite_center' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.realize_center' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.uniform_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.finite_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.weighted_uniform_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.Near.mono' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.closed' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.near_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.minimum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.optimum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.universal_optimum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.zero_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.cap_witness' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.cap_stability' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.tilt_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.width_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.select_pair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Error.two_rows' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

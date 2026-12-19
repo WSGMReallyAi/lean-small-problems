@@ -69,14 +69,15 @@ lemma scalar_response (w x : H) {t : ℝ} (h : |t| ≤ |⟪x, w⟫|) :
 
 variable {n : J → E} {t : J → ℝ}
 
-theorem realize [FiniteDimensional ℝ E] (unit : ∀ j, ⟪n j, n j⟫ = 1)
-    (fit : Cap.Fits o n (fun j => t j ^ 2)) : Single o n t := by
+/-- A Bell pair on any direction space implements the entire branch. -/
+theorem Bell.realize (s : Bell E H) (unit : ∀ j, ⟪n j, n j⟫ = 1)
+    (fit : Cap.Fits o n (fun j => t j ^ 2)) :
+    ∃ q : Strategy E H o, q.single ∧ q.table n = t := by
   obtain ⟨k, r, hr, act, pass⟩ := (Cap.fits_iff o n t).mp fit
-  obtain ⟨K, g, sp, fd, ⟨s⟩⟩ := hasBell E
   have p : ⟪r, r⟫ ≤ 1 := by rw [real_inner_self_eq_norm_sq]; nlinarith [norm_nonneg r]
   obtain ⟨a, b, h, e⟩ := params p
   let w := s.state r a b
-  have ex (j : J) : ∃ T : Op K, Observable T ∧ (∀ v, Function.Commute (s.A v) T) ∧
+  have ex (j : J) : ∃ T : Op H, Observable T ∧ (∀ v, Function.Commute (s.A v) T) ∧
       (k ≠ ↑(o j) → Scalar T) ∧ ⟪s.A (n j) w, T w⟫ = t j := by
     by_cases hj : k = ↑(o j)
     · have bound : t j ^ 2 ≤ ⟪Bell.corr r (n j) a b, Bell.corr r (n j) a b⟫ := by
@@ -96,9 +97,14 @@ theorem realize [FiniteDimensional ℝ E] (unit : ∀ j, ⟪n j, n j⟫ = 1)
     by_cases hi : k = ↑(o i)
     · exact ((scal j (fun hj => ne (OnePoint.coe_injective (hi.symm.trans hj)))).comm _).symm
     exact (scal i hi).comm _
-  exact ⟨K, g, sp, fd, ⟨s.A, B, w, s.norm_state r e, s.ha, hb, ab, bc⟩,
+  exact ⟨⟨s.A, B, w, s.norm_state r e, s.ha, hb, ab, bc⟩,
     ⟨k, scal⟩, funext val⟩
 
+theorem realize [FiniteDimensional ℝ E] (unit : ∀ j, ⟪n j, n j⟫ = 1)
+    (fit : Cap.Fits o n (fun j => t j ^ 2)) : Single o n t := by
+  obtain ⟨K, g, sp, fd, ⟨s⟩⟩ := hasBell E
+  obtain ⟨q, one, eq⟩ := s.realize unit fit
+  exact ⟨K, g, sp, fd, q, one, eq⟩
 
 lemma residual (v x y : H) (hv : ⟪v, v⟫ = 1) (hy : ⟪y, y⟫ ≤ 1)
     (orth : ⟪x, y⟫ = 0) (hx : ⟪v, x⟫ = ⟪x, x⟫) :
