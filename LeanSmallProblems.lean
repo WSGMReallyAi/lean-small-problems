@@ -41,6 +41,10 @@ public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
 public import LeanSmallProblems.RotatingHeat
+public import LeanSmallProblems.ManyChargeHeat
+public import LeanSmallProblems.ChargeThermodynamics
+public import LeanSmallProblems.ChargeEnvelope
+public import LeanSmallProblems.ChargeStatic
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear

@@ -64,7 +64,7 @@ $$y\le 1+\frac{2+z}{k^2(k+1)}s,\qquad 2\le r+z+s/r.$$
 
 - Lean MCP 持续会话检查目标、诊断和主定理公理。全仓 `lake build` 通过，原 Erdős #677 的警告保留。专题 24 条定理逐项 `#print axioms`，仅用标准三公理，无 sorry、native_decide 或新增公理，未搜索枚举。物理输入为质量公式、第一定律和单位约定。未从场方程推导度规，未做独立复核或人工核对。
 - 查重用论文编号、Kerr–Newman、Kerr–Sen、STU、specific heat、thermodynamic bounds、Penrose、Lean 4 等词，查看公开论文、GitHub 检索结果及本地参考索引。[KerrFormalization](https://github.com/abdulrahimiqbal/KerrFormalization) 关注几何，[stu-horizons](https://github.com/headllesslulu/stu-horizons) 关注外视界熵超可加性。暂未找到以上精确区域和逐温度自旋系数的同题证明，检索有限，不能据此认定首创。
-- 最值得继续查的是 [1806.11134 式 (3.87)](https://arxiv.org/pdf/1806.11134) 中三等电荷、第四荷为零的旋转解。它的质量公式已超出上述形式。可问 $y\le H(z)$ 和带 s 的修正是否仍成立，先验算小电荷极限，再试解析证明。预计 2–4 个会话，未查清后续工作，尚未证明。四个独立电荷与一般旋转解也未覆盖。
+- 后续已用[独立电荷的参数化](many-charge-heat.md)覆盖三等电荷及四个独立非负 boost。以下为第一轮选题时的记录。最值得继续查的是 [1806.11134 式 (3.87)](https://arxiv.org/pdf/1806.11134) 中三等电荷、第四荷为零的旋转解。它的质量公式已超出上述形式。可问 $y\le H(z)$ 和带 s 的修正是否仍成立，先验算小电荷极限，再试解析证明。预计 2–4 个会话，未查清后续工作，尚未证明。四个独立电荷与一般旋转解也未覆盖。
 
 ## B　任意维 Myers–Perry 热响应下界
 

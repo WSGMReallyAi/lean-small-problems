@@ -8,7 +8,9 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 ## 跨学科选题
 
-[理论物理选题与旋转黑洞热响应](rotating-heat.md) 已在 RotatingHeat 从质量公式证明 Kerr–Newman 和 Kerr–Sen 的完整归一化区域、成对等电荷 STU 的符号判据与逐温度最优自旋修正。2610.35264 式 (7) 的直接旋转外推失败，原文讨论静态情形。2207.08833 已含关联质量界的 Kerr 反例。Lean MCP 诊断和主定理验证通过，全仓构建通过（保留原 Erdős #677 警告），24 项仅标准三公理，未枚举。待独立复核、人工核对和深入查重。下一步可查 1806.11134 式 (3.87) 三等电荷情形。另两题 Myers–Perry 下界和涨落定理同时取等只做了纸笔分析。
+[理论物理选题与旋转黑洞热响应](rotating-heat.md) 已在 RotatingHeat 从质量公式证明 Kerr–Newman 和 Kerr–Sen 的完整归一化区域、成对等电荷 STU 的符号判据与逐温度最优自旋修正。2610.35264 式 (7) 的直接旋转外推失败，原文讨论静态情形。2207.08833 已含关联质量界的 Kerr 反例。Lean MCP 诊断和主定理验证通过，全仓构建通过（保留原 Erdős #677 警告），24 项仅标准三公理，未枚举。待独立复核、人工核对和深入查重。三等电荷情形已纳入下述四电荷结果。另两题 Myers–Perry 下界和涨落定理同时取等只做了纸笔分析。
+
+[独立电荷与完整取值区域](many-charge-heat.md) 已在 ManyChargeHeat、ChargeThermodynamics、ChargeEnvelope、ChargeStatic 完成。任意有限 n≥2 静态 U(1)ⁿ 的正温区间为 [Lₙ(z),1]，四个独立非负 boost 的旋转 STU 为 [L₄(z),H(z)]。任意 n 等权旋转模型已证 [Lₙ(z),H(z)]，尚无任意 n 旋转时空的证明。0<z<1 时下界随 n 严格下降，另证零温代数边界。全仓构建通过（原 Erdős #677 警告保留），66 项仅标准三公理，Lean MCP 诊断与主定理抽查通过。未枚举，待物理换元、文献优先权和独立复核。
 
 [有序 top-k 投票](top-k-linear.md) 在 df7f420 的[二次界](top-k-voting.md)上改进。[复核及查重](top-k-review.md)核对 Sun–Zhu v2 §2、§6，TopKPaper 证明保证与原文失真定义的等价性和 eventual。TopKLinear 用两票比较和短名单否决证明 n≥(2+√2)k 时最优失真 2n/k−1。TopKBarrier 给出整数票族，证明 k≥2 且 k+2≤n<(3+√5)k/2 时严格超过该值，任意可行阈值 N 满足 N+1≥(3+√5)k/2。最小阈值和一般 polar metrics 问题仍待研究。全仓构建通过（原 Erdős #677 警告），四模块隔离重编后 43 项公理输出与仓内一致，均在标准三公理内。Lean MCP 诊断和主结果抽查通过。未枚举。未找到两项完整先例，待独立复核、人工核对和进一步查重。
 
