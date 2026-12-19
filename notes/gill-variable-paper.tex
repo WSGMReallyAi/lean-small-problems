@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{link}{HTML}{11535E}
+\usepackage[colorlinks,allcolors=link,bookmarksnumbered,pdftitle={Probabilistic automatic complexity of two equal runs with a varying gap}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Probabilistic automatic complexity of two equal runs}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\AP}{A_{P,\delta}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\norm}[1]{\left\|#1\right\|_{\infty}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\rev}{77083da738b8a34d1e5f20b121b8f90fb0a23fda}
+\newcommand{\repo}[2]{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev/#1}{\texttt{#2}}}
+\title{\bfseries Probabilistic automatic complexity\\of two equal runs with a varying gap}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2.8em}
+\begin{abstract}
+How many states does a probabilistic finite automaton need to give $a^nb^n$ a higher acceptance probability than every other word of length $2n$, by more than a prescribed gap $\delta$? We prove that, for any fixed $0<\delta_0<1$ and uniformly over $0\le\delta\le\delta_0$, the minimum is of order
+$\log^2(\ee+n\sqrt\delta)/\log\log(\ee^\ee+n\sqrt\delta)$.
+In particular it stays bounded exactly when $n^2\delta$ does. For every fixed state budget of at least two, the largest attainable gap has order $n^{-2}$.
+The lower bound uses a finite-time estimate for stochastic matrices. For each $k$-state matrix we select periods of total length at most $k$ such that every positive common multiple $d$ satisfies
+$\norm{P^{t+d}-P^t}\le 16386 k^7d/(t+1)$
+for all $t\ge0$. Two opposite changes in the run boundary turn this estimate into a second-difference bound. The upper bound combines a two-state automaton with a local modular test. The uniform state bounds and the matrix estimate have been formalized in Lean~4.
+\end{abstract}
+\smallskip
+\noindent\textbf{Keywords.} Probabilistic finite automata, automatic complexity, stochastic matrices, approximate periodicity, state complexity.
+
+\section{Introduction}
+A probabilistic automaton can single out a word by giving it a strictly larger acceptance probability than every other word of the same length. Gill~\cite{Gill} asked how the number of states changes if the winning margin must exceed a prescribed value. The distinction matters even for the simple family $a^nb^n$. Two states suffice when the margin need only be positive. We determine the state cost as the required margin varies with $n$.
+
+Let $\Sigma$ be a finite alphabet with distinct letters $a,b$. A $k$-state probabilistic finite automaton $M$ consists of a probability row $\mu$, a real row-stochastic matrix $P_c$ for each letter $c$, and a column $\eta\in\{0,1\}^k$. For $w=w_1\cdots w_m$ of positive length, set
+\[
+ \rho_M(w)=\mu P_{w_1}\cdots P_{w_m}\eta,\qquad
+ \operatorname{gap}_M(w)=\min_{\substack{v\in\Sigma^m\\v\ne w}}
+ \bigl(\rho_M(w)-\rho_M(v)\bigr).
+\]
+Following Gill~\cite[Definitions 1.1--1.3 and 2.1--2.2]{Gill}, let
+\[
+ \AP(w)=\min\{k:\text{some $k$-state $M$ has }\operatorname{gap}_M(w)>\delta\}.
+\]
+The minimum exists for $\delta<1$ by a deterministic automaton accepting just $w$. The same machine must defeat all rivals, but it can depend on the target and $\delta$. Its behavior at other lengths is unrestricted.
+
+\begin{theorem}\label{thm:main}
+Put $F(u)=\log^2(\ee+u)/\log\log(\ee^\ee+u)$ for $u\ge0$, with natural logarithms. There is an absolute $c>0$ such that for each $0<\delta_0<1$ there is a $C_{\delta_0}>0$ satisfying
+\begin{equation}\label{eq:main}
+ c F(n\sqrt\delta)\ \le\ \AP(a^nb^n)\ \le\ C_{\delta_0} F(n\sqrt\delta)
+\end{equation}
+for all finite alphabets, distinct $a,b$, integers $n\ge1$ and $0\le\delta\le\delta_0$.
+\end{theorem}
+Since $F$ is continuous and positive on $[0,\infty)$ and $F(u)\sim\log^2u/\log\log u$ as $u\to\infty$, the following statements are immediate.
+\begin{corollary}\label{cor:bounded}
+For any family of instances with $\delta\le\delta_0<1$, the state counts are bounded if and only if $n^2\delta$ is bounded. For each fixed $0<\delta<1$,
+\[
+ \AP(a^nb^n)=\Theta_\delta\bigl(\log^2 n/\log\log n\bigr).
+\]
+Thus the fixed-positive-gap part of Gill's Question~1.4 has an affirmative answer on each fixed alphabet of size at least two.
+\end{corollary}
+For example, a gap $C/n^2$ costs a bounded number of states for each fixed $C>0$ and sufficiently large $n$. Replacing $C$ by $(\log n)^2$ gives order $(\log\log n)^2/\log\log\log n$. A proof with a threshold depending on the actual gap would not justify this substitution.
+
+Our principal matrix estimate uses the induced supremum norm on complex columns, equal to the maximum absolute row sum. For a multiset $\mathcal L$ of positive integers, a common multiple means a multiple of every entry.
+\begin{theorem}\label{thm:matrix}
+For every $k\times k$ row-stochastic matrix $P$, $k\ge1$, there is a finite multiset $\mathcal L$ of positive integers with $\sum_{\ell\in\mathcal L}\ell\le k$ such that for every positive common multiple $d$ and every integer $t\ge0$,
+\begin{equation}\label{eq:power}
+ \norm{P^t(P^d-I)}\le \frac{16386\, k^7d}{t+1}.
+\end{equation}
+\end{theorem}
+The list is chosen before the time, the shift and the test vector. A cycle of a permutation matrix forces its length to divide any shift for which the left side tends to zero. For general chains, even knowing the exact periods of the recurrent classes need not give a uniform estimate. For example, let
+\[
+ P_\varepsilon=\begin{pmatrix}\varepsilon&1-\varepsilon\\1-\varepsilon&\varepsilon\end{pmatrix}.
+\]
+For $0<\varepsilon<1/2$ this chain has period one, but $\norm{P_\varepsilon^{t+1}-P_\varepsilon^t}=2(1-\varepsilon)|1-2\varepsilon|^t$ approaches two along $\varepsilon=t^{-2}$. Theorem~\ref{thm:matrix} allows the list to record a near return after two steps.
+
+\subsection{Relation to previous work}
+\paragraph{Probability gaps.}
+Gill~\cite[Proposition 4.8]{Gill} states the two-state result for two binary runs and introduces the maximum gap at a fixed state budget in Section~6.2. We give a quantitative construction and a matching order bound for every fixed budget. Kjos-Hanssen~\cite[Theorem 1.2 and Remark 5.4]{KH} proves that every nonempty word has zero-gap complexity at most three. The margin guaranteed by that construction decreases exponentially with length. The bound on the number of states at gap zero therefore leaves room for substantial variation at positive gaps.
+
+\paragraph{Unary automata and counting.}
+Mereghetti, Palano and Pighizzini~\cite[Lemma 2.6]{MPP} obtain a sum bound on the periods of the ergodic classes and eventual periodicity for unary languages accepted with an isolated cutpoint. An eventual conclusion for a fixed machine supplies no uniform starting time at the target length. Gainutdinova and Yakary{\i}lmaz~\cite[Theorems 7 and 8 in the preprint]{GY} give state bounds for unary promise problems and use a random choice of prime cycles. Here the test needs to distinguish the boundary only within a radius determined by $n\sqrt\delta$.
+
+Grossman, Gupta and Sellke~\cite[Section 3, in particular Lemma 3.4]{GGS} study pseudo-deterministic approximate counting. In their notation, after conditioning on a return state and a sequence of steps, the distributions on a window of $n^5+1$ times starting beyond $n^{33}$ dominate a fixed fraction of an interval-periodic sequence, where $n$ counts states. Their periods can depend on the conditioning. Our application requires one list with a bound on its total length and a norm estimate for all initial states and all times.
+
+\paragraph{Operator estimates.}
+Szehr, Reeb and Wolf~\cite[Theorem IV.3]{SRW} bound convergence to asymptotic evolution using spectral data. Our estimate compares two finite times without a lower bound on the spectral gap. Vadhan and Zhang~\cite[Theorems 1.5--1.6]{VZ} study nearly periodic components through a rotated Laplacian for a prescribed period. Here the periods are selected simultaneously by controlling approximate eigenvectors in the supremum norm.
+
+The decay rate in~\eqref{eq:power} has an abstract counterpart. In the characterization of $\mathrm{Ritt}_E$ operators by Bouabdillah and Le Merdy~\cite[Theorem 2.10]{BL}, taking $E$ to be all $d$th roots of unity turns the polynomial factor $\prod_{\xi\in E}(\xi I-P)$ into $\pm(P^d-I)$. Their result relates a resolvent condition for a given $E$ to power boundedness and an $O(1/t)$ estimate. The issue here is to choose periods under the sum constraint and obtain constants polynomial in $k$ and linear in $d$, uniformly in the matrix entries. Section~\ref{sec:transfer} also identifies the coefficient estimate that can be supplied by the classical Dolzhenko--Spijker inequality.
+
+\paragraph{Proof outline.}
+We first prove the upper bound directly. For the lower bound we select short cycles, amplify their phase estimates, and use a finite Fourier argument to prove Theorem~\ref{thm:matrix}. Two rival words then give a quadratic bound on the gap. The final inversion takes place in the variable $u=n\sqrt\delta$.
+
+\section{The upper bound}\label{sec:upper}
+Write $w_n=a^nb^n$. A two-state machine supplies a loss quadratic in the distance of a competing boundary from $n$. A modular machine handles the remaining competitors.
+
+\begin{lemma}\label{lem:two}
+For every $n\ge1$ there is a two-state machine $M$ with
+\[
+ \operatorname{gap}_M(w_n)=\frac{r^{3n}}{8n^2}\ge\frac1{64n^2},
+ \qquad r=1-\frac1{2n}.
+\]
+For $i,j\ge0$ with $i+j=2n$ it satisfies
+\begin{equation}\label{eq:quadratic}
+ \rho_M(w_n)-\rho_M(a^ib^j)\ge\frac{(i-n)^2}{2048n^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $q=r^n\ge1/2$ by Bernoulli's inequality. Start in the accepting state. If $x$ is the probability of being in that state, update it by
+\[
+ f_a(x)=rx,\qquad f_b(x)=r^2x+(1-r^2)q/2,\qquad f_c(x)=0\quad(c\notin\{a,b\}).
+\]
+Each affine function maps $[0,1]$ into itself. Its values at $1$ and $0$ specify the probabilities of entering the accepting state from the two states.
+
+Since all maps are nondecreasing, the largest score at each length is obtained by applying the largest update to the previous maximum. We have
+\[
+ f_a(x)-f_b(x)=r(1-r)(x-z),\qquad z=(r^{n-1}+r^n)/2.
+\]
+The first $n$ optimal letters are $a$ since $r^{n-1}>z$. From $q<z$ the $b$ update keeps the maximum in $[q/2,q]$. Thus $w_n$ is optimal.
+
+Take the last position where a rival differs from $w_n$, with $h$ preceding letters. Its prefix score is at most the optimal prefix score. If $h<n$, then $r^h-z\ge r^h(1-r)/2$, so the wrong update loses at least $r^{h+1}(1-r)^2/2$. The common suffix multiplies the loss by $r^{n-h-1+2n}$. If $h\ge n$, the distance below $z$ is at least $z-q=r^{n-1}(1-r)/2$, giving loss at least $r^n(1-r)^2/2$ before at most $n-1$ further $b$ updates. A reset to zero can only increase these losses. Both cases give at least $r^{3n}(1-r)^2/2$, with equality for $a^{n-1}b^{n+1}$.
+
+On sorted words the score is $s(i)=q/2+r^{2j}(r^i-q/2)$. Using $i+j=2n$ gives the identity
+\begin{equation}\label{eq:identity}
+ 2q(s(n)-s(i))=r^{2j}(r^i-q)^2.
+\end{equation}
+Now $r^{2j}\ge q^4\ge1/16$ and each consecutive difference between $r^i$ and $q$ has magnitude at least $(1-r)q^2\ge1/(8n)$. Combining these bounds with $2q\le2$ proves~\eqref{eq:quadratic}.
+\end{proof}
+
+In particular $\AP(w_n)=2$ for $0\le\delta<1/(64n^2)$, since a one-state machine has constant score. The strict inequality matters. Our construction also avoids a problem with the parameters printed in the proof of~\cite[Proposition 4.8]{Gill}. There the update $f_1(x)=c$ is constant, so $0^n1^n$ and $1^{2n}$ tie for $n\ge1$. Lemma~\ref{lem:two} gives a positive margin with a strictly increasing second update.
+
+\begin{lemma}\label{lem:mod}
+Fix $0<\gamma<1$. For all sufficiently large integers $B$, uniformly in $n\ge1$, there is a machine with $O_\gamma(\log^2 B/\log\log B)$ states which scores $w_n$ at one, rejects outside $a^*b^+$ and scores $a^ib^j$ below $1-\gamma$ whenever $j\ge1$ and $1\le|i-n|\le B$.
+\end{lemma}
+\begin{proof}
+Let $L=\lceil\log B\rceil$ and choose a positive integer $M$ so that
+$(1-\gamma)(M\log 2/2-4)\ge2$. Use all $h=\pi(ML)-\pi(L)$ primes in $(L,ML]$. The classical Chebyshev estimates $y\log 2\le\pi(y)\log y\le4y$ for large integers $y$, together with $\log(ML)\le2\log L$ for $L\ge M$, imply
+\[
+ (M\log 2/2-4)L\le h\log L\le 4ML.
+\]
+Choose a prime $p$ uniformly at initialization. Count $a$'s modulo $p$ and enter an accepting state at the first $b$ exactly at residue $n\bmod p$. Only further $b$'s preserve acceptance. Any violation goes to a rejecting sink. Each branch uses at most $ML+2$ states.
+
+For $1\le|i-n|\le B$, fewer than $s=\lfloor\log B/\log L\rfloor+1$ primes from the interval divide $i-n$, since the product of any $s$ exceeds $B$. We have $s\log L\le \log B+\log L\le2L\le(1-\gamma)h\log L$. Consequently the acceptance probability is strictly below $1-\gamma$. The cost bound follows from $h(ML+2)=O_\gamma(L^2/\log L)$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+Let $\alpha=(1-\delta_0)/2$ and fix $\delta_0/(1-\alpha)<\gamma<1$. Put $u=n\sqrt\delta$ and take $B=\lceil K(\ee+u)\rceil$, where $K$ depends only on $\delta_0$ and is large enough that Lemma~\ref{lem:mod} applies, $\alpha B^2>2048u^2$ and $B\ge\ee^\ee+u$. Choose the machine of Lemma~\ref{lem:two} with probability $\alpha$ and the modular machine otherwise, using disjoint state sets.
+
+Each component is maximal at the target. A rival outside $a^*b^+$ or with $1\le|i-n|\le B$ loses more than $(1-\alpha)\gamma>\delta_0$ from the second component. Every remaining rival has $|i-n|>B$ and loses more than $\delta$ from the first component by~\eqref{eq:quadratic}. Finally
+\[
+ \log B\le(1+\log(K+1))\log(\ee+u),\qquad
+ \log\log B\ge\log\log(\ee^\ee+u).
+\]
+The two extra states increase the modular cost by at most a factor of three. This proves the claimed bound even when $u=0$.
+\end{proof}
+
+\section{Selecting periods for all approximate eigenvectors}\label{sec:periods}
+Fix $P$ as in Theorem~\ref{thm:matrix}. It is a contraction on complex columns in the supremum norm. Write $\T=\{z\in\C:|z|=1\}$ and $\varepsilon_0=1/(4096k^6)$. A pair $(z,x)$ is \emph{admissible} if
+\[
+ z\in\T,\qquad \norm{x}=1,\qquad \norm{zx-Px}\le\varepsilon_0.
+\]
+Call a coordinate $i$ high for $x$ if $|x_i|\ge1/2$. We first find a cycle of high coordinates for one pair. The essential point is that every admissible pair incurs small total error on this cycle.
+
+\begin{lemma}\label{lem:cycle}
+For any admissible $(\lambda,v)$ there is a simple cycle $i_0,\ldots,i_{\ell-1},i_\ell=i_0$ of high coordinates for $v$ such that for every admissible $(z,x)$,
+\[
+ \sum_{h=0}^{\ell-1}|zx_{i_h}-x_{i_{h+1}}|\le\frac1{8k}.
+\]
+The edges here are ordered pairs of indices, with no condition on their transition probabilities.
+\end{lemma}
+\begin{proof}
+For each ordered pair $e=(i,j)$ choose an admissible witness $(z_e,x^e)$ whose squared loss $|z_ex^e_i-x^e_j|^2$ is within $\varepsilon_0$ of the supremum over admissible pairs. Such pairs exist since $(1,\mathbf1)$ is admissible and every loss is at most four. For any admissible $(z,x)$, write $|x|^2$ for the column of squared moduli. Expanding a square gives
+\begin{align}
+ \sum_jP_{ij}|zx_i-x_j|^2
+ &=(P|x|^2)_i-|x_i|^2+
+ 2\operatorname{Re}\bigl((zx_i-(Px)_i)\overline{zx_i}\bigr)\notag\\
+ &\le (P|x|^2)_i-|x_i|^2+2\varepsilon_0.\label{eq:energy}
+\end{align}
+Define
+\[
+ U_i=\sum_e|x_i^e|^2+2k^2|v_i|^2,\qquad
+ L_{ij}=\sum_e|z_ex_i^e-x_j^e|^2 .
+\]
+Sum~\eqref{eq:energy} over the $k^2$ witnesses and add $2k^2$ times the same inequality for $(\lambda,v)$, dropping its nonnegative left side. Then
+\[
+ \sum_jP_{ij}(L_{ij}-U_j)\le -U_i+6k^2\varepsilon_0.
+\]
+Choose $f(i)$ minimizing $L_{ij}-U_j$. For $j=f(i)$, the witness at edge $(i,j)$ gives, simultaneously for every admissible $(z,x)$,
+\begin{equation}\label{eq:cost}
+ |zx_i-x_j|^2\le L_{ij}+\varepsilon_0\le U_j-U_i+\eta_0,
+ \qquad \eta_0=7k^2\varepsilon_0.
+\end{equation}
+Start an orbit of $f$ at a maximizer of $U$. At a coordinate where $|v_i|=1$ we have $U_i\ge2k^2$. Hence throughout the first $k$ steps, $U_i\ge2k^2-k\eta_0$. Since $U_i\le k^2+2k^2|v_i|^2$ and $k\eta_0\le k^2/2$, all visited coordinates are high for $v$.
+
+The first repeated vertex closes a simple cycle. Summing~\eqref{eq:cost} around it cancels the potential. The sum of squared losses is at most $\ell\eta_0$. By Cauchy--Schwarz the sum of absolute losses is at most $\ell\sqrt{\eta_0}\le\sqrt7/(64k)<1/(8k)$.
+\end{proof}
+
+\begin{lemma}\label{lem:pack}
+There is a list of positive lengths of sum at most $k$ such that each admissible $(z,x)$ has some listed $\ell$ with $|1-z^\ell|\le1/(4k)$.
+\end{lemma}
+\begin{proof}
+Initially all vertices remain. While there exists an admissible pair with all its high coordinates among the remaining vertices, choose one such pair, use Lemma~\ref{lem:cycle} and remove its cycle, recording its length. Each step removes at least one remaining vertex. Thus the sum bound holds, and at termination every admissible pair has a high coordinate on a recorded cycle. Start that cycle at this coordinate $i$. Telescoping along it, using $|z|=1$, gives $|1-z^\ell||x_i|\le1/(8k)$. Divide by $|x_i|\ge1/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:amplify}
+Let $\lambda\in\T$, $\norm v=1$ and $\varepsilon=\norm{\lambda v-Pv}$. If $\ell\ge1$ and $\beta=|1-\lambda^\ell|\le1/(4k)$, then
+\[
+ |1-\lambda^d|\le128 k^2 d\varepsilon\qquad(\ell\mid d,\ d\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Fix $i$ with $|v_i|=1$. Contraction and telescoping give $\norm{\lambda^s v-P^s v}\le s\varepsilon$ for every integer $s\ge0$. For $y=\lambda^s v_i$,
+\[
+ \sum_j(P^s)_{ij}|y-v_j|^2
+ \le 2-2\operatorname{Re}\bigl(\bar y(P^s v)_i\bigr)\le2s\varepsilon .
+\]
+Some entry of $v$ is therefore within $\sqrt{2s\varepsilon}$ of $y$.
+
+The claim is immediate if $\beta=0$. Otherwise set $z=\lambda^\ell$ and $h=\lceil1/(4k\beta)\rceil$, so $1/(4k)\le h\beta\le1/(2k)$. If $m\beta\le1/2$, then
+\[
+ |z^m-1-m(z-1)|\le\beta\sum_{r=0}^{m-1}|z^r-1|
+ \le\beta^2 m(m-1)/2\le m\beta/2.
+\]
+Thus $|z^m-1|\ge m\beta/2$. The $k+1$ points $z^{hj}v_i$, $0\le j\le k$, have pairwise distances at least $h\beta/2$, by taking $m=h|j-j'|$.
+
+Each point lies within $\sqrt{2kh\ell\varepsilon}$ of some entry of $v$. Two points must use the same entry. Consequently
+\[
+ h\beta/2\le 2\sqrt{2kh\ell\varepsilon},\qquad
+ h\beta^2\le32k\ell\varepsilon,\qquad \beta\le128 k^2\ell\varepsilon.
+\]
+Telescoping $d/\ell$ copies proves the result.
+\end{proof}
+
+\begin{corollary}\label{cor:res}
+For the list from Lemma~\ref{lem:pack}, every positive common multiple $d$, every $\lambda\in\T$ and every complex column $v$ satisfy
+\begin{equation}\label{eq:res}
+ \norm{(P^d-I)v}\le8193 k^6 d\,\norm{(\lambda I-P)v}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Normalize to $\norm v=1$, the zero case being immediate, and put $\varepsilon=\norm{(\lambda I-P)v}$. For $\varepsilon\le\varepsilon_0$, Lemmas~\ref{lem:pack} and~\ref{lem:amplify} give $|1-\lambda^d|\le128k^2d\varepsilon$. Otherwise use $|1-\lambda^d|\le2\le8192 k^6\varepsilon$. In either case add $\norm{P^dv-\lambda^dv}\le d\varepsilon$ and rescale.
+\end{proof}
+
+\section{From a residual estimate to powers}\label{sec:transfer}
+We give the finite Fourier proof used in the formalization. It avoids dividing by a potentially singular matrix.
+
+\begin{lemma}\label{lem:fourier}
+Let $f(z)=\sum_{s=0}^{2t}a_s z^s$ satisfy $|f(z)|\le M$ for $z\in\T$. Suppose $H=(a_{t+i-j})_{0\le i,j\le t}=UV$, where $U$ has $k$ columns and $V$ has $k$ rows. Then $(t+1)|a_t|\le kM$.
+\end{lemma}
+\begin{proof}
+For $b\in\C^{t+1}$ put $B(z)=\sum_{j=0}^t b_jz^j$ and let $\mathbb E$ denote uniform averaging over the $(3t+1)$st roots of unity. Orthogonality gives
+\[
+ b^*Hb=\mathbb E\,z^{-t} f(z)|B(z)|^2,\qquad
+ \mathbb E\,|B(z)|^2=\|b\|_2^2 .
+\]
+Indeed the first expression on the right uses exponents $s+j-t-i$ in $[-2t,2t]$, and only zero survives. Hence $|b^*Hb|\le M\|b\|_2^2$.
+
+If $VUx=\xi x$ with $x\ne0$ and $\xi\ne0$, then $Ux\ne0$ and $H(Ux)=\xi Ux$. Taking $b=Ux$ gives $|\xi|\le M$. The trace of $VU$ is the sum of its $k$ complex eigenvalues with algebraic multiplicities. Thus
+\[
+ (t+1)|a_t|=|\tr H|=|\tr(VU)|\le kM.
+\]
+No diagonalizability is needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:matrix}]
+Use the list of Corollary~\ref{cor:res}. Fix $d,t$, a coordinate row $e_i^\top$ and a column $v$ with $\norm v\le1$. Set $R=P^d-I$ and
+\[
+ Q(z)=\sum_{s=0}^{2t} z^s P^s v,\qquad
+ a_s=e_i^\top RP^s v,\qquad f(z)=e_i^\top RQ(z).
+\]
+On $\T$ we have
+\[
+ (P-z^{-1}I)Q(z)=z^{2t}P^{2t+1}v-z^{-1}v.
+\]
+The right side has norm at most two. Apply~\eqref{eq:res} with $\lambda=z^{-1}$ to obtain $|f(z)|\le16386 k^6d$. The matrix of Lemma~\ref{lem:fourier} factors using rows $e_i^\top RP^h$ and columns $P^{t-j}v$, for $0\le h,j\le t$. We get $(t+1)|e_i^\top RP^t v|\le16386 k^7d$. Since $R$ commutes with $P^t$, taking the supremum over $i,v$ proves~\eqref{eq:power}.
+\end{proof}
+
+\begin{remark}[A shorter analytic argument]\label{rem:spijker}
+The Dolzhenko--Spijker inequality~\cite[Section 1.2.2, (1.3)]{BZ} gives the smaller constant $8193$ in~\eqref{eq:power}. With the same notation consider
+\[
+ g(z)=z e_i^\top R(I-zP)^{-1}v.
+\]
+The adjugate formula bounds both degrees by $k$. This function is analytic in the open unit disc. At every nonsingular $z\in\T$, apply~\eqref{eq:res} to $(I-zP)^{-1}v$ with $\lambda=z^{-1}$. This gives $|g(z)|\le8193 k^6d$. Any apparent pole on $\T$ is removable, as a genuine pole would violate this bound along an adjacent arc. With normalized circular measure, the cited inequality yields $\|g'\|_{L^1(\T)}\le k\|g\|_{L^\infty(\T)}$. The coefficient of $z^t$ in $g'$ is $(t+1)a_t$ by the Neumann expansion. Its modulus is at most this $L^1$ norm. This argument still requires the uniform residual estimate, including the selection of the period list.
+\end{remark}
+
+\section{The lower bound}
+\begin{lemma}\label{lem:boundary}
+If a $k$-state automaton has gap greater than $\delta\in[0,1)$ at $w_n$, then there is a list of positive integers of sum at most $2k$ with least common multiple $d$ such that
+\begin{equation}\label{eq:necessary}
+ n\sqrt\delta\le10^5 k^7d.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply Theorem~\ref{thm:matrix} separately to $A=P_a$ and $D=P_b$. Let $d$ be the least common multiple of the combined list. If $d>n/2$, the claim follows from $\sqrt\delta<1$. Otherwise put $s=n-d$, $X=A^d-I$, $Y=D^d-I$, and write $\rho_j=\rho_M(a^{n+j}b^{n-j})$ for $|j|\le n$. The distinct equal-length rivals with shifts $\pm d$ give
+\begin{equation}\label{eq:second}
+ -2\delta>\rho_d+\rho_{-d}-2\rho_0=\mu A^s(X^2-2XY+Y^2)D^s\eta .
+\end{equation}
+The bracket expands to $A^{2d}-2A^dD^d+D^{2d}$. In particular, the mixed product has a fixed order even when $A$ and $D$ do not commute.
+
+Set $t=\lfloor s/2\rfloor$ and $E=16386k^7 d/(t+1)$. Then $\norm{A^tX},\norm{YD^t}\le E$. Use the factorizations
+\begin{align*}
+ A^sX^2&= A^{s-2t}(A^tX)^2, &Y^2D^s&=(YD^t)^2D^{s-2t},\\
+ A^sXYD^s&=A^{s-t}(A^tX)(YD^t)D^{s-t}.
+\end{align*}
+The remaining powers are contractions, $\mu$ is a probability row and $\norm\eta\le1$. Thus the absolute value in~\eqref{eq:second} is at most $4E^2$, yielding $2\delta<4E^2$. Since $t+1\ge n/4$ and $4\sqrt2\cdot16386<10^5$, this proves~\eqref{eq:necessary}.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}]
+Let $k=\AP(w_n)$ and choose $d$ as in Lemma~\ref{lem:boundary}. For every $y>0$, the period lengths at most $y$ divide $\lcm(1,\ldots,\lfloor y\rfloor)$, with empty least common multiple one. There are at most $2k/y$ larger entries, each at most $2k$. The elementary Chebyshev bound $\psi(y)=\log\lcm(1,\ldots,\lfloor y\rfloor)\le7y$ gives
+\begin{equation}\label{eq:lcm}
+ y\log d\le7y^2+2k\log(2k).
+\end{equation}
+Put $u=n\sqrt\delta$. For $u$ sufficiently large, let $x=\log u$. If $k\le x^2$, then by~\eqref{eq:necessary}
+\[
+ \log d\ge x-\log(10^5)-14\log x\ge x/4,\qquad \log(2k)\le3\log x.
+\]
+Substituting $y=x/56$ in~\eqref{eq:lcm} gives $6k\log x\ge yx/4-7y^2=x^2/448$. Thus $x^2\le2688k\log x$, also immediate for $k>x^2$. Since $\log(\ee+u)\le2x$ and $\log\log(\ee^\ee+u)\ge\log x$, we have $F(u)\le10752k$ for large $u$. All thresholds used here are absolute. On the remaining compact interval $F$ is bounded and $k\ge1$ suffices.
+\end{proof}
+
+\section{The best gap for a fixed number of states}\label{sec:dual}
+Gill~\cite[Section 6.2]{Gill} asks about the function
+\[
+ \gamma^k(w)=\max_{M:\,k\text{ states}}\operatorname{gap}_M(w).
+\]
+The maximum exists by compactness of the parameter space and continuity of the minimum over finitely many rivals. Adding unreachable states preserves the score. Thus $\AP(w)\le k$ exactly when $\gamma^k(w)>\delta$.
+
+\begin{corollary}\label{cor:dual}
+Let $g(m)$ be the largest least common multiple of positive integers with sum at most $m$. For all $k\ge2$ and $n\ge1$,
+\[
+ \frac{1}{64n^2}\le\gamma^k(w_n)\le
+ \min\left\{1,\frac{10^{10}k^{14}g(2k)^2}{n^2}\right\}.
+\]
+In particular $\gamma^k(w_n)=\Theta_k(n^{-2})$ for each fixed $k\ge2$.
+\end{corollary}
+\begin{proof}
+The lower bound follows from Lemma~\ref{lem:two} by padding. For every $0\le\delta<\gamma^k(w_n)$, Lemma~\ref{lem:boundary} gives $n\sqrt\delta\le10^5 k^7g(2k)$. Let $\delta$ increase to $\gamma^k(w_n)$ and use the trivial upper bound one.
+\end{proof}
+The state classification and the fixed-budget statement address different aspects of the same transition. The latter identifies the decay rate for each fixed machine size. The former controls the cost as that size grows. Determining the optimal dependence on $k$ in Theorem~\ref{thm:matrix} and the cost when the required gap approaches one remain natural questions.
+
+\section{Formal verification}\label{sec:lean}
+The Lean~4 development is available at
+\href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{lean-small-problems}, revision \texttt{77083da}}.
+It uses Lean \texttt{v4.37.0-rc1} and the Mathlib revision fixed by the manifest. The following declarations identify the main checks. The prefix is \texttt{Gill.} except in the last row.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Declaration\\
+\midrule
+Two-state margin and identity & \texttt{SmallGap.margin}, \texttt{SmallGap.loss\_identity}\\
+Phase and residual estimates & \texttt{Phase.periods}, \texttt{Power.residual}\\
+Fourier estimate and Theorem~\ref{thm:matrix} & \texttt{Fourier.central}, \texttt{Power.common\_period}\\
+Lemma~\ref{lem:boundary} & \texttt{Power.boundary}\\
+Uniform lower and upper bounds & \texttt{Variable.lower}, \texttt{Variable.upper}\\
+Theorem~\ref{thm:main} and boundedness & \repo{LeanSmallProblems/GillVariable.lean}{Variable.two\_runs\_uniform}, \texttt{Variable.bounded\_iff}\\
+Gill's two minima & \repo{scripts/gill/SourceAudit.lean}{GillReview.gill\_variable}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The core definition compares each rival individually. For finite alphabets the audit proves that the minimum over competitors is attained, using $b^{2n}$ to witness nonemptiness. It then takes the least feasible state count. The lower bound is formalized with an absolute constant separately from the paired bounds. The prime estimates used above follow from the Mathlib declarations \texttt{Chebyshev.pi\_ge\_of\_four\_le}, \texttt{Chebyshev.eventually\_primeCounting\_le}, \texttt{Chebyshev.psi\_le\_const\_mul\_self} and \texttt{Chebyshev.psi\_eq\_log\_lcmUpto}.
+
+In the repository root with dependencies installed, the following commands build the relevant modules and print the declaration types and axiom dependencies.
+\begin{verbatim}
+lake build LeanSmallProblems.GillVariable
+for f in Check SourceAudit Alphabet SmallGap Phase Power Variable
+do
+  lake env lean "scripts/gill/$f.lean"
+done
+\end{verbatim}
+A fresh build of the twenty project modules, reusing the dependency cache, and the seven scripts reported only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for all 61 inspected declarations. These include earlier fixed-gap and alphabet results. The analytic improvement in Remark~\ref{rem:spijker} and the maximum-gap formulation of Corollary~\ref{cor:dual} are paper arguments, outside this verification report.
+
+\paragraph{AI assistance.}
+OpenAI Codex was used in developing proofs, writing the Lean formalization, searching the literature and drafting the manuscript. An additional AI review of the earlier fixed-gap argument suggested the affine two-state construction used in Lemma~\ref{lem:two}. The formal checks apply to the specified Lean declarations.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{BZ}
+A.~Baranov and R.~Zarouf.
+A model space approach to some classical inequalities for rational functions.
+\arx{1310.1182v1}, 2013.
+
+\bibitem{BL}
+O.~Bouabdillah and C.~Le Merdy.
+Polygonal functional calculus for operators with finite peripheral spectrum.
+\emph{Israel Journal of Mathematics} 263 (2024), 517--551.
+\DOI{10.1007/s11856-024-2632-y}. Numbering follows \arx{2203.05373v2}.
+
+\bibitem{GY}
+A.~Gainutdinova and A.~Yakary{\i}lmaz.
+Unary probabilistic and quantum automata on promise problems.
+\emph{Quantum Information Processing} 17 (2018), article 28.
+\DOI{10.1007/s11128-017-1799-0}. Numbering follows \arx{1502.01462v2}.
+
+\bibitem{Gill}
+K.~Gill.
+Probabilistic automatic complexity of finite strings.
+\arx{2402.13376v4}, 2024.
+
+\bibitem{GGS}
+O.~Grossman, M.~Gupta and M.~Sellke.
+Tight space lower bound for pseudo-deterministic approximate counting.
+In \emph{64th IEEE Symposium on Foundations of Computer Science}, 2023, 1496--1504.
+\DOI{10.1109/FOCS57990.2023.00091}. Numbering follows \arx{2304.01438v3}.
+
+\bibitem{KH}
+B.~Kjos-Hanssen.
+Every string has probabilistic automatic complexity at most three.
+\arx{2607.26275v1}, 2026.
+
+\bibitem{MPP}
+C.~Mereghetti, B.~Palano and G.~Pighizzini.
+Note on the succinctness of deterministic, nondeterministic, probabilistic and quantum finite automata.
+\emph{RAIRO -- Theoretical Informatics and Applications} 35 (2001), 477--490.
+\DOI{10.1051/ita:2001106}.
+
+\bibitem{SRW}
+O.~Szehr, D.~Reeb and M.~M.~Wolf.
+Spectral convergence bounds for classical and quantum Markov processes.
+\arx{1301.4827v2}, 2014.
+
+\bibitem{VZ}
+S.~Vadhan and J.~Zhang.
+Finding nearly-periodic components in digraphs and Markov chains from the spectrum of rotated Laplacian matrices.
+\arx{2607.11333v1}, 2026.
+\end{thebibliography}
+\end{document}

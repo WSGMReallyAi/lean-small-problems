@@ -1,6 +1,6 @@
 # 固定间隔下 aⁿbⁿ 的渐近阶
 
-最新结果见[变化间隔第三版](gill-shrinking-v3.pdf)与[形式化复现](#第三版与-lean-复现)。前两版的验证状态按当时进度保留。
+最新结果见[英文投稿稿](gill-variable-paper.pdf)、[LaTeX](gill-variable-paper.tex)、[文献逐项核查](gill-prior-art.md)与[形式化复现](#第三版与-lean-复现)。早期版本保留当时的验证状态。第三版第 1 页关于一般零间隔问题仍开放的说明有误，Kjos-Hanssen 定理 1.2 已给出三状态上界，新稿已更正。
 
 [英文研究说明](gill-two-runs.pdf) · [LaTeX 源文件](gill-two-runs.tex) · [代码提交](https://github.com/WSGMReallyAi/lean-small-problems/tree/7afdecec3ad76c45228edaabe7fe22565d0d4f98)
 
@@ -63,7 +63,7 @@
 | [Gill v4](https://arxiv.org/pdf/2402.13376v4) 问题 1.4，[主页稿](https://nowheredense.github.io/PFAcomplexity.pdf) 定理 4.1、推论 4.20 的证明 | 主页稿已用 0ⁿ1ⁿ 比较 A_N 与 A_P，后者只需两状态 | 题目和见证串均有出处。两状态结论只要求严格胜出，优势可以随 n 趋零。问题 1.4 也问给定间隔的版本 |
 | [Kjos-Hanssen](https://arxiv.org/pdf/2607.26275v1) 定理 1.2、评注 5.4 | 每个串的 A_P 至多 3，所给构造的间隔按长度指数衰减 | 没有限制其他机器在固定正间隔下的最少状态数 |
 | [Milani、Pighizzini](https://doi.org/10.25596/jalc-2001-481)（据摘要），[Mereghetti、Palano、Pighizzini](https://www.numdam.org/item/ITA_2001__35_5_477_0.pdf) 引理 2.6、定理 2.7–2.8 | 一元孤立切点语言的最终周期和遍历状态数受最小公倍数、素数幂之和控制。前文还区分了确定化的初始路径和周期部分 | 最接近下界的结构。最终周期不能保证在指定长度 n 前已逼近该周期。初始路径不能仅由状态数控制的说法也不能解读为固定隔离度下无界 |
-| [Gainutdinova、Yakaryılmaz](https://arxiv.org/pdf/1502.01462v2) 定理 4.2–4.3 | 一元承诺问题用等概率选择素数模环，给出定误差状态界 | 上界核心操作相同。这里通过差值至多 n 和模数乘积超过 n 保证所有错误分段的拒绝概率，再检查串形。其下界用可任意延长的承诺输入 |
+| [Gainutdinova、Yakaryılmaz](https://arxiv.org/pdf/1502.01462v2) 定理 7、8 | 一元承诺问题用等概率选择素数模环，给出定误差状态界 | 上界核心操作相同。这里通过差值至多 n 和模数乘积超过 n 保证所有错误分段的拒绝概率，再检查串形。其下界用可任意延长的承诺输入 |
 | [Xu、Regan](https://arxiv.org/abs/2612.21244) | 构造两个等长词，任何分开它们的确定型自动机都要超多对数状态 | 这里固定一个目标与全部同长词比较，允许随机转移。两种下界没有直接蕴含关系 |
 
 一个用于核验量词的例子是两状态链，初态在第一状态，每步以 1/n 的概率转入吸收态。在第 n 步尚未吸收的概率趋于 1/e，尽管极限周期为 1。它说明只引用收敛到周期极限会留下缺口。此时相邻两步的差却很小，正是有限时间估计要利用的现象。
