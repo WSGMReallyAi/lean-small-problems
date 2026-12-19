@@ -103,7 +103,7 @@ structure Witness (σ : Profile k n) (L : ℝ) (w c : Fin n) where
   pay : ∀ i d, d ∉ listed σ.report i → M - x d ≤ inversion (σ.report i) x
   loss : share σ (fun i => x w - suffix (σ.report i) x w + L * inversion (σ.report i) x) < x w
 
-lemma witness (hl : 1.2 ≤ L) (e : Edge σ L w c) : Nonempty (Witness σ L w c) := by
+lemma witness_nonneg (hl : 0 ≤ L) (e : Edge σ L w c) : Nonempty (Witness σ L w c) := by
   obtain ⟨_,x,hx,hc,hf⟩ := e
   let g (i : σ.voters) := if w ∈ listed σ.report i then suffix (σ.report i) x w else 0
   obtain ⟨j,_,hj⟩ := exists_max_image univ g univ_nonempty
@@ -147,6 +147,9 @@ lemma witness (hl : 1.2 ≤ L) (e : Edge σ L w c) : Nonempty (Witness σ L w c)
     have hp : 0 < (Fintype.card σ.voters : ℝ) := by positivity
     field_simp at h
     linarith
+
+lemma witness (hl : 1.2 ≤ L) (e : Edge σ L w c) : Nonempty (Witness σ L w c) :=
+  witness_nonneg (by linarith) e
 
 lemma ne (hl : 1.2 ≤ L) (e : Edge σ L w c) : w ≠ c := by
   obtain ⟨v⟩ := witness hl e
