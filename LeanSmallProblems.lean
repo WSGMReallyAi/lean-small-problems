@@ -206,3 +206,5 @@ public import LeanSmallProblems.TopKTen
 public import LeanSmallProblems.TopKPolarLimit
 public import LeanSmallProblems.TopKTwoOmissions
 public import LeanSmallProblems.TopKBiasTwo
+public import LeanSmallProblems.TopKCycles
+public import LeanSmallProblems.TopKThreeVoters
