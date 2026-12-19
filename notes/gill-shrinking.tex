@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=23pt]{geometry}
+\usepackage[most]{tcolorbox}
+\definecolor{ink}{HTML}{16334B}
+\definecolor{sea}{HTML}{006863}
+\definecolor{ice}{HTML}{EFF7F6}
+\definecolor{slate}{HTML}{445F70}
+\usepackage[hypertexnames=false,colorlinks,allcolors=sea,pdftitle={A shrinking gap for two equal runs},pdfauthor={WSGMReallyAi research notes}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}\textbf{AUTOMATA}\quad\color{slate}Probabilistic automatic complexity}
+\fancyhead[R]{\sffamily\small\color{sea}Paper proof for review\quad / \quad A+}
+\fancyfoot[L]{\sffamily\small\color{slate}Unformalized extension\quad\textbullet\quad Gill, arXiv:2402.13376v4\quad\textbullet\quad Revision 1}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace / \enspace 4}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\linespread{1.025}\raggedbottom
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}}
+\newcommand{\titlepageA}[2]{\pdfbookmark[1]{#2}{r#1}{\sffamily\bfseries\large\color{sea}#1\enspace{\color{ink}\LARGE #2}\par}\smallskip}
+\newcommand{\step}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\lead}[1]{{\color{sea}\bfseries #1}\enspace}
+\newtcolorbox{focus}{enhanced,sharp corners,boxrule=0pt,borderline west={2.2pt}{0pt}{sea},colback=ice,left=9pt,right=8pt,top=6pt,bottom=6pt,before skip=8pt,after skip=6pt}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rev}{7afdecec3ad76c45228edaabe7fe22565d0d4f98}
+\newcommand{\repo}{https://github.com/WSGMReallyAi/lean-small-problems}
+\newcommand{\linksrc}[2]{\href{\repo/blob/\rev/LeanSmallProblems/Gill#1.lean}{\texttt{#2}}}
+\newcommand{\gill}{\href{https://arxiv.org/pdf/2402.13376v4}{Kenneth Gill, \emph{Probabilistic automatic complexity of finite strings}}}
+\begin{document}
+\pdfbookmark[1]{A shrinking gap for two equal runs}{r1}
+{\sffamily\bfseries\LARGE\color{ink}A shrinking gap for two equal runs\par}
+\lead{Status.} A proposed extension for independent checking. The Lean theorem at \texttt{7afdece} covers fixed positive gaps. The matrix bound and the variable-gap theorem below are new to this draft and have not been checked in Lean. No priority claim is made.
+
+\step{Model and proposed theorem}
+For a fixed finite alphabet with $a\ne b$, let $A_{P,\delta}(w)$ have the meaning in \href{https://arxiv.org/pdf/2402.13376v4}{Gill, arXiv:2402.13376v4, Definitions 1.1--1.3 and 2.1--2.2}. A machine has a probability row $\mu$, row-stochastic matrices $P_c$ and a binary column $\eta$. Its score is $\rho(w)=\mu P_{w_1}\cdots P_{w_{|w|}}\eta$. Minimize the state count subject to $\rho(w)>\rho(v)+\delta$ for all other words $v$ of the same length. The machine can depend on $n$ and $\delta$.
+
+\begin{focus}
+\lead{Claim A+.} Fix $0<\delta_0<1$. Uniformly for integers $n\ge1$ and $0\le\delta\le\delta_0$, put $u=n\sqrt\delta$. Then
+\[
+  A_{P,\delta}(a^n b^n)\asymp_{\delta_0} F(u),
+  \qquad F(u)=\frac{\log^2(e+u)}{\log\log(e^e+u)} .
+\]
+Consequently the state count stays bounded along a sequence exactly when $n^2\delta$ stays bounded. For $n^{-2+\varepsilon}\le\delta\le\delta_0$ with fixed $0<\varepsilon<2$, the order is $(\log n)^2/\log\log n$ with constants depending on $\varepsilon,\delta_0$.
+\end{focus}
+
+\step{Upper bound by combining two tests}
+Both tests reject every word outside $a^*b^+$. Write $r$ for the initial run length on a valid word of length $2n$. First let two independent bits start alive. Each live bit survives each $a$ with probability $p=2^{-1/n}$, and death is permanent. On the first $b$, accept precisely when one bit is alive. Only further $b$'s preserve acceptance. This uses at most six states. The score $s(r)=2p^r(1-p^r)$ satisfies
+\[
+ s(n)-s(r)=2(p^r-1/2)^2\ \ge\ c(r-n)^2/n^2,\qquad c=(\log 2)^2/8,
+\]
+by the mean value theorem since $p^r\ge1/4$ throughout $0\le r\le2n$.
+
+Use this test with weight $w=(1-\delta_0)/2$ and the modular test on page 4 with weight $1-w$. Take $B=\max(1,\lceil u/\sqrt{wc}\rceil)$ and a fixed $\gamma$ with $\delta_0/(1-w)<\gamma<1$. The modular score is one on the target and falls by more than $\gamma$ whenever $1\le |r-n|\le B$. For larger deviations, the weighted first test alone loses more than $\delta$. Neither test ever scores above its target value. Malformed words score zero and the target scores at least $1-w>\delta_0$. Thus the gap is strict in every case. The state cost is $O_{\delta_0}(F(u))$.
+
+
+\step{What changes as the gap shrinks?}
+For $\delta=n^{-2}$ the relevant radius $B$ stays bounded. The residue check then costs only a constant number of states. For $\delta=(\log n)^2/n^2$, the radius grows like $\log n$, yielding order $(\log\log n)^2/\log\log\log n$. The lower bound must distinguish these two cases. It will use two opposite displacements, whose sum cancels the first-order terms.
+\newpage
+\titlepageA{02}{A common period for a stochastic matrix}
+\lead{Lemma.} For a $k$-state row-stochastic matrix $P$ there is a list of positive integers with sum at most $k$ such that for every positive common multiple $d$ and every $t\ge0$,
+\begin{equation}
+ \|P^t(P^d-I)\|_\infty\le C k^{13}d/(t+1). \tag{1}
+\end{equation}
+Here $k\ge1$, the matrix norm is maximum absolute row sum, and $C$ is absolute. The list is fixed by $P$ alone. The proof occupies pages 2--3.
+
+\lead{Choose a graph before choosing a frequency.} Set $\tau=1/(32k^2)$ and $T=8192k^6$. Call an arrow $i\to j$ cheap when
+\[
+ c(i,j)=\|e_i^{\mathsf T}P^{T+1}-e_j^{\mathsf T}P^T\|_1\le\tau ,
+\]
+where $e_i$ is a coordinate column and superscript $T$ on $P$ denotes a power. Take any inclusion-maximal collection of vertex-disjoint simple cheap directed cycles, allowing loops. List their lengths. Every cheap cycle meets one of the chosen cycles.
+
+\lead{A bound on paths.} Start a $P$-chain $X_r$ at any fixed state. The row vectors $Y_r=e_{X_r}^{\mathsf T}P^{T-r}$ for $0\le r\le T$ form a martingale by conditioning on the next step. Orthogonality of martingale increments gives
+\[
+ \sum_{r<T}\mathbb E\|Y_{r+1}-Y_r\|_2^2
+ =\mathbb E\|Y_T\|_2^2-\|Y_0\|_2^2\le1.
+\]
+Right multiplication by $P^{r+1}$ contracts the row $\ell^1$ norm and turns $Y_r-Y_{r+1}$ into the row difference defining $c(X_r,X_{r+1})$. Thus
+\begin{equation}
+ \mathbb E\sum_{r<T} c(X_r,X_{r+1})^2\le k. \tag{2}
+\end{equation}
+
+\lead{Locate a cycle for each approximate eigenvector.} Let $|\lambda|=1$, $\|v\|_\infty=1$ over $\mathbb C$, and $\epsilon=\|(P-\lambda I)v\|_\infty$. Telescoping gives $\|P^jv-\lambda^jv\|_\infty\le j\epsilon$. Suppose first that $\epsilon\le1/(16T^2)$. Start at an $i$ with $|v_i|=1$. Then
+\[
+ \mathbb E\sum_{r=0}^T(1-|v_{X_r}|)\le\sum_{r=0}^T r\epsilon\le1/16,
+\]
+since $\mathbb E|v_{X_r}|\ge |(P^rv)_i|$. By Markov's inequality and (2), some path has both total squared cost at most $4k$ and all $|v_{X_r}|\ge1/2$ (failure probability at most $1/4+1/8$). It has at most $4k/\tau^2=4096k^5$ expensive arrows. Among the $T/k=8192k^5$ consecutive disjoint blocks of $k$ steps one is entirely cheap. It contains a simple cycle. This cycle meets a chosen cycle of length $\ell$ at a vertex $j$ with $|v_j|\ge1/2$.
+
+
+\begin{focus}
+\lead{Check the quantifiers.} The trajectory and the intersected cycle may depend on $\lambda,v$. The selected list cannot. It is fixed solely by the costs before considering $\lambda,v$. The choice $\lambda=1$, $v=\mathbf{1}$ also shows that the list is nonempty.
+\end{focus}
+\newpage
+\titlepageA{03}{From phases to a bound on powers}
+For a cheap arrow $s\to r$, the definition of $c$ and the power estimate on page 2 give
+\[
+ |\lambda v_s-v_r|\le\tau+(2T+1)\epsilon\le 2\tau .
+\]
+Follow the chosen cycle through $j$ once. Then $|1-\lambda^\ell|\le4\ell\tau\le 1/(8k)$. Write $\lambda^\ell=e^{i\phi}$ with $|\phi|\le\pi/(16k)$.
+
+\lead{Sharpen the phase estimate.} If $\phi=0$, then $\lambda^d=1$. Otherwise choose a direction on the circle at angular distance at least $\pi/k$ from every nonzero entry of $v$, by taking the midpoint of a largest empty arc. For the initial index $i$ with $|v_i|=1$, one of the directions of $e^{im\phi}v_i$, $0\le m\le\lceil 2\pi/|\phi|\rceil$, is within $|\phi|$ of that direction. Every entry of $v$ has projection there, along $e^{im\phi}v_i$, at most $\cos(\pi/(2k))$, including zero entries. The vector entry $(P^{m\ell}v)_i$ is a convex combination of them. Therefore
+\[
+ \frac1{2k^2}\le 1-\cos(\pi/(2k))\le m\ell\epsilon
+ \le 8\ell\epsilon/|\phi|.
+\]
+Since $\ell\mid d$, we get $|1-\lambda^d|\le(d/\ell)|\phi|\le16 k^2d\epsilon$. If $\epsilon>1/(16T^2)$ instead, use $|1-\lambda^d|\le2\le32T^2\epsilon$. In all cases telescoping once more and scaling $v$ gives, for every vector and every $|\lambda|=1$,
+\begin{equation}
+ \|(P^d-I)v\|_\infty\le C k^{12}d\,\|(P-\lambda I)v\|_\infty. \tag{3}
+\end{equation}
+
+\lead{Extract a coefficient.} For a row index $i$ and $\|v\|_\infty\le1$, let
+\[
+ f(z)=e_i^{\mathsf T}(P^d-I)(I-zP)^{-1}v=\sum_{s\ge0}a_sz^s .
+\]
+This rational function is analytic in the open disk. On the unit circle away from the finitely many singular points, apply (3) to $(I-zP)^{-1}v$ with $\lambda=1/z$. Thus $|f|\le C k^{12}d$ there. All possible boundary poles are removable by boundedness along the circle.
+
+Let $H=(a_{t+i'-j'})_{0\le i',j'\le t}$. It has rank at most $k$ by factoring the powers as $P^{i'}P^{t-j'}$ between the fixed row and column. It is the compression of multiplication by $z^{-t}f(z)$ to $1,z,\ldots,z^t$ in $L^2$ of the unit circle, hence has Euclidean operator norm at most $\sup |f|$. Indeed, the coefficient of $z^{i'}$ in $z^{-t}f(z)z^{j'}$ is $a_{t+i'-j'}$. Its trace satisfies
+\[
+ (t+1)|a_t|=|\mathrm{tr}\,H|\le k\|H\|_{2\to2}\le Ck^{13}d .
+\]
+At most $k$ eigenvalues are nonzero with algebraic multiplicity, each bounded in modulus by the operator norm. Taking the supremum over $i,v$ proves (1).
+\begin{focus}
+\lead{Check the phase step.} The largest empty arc among at most $k$ directions has length at least $2\pi/k$. For the projected deficit use $1-\cos x\ge 2x^2/\pi^2$ on $[0,\pi]$. At a possible pole of $f$, an unbounded approach along the unit circle would contradict (3).
+\end{focus}
+
+\newpage
+\titlepageA{04}{Two rivals and the scale of the gap}
+\lead{Lower bound.} Write $A=P_a$, $B'=P_b$ and use $d$ equal to the lcm of the two lists from (1), of combined sum at most $2k$. If $d>n/2$, already $u<2d$. Otherwise set $s=n-d$, $X=A^d-I$ and $Y=(B')^d-I$. The sum of the scores at the two boundaries $n\pm d$ minus twice the score at $n$ equals
+\begin{equation}
+ \mu A^s\big[X^2-2XY+Y^2\big](B')^s\eta . \tag{4}
+\end{equation}
+Indeed the middle expression expands to $A^{2d}-2A^d(B')^d+(B')^{2d}$. No commutation between letters is used. Both rivals have length $2n$, so (4) is strictly less than $-2\delta$.
+
+Put $t=\lfloor s/2\rfloor$, $E=Ck^{13}d/(t+1)$. By (1), $\|A^tX\|_\infty,\|Y(B')^t\|_\infty\le E$. The $X^2$ term uses $A^sX^2=A^{s-2t}(A^tX)^2$. The $Y^2$ term works on the right in the same way. The mixed term uses one factor on each side. Thus (4) has absolute value at most $4E^2$. Since $t+1\ge n/4$,
+\[
+ u=n\sqrt\delta\le C'k^{13}d\le C'k^{13}g(2k),
+\]
+where $g(m)$ is the maximum lcm for a list of sum at most $m$. Splitting the list at $y=\sqrt{m\log m}$ gives $\log g(m)\le7y+(m/y)\log m$ for $m\ge2$, using $\log\lcm(1,\ldots,\lfloor y\rfloor)\le7y$. Thus $\log u=O(\sqrt{k\log(2k)})$ for $u$ large. Splitting at $k=(\log u)^2$ gives $k=\Omega(F(u))$. Bounded $u$ only requires $k\ge1$.
+
+\lead{Modular test used on page 1.} For large $B$ take $L=\lceil\log B\rceil$ and the $q$ primes in $(L,ML]$, for fixed $M$ with $(1-\gamma)(M\log 2/2-4)\ge2$. Chebyshev bounds give $2L\le(1-\gamma)q\log L$ and $q\log L\le4ML$ as in Claim A. Choose a prime uniformly at initialization. Count $a$'s modulo that prime, then accept on the first $b$ precisely at residue $n$ modulo the prime, allowing only $b$'s thereafter. If $1\le |r-n|\le B$, fewer than $\lfloor\log B/\log L\rfloor+1$ primes divide the difference, by their product. Hence acceptance is strictly below $1-\gamma$. The cost is at most $q(ML+2)=O_\gamma(F(B))$. For bounded $B$, one modulus $B+1$ suffices. Since $B=O_{\delta_0}(1+u)$, this completes the upper bound.
+
+\begin{focus}
+\lead{Further check.} Landau's classical asymptotic $\log g(m)\sim\sqrt{m\log m}$ would give a fixed-gap normalized liminf of at least $1/4$ from (4). For $k\le(\log n)^2$, the term $13\log k$ is $o(\log n)$ and $\log(2k)\le(2+o(1))\log\log n$. Larger $k$ suffice directly. This strengthening depends on the unformalized argument.
+\end{focus}
+{\small\lead{Provenance.} Prepared with OpenAI Codex (GPT-6) following a first review of the fixed-gap argument. Please audit (1)--(4) independently. The first review did not cover this extension.}
+\end{document}

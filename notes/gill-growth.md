@@ -48,7 +48,7 @@
 
 ## 核验和相关工作
 
-[核验脚本](../scripts/gill/Check.lean) 展示 PFA 定义，另以概率差及 IsLeast 检查严格间隔与最小性。运行 `lake build LeanSmallProblems.GillGrowth`，再运行 `lake env lean scripts/gill/Check.lean`。全仓构建通过，十个结果仅用 propext、Classical.choice、Quot.sound。新定理没有引入额外数论假设。已自行对照 Gill v4 定义 1.1–1.3、2.1–2.2，检查了随机初态、行随机转移、0/1 终态、机器随 n 变化、等长竞争和严格不等号。对于 n≥1 且 a≠b 竞争集非空，空串约定不影响无穷远处的结论。没有实例枚举。尚未独立复核、人工核对或确认优先权。
+[核验脚本](../scripts/gill/Check.lean) 展示 PFA 定义，另以概率差及 IsLeast 检查严格间隔与最小性。运行 `lake build LeanSmallProblems.GillGrowth`，再运行 `lake env lean scripts/gill/Check.lean`。全仓构建通过，十个结果仅用 propext、Classical.choice、Quot.sound。新定理没有引入额外数论假设。已自行对照 Gill v4 定义 1.1–1.3、2.1–2.2，检查了随机初态、行随机转移、0/1 终态、机器随 n 变化、等长竞争和严格不等号。对于 n≥1 且 a≠b 竞争集非空，空串约定不影响无穷远处的结论。没有实例枚举。独立 AI 对六页稿的审阅范围见文末，尚待源码独立复核、人工核对及优先权核查。
 
 上界的随机模数与下界的置换阶均属经典工具。[Mereghetti、Palano、Pighizzini](https://www.numdam.org/article/ITA_2001__35_5_477_0.pdf) 研究一元循环语言的状态数，另有[一元 PFA 的确定化界](https://doi.org/10.25596/jalc-2001-481)。这里仅约束给定长度的竞争串，不能默认一台机器在所有长度上都有孤立切点。仍需深入查有限时随机矩阵幂的先例。
 
@@ -69,3 +69,27 @@
 另一个查重入口是有限长度的一元承诺问题。给每个 n 单独选机器，要求在 0 ≤ j ≤ 2n 中，长度 n 比任何 j ≠ n 高出固定 δ。对单个转移矩阵和终态向量用上面的估计，环长之和只需 k，直接比较 n 与 n+d。上界只需在余数为 n 模 pᵢ 时接受。因而这一版本也有相同的渐近阶。这是纸笔推论，尚未单独形式化。Gill 原定义在一元字母表上没有其他等长竞争串，二者应分开。
 
 检索使用 Exa、alphaXiv，交叉查作者主页、arXiv、GitHub、Zenodo 和 Hexagon 的可检索记录。关键词包括 probabilistic automatic complexity、fixed gap、isolated cut point、unary promise problems、finite-time periodicity、stochastic matrix powers、Landau function、separating words 及作者姓名。查了不同记号 δ 和 γ。仍有漏检旧会议论文、学位论文与未索引稿件的可能。下一优先项是请独立读者检查 Gill 定义转写和有限时间一致性，并检查原陈述到形式化的对应。
+
+## 首轮外部意见及第二轮材料
+
+用户转交了对 [六页稿 Revision 1](https://github.com/WSGMReallyAi/lean-small-problems/blob/7720fa0196249350ea5d2f847278a2392c6ad783/notes/gill-review.pdf) 的独立 AI 报告。报告逐式检查 A1、U1–U3、F1–F6、L1–L4 和纸面语义，未发现实质性数学漏洞。该次审阅没有取得 Gill 原文、Lean 源码或运行环境，也没有查重。不能据此登记源码通过独立复核或论文已经过同行评议。
+
+[第二轮单文件材料](gill-review2.txt) 为一次性快照，包括九个原始模块、原脚本、增补脚本及两份实际日志。代码单独检出 7afdecec3ad76c45228edaabe7fe22565d0d4f98，使用锁定版本的依赖缓存，项目输出目录初始为空。重编 GillGrowth，运行 Check.lean 和另行加入的 [SourceAudit.lean](../scripts/gill/SourceAudit.lean)，原十条和增补九条声明均只用标准三公理。可在当前仓库运行以下命令。
+
+    lake build LeanSmallProblems.GillGrowth
+    lake env lean scripts/gill/Check.lean
+    lake env lean scripts/gill/SourceAudit.lean
+
+对照 [Gill v4](https://arxiv.org/pdf/2402.13376v4) 第 2 页（定义 1.1–1.3 及脚注）、第 4 页（问题 1.4）及第 4–5 页（定义 2.1–2.2）。GillReview.row_formula 验证按字母顺序的转移矩阵乘积，gap_attained 在有限字母表及有竞争串时证明概率差下确界取到，gill_min 对 n≥1 给出自然数最小值，gill_theta 将主定理转写到这两重最小值。n=0 不用原文的空竞争集约定。该脚本调用原定理，作用是核对语义，不能代替独立重证。
+
+### 对首轮报告扩展的复算
+
+* 原模数上界仅初始分布随机，GillMod 的 machine 在每行恰有一个 1。只限制转移确定性的模型夹在原下界与同一上界间，固定正间隔同阶。这里允许不同状态转移到同一状态。
+* 原 L3 加 Landau 渐近式 log g(m)∼√(m log m)，在 k≤(log n)² 时给出 log n ≤ (4+o(1))√(k log log n)，归一化下极限至少 1/16。原 L3 中 δ 的代价至多为常数乘 δ⁻⁴，所以 n^(−1/4+ε)≤δ≤δ₀<1，固定 0<ε<1/4 时也可得同阶。
+* 取所有至 α log n 的素数，α>1/(1−δ)。若 m≤n 有 s 个不同素因子，则 (s+1)!≤n，故 s≤(1+o(1))log n/log log n。素数定理和分部求和给出素数个数及其和的渐近式，按各分支实际状态数求和并令 α 从上方趋近，归一化上极限至多 1/[2(1−δ)²]。上述更好常数均未在原 Lean 中证明。
+
+### 后续纸笔稿 A+
+
+[四页独立补稿](gill-shrinking.pdf)（[源文件](gill-shrinking.tex)）提出统一尺度 u=n√δ。下界先由随机矩阵各行的条件期望鞅得到一组不交环，利用复近似特征向量的相位、预解式及有限秩矩阵的迹估计，给出对所有共同倍数 d 的矩阵幂差界 O(k¹³d/(t+1))。再同时比较左右两个等长竞争串，以二阶差消去一次项。上界混合两个独立生存位和短距离模数检验。若成立，则在 δ≤δ₀<1 时状态数有界当且仅当 n²δ 有界，固定正间隔归一化下极限配合 Landau 定理可提高至 1/4。优先复核第 2–3 页的选环量词、相位放大与矩阵压缩。该补稿未经过独立复核、未形式化、未确认首创性。首轮意见只针对原六页稿。
+
+补检的相邻文献有 [Condon 与 Saks 的矩阵集合极限定理](https://doi.org/10.1016/j.laa.2003.09.020) 和 [Nevanlinna 的预解式与算子幂](https://doi.org/10.4064/sm145-2-2)。前者讨论收敛，后者讨论预解式假设下的幂估计。仅据当前检索不能判断是否已有同样的有限时间定量定理，更不能确认优先权。

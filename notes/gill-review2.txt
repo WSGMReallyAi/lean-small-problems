@@ -1,0 +1,2033 @@
+A · 第二轮核验  /  Independent review, round 2
+本文供审阅，无需根据附录中的作者侧日志预设结论。
+
+请先核对 Gill v4 第 2 页定义 1.1–1.3（含脚注）、第 4 页问题 1.4、第 4–5 页定义 2.1–2.2，与六页审稿版 Claim A 及 Lean 源码是否一致。请逐项报告原始页码、Lean 声明、量词和结论。明确区分已读源代码、看过日志和自行执行的测试，未运行 Lean 时请明确说明。请另列任何隐藏假设、语义偏差及最早可疑推理。文献优先权需独立查证。
+
+原文 https://arxiv.org/pdf/2402.13376v4
+原文 PDF SHA256  a41eeec958c75f374a7fa40b787e1cdfbdb67d1588e8e17060bc290b1a757b98
+六页稿 https://github.com/WSGMReallyAi/lean-small-problems/blob/7720fa0196249350ea5d2f847278a2392c6ad783/notes/gill-review.pdf
+代码仓库 https://github.com/WSGMReallyAi/lean-small-problems
+主证明固定版本  7afdecec3ad76c45228edaabe7fe22565d0d4f98
+Lean v4.37.0-rc1, Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+代码许可 Apache-2.0
+
+建议先读 Gill.lean 的 PFA、run、Wins 和 Can，再看 GillGap.lean 的 Exact 及 GillGrowth.lean 的 states、two_runs_theta。
+额外核验脚本 SourceAudit.lean 在固定版本之后单独编写。请检查其矩阵乘积的顺序、有限非空竞争集、分差最小值、自然数最小值和 n=0 的处理。它调用原主定理，不是另一份独立下界证明。
+请核对 GillPeriod.lean 中先选周期集合再量化位移的顺序。GillLandau.lean 只对等长的最终竞争串使用间隔。GillMod.lean 及 GillUpper.lean 处理模数构造和严格性。请检查其余依赖及实际的公理闭包。
+
+复现时在源码目录运行下面三条命令。依赖由 lake-manifest.json 固定，需要对应 Lean 和 Mathlib。TXT 按文件串接，不能直接当作一个 Lean 文件编译。压缩包的 source 目录只含这次核验所需的项目文件。
+  lake build LeanSmallProblems.GillGrowth
+  lake env lean scripts/gill/Check.lean
+  lake env lean scripts/gill/SourceAudit.lean
+
+作者侧复现使用单独检出的固定版本，原始九个项目模块在空构建目录编译，复用了匹配版本的依赖缓存。增补脚本以相同文件内容在该检出的根目录单独运行。以下材料只对应固定正间隔 Claim A。独立的 A+ 变化间隔草稿没有在这些文件中形式化。
+
+
+========== 文件目录 ==========
+
+LeanSmallProblems/Gill.lean
+LeanSmallProblems/GillGap.lean
+LeanSmallProblems/GillBound.lean
+LeanSmallProblems/GillPeriod.lean
+LeanSmallProblems/GillLandau.lean
+LeanSmallProblems/GillLower.lean
+LeanSmallProblems/GillMod.lean
+LeanSmallProblems/GillUpper.lean
+LeanSmallProblems/GillGrowth.lean
+scripts/gill/Check.lean
+scripts/gill/SourceAudit.lean [补充脚本]
+
+========== LeanSmallProblems/Gill.lean ==========
+
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+
+/-!
+# Alphabet extensions for probabilistic automatic complexity
+
+Gill, arXiv:2402.13376v4, Definitions 1.1–1.3 and Conjecture 4.15.
+A strict gap is expressed by comparing with each competing word.
+-/
+
+@[expose] public section
+noncomputable section
+namespace Gill
+variable {A B : Type} {n : ℕ}
+
+structure PFA (A : Type) (n : ℕ) where
+  start : Fin n → ℝ
+  nonneg : ∀ i, 0 ≤ start i
+  total : ∑ i, start i = 1
+  P : A → Fin n → Fin n → ℝ
+  pos : ∀ a i j, 0 ≤ P a i j
+  row : ∀ a i, ∑ j, P a i j = 1
+  accept : Fin n → ℝ
+  binary : ∀ i, accept i = 0 ∨ accept i = 1
+
+namespace PFA
+variable (M : PFA A n)
+
+def step (a : A) (p : Fin n → ℝ) (j : Fin n) := ∑ i, p i * M.P a i j
+
+def run : List A → (Fin n → ℝ) → ℝ
+  | [], p => ∑ i, p i * M.accept i
+  | a :: w, p => run w (M.step a p)
+
+def score (w : List A) := M.run w M.start
+
+def Wins (w : List A) (δ : ℝ) :=
+  ∀ v : List A, v.length = w.length → v ≠ w → M.score v < M.score w - δ
+
+def pull (f : B → A) : PFA B n :=
+  { M with P := fun b => M.P (f b), pos := fun b => M.pos (f b), row := fun b => M.row (f b) }
+
+theorem run_pull (f : B → A) (w : List B) (p : Fin n → ℝ) :
+    (M.pull f).run w p = M.run (w.map f) p := by
+  induction w generalizing p with
+  | nil => rfl
+  | cons a w ih => exact ih _
+
+def mid (p q : Fin n → ℝ) := fun i => (p i + q i) / 2
+
+theorem run_mid (w : List A) (p q : Fin n → ℝ) :
+    M.run w (mid p q) = (M.run w p + M.run w q) / 2 := by
+  have avg (r s t : Fin n → ℝ) : ∑ i, mid r s i * t i =
+      ((∑ i, r i * t i) + ∑ i, s i * t i) / 2 := by
+    rw [← Finset.sum_add_distrib, div_eq_mul_inv, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun i _ => by unfold mid; ring
+  induction w generalizing p q with
+  | nil => exact avg p q _
+  | cons a w ih =>
+    have eq : M.step a (mid p q) = mid (M.step a p) (M.step a q) :=
+      funext fun j => avg p q (fun i => M.P a i j)
+    rw [run, eq, ih]
+    rfl
+
+/-- Each extra letter independently mixes two distinct old letters. -/
+def extend (a b : A) : PFA (A ⊕ B) n where
+  start := M.start
+  nonneg := M.nonneg
+  total := M.total
+  accept := M.accept
+  binary := M.binary
+  P := Sum.elim M.P (fun _ i => mid (M.P a i) (M.P b i))
+  pos c i j := by
+    cases c with
+    | inl c => exact M.pos c i j
+    | inr c => exact div_nonneg (add_nonneg (M.pos a i j) (M.pos b i j)) (by norm_num)
+  row c i := by
+    cases c with
+    | inl c => exact M.row c i
+    | inr c =>
+      change ∑ j, (M.P a i j + M.P b i j) / 2 = 1
+      simp only [div_eq_mul_inv]
+      rw [← Finset.sum_mul, Finset.sum_add_distrib, M.row, M.row]
+      norm_num
+
+variable {M} {a b : A}
+
+theorem run_old (w : List A) (p : Fin n → ℝ) :
+    (M.extend (B := B) a b).run (w.map Sum.inl) p = M.run w p := by
+  induction w generalizing p with
+  | nil => rfl
+  | cons c w ih => exact ih _
+
+theorem run_new (c : B) (w : List (A ⊕ B)) (p : Fin n → ℝ) :
+    (M.extend (B := B) a b).run (.inr c :: w) p =
+      ((M.extend (B := B) a b).run w (M.step a p) +
+        (M.extend (B := B) a b).run w (M.step b p)) / 2 := by
+  have eq : (M.extend (B := B) a b).step (.inr c) p = mid (M.step a p) (M.step b p) := by
+    funext j
+    change ∑ i, p i * ((M.P a i j + M.P b i j) / 2) =
+      ((∑ i, p i * M.P a i j) + ∑ i, p i * M.P b i j) / 2
+    rw [← Finset.sum_add_distrib, div_eq_mul_inv, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  rw [run, eq, run_mid]
+
+private theorem below (w : List (A ⊕ B)) (p : Fin n → ℝ) {r : ℝ}
+    (h : ∀ v : List A, v.length = w.length → M.run v p < r) :
+    (M.extend (B := B) a b).run w p < r := by
+  induction w generalizing p with
+  | nil => exact h [] rfl
+  | cons c w ih =>
+    have hc (d : A) : (M.extend (B := B) a b).run w (M.step d p) < r :=
+      ih _ fun v hv => h (d :: v) (by simp [hv])
+    cases c with
+    | inl d => exact hc d
+    | inr d => rw [run_new]; linarith [hc a, hc b]
+
+private theorem half (hab : a ≠ b) (w : List (A ⊕ B)) (t : List A)
+    (p : Fin n → ℝ) {δ r : ℝ} (hδ : 0 ≤ δ)
+    (h : ∀ v : List A, v.length = w.length → v ≠ t → M.run v p < r - δ)
+    (ht : M.run t p = r) (hne : w ≠ t.map Sum.inl) (hl : w.length = t.length) :
+    (M.extend (B := B) a b).run w p < r - δ / 2 := by
+  induction w generalizing t p with
+  | nil => cases t <;> simp_all
+  | cons c w ih =>
+    cases t with
+    | nil => simp at hl
+    | cons d t =>
+      simp only [List.length_cons, Nat.succ.injEq] at hl
+      have other (e : A) (he : e ≠ d) : (M.extend (B := B) a b).run w (M.step e p) < r - δ :=
+        below w _ fun v hv => h (e :: v) (by simp [hv]) (by simp [he])
+      cases c with
+      | inl e =>
+        by_cases he : e = d
+        · subst e
+          exact ih t (M.step d p) (fun v hv hn =>
+            h (d :: v) (by simp [hv]) (by simp [hn])) ht
+            (fun h' => hne (by simp [h'])) hl
+        · exact (other e he).trans_le (by linarith)
+      | inr e =>
+        have weak (f : A) : (M.extend (B := B) a b).run w (M.step f p) ≤ r := by
+          by_contra! hf
+          refine (below (a := a) (b := b) (M := M) w (M.step f p)
+            (r := (M.extend (B := B) a b).run w (M.step f p)) ?_).false
+          intro v hv
+          by_cases he : f :: v = d :: t
+          · change M.run (f :: v) p < _
+            rw [he, ht]
+            exact hf
+          · exact (h (f :: v) (by simp [hv]) he).trans (by linarith)
+        rw [run_new]
+        by_cases ha : a = d
+        · exact (by linarith [weak a, other b (by exact fun h' => hab (ha.trans h'.symm))])
+        · linarith [weak b, other a ha]
+
+theorem extend_wins {t : List A} {δ : ℝ} (hab : a ≠ b) (hδ : 0 ≤ δ) (h : M.Wins t δ) :
+    (M.extend (B := B) a b).Wins (t.map Sum.inl) (δ / 2) := by
+  intro w hl hn
+  rw [List.length_map] at hl
+  unfold score
+  rw [run_old]
+  exact half hab w t M.start hδ (fun v hv => h v (hv.trans hl)) rfl hn hl
+
+end PFA
+
+/-- Feasibility at a given number of states, before minimizing. -/
+def Can (n : ℕ) (w : List A) (δ : ℝ) := ∃ M : PFA A n, M.Wins w δ
+
+variable {w : List A} {δ : ℝ}
+
+theorem restrict (e : A ↪ B) (h : Can n (w.map e) δ) : Can n w δ := by
+  obtain ⟨M, hM⟩ := h
+  refine ⟨M.pull e, fun v hl hn => ?_⟩
+  simp only [PFA.score, PFA.run_pull]
+  exact hM _ (by simp [hl]) (fun he => hn (List.map_injective_iff.mpr e.injective he))
+
+theorem transfer [Nontrivial A] (e : A ↪ B) (hδ : 0 ≤ δ) (h : Can n w δ) :
+    Can n (w.map e) (δ / 2) := by
+  classical
+  obtain ⟨M, hM⟩ := h
+  obtain ⟨a, b, hab⟩ := exists_pair_ne A
+  let f : B → A ⊕ B := fun y =>
+    if h : ∃ x, e x = y then .inl h.choose else .inr y
+  have inv (y : B) : Sum.elim e id (f y) = y := by
+    dsimp [f]
+    split
+    · exact Exists.choose_spec ‹∃ x, e x = y›
+    · rfl
+  have fe : f ∘ e = Sum.inl := by
+    funext x
+    dsimp [f]
+    split
+    · exact congrArg Sum.inl (e.injective (Exists.choose_spec ‹∃ y, e y = e x›))
+    · exact False.elim (by grind)
+  have fi : Function.Injective f := Function.LeftInverse.injective inv
+  refine ⟨(M.extend a b).pull f, fun v hl hn => ?_⟩
+  simp only [PFA.score, PFA.run_pull, List.map_map, fe]
+  refine PFA.extend_wins (B := B) hab hδ hM (v.map f) (by simp_all only [List.length_map]) ?_
+  intro hv
+  apply hn
+  apply List.map_injective_iff.mpr fi
+  rw [List.map_map, fe, hv]
+
+/-- Gill’s arXiv v4 Conjecture 4.15, first clause for nontrivial alphabets. -/
+theorem alphabet_independent [Nontrivial A] (e : A ↪ B) :
+    Can n (w.map e) 0 ↔ Can n w 0 := by
+  refine ⟨restrict e, fun h => ?_⟩
+  simpa using transfer e (le_refl 0) h
+
+end Gill
+
+
+========== LeanSmallProblems/GillGap.lean ==========
+
+module
+
+public import LeanSmallProblems.Gill
+
+/-!
+# A sharp obstruction at two states
+
+For a two-letter word with distinct letters the best two-state gap falls from
+one to one half as soon as a third letter is available. See Gill §4.4.
+-/
+
+@[expose] public section
+noncomputable section
+namespace Gill
+variable {A : Type} {a b c : A} {δ : ℝ}
+
+/-- With input probability p, the probability of being in the chosen state
+after one step has slope in [-1,1]. -/
+private theorem obstruction (f : A → ℝ → ℝ) (s : A → ℝ)
+    (hs : ∀ d, -1 ≤ s d ∧ s d ≤ 1)
+    (aff : ∀ d u v, f d u - f d v = s d * (u - v))
+    {p x y z : ℝ} (hp : 0 ≤ p) (lx : 0 ≤ x) (ly : 0 ≤ y) (ux : x ≤ 1)
+    (hx : f a p = x) (hy : f b p = y) (hz : f c p = z)
+    (v : f b x ≤ 1) (lo : 0 ≤ f b y)
+    (yy : f b y < f b x - 1 / 2) (zz : f b z < f b x - 1 / 2)
+    (ax : f a x < f b x - 1 / 2) (ay : f a y < f b x - 1 / 2)
+    (cx : f c x < f b x - 1 / 2) (cz : f c z < f b x - 1 / 2) : False := by
+  -- If f d sends p to H but is small at both L and H, then p lies above H.
+  have push (d : A) (L H : ℝ) (low : 0 ≤ L) (far : L + 1 / 2 < H)
+      (eq : f d p = H) (l : f d L < 1 / 2) (h : f d H < 1 / 2) : H < p := by
+    by_contra! ple
+    rcases le_total 0 (s d) with pos | neg
+    · nlinarith only [aff d p H, eq, h, low, far, mul_nonpos_of_nonneg_of_nonpos pos
+        (sub_nonpos.mpr ple)]
+    · nlinarith only [aff d p L, eq, l, far, mul_nonpos_of_nonpos_of_nonneg neg hp,
+        mul_le_mul_of_nonneg_right (hs d).1 low]
+  rcases le_total 0 (s b) with pos | neg
+  · have order : y ≤ x := by
+      by_contra! bad
+      nlinarith [aff b x y]
+    have far : y + 1 / 2 < x := by
+      nlinarith [aff b x y, mul_le_mul_of_nonneg_right (hs b).2 (sub_nonneg.mpr order)]
+    have lt := push a y x ly far hx (by linarith) (by linarith)
+    nlinarith [aff b p x]
+  · have order : x ≤ z := by
+      by_contra! bad
+      nlinarith [aff b x z]
+    have far : x + 1 / 2 < z := by
+      nlinarith [aff b x z, mul_le_mul_of_nonneg_right (hs b).1 (sub_nonneg.mpr order)]
+    have lt := push c x z lx far hz (by linarith) (by linarith)
+    have yx : x ≤ y := by
+      by_contra! bad
+      nlinarith [aff b x y]
+    nlinarith [aff b p z, aff b x y,
+      mul_le_mul_of_nonneg_right (hs b).1 (sub_nonneg.mpr yx)]
+
+private theorem pair (M : PFA A 2) (i j : Fin 2)
+    (sum : ∀ r : Fin 2 → ℝ, ∑ k, r k = r i + r j)
+    (acc : M.accept i = 1) (rej : M.accept j = 0)
+    (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (h : M.Wins [a, b] δ) (hd : 1 / 2 ≤ δ) :
+    False := by
+  let f := fun (d : A) (u : ℝ) => u * M.P d i i + (1 - u) * M.P d j i
+  let s := fun d => M.P d i i - M.P d j i
+  have row (d : A) (l : Fin 2) : M.P d l i + M.P d l j = 1 :=
+    (sum _).symm.trans (M.row d l)
+  have step (d : A) (p : Fin 2 → ℝ) (ht : p i + p j = 1) :
+      M.step d p i = f d (p i) := by
+    unfold PFA.step f
+    rw [sum, show 1 - p i = p j by linarith]
+  have tot (d : A) : M.step d M.start i + M.step d M.start j = 1 := by
+    simp only [PFA.step, sum]
+    have t := (sum _).symm.trans M.total
+    rw [add_add_add_comm, ← mul_add, ← mul_add, row, row, mul_one, mul_one]
+    exact t
+  have score (d e : A) : M.score [d, e] = f e (f d (M.start i)) := by
+    simp only [PFA.score, PFA.run, sum, acc, rej, mul_one, mul_zero, add_zero]
+    rw [step e _ (tot d), step d _ ((sum _).symm.trans M.total)]
+  have bound (d e : A) (hn : [d, e] ≠ [a, b]) :
+      f e (f d (M.start i)) < f b (f a (M.start i)) - 1 / 2 := by
+    rw [← score, ← score]
+    exact (h [d, e] rfl hn).trans_le (by linarith)
+  have nn (d : A) (k : Fin 2) : 0 ≤ M.step d M.start k := by
+    unfold PFA.step
+    rw [sum]
+    exact add_nonneg (mul_nonneg (M.nonneg _) (M.pos _ _ _))
+      (mul_nonneg (M.nonneg _) (M.pos _ _ _))
+  refine obstruction f s ?_ ?_ (M.nonneg i) (a := a) (b := b) (c := c) ?_ ?_ ?_ rfl rfl rfl ?_ ?_
+    (bound b b (by simp [ab.symm])) (bound c b (by simp [ac.symm]))
+    (bound a a (by simp [ab])) (bound b a (by simp [ab]))
+    (bound a c (by simp [bc.symm])) (bound c c (by simp [ac.symm]))
+  · intro d
+    unfold s
+    constructor <;> linarith [row d i, row d j, M.pos d i j, M.pos d j i, M.pos d i i, M.pos d j j]
+  · intros
+    unfold f s
+    ring
+  · rw [← step a _ ((sum _).symm.trans M.total)]
+    exact nn a i
+  · rw [← step b _ ((sum _).symm.trans M.total)]
+    exact nn b i
+  · rw [← step a _ ((sum _).symm.trans M.total)]
+    linarith [tot a, nn a j]
+  · rw [← step a _ ((sum _).symm.trans M.total)]
+    unfold f
+    have hc := tot a
+    nlinarith [mul_le_mul_of_nonneg_left (show M.P b i i ≤ 1 by
+      linarith [row b i, M.pos b i j]) (nn a i),
+      mul_le_mul_of_nonneg_left (show M.P b j i ≤ 1 by
+      linarith [row b j, M.pos b j j]) (show 0 ≤ 1 - M.step a M.start i by linarith [nn a j])]
+  · rw [← step b _ ((sum _).symm.trans M.total)]
+    unfold f
+    exact add_nonneg (mul_nonneg (nn b i) (M.pos _ _ _))
+      (mul_nonneg (by linarith [tot b, nn b j]) (M.pos _ _ _))
+
+private theorem flat {n : ℕ} (M : PFA A n) (r : ℝ) (acc : ∀ i, M.accept i = r)
+    (ab : a ≠ b) (hd : 0 ≤ δ) (h : M.Wins [a, b] δ) : False := by
+  have const (w : List A) (p : Fin n → ℝ) : M.run w p = (∑ i, p i) * r := by
+    induction w generalizing p with
+    | nil => simp [PFA.run, acc, Finset.sum_mul]
+    | cons d w ih =>
+      rw [PFA.run, ih]
+      simp only [PFA.step]
+      rw [Finset.sum_comm]
+      simp [← Finset.mul_sum, M.row]
+  have bad := h [a, a] rfl (by simp [ab])
+  unfold PFA.score at bad
+  rw [const, const] at bad
+  linarith
+
+theorem no_one (ab : a ≠ b) (hd : 0 ≤ δ) : ¬Can 1 [a, b] δ := by
+  rintro ⟨M, h⟩
+  exact flat M (M.accept 0) (fun i => congrArg M.accept (Subsingleton.elim i 0)) ab hd h
+
+/-- Only the scores on ab, bb, cb, aa, ba, ac and cc are needed for this bound. -/
+theorem no_two (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (hd : 1 / 2 ≤ δ) :
+    ¬Can 2 [a, b] δ := by
+  rintro ⟨M, h⟩
+  by_cases eq : M.accept 0 = M.accept 1
+  · apply flat M (M.accept 1) _ ab (by linarith) h
+    intro i
+    have : i = 0 ∨ i = 1 := by omega
+    rcases this with rfl | rfl
+    · exact eq
+    · rfl
+  rcases M.binary 0 with h0 | h0
+  · have h1 : M.accept 1 = 1 := (M.binary 1).resolve_left (fun he => eq (h0.trans he.symm))
+    exact pair M 1 0 (fun r => by rw [Fin.sum_univ_two, add_comm]) h1 h0 ab ac bc h hd
+  · have h1 : M.accept 1 = 0 := (M.binary 1).resolve_right (fun he => eq (h0.trans he.symm))
+    exact pair M 0 1 Fin.sum_univ_two h0 h1 ab ac bc h hd
+
+private def det {n : ℕ} (start goal : Fin n) (d : A → Fin n → Fin n) : PFA A n where
+  start i := if start = i then 1 else 0
+  nonneg i := by split <;> norm_num
+  total := by simp
+  P a i j := if d a i = j then 1 else 0
+  pos a i j := by split <;> norm_num
+  row a i := by simp
+  accept i := if goal = i then 1 else 0
+  binary i := by split <;> simp
+
+private theorem det_score {n : ℕ} (start goal : Fin n) (d : A → Fin n → Fin n) (w : List A) :
+    (det start goal d).score w =
+      if goal = w.foldl (fun k a => d a k) start then 1 else 0 := by
+  have go (a : A) (k : Fin n) :
+      (det start goal d).step a (fun i => if k = i then 1 else 0) =
+        fun i => if d a k = i then 1 else 0 := by
+    funext j
+    simp only [PFA.step, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
+      Finset.mem_univ, ↓reduceIte]
+    rfl
+  suffices ∀ k : Fin n, (det start goal d).run w (fun i => if k = i then 1 else 0) =
+      if goal = w.foldl (fun i a => d a i) k then 1 else 0 from this start
+  induction w with
+  | nil =>
+    intro k
+    simp only [PFA.run, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ,
+      ↓reduceIte]
+    rfl
+  | cons a w ih =>
+    intro k
+    rw [PFA.run, go, ih]
+    rfl
+
+private theorem det_pair {n : ℕ} (start goal : Fin n) (d : A → Fin n → Fin n) (u v : A) :
+    (det start goal d).score [u, v] = if goal = d v (d u start) then 1 else 0 :=
+  det_score start goal d [u, v]
+
+/-- A prefix chain with a rejecting sink realizes any target with gap one. -/
+theorem finite (w : List A) (hd : δ < 1) : Can (w.length + 2) w δ := by
+  classical
+  let goal : Fin (w.length + 2) := ⟨w.length, by omega⟩
+  let sink : Fin (w.length + 2) := ⟨w.length + 1, by omega⟩
+  let d (x : A) (i : Fin (w.length + 2)) := if h : i.val < w.length then
+    if x = w[i.val] then (⟨i.val + 1, by omega⟩ : Fin (w.length + 2)) else sink
+    else sink
+  let step := fun i x => d x i
+  have dead (v : List A) : v.foldl step sink = sink := by
+    induction v with
+    | nil => rfl
+    | cons x v ih =>
+      rw [List.foldl_cons, show step sink x = sink by simp [step, d, sink]]
+      exact ih
+  have test (v : List A) (i : Fin (w.length + 2)) (hi : i.val ≤ w.length) :
+      goal = v.foldl step i ↔ v = w.drop i.val := by
+    have diff : goal ≠ sink := by simp [goal, sink]
+    induction v generalizing i with
+    | nil =>
+      rw [List.foldl_nil, eq_comm (a := ([] : List A)), List.drop_eq_nil_iff, Fin.ext_iff]
+      dsimp [goal]
+      omega
+    | cons x v ih =>
+      rw [List.foldl_cons]
+      by_cases lt : i.val < w.length
+      · rw [List.drop_eq_getElem_cons lt, List.cons.injEq]
+        dsimp only [step, d]
+        rw [dite_eq_left lt]
+        by_cases hx : x = w[i.val]
+        · subst x
+          rw [ite_eq_left rfl, and_iff_right rfl]
+          exact ih ⟨i.val + 1, by omega⟩ lt
+        · rw [ite_eq_right hx, dead]
+          simp [diff, hx]
+      · have eq := le_antisymm hi (le_of_not_gt lt)
+        rw [show step i x = sink by simp [step, d, lt], dead, eq, List.drop_length]
+        simp [diff]
+  have ok (v : List A) : goal = v.foldl step 0 ↔ v = w := by
+    simpa using test v 0 (by simp)
+  refine ⟨det 0 goal d, fun v _ hn => ?_⟩
+  rw [det_score, det_score, ite_eq_right (mt (ok v).mp hn), ite_eq_left ((ok w).mpr rfl)]
+  linarith
+
+private theorem perfect {n : ℕ} (start goal : Fin n) (d : A → Fin n → Fin n)
+    (test : ∀ u v, goal = d v (d u start) ↔ u = a ∧ v = b)
+    (hd : δ < 1) : Can n [a, b] δ := by
+  refine ⟨det start goal d, fun w hl hn => ?_⟩
+  obtain ⟨u, v, rfl⟩ : ∃ u v, w = [u, v] := by
+    simpa using List.length_eq_two.mp hl
+  rw [det_pair, det_pair, ite_eq_left ((test a b).mpr ⟨rfl, rfl⟩),
+    ite_eq_right (fun he => hn (by obtain ⟨rfl, rfl⟩ := (test u v).mp he; rfl))]
+  linarith
+
+/-- The first symbol resets to state 0. The second swaps the two states. -/
+theorem binary_two (hd : δ < 1) : Can 2 [false, true] δ := by
+  apply perfect 0 1 (fun b i => if b then (if i = 0 then 1 else 0) else 0) _ hd
+  intro u v
+  simp
+  grind
+
+theorem three (hd : δ < 1) : Can 3 [a, b] δ := by
+  classical
+  -- State 2 is a sink. State 0 is both initial and accepting.
+  let d := fun (u : A) (i : Fin 3) =>
+    if i = 0 ∧ u = a then (1 : Fin 3) else if i = 1 ∧ u = b then 0 else 2
+  apply perfect 0 0 d _ hd
+  intro u v
+  by_cases h : u = a <;> simp [d, h]
+
+/-- The exact threshold over any enlarged alphabet. -/
+theorem two_iff (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (hd : 0 ≤ δ) :
+    Can 2 [a, b] δ ↔ δ < 1 / 2 := by
+  refine ⟨fun h => lt_of_not_ge (fun he => no_two ab ac bc he h), fun h => ?_⟩
+  let e : Bool ↪ A := ⟨fun x => if x then b else a, by
+    intro x y
+    dsimp only
+    grind⟩
+  have ht := transfer e (δ := 2 * δ) (by linarith) (binary_two (by linarith))
+  rw [mul_div_cancel_left₀ _ (by norm_num : (2 : ℝ) ≠ 0)] at ht
+  exact ht
+
+/-- Exact state complexity, including the lower bound at all smaller sizes. -/
+def Exact (n : ℕ) (w : List A) (δ : ℝ) := Can n w δ ∧ ∀ m < n, ¬Can m w δ
+
+theorem exact_exists (w : List A) (hd : δ < 1) : ∃ n, Exact n w δ := by
+  classical
+  have ex : ∃ n, Can n w δ := ⟨_, finite w hd⟩
+  exact ⟨Nat.find ex, Nat.find_spec ex, fun _ hm => Nat.find_min ex hm⟩
+
+theorem no_zero {w : List A} : ¬Can 0 w δ := by
+  rintro ⟨M, _⟩
+  simpa using M.total
+
+theorem exact_two (ab : a ≠ b) (hd : 0 ≤ δ) (h : Can 2 [a, b] δ) :
+    Exact 2 [a, b] δ := by
+  refine ⟨h, fun m hm => ?_⟩
+  rcases (show m = 0 ∨ m = 1 by omega) with rfl | rfl
+  · exact no_zero
+  · exact no_one ab hd
+
+theorem separation (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (hd : 1 / 2 ≤ δ) (hu : δ < 1) :
+    Exact 2 [false, true] δ ∧ Exact 3 [a, b] δ := by
+  refine ⟨exact_two Bool.false_ne_true (by linarith) (binary_two hu), three hu, fun m hm => ?_⟩
+  rcases (show m = 0 ∨ m = 1 ∨ m = 2 by omega) with rfl | rfl | rfl
+  · exact no_zero
+  · exact no_one ab (by linarith)
+  · exact no_two ab ac bc hd
+
+end Gill
+
+
+========== LeanSmallProblems/GillBound.lean ==========
+
+module
+
+public import LeanSmallProblems.GillGap
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.List.Count
+
+/-!
+# Fixed positive gaps require unboundedly many states
+
+A pumping bound for two runs of different letters. Compare pairs of
+quantized vectors of acceptance probabilities, one coordinate per starting
+state. A collision lets us transfer letters from one run to the other.
+-/
+
+@[expose] public section
+noncomputable section
+namespace Gill
+variable {A : Type} {n m q : ℕ}
+
+namespace PFA
+variable (M : PFA A n)
+
+/-- Acceptance of the suffix w as a function of the current state. -/
+def back : List A → Fin n → ℝ
+  | [] => M.accept
+  | a :: w => fun i => ∑ j, M.P a i j * back w j
+
+theorem run_eq (w : List A) (p : Fin n → ℝ) :
+    M.run w p = ∑ i, p i * M.back w i := by
+  induction w generalizing p with
+  | nil => rfl
+  | cons a w ih =>
+    rw [run, ih]
+    simp only [step, back, Finset.sum_mul, Finset.mul_sum, mul_assoc]
+    rw [Finset.sum_comm]
+
+theorem back_unit (w : List A) (i : Fin n) : 0 ≤ M.back w i ∧ M.back w i ≤ 1 := by
+  induction w generalizing i with
+  | nil => rw [back]; rcases M.binary i with h | h <;> simp [h]
+  | cons a w ih =>
+    rw [back]
+    exact ⟨Finset.sum_nonneg fun j _ => mul_nonneg (M.pos a i j) (ih j).1,
+      (Finset.sum_le_sum fun j _ =>
+        mul_le_of_le_one_right (M.pos a i j) (ih j).2).trans_eq (M.row a i)⟩
+
+private theorem weighted {p x y : Fin n → ℝ} (hp : ∀ i, 0 ≤ p i) (ht : ∑ i, p i = 1)
+    (h : ∀ i, (q : ℝ) * x i ≤ q * y i + 1) :
+    (q : ℝ) * (∑ i, p i * x i) ≤ q * (∑ i, p i * y i) + 1 := by
+  have hh := Finset.sum_le_sum (s := Finset.univ)
+    (fun i _ => mul_le_mul_of_nonneg_left (h i) (hp i))
+  simp only [mul_add, mul_one, Finset.sum_add_distrib, ht] at hh
+  simpa only [Finset.mul_sum, mul_left_comm (q : ℝ)] using hh
+
+/-- Store each coordinate rounded down, with an extra bin for the endpoint 1. -/
+def code (q : ℕ) (w : List A) (i : Fin n) : Fin (q + 1) :=
+  ⟨⌊(q : ℝ) * M.back w i⌋₊, by
+    have le := mul_le_of_le_one_right (Nat.cast_nonneg (α := ℝ) q) (M.back_unit w i).2
+    exact Nat.lt_succ_of_le (by simpa using Nat.floor_mono le)⟩
+
+theorem close {v w : List A} (h : M.code q v = M.code q w) (u : List A) :
+    (q : ℝ) * M.score (u ++ v) ≤ q * M.score (u ++ w) + 1 := by
+  have point (i : Fin n) : (q : ℝ) * M.back v i ≤ q * M.back w i + 1 := by
+    have he : ⌊(q : ℝ) * M.back v i⌋₊ = ⌊(q : ℝ) * M.back w i⌋₊ :=
+      congrArg Fin.val (congrFun h i)
+    have hl := Nat.lt_floor_add_one ((q : ℝ) * M.back v i)
+    rw [he] at hl
+    exact hl.le.trans (add_le_add_left (Nat.floor_le
+      (mul_nonneg (Nat.cast_nonneg q) (M.back_unit w i).1)) 1)
+  unfold score
+  rw [run_eq, run_eq]
+  apply weighted M.nonneg M.total
+  induction u with
+  | nil => exact point
+  | cons d u ih =>
+    intro i
+    simp only [List.cons_append, back]
+    exact weighted (M.pos d i) (M.row d i) ih
+
+end PFA
+
+variable {a b : A} {δ : ℝ}
+open List
+
+/-- The original two runs may be separated and surrounded by arbitrary words. -/
+theorem pumping (ab : a ≠ b) (hq : 2 ≤ (q : ℝ) * δ) (u t v : List A)
+    (h : Can n (u ++ replicate m a ++ t ++ replicate m b ++ v) δ) :
+    m + 1 ≤ (q + 1) ^ (2 * n) := by
+  classical
+  obtain ⟨M, win⟩ := h
+  let F (i : ℕ) := replicate i a ++ t ++ replicate m b ++ v
+  let G (i : ℕ) := replicate i b ++ v
+  let key (i : Fin (m + 1)) := (M.code q (F i), M.code q (G i))
+  have inj : Function.Injective key := by
+    intro i j he
+    by_contra neq
+    have fi : m - i.val + i.val = m := Nat.sub_add_cancel (by omega)
+    have fj : m - j.val + j.val = m := Nat.sub_add_cancel (by omega)
+    let U := u ++ replicate (m - i.val) a
+    let V := U ++ replicate j.val a ++ t ++ replicate (m - j.val) b
+    have first : U ++ F i = u ++ replicate m a ++ t ++ replicate m b ++ v := by
+      have h1 := replicate_add (m - i.val) i.val a
+      rw [fi] at h1
+      simp only [U, F, append_assoc, h1]
+    have middle : V ++ G j = U ++ F j := by
+      have h1 := replicate_add (m - j.val) j.val b
+      rw [fj] at h1
+      simp only [V, G, F, append_assoc, h1]
+    have len : (V ++ G i).length =
+        (u ++ replicate m a ++ t ++ replicate m b ++ v).length := by
+      simp only [V, G, U, length_append, length_replicate]
+      omega
+    have other : V ++ G i ≠ u ++ replicate m a ++ t ++ replicate m b ++ v := by
+      intro bad
+      have cnt := congrArg (count a) bad
+      simp [V, G, U, count_replicate, ab.symm] at cnt
+      omega
+    have h₁ := M.close (v := F i) (w := F j) (q := q) (congrArg Prod.fst he) U
+    have h₂ := M.close (v := G j) (w := G i) (q := q) (congrArg Prod.snd he.symm) V
+    rw [first] at h₁
+    rw [middle] at h₂
+    have qp : (0 : ℝ) < q := by
+      by_contra! hn
+      have : (q : ℝ) = 0 := le_antisymm hn (Nat.cast_nonneg _)
+      rw [this, zero_mul] at hq
+      norm_num at hq
+    linarith only [h₁, h₂, hq, mul_lt_mul_of_pos_left (win _ len other) qp]
+  have hcard := Fintype.card_le_of_injective key inj
+  simpa only [Fintype.card_fin, Fintype.card_prod, Fintype.card_fun, two_mul, pow_add] using hcard
+
+/-- Gill's fixed-gap question. A single explicit word defeats every machine up to size k. -/
+theorem unbounded (ab : a ≠ b) (hd : 0 < δ) (k : ℕ) :
+    ∃ m : ℕ, ∀ n ≤ k, ¬Can n (replicate m a ++ replicate m b) δ := by
+  obtain ⟨q, hq⟩ := exists_nat_ge (2 / δ)
+  have hq' := (div_le_iff₀ hd).mp hq
+  refine ⟨(q + 1) ^ (2 * k), fun n hn h => ?_⟩
+  have hb := pumping (m := (q + 1) ^ (2 * k)) (n := n) ab hq' [] [] [] (by simpa using h)
+  exact (Nat.not_succ_le_self _) (hb.trans (Nat.pow_le_pow_right (by omega) (by omega)))
+
+/-- Unboundedness stated directly for the minimum, with finite witnesses. -/
+theorem exact_unbounded (ab : a ≠ b) (hd : 0 < δ) (hu : δ < 1) (k : ℕ) :
+    ∃ m n : ℕ, k < n ∧ Exact n (replicate m a ++ replicate m b) δ := by
+  obtain ⟨m, hm⟩ := unbounded ab hd k
+  obtain ⟨n, hn⟩ := exact_exists (replicate m a ++ replicate m b) hu
+  exact ⟨m, n, lt_of_not_ge (fun h => hm n h hn.1), hn⟩
+
+end Gill
+
+
+========== LeanSmallProblems/GillPeriod.lean ==========
+
+module
+
+public import LeanSmallProblems.GillBound
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import Mathlib.Dynamics.PeriodicPts.Lemmas
+public import Mathlib.Data.Fintype.Pigeonhole
+
+/-! A finite-time approximate period for stochastic matrix powers.
+The period is the order of a permutation on at most k points.
+All estimates are uniform in the transition probabilities. -/
+
+@[expose] public section
+noncomputable section
+namespace Gill.Period
+open Finset Function
+variable {k N T d : ℕ}
+
+theorem cycles (f : Fin k → Fin k) :
+    ∃ L : Multiset ℕ, L.sum ≤ k ∧ 0 < L.lcm ∧
+      ∀ d : ℕ, L.lcm ∣ d → ∀ i, f^[k + d] i = f^[k] i := by
+  classical
+  let g : Equiv.Perm (periodicPts f) := (bijOn_periodicPts f).equiv f
+  refine ⟨g.cycleType, g.sum_cycleType_le.trans (by
+    simpa using Fintype.card_subtype_le (fun i => i ∈ periodicPts f)), ?_, ?_⟩
+  · rw [g.lcm_cycleType]
+    exact orderOf_pos g
+  intro d hd i
+  rw [g.lcm_cycleType] at hd
+  have per : f^[k] i ∈ periodicPts f := by
+    obtain ⟨a, b, hn, he⟩ := Fintype.exists_ne_map_eq_of_card_lt
+      (fun j : Fin (k + 1) => f^[j.val] i) (by simp)
+    have aux (u v : ℕ) (h : u < v) (hv : v ≤ k) (e : f^[u] i = f^[v] i) :
+        f^[k] i ∈ periodicPts f := by
+      have hp : IsPeriodicPt f (v - u) (f^[u] i) := by
+        unfold IsPeriodicPt IsFixedPt
+        rw [← iterate_add_apply, Nat.sub_add_cancel h.le, e]
+      have hh := hp.apply_iterate (k - u)
+      rw [← iterate_add_apply, Nat.sub_add_cancel (by omega)] at hh
+      exact mk_mem_periodicPts (by omega) hh
+    rcases lt_or_gt_of_ne hn with h | h
+    · exact aux a b h (by omega) he
+    · exact aux b a h (by omega) he.symm
+  let x : periodicPts f := ⟨_, per⟩
+  have lift (r : ℕ) : (g^[r] x).val = f^[r] (f^[k] i) := by
+    induction r with
+    | zero => rfl
+    | succ r ih =>
+      rw [iterate_succ_apply', iterate_succ_apply' f]
+      exact congrArg f ih
+  rw [add_comm, iterate_add_apply, ← lift, ← Equiv.Perm.coe_pow,
+    orderOf_dvd_iff_pow_eq_one.mp hd]
+  rfl
+
+/-- A state with a cheap walk of length k has an infinite cheap continuation. -/
+private def alive (e : Fin k → Fin k → ℝ) (R : ℝ) : ℕ → Finset (Fin k)
+  | 0 => univ
+  | r + 1 => univ.filter fun i => ∃ j ∈ alive e R r, e i j ≤ R
+
+private theorem stable (e : Fin k → Fin k → ℝ) (R : ℝ) :
+    alive e R k = alive e R (k + 1) := by
+  have sub (r : ℕ) : alive e R (r + 1) ⊆ alive e R r := by
+    induction r with
+    | zero => exact subset_univ _
+    | succ r ih =>
+      intro i hi
+      rw [alive] at hi ⊢
+      simp only [mem_filter, mem_univ, true_and] at hi ⊢
+      obtain ⟨j, hj, h⟩ := hi
+      exact ⟨j, ih hj, h⟩
+  have aux (r : ℕ) : alive e R r = alive e R (r + 1) ∨
+      (alive e R (r + 1)).card + r < k := by
+    induction r with
+    | zero =>
+      by_cases h : alive e R 0 = alive e R 1
+      · exact .inl h
+      · have c := card_lt_card (ssubset_of_subset_of_ne (sub 0) (Ne.symm h))
+        simpa [alive] using Or.inr (a := alive e R 0 = alive e R 1) c
+    | succ r ih =>
+      rcases ih with eq | lt
+      · left
+        conv => rhs; rw [alive, ← eq]
+        rfl
+      by_cases h : alive e R (r + 1) = alive e R (r + 2)
+      · exact .inl h
+      · have c := card_lt_card (ssubset_of_subset_of_ne (sub (r + 1)) (Ne.symm h))
+        right
+        omega
+  exact (aux k).resolve_right (by omega)
+
+variable {A : Type} (M : PFA A k) (a : A)
+def avg (v : Fin k → ℝ) (i : Fin k) := ∑ j, M.P a i j * v j
+
+private theorem mono {v w : Fin k → ℝ} (h : ∀ j, v j ≤ w j) (i : Fin k) :
+    avg M a v i ≤ avg M a w i :=
+  sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (h j) (M.pos a i j)
+
+private theorem affine (r s : ℝ) (v : Fin k → ℝ) (i : Fin k) :
+    avg M a (fun j => r + s * v j) i = r + s * avg M a v i := by
+  unfold avg
+  simp only [mul_add, sum_add_distrib, ← sum_mul, M.row, one_mul]
+  rw [mul_sum]
+  exact congrArg (r + ·) (sum_congr rfl fun j _ => by ring)
+
+private theorem const (r : ℝ) (i : Fin k) : avg M a (fun _ => r) i = r := by
+  simp [avg, ← sum_mul, M.row]
+
+private theorem sub (v w : Fin k → ℝ) (i : Fin k) :
+    avg M a (fun j => v j - w j) i = avg M a v i - avg M a w i := by
+  simp [avg, mul_sub, sum_sub_distrib]
+
+private theorem add (v w : Fin k → ℝ) (i : Fin k) :
+    avg M a (fun j => v j + w j) i = avg M a v i + avg M a w i := by
+  simp [avg, mul_add, sum_add_distrib]
+
+private theorem variance (v : Fin k → ℝ) (i : Fin k) :
+    avg M a (fun j => (avg M a v i - v j)^2) i =
+      avg M a (fun j => (v j)^2) i - (avg M a v i)^2 := by
+  let z := avg M a v i
+  have eq : (fun j => (z - v j)^2) =
+      fun j => (v j)^2 + (z^2 + (-2*z) * v j) := by funext j; ring
+  change avg M a (fun j => (z - v j)^2) i = _
+  rw [eq, add, affine]
+  unfold z
+  ring
+
+private theorem sq (v : Fin k → ℝ) (i : Fin k) :
+    (avg M a v i)^2 ≤ avg M a (fun j => (v j)^2) i := by
+  rw [← sub_nonneg, ← variance]
+  exact sum_nonneg fun j _ => mul_nonneg (M.pos a i j) (sq_nonneg _)
+
+variable (x : ℕ → Fin k → ℝ)
+private def energy (T : ℕ) (i : Fin k) := ∑ t ∈ range T, (x t i)^2
+private def cost (T : ℕ) (i j : Fin k) := ∑ t ∈ range T, (x (t + 1) i - x t j)^2
+
+private theorem drift (hx : ∀ t, x (t + 1) = avg M a (x t))
+    (unit : ∀ t i, 0 ≤ x t i ∧ x t i ≤ 1) (T : ℕ) (i : Fin k) :
+    avg M a (cost x T i) i ≤ 1 + avg M a (energy x T) i - energy x T i := by
+  have h (t : ℕ) : avg M a (fun j => (x (t + 1) i - x t j)^2) i =
+      avg M a (fun j => (x t j)^2) i - (x (t + 1) i)^2 := by rw [hx, variance]
+  have eq := sum_congr (s₁ := range T) rfl (fun t _ => h t)
+  rw [sum_sub_distrib] at eq
+  have tel := sum_range_sub (fun t => (x t i)^2) T
+  rw [sum_sub_distrib] at tel
+  unfold cost energy avg
+  simp only [mul_sum]
+  rw [sum_comm, sum_comm (s := univ) (t := range T)]
+  unfold avg at eq
+  nlinarith [unit 0 i, sq_nonneg (x T i)]
+
+/-- Outside the surviving set a walk of length k must pay at least R.
+E is the sum of the first k iterates of the energy vector. -/
+private theorem barrier (hx : ∀ t, x (t + 1) = avg M a (x t))
+    (unit : ∀ t i, 0 ≤ x t i ∧ x t i ≤ 1) (T r : ℕ) (R : ℝ) (hr : 0 ≤ R) :
+    ∃ E : Fin k → ℝ, ∀ i, (0 ≤ E i ∧ E i ≤ (r : ℝ) * T) ∧
+      (if i ∈ alive (cost x T) R r then 0 else R) ≤ r + avg M a E i - E i := by
+  classical
+  induction r with
+  | zero => exact ⟨fun _ => 0, fun i => by simp [alive, const]⟩
+  | succ r ih =>
+    obtain ⟨E, h⟩ := ih
+    refine ⟨fun i => energy x T i + avg M a E i, fun i => ?_⟩
+    have lo := mono M a (v := fun _ => 0) (w := E) (fun j => (h j).1.1) i
+    have hi := mono M a (v := E) (w := fun _ => (r : ℝ) * T) (fun j => (h j).1.2) i
+    rw [const] at lo hi
+    constructor
+    · have e0 : 0 ≤ energy x T i := sum_nonneg fun _ _ => sq_nonneg _
+      have e1 : energy x T i ≤ T := calc
+        _ ≤ ∑ _t ∈ range T, (1 : ℝ) := sum_le_sum fun t _ => by nlinarith [unit t i]
+        _ = _ := by simp
+      push_cast
+      constructor <;> nlinarith
+    · let z := if i ∈ alive (cost x T) R (r+1) then (0 : ℝ) else R
+      have aux (j : Fin k) : z ≤ cost x T i j + ((r + avg M a E j) - E j) := by
+        have non : 0 ≤ cost x T i j := sum_nonneg fun _ _ => sq_nonneg _
+        have hj := (h j).2
+        by_cases mem : j ∈ alive (cost x T) R r
+        · rw [ite_eq_left mem] at hj
+          by_cases ch : cost x T i j ≤ R
+          · have hh : i ∈ alive (cost x T) R (r+1) := by
+              rw [alive]
+              exact mem_filter.mpr ⟨mem_univ _, j, mem, ch⟩
+            simp only [z, ite_eq_left hh]
+            linarith
+          · unfold z
+            split <;> linarith
+        · rw [ite_eq_right mem] at hj
+          unfold z
+          split <;> linarith
+      have ha := mono M a (v := fun _ => z) (w := fun j =>
+        cost x T i j + ((r + avg M a E j) - E j)) aux i
+      rw [const, add, sub, add, const] at ha
+      rw [add]
+      push_cast
+      change z ≤ _
+      linarith [drift M a x hx unit T i]
+
+private theorem walk (f : Fin k → Fin k) (R : ℝ) (S : Finset (Fin k))
+    (good : ∀ i ∈ S, f i ∈ S ∧ cost x T i (f i) ≤ R)
+    (m : ℕ) (hm : N + m ≤ T) (i : Fin k) (hi : i ∈ S) :
+    (∑ t ∈ range N, (x (t+m) i - x t (f^[m] i))^2) ≤ (m : ℝ)^2 * R := by
+  induction m generalizing i with
+  | zero => simp
+  | succ m ih =>
+    have edge : (∑ t ∈ range N, (x (t+m+1) i - x (t+m) (f i))^2) ≤ R := by
+      apply le_trans _ (good i hi).2
+      have he : cost x (m+N) i (f i) ≤ cost x T i (f i) :=
+        sum_le_sum_of_subset_of_nonneg (range_mono (by omega)) fun _ _ _ => sq_nonneg _
+      apply le_trans _ he
+      unfold cost
+      rw [sum_range_add]
+      simp_rw [add_comm m]
+      exact le_add_of_nonneg_left (sum_nonneg fun _ _ => sq_nonneg _)
+    have tail := ih (by omega) _ (good i hi).1
+    simp only [← add_assoc, iterate_succ_apply, Nat.cast_succ]
+    by_cases mz : m = 0
+    · subst m
+      simpa using edge
+    have h (u v w : ℝ) :
+        (m : ℝ) * (u-w)^2 ≤ ((m : ℝ)+1) * m * (u-v)^2 +
+          ((m : ℝ)+1) * (v-w)^2 := by
+      nlinarith only [sq_nonneg ((m : ℝ) * (u-v) - (v-w))]
+    have hh := sum_le_sum (s := range N) fun t _ =>
+      h (x (t+m+1) i) (x (t+m) (f i)) (x t (f^[m] (f i)))
+    simp only [sum_add_distrib, ← mul_sum] at hh
+    apply le_of_mul_le_mul_left _ (show 0 < (m : ℝ) by positivity)
+    linarith only [hh,
+      mul_le_mul_of_nonneg_left edge (show 0 ≤ ((m : ℝ)+1)*m by positivity),
+      mul_le_mul_of_nonneg_left tail (show 0 ≤ (m : ℝ)+1 by positivity)]
+
+private theorem accumulate (Z : ℕ → Fin k → ℝ) (z : ∀ t i, Z (t + 1) i ≤ avg M a (Z t) i)
+    (B : ℕ → ℝ) (R : ℝ) (hr : 0 ≤ R) (E : Fin k → ℝ) (C : ℝ)
+    (bound : ∀ i, 0 ≤ E i ∧ E i ≤ C)
+    (localBound : ∀ t i, R * Z t i ≤ R * B t + k + avg M a E i - E i)
+    (m : ℕ) (i : Fin k) :
+    (m : ℝ) * R * Z m i ≤ R * (∑ t ∈ range m, B t) + m * (k : ℝ) + C - avg M a E i := by
+  induction m generalizing i with
+  | zero =>
+    have hh := mono M a (v := E) (w := fun _ => C) (fun j => (bound j).2) i
+    rw [const] at hh
+    simpa using sub_nonneg.mpr hh
+  | succ m ih =>
+    let c := R * (∑ t ∈ range (m+1), B t) + ((m : ℝ)+1) * k + C
+    have step (j : Fin k) : ((m : ℝ)+1) * R * Z m j ≤ c - E j := by
+      unfold c
+      rw [sum_range_succ]
+      linarith only [ih j, localBound m j]
+    have hh := mono M a (v := fun j => ((m : ℝ)+1) * R * Z m j)
+      (w := fun j => c - E j) step i
+    rw [sub, const] at hh
+    have hm := affine M a 0 (((m : ℝ)+1)*R) (Z m) i
+    simp only [zero_add] at hm
+    rw [hm] at hh
+    rw [Nat.cast_succ]
+    exact (mul_le_mul_of_nonneg_left (z m i) (by positivity)).trans hh
+
+/-- For every common multiple d of the cycle lengths, after N+k steps
+the squared difference is small, without a lower bound on transition probabilities. -/
+theorem approx (hx : ∀ t, x (t + 1) = avg M a (x t))
+    (unit : ∀ t i, 0 ≤ x t i ∧ x t i ≤ 1) (N T : ℕ) (R : ℝ) (hr : 0 ≤ R) :
+    ∃ L : Multiset ℕ, L.sum ≤ k ∧ 0 < L.lcm ∧
+    ∀ d : ℕ, L.lcm ∣ d → N + (k+d) ≤ T → ∀ i,
+    (N : ℝ) * R * (x (N+k+d) i - x (N+k) i)^2 ≤
+      4 * k * ((k : ℝ)+d)^2 * R^2 + (N+T : ℝ) * k := by
+  classical
+  let S := alive (cost x T) R k
+  have next (i : Fin k) : ∃ j, i ∈ S → j ∈ S ∧ cost x T i j ≤ R := by
+    by_cases hi : i ∈ S
+    · have he : i ∈ alive (cost x T) R (k+1) := stable _ _ ▸ hi
+      rw [alive] at he
+      obtain ⟨j, hj, hc⟩ := (mem_filter.mp he).2
+      exact ⟨j, fun _ => ⟨hj, hc⟩⟩
+    · exact ⟨i, fun h => (hi h).elim⟩
+  choose f hf using next
+  obtain ⟨L, size, pos, per⟩ := cycles f
+  refine ⟨L, size, pos, fun d hd hT i => ?_⟩
+  let Z := fun (t : ℕ) (j : Fin k) => (x (t+k+d) j - x (t+k) j)^2
+  let B := fun t => ∑ j ∈ S, Z t j
+  have z (t : ℕ) (j : Fin k) : Z (t + 1) j ≤ avg M a (Z t) j := by
+    unfold Z
+    rw [show t+1+k+d = t+k+d+1 by omega, show t+1+k = t+k+1 by omega, hx, hx,
+      ← sub M a]
+    exact sq M a (fun l => x (t+k+d) l - x (t+k) l) j
+  obtain ⟨E, hE⟩ := barrier M a x hx unit T k R hr
+  have loc (t : ℕ) (j : Fin k) : R * Z t j ≤ R * B t + k + avg M a E j - E j := by
+    have he := (hE j).2
+    by_cases hj : j ∈ S
+    · rw [ite_eq_left hj] at he
+      have hz : Z t j ≤ B t := single_le_sum (f := Z t) (fun l _ => sq_nonneg _) hj
+      linarith [mul_le_mul_of_nonneg_left hz hr]
+    · rw [ite_eq_right hj] at he
+      have hz : Z t j ≤ 1 := by
+        unfold Z
+        nlinarith [unit (t+k+d) j, unit (t+k) j]
+      have hb : 0 ≤ B t := sum_nonneg fun l _ => sq_nonneg _
+      linarith [mul_le_mul_of_nonneg_left hz hr, mul_nonneg hr hb]
+  have total : (∑ t ∈ range N, B t) ≤ 4 * k * ((k : ℝ)+d)^2 * R := by
+    unfold B
+    rw [sum_comm]
+    have point (j : Fin k) (hj : j ∈ S) :
+        (∑ t ∈ range N, Z t j) ≤ 4 * ((k : ℝ)+d)^2 * R := by
+      have p := walk x f R S hf (k+d) hT j hj
+      have q := walk x f R S hf k (show N+k ≤ T by omega) j hj
+      simp only [per d hd, Nat.cast_add, ← add_assoc] at p
+      have hh := sum_le_sum (s := range N) (f := fun t => Z t j)
+        (g := fun t => 2 * (x (t+k+d) j - x t (f^[k] j))^2 +
+          2 * (x (t+k) j - x t (f^[k] j))^2) (fun t _ => by
+            unfold Z
+            nlinarith only [sq_nonneg (x (t+k+d) j + x (t+k) j - 2*x t (f^[k] j))])
+      rw [sum_add_distrib, ← mul_sum, ← mul_sum] at hh
+      have le : (k : ℝ)^2 ≤ ((k : ℝ)+d)^2 := by
+        exact pow_le_pow_left₀ (by positivity) (by simp) _
+      linarith only [hh, p, q, mul_le_mul_of_nonneg_right le hr]
+    apply (sum_le_sum point).trans
+    rw [sum_const, nsmul_eq_mul]
+    have hs : (S.card : ℝ) ≤ k := by exact_mod_cast (card_le_univ S).trans_eq (Fintype.card_fin k)
+    linarith only [mul_le_mul_of_nonneg_right hs (show 0 ≤ 4 * ((k : ℝ)+d)^2 * R by positivity)]
+  have ha := accumulate M a Z z B R hr E ((k : ℝ)*T) (fun j => (hE j).1) loc N i
+  have h0 := mono M a (v := fun _ => 0) (w := E) (fun j => (hE j).1.1) i
+  rw [const] at h0
+  change (N : ℝ) * R * Z N i ≤ _
+  linarith only [ha, h0, mul_le_mul_of_nonneg_left total hr]
+
+end Gill.Period
+
+
+========== LeanSmallProblems/GillLandau.lean ==========
+
+module
+
+public import LeanSmallProblems.GillPeriod
+
+/-! Landau's permutation-order bound for fixed-gap recognition of two runs. -/
+
+@[expose] public section
+noncomputable section
+namespace Gill
+open Finset List
+variable {A : Type} {k m N : ℕ} {a b : A} {δ R : ℝ}
+
+private theorem lift_gap (M : PFA A k) (u : List A) {v w : List A} {ε : ℝ}
+    (h : ∀ i, M.back v i ≤ M.back w i + ε) :
+    M.score (u ++ v) ≤ M.score (u ++ w) + ε := by
+  have aux (l : List A) (i : Fin k) :
+      M.back (l ++ v) i ≤ M.back (l ++ w) i + ε := by
+    induction l generalizing i with
+    | nil => exact h i
+    | cons d l ih =>
+      simp only [cons_append, PFA.back]
+      have hh := sum_le_sum (s := univ) fun j _ =>
+        mul_le_mul_of_nonneg_left (ih j) (M.pos d i j)
+      simpa only [mul_add, sum_add_distrib, ← sum_mul, M.row, one_mul] using hh
+  unfold PFA.score
+  rw [PFA.run_eq, PFA.run_eq]
+  have hh := sum_le_sum (s := univ) fun i _ =>
+    mul_le_mul_of_nonneg_left (aux u i) (M.nonneg i)
+  simpa only [mul_add, sum_add_distrib, ← sum_mul, M.total, one_mul] using hh
+
+private theorem shift (M : PFA A k) (a : A) (v : List A)
+    (N : ℕ) (hδ : 0 < δ) (hr : 0 < R) (scale : 3 * k + 1 ≤ R * (δ / 2) ^ 2) :
+    ∃ L : Multiset ℕ, L.sum ≤ k ∧ 0 < L.lcm ∧
+    ∀ d : ℕ, L.lcm ∣ d → k + d ≤ N →
+    4 * k * ((k : ℝ) + d)^2 * R^2 < N →
+    ∀ u, M.score (u ++ (replicate (N+k+d) a ++ v)) ≤
+      M.score (u ++ (replicate (N+k) a ++ v)) + δ / 2 ∧
+      M.score (u ++ (replicate (N+k) a ++ v)) ≤
+      M.score (u ++ (replicate (N+k+d) a ++ v)) + δ / 2 := by
+  let x := fun t => M.back (replicate t a ++ v)
+  have hx (t : ℕ) : x (t + 1) = Period.avg M a (x t) := by
+    funext i
+    simp only [x, replicate_succ, cons_append, PFA.back, Period.avg]
+  obtain ⟨L, sz, pos, per⟩ := Period.approx M a x hx (fun _ => M.back_unit _) N (N+N) R hr.le
+  refine ⟨L, sz, pos, fun d hd hN big u => ?_⟩
+  have diff (i : Fin k) : (x (N+k+d) i - x (N+k) i)^2 ≤ (δ / 2) ^ 2 := by
+    have hh := per d hd (by omega) i
+    push_cast at hh
+    have npos : (0 : ℝ) < N := lt_of_le_of_lt (by positivity) big
+    apply le_of_mul_le_mul_left _ (show 0 < (N : ℝ) * R by positivity)
+    linarith only [hh, big, mul_le_mul_of_nonneg_left scale npos.le]
+  constructor <;> apply lift_gap <;> intro i
+  · change x (N+k+d) i ≤ x (N+k) i + δ / 2
+    nlinarith [diff i]
+  · change x (N+k) i ≤ x (N+k+d) i + δ / 2
+    nlinarith [diff i]
+
+/-- For fixed δ, choose R = 4(3k+1)/δ². The two multisets are cycle lengths,
+so their least common multiple is at most Landau's g(2k). -/
+theorem landau (ab : a ≠ b) (hδ : 0 < δ) (hr : 0 < R) (scale : 3 * k + 1 ≤ R * (δ / 2) ^ 2)
+    (h : Can k (replicate m a ++ replicate m b) δ) :
+    ∃ L : Multiset ℕ, L.sum ≤ 2*k ∧ 0 < L.lcm ∧
+      (m : ℝ) ≤ 2 * (k + (L.lcm : ℝ)) + 8 * k * ((k : ℝ) + L.lcm)^2 * R^2 := by
+  classical
+  obtain ⟨M, win⟩ := h
+  let N := m / 2
+  obtain ⟨X, sx, px, ax⟩ := shift M a (replicate m b) N hδ hr scale
+  obtain ⟨Y, sy, py, by'⟩ := shift M b [] N hδ hr scale
+  let d := Nat.lcm X.lcm Y.lcm
+  have pd : 0 < d := Nat.lcm_pos px py
+  refine ⟨X + Y, by rw [Multiset.sum_add]; omega, ?_, ?_⟩
+  · rwa [Multiset.lcm_add, lcm_eq_nat_lcm]
+  rw [Multiset.lcm_add, lcm_eq_nat_lcm]
+  change (m : ℝ) ≤ 2 * (k + (d : ℝ)) + 8 * k * ((k : ℝ) + d)^2 * R^2
+  by_contra! bad
+  have hN : k + d ≤ N := by
+    have le : 2 * (k + (d : ℝ)) < m :=
+      lt_of_le_of_lt (le_add_of_nonneg_right (by positivity)) bad
+    have : 2 * (k + d) < m := by exact_mod_cast le
+    omega
+  have large : 4 * k * ((k : ℝ) + d)^2 * R^2 < N := by
+    have : (m : ℝ) ≤ 2 * N + 1 := by exact_mod_cast (show m ≤ 2 * N + 1 by omega)
+    have : (1 : ℝ) ≤ d := by exact_mod_cast pd
+    have : (k + (d : ℝ)) ≤ N := by exact_mod_cast hN
+    linarith
+  let r := m - (N+k)
+  let s := m - (N+k+d)
+  have hx := (ax d (Nat.dvd_lcm_left _ _) hN large (replicate r a)).2
+  have hy := (by' d (Nat.dvd_lcm_right _ _) hN large
+    (replicate (m+d) a ++ replicate s b)).1
+  have eq1 : r + (N+k) = m := by omega
+  have eq2 : r + (N+k+d) = m+d := by omega
+  have eq3 : s + (N+k+d) = m := by omega
+  have eq4 : s + (N+k) = m-d := by omega
+  rw [← append_assoc, ← append_assoc, ← replicate_add, ← replicate_add, eq1, eq2] at hx
+  simp only [append_nil, append_assoc, ← replicate_add, eq3, eq4] at hy
+  have hn : replicate (m+d) a ++ replicate (m-d) b ≠ replicate m a ++ replicate m b := by
+    intro eq
+    have cnt := congrArg (count a) eq
+    simp [count_replicate, ab.symm] at cnt
+    omega
+  have hw := win (replicate (m+d) a ++ replicate (m-d) b) (by simp; omega) hn
+  linarith
+
+end Gill
+
+
+========== LeanSmallProblems/GillLower.lean ==========
+
+module
+
+public import LeanSmallProblems.GillLandau
+public import Mathlib.NumberTheory.Chebyshev
+
+/-!
+# The lower estimate for fixed-gap recognition of two runs
+
+Split the cycle lengths at a small multiple of log n. Chebyshev's
+estimate for log lcm(1,...,m) handles all the short cycles at once.
+-/
+
+@[expose] public section
+noncomputable section
+namespace Gill.Growth
+open Real Filter
+variable {A : Type} {a b : A} {δ : ℝ} {k n : ℕ}
+
+private theorem cover (L : Multiset ℕ) (y : ℝ) (hy : 0 ≤ y) (K : ℕ) (hk : 1 ≤ K)
+    (size : L.sum ≤ K) (nz : 0 ∉ L) :
+    ∃ b : ℕ, L.lcm ∣ b ∧ Nat.lcmUpto ⌊y⌋₊ ∣ b ∧ 0 < b ∧
+      y * log b ≤ y * log (Nat.lcmUpto ⌊y⌋₊) + L.sum * log K := by
+  have lk : 0 ≤ log K := log_nonneg (by exact_mod_cast hk)
+  induction L using Multiset.induction_on with
+  | empty => exact ⟨_, by simp, dvd_refl _, Nat.lcmUpto_pos _, by simp⟩
+  | @cons m S ih =>
+    rw [Multiset.sum_cons] at size ⊢
+    simp only [Multiset.mem_cons, not_or] at nz
+    obtain ⟨b, hb, hc, bp, h⟩ := ih (by omega) nz.2
+    rw [Multiset.lcm_cons, lcm_eq_nat_lcm, Nat.cast_add, add_mul]
+    by_cases hm : (m : ℝ) ≤ y
+    · have d : m ∣ Nat.lcmUpto ⌊y⌋₊ :=
+        Finset.dvd_lcm (f := id) (Finset.mem_Icc.mpr ⟨by omega, Nat.le_floor hm⟩)
+      exact ⟨b, Nat.lcm_dvd (d.trans hc) hb, hc, bp,
+        by linarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) m) lk]⟩
+    · refine ⟨m * b, Nat.lcm_dvd (dvd_mul_right ..) (dvd_mul_of_dvd_right hb m),
+        dvd_mul_of_dvd_right hc m, Nat.mul_pos (by omega) bp, ?_⟩
+      have mp : 0 < (m : ℝ) := by exact_mod_cast (show 0 < m by omega)
+      rw [Nat.cast_mul, log_mul mp.ne' (by positivity), mul_add]
+      have ml : log m ≤ log K := log_le_log mp (by exact_mod_cast (show m ≤ K by omega))
+      linarith [mul_le_mul_of_nonneg_left ml hy, mul_le_mul_of_nonneg_right (le_of_not_ge hm) lk]
+
+theorem lcm_cutoff (L : Multiset ℕ) (y : ℝ) (hy : 0 ≤ y) (K : ℕ) (hk : 1 ≤ K)
+    (size : L.sum ≤ K) (hp : 0 < L.lcm) :
+    y * log L.lcm ≤ 7 * y ^ 2 + K * log K := by
+  have nz := mt (Multiset.lcm_eq_zero_iff L).mpr hp.ne'
+  obtain ⟨b, hb, _, bp, h⟩ := cover L y hy K hk size nz
+  have h₁ := mul_le_mul_of_nonneg_left
+    (log_le_log (by exact_mod_cast hp) (Nat.cast_le.mpr (Nat.le_of_dvd bp hb))) hy
+  have h₂ : log (Nat.lcmUpto ⌊y⌋₊) ≤ 7 * y := by
+    rw [← Chebyshev.psi_eq_log_lcmUpto]
+    have l : log 4 ≤ 3 := by linarith [log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 4)]
+    have := Chebyshev.psi_le_const_mul_self (Nat.cast_nonneg (α := ℝ) ⌊y⌋₊)
+    nlinarith [Nat.floor_le hy]
+  have lk : 0 ≤ log K := log_nonneg (by exact_mod_cast hk)
+  linarith [mul_le_mul_of_nonneg_left h₂ hy, mul_le_mul_of_nonneg_right
+    (Nat.cast_le.mpr size : (L.sum : ℝ) ≤ K) lk]
+
+private lemma coarse {k d D : ℝ} (hk : 1 ≤ k) (hd : 1 ≤ d) :
+    2 * (k + d) + 8 * k * (k + d) ^ 2 * (D * k) ^ 2 ≤ (4 + 32 * D ^ 2) * k ^ 5 * d ^ 2 := by
+  have big : k + d ≤ 2 * k * d := by nlinarith
+  have p : k * d ≤ k ^ 5 * d ^ 2 := by
+    have h : k ^ 1 ≤ k ^ 5 := pow_le_pow_right₀ hk (by decide)
+    have h' : d ^ 1 ≤ d ^ 2 := pow_le_pow_right₀ hd (by decide)
+    rw [pow_one] at h h'
+    gcongr
+  calc
+    _ ≤ 4 * (k ^ 5 * d ^ 2) + 8 * k * (2 * k * d) ^ 2 * (D * k) ^ 2 := by
+      apply add_le_add (by linarith)
+      gcongr
+    _ = _ := by ring
+
+/-- A logarithmic lower estimate on the order of the cycles needed by a small machine. -/
+private lemma long_period {x C d k : ℝ} (hc : 0 < C)
+    (lc : log C ≤ x / 4) (lx : log x ≤ x / 40) (hk : 1 ≤ k) (hd : 1 ≤ d)
+    (small : k ≤ x ^ 2) (h : x ≤ log (C * k ^ 5 * d ^ 2)) :
+    x / 4 ≤ log d := by
+  have kp : 0 < k := by linarith
+  have dp : 0 < d := by linarith
+  have kl := log_le_log kp small
+  rw [log_pow] at kl
+  rw [log_mul (by positivity) (by positivity), log_mul hc.ne' (by positivity),
+    log_pow, log_pow] at h
+  norm_num at kl h
+  linarith
+
+open List in
+theorem lower (ab : a ≠ b) (hd : 0 < δ) :
+    ∀ᶠ n : ℕ in atTop, ∀ k, Can k (replicate n a ++ replicate n b) δ →
+      (log n) ^ 2 ≤ 2688 * k * log (log n) := by
+  let D := 16 / δ ^ 2
+  let C := 4 + 32 * D ^ 2
+  have dpos : 0 < D := by unfold D; positivity
+  have cpos : 0 < C := by unfold C; positivity
+  have tend : Tendsto (fun n : ℕ => log n) atTop atTop :=
+    tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  filter_upwards [eventually_gt_atTop 0, tend.eventually (eventually_ge_atTop 2),
+      tend.eventually (eventually_ge_atTop (4 * log C)),
+      tend.eventually (tendsto_log_atTop.eventually (eventually_ge_atTop 1)),
+      tend.eventually (isLittleO_log_id_atTop.bound (show 0 < (1 / 40 : ℝ) by norm_num))]
+      with n hn hx hc hl ho
+  let x := log n
+  change ‖log x‖ ≤ _ * ‖x‖ at ho
+  rw [Real.norm_of_nonneg (show 0 ≤ log x by linarith), Real.norm_of_nonneg
+    (show 0 ≤ x by linarith)] at ho
+  intro k h
+  have pk : 0 < k := Nat.pos_of_ne_zero fun e => no_zero (e ▸ h)
+  have hk : (1 : ℝ) ≤ k := by exact_mod_cast pk
+  change x ^ 2 ≤ 2688 * k * log x
+  by_cases small : (k : ℝ) ≤ x ^ 2
+  · have scale : 3 * (k : ℝ) + 1 ≤ D * k * (δ / 2) ^ 2 := by
+      have : D * k * (δ / 2) ^ 2 = 4 * k := by unfold D; field_simp; ring
+      linarith
+    obtain ⟨L, size, hp, top⟩ := landau ab hd (by positivity : 0 < D * k) scale h
+    have lp : (1 : ℝ) ≤ L.lcm := by exact_mod_cast hp
+    have ld := long_period cpos (by linarith) (by linarith) hk lp small
+      (log_le_log (by positivity : 0 < (n : ℝ)) (top.trans (coarse (D := D) hk lp)))
+    have hy : 0 ≤ x / 56 := by linarith
+    have cut := lcm_cutoff L (x / 56) hy (2 * k) (by omega) size hp
+    push_cast at cut
+    have h3 : 2 * (k : ℝ) ≤ x ^ 3 := by nlinarith [mul_le_mul_of_nonneg_right hx (sq_nonneg x)]
+    have hlog := log_le_log (by positivity) h3
+    rw [log_pow] at hlog
+    norm_num at hlog
+    linarith [mul_le_mul_of_nonneg_left ld hy, mul_le_mul_of_nonneg_left hlog
+      (Nat.cast_nonneg (α := ℝ) k)]
+  · nlinarith [mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg (α := ℝ) k)]
+
+end Gill.Growth
+
+
+========== LeanSmallProblems/GillMod.lean ==========
+
+module
+
+public import LeanSmallProblems.GillBound
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Data.Nat.GCD.BigOperators
+
+/-! A finite upper bound for two runs via a random choice of modulus. -/
+
+@[expose] public section
+noncomputable section
+namespace Gill.Modular
+open Finset List
+variable {A Q : Type} {q m K L t : ℕ} {a b : A}
+
+section
+variable [Fintype Q] (init : Fin q → Q) (hq : 0 < (q : ℝ))
+    (step : Q → A → Q) (ok : Q → Prop)
+open scoped Classical in
+private def machine (hq : 0 < (q : ℝ)) (init : Fin q → Q)
+    (step : Q → A → Q) (ok : Q → Prop) : PFA A (Fintype.card Q) where
+  start i := (∑ j, if Fintype.equivFin Q (init j) = i then (1 : ℝ) else 0) / q
+  nonneg i := div_nonneg (sum_nonneg fun _ _ => by split <;> norm_num) hq.le
+  total := by
+    simp only [div_eq_mul_inv, ← sum_mul]
+    rw [sum_comm]
+    simp [hq.ne']
+  P a i j := if Fintype.equivFin Q (step ((Fintype.equivFin Q).symm i) a) = j then 1 else 0
+  pos a i j := by split <;> norm_num
+  row a i := by simp
+  accept i := if ok ((Fintype.equivFin Q).symm i) then 1 else 0
+  binary i := by split <;> simp
+
+open scoped Classical in
+private def hits (init : Fin q → Q) (step : Q → A → Q) (ok : Q → Prop) (w : List A) :=
+  univ.filter fun i => ok (w.foldl step (init i))
+
+omit [Fintype Q] in
+private theorem hit (w : List A) (i : Fin q) :
+    i ∈ hits init step ok w ↔ ok (w.foldl step (init i)) := by
+  classical
+  unfold hits
+  exact ⟨fun h => (Finset.mem_filter.mp h).2, fun h => Finset.mem_filter.mpr ⟨mem_univ _, h⟩⟩
+
+open scoped Classical in
+private theorem probability (w : List A) :
+    (machine hq init step ok).score w =
+      ((hits init step ok w).card : ℝ) / q := by
+  classical
+  unfold hits
+  let M := machine hq init step ok
+  have back (v : List A) (x : Q) : M.back v (Fintype.equivFin Q x) =
+      if ok (v.foldl step x) then 1 else 0 := by
+    induction v generalizing x with
+    | nil => simp [PFA.back, M, machine]; split <;> simp_all
+    | cons d v ih =>
+      rw [PFA.back]
+      change (∑ j, (if Fintype.equivFin Q (step ((Fintype.equivFin Q).symm
+        (Fintype.equivFin Q x)) d) = j then (1 : ℝ) else 0) * M.back v j) = _
+      simp only [Equiv.symm_apply_apply, ite_mul, one_mul, zero_mul, sum_ite_eq,
+        mem_univ, ↓reduceIte, ih, foldl_cons]
+      split <;> simp_all
+  rw [PFA.score, PFA.run_eq]
+  change (∑ i, ((∑ j, if Fintype.equivFin Q (init j) = i then (1 : ℝ) else 0) / q)
+    * M.back w i) = _
+  simp only [div_mul_eq_mul_div, sum_mul, ite_mul, one_mul, zero_mul]
+  simp only [div_eq_mul_inv, ← sum_mul]
+  rw [sum_comm]
+  simp only [sum_ite_eq, mem_univ, ↓reduceIte, back, sum_boole]
+end
+
+private abbrev State (K : ℕ) := Option (Option (Fin K))
+
+section
+variable [DecidableEq A] (a b : A) (m p : ℕ) (hp : 0 < p) (hk : p ≤ K)
+private def res (hp : 0 < p) (hk : p ≤ K) (j : ℕ) : State K :=
+  some (some ⟨j % p, (Nat.mod_lt _ hp).trans_le hk⟩)
+
+private def move (a b : A) (m p : ℕ) (hp : 0 < p) (hk : p ≤ K) :
+    State K → A → State K
+  | none, _ => none
+  | some none, d => if d = b then some none else none
+  | some (some i), d =>
+    if d = a then res p hp hk (i.val + 1)
+    else if d = b ∧ i.val = m % p then some none else none
+
+local notation "D" => move a b m p hp hk
+
+private theorem dead (w : List A) : w.foldl D none = none := by
+  induction w with
+  | nil => rfl
+  | cons _ _ ih => exact ih
+
+private theorem second (w : List A) :
+    w.foldl D (some none) = some none ↔ w = replicate w.length b := by
+  induction w with
+  | nil => simp
+  | cons d w ih =>
+    rw [foldl_cons, move, length_cons, replicate_succ]
+    split
+    · simp only [cons.injEq, true_and, *]
+    · simp [dead, *]
+
+private theorem accepts (ab : a ≠ b) (w : List A) (j : ℕ) :
+    w.foldl D (res p hp hk j) = some none ↔
+      ∃ r s, w = replicate r a ++ replicate (s+1) b ∧ (j+r) % p = m % p := by
+  induction w generalizing j with
+  | nil => simp [res, replicate_succ]
+  | cons d w ih =>
+    have eq : D (res p hp hk j) d =
+        if d = a then res p hp hk (j+1)
+        else if d = b ∧ j % p = m % p then some none else none := by
+      simp [res, move, Nat.mod_add_mod]
+    rw [foldl_cons, eq]
+    constructor
+    · split
+      · rename_i h
+        intro acc
+        obtain ⟨r, s, he, hr⟩ := (ih _).mp acc
+        refine ⟨r+1, s, by simp [h, he, replicate_succ], ?_⟩
+        rwa [show j+(r+1) = j+1+r by omega]
+      · split
+        · rintro acc
+          rename_i h
+          refine ⟨0, w.length, ?_, by simpa using h.2⟩
+          rw [replicate_succ]
+          simpa [h.1] using (second a b m p hp hk w).mp acc
+        · simp [dead]
+    · rintro ⟨r, s, he, hr⟩
+      cases r with
+      | zero =>
+        simp only [replicate_zero, nil_append, replicate_succ, cons.injEq] at he
+        obtain ⟨rfl, rfl⟩ := he
+        simp [ab.symm, second, show j % p = m % p by simpa using hr]
+      | succ r =>
+        rw [replicate_succ, cons_append, cons.injEq] at he
+        rw [ite_eq_left he.1, ih]
+        exact ⟨r, s, he.2, by rwa [show j+1+r = j+(r+1) by omega]⟩
+end
+
+private theorem modulus_count (p : Fin q → ℕ) (cop : Pairwise (fun i j => Nat.Coprime (p i) (p j)))
+    (lo : ∀ i, L ≤ p i) (hl : 0 < L) (hm : m < L ^ t)
+    (s : Finset (Fin q)) (d : ℕ) (hd : 0 < d) (le : d ≤ m)
+    (dvd : ∀ i ∈ s, p i ∣ d) : s.card < t := by
+  have prod : (∏ i ∈ s, p i) ∣ d := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert i s hi ih =>
+      rw [prod_insert hi]
+      have hcop : Nat.Coprime (p i) (∏ j ∈ s, p j) :=
+        Nat.coprime_prod_right_iff.mpr fun j hj =>
+          cop (fun eq => hi (eq.symm ▸ hj))
+      exact hcop.mul_dvd_of_dvd_of_dvd (dvd i (by simp)) (ih fun j hj => dvd j (by simp [hj]))
+  by_contra! bad
+  apply (Nat.not_le.mpr hm)
+  calc
+    L ^ t ≤ L^s.card := Nat.pow_le_pow_right hl bad
+    _ = ∏ _i ∈ s, L := (prod_const _).symm
+    _ ≤ ∏ i ∈ s, p i := prod_le_prod fun i _ => lo i
+    _ ≤ d := Nat.le_of_dvd hd prod
+    _ ≤ m := le
+
+/-- Pick one of q coprime moduli uniformly. Count the initial a's until
+the first b, then accept exactly the all-b continuations of a correct residue. -/
+theorem upper (ab : a ≠ b) (p : Fin q → ℕ)
+    (cop : Pairwise (fun i j => Nat.Coprime (p i) (p j)))
+    (lo : ∀ i, L ≤ p i) (hi : ∀ i, p i ≤ K) (hl : 0 < L)
+    (pos : 0 < m) (hm : m < L ^ t) (hq : 0 < q)
+    {δ : ℝ} (gap : (t : ℝ) ≤ (1 - δ) * q) :
+    Can (q * (K + 2)) (replicate m a ++ replicate m b) δ := by
+  classical
+  have hp (i) := hl.trans_le (lo i)
+  let init := fun i => (i, res (p i) (hp i) (hi i) 0)
+  let step := fun (x : Fin q × State K) (c : A) =>
+    (x.1, move a b m (p x.1) (hp x.1) (hi x.1) x.2 c)
+  let ok := fun x : Fin q × State K => x.2 = some none
+  let S := hits init step ok
+  have spec (w : List A) (i : Fin q) : i ∈ S w ↔
+      ∃ r s, w = replicate r a ++ replicate (s+1) b ∧ r % p i = m % p i := by
+    have eq (v : List A) (z : State K) : v.foldl step (i,z) =
+        (i, v.foldl (move a b m (p i) (hp i) (hi i)) z) := by
+      induction v generalizing z with
+      | nil => rfl
+      | cons _ _ ih => exact ih _
+    unfold S
+    rw [hit]
+    simp only [init, eq, ok, accepts a b m _ _ _ ab, zero_add]
+  let target := replicate m a ++ replicate m b
+  have full : S target = univ := eq_univ_of_forall fun i =>
+    (spec target i).mpr ⟨m, m-1, by rw [Nat.sub_add_cancel pos], rfl⟩
+  have size : Fintype.card (Fin q × State K) = q * (K + 2) := by simp [State, Nat.add_assoc]
+  have qp : (0 : ℝ) < q := by exact_mod_cast hq
+  rw [← size]
+  refine ⟨machine qp init step ok, fun w hw hn => ?_⟩
+  have small : (S w).card < t := by
+    by_cases ne : (S w).Nonempty
+    · obtain ⟨r, s, he, _⟩ := (spec w _).mp ne.choose_spec
+      have hr : r ≠ m := by
+        intro e
+        rw [he] at hw
+        simp only [length_append, length_replicate] at hw
+        exact hn (by rwa [e, show s+1 = m by omega] at he)
+      have eq (i) (h : i ∈ S w) : r ≡ m [MOD p i] := by
+        obtain ⟨u, v, he', hu⟩ := (spec w i).mp h
+        have cnt := congrArg (count a) (he.symm.trans he')
+        have cnt : r = u := by simpa [count_replicate, ab.symm] using cnt
+        rwa [cnt]
+      rw [he] at hw
+      simp only [length_append, length_replicate] at hw
+      rcases lt_or_gt_of_ne hr with h | h
+      · exact modulus_count p cop lo hl hm _ (m-r) (by omega) (by omega)
+          fun i hi => (Nat.modEq_iff_dvd' h.le).mp (eq i hi)
+      · exact modulus_count p cop lo hl hm _ (r-m) (by omega) (by omega)
+          fun i hi => (Nat.modEq_iff_dvd' h.le).mp (eq i hi).symm
+    · rw [not_nonempty_iff_eq_empty.mp ne, card_empty]
+      by_contra! bad
+      rw [show t = 0 by omega, pow_zero] at hm
+      omega
+  rw [probability, probability]
+  change ((S w).card : ℝ) / q < ((S target).card : ℝ) / q - δ
+  rw [full, card_univ, Fintype.card_fin, div_self qp.ne', div_lt_iff₀ qp]
+  exact lt_of_lt_of_le (by exact_mod_cast small) gap
+
+end Gill.Modular
+
+
+========== LeanSmallProblems/GillUpper.lean ==========
+
+module
+
+public import LeanSmallProblems.GillMod
+public import Mathlib.NumberTheory.Chebyshev
+
+/-!
+# Counting moduli for the fixed-gap upper bound
+
+Only Chebyshev bounds on the prime counting function are needed.
+We use primes in (L, M L], with M depending only on the gap.
+-/
+
+@[expose] public section
+noncomputable section
+namespace Gill.Growth
+open Real Filter Finset List
+variable {A : Type} {a b : A} {δ : ℝ} {L H M n q : ℕ}
+
+private lemma pi_upper :
+    ∃ N : ℕ, ∀ k : ℕ, N ≤ k → (k.primeCounting : ℝ) * log k ≤ 4 * k := by
+  have h : ∀ᶠ k : ℕ in atTop, (k.primeCounting : ℝ) * log k ≤ 4 * k := by
+    filter_upwards [eventually_gt_atTop 1, tendsto_natCast_atTop_atTop.eventually
+      (Chebyshev.eventually_primeCounting_le (show (0:ℝ) < 1 by norm_num))] with k hk hk'
+    rw [Nat.floor_natCast] at hk'
+    have l : log 4 ≤ 3 := by linarith [log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 4)]
+    exact ((le_div_iff₀ (log_pos (by exact_mod_cast hk))).mp hk').trans
+      (mul_le_mul_of_nonneg_right (by linarith) (by positivity))
+  exact eventually_atTop.1 h
+
+private lemma scale (hd : δ < 1) :
+    ∃ M : ℕ, 1 ≤ M ∧ 2 ≤ (1 - δ) * (M * log 2 / 2 - 4) := by
+  have d : 0 < 1 - δ := by linarith
+  have l : 0 < log 2 := log_pos (by norm_num)
+  obtain ⟨m, hm⟩ := exists_nat_gt ((2 / (1 - δ) + 4) * 2 / log 2)
+  refine ⟨m + 1, by omega, ?_⟩
+  rw [mul_comm, ← div_le_iff₀ d]
+  push_cast
+  linarith [(div_lt_iff₀ l).mp hm]
+
+private lemma interval (hd : δ < 1) (hL : 4 ≤ L) (hm : 1 ≤ M) (hml : M ≤ L)
+    (sc : 2 ≤ (1 - δ) * (M * log 2 / 2 - 4))
+    (pl : (L.primeCounting : ℝ) * log L ≤ 4 * L)
+    (ph : ((M * L).primeCounting : ℝ) * log (↑(M * L) : ℝ) ≤ 4 * (↑(M * L) : ℝ)) :
+    let S := (M * L).primesLE \ L.primesLE
+    2 * (L : ℝ) ≤ (1 - δ) * (S.card * log L) ∧ S.card * log L ≤ 4 * (↑(M * L) : ℝ) := by
+  let H := M * L
+  have lh : L ≤ H := Nat.le_mul_of_pos_left _ hm
+  have h₀ : 0 < (L : ℝ) := by exact_mod_cast (show 0 < L by omega)
+  have h₁ : 0 < log L := log_pos (by exact_mod_cast (show 1 < L by omega))
+  have sub := Nat.primesLE_mono lh
+  have ns := card_le_card sub
+  rw [Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at ns
+  dsimp only
+  rw [card_sdiff_of_subset sub, Nat.primesLE_card_eq_primeCounting,
+    Nat.primesLE_card_eq_primeCounting, Nat.cast_sub ns, sub_mul _ _ (log L)]
+  have hep : 0 < (H : ℝ) := lt_of_lt_of_le h₀ (by exact_mod_cast lh)
+  have logh := log_le_log h₀ (Nat.cast_le.mpr lh)
+  have logh' : log H ≤ 2 * log L := by
+    have h2 : (H : ℝ) ≤ (L : ℝ) ^ 2 := by
+      unfold H
+      push_cast
+      rw [sq]
+      gcongr
+    have := log_le_log hep h2
+    rw [log_pow] at this
+    norm_num at this
+    exact this
+  constructor
+  · have h := (div_le_iff₀ (h₁.trans_le logh)).mp
+      (Chebyshev.pi_ge_of_four_le (hL.trans lh))
+    have aux : (M * log 2 / 2 - 4) * L ≤
+        H.primeCounting * log L - L.primeCounting * log L := by
+      have u := mul_le_mul_of_nonneg_left logh' (Nat.cast_nonneg (α := ℝ) H.primeCounting)
+      have he : (H : ℝ) = M * (L : ℝ) := by simp [H]
+      rw [he] at h u
+      linarith
+    apply (mul_le_mul_of_nonneg_right sc h₀.le).trans
+    rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left aux (by linarith : 0 ≤ 1 - δ)
+  · have := mul_le_mul_of_nonneg_left logh (Nat.cast_nonneg (α := ℝ) H.primeCounting)
+    exact (sub_le_self _ (mul_nonneg (Nat.cast_nonneg _) h₁.le)).trans (this.trans ph)
+
+private lemma choose_moduli (ab : a ≠ b) (hn : 0 < n) (hL : 1 < L) (lx : log n ≤ L)
+    (S : Finset ℕ) (hs : ∀ p ∈ S, L ≤ p ∧ p ≤ H ∧ Nat.Prime p)
+    (budget : 2 * (L : ℝ) ≤ (1 - δ) * (S.card * log L)) :
+    Can (S.card * (H + 2)) (replicate n a ++ replicate n b) δ := by
+  let e := S.equivFin.symm
+  let p := fun i => (e i).val
+  have spec (i) : L ≤ p i ∧ p i ≤ H ∧ Nat.Prime (p i) := hs _ (e i).property
+  have hp : 0 < log L := log_pos (by exact_mod_cast hL)
+  have hx : 0 ≤ log n := log_nonneg (by exact_mod_cast hn)
+  let t := ⌊log n / log L⌋₊ + 1
+  have hm : n < L ^ t := by
+    have ht := (div_lt_iff₀ hp).mp (Nat.lt_floor_add_one (log n / log L))
+    have g : log n < log ((L : ℝ) ^ t) := by
+      rw [log_pow]
+      simpa [t] using ht
+    have := (log_lt_log_iff (by positivity) (by positivity)).mp g
+    exact_mod_cast this
+  have hg : (t : ℝ) ≤ (1 - δ) * S.card := by
+    rw [← mul_le_mul_iff_left₀ hp, mul_assoc]
+    have ht := (le_div_iff₀ hp).mp (Nat.floor_le (div_nonneg hx hp.le))
+    simp only [t, Nat.cast_add, Nat.cast_one, add_mul, one_mul]
+    linarith [log_le_sub_one_of_pos (by positivity : 0 < (L : ℝ))]
+  have hq : 0 < S.card := by
+    by_contra! h
+    have he : S.card = 0 := by omega
+    rw [he, Nat.cast_zero, zero_mul, mul_zero] at budget
+    have : 0 < (L : ℝ) := by positivity
+    linarith
+  refine Modular.upper ab p ?_ (fun i => (spec i).1) (fun i => (spec i).2.1)
+    (by omega) hn hm hq hg
+  intro i j hij
+  apply (Nat.coprime_primes (spec i).2.2 (spec j).2.2).mpr
+  exact fun h => hij (e.injective (Subtype.ext h))
+
+theorem upper (ab : a ≠ b) (hd : δ < 1) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,
+      ∃ k, Can k (replicate n a ++ replicate n b) δ ∧
+        (k : ℝ) * log (log n) ≤ C * (log n) ^ 2 := by
+  obtain ⟨M, hm, sc⟩ := scale hd
+  obtain ⟨N, bound⟩ := pi_upper
+  refine ⟨32 * (M : ℝ) ^ 2, by positivity, ?_⟩
+  have tend : Tendsto (fun n : ℕ => log n) atTop atTop :=
+    tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  filter_upwards [eventually_gt_atTop 0, tend.eventually (eventually_ge_atTop 4),
+    tend.eventually (eventually_ge_atTop (M : ℝ)), tend.eventually (eventually_ge_atTop (N : ℝ))]
+    with n hn hx hz hn'
+  let L := ⌈log n⌉₊
+  let H := M * L
+  let S := H.primesLE \ L.primesLE
+  have hl : log n ≤ L := Nat.le_ceil _
+  have l₁ : 4 ≤ L := by exact_mod_cast hx.trans hl
+  have l₂ : M ≤ L := by exact_mod_cast hz.trans hl
+  have l₃ : N ≤ L := by exact_mod_cast hn'.trans hl
+  have lh : L ≤ H := Nat.le_mul_of_pos_left _ hm
+  obtain ⟨budget, cost⟩ := interval hd l₁ hm l₂ sc (bound _ l₃) (bound _ (l₃.trans lh))
+  have spec : ∀ p ∈ S, L ≤ p ∧ p ≤ H ∧ Nat.Prime p := by
+    intro p hp
+    obtain ⟨p₁, p₂⟩ := mem_sdiff.mp hp
+    have pr := Nat.mem_primesLE.mp p₁
+    exact ⟨le_of_not_ge (fun h => p₂ (Nat.mem_primesLE.mpr ⟨h, pr.2⟩)), pr⟩
+  refine ⟨_, choose_moduli ab hn (by omega : 1 < L) hl S spec budget, ?_⟩
+  have xx : 0 < log n := by linarith
+  have hq := (mul_le_mul_of_nonneg_left (log_le_log xx hl)
+    (Nat.cast_nonneg (α := ℝ) S.card)).trans cost
+  have hh : (H : ℝ) ≤ 2 * M * log n := by
+    have ll : (L : ℝ) ≤ 2 * log n := by linarith [Nat.ceil_lt_add_one xx.le]
+    change (↑(M * L) : ℝ) ≤ _
+    rw [Nat.cast_mul]
+    linarith [mul_le_mul_of_nonneg_left ll (Nat.cast_nonneg (α := ℝ) M)]
+  have hh' : (2 : ℝ) ≤ H := by exact_mod_cast (show 2 ≤ H by omega)
+  rw [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat, mul_right_comm]
+  calc
+    _ ≤ 4 * (H : ℝ) * (2 * H) := by gcongr; linarith
+    _ = 8 * (H : ℝ) ^ 2 := by ring
+    _ ≤ 8 * (2 * M * log n) ^ 2 := by gcongr
+    _ = _ := by ring
+
+end Gill.Growth
+
+
+========== LeanSmallProblems/GillGrowth.lean ==========
+
+module
+
+public import LeanSmallProblems.GillLower
+public import LeanSmallProblems.GillUpper
+
+/-!
+# Fixed-gap probabilistic automatic complexity of two equal runs
+
+Gill, arXiv:2402.13376v4, Definitions 1.1–1.3 and Question 1.4.
+The gap is strict. The minimum is taken separately for each word.
+-/
+
+@[expose] public section
+noncomputable section
+namespace Gill
+open Filter Asymptotics Real List
+variable {A : Type} {a b : A} {δ : ℝ}
+
+/-- The least number of states for which a machine wins by more than δ. -/
+def states (w : List A) (δ : ℝ) (hd : δ < 1) : ℕ :=
+  (exact_exists w hd).choose
+
+theorem states_exact (w : List A) (hd : δ < 1) : Exact (states w δ hd) w δ :=
+  (exact_exists w hd).choose_spec
+
+theorem states_le {k : ℕ} {w : List A} (hd : δ < 1) (hk : Can k w δ) :
+    states w δ hd ≤ k :=
+  le_of_not_gt fun h => (states_exact w hd).2 k h hk
+
+/-- Sharp growth for fixed positive gap on aⁿbⁿ over any alphabet with a ≠ b. -/
+theorem two_runs_theta (ab : a ≠ b) (hδ : 0 < δ) (hd : δ < 1) :
+    (fun n : ℕ => (states (replicate n a ++ replicate n b) δ hd : ℝ))
+      =Θ[atTop] (fun n : ℕ => (log n) ^ 2 / log (log n)) := by
+  have tend : Tendsto (fun n : ℕ => log (log n)) atTop atTop :=
+    tendsto_log_atTop.comp (tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
+  have pos := tend.eventually (eventually_gt_atTop 0)
+  constructor
+  · obtain ⟨C, _, bound⟩ := Growth.upper ab hd
+    apply IsBigO.of_bound C
+    filter_upwards [pos, bound] with n hn h
+    obtain ⟨k, hk, cost⟩ := h
+    change 0 < log (log n) at hn
+    simp only [Real.norm_of_nonneg (Nat.cast_nonneg _), Real.norm_of_nonneg
+      (div_nonneg (sq_nonneg (log n)) hn.le)]
+    rw [← mul_div_assoc, le_div_iff₀ hn]
+    exact (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (states_le hd hk)) hn.le).trans cost
+  · apply IsBigO.of_bound 2688
+    filter_upwards [pos, Growth.lower ab hδ] with n hn h
+    change 0 < log (log n) at hn
+    simp only [Real.norm_of_nonneg (Nat.cast_nonneg _), Real.norm_of_nonneg
+      (div_nonneg (sq_nonneg (log n)) hn.le)]
+    rw [div_le_iff₀ hn]
+    exact h _ (states_exact _ hd).1
+
+end Gill
+
+
+========== scripts/gill/Check.lean ==========
+
+import LeanSmallProblems.GillGrowth
+
+/- Audit the interfaces without relying on the short names of the gap
+and minimum predicates. Run with lake env lean scripts/gill/Check.lean. -/
+
+open Gill List Real Asymptotics Filter
+variable {A : Type} {δ : ℝ} (w : List A) (hd : δ < 1)
+
+#print Gill.PFA
+#print Gill.PFA.run
+#print Gill.PFA.step
+#print Gill.PFA.score
+
+example {k : ℕ} (M : PFA A k) :
+    M.Wins w δ ↔ ∀ v : List A, v.length = w.length → v ≠ w → M.score w - M.score v > δ := by
+  unfold PFA.Wins
+  refine forall_congr' fun v => ?_
+  constructor <;> intro h hl hv <;> linarith [h hl hv]
+
+example :
+    IsLeast {k | ∃ M : PFA A k, ∀ v : List A, v.length = w.length → v ≠ w →
+      M.score v < M.score w - δ} (states w δ hd) :=
+  ⟨(states_exact w hd).1, fun _ h => states_le hd h⟩
+
+example {a b : A} (ab : a ≠ b) (hδ : 0 < δ) :
+    (fun n : ℕ => (states (replicate n a ++ replicate n b) δ hd : ℝ))
+      =Θ[atTop] (fun n : ℕ => (log n) ^ 2 / log (log n)) :=
+  two_runs_theta ab hδ hd
+
+#check Gill.two_runs_theta
+#print axioms Gill.Period.cycles
+#print axioms Gill.Period.approx
+#print axioms Gill.landau
+#print axioms Gill.Modular.upper
+#print axioms Gill.Growth.lcm_cutoff
+#print axioms Gill.Growth.lower
+#print axioms Gill.Growth.upper
+#print axioms Gill.states_exact
+#print axioms Gill.states_le
+#print axioms Gill.two_runs_theta
+
+
+========== 补充脚本  scripts/gill/SourceAudit.lean ==========
+
+import LeanSmallProblems.GillGrowth
+import Mathlib.LinearAlgebra.Matrix.DotProduct
+import Mathlib.Data.Set.Finite.List
+import Mathlib.Data.Finset.Max
+
+/- Additional checks for the Gill code at 7afdece. This file is external to
+the pinned revision. It does not change any definition in that revision. -/
+namespace GillReview
+open Gill List Filter Asymptotics Real Matrix
+variable {A : Type} {k : ℕ} (M : PFA A k)
+
+def transitions (w : List A) : Matrix (Fin k) (Fin k) ℝ :=
+  (w.map (fun c => Matrix.of (M.P c))).prod
+
+theorem row_formula (w : List A) (p : Fin k → ℝ) :
+    M.run w p = (p ᵥ* transitions M w) ⬝ᵥ M.accept := by
+  induction w generalizing p with
+  | nil => simp [PFA.run, transitions, dotProduct]
+  | cons a w ih =>
+    have step : M.step a p = p ᵥ* Matrix.of (M.P a) := by
+      funext j
+      rfl
+    rw [PFA.run, ih, step]
+    simp only [transitions, map_cons, prod_cons, Matrix.vecMul_vecMul]
+
+def rho (w : List A) : ℝ := (M.start ᵥ* transitions M w) ⬝ᵥ M.accept
+
+theorem matrix_score (w : List A) : M.score w = rho M w := row_formula M w M.start
+
+def feasible (w : List A) (δ : ℝ) : Set ℕ :=
+  {j | ∃ Q : PFA A j, ∀ v : List A, v.length = w.length → v ≠ w →
+       rho Q w - rho Q v > δ}
+
+theorem iff_can (w : List A) (δ : ℝ) (j : ℕ) :
+    j ∈ feasible w δ ↔ Can j w δ := by
+  unfold feasible Can PFA.Wins
+  simp only [Set.mem_ofPred_eq, matrix_score]
+  apply exists_congr
+  intro Q
+  apply forall_congr'
+  intro v
+  constructor <;> intro h hl hn <;> linarith [h hl hn]
+
+theorem least (w : List A) {δ : ℝ} (hd : δ < 1) :
+    IsLeast (feasible w δ) (states w δ hd) := by
+  exact ⟨(iff_can _ _ _).mpr (states_exact w hd).1,
+    fun j hj => states_le hd ((iff_can _ _ _).mp hj)⟩
+
+/-- An independently written minimum over the explicit matrix model.
+The infimum of naturals agrees here with the attained least element. -/
+theorem statement {a b : A} {δ : ℝ} (ab : a ≠ b) (hδ : 0 < δ) (hd : δ < 1) :
+    (fun n : ℕ => ((sInf (feasible (replicate n a ++ replicate n b) δ) : ℕ) : ℝ))
+      =Θ[atTop] (fun n : ℕ => (log n) ^ 2 / log (log n)) := by
+  have eq (w : List A) : sInf (feasible w δ) = states w δ hd :=
+    (least w hd).csInf_eq
+  simp_rw [eq]
+  exact two_runs_theta ab hδ hd
+
+#print axioms row_formula
+#print axioms matrix_score
+#print axioms iff_can
+#print axioms least
+#print axioms statement
+/-- The set in Gill v4, Definition 1.1. -/
+def gaps (w : List A) : Set ℝ :=
+  (fun v => rho M w - rho M v) '' {v | v.length = w.length ∧ v ≠ w}
+
+theorem gap_attained [Finite A] (w : List A)
+    (hr : ∃ v, List.length v = w.length ∧ v ≠ w) :
+    IsLeast (gaps M w) (sInf (gaps M w)) := by
+  classical
+  have fin : (gaps M w).Finite :=
+    ((List.finite_length_eq A w.length).subset
+      (show {v | List.length v = w.length ∧ v ≠ w} ⊆ _ from fun _ hv => hv.1)).image _
+  obtain ⟨v,hl,hv⟩ := hr
+  have ne : (gaps M w).Nonempty := ⟨_,v,⟨hl,hv⟩,rfl⟩
+  have h := fin.toFinset.isLeast_min' (by simpa using ne)
+  have l : IsLeast (gaps M w) (fin.toFinset.min' (by simpa using ne)) := by
+    simpa only [Set.Finite.coe_toFinset] using h
+  rwa [l.csInf_eq]
+
+def gillSet (w : List A) (δ : ℝ) : Set ℕ :=
+  {j | ∃ Q : PFA A j, sInf (gaps Q w) > δ}
+
+theorem gill_eq [Finite A] (w : List A) (δ : ℝ)
+    (hr : ∃ v, List.length v = w.length ∧ v ≠ w) :
+    gillSet w δ = feasible w δ := by
+  ext j
+  change (∃ Q : PFA A j, sInf (gaps Q w) > δ) ↔ _
+  unfold feasible
+  simp only [Set.mem_ofPred_eq]
+  apply exists_congr
+  intro Q
+  have l := gap_attained Q w hr
+  constructor
+  · intro h v hl hv
+    exact lt_of_lt_of_le h (l.2 (show rho Q w - rho Q v ∈ gaps Q w from ⟨v,⟨hl,hv⟩,rfl⟩))
+  · intro h
+    obtain ⟨v,⟨hl,hv⟩,eq⟩ := l.1
+    rw [← eq]
+    exact h v hl hv
+
+theorem gill_min [Finite A] {a b : A} (ab : a ≠ b) {n : ℕ} (hn : 0 < n)
+    {δ : ℝ} (hd : δ < 1) :
+    IsLeast (gillSet (replicate n a ++ replicate n b) δ)
+      (states (replicate n a ++ replicate n b) δ hd) := by
+  have rival : replicate (n+n) b ≠ replicate n a ++ replicate n b := by
+    intro eq
+    cases n with
+    | zero => omega
+    | succ n =>
+      simp only [replicate_succ, cons_append] at eq
+      exact ab (List.cons.inj eq).1.symm
+  rw [gill_eq _ _ ⟨replicate (n+n) b,by simp,rival⟩]
+  exact least _ hd
+
+theorem gill_theta [Finite A] {a b : A} {δ : ℝ} (ab : a ≠ b) (hδ : 0 < δ) (hd : δ < 1) :
+    (fun n : ℕ => ((sInf (gillSet (replicate n a ++ replicate n b) δ) : ℕ) : ℝ))
+      =Θ[atTop] (fun n : ℕ => (log n) ^ 2 / log (log n)) := by
+  have h : (fun n : ℕ => ((sInf (gillSet (replicate n a ++ replicate n b) δ) : ℕ) : ℝ))
+      =ᶠ[atTop] (fun n : ℕ => (states (replicate n a ++ replicate n b) δ hd : ℝ)) := by
+    filter_upwards [eventually_gt_atTop 0] with n hn
+    rw [(gill_min ab hn hd).csInf_eq]
+  exact h.trans_isTheta (two_runs_theta ab hδ hd)
+
+#check gill_theta
+#print axioms gap_attained
+#print axioms gill_eq
+#print axioms gill_min
+#print axioms gill_theta
+end GillReview
+
+-- Display the actual types together with the dependency report.
+#check Gill.Period.cycles
+#check Gill.Period.approx
+#check Gill.landau
+#check Gill.Modular.upper
+#check Gill.Growth.lcm_cutoff
+#check Gill.Growth.lower
+#check Gill.Growth.upper
+#check Gill.states_exact
+#check Gill.states_le
+#check Gill.two_runs_theta
+#check Chebyshev.pi_ge_of_four_le
+#check Chebyshev.eventually_primeCounting_le
+#check Chebyshev.psi_le_const_mul_self
+#check Chebyshev.psi_eq_log_lcmUpto
+
+
+========== 作者侧记录 1 / 原始模块构建与 Check.lean ==========
+
+7afdecec3ad76c45228edaabe7fe22565d0d4f98
+31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Lake version 5.0.0-src+0b77e12 (Lean version 4.37.0-rc1)
+✔ [5799/5816] Built LeanSmallProblems.Gill (1.9s)
+✔ [5801/5816] Built LeanSmallProblems.GillGap (5.1s)
+✔ [5803/5816] Built LeanSmallProblems.GillBound (1.3s)
+✔ [5805/5816] Built LeanSmallProblems.GillMod (2.6s)
+✔ [5807/5816] Built LeanSmallProblems.GillPeriod (3.2s)
+✔ [5809/5816] Built LeanSmallProblems.GillUpper (3.9s)
+✔ [5811/5816] Built LeanSmallProblems.GillLandau (3.4s)
+✔ [5813/5816] Built LeanSmallProblems.GillLower (4.1s)
+✔ [5815/5816] Built LeanSmallProblems.GillGrowth (1.4s)
+Build completed successfully (5816 jobs).
+structure Gill.PFA (A : Type) (n : ℕ) : Type
+number of parameters: 2
+fields:
+  Gill.PFA.start : Fin n → ℝ
+  Gill.PFA.nonneg : ∀ (i : Fin n), 0 ≤ self.start i
+  Gill.PFA.total : ∑ i, self.start i = 1
+  Gill.PFA.P : A → Fin n → Fin n → ℝ
+  Gill.PFA.pos : ∀ (a : A) (i j : Fin n), 0 ≤ self.P a i j
+  Gill.PFA.row : ∀ (a : A) (i : Fin n), ∑ j, self.P a i j = 1
+  Gill.PFA.accept : Fin n → ℝ
+  Gill.PFA.binary : ∀ (i : Fin n), self.accept i = 0 ∨ self.accept i = 1
+constructor:
+  Gill.PFA.mk {A : Type} {n : ℕ} (start : Fin n → ℝ) (nonneg : ∀ (i : Fin n), 0 ≤ start i) (total : ∑ i, start i = 1)
+    (P : A → Fin n → Fin n → ℝ) (pos : ∀ (a : A) (i j : Fin n), 0 ≤ P a i j)
+    (row : ∀ (a : A) (i : Fin n), ∑ j, P a i j = 1) (accept : Fin n → ℝ)
+    (binary : ∀ (i : Fin n), accept i = 0 ∨ accept i = 1) : PFA A n
+def Gill.PFA.run : {A : Type} → {n : ℕ} → PFA A n → List A → (Fin n → ℝ) → ℝ :=
+fun {A} {n} M x x_1 => List.brecOn (motive := fun x => (Fin n → ℝ) → ℝ) x (PFA.run._f M) x_1
+def Gill.PFA.step : {A : Type} → {n : ℕ} → PFA A n → A → (Fin n → ℝ) → Fin n → ℝ :=
+fun {A} {n} M a p j => ∑ i, p i * M.P a i j
+def Gill.PFA.score : {A : Type} → {n : ℕ} → PFA A n → List A → ℝ :=
+fun {A} {n} M w => M.run w M.start
+Gill.two_runs_theta {A : Type} {a b : A} {δ : ℝ} (ab : a ≠ b) (hδ : 0 < δ) (hd : δ < 1) :
+  (fun n => ↑(states (replicate n a ++ replicate n b) δ hd)) =Θ[atTop] fun n => log ↑n ^ 2 / log (log ↑n)
+'Gill.Period.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gill.Period.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gill.landau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gill.Modular.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gill.Growth.lcm_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gill.Growth.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gill.Growth.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gill.states_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gill.states_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gill.two_runs_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+========== 作者侧记录 2 / 增补脚本 SourceAudit.lean ==========
+
+'GillReview.row_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GillReview.matrix_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GillReview.iff_can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GillReview.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GillReview.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+GillReview.gill_theta {A : Type} [Finite A] {a b : A} {δ : ℝ} (ab : a ≠ b) (hδ : 0 < δ) (hd : δ < 1) :
+  (fun n => ↑(sInf (gillSet (replicate n a ++ replicate n b) δ))) =Θ[atTop] fun n => log ↑n ^ 2 / log (log ↑n)
+'GillReview.gap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GillReview.gill_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GillReview.gill_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GillReview.gill_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gill.Period.cycles {k : ℕ} (f : Fin k → Fin k) :
+  ∃ L, L.sum ≤ k ∧ 0 < L.lcm ∧ ∀ (d : ℕ), L.lcm ∣ d → ∀ (i : Fin k), f^[k + d] i = f^[k] i
+Gill.Period.approx {k : ℕ} {A : Type} (M : Gill.PFA A k) (a : A) (x : ℕ → Fin k → ℝ)
+  (hx : ∀ (t : ℕ), x (t + 1) = Gill.Period.avg M a (x t)) (unit : ∀ (t : ℕ) (i : Fin k), 0 ≤ x t i ∧ x t i ≤ 1)
+  (N T : ℕ) (R : ℝ) (hr : 0 ≤ R) :
+  ∃ L,
+    L.sum ≤ k ∧
+      0 < L.lcm ∧
+        ∀ (d : ℕ),
+          L.lcm ∣ d →
+            N + (k + d) ≤ T →
+              ∀ (i : Fin k),
+                ↑N * R * (x (N + k + d) i - x (N + k) i) ^ 2 ≤ 4 * ↑k * (↑k + ↑d) ^ 2 * R ^ 2 + (↑N + ↑T) * ↑k
+Gill.landau {A : Type} {k m : ℕ} {a b : A} {δ R : ℝ} (ab : a ≠ b) (hδ : 0 < δ) (hr : 0 < R)
+  (scale : 3 * ↑k + 1 ≤ R * (δ / 2) ^ 2) (h : Gill.Can k (List.replicate m a ++ List.replicate m b) δ) :
+  ∃ L, L.sum ≤ 2 * k ∧ 0 < L.lcm ∧ ↑m ≤ 2 * (↑k + ↑L.lcm) + 8 * ↑k * (↑k + ↑L.lcm) ^ 2 * R ^ 2
+Gill.Modular.upper {A : Type} {q m K L t : ℕ} {a b : A} (ab : a ≠ b) (p : Fin q → ℕ)
+  (cop : Pairwise fun i j => (p i).Coprime (p j)) (lo : ∀ (i : Fin q), L ≤ p i) (hi : ∀ (i : Fin q), p i ≤ K)
+  (hl : 0 < L) (pos : 0 < m) (hm : m < L ^ t) (hq : 0 < q) {δ : ℝ} (gap : ↑t ≤ (1 - δ) * ↑q) :
+  Gill.Can (q * (K + 2)) (List.replicate m a ++ List.replicate m b) δ
+Gill.Growth.lcm_cutoff (L : Multiset ℕ) (y : ℝ) (hy : 0 ≤ y) (K : ℕ) (hk : 1 ≤ K) (size : L.sum ≤ K) (hp : 0 < L.lcm) :
+  y * Real.log ↑L.lcm ≤ 7 * y ^ 2 + ↑K * Real.log ↑K
+Gill.Growth.lower {A : Type} {a b : A} {δ : ℝ} (ab : a ≠ b) (hd : 0 < δ) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    ∀ (k : ℕ),
+      Gill.Can k (List.replicate n a ++ List.replicate n b) δ → Real.log ↑n ^ 2 ≤ 2688 * ↑k * Real.log (Real.log ↑n)
+Gill.Growth.upper {A : Type} {a b : A} {δ : ℝ} (ab : a ≠ b) (hd : δ < 1) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (n : ℕ) in Filter.atTop,
+        ∃ k, Gill.Can k (List.replicate n a ++ List.replicate n b) δ ∧ ↑k * Real.log (Real.log ↑n) ≤ C * Real.log ↑n ^ 2
+Gill.states_exact {A : Type} {δ : ℝ} (w : List A) (hd : δ < 1) : Gill.Exact (Gill.states w δ hd) w δ
+Gill.states_le {A : Type} {δ : ℝ} {k : ℕ} {w : List A} (hd : δ < 1) (hk : Gill.Can k w δ) : Gill.states w δ hd ≤ k
+Gill.two_runs_theta {A : Type} {a b : A} {δ : ℝ} (ab : a ≠ b) (hδ : 0 < δ) (hd : δ < 1) :
+  (fun n => ↑(Gill.states (List.replicate n a ++ List.replicate n b) δ hd)) =Θ[Filter.atTop] fun n =>
+    Real.log ↑n ^ 2 / Real.log (Real.log ↑n)
+Chebyshev.pi_ge_of_four_le {n : ℕ} (hn : 4 ≤ n) : ↑n * Real.log 2 / Real.log ↑n ≤ ↑n.primeCounting
+Chebyshev.eventually_primeCounting_le {ε : ℝ} (εpos : 0 < ε) :
+  ∀ᶠ (x : ℝ) in Filter.atTop, ↑⌊x⌋₊.primeCounting ≤ (Real.log 4 + ε) * x / Real.log x
+Chebyshev.psi_le_const_mul_self {x : ℝ} (hx : 0 ≤ x) : Chebyshev.psi x ≤ (Real.log 4 + 4) * x
+Chebyshev.psi_eq_log_lcmUpto (n : ℕ) : Chebyshev.psi ↑n = Real.log ↑n.lcmUpto
