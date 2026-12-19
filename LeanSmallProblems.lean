@@ -53,3 +53,4 @@ public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
 public import LeanSmallProblems.TopKPaper
 public import LeanSmallProblems.TopKBarrier
+public import LeanSmallProblems.TopKGolden

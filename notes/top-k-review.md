@@ -1,6 +1,6 @@
 # Sun–Zhu 的阈值问题复核与查重
 
-复核对象是 [df7f420 的 TopKVoting.lean](https://github.com/WSGMReallyAi/lean-small-problems/blob/df7f420094d18e6362ace22996463694d86fb7a0/LeanSmallProblems/TopKVoting.lean)。这次由同一会话重读、重新验证并补等价性证明，未做独立 AI 或人工复核。新结果见[线性上下界](top-k-linear.md)。
+复核对象是 [df7f420 的 TopKVoting.lean](https://github.com/WSGMReallyAi/lean-small-problems/blob/df7f420094d18e6362ace22996463694d86fb7a0/LeanSmallProblems/TopKVoting.lean)。这次由同一会话重读、重新验证并补等价性证明，未做独立 AI 或人工复核。本笔记也收录对 6fdbcfc 的续查。[最小阈值及直接证明](top-k-golden.md)已取代[初次线性上下界](top-k-linear.md)。
 
 ## 原题到底要求什么
 
@@ -18,9 +18,15 @@
 | 0/0=1，正数/0=+∞ | ratio 用扩展非负实数分支，ratio_le | **只在 D≥1 时**证明乘法界等价。若最小成本为零，则有限界要求赢家也为零。原题目标值在阈值范围内严格大于 1。没有套用 Lean 实数的除零运算 |
 | 固定票型和赢家，先对全部相容度量取最坏值 | Paper.distortion | 度量、位置和相容性均在赢家选定后量化。旧版没有把赢家选在度量之后 |
 | 机制下确界与逐票型最小失真 | Paper.W、minimax、guarantee_iff、exact_of_least | 先定义 inf_f sup_σ，再以候选集有限、逐票型取最小者证明等于 sup_σ min_w。机制可依赖票型，不能依赖未报告距离。旧版 IsLeast 是实数乘法界的最小值。已证明它在目标值大于 1 时给出同一 W |
-| §6 对每个 k 存在阈值，严格 n>nₖ | Paper.eventual | k≥1 显式给出。NeZero n 由正整数 n 自动具备。取 nₖ=⌊(2+√2)k⌋，另有 exact_value 的实数条件 |
+| §6 对每个 k 存在阈值，严格 n>nₖ | Paper.eventual | k≥1 显式给出。NeZero n 由正整数 n 自动具备。取 nₖ=⌊(2+√2)k⌋，另有 exact_value 的实数条件。Golden.least_cutoff 取最小值，k=1 见 Golden.plurality |
 
 旧证明的逻辑也逐步复查过。choose 在读入位置之前选定赢家。combine 同时计入上榜者和首选在指定集合外的选民时，只加 max(0,D−2Z)，没有在交集重复计算。finish 的关键差值乘 n² 后为 (n−k)(n−k²−k)−k²，在 n≥k²+k+1 时为正。反向 balanced 的循环票不依赖赢家，选定赢家后再指定直线位置符合对抗顺序。所有结论均不要求多项式时间、匿名性、中立性或严格距离序。
+
+## 续查更正
+
+初查漏掉了一篇有直接推论的论文。用 Exa 追加 Bucklin、generalized Bucklin、4.236、fallback bargaining、截断选票和两篇论文编号交叉检索后，核对了 [Frank–Peters 2608.28340v1](https://arxiv.org/pdf/2608.28340v1) 第 4 页附近的 §2 和第 10–12 页的 §3.2。其定理 3 已给首个达标深度规则及所需的完整排序上界。Lemma 9 也包含两票交集论证。对 M 名选民选 q=⌈M min(k/n,(3−√5)/2)⌉，前 k 名票数总和 Mk 保证不迟于第 k 名就能确定赢家。任一相容位置都可补全为相容的全序，故定理 3 适用。上界加 Sun–Zhu 的 Corollary 4 已能肯定回答原文存在性问题。详见[归约、直接证明及边界](top-k-golden.md)。
+
+检索未定位同时给出一般 k 必要性与最小阈值的先例。Frank–Peters 对特定投票规则的紧性不能直接用作对所有确定性机制的下界。未查到完整判据或相应 Lean 形式化，不构成优先权保证。
 
 ## 文献与代码
 
@@ -36,8 +42,8 @@
 | [Borodin 等](https://www.ijcai.org/proceedings/2022/17)、[Ebadian 等](https://www.ijcai.org/proceedings/2024/0309.pdf) | 前者研究效用福利，后者研究可选的成对比较查询。输入或目标不同 |
 | Atlas Lean 的 [MetricDistortion](https://github.com/facebookresearch/atlas-lean/blob/ed6098ba4cd78163f76f669d562f2a72730c5a91/library/MathlibExt/GameTheory/SocialChoice/MetricDistortion.lean) 和 [DominationGraph](https://github.com/facebookresearch/atlas-lean/blob/ed6098ba4cd78163f76f669d562f2a72730c5a91/library/MathlibExt/GameTheory/SocialChoice/DominationGraph.lean) | 查到完整严格排序下的伪度量模型及支配图。与概念和工具部分重合。本仓库仅依赖 Mathlib 及本项目模块 |
 
-以编号限定 Lean 语言、top-k 与 metric distortion 限定 Lean 语言检索，均未定位直接实现。未找到其他工作给出 §6 第二问的一般答案、这里的线性上下界或等价的完整形式化。检索时 [OpenAlex 记录](https://openalex.org/W7167571131) 的被引数为零，可能有索引延迟。Consensus 引文接口要求重新认证，未从该接口取得结果。未覆盖未索引的手稿和所有代码仓库。以上只能作为初步文献优先权判断。
+以编号限定 Lean 语言、top-k 与 metric distortion 限定 Lean 语言检索，均未定位直接实现。关于充分性与已知结果的具体关系，以前述续查更正为准。检索时 [OpenAlex 记录](https://openalex.org/W7167571131) 的被引数为零，可能有索引延迟。Consensus 引文接口要求重新认证，未从该接口取得结果。未覆盖未索引的手稿和所有代码仓库。以上只能作为初步文献优先权判断。
 
 ## 验证
 
-旧模块保留原文。新模块另证线性充分条件、与论文定义的等价性、整数反例和阈值必要条件。四模块分别为 11、13、8、11 个定理或引理。Lean MCP 用于诊断、检查目标及抽查主定理。独立输出目录重编和全仓构建情况见交接笔记。未运行论文附带的枚举或其他枚举。后续复核建议先查 Paper.guarantee_iff、Linear.missing、Linear.local_bound、Linear.shortlist 和 Barrier.aligned。
+初次复核的四模块分别为 11、13、8、11 个定理或引理。本轮 TopKLinear 抽出 charge 和 two_sets，保留原有接口。新增 TopKGolden 的 15 个定理或引理。五模块共 60 项，经隔离重编和普通导入，两份公理输出相同，均只用标准公理。MCP 首次检查 least_cutoff 曾报 sorryAx，直接导入检查未复现，重启 MCP 后重新验证 least_cutoff、plurality 也仅有标准三公理。Lean MCP 用于诊断、检查目标及抽查主定理。独立输出目录重编和全仓构建情况见交接笔记。未运行论文附带的枚举或其他枚举。后续复核建议先查 Paper.guarantee_iff、Linear.missing、Linear.local_bound、Linear.shortlist、Barrier.aligned、Golden.bridge、Golden.quota 和 Golden.exact_iff。

@@ -184,6 +184,74 @@ theorem high (ha : 0 < a) (ha' : 2 * a ≤ 1)
     mul_le_mul_of_nonneg_left (h₁.trans (add_le_add le_rfl hm)) (sub_nonneg.mpr ha')]
 
 omit [Fintype V] in
+/-- The two sets of ballots may overlap. Their intersection has nonpositive excess. -/
+lemma charge {P Q : V → Finset (Fin n)} (ha : 0 ≤ a) (ha' : a ≤ 1)
+    (i : V) {Z : ℝ} (hz : 0 ≤ Z)
+    (h₀ : w ∈ P i → o ∉ Q i → extra v u w o i ≤ 0)
+    (h₁ : w ∈ P i → extra v u w o i ≤ Z)
+    (h₂ : o ∉ Q i → Z ≤ 2 * dist (v i) (u o)) :
+    a * extra v u w o i - (1 - a) * (2 * dist (v i) (u o)) ≤
+      a * dist (u w) (u o) - hit P w i * (dist (u w) (u o) - Z) -
+      (1 - hit Q o i) * ((1 - a) * Z) := by
+  have ht : extra v u w o i ≤ dist (u w) (u o) := by
+    unfold extra
+    linarith only [dist_triangle (v i) (u o) (u w), dist_comm (u w) (u o)]
+  have hd : dist (u w) (u o) - extra v u w o i ≤ 2 * dist (v i) (u o) := by
+    unfold extra
+    linarith only [dist_triangle_left (u w) (u o) (v i)]
+  have he := mul_le_mul_of_nonneg_left hd (sub_nonneg.mpr ha')
+  by_cases hw : w ∈ P i
+  · by_cases ho : o ∈ Q i
+    · simp only [hit, ite_eq_left hw, ite_eq_left ho]
+      linarith only [he, h₁ hw]
+    · specialize h₀ hw ho
+      simp only [hit, ite_eq_left hw, ite_eq_right ho]
+      linarith only [he, h₀, mul_nonneg ha hz]
+  · have h := mul_le_mul_of_nonneg_left ht ha
+    by_cases ho : o ∈ Q i
+    · simp only [hit, ite_eq_right hw, ite_eq_left ho]
+      linarith only [h, mul_nonneg (sub_nonneg.mpr ha') (dist_nonneg (x := v i) (y := u o))]
+    · simp only [hit, ite_eq_right hw, ite_eq_right ho]
+      linarith only [h, mul_le_mul_of_nonneg_left (h₂ ho) (sub_nonneg.mpr ha')]
+
+
+theorem two_sets [Nonempty V] {P Q : V → Finset (Fin n)}
+    (h₀ : ∀ i, w ∈ P i → o ∉ Q i → extra v u w o i ≤ 0)
+    (hp : ∀ i j, w ∈ P i → o ∉ Q j → extra v u w o i ≤ 2 * dist (v j) (u o))
+    (ha : 0 < a) (ha' : a ≤ 1)
+    (hw : Fintype.card V * a ≤ votes P w)
+    (ho : Fintype.card V * a ≤ (Fintype.card V - votes Q o) * (1 - a)) :
+    cost v (u w) ≤ (2 / a - 1) * cost v (u o) := by
+  obtain ⟨j, _, hm⟩ := exists_max_image univ
+    (fun i => hit P w i * extra v u w o i) univ_nonempty
+  let Z := max 0 (hit P w j * extra v u w o j)
+  have hz : 0 ≤ Z := le_max_left _ _
+  have hD : Z ≤ dist (u w) (u o) := by
+    apply max_le dist_nonneg
+    by_cases hj : w ∈ P j
+    · simp only [hit, ite_eq_left hj, extra]
+      linarith only [dist_triangle (v j) (u o) (u w), dist_comm (u o) (u w)]
+    · simp [hit, hj]
+  have h₁ (i : V) (hi : w ∈ P i) : extra v u w o i ≤ Z := by
+    apply le_trans _ (le_max_right _ _)
+    simpa only [hit, ite_eq_left hi, one_mul] using hm i (mem_univ i)
+  have h₂ (i : V) (hi : o ∉ Q i) : Z ≤ 2 * dist (v i) (u o) := by
+    apply max_le (by positivity)
+    by_cases hj : w ∈ P j
+    · rw [hit, ite_eq_left hj, one_mul]
+      exact hp j i hj hi
+    · simp [hit, hj]
+  have hh := sum_le_sum (s := univ) fun i _ =>
+    charge ha.le ha' i hz (h₀ i) (h₁ i) (h₂ i)
+  simp only [extra, sum_sub_distrib, ← mul_sum, ← sum_mul, sum_const, card_univ,
+    nsmul_eq_mul, mul_one] at hh
+  rw [sub_mul, one_mul, div_mul_eq_mul_div, le_sub_iff_add_le, le_div_iff₀ ha]
+  unfold votes at hw ho
+  unfold cost
+  linarith only [hh, mul_le_mul_of_nonneg_right hw (sub_nonneg.mpr hD),
+    mul_le_mul_of_nonneg_right ho hz]
+
+omit [Fintype V] in
 /-- Charge simultaneously for listing w and omitting o. When both occur
 on the same ballot, the actual excess is nonpositive. -/
 lemma local_bound (hc : Consistent r v u) (ha : 0 ≤ a) (ha' : a ≤ 1)
@@ -193,61 +261,19 @@ lemma local_bound (hc : Consistent r v u) (ha : 0 ≤ a) (ha' : a ≤ 1)
     a * extra v u w o i - (1 - a) * (2 * dist (v i) (u o)) ≤
       a * dist (u w) (u o) - hit (listed r) w i * (dist (u w) (u o) - Z) -
       (1 - hit (listed r) o i) * ((1 - a) * Z) := by
-  have ht : extra v u w o i ≤ dist (u w) (u o) := by
-    unfold extra
-    linarith only [dist_triangle (v i) (u o) (u w), dist_comm (u w) (u o)]
-  have hd : dist (u w) (u o) - extra v u w o i ≤ 2 * dist (v i) (u o) := by
-    unfold extra
-    linarith only [dist_triangle_left (u w) (u o) (v i)]
-  have he := mul_le_mul_of_nonneg_left hd (sub_nonneg.mpr ha')
-  by_cases hw : w ∈ listed r i
-  · by_cases ho : o ∈ listed r i
-    · simp only [hit, ite_eq_left hw, ite_eq_left ho]
-      linarith only [he, h₁ hw]
-    · have h := (listed_iff i w).mp hw
-      have h₀ : extra v u w o i ≤ 0 :=
-        sub_nonpos.mpr (ranked hc h (h.le.trans (not_lt.mp (mt (listed_iff i o).mpr ho))))
-      simp only [hit, ite_eq_left hw, ite_eq_right ho]
-      linarith only [he, h₀, mul_nonneg ha hz]
-  · have h := mul_le_mul_of_nonneg_left ht ha
-    by_cases ho : o ∈ listed r i
-    · simp only [hit, ite_eq_right hw, ite_eq_left ho]
-      linarith only [h, mul_nonneg (sub_nonneg.mpr ha') (dist_nonneg (x := v i) (y := u o))]
-    · simp only [hit, ite_eq_right hw, ite_eq_right ho]
-      linarith only [h, mul_le_mul_of_nonneg_left (h₂ ho) (sub_nonneg.mpr ha')]
-
+  apply charge ha ha' i hz _ h₁ h₂
+  intro hw ho
+  have h := (listed_iff i w).mp hw
+  exact sub_nonpos.mpr (ranked hc h (h.le.trans (not_lt.mp (mt (listed_iff i o).mpr ho))))
 
 theorem low [Nonempty V] (hc : Consistent r v u) (ha : 0 < a) (ha' : a ≤ 1)
     (hw : Fintype.card V * a ≤ votes (listed r) w)
     (ho : Fintype.card V * a ≤ (Fintype.card V - votes (listed r) o) * (1 - a)) :
     cost v (u w) ≤ (2 / a - 1) * cost v (u o) := by
-  obtain ⟨j, _, hm⟩ := exists_max_image univ
-    (fun i => hit (listed r) w i * extra v u w o i) univ_nonempty
-  let Z := max 0 (hit (listed r) w j * extra v u w o j)
-  have hz : 0 ≤ Z := le_max_left _ _
-  have hD : Z ≤ dist (u w) (u o) := by
-    apply max_le dist_nonneg
-    by_cases hj : w ∈ listed r j
-    · simp only [hit, ite_eq_left hj, extra]
-      linarith only [dist_triangle (v j) (u o) (u w), dist_comm (u o) (u w)]
-    · simp [hit, hj]
-  have h₁ (i : V) (hi : w ∈ listed r i) : extra v u w o i ≤ Z := by
-    apply le_trans _ (le_max_right _ _)
-    simpa only [hit, ite_eq_left hi, one_mul] using hm i (mem_univ i)
-  have h₂ (i : V) (hi : o ∉ listed r i) : Z ≤ 2 * dist (v i) (u o) := by
-    apply max_le (by positivity)
-    by_cases hj : w ∈ listed r j
-    · rw [hit, ite_eq_left hj, one_mul]
-      exact missing hc hj hi
-    · simp [hit, hj]
-  have hh := sum_le_sum (s := univ) fun i _ => local_bound hc ha.le ha' i hz (h₁ i) (h₂ i)
-  simp only [extra, sum_sub_distrib, ← mul_sum, ← sum_mul, sum_const, card_univ,
-    nsmul_eq_mul, mul_one] at hh
-  rw [sub_mul, one_mul, div_mul_eq_mul_div, le_sub_iff_add_le, le_div_iff₀ ha]
-  unfold votes at hw ho
-  unfold cost
-  linarith only [hh, mul_le_mul_of_nonneg_right hw (sub_nonneg.mpr hD),
-    mul_le_mul_of_nonneg_right ho hz]
+  apply two_sets _ (fun _ _ => missing hc) ha ha' hw ho
+  intro i hi hj
+  have h := (listed_iff i w).mp hi
+  exact sub_nonpos.mpr (ranked hc h (h.le.trans (not_lt.mp (mt (listed_iff i o).mpr hj))))
 
 theorem upper (hk : 1 ≤ k) (hn : (2 + Real.sqrt 2) * k ≤ (n : ℝ)) :
     Guarantee k n (2 * n / (k : ℝ) - 1) := by

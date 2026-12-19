@@ -1,6 +1,6 @@
 # 有序 top-k 投票的最终精确失真
 
-本文保留初版二次界及只需首选和上榜集合的规则。后续已得到[线性上下界](top-k-linear.md)，并完成[与论文定义的等价性证明及查重](top-k-review.md)。
+本文保留初版二次界及只需首选和上榜集合的规则。后续已从[线性上下界](top-k-linear.md)推进到[精确阈值](top-k-golden.md)，并完成[与论文定义的等价性证明及查重](top-k-review.md)。
 
 Sun 和 Zhu，[Deterministic Metric Distortion of Top-2 Voting，v2](https://arxiv.org/pdf/2607.03564v2)，§6 最后一问。每人只按顺序报告前 k 名，候选人数为 n。作者问，对每个固定 k，是否存在 nₖ，使所有 n > nₖ 都有 Wₖ(n) = 2n/k − 1。
 
@@ -40,4 +40,4 @@ Sun 和 Zhu，[Deterministic Metric Distortion of Top-2 Voting，v2](https://arx
 
 ## 查重及验证
 
-查了论文标题、两位作者、top-k metric distortion、approval lower bound、Lean 和本地参考库。原文覆盖 k=2，Corollary 4 给出一般下界，作者的[配套代码](https://github.com/xyzqm/top2-voting)用 Python 求解线性规划。未定位到上述一般上界或直接覆盖它的 Lean 实现。检索并不保证优先权。一个模块约 300 行，未做枚举。复核时优先看 Consistent、Guarantee 及 combine 的逐人重叠处理。
+查了论文标题、两位作者、top-k metric distortion、approval lower bound、Lean 和本地参考库。原文覆盖 k=2，Corollary 4 给出一般下界，作者的[配套代码](https://github.com/xyzqm/top2-voting)用 Python 求解线性规划。初查漏掉了能推出更强上界的 Frank–Peters 定理 3，详见[续查更正](top-k-review.md#续查更正)。未定位直接覆盖它的 Lean 实现。检索并不保证优先权。一个模块约 300 行，未做枚举。复核时优先看 Consistent、Guarantee 及 combine 的逐人重叠处理。
