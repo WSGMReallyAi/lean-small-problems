@@ -36,6 +36,7 @@ public import LeanSmallProblems.CHSHSharedParity
 public import LeanSmallProblems.CHSHSharedBridge
 public import LeanSmallProblems.CHSHSharedAsym
 public import LeanSmallProblems.CHSHSharedWidth
+public import LeanSmallProblems.CHSHSharedBudget
 public import LeanSmallProblems.CHSHSharedGame
 public import LeanSmallProblems.ClassSizeProduct
 public import LeanSmallProblems.CusickBaseTwo

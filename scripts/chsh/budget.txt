@@ -1,0 +1,99 @@
+def CHSH.Quantum.Shared.Budget.shift : ℝ → ℝ → ℝ :=
+fun B C => max.{0} 0 (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} C B) 2)
+def CHSH.Quantum.Shared.Budget.cost : ℝ → ℝ → ℝ → ℝ :=
+fun B C v =>
+  √(HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} B v) 2)
+      (HPow.hPow.{0, 0, 0} (max.{0} 0 (HSub.hSub.{0, 0, 0} C v)) 2))
+def CHSH.Quantum.Shared.Budget.lead : ℝ → ℝ → ℝ :=
+fun B C => Budget.cost B C (Budget.shift B C)
+@Budget.formula : ∀ {B C : ℝ},
+  LE.le.{0} 0 B →
+    LE.le.{0} 0 C →
+      Eq.{1} (Budget.lead B C)
+        (ite.{1} (LE.le.{0} C B) (√(HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} B 2) (HPow.hPow.{0, 0, 0} C 2)))
+          (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} B C) √2))
+@Budget.optimum : ∀ {B C : ℝ},
+  LE.le.{0} 0 B →
+    LE.le.{0} 0 C →
+      IsLeast.{0} (Set.ofPred.{0} fun d => ∃ v, GE.ge.{0} v 0 ∧ Eq.{1} d (Budget.cost B C v)) (Budget.lead B C)
+@Budget.disk_support : ∀ {C a x v r q R Q z u w : ℝ},
+  LE.le.{0} r 1 →
+    LE.le.{0} q 1 →
+      LE.le.{0} 0 R →
+        LE.le.{0} 0 Q →
+          Eq.{1} r (HAdd.hAdd.{0, 0, 0} R z) →
+            Eq.{1} q (HAdd.hAdd.{0, 0, 0} Q z) →
+              Eq.{1} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} R 2) (HPow.hPow.{0, 0, 0} Q 2)) 1 →
+                LE.le.{0} (HAdd.hAdd.{0, 0, 0} R Q) (HAdd.hAdd.{0, 0, 0} 1 a) →
+                  LE.le.{0} 0 v →
+                    LE.le.{0} v 1 →
+                      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} u 2) (HPow.hPow.{0, 0, 0} w 2))
+                          (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 v) 2) →
+                        LE.le.{0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} r (Real.cos C)) u) x →
+                          LE.le.{0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} q (Real.cos C)) w) x →
+                            LE.le.{0}
+                              (HSub.hSub.{0, 0, 0}
+                                (HAdd.hAdd.{0, 0, 0} z (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 a) v))
+                                (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} C 2) 2))
+                              x
+@Budget.lower : ∀ {B C a d x y v : ℝ},
+  LE.le.{0} 0 B →
+    LE.le.{0} 0 C →
+      LE.le.{0} 0 a →
+        LE.le.{0} (HAdd.hAdd.{0, 0, 0} a C) 1 →
+          LE.le.{0} 0 v →
+            LE.le.{0} 0 y →
+              LE.le.{0} 0 d →
+                LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} x 2) (HPow.hPow.{0, 0, 0} y 2))
+                    (HPow.hPow.{0, 0, 0} d 2) →
+                  LE.le.{0}
+                      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 a) (HAdd.hAdd.{0, 0, 0} B v))
+                        (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} C 2) 2))
+                      x →
+                    LE.le.{0}
+                        (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} C v)
+                          (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} C 3) 6))
+                        y →
+                      LE.le.{0}
+                        (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} a C)) (Budget.lead B C)) d
+@Budget.probe_lower : ∀ {C d x y v p q u w : ℝ},
+  LE.le.{0} 0 p →
+    LE.le.{0} 0 q →
+      LE.le.{0} 0 C →
+        LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) C) 1 →
+          LE.le.{0} 0 v →
+            LE.le.{0} v 1 →
+              LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} u 2) (HPow.hPow.{0, 0, 0} w 2))
+                  (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 v) 2) →
+                LE.le.{0}
+                    (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Real.cos (HSub.hSub.{0, 0, 0} p q)) (Real.cos C)) u) x →
+                  LE.le.{0}
+                      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Real.sin (HAdd.hAdd.{0, 0, 0} p q)) (Real.cos C)) w)
+                      x →
+                    LE.le.{0} 0 y →
+                      LE.le.{0} (HSub.hSub.{0, 0, 0} (Real.sin C) v) y →
+                        LE.le.{0} 0 d →
+                          LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} x 2) (HPow.hPow.{0, 0, 0} y 2))
+                              (HPow.hPow.{0, 0, 0} d 2) →
+                            LE.le.{0}
+                              (HMul.hMul.{0, 0, 0}
+                                (HSub.hSub.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) C))
+                                (Budget.lead (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 p) q) C))
+                              d
+@Budget.upper : ∀ {B C a d : ℝ},
+  LE.le.{0} 0 B →
+    LE.le.{0} 0 C →
+      LE.le.{0} 0 a →
+        LE.le.{0} d
+            (HAdd.hAdd.{0, 0, 0}
+              (HAdd.hAdd.{0, 0, 0}
+                (HAdd.hAdd.{0, 0, 0} (Budget.lead B C) (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} C 2) 2))
+                (HMul.hMul.{0, 0, 0} a (Budget.shift B C)))
+              (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) B) 3)) →
+          LE.le.{0} d (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} a C)) (Budget.lead B C))
+'CHSH.Quantum.Shared.Budget.formula' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Budget.optimum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Budget.disk_support' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Budget.lower' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Budget.probe_lower' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Budget.upper' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
