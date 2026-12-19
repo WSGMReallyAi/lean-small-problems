@@ -67,6 +67,10 @@ public import LeanSmallProblems.RotationSystem
 public import LeanSmallProblems.SparseRotation
 public import LeanSmallProblems.RotationModes
 public import LeanSmallProblems.RotationBranch
+public import LeanSmallProblems.RotationSeries
+public import LeanSmallProblems.RotationConvergence
+public import LeanSmallProblems.RotationResidual
+public import LeanSmallProblems.RotationMoments
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
