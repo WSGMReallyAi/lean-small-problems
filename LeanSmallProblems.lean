@@ -81,6 +81,8 @@ public import LeanSmallProblems.HomProfile
 public import LeanSmallProblems.HomIsolation
 public import LeanSmallProblems.HomChannels
 public import LeanSmallProblems.HomLeaves
+public import LeanSmallProblems.HomWords
+public import LeanSmallProblems.HomMoments
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
