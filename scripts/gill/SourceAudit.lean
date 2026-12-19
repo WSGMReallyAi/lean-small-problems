@@ -162,7 +162,7 @@ theorem gill_variable {δ₀ : ℝ} (hd₀ : 0 < δ₀) (hu₀ : δ₀ < 1) :
 #check gill_variable
 #print axioms gill_variable
 /-- Gill §6.2 with the matrix product and inner minimum written out. -/
-def structureFunction (j : ℕ) (w : List A) :=
+noncomputable def structureFunction (j : ℕ) (w : List A) :=
   sSup (Set.range fun Q : PFA A j => sInf (gaps Q w))
 
 theorem structure_eq (j : ℕ) (w : List A) :
