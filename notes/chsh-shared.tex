@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={One active quantum receiver with shared randomness},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{c2ba3d3163077bb9cf193c6e2fe22e5c83115fdb}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}LEAN 4\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}SHARED RANDOMNESS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\capq}{q}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cH}{\widehat E}
+\newcommand{\Dloc}{D_4}
+\newcommand{\draft}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/fed54b7952ba7535cde0851b0818933d94ecf9aa/notes/chsh-review.pdf}{Review Draft 02}}
+\begin{document}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\sw}{\mathrm{sw}}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\joint}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/4044313e1ce30be2a27014f182dd6c3a84ee0b84/notes/chsh-joint.pdf}{Joint Laws}}
+{\sffamily\color{teal}\bfseries QUANTUM INFORMATION\quad / \quad RESEARCH NOTE}\par
+{\sffamily\color{ink}\bfseries\LARGE One active quantum receiver\\[3pt]with shared randomness\par}
+\medskip
+\textit{We give a single cone program for full conditional distributions, including exact worst-context approximation. We distinguish a fixed active receiver from one chosen by the seed. Their optimal errors can differ by an unbounded factor even with two receivers and completely uniform proper marginals.}
+
+\step{Experiment.}
+Alice has unit directions $x\in U$ in a real inner product space $E$. Her observable is $\Gamma(x)$, where $\Gamma$ is real linear and symmetric, with
+$\{\Gamma(x),\Gamma(y)\}=2\ip xy I$. Each receiver $i\in I$ has settings $s_i$ with nonempty finite outcome sets. An input law is feasible if it comes from a unit vector $w$, positive effects $M_{i,s_i,b_i}$ summing to the identity at each setting, and
+\[
+ P_F(a,b\mid x,s)=\left\langle w,
+ \frac{1+a\Gamma(x)}2\prod_{i\in F}M_{i,s_i,b_i}\,w\right\rangle,
+ \qquad a\in\{-1,1\}.
+\]
+Operators of different parties commute. We allow any finite set $F$ of receivers and at most one setting per party, and can omit Alice. We use Hilbert completions when necessary. Only these joint probabilities must be preserved.
+
+\step{Admissible simulations.}
+Draw a classical seed independently of all settings. Conditional on the seed, only Alice and at most one receiver $k$ use a joint quantum strategy. Everyone else uses scalar effects, possibly depending on the seed and their own settings. Alice always obeys the same Clifford relations. A common Bell representation suffices. There is no communication.
+\begin{itemize}
+\item $\calC_k$ fixes the permitted active receiver before drawing the seed. Write $\calC_*$ for all scalar receivers.
+\item $\calC_\sw$ lets the seed name the permitted receiver, independently of the settings. Write $\calC_\fix=\bigcup_k\calC_k$ if we may choose one fixed receiver for the entire simulation.
+\end{itemize}
+\barbox{For a model $\calC$, define $E_{\calC}(P)=\inf_{Q\in\calC}\sup_c\tv(P_c,Q_c)$, where $c$ includes the chosen parties and inputs, and $\tv=\frac12\|\cdot\|_1$. These infima are attained. For finite data use one second-order cone program for switching or each prescribed $k$, then minimize over $k$ for the best fixed model.}
+\step{Background.} The conditional moments on page 2 are the spin components of a quantum steering assemblage. For the general framework see \href{https://doi.org/10.1103/RevModPhys.92.015001}{Uola et al., Rev. Mod. Phys. 92, 015001 (2020)}. This draft makes no claim of priority.
+\entry{This note extends \joint. Its scalar requirement is now conditional on the seed. The proof on pages 2--4 applies to arbitrary index sets, with the seed convention on page 4.}
+
+\page{One quantum block}
+Let $V$ be the closed linear span of Alice's measured directions in the completion of $E$. An active receiver has settings $y$ and outcomes $b$. A normalized block consists of $p_{yb}\in\mathbb R$, $v_{yb}\in V$ with
+\[
+ \|v_{yb}\|\le p_{yb},\qquad
+ \sum_b p_{yb}=1,\qquad \sum_b v_{yb}=r\quad\text{for every }y.\tag{1}
+\]
+Its law is $Q(a,b\mid x,y)=(p_{yb}+a\ip{x}{v_{yb}})/2$. Include a dummy one-outcome setting if necessary.
+
+\barbox{\textbf{Realization lemma.} These constraints are necessary and sufficient for all settings simultaneously. The same Alice operators can be used for all blocks.}
+
+\step{Extraction.}
+For one effect $M$, let $p=\ip{w}{Mw}$ and let $v$ represent the bounded functional $x\mapsto\ip{\Gamma(x)w}{Mw}$ on $V$. Since $M$ commutes with Alice, this functional has norm at most $p$ by applying $\|\Gamma(x)\|\le\|x\|$ to $M^{1/2}w$. Summing effects gives the common $r$.
+
+\step{Reconstruction.}
+Take a commuting Clifford Bell pair $A,C,\Omega$ on the completed direction space as in \draft, Lemma 2. Thus $C(v)\Omega=A(v)\Omega$, $\ip{\Omega}{A(v)\Omega}=0$, and $\ip{A(x)\Omega}{A(v)\Omega}=\ip xv$. Write
+\[
+ D_b=p_{yb}I+C(v_{yb}),\qquad D=I+C(r).
+\]
+For each setting $D_b\ge0$ and $\sum_b D_b=D$. Also $\|r\|\le1$. For $\|r\|<1$ put
+\[
+ a_0=\sqrt{(1+\sqrt{1-\|r\|^2})/2},\quad b_0=(2a_0)^{-1},
+ \qquad S=a_0 I+b_0 C(r).
+\]
+Then $S^2=D$ and $S^{-1}=(a_0 I-b_0 C(r))/(a_0^2-b_0^2\|r\|^2)$. Use $w=S\Omega$ and $M_{yb}=S^{-1}D_b S^{-1}$. Positivity and normalization follow by congruence. Since $S$ commutes with $A(x)$, the two required moments reduce to $\ip{\Omega}{D_b\Omega}$ and $\ip{A(x)\Omega}{D_b\Omega}$.
+
+For $\|r\|=1$ each nonnegative deficit $p_{yb}-\ip r{v_{yb}}$ vanishes because their sum does. Thus $v_{yb}=p_{yb}r$. The same state $S\Omega$ with scalar effects $p_{yb}I$ works, with no inverse. Finally restrict Alice to $E$.
+\entry{\src{SharedDual}{Shared.extract} uses finite-dimensional Riesz extraction. \src{SharedModel}{necessary} and \src{SharedModel}{block\_iff} verify the moment criterion. \src{SharedPOVM}{interior} and \src{SharedPOVM}{boundary} implement both constructions for a common finite outcome alphabet.}
+
+\page{The finite program and its witnesses}
+Index a branch by $j=(k,d)$, where $k$ is allowed and $d$ prescribes a deterministic output for each spectator setting. A star branch uses a dummy active receiver. For each $j$ introduce $t_j\ge0$ with $\sum_j t_j=1$ and variables satisfying
+\[
+ \|v^j_{yb}\|\le p^j_{yb},\qquad
+ \sum_b p^j_{yb}=t_j,\qquad \sum_b v^j_{yb}=r_j.\tag{2}
+\]
+For a full cell $c=(a,b\mid x,s)$ set $D_j(c)=\prod_{i\ne k}\mathbf1_{b_i=d_i(s_i)}$. Demand
+\[
+ Q_c=\sum_{j=(k,d)}\frac{D_j(c)}2
+ \left(p^j_{s_k b_k}+a\ip x{v^j_{s_k b_k}}\right).\tag{3}
+\]
+For a partial cell omit absent spectators. If $k$ is absent use $(t_j,r_j)$ in place of its outcome pair. Sum over $a$ when Alice is absent.
+
+\barbox{\textbf{Finite characterization.} Exact simulation is feasibility with $Q=P$. For optimal approximation minimize $\delta\ge0$ subject to (2)--(3) and $\sum_{z}|P(z\mid h)-Q(z\mid h)|\le2\delta$ for every input context $h$. Absolute values use linear auxiliary constraints.}
+
+To prove necessity, sample all private spectator replies in advance, independently conditional on the seed. Their values on unasked settings do not affect any cell. Group the resulting branches by $j$ and integrate the moments from (1) with their weights. The triangle inequality gives (2). Conversely any zero-mass block vanishes. Divide each positive block by $t_j$, use page 2 and draw $j$ with probability $t_j$. This needs at most one atom per index. The index count can be exponential. No efficiency claim is made.
+
+\step{Dual certificates.}
+A real linear score $L$ on the cells induces coefficients $a_{yb},g_{yb}$ on a given normalized branch through (3), with score $\sum_{yb}(a_{yb}p_{yb}+\ip{g_{yb}}{v_{yb}})$. Use a dummy setting to price an omitted active receiver, or sum a real setting. Its maximum equals
+\[
+ \min_{u,z}\left\{\sum_y u_y+\left\|\sum_y z_y\right\|:
+ u_y\ge a_{yb}+\|g_{yb}-z_y\|\quad\forall y,b\right\}.\tag{4}
+\]
+Indeed, subtract the common-vector constraint with multipliers $z_y$ and optimize over each setting separately and over $\|r\|\le1$. Strict feasibility holds at positive uniform probabilities and zero vectors. Thus finite-dimensional conic duality gives equality. Take the maximum over allowed branches to obtain the support function $h_{\calC}(L)$ for a prescribed owner or switching.
+\entry{\src{SharedModel}{Shared.quantum\_iff} proves the finite normalized-block mixture equivalence. \src{SharedDual}{joint} specifies the full cell readout. \src{SharedDual}{price} proves the upper certificate in (4). Spectator refinement and dual equality are paper arguments.}
+
+\page{Arbitrary families and exact error}
+\step{Finite data.}
+For a prescribed owner or switching, duality of distance to a compact convex set gives
+\[
+ E_{\calC}(P)=\max_L\left\{L(P)-h_{\calC}(L):
+ \sum_h\big(\max_z L_{hz}-\min_z L_{hz}\big)\le1\right\}.\tag{5}
+\]
+In fact each difference of laws has zero mass per context. A unit TV difference is bounded by the oscillation of a score and equality is attained by moving unit mass between two extreme outcomes. The dual of the maximum over contexts therefore sums oscillations. Subtract one constant per context to make the score domain compact. The finite-dimensional minimax theorem now gives (5). For the best fixed owner minimize the individual distances. A single support function would convexify that choice and give switching.
+
+\step{Seed convention.}
+Allow an arbitrary classical seed with measurable finite response probabilities. Equivalently use Radon probability measures on the compact branch space described below. For necessity on finite datasets only the finite cell integrals are needed. We impose no finite entropy or countability bound on the seed. The settings and local outcomes can be padded by deterministic settings and zero effects to use common finite alphabets in a finite test.
+
+\step{Compact branches.}
+Use the weak unit ball of $V$ for $r$ and all $v$, and $[0,1]$ for all probabilities. Store (1) for every receiver with the same $r$. Use the one-point compactification of the discrete owners to select $k$, or fix it. For $i\ne k$ require the probabilities to be deterministic at every setting and $v_{i,yb}=p_{i,yb}r$. These constraints are closed, since single owners are clopen, scalar multiplication is continuous here and the norm is weakly lower semicontinuous. This is a compact space by product compactness. Each finite cell is continuous. Indeed only the finitely many participants matter, and its formula splits into finitely many clopen cases according to the owner's presence and identity.
+
+The probability measures on this space are weak-star compact. Their finite cell integrals give exactly the switching model. For the best fixed choice take the closed subset of pairs $(k,\mu)$ supported on the fibre of $k$. To see closedness, each clopen owner indicator has integral equal to its value at the selected owner, and a Radon measure supported off every individual owner gives no mass to their union by inner regularity.
+
+\barbox{For each of the three models, with $T$ ranging over finite lists of finite experiments,
+\[
+ E_{\calC}(P)=\min_{Q\in\calC}\sup_h\tv(P_h,Q_h)=\sup_T E_{\calC,T}(P).
+\]}
+Each tolerance constraint is closed. Finite feasibility extends to the ambient branch space by embedding the finite span and filling unused settings deterministically. Conversely project to the finite span. The finite intersection property proves the formula, also for arbitrary measurable seeds by their finite restrictions.
+\entry{Paper proof. The conclusion permits one common seed law across all settings. A bound on the size of each experiment is a different restriction, addressed on page 10.}
+
+\page{Which experiments always compress?}
+Call a receiver flexible if it has at least two settings with at least two possible outcomes each. Call Alice collinear if her directions lie in a subspace of dimension at most one. Write $J$ for the flexible receivers. The question here is whether \emph{every} feasible input law on the given menus can be simulated.
+
+\barbox{\textbf{Universal classification.}
+\begin{itemize}
+\item Switching and best fixed owner each work universally if and only if $|J|\le1$.
+\item A prescribed $k$ works universally if and only if $J\subseteq\{k\}$, or Alice is collinear and $|J|\le1$. This includes $k=*$, which permits no active receiver.
+\end{itemize}}
+
+\step{Sufficiency.}
+By page 4 it suffices to treat finite experiments. If $J\subseteq\{k\}$, all spectators have at most one nontrivial setting each. Jointly sample their outcomes, even for spectators absent in a particular experiment. For a joint effect $D$ with positive probability replace the state by $D^{1/2}w/\|D^{1/2}w\|$. This preserves the conditional laws of Alice and $k$ by commutation. Deterministic spectator outputs recover the full law. If Alice is collinear and the unique flexible receiver is a spectator, sample Alice's one sign too, along with the inflexible receivers. The remaining receiver has ordinary conditional probabilities at each setting. Encode them by scalar effects. Alice's predetermined sign is realized by a Clifford eigenstate, for example by projecting a Bell vector onto the desired sign. If Alice has no settings omit that sign.
+
+\step{Two flexible receivers.}
+Under switching, after ignoring Alice the receiver law is Bell local. Conditional on each seed even the single active receiver has only its own marginal response and the other receivers are scalar. Two flexible receivers can instead share a real Bell pair attaining the CHSH value $2\sqrt2$ on two binary settings, independently of Alice. With $Z,X$ the real Pauli matrices, use $Z,X$ and $(Z\pm X)/\sqrt2$, respectively. The local bound is two since $b_0(c_0+c_1)+b_1(c_0-c_1)=\pm2$ for deterministic signs.
+
+\step{A flexible spectator.}
+If Alice has nonparallel directions $u,v$, share a Clifford Bell pair with this spectator. Its settings are the right Clifford actions of the normalized $u+v$ and $u-v$. The CHSH value is $\|u+v\|+\|u-v\|>2$. A prescribed different owner makes that pair local, a contradiction. Extra settings and parties can be filled arbitrarily, and extra outcomes assigned probability zero.
+
+\entry{Paper proof using the standard \href{https://doi.org/10.1103/PhysRevLett.23.880}{CHSH inequality}. The categories have the same universal threshold for switching and best fixed owner. Their individual feasible sets and distances can differ.}
+
+\page{When every proper marginal is uniform}
+Fix $m\ge1$ binary receivers and a finite family of settings, and measure Alice on the whole unit sphere of $V$. Consider laws
+\[
+ P_T(a,b\mid x,s)=2^{-(m+1)}
+ \left(1+a\prod_{i=1}^m b_i\,\ip{x}{T_s}\right),\qquad \|T_s\|\le1.
+\]
+Every proper marginal is uniform. The characterization below tests simulation of these laws without assuming that every array $T$ has a quantum realization.
+
+\step{A tensor description.}
+For owner $k$ take the convex hull $K_k$ of arrays
+\[
+ Z_s=\prod_{i\ne k}d_i(s_i)\,u(s_k),\qquad
+ d_i(s_i)\in\{-1,1\},\quad \|u(s_k)\|\le1.
+\]
+The inactive-only case replaces $u(s_k)$ by one constant ball vector and includes all signs. Use $K_\fix=\bigcup_k K_k$ or $K_\sw=\operatorname{conv}(\bigcup_k K_k)$. With finite settings the hulls can be grouped by finitely many sign tables as in (2), and are weakly compact for a fixed owner or switching.
+
+\barbox{\textbf{Exact reduction.} For each model,
+\[
+ E_{\calC}(P_T)=\tfrac12\min_{Z\in K}\max_s\|T_s-Z_s\|.\tag{6}
+\]}
+Indeed a branch's expectation of the product of all signs has vector $Z_s$ of the displayed form, since $u(y)=v_{y,+}-v_{y,-}$ has norm at most one. The product expectation changes by at most twice TV. Taking the supremum over Alice directions proves the lower bound. Conversely realize each ball vector by $p_\pm=1/2$, $v_\pm=\pm u/2$, using (1). Draw independent fair signs $h_i$, multiply the receivers' outputs by $h_i$ and Alice's by $\prod h_i$. This averages uniformly within each parity class. Alice's flip is implemented by $\Gamma\mapsto-\Gamma$ within the seed. The resulting law is $P_Z$, giving equality in (6). For a smaller direction set use $\sup_{x\in U}|\ip{x}{T_s-Z_s}|$ in place of the norm, restricting vectors to the closed span of $U$.
+
+\step{Quantum examples.}
+Identify the plane with $\mathbb C$ and put $T_s=\prod_i e^{\mathrm i\theta_{i,s_i}}$. The state $(|0\cdots0\rangle+|1\cdots1\rangle)/\sqrt2$ with equatorial Pauli observables $\cos\theta\,X+\sin\theta\,Y$ at the receivers and angle $-\phi$ at Alice gives $\cos(\sum_i\theta_{i,s_i}-\phi)$ at $x=e^{\mathrm i\phi}$. Each operator flips the computational bit with a phase. Every nonempty proper product has zero expectation. Realification preserves the joint laws and Clifford identities.
+\entry{Paper argument connecting full probabilities to the vector results. In \src{SharedSwitch}{Plane.Atoms} the first spectator sign is absorbed into the active vectors. The remaining sign is their relative sign.}
+
+\page{Switching can change the order of error}
+Take two receivers with settings $+\alpha,-\alpha$ at each site, $0\le\alpha\le\pi/4$. Write $a=\cos\alpha$, $b=\sin\alpha$, $c=\cos2\alpha$ and $s=\sin2\alpha$. With the whole Alice circle, page 6 gives the table
+\[
+ T=H(c,s,1),\qquad H(x,y,z)=
+ \begin{pmatrix}x+\mathrm i y&z\\z&x-\mathrm i y\end{pmatrix}.
+\]
+\barbox{\textbf{Sharp errors.}
+\[
+ E_\fix=\frac{a+b-1}{2\sqrt2},\qquad
+ E_\sw=\frac{1+s-\sqrt{1+2s-s^2}}{4}.
+\]
+As $\alpha\downarrow0$ these are asymptotic to $\alpha/(2\sqrt2)$ and $\alpha^2$, respectively.}
+
+\step{Fixed owner.}
+Let the row receiver be the spectator. Its deterministic signs make the two rows equal or opposite. For first-column entries $u,v$, the convex score $(|u+v|+|u-v|)/2$ is at most one. At $T$ it is $a+b$. A uniform vector error $d$ changes the score by at most $\sqrt2 d$ by the parallelogram identity. To attain the bound use equal rows $(e^{\mathrm i\alpha},e^{-\mathrm i\alpha})$ with weight $(1+a-b)/2$, and opposite rows with first row $\mathrm i(e^{\mathrm i\alpha},e^{-\mathrm i\alpha})$ otherwise. In each column this replaces $a,b$ by $a-(a+b-1)/2,b-(a+b-1)/2$ in the row phase factors. Transposition gives the other fixed owner.
+
+\step{Switching.}
+For any candidate $Z$, the vector
+\[
+ \left(\tfrac12\Re(Z_{12}+Z_{21}),\ \tfrac12\Im(Z_{11}-Z_{22})\right)
+\]
+lies in the unit disk. On rows $(u,v),e(u,v)$, $e=\pm1$, this follows by averaging two disk vectors with reflections. The expression is invariant under transposition and linear over the reals. Conversely $H(x,y,z)$ with $|x|\le z$ is attainable exactly when $z^2+y^2\le1$. For $x=ez$ average the preceding row form with its transpose using $u=ez+\mathrm i y$, $v=z-\mathrm i e y$. Interpolate the two endpoints.
+
+Let $d$ be the smaller root of $(1-d)^2+(s-d)^2=1$. Then $0\le d\le s$ and $|c|\le1-d$. Any smaller error forces both probe coordinates above $1-d,s-d$, violating the disk. The array $H(c,s-d,1-d)$ attains $d$. Finally use (6). Scaling the original table by visibility $t\in[0,1]$ gives thresholds $1/(a+b)$ for fixed and $1/\sqrt{1+s^2}$ for switching, strictly different when $0<s<1$. For the fixed threshold, scale the score and use equal-row weight $a/(a+b)$ for attainment.
+\entry{Vector theorems \src{SharedFixed}{fixed\_distance}, \src{SharedSwitch}{shape\_iff}, \src{SharedDistance}{switch\_distance} and \src{SharedDistance}{switch\_visibility}. The conversion to TV and the asymptotics are paper arguments.}
+
+\page{Arbitrarily many equatorial receivers}
+For receiver $i$, let its settings be $z_{ij}=e^{\mathrm i\pi j/n_i}$, $0\le j<n_i$. Put
+\[
+ \rho_i=\frac{1}{n_i\sin(\pi/(2n_i))},\quad T_s=\prod_i z_{i,s_i},
+ \quad R_k=\prod_{i\ne k}\rho_i,\quad R=\max_k R_k.
+\]
+For the star branch take the product over all receivers. The formulas include a receiver with $n_i=1$.
+
+\barbox{\textbf{Regular menus.} For $0\le t\le1$ with Alice measuring the whole circle,
+\[
+ E_k(P_{tT})=\tfrac12(t-R_k)_+,\qquad
+ E_\fix(P_{tT})=E_\sw(P_{tT})=\tfrac12(t-R)_+.
+\]
+In particular, two orthogonal settings per receiver give $R=2^{-(m-1)/2}$.}
+
+\step{One menu.}
+Write $z_j=e^{\mathrm i\pi j/n}$ and $z_{j+n}=-z_j$. Then
+\[
+ \max_{d_j=\pm1}\left|\frac1n\sum_{j=0}^{n-1}d_j\overline{z_j}\right|
+ =\frac1{n\sin(\pi/(2n))}=\rho .
+\]
+In a maximizing direction choose each sign to give a nonnegative projection. The chosen roots are $n$ consecutive vertices of the regular $2n$-gon, with a consistent choice at a tie. The geometric series gives the stated length.
+
+\step{Upper witness on the correlation.}
+Use the real part of the uniform average $\overline{T_s} Z_s$ as a linear score. On each atom of page 6 the average factors, with spectator magnitudes at most $\rho_i$ and the active factor at most one. Hence the score is at most $R_k$ or $R$. It equals $t$ on the target, so the uniform vector distance is at least the positive difference.
+
+\step{Matching strategy.}
+For each spectator pick maximizing signs $d_j$, extend them by $d_{j+n}=-d_j$, and draw $h$ uniformly modulo $2n$. Use the sign $d_{j+h}$, and multiply the active vector by $\overline{z_h}$ times a fixed phase $\xi$ chosen so $\xi\operatorname{avg}_h d_h\overline{z_h}=\rho$. The average contribution at setting $j$ is $\rho z_j$ by translation. Using independent shifts and multiplying the active phase by their corrections realizes $R_k T$. Scaling down or mixing with zero proves the formulas. Unlike the menus on page 7, these regular menus give no benefit from switching.
+\entry{Paper proof. The settings at different receivers can have different cardinalities. Mixing the GHZ law with independent fair outputs makes every target visibility in the statement physically feasible.}
+
+\page{Fixed ownership for arbitrary planar menus}
+For a prescribed owner there is a visibility formula even for irregular menus. Treat opposite receiver directions as the same setting up to an output flip, and discard repetitions. This does not change membership for the target laws, since a simulation on representatives extends by local relabelling. For each finite nonempty menu choose representatives $z_1,\ldots,z_n$ in angular order on a half-open semicircle. Close the half polygon by $z_{n+1}=-z_1$. Define
+\[
+ L=\tfrac12\sum_{j=1}^n |z_{j+1}-z_j|
+   =\sum_{j=1}^n\sin\left(\frac{\theta_{j+1}-\theta_j}2\right),
+ \qquad \theta_{n+1}=\theta_1+\pi.
+\]
+Thus $L\ge1$. Use $L_i$ for receiver $i$. Keep $m$ finite and Alice's full circle.
+
+\barbox{\textbf{Visibility threshold.} The law $P_{tT}$ of page 6, $0\le t\le1$, with $T_s=\prod_i z_{i,s_i}$ belongs to $\calC_k$ exactly when
+\[
+ t\le \prod_{i\ne k}L_i^{-1}.
+\]
+For an infinite menu take the supremum of $L_i$ over finite nonempty subsets.}
+
+\step{Construction.}
+Let $e_l=(z_{l+1}-z_l)/|z_{l+1}-z_l|$. Draw $l$ with probability $|z_{l+1}-z_l|/(2L)$ and return sign $+1$ at $j$ if $l<j$ and $-1$ otherwise. Multiply the active vector by $e_l$. The expected signed contribution is
+\[
+ \frac1{2L}\left(2\sum_{l<j}(z_{l+1}-z_l)-\sum_l(z_{l+1}-z_l)\right)=z_j/L .
+\]
+Multiply these independent corrections as on page 8.
+
+\step{Witness.}
+Put $e_0=-e_n$ and $g_j=(e_{j-1}-e_j)/2$. Summation by parts gives $\Re\sum_j\overline{g_j}z_j=L$. Moreover $|\sum_j d_j g_j|\le1$ for all signs. Indeed the edge directions $e_0,\ldots,e_n$ traverse a semicircle in order, since each edge angle is the midpoint of the endpoint angles plus $\pi/2$. In any projection the sum of the absolute successive differences is at most two, the variation of cosine on an interval of length $\pi$.
+
+Take the real part of the sum of $Z_s$ against the product of conjugate spectator weights $\overline{g_j}$ and normalized active weights $\overline{z_j}/n$ (omit the latter for $*$). Its absolute value is at most one on every atom for owner $k$, whereas the target gives $t\prod_{i\ne k} L_i$. Page 4 extends the result to arbitrary setting sets. This proof addresses a fixed owner. Different owners may require different witnesses.
+\entry{Paper proof. For a continuous semicircle $L=\pi/2$ by refinement. For best fixed ownership take the largest of the thresholds, which need not be the switching threshold.}
+
+\page{Uniform small marginals and error near one}
+Fix a desired marginal size $h\ge1$. Let Alice be independent, and use $r$ disjoint CHSH games among receivers. A logical side of a game is split across $h$ physical receivers. The first receives its binary input. The other $h-1$ parties each have one setting. They return independent fair pad bits, while the first returns its logical output XOR all those pads. This is a feasible local encoding using shared classical randomness with the quantum input state. The logical bit is recovered by XOR. Any proper subset of a side sees fair bits independent of the logical output. Any set of at most $h$ receivers sees independent fair bits, since a complete side also has a fair logical marginal.
+
+Use independent optimal real Bell pairs, with the settings on page 5. For each input pair the probability of satisfying $B\oplus C=xy$ is $p=(2+\sqrt2)/4$. Within either parity the logical outputs are equiprobable. Put $q=3/4$.
+\barbox{\textbf{Exact distance.} For every choice of permitted active receiver, including switching,
+\[
+ E(P)=\tv\big(\operatorname{Bin}(r,p),\operatorname{Bin}(r,q)\big)\longrightarrow1 .
+\]}
+
+\step{Lower bound.}
+Forget Alice, decode, and draw all game inputs independently and uniformly. Receiver outputs in a simulation admit a local model. Refine the seed to make each response deterministic. Each decoded side depends only on its own input and the seed. Conditional on the seed the win indicators are independent Bernoulli variables with parameters at most $q$. Thus every increasing test of the win count has expectation at most its $\operatorname{Bin}(r,q)$ expectation, by coupling with independent uniform draws.
+
+Accept when the target count likelihood is at least the reference likelihood. This is an increasing test because $p>q$, and the probability gap is at least the claimed TV distance. Random inputs and postprocessing cannot increase worst-context TV.
+
+\step{Attainment.}
+In each game choose the losing input pair uniformly. A deterministic local XOR assignment losing exactly there exists because changing one entry makes the four-bit XOR table have even parity. Flip both responses by a common fair bit. This gives success $q$ at every input pair and the same conditional output law given success or failure as the target. Use independent such games, the same padding rule, and independent Alice. For every full input the likelihood ratio depends only on the win count. This proves equality. Thresholding halfway between $p$ and $q$ and applying the law of large numbers proves the limit. Countably many independent games therefore give one law with error one, using the infinite tensor product with the Bell vectors as references.
+
+\entry{\src{SharedGame}{Game.domination}, \src{SharedGame}{Game.best} and \src{SharedGame}{Game.seed\_bound} verify the count-test argument for finite mixtures. Physical encoding and operational equality are paper proofs. \href{\base/scripts/chsh/Shared.lean}{Audit script} / \href{\base/scripts/chsh/shared.txt}{Types and axioms}.}
+\label{last}
+\end{document}
