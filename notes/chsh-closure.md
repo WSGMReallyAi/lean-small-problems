@@ -2,6 +2,17 @@
 
 接续[三维加权界](chsh-three.md)、[英文证明](chsh-three-proof.md)、[四轴体积项](chsh-volume.md)。以下为自行推导、自写的形式化，尚待独立复核和人工核对。优先权仍待确定。
 
+## 总定理
+
+入口为 [SpinGlobal](../LeanSmallProblems/CHSHSpinGlobal.lean) 的 `Global.universal_iff` 和 [SpinLocal](../LeanSmallProblems/CHSHSpinLocal.lean) 的 `Global.universal_iff_four`。对任意实内积空间 E 中的单位方向族 n，以下条件等价。
+
+1. 任意重复和分配标签后，所有对易模型可行的逐标签相关表都能由至多一名非标量接收者复现。
+2. 只考虑两人各持完整方向族一份，所有可行表都能压缩。
+3. 对每个至多四个原标签的子族，两人各持该子族一份，所有可行表都能压缩。
+4. 所有方向同处于一个维数至多三的子空间，且存在 ‖z‖≤1，使每个方向满足 ⟨nᵢ,z⟩²≥1/2。非空时即逐轴翻号后可进入同一个半顶角 45° 的闭球冠。空族取 z=0。
+
+`Global.classification` 证明 2 ↔ 4，`Global.four_iff` 证明 3 ↔ 4。由 `Global.four_witness`，条件 4 失败时，在原环境 E 中有双人反例，各至多四个标签，合计至多四条不同轴。条件 3 量化每个子族上的所有可行表，不是给定一张表之后检查其所有四标签限制。结论只保留逐标签相关值，允许更换表示和状态，不保证保持联合分布。
+
 ## 几何充要性
 
 命名空间 CHSH.Quantum.Cap。用 OnePoint I 中的额外一点代表全标量，普通点代表唯一允许主动的接收者。只保留每个标签一个相关值。不同标签可以使用同一方向，指标类型无基数限制。
@@ -37,7 +48,7 @@
 2. 张成维数至多三，且存在范数至多一的 z 使所有绝对投影至少 1/√2。非空族可把 z 单位化。
 3. 任取标签、方向重复方式和接收者归属，每个可行表都能压缩。
 
-classification 证明 1 ↔ 2。any_assignment 给出 1 ⇒ 3，对输入态空间宇宙也可任取。3 特化即为 1。witness 给出违反 2 时的双人表。Single 只要求保持逐标签相关，输出有限维。即便允许无限维的标量旁观模型，Strategy.toFits 和 realize 也能把它换成有限维。Doubled 的反向测试只需 Type 0 态空间。任意标签族的普遍性与一张给定表逐个检查小子表是不同量词。这里没有形式化最多四轴局部球冠推出全局球冠的 Helly 归约。
+classification 证明 1 ↔ 2。any_assignment 给出 1 ⇒ 3，对输入态空间宇宙也可任取。3 特化即为 1。witness 给出违反 2 时的双人表。Single 只要求保持逐标签相关，输出有限维。即便允许无限维的标量旁观模型，Strategy.toFits 和 realize 也能把它换成有限维。Doubled 的反向测试只需 Type 0 态空间。任意标签族的普遍性与一张给定表逐个检查小子表是不同量词。下文的 SpinLocal 给出至多四轴的归约。
 
 ### 不用预设谱分块的四轴证明
 
@@ -52,6 +63,21 @@ classification 证明 1 ↔ 2。any_assignment 给出 1 ⇒ 3，对输入态空�
 
 与[早期体积证明](chsh-volume.md)相比，这条证明完全从测量构造出发，给严格分离的存在性。早期条件证明给出的定量噪声余量未并入新定理。
 
-### 核验记录
+## 任意维延拓
 
-18 个新增模块，全仓 lake build 通过，原有 Erdos677 警告仍在。128 个公开引理和定理的 #print axioms 均只有 propext、Classical.choice、Quot.sound。Lean MCP 抽查 classification、any_assignment、four_gap、single_iff、all_iff 均为 standard。证明为符号推导，未做枚举或数值优化。三维几何等价、有限维方向环境的物理分类与四轴反例已接通。尚未据此断言在无限维环境上构造了全空间的 Clifford 延拓。
+1. [SpinPartial](../LeanSmallProblems/CHSHSpinPartial.lean) 从有限维子空间 V 上的策略出发，将 Alice 的输入正交投影到 V。记 R=I−Pᵥ，反对易子为 2(⟨x,y⟩−⟨Rx,Ry⟩)I。为补足一个 Rx≠0 的方向，取 u=Rx/‖Rx‖，把 Rv 换成 Rv−⟨u,Rv⟩u，Alice 换成 Z⊗⟨u,Rv⟩I+X⊗A(v)，接收者换成 I⊗B，态换成 (w,w)/√2。此步保留全部原表数据和指定的标量算符。Partial.approximate 使任意指定的有限方向集上的 R 为零。
+2. [SpinLimit](../LeanSmallProblems/CHSHSpinLimit.lean) 对随指标变化的实内积空间，取沿超滤子最终有界的向量族。内积取超极限，再商掉零范数向量。用对称性检查算符与商等价关系相容。
+3. [SpinExtension](../LeanSmallProblems/CHSHSpinExtension.lean) 的 Limit.extend 在 E 的有限子集上取细化包含关系尾滤子的超滤子。每一对方向的反对易关系最终精确成立。所得算符在全部 E 上满足 Clifford 关系，保留对易性、全部相关值和指定的标量算符。无需可数性或可分性。
+4. [SpinGlobal](../LeanSmallProblems/CHSHSpinGlobal.lean) 先用延拓将任意有限维子族放回原环境，补齐未用标签，再将压缩解限制回去。每个有限子族秩至多三，取达到最大秩者即可包含全族。Small 要求存在有限维包含空间，避免无限维时 finrank 取零。反方向将输入限制在至多三维的子空间上，先得到有限维单分支解，再将它延拓到整个 E。
+
+Lean 的 Strategy 使用实内积空间，未要求态空间完备，也未在此另证向 Hilbert 完备化延伸的引理。有限维环境有有限维输出，任意维环境允许无限维输出。E 属于 Type u 时，Two 与 Compressed 使用 Type u 的态空间。Universal 在原方向指标的宇宙量化标签，接收者取 Type 0。由 classification 和 any_assignment，充分性对标签、所有者和输入态空间的任意宇宙都成立。指标集均不要求有限或可数。
+
+## 至多四轴的局部测试
+
+[SpinLocal](../LeanSmallProblems/CHSHSpinLocal.lean) 用一个锚点代替早期手稿的有符号图论证。small_of_four 在大小至多四且基数不超过张成维数的子族中取最大秩。由局部分类，其秩至多三。若仍漏掉某方向，加入后秩严格增加，且基数仍然至多四，矛盾。在所得低维子空间内，逐个投影局部中心。
+
+取一条锚轴 x。对满足正向投影下界的两单位轴 x,y，有 ‖z−(x+y)/√2‖²≤⟨x,y⟩。若有 y 与锚轴正交，固定锚轴的符号后，中心只能是 (x±y)/√2。若两个候选都失败，各取一条排除它的轴，加上 x,y 就与局部条件矛盾。若锚轴与所有轴内积非零，统一把与锚轴的内积调为正。含锚轴的三轴局部条件保证此定向下两两内积非负。用 Balance.reflect 将局部中心调到同一组正半空间，再对单位闭球与各投影半空间的交使用紧凸集族的 Helly 定理。空族单独取零向量。
+
+## 核验记录
+
+合计 23 个新增模块，全仓 lake build 通过，原有 Erdos677 警告仍在。162 个公开引理和定理的 #print axioms 均只有 propext、Classical.choice、Quot.sound。Lean MCP 抽查包括 Cap.all_iff、Spin.single_iff、Tilt.four_gap、Tilt.classification、Limit.extend、Global.classification、Global.universal_iff、Global.universal_iff_four 和 Global.four_witness，均为 standard。未做枚举或数值优化。核验范围为自写的形式化命题，优先权和陈述的独立复核另计。
