@@ -71,6 +71,8 @@ rim_exact 从无上限 Best 出发，先取 r=d+2。两种结构都给出 Trim �
 
 至此 Bench.force_four 同时给出 Trim 和两个四件包。首次从 Best 出发，第二次在 Trim.optimize 之后用 Bench.sheltered 得到非空 T，此时至多一个四件包，矛盾。m<n+8 由旧界覆盖。
 
+后续见[多包换手与严格 Hall 条件](fair-crowd.md)，处理任意个例外包的一类失败，并给出一般 k 的单件排序判据。
+
 ## 验证与后续
 
 全仓 lake build 通过，原有 Erdos677 警告保留。十个新增模块和 FairLimited、FairRelease 中共 68 项公开定理和引理经 #print axioms 核查，依赖均包含于 propext、Classical.choice、Quot.sound。使用 Lean MCP 做诊断和重点核查。本专题无 sorry 或 native_decide，未枚举。陈述与证明自写，模型 GPT-6（OpenAI Codex），尚待独立 AI 复核、人工核对及进一步查重，不主张首创或最佳性。

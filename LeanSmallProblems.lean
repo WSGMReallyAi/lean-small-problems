@@ -80,6 +80,13 @@ public import LeanSmallProblems.FairActive
 public import LeanSmallProblems.FairUnwind
 public import LeanSmallProblems.FairEightAll
 public import LeanSmallProblems.FairSurplus
+public import LeanSmallProblems.FairTrace
+public import LeanSmallProblems.FairMix
+public import LeanSmallProblems.FairRoots
+public import LeanSmallProblems.FairColors
+public import LeanSmallProblems.FairFavorites
+public import LeanSmallProblems.FairPeel
+public import LeanSmallProblems.FairCrowd
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
