@@ -37,13 +37,15 @@ lemma bound (u v : H) (hv : ⟪v, v⟫ ≤ 1) : ⟪u, v⟫ ^ 2 ≤ ⟪u, u⟫ :=
   exact (real_inner_mul_inner_self_le u v).trans
     (mul_le_of_le_one_right real_inner_self_nonneg hv)
 
-theorem separate [CompleteSpace H] (u v : H)
+theorem separate_full [CompleteSpace H] (u v : H)
     (iso : ∀ z x, ⟪dir u v z x, dir u v z x⟫ = z ^ 2 + x ^ 2)
     (p : I → H) (q : J → H) (hp : ∀ i, ⟪p i, p i⟫ ≤ 1) (hq : ∀ j, ⟪q j, q j⟫ ≤ 1)
     (orth : ∀ i j, ⟪p i, q j⟫ = 0) :
     ∃ a b c, Effect a b c ∧
       (∀ i z x, ⟪dir u v z x, p i⟫ ^ 2 ≤ quad a b c z x) ∧
-      (∀ j z x, ⟪dir u v z x, q j⟫ ^ 2 + quad a b c z x ≤ z ^ 2 + x ^ 2) := by
+      (∀ j z x, ⟪dir u v z x, q j⟫ ^ 2 + quad a b c z x ≤ z ^ 2 + x ^ 2) ∧
+      ∃ l r : H, (∀ z x, ⟪dir l r z x, dir l r z x⟫ = quad a b c z x) ∧
+        ∀ i z x, ⟪dir l r z x, p i⟫ = ⟪dir u v z x, p i⟫ := by
   let K := (Submodule.span ℝ (Set.range q))ᗮ
   have hpK (i : I) : p i ∈ K := by
     have h : Submodule.span ℝ (Set.range q) ≤ (ℝ ∙ p i)ᗮ := by
@@ -64,7 +66,7 @@ theorem separate [CompleteSpace H] (u v : H)
   have energy (z x : ℝ) : ⟪P (dir u v z x), P (dir u v z x)⟫ +
       ⟪dir u v z x - P (dir u v z x), dir u v z x - P (dir u v z x)⟫ = z ^ 2 + x ^ 2 :=
     (pyth K _).trans (iso z x)
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, P u, P v, ?_, ?_⟩
   · intro z x
     rw [id]
     exact ⟨real_inner_self_nonneg, (le_add_of_nonneg_right real_inner_self_nonneg).trans_eq
@@ -81,10 +83,27 @@ theorem separate [CompleteSpace H] (u v : H)
     rw [inner_sub_left, he, sub_zero] at h
     rw [id, add_comm]
     exact (add_le_add_right h _).trans_eq (energy z x)
+  · intro z x
+    rw [id]
+    simp only [dir, map_smul, map_add]
+  · intro i z x
+    have e := starProjection_inner_eq_zero (dir u v z x) _ (hpK i)
+    rw [inner_sub_left, sub_eq_zero] at e
+    simpa only [dir, P, map_smul, map_add] using e.symm
+
+theorem separate [CompleteSpace H] (u v : H)
+    (iso : ∀ z x, ⟪dir u v z x, dir u v z x⟫ = z ^ 2 + x ^ 2)
+    (p : I → H) (q : J → H) (hp : ∀ i, ⟪p i, p i⟫ ≤ 1) (hq : ∀ j, ⟪q j, q j⟫ ≤ 1)
+    (orth : ∀ i j, ⟪p i, q j⟫ = 0) :
+    ∃ a b c, Effect a b c ∧
+      (∀ i z x, ⟪dir u v z x, p i⟫ ^ 2 ≤ quad a b c z x) ∧
+      (∀ j z x, ⟪dir u v z x, q j⟫ ^ 2 + quad a b c z x ≤ z ^ 2 + x ^ 2) := by
+  obtain ⟨a, b, c, h, f, g, _⟩ := separate_full u v iso p q hp hq orth
+  exact ⟨a, b, c, h, f, g⟩
 
 /-- Z and X are trusted anticommuting reflections. The other parties
 may choose arbitrary symmetric contractions, with arbitrary index sets. -/
-theorem necessary [CompleteSpace H] (w : H) (hw : ⟪w, w⟫ = 1) (Z X : Op H)
+theorem necessary_full [CompleteSpace H] (w : H) (hw : ⟪w, w⟫ = 1) (Z X : Op H)
     (hz : Observable Z) (hx : Observable X)
     (zz : ∀ y, Z (Z y) = y) (xx : ∀ y, X (X y) = y)
     (anti : ∀ y, Z (X y) = -X (Z y))
@@ -95,7 +114,9 @@ theorem necessary [CompleteSpace H] (w : H) (hw : ⟪w, w⟫ = 1) (Z X : Op H)
     (bc : ∀ i j, Function.Commute (B i) (C j)) :
     ∃ a b c, Effect a b c ∧
       (∀ i z x, ⟪dir (Z w) (X w) z x, B i w⟫ ^ 2 ≤ quad a b c z x) ∧
-      (∀ j z x, ⟪dir (Z w) (X w) z x, C j w⟫ ^ 2 + quad a b c x (-z) ≤ z ^ 2 + x ^ 2) := by
+      (∀ j z x, ⟪dir (Z w) (X w) z x, C j w⟫ ^ 2 + quad a b c x (-z) ≤ z ^ 2 + x ^ 2) ∧
+      ∃ l r : H, (∀ z x, ⟪dir l r z x, dir l r z x⟫ = quad a b c z x) ∧
+        ∀ i z x, ⟪dir l r z x, B i w⟫ = ⟪dir (Z w) (X w) z x, B i w⟫ := by
   have iz (y t : H) : ⟪Z y, Z t⟫ = ⟪y, t⟫ := by rw [hz.symm, zz]
   have ix (y t : H) : ⟪X y, X t⟫ = ⟪y, t⟫ := by rw [hx.symm, xx]
   have zx : ⟪Z w, X w⟫ = 0 := by
@@ -113,10 +134,10 @@ theorem necessary [CompleteSpace H] (w : H) (hw : ⟪w, w⟫ = 1) (Z X : Op H)
         ← (hc j).symm, ← hx.symm, ← hz.symm, anti (C j w), inner_neg_left]
     rw [real_inner_comm (B i w)] at e
     linarith
-  obtain ⟨a, b, c, h, hp, hq⟩ := separate (Z w) (X w) iso (fun i => B i w)
+  obtain ⟨a, b, c, h, hp, hq, hv⟩ := separate_full (Z w) (X w) iso (fun i => B i w)
     (fun j => Z (X (C j w))) (fun i => ((hb i).bound w).trans_eq hw)
     (fun j => by rw [iz, ix]; exact ((hc j).bound w).trans_eq hw) orth
-  refine ⟨a, b, c, h, hp, ?_⟩
+  refine ⟨a, b, c, h, hp, ?_, hv⟩
   intro j z x
   have e : dir (Z w) (X w) x (-z) = Z (X (dir (Z w) (X w) z x)) := by
     simp only [dir, map_add, map_smul, xx, anti (Z w), zz, neg_smul, smul_neg]
@@ -124,6 +145,22 @@ theorem necessary [CompleteSpace H] (w : H) (hw : ⟪w, w⟫ = 1) (Z X : Op H)
   have r := hq j x (-z)
   rw [e, iz, ix, neg_sq, add_comm (x ^ 2)] at r
   exact r
+
+theorem necessary [CompleteSpace H] (w : H) (hw : ⟪w, w⟫ = 1) (Z X : Op H)
+    (hz : Observable Z) (hx : Observable X)
+    (zz : ∀ y, Z (Z y) = y) (xx : ∀ y, X (X y) = y)
+    (anti : ∀ y, Z (X y) = -X (Z y))
+    (B : I → Op H) (C : J → Op H)
+    (hb : ∀ i, Observable (B i)) (hc : ∀ j, Observable (C j))
+    (zb : ∀ i, Function.Commute Z (B i)) (xb : ∀ i, Function.Commute X (B i))
+    (zc : ∀ j, Function.Commute Z (C j)) (xc : ∀ j, Function.Commute X (C j))
+    (bc : ∀ i j, Function.Commute (B i) (C j)) :
+    ∃ a b c, Effect a b c ∧
+      (∀ i z x, ⟪dir (Z w) (X w) z x, B i w⟫ ^ 2 ≤ quad a b c z x) ∧
+      (∀ j z x, ⟪dir (Z w) (X w) z x, C j w⟫ ^ 2 + quad a b c x (-z) ≤ z ^ 2 + x ^ 2) := by
+  obtain ⟨a, b, c, h, f, g, _⟩ :=
+    necessary_full w hw Z X hz hx zz xx anti B C hb hc zb xb zc xc bc
+  exact ⟨a, b, c, h, f, g⟩
 
 /-- Two axes on one side and a 45 degree rotation on the other.
 Homogeneity lets us work with unnormalised diagonal directions. -/

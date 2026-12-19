@@ -24,7 +24,7 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [量子算符与任意设置族](chsh-operators.md) 已在 CHSHOperator、CHSHQubit、CHSHRealization、CHSHFamilies、CHSHBias 证明任意维实内积空间自伴压缩的必要性、保留角参数的两比特实现、任意接收者两列设置族三人判据。Alice 均值另用共享符号，参数刻画、分支和符号权重已证。复空间转换、混合的概率空间组装及[任意平面方向无统一检查人数](chsh-directions.md)为纸笔。全仓构建通过（原 Erdős #677 警告仍在），新增 56 项仅标准三公理。MCP 已诊断并抽查公理，未枚举。待独立复核。查重进展见下。
 
-[统一压缩与三人判据查重](chsh-priority.md) 未定位完整同量词先例。抽象图平方域、交叉不等式、总分圆盘和互补克隆半轴已有覆盖，三人可另由两窗口证明。固定 Pauli 串与可选测量须区分。[任意平面方向](chsh-plane.md) 推导两接收者公共 2×2 矩阵充要条件、三比特实现、四标签最优检查、单对压缩方向判据、任意人数两两充分与闭直角等价、加权圆盘及三轴精确差距。CHSHPlane 与 CHSHFrame 仅形式化矩阵必要性、四项矛盾、各向同性圆盘上界和三轴标量界。Lean MCP 诊断与主定理抽查通过，全仓构建通过（原 Erdos677 警告保留），12 项仅标准三公理。未枚举，待独立复核、人工核对及新推广继续查重。
+[压缩、三人判据及闭直角查重](chsh-priority.md) 暂未定位完整同量词先例，交叉不等式、总分圆盘、互补克隆半轴和空间三轴分离已有覆盖。[平面方向](chsh-plane.md) 及[新增形式化与高维推广](chsh-sector.md) 已在 CHSHPlane、CHSHPlaneThree、CHSHPlaneFour 证明两名接收者矩阵充要性、三比特实现、四标签最优性。在 CHSHSector、CHSHSectorModel、CHSHSectorRotate、CHSHSectorSharp 证明任意人数平面方向两两充分、单对压缩各自等价于闭直角条件，另证取等刚性。CHSHFrame 的各向同性圆盘及三轴标量界保留。CHSHSpinBoundary 已证任意维取等边界与 Gram 间隙，任意维 Clifford 方向两两判据的完整几何归约、分支混合及一般正定核判据为纸笔。全仓构建通过（原 Erdos677 警告保留），两轮 12+80 项仅标准三公理，Lean MCP 已抽查。未枚举，待独立复核、人工核对及高维推广深入查重。
 
 [第二轮跨学科筛查](cross-domain-candidates-2.md) 已选 A。[两人公平分配](efk-threshold.md) 已完成 Lean 模块 FairDivision。任意允许删除集合族的充要判据、不对称预算精确界（含单侧或双侧零预算）、归一化整数次模反例均已验证。正对称预算时为 4k+3 / 4k+4。专题构建无警告，11 项仅标准三公理，未枚举、未全仓重建。按类别额度的推论仅纸笔，待独立复核和查重。
 

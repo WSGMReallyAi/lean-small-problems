@@ -57,3 +57,19 @@
 ## 检索范围和局限
 
 用 Exa、alphaXiv、arXiv 原文、GitHub 代码检索交叉检查。检索词包括 CHSH monogamy、two dichotomic observables、many Bobs、star network、Helly Bell locality、one-at-a-time guessing、super bipartite advantage、phase covariant cloning、optimal copying distinguishability、broadcast QRAC、planar steering、trine、frustration graph、joint numerical range、cograph、Pauli compatibility。通过 Niu–Griffiths 与 McNulty 两条文献线复查不同术语。GitHub 的 CHSH + Helly、monogamy、Pauli + anticommutation + clique 和 phase covariant cloning 配合 language:Lean 检索，找到[局域多面体相关代码](https://github.com/lluiseriksson/THE-ERIKSSON-PROGRAMME/blob/af759668110289481568d925188b1db4cf1ef001/FrontierLean/AIRR/YM_ARR-2026-1X82H8DY11914SK5__AllChshPolytopes.lean)等，未定位到完全匹配的形式化。没有验证外部仓库。检索未穷尽未索引预印本、各语种或全部引文网络。平面推广是查重中形成的推导，尤其需要后续独立复核。
+
+## 第三次核对，闭直角、互补矩阵与高维障碍
+
+本轮聚焦[闭直角等价判据和新增形式化](chsh-sector.md)。除前表外，再按“一个方向一个标量”“同一人可以有多个不对易测量”“输出维数自由”“所有标签分配”核对。没有定位到公共矩阵必要性加三比特充分性、四标签最优规模或普遍两两判据与闭直角等价的完整先例。对任意维自旋推广只做了初筛，不能作优先权认证。
+
+| 相关工作 | 与本项目的交集和差别 |
+| --- | --- |
+| [Yoshino 等定理 1.3](https://arxiv.org/pdf/2609.38836)、[Andrejic 与 Kunjwal §III、§V](https://arxiv.org/pdf/2003.00785) | 联合可测性及 Specker 结构有直接先例。前者平面无偏二值 POVM 的充要条件为 ±Bloch 向量凸包周长≤4。给完整向量比只给一个投影更强。这里还允许一人有多个不对易测量 |
+| [Karthik 等](https://arxiv.org/pdf/1610.04540v4) | 赤道测量的导引不等式和相容性、单系统顺序测量的相关。未见按所有者分组的逐标签实现条件 |
+| [Pepper 等摘要与图 1](https://arxiv.org/pdf/2308.02296) | 已用单对纠缠做可扩展的多方导引。其操作目标为构造导引网络。这里要求保留任意输入策略给定的全部目标，并限制旁观者只用标量 |
+| [Sarubi 等定理 1 与式 (68)](https://arxiv.org/pdf/2606.28632) | 无接收端输入的制备广播情形有经典模拟，制备端受维数限制。不能直接对每人有多个设置的模型应用 |
+| [Ćwikliński 与 Studziński 摘要](https://arxiv.org/pdf/2609.22047) | 维数 d≥3 的正交群轨道上两个输出平均单份保真度的完整区域。这里 d 表示实方向空间维数时，目标和输出空间均与该克隆优化不同 |
+| [Zhou 定理 1–2、补充材料 §S2–S3](https://arxiv.org/pdf/2612.28187) | 允许广泛输入集的公共概率补全和空间张量积模型，另分析正交方向的特定导引阈值。一般补全判据不能直接给出小矩阵、两两检查规模及单对压缩 |
+| [qubit-cloning-lean 的 Challenge.lean](https://github.com/JD-Jones-ASES/qubit-cloning-lean/blob/f619a52e67849f80205127e3ba7877f7f7658e50/Challenge.lean) | 已有 1→2 比特通用克隆的 Lean 陈述，读到的目标是 Kraus 通道、平均保真度及其最优性。没有把该仓库当作逐方向投影的形式化，也未在本地验证它 |
+
+新增检索包括 Exa、alphaXiv 的 acute/quadrant coplanar pairwise compatibility、Bloch projection、distinguishability complementary output、optimal copying great circle、one-at-a-time guessing、steering single pair、prepare and broadcast、Clifford anticommutation monogamy、Specker arbitrary directions。GitHub 组合 monogamy + Helly、planar + qubit + monogamy、cloning + Bloch + Pauli、CHSH + quantum + pairwise，均限制 language:Lean。没有把关键词未命中当作不存在证明。最需保留的先例仍是 Niu–Griffiths 的互补半轴、Schleppy–Soljanin 的单对资源分离问题及既有联合可测性理论。

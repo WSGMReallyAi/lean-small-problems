@@ -15,6 +15,9 @@ public import LeanSmallProblems.CHSHFamilies
 public import LeanSmallProblems.CHSHBias
 public import LeanSmallProblems.CHSHFrame
 public import LeanSmallProblems.CHSHPlane
+public import LeanSmallProblems.CHSHSectorSharp
+public import LeanSmallProblems.CHSHPlaneFour
+public import LeanSmallProblems.CHSHSpinBoundary
 public import LeanSmallProblems.ClassSizeProduct
 public import LeanSmallProblems.CusickBaseTwo
 public import LeanSmallProblems.CyclotomicGap

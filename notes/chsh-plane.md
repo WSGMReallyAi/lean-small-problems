@@ -1,6 +1,6 @@
 # 平面量子相关的矩阵判据与人数分界
 
-[原两列模型](chsh-operators.md) · [查重](chsh-priority.md) · [任意方向的共同强度](chsh-directions.md)
+[新增 Lean 证明及任意维方向](chsh-sector.md) · [原两列模型](chsh-operators.md) · [查重](chsh-priority.md) · [任意方向的共同强度](chsh-directions.md)
 
 ## 问题与结论
 
@@ -152,6 +152,6 @@ Alice 的 Z,X 为反对易自伴对合。标签 e 指定实平面单位向量 n�
 
 ## 验证范围
 
-- [CHSHPlane](../LeanSmallProblems/CHSHPlane.lean) 的 separate、necessary 在任意完备实内积空间上证明公共二次型的存在。four_obstruction 证明四条线性约束矛盾。
+- [后续形式化和任意维推广](chsh-sector.md) 已证明两人公共矩阵充要性、三比特构造、四标签最优性、单一分支下的任意人数闭直角等价及新的取等引理。Lean 用逐坐标最大值拼接和算符取等刚性，和上文的部分纸笔证明不同。
 - [CHSHFrame](../LeanSmallProblems/CHSHFrame.lean) 的 disk 独立证明 M=N=I/2 时的上界，甚至允许 Z,X 为反对易自伴压缩。energy 用向量残差平方和得到两个分量的能量界，orth 和 crossed 处理异主交叉项。Trine.branch、axis、strict_gap 是 (4) 中降到标量后的上界、取等和严格差距。
-- 三比特逆构造、三项子问题、Helly 归约、方向分界、一般二阶矩充要条件、(2) 至 (5) 的完整物理论证均为纸笔。没有将这些内容表述成 Lean 已证的等价定理。两模块诊断无警告，全仓构建通过（原 Erdos677 警告保留），12 项仅依赖标准三公理。未做枚举。
+- 第二节给定两组方向的 D 判据、共享随机混合版、一般二阶矩充要条件、三轴完整物理论证和 (5) 仍为纸笔。
