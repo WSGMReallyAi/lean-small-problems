@@ -26,7 +26,7 @@ public import LeanSmallProblems.CHSHVolume
 public import LeanSmallProblems.CHSHVolumeBlock
 public import LeanSmallProblems.CHSHSupport
 public import LeanSmallProblems.CHSHSpinThree
-public import LeanSmallProblems.CHSHSpinReview
+public import LeanSmallProblems.CHSHSpinApprox
 public import LeanSmallProblems.ClassSizeProduct
 public import LeanSmallProblems.CusickBaseTwo
 public import LeanSmallProblems.CyclotomicGap

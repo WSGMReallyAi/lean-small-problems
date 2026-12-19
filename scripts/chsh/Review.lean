@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSpinReview
+import LeanSmallProblems.CHSHSpinApprox
 
 -- Audit the compression modules. Earlier dependencies are checked transitively.
 #print axioms CHSH.Quantum.Cap.closed_down
@@ -166,3 +166,6 @@ import LeanSmallProblems.CHSHSpinReview
 #print axioms CHSH.Quantum.Global.compress_strategy
 #print axioms CHSH.Quantum.Global.resize_single
 #print axioms CHSH.Quantum.Global.obstruction
+#print axioms CHSH.Quantum.Spin.Strategy.eigenvector
+#print axioms CHSH.Quantum.Spin.Strategy.abs_entry
+#print axioms CHSH.Quantum.Spin.Strategy.scalar_approx

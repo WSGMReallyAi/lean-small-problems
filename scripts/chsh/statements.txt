@@ -1,0 +1,300 @@
+structure CHSH.Quantum.Observable.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+  (A : CHSH.Quantum.Op.{u_1} H) : Prop
+number of parameters: 4
+fields:
+  CHSH.Quantum.Observable.symm.{u_1} : ∀ (v w : H), Eq.{1} (inner.{0, u_1} ℝ (A v) w) (inner.{0, u_1} ℝ v (A w))
+  CHSH.Quantum.Observable.bound.{u_1} : ∀ (v : H), LE.le.{0} (inner.{0, u_1} ℝ (A v) (A v)) (inner.{0, u_1} ℝ v v)
+constructor:
+  CHSH.Quantum.Observable.mk.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+    {A : CHSH.Quantum.Op.{u_1} H} (symm : ∀ (v w : H), Eq.{1} (inner.{0, u_1} ℝ (A v) w) (inner.{0, u_1} ℝ v (A w)))
+    (bound : ∀ (v : H), LE.le.{0} (inner.{0, u_1} ℝ (A v) (A v)) (inner.{0, u_1} ℝ v v)) :
+    CHSH.Quantum.Observable.{u_1} A
+structure CHSH.Quantum.Rank.Clifford.{u_1, u_2} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup.{u_1} E]
+  [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H]
+  (A : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) E (CHSH.Quantum.Rank.EndR.{u_2} H)) : Prop
+number of parameters: 7
+fields:
+  CHSH.Quantum.Rank.Clifford.sym.{u_1, u_2} : ∀ (x : E), LinearMap.IsSymmetric.{0, u_2} (A x)
+  CHSH.Quantum.Rank.Clifford.anti.{u_1,
+    u_2} : ∀ (x y : E) (z : H),
+      Eq.{u_2 + 1} (HAdd.hAdd.{u_2, u_2, u_2} ((A x) ((A y) z)) ((A y) ((A x) z)))
+        (HSMul.hSMul.{0, u_2, u_2} (HMul.hMul.{0, 0, 0} 2 (inner.{0, u_1} ℝ x y)) z)
+constructor:
+  CHSH.Quantum.Rank.Clifford.mk.{u_1, u_2} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup.{u_1} E]
+    [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H]
+    {A : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) E (CHSH.Quantum.Rank.EndR.{u_2} H)}
+    (sym : ∀ (x : E), LinearMap.IsSymmetric.{0, u_2} (A x))
+    (anti :
+      ∀ (x y : E) (z : H),
+        Eq.{u_2 + 1} (HAdd.hAdd.{u_2, u_2, u_2} ((A x) ((A y) z)) ((A y) ((A x) z)))
+          (HSMul.hSMul.{0, u_2, u_2} (HMul.hMul.{0, 0, 0} 2 (inner.{0, u_1} ℝ x y)) z)) :
+    CHSH.Quantum.Rank.Clifford.{u_1, u_2} A
+structure CHSH.Quantum.Spin.Strategy.{u_1, u_2, u_5, u_6} {J : Type u_1} {I : Type u_2} (E : Type u_5) (H : Type u_6)
+  [NormedAddCommGroup.{u_5} E] [InnerProductSpace.{0, u_5} ℝ E] [NormedAddCommGroup.{u_6} H]
+  [InnerProductSpace.{0, u_6} ℝ H] (o : J → I) : Type (max (max u_1 u_5) u_6)
+number of parameters: 9
+fields:
+  CHSH.Quantum.Spin.Strategy.A.{u_1, u_2, u_5,
+    u_6} : LinearMap.{0, 0, u_5, u_6} (RingHom.id.{0} ℝ) E (CHSH.Quantum.Op.{u_6} H)
+  CHSH.Quantum.Spin.Strategy.B.{u_1, u_2, u_5, u_6} : J → CHSH.Quantum.Op.{u_6} H
+  CHSH.Quantum.Spin.Strategy.w.{u_1, u_2, u_5, u_6} : H
+  CHSH.Quantum.Spin.Strategy.unit.{u_1, u_2, u_5,
+    u_6} : Eq.{1}
+      (inner.{0, u_6} ℝ (CHSH.Quantum.Spin.Strategy.w.{u_1, u_2, u_5, u_6} self)
+        (CHSH.Quantum.Spin.Strategy.w.{u_1, u_2, u_5, u_6} self))
+      1
+  CHSH.Quantum.Spin.Strategy.ha.{u_1, u_2, u_5,
+    u_6} : CHSH.Quantum.Rank.Clifford.{u_5, u_6} (CHSH.Quantum.Spin.Strategy.A.{u_1, u_2, u_5, u_6} self)
+  CHSH.Quantum.Spin.Strategy.hb.{u_1, u_2, u_5,
+    u_6} : ∀ (j : J), CHSH.Quantum.Observable.{u_6} (CHSH.Quantum.Spin.Strategy.B.{u_1, u_2, u_5, u_6} self j)
+  CHSH.Quantum.Spin.Strategy.ab.{u_1, u_2, u_5,
+    u_6} : ∀ (j : J) (x : E),
+      Function.Commute.{u_6} ⇑((CHSH.Quantum.Spin.Strategy.A.{u_1, u_2, u_5, u_6} self) x)
+        ⇑(CHSH.Quantum.Spin.Strategy.B.{u_1, u_2, u_5, u_6} self j)
+  CHSH.Quantum.Spin.Strategy.bc.{u_1, u_2, u_5,
+    u_6} : ∀ (i j : J),
+      Ne.{u_2 + 1} (o i) (o j) →
+        Function.Commute.{u_6} ⇑(CHSH.Quantum.Spin.Strategy.B.{u_1, u_2, u_5, u_6} self i)
+          ⇑(CHSH.Quantum.Spin.Strategy.B.{u_1, u_2, u_5, u_6} self j)
+constructor:
+  CHSH.Quantum.Spin.Strategy.mk.{u_1, u_2, u_5, u_6} {J : Type u_1} {I : Type u_2} {E : Type u_5} {H : Type u_6}
+    [NormedAddCommGroup.{u_5} E] [InnerProductSpace.{0, u_5} ℝ E] [NormedAddCommGroup.{u_6} H]
+    [InnerProductSpace.{0, u_6} ℝ H] {o : J → I}
+    (A : LinearMap.{0, 0, u_5, u_6} (RingHom.id.{0} ℝ) E (CHSH.Quantum.Op.{u_6} H)) (B : J → CHSH.Quantum.Op.{u_6} H)
+    (w : H) (unit : Eq.{1} (inner.{0, u_6} ℝ w w) 1) (ha : CHSH.Quantum.Rank.Clifford.{u_5, u_6} A)
+    (hb : ∀ (j : J), CHSH.Quantum.Observable.{u_6} (B j)) (ab : ∀ (j : J) (x : E), Function.Commute.{u_6} ⇑(A x) ⇑(B j))
+    (bc : ∀ (i j : J), Ne.{u_2 + 1} (o i) (o j) → Function.Commute.{u_6} ⇑(B i) ⇑(B j)) :
+    CHSH.Quantum.Spin.Strategy.{u_1, u_2, u_5, u_6} E H o
+def CHSH.Quantum.Spin.Strategy.table.{u_1, u_2, u_3, u_4} : {J : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      {H : Type u_4} →
+        [inst : NormedAddCommGroup.{u_3} E] →
+          [inst_1 : InnerProductSpace.{0, u_3} ℝ E] →
+            [inst_2 : NormedAddCommGroup.{u_4} H] →
+              [inst_3 : InnerProductSpace.{0, u_4} ℝ H] →
+                {o : J → I} → CHSH.Quantum.Spin.Strategy.{u_1, u_2, u_3, u_4} E H o → (J → E) → J → ℝ :=
+fun {J} {I} {E} {H} [NormedAddCommGroup.{u_3} E] [InnerProductSpace.{0, u_3} ℝ E] [NormedAddCommGroup.{u_4} H]
+    [InnerProductSpace.{0, u_4} ℝ H] {o} s n j =>
+  inner.{0, u_4} ℝ
+    (((CHSH.Quantum.Spin.Strategy.A.{u_1, u_2, u_3, u_4} s) (n j))
+      (CHSH.Quantum.Spin.Strategy.w.{u_1, u_2, u_3, u_4} s))
+    ((CHSH.Quantum.Spin.Strategy.B.{u_1, u_2, u_3, u_4} s j) (CHSH.Quantum.Spin.Strategy.w.{u_1, u_2, u_3, u_4} s))
+def CHSH.Quantum.Spin.Scalar.{u_4} : {H : Type u_4} →
+  [inst : NormedAddCommGroup.{u_4} H] → [inst_1 : InnerProductSpace.{0, u_4} ℝ H] → CHSH.Quantum.Op.{u_4} H → Prop :=
+fun {H} [NormedAddCommGroup.{u_4} H] [InnerProductSpace.{0, u_4} ℝ H] T =>
+  ∃ c, LE.le.{0} (abs.{0} c) 1 ∧ ∀ (x : H), Eq.{u_4 + 1} (T x) (HSMul.hSMul.{0, u_4, u_4} c x)
+def CHSH.Quantum.Spin.Strategy.single.{u_1, u_2, u_3, u_4} : {J : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      {H : Type u_4} →
+        [inst : NormedAddCommGroup.{u_3} E] →
+          [inst_1 : InnerProductSpace.{0, u_3} ℝ E] →
+            [inst_2 : NormedAddCommGroup.{u_4} H] →
+              [inst_3 : InnerProductSpace.{0, u_4} ℝ H] →
+                {o : J → I} → CHSH.Quantum.Spin.Strategy.{u_1, u_2, u_3, u_4} E H o → Prop :=
+fun {J : Type u_1} {I : Type u_2} {E : Type u_3} {H : Type u_4} [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] [NormedAddCommGroup.{u_4} H] [InnerProductSpace.{0, u_4} ℝ H] {o : J → I}
+    (s : CHSH.Quantum.Spin.Strategy.{u_1, u_2, u_3, u_4} E H o) =>
+  ∃ (k : OnePoint.{u_2} I),
+    ∀ (j : J),
+      Ne.{u_2 + 1} k ↑(o j) → CHSH.Quantum.Spin.Scalar.{u_4} (CHSH.Quantum.Spin.Strategy.B.{u_1, u_2, u_3, u_4} s j)
+def CHSH.Quantum.Spin.Feasible.{u, u_1, u_2, u_3} : {J : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      [inst : NormedAddCommGroup.{u_3} E] → [InnerProductSpace.{0, u_3} ℝ E] → (J → I) → (J → E) → (J → ℝ) → Prop :=
+fun {J : Type u_1} {I : Type u_2} {E : Type u_3} [NormedAddCommGroup.{u_3} E] [InnerProductSpace.{0, u_3} ℝ E]
+    (o : J → I) (n : J → E) (t : J → ℝ) =>
+  ∃ (H : Type u) (x : NormedAddCommGroup.{u} H) (x_1 : InnerProductSpace.{0, u} ℝ H) (s :
+    CHSH.Quantum.Spin.Strategy.{u_1, u_2, u_3, u} E H o),
+    Eq.{u_1 + 1} (CHSH.Quantum.Spin.Strategy.table.{u_1, u_2, u_3, u} s n) t
+def CHSH.Quantum.Spin.Covered.{u_1, u_3} : {J : Type u_1} →
+  {E : Type u_3} → [inst : NormedAddCommGroup.{u_3} E] → [InnerProductSpace.{0, u_3} ℝ E] → (J → E) → Prop :=
+fun {J : Type u_1} {E : Type u_3} [NormedAddCommGroup.{u_3} E] [InnerProductSpace.{0, u_3} ℝ E] (n : J → E) =>
+  ∃ (z : E),
+    LE.le.{0} (norm.{u_3} z) 1 ∧ ∀ (j : J), LE.le.{0} (1 / 2) (HPow.hPow.{0, 0, 0} (inner.{0, u_3} ℝ (n j) z) 2)
+def CHSH.Quantum.Global.Small.{u, u_1} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] → [InnerProductSpace.{0, u} ℝ E] → {J : Type u_1} → (J → E) → Prop :=
+fun {E : Type u} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J : Type u_1} (n : J → E) =>
+  ∃ (V : Submodule.{0, u} ℝ E),
+    FiniteDimensional.{0, u} ℝ ↥V ∧ LE.le.{0} (Module.finrank.{0, u} ℝ ↥V) 3 ∧ ∀ (j : J), Membership.mem.{u, u} V (n j)
+def CHSH.Quantum.Global.Compressed.{u, u_1, u_2} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] →
+    [InnerProductSpace.{0, u} ℝ E] → {J : Type u_1} → {I : Type u_2} → (J → I) → (J → E) → (J → ℝ) → Prop :=
+fun {E : Type u} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J : Type u_1} {I : Type u_2} (o : J → I)
+    (n : J → E) (t : J → ℝ) =>
+  ∃ (H : Type u) (x : NormedAddCommGroup.{u} H) (x_1 : InnerProductSpace.{0, u} ℝ H) (s :
+    CHSH.Quantum.Spin.Strategy.{u_1, u_2, u, u} E H o),
+    CHSH.Quantum.Spin.Strategy.single.{u_1, u_2, u, u} s ∧
+      Eq.{u_1 + 1} (CHSH.Quantum.Spin.Strategy.table.{u_1, u_2, u, u} s n) t
+def CHSH.Quantum.Global.Two.{u, u_1} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] → [InnerProductSpace.{0, u} ℝ E] → {J : Type u_1} → (J → E) → Prop :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J} n =>
+  ∀ (t : Prod.{0, u_1} Bool J → ℝ),
+    CHSH.Quantum.Spin.Feasible.{u, u_1, 0, u} Prod.fst.{0, u_1} (fun j => n j.2) t →
+      CHSH.Quantum.Global.Compressed.{u, u_1, 0} Prod.fst.{0, u_1} (fun j => n j.2) t
+def CHSH.Quantum.Global.Universal.{u, w} : {E : Type u} →
+  [inst : NormedAddCommGroup.{u} E] → [InnerProductSpace.{0, u} ℝ E] → {A : Type w} → (A → E) → Prop :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {A} a =>
+  ∀ (L : Type w) (R : Type) (f : L → A) (owner : L → R) (v : L → ℝ),
+    CHSH.Quantum.Spin.Feasible.{u, w, 0, u} owner (Function.comp.{w + 1, w + 1, u + 1} a f) v →
+      CHSH.Quantum.Global.Compressed.{u, w, 0} owner (Function.comp.{w + 1, w + 1, u + 1} a f) v
+def CHSH.Quantum.Global.FourTests.{u_1, u_2} : {E : Type u_1} →
+  {J : Type u_2} → [inst : NormedAddCommGroup.{u_1} E] → [InnerProductSpace.{0, u_1} ℝ E] → (J → E) → Prop :=
+fun {E} {J} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] n =>
+  ∀ (F : Finset.{u_2} J), LE.le.{0} (Finset.card.{u_2} F) 4 → CHSH.Quantum.Global.Two.{u_1, u_2} fun j => n ↑j
+@CHSH.Quantum.Global.compress_strategy.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_3}
+  {L : Type u_4} {I : Type u_5} {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    CHSH.Quantum.Global.Small.{u_1, u_3} n →
+      CHSH.Quantum.Spin.Covered.{u_3, u_1} n →
+        ∀ (f : L → J) (owner : L → I) {H : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} H]
+          [inst_3 : InnerProductSpace.{0, u_2} ℝ H] (s : CHSH.Quantum.Spin.Strategy.{u_4, u_5, u_1, u_2} E H owner),
+          CHSH.Quantum.Global.Compressed.{u_1, u_4, u_5} owner (Function.comp.{u_4 + 1, u_3 + 1, u_1 + 1} n f)
+            (CHSH.Quantum.Spin.Strategy.table.{u_4, u_5, u_1, u_2} s (Function.comp.{u_4 + 1, u_3 + 1, u_1 + 1} n f))
+@CHSH.Quantum.Global.resize_single.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_3}
+  {I : Type u_4} {n : J → E} [Finite.{u_3 + 1} J],
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    ∀ {owner : J → I} {H : Type u_2} [inst_3 : NormedAddCommGroup.{u_2} H] [inst_4 : InnerProductSpace.{0, u_2} ℝ H]
+      (s : CHSH.Quantum.Spin.Strategy.{u_3, u_4, u_1, u_2} E H owner),
+      CHSH.Quantum.Spin.Strategy.single.{u_3, u_4, u_1, u_2} s →
+        CHSH.Quantum.Global.Compressed.{u_1, u_3, u_4} owner n
+          (CHSH.Quantum.Spin.Strategy.table.{u_3, u_4, u_1, u_2} s n)
+@CHSH.Quantum.Global.obstruction.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_3}
+  {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    ¬(CHSH.Quantum.Global.Small.{u_1, u_3} n ∧ CHSH.Quantum.Spin.Covered.{u_3, u_1} n) →
+      ∃ F,
+        LE.le.{0} (Finset.card.{u_3} F) 4 ∧
+          ∃ t,
+            CHSH.Quantum.Spin.Feasible.{u_1, u_3, 0, u_1} Prod.fst.{0, u_3} (fun j => n ↑j.2) t ∧
+              ∀ (H : Type u_2) [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H]
+                (s : CHSH.Quantum.Spin.Strategy.{u_3, 0, u_1, u_2} E H Prod.fst.{0, u_3}),
+                CHSH.Quantum.Spin.Strategy.single.{u_3, 0, u_1, u_2} s →
+                  Ne.{u_3 + 1} (CHSH.Quantum.Spin.Strategy.table.{u_3, 0, u_1, u_2} s fun j => n ↑j.2) t
+@CHSH.Quantum.Global.classification.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {J : Type u_2}
+  {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    (CHSH.Quantum.Global.Two.{u_1, u_2} n ↔
+      CHSH.Quantum.Global.Small.{u_1, u_2} n ∧ CHSH.Quantum.Spin.Covered.{u_2, u_1} n)
+@CHSH.Quantum.Global.universal_iff.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {A : Type u_2}
+  {a : A → E},
+  (∀ (j : A), Eq.{1} (inner.{0, u_1} ℝ (a j) (a j)) 1) →
+    (CHSH.Quantum.Global.Universal.{u_1, u_2} a ↔
+      CHSH.Quantum.Global.Small.{u_1, u_2} a ∧ CHSH.Quantum.Spin.Covered.{u_2, u_1} a)
+@CHSH.Quantum.Global.universal_iff_four.{u_1,
+    u_2} : ∀ {E : Type u_1} {J : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    (CHSH.Quantum.Global.Universal.{u_1, u_2} n ↔ CHSH.Quantum.Global.FourTests.{u_1, u_2} n)
+theorem CHSH.Quantum.Global.compress_strategy.{u, v, u_1, u_2, u_3} : ∀ {E : Type u} [inst : NormedAddCommGroup.{u} E]
+  [inst_1 : InnerProductSpace.{0, u} ℝ E] {J : Type u_1} {L : Type u_2} {I : Type u_3} {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u} ℝ (n j) (n j)) 1) →
+    CHSH.Quantum.Global.Small.{u, u_1} n →
+      CHSH.Quantum.Spin.Covered.{u_1, u} n →
+        ∀ (f : L → J) (owner : L → I) {H : Type v} [inst_2 : NormedAddCommGroup.{v} H]
+          [inst_3 : InnerProductSpace.{0, v} ℝ H] (s : CHSH.Quantum.Spin.Strategy.{u_2, u_3, u, v} E H owner),
+          CHSH.Quantum.Global.Compressed.{u, u_2, u_3} owner (Function.comp.{u_2 + 1, u_1 + 1, u + 1} n f)
+            (CHSH.Quantum.Spin.Strategy.table.{u_2, u_3, u, v} s (Function.comp.{u_2 + 1, u_1 + 1, u + 1} n f)) :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J} {L} {I} {n} unit small cap f owner {H}
+    [NormedAddCommGroup.{v} H] [InnerProductSpace.{0, v} ℝ H] s =>
+  CHSH.Quantum.Global.any_assignment.{u, v, u_1, u_3, u_2} unit
+    ((CHSH.Quantum.Global.classification.{u, u_1} unit).mpr ⟨small, cap⟩) f owner
+    (CHSH.Quantum.Spin.Strategy.table.{u_2, u_3, u, v} s (Function.comp.{u_2 + 1, u_1 + 1, u + 1} n f))
+    (have this :=
+      Exists.intro.{v + 2} H
+        (Exists.intro.{v + 1} inferInstance.{v + 1}
+          (Exists.intro.{v + 1} inferInstance.{v + 1}
+            (Exists.intro.{max (max (u + 1) (u_2 + 1)) (v + 1)} s rfl.{u_2 + 1})));
+    this)
+theorem CHSH.Quantum.Global.obstruction.{u, v, u_1} : ∀ {E : Type u} [inst : NormedAddCommGroup.{u} E]
+  [inst_1 : InnerProductSpace.{0, u} ℝ E] {J : Type u_1} {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u} ℝ (n j) (n j)) 1) →
+    ¬(CHSH.Quantum.Global.Small.{u, u_1} n ∧ CHSH.Quantum.Spin.Covered.{u_1, u} n) →
+      ∃ F,
+        LE.le.{0} (Finset.card.{u_1} F) 4 ∧
+          ∃ t,
+            CHSH.Quantum.Spin.Feasible.{u, u_1, 0, u} Prod.fst.{0, u_1} (fun j => n ↑j.2) t ∧
+              ∀ (H : Type v) [inst_2 : NormedAddCommGroup.{v} H] [inst_3 : InnerProductSpace.{0, v} ℝ H]
+                (s : CHSH.Quantum.Spin.Strategy.{u_1, 0, u, v} E H Prod.fst.{0, u_1}),
+                CHSH.Quantum.Spin.Strategy.single.{u_1, 0, u, v} s →
+                  Ne.{u_1 + 1} (CHSH.Quantum.Spin.Strategy.table.{u_1, 0, u, v} s fun j => n ↑j.2) t :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J} {n} unit bad =>
+  Exists.casesOn.{u_1 + 1} (CHSH.Quantum.Global.four_witness.{u, u_1} unit bad) fun F h =>
+    And.casesOn.{0} h fun size right =>
+      Exists.casesOn.{u_1 + 1} right fun t h =>
+        And.casesOn.{0} h fun yes no =>
+          Exists.intro.{u_1 + 1} F
+            ⟨size,
+              Exists.intro.{u_1 + 1} t
+                ⟨yes, fun H x x_1 s one eq =>
+                  no
+                    (Eq.mpr.{0}
+                      (id.{0}
+                        (congrArg.{u_1 + 1, 1}
+                          (fun _a => CHSH.Quantum.Global.Compressed.{u, u_1, 0} Prod.fst.{0, u_1} (fun j => n ↑j.2) _a)
+                          (Eq.symm.{u_1 + 1} eq)))
+                      (CHSH.Quantum.Global.resize_single.{u, v, u_1, 0} (fun j => unit ↑j.2) s one))⟩⟩
+theorem CHSH.Quantum.Global.classification.{u, u_1} : ∀ {E : Type u} [inst : NormedAddCommGroup.{u} E]
+  [inst_1 : InnerProductSpace.{0, u} ℝ E] {J : Type u_1} {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u} ℝ (n j) (n j)) 1) →
+    (CHSH.Quantum.Global.Two.{u, u_1} n ↔
+      CHSH.Quantum.Global.Small.{u, u_1} n ∧ CHSH.Quantum.Spin.Covered.{u_1, u} n) :=
+fun {E} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] {J} {n} unit =>
+  {
+    mp := fun all =>
+      have h := CHSH.Quantum.Global.small_of_two.{u, u_1} unit all;
+      ⟨h,
+        Exists.casesOn.{u + 1} h fun V h =>
+          And.casesOn.{0} h fun fd right =>
+            And.casesOn.{0} right fun left mem =>
+              have d :=
+                CHSH.Quantum.Global.subfamily.{u, u_1, u_1} unit all id.{u_1 + 1} Function.injective_id.{u_1 + 1} V mem;
+              Exists.casesOn.{u + 1} (CHSH.Quantum.Spin.force_cap.{u_1, u} (fun j => unit j) d) fun z h =>
+                And.casesOn.{0} h fun hz fit => Exists.intro.{u + 1} ↑z ⟨hz, fit⟩⟩,
+    mpr := fun a =>
+      And.casesOn.{0} a fun left right =>
+        Exists.casesOn.{u + 1} left fun V h =>
+          And.casesOn.{0} h fun fd right_1 =>
+            And.casesOn.{0} right_1 fun dim mem =>
+              Exists.casesOn.{u + 1} right fun z h =>
+                And.casesOn.{0} h fun hz fit t ht =>
+                  CHSH.Quantum.Global.suffices_small.{u, u, u_1, 0} (fun j => unit j.2)
+                    (Exists.intro.{u + 1} V ⟨fd, ⟨dim, fun j => mem j.2⟩⟩)
+                    (Exists.intro.{u + 1} z ⟨hz, fun j => fit j.2⟩) ht }
+theorem CHSH.Quantum.Global.universal_iff_four.{u_1, u_2} : ∀ {E : Type u_1} {J : Type u_2}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {n : J → E},
+  (∀ (j : J), Eq.{1} (inner.{0, u_1} ℝ (n j) (n j)) 1) →
+    (CHSH.Quantum.Global.Universal.{u_1, u_2} n ↔ CHSH.Quantum.Global.FourTests.{u_1, u_2} n) :=
+fun {E} {J} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] {n} unit =>
+  Iff.trans (CHSH.Quantum.Global.universal_iff.{u_1, u_2} unit)
+    (Iff.symm (CHSH.Quantum.Global.four_iff.{u_1, u_2} unit))
+@CHSH.Quantum.Spin.Strategy.scalar_approx.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {I : Type u_3} {L : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] {o : L → I} {n : L → E} {z : E}
+  (s : CHSH.Quantum.Spin.Strategy.{u_4, u_3, u_1, u_2} E H o),
+  (∀ (i : L), Eq.{1} (inner.{0, u_1} ℝ (n i) (n i)) 1) →
+    Eq.{1} (inner.{0, u_1} ℝ z z) 1 →
+      ∀ {p : ℝ},
+        LE.le.{0} 0 p →
+          LE.le.{0} p 1 →
+            (∀ (i : L), LE.le.{0} p (abs.{0} (inner.{0, u_1} ℝ z (n i)))) →
+              ∃ q,
+                Eq.{max (u_1 + 1) (u_2 + 1)} (CHSH.Quantum.Spin.Strategy.A.{u_4, u_3, u_1, u_2} q)
+                    (CHSH.Quantum.Spin.Strategy.A.{u_4, u_3, u_1, u_2} s) ∧
+                  (∀ (i : L), CHSH.Quantum.Spin.Scalar.{u_2} (CHSH.Quantum.Spin.Strategy.B.{u_4, u_3, u_1, u_2} q i)) ∧
+                    (∀ (i : L),
+                        Eq.{1} (CHSH.Quantum.Spin.Strategy.table.{u_4, u_3, u_1, u_2} q n i)
+                          (HMul.hMul.{0, 0, 0} p (CHSH.Quantum.Spin.Strategy.table.{u_4, u_3, u_1, u_2} s n i))) ∧
+                      ∀ (i : L),
+                        LE.le.{0}
+                          (abs.{0}
+                            (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Spin.Strategy.table.{u_4, u_3, u_1, u_2} s n i)
+                              (CHSH.Quantum.Spin.Strategy.table.{u_4, u_3, u_1, u_2} q n i)))
+                          (HSub.hSub.{0, 0, 0} 1 p)
