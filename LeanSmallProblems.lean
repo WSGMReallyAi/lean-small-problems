@@ -141,6 +141,8 @@ public import LeanSmallProblems.HomPorts
 public import LeanSmallProblems.HomRays
 public import LeanSmallProblems.HomAugment
 public import LeanSmallProblems.HomNewton
+public import LeanSmallProblems.HomStrip
+public import LeanSmallProblems.HomOrient
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
