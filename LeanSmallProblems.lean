@@ -179,6 +179,10 @@ public import LeanSmallProblems.RotationParity
 public import LeanSmallProblems.RotationMotion
 public import LeanSmallProblems.RotationCubic
 public import LeanSmallProblems.RotationCusp
+public import LeanSmallProblems.RotationCriticalMoments
+public import LeanSmallProblems.RotationKernelLift
+public import LeanSmallProblems.RotationSimplex
+public import LeanSmallProblems.RotationPairs
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear

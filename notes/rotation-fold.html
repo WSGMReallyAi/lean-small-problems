@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么同一个临界值，有时能调开电荷，有时不能？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16303c;background:#f5f5f0;font:16px/1.64 system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1060px;margin:auto;padding:4vh 4vw}small{color:#006961;font-weight:650;letter-spacing:.09em}h1{font-size:clamp(1.45rem,3.7vw,2.16rem);margin:8px 0;line-height:1.36}p{margin:8px 0 18px}
+#tools,.plot{background:white;border:1px solid #d5dfdc;border-radius:14px}#tools{padding:15px 22px;margin:20px 0;display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+input{accent-color:#b94822;flex:1;min-width:130px}output{color:#ab3e17;font:600 17px monospace}button{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #b5cac4;background:#f4faf7;color:#184c45;border-radius:7px;cursor:pointer}button:hover{background:#e2f4ed}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.plot{padding:16px 18px 20px}h2{font-size:19px;margin:2px 0 6px}.law{font:italic 22px Georgia,serif;margin:6px auto;text-align:center}
+svg{width:100%;display:block;font-size:14px;overflow:visible}.info{color:#4a636c;font-size:14px}.count{font-size:20px;font-weight:700;color:#006962}
+.desc{font-size:15px;min-height:52px;margin:4px 0}.legend{display:flex;gap:17px;justify-content:center;flex-wrap:wrap;margin:15px 0;font-size:14px}
+footer{margin-top:20px;background:#e6eeea;padding:16px 20px;border-radius:10px;font-size:14px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:16px 12px}#tools{position:sticky;top:5px;z-index:2;gap:8px;padding:12px;box-shadow:0 4px 15px #16303c0d}.plot{padding:14px}.desc{min-height:0}}
+</style>
+<main>
+<small>旋转双电荷黑洞　/　固定杆长、角动量和首临界有效耦合</small>
+<h1>同一个临界值，为什么有时调不动电荷？</h1>
+<p>把电荷沿垂直于各自背景电荷的方向微调。曲线上的每个交点表示一个可能的零模式振幅。试着把橙线从负值拉到正值。</p>
+<div id="tools"><label for="d">电荷变化方向与大小</label><input type="range" id="d" value="0.35" min="-0.9" max="0.9" step="0.01"><output id="v" for="d"></output>
+<button data-v="-.35">负向</button><button data-v="0">原点</button><button data-v=".35">正向</button></div>
+<div class="grid">
+<section class="plot"><h2>等强反号耦合</h2><div class="info">耦合为 s* 和 −s*　·　电荷比 1 ∶ 1</div>
+<div class="law">Y = X³</div><svg id="c" viewBox="0 0 402 308" role="img" aria-label="单调三次曲线与电荷变化的交点"></svg><div id="rc" aria-live="polite"></div></section>
+<section class="plot"><h2>强弱不等的反号耦合</h2><div class="info">耦合为 2s* 和 −s*/2　·　电荷比 1 ∶ 2</div>
+<div class="law">Y = −X²</div><svg id="f" viewBox="0 0 402 308" role="img" aria-label="向下开口的抛物线与电荷变化的交点"></svg><div id="rf" aria-live="polite"></div></section>
+</div>
+<div class="legend"><span style="color:#006963">━　临界点附近的主导曲线</span><span style="color:#b94822">┅　指定的电荷变化</span><span>●　局部解</span></div>
+<footer><b>两边都取临界有效耦合 s*，两边的电荷方向不同。</b> 左图沿 (1, −1)/√2，右图沿 (2, −1)/√5。右图的原背景为 (1, 2)/(2√5)。两幅图分别把振幅 X 与电荷增量 Y 重新缩放，保留首个非零项。滑块没有物理单位，不能读出实际允许的电荷半径。右图无交点只排除背景附近的解。结论以证明稿中的解析约化和数值证书为前提。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),X=x=>204+140*x,Y=y=>144-112*y;
+function display(f,d){
+ const id=f?'f':'c', pts=f?(d>0?[]:d===0?[0]:[-Math.sqrt(-d),Math.sqrt(-d)]):[Math.cbrt(d)];
+ let bg=f?'<rect x="25" width="358" y="23" height="121" fill="#fdf0e9"/><text x="204" y="44" text-anchor="middle" fill="#96401c">这一侧无近邻解</text>':'';
+ for(const v of [-1,-.5,0,.5,1]){bg+='<path stroke="'+(v?'#e5ecea':'#a6bab6')+'" d="M25 '+Y(v)+'H383 M'+X(v)+' 23 V265"/>'}
+ const curve=f?'M64 256 Q204 32 344 256':'M64 256 C157.3333 32 250.6667 256 344 32';
+ el(id).innerHTML=bg+'<g fill="#47616b"><text x="25" y="16">Y　电荷增量</text><text x="204" y="296" text-anchor="middle">X　零模式振幅</text><text x="5" y="39">+</text><text x="5" y="259">−</text></g><path d="'+curve+'" fill="none" stroke="#006963" stroke-width="3.4"/><path stroke-dasharray="8 5" stroke="#b94822" stroke-width="2.7" d="M25 '+Y(d)+'H383"/>'+pts.map(x=>'<circle cx="'+X(x)+'" cy="'+Y(d)+'" r="6.6" fill="#142f3c" stroke="white" stroke-width="2"/>').join('');
+ const txt=f?(d>0?'沿正方向增加第一种电荷、减少第二种，原解附近没有对应解。':d===0?'两支解在原点相遇。再向正方向调节就会离开这两支。':'同一组电荷可对应两种不同的标量场振幅。'):'两个方向都能找到局部解。越靠近原点，振幅对电荷变化越敏感。';
+ el('r'+id).innerHTML='<div class="count">'+pts.length+' 个近邻解</div><p class="desc">'+txt+'</p>';
+ return pts
+}
+function redraw(){const d=+el('d').value;el('v').textContent=(d>0?'+':'')+d.toFixed(2);display(false,d);display(true,d)}
+el('d').oninput=redraw;document.querySelectorAll('button').forEach(b=>b.onclick=()=>{el('d').value=b.dataset.v;redraw()});redraw()
+</script></html>
