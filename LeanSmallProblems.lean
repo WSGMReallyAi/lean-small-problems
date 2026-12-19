@@ -286,6 +286,9 @@ public import LeanSmallProblems.RotationGlobalInverse
 public import LeanSmallProblems.RotationExponentialFlow
 public import LeanSmallProblems.RotationRegularMass
 public import LeanSmallProblems.RotationFlowComparison
+public import LeanSmallProblems.RotationPole
+public import LeanSmallProblems.RotationLogKernel
+public import LeanSmallProblems.RotationAlgebraicSlice
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
