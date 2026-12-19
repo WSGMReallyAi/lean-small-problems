@@ -74,4 +74,4 @@ $$y=x\sqrt{x}\,\theta'/x'+3z/2
 
 - Lean MCP 检查诊断、目标及主结果。全仓 `lake build` 通过，保留既有 Erdős #677 警告。四个新增模块 16、22、15、13 条公开定理从导入后逐条 `#print axioms`，仅有标准三公理。无新增公理、sorry 或 native_decide，未搜索枚举。尚待独立复核和人工核对。
 - 通过论文编号和 Emparan、composite black holes、STU、four-charge、specific heat、rotating、entropy bound、Lean 等词查找。已有 [stu-horizons](https://github.com/headllesslulu/stu-horizons) 的四电荷旋转熵超可加性 Lean 证明。[2611.20328](https://arxiv.org/abs/2611.20328) 的摘要讨论带规范耦合的成对等电荷静态解。暂未定位本页完整区域及随 n 严格变化的同题先例，不据此主张首创。
-- 后续可核查非等权时最小权重是否决定下界，及负电荷乘积时上界能否保留。任意 n 旋转时空的存在性需另寻解或由场方程建立。对 AdS、高维和一般电磁双荷解均未作结论。
+- [后续研究](slow-rotation.md)已证明任意正权重静态区间由最小权重决定，并在无轴子理论下构造任意 n 的一阶慢旋转解，发现这里的旋转热力学模型一般无法通过角速度检验。负电荷乘积时的旋转上界与一般有限旋转解仍待研究。对 AdS、高维和一般电磁双荷解均未作结论。

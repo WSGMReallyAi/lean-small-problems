@@ -12,6 +12,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [独立电荷与完整取值区域](many-charge-heat.md) 已在 ManyChargeHeat、ChargeThermodynamics、ChargeEnvelope、ChargeStatic 完成。任意有限 n≥2 静态 U(1)ⁿ 的正温区间为 [Lₙ(z),1]，四个独立非负 boost 的旋转 STU 为 [L₄(z),H(z)]。任意 n 等权旋转模型已证 [Lₙ(z),H(z)]，尚无任意 n 旋转时空的证明。0<z<1 时下界随 n 严格下降，另证零温代数边界。全仓构建通过（原 Erdős #677 警告保留），66 项仅标准三公理，Lean MCP 诊断与主定理抽查通过。未枚举，待物理换元、文献优先权和独立复核。
 
+[多电荷一阶慢旋转与加权静态区间](slow-rotation.md) 已在 SlowRotation、RotationSystem、SparseRotation、WeightedStatic 完成约化系统唯一性和角速度比较。无轴子理论下，等权 n 个场中 0<s<n 个等大非零电荷与上轮预测一阶吻合当且仅当 4s=n。非零权重和至多 1/4 且非零电荷大小不全相同时严格偏低。n≥5 时全正互异电荷的偏差覆盖零附近开区间，Lean 明列连续性及边界假设。场方程约化、一般一阶存在性和参数连续性为纸笔推导。未求有限旋转，结论不外推至含轴子 STU。任意正实权重静态区间已证，原 n 换成最小权重的倒数。Lean MCP 检查与全仓构建通过（原 Erdős #677 警告保留），36 项仅标准三公理。未枚举，待物理推导与独立复核、人工核对和查重。
+
 [有序 top-k 投票的精确阈值](top-k-golden.md) 已完成。TopKGolden 用最早达标深度和前一档做两票比较，复用 TopKLinear.two_sets、TopKPaper、TopKBarrier。对 2≤k≤n，exact_iff 证明 Wₖ(n)=2n/k−1 当且仅当 n≥(3+√5)k/2，least_cutoff 给 Nₖ=⌈(3+√5)k/2⌉−1，plurality 给 N₁=0。分界以下有统一上界 2+√5。[查重及定义复核](top-k-review.md)已修正，Frank–Peters 2608.28340v1 定理 3 加短计数论证直接蕴含充分性，不能声称首解。必要性见[一般整数反例](top-k-linear.md)和两张相反票。未定位整个判据的在先陈述。全仓构建通过（原 Erdős #677 警告），五模块隔离重编后 60 项公理输出与仓内一致，均在标准三公理内。MCP 初次检查曾报 sorryAx，重启后复查 least_cutoff 和 plurality 正常。未枚举。待独立复核、人工核对及必要性的进一步查重。一般 polar metrics 问题和分界以下的精确失真仍待研究。
 
 [强弱票随机化](random-voting.md) 回应 Abbaszadeh 等 §6 的研究方向。RandomVoting.sharp、optimal 已证两候选人强制报告单阈值最优期望失真及唯一最优 α≈0.424733，最坏情形在直线上已够。原确定性猜想已有报告 Lean 证明的先例。全仓构建通过（原 Erdős #677 警告保留），两模块 11+26 项仅标准三公理，Lean MCP 诊断和主定理验证通过。未枚举。查重未定位两项完整先例，待独立复核、人工核对与进一步文献查重。

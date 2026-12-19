@@ -51,6 +51,10 @@ public import LeanSmallProblems.ManyChargeHeat
 public import LeanSmallProblems.ChargeThermodynamics
 public import LeanSmallProblems.ChargeEnvelope
 public import LeanSmallProblems.ChargeStatic
+public import LeanSmallProblems.WeightedStatic
+public import LeanSmallProblems.SlowRotation
+public import LeanSmallProblems.RotationSystem
+public import LeanSmallProblems.SparseRotation
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
