@@ -16,6 +16,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [多电荷一阶慢旋转与加权静态区间](slow-rotation.md) 已在 SlowRotation、RotationSystem、SparseRotation、WeightedStatic 完成约化系统唯一性和角速度比较。无轴子理论下，等权 n 个场中 0<s<n 个等大非零电荷与上轮预测一阶吻合当且仅当 4s=n。非零权重和至多 1/4 且非零电荷大小不全相同时严格偏低。n≥5 时全正互异电荷的偏差覆盖零附近开区间，Lean 明列连续性及边界假设。场方程约化、一般一阶存在性和参数连续性为纸笔推导。未求有限旋转，结论不外推至含轴子 STU。任意正实权重静态区间已证，原 n 换成最小权重的倒数。Lean MCP 检查与全仓构建通过（原 Erdős #677 警告保留），36 项仅标准三公理。未枚举，待物理推导与独立复核、人工核对和查重。
 
+[任意阶慢旋转](rotation-orders.md) 在固定非极端轴段长、纯电荷与渐近标量时，用轴向调和映射给出任意阶递推和小 J 解析分支证明稿，第 n 阶只用 ℓ=n,n−2,…。RotationModes 已证约化后所有角向模式零核、共同幂权屏障与 Kerr 二阶源，RotationBranch 从单位减紧算子型导数、解析性和零核给出解析局部解及唯一性。具体场方程与抽象条件的连接尚未形式化。优先复核多场非线性约化、跨维 Hölder 估计、轴与视界角点及文献先例。不能表述为完整时空已由 Lean 证明。Lean MCP 诊断和主定理抽查通过，全仓构建通过（原 Erdős #677 警告保留），12 项仅标准三公理，未枚举。
+
 [有序 top-k 投票的精确阈值](top-k-golden.md) 已完成。TopKGolden 用最早达标深度和前一档做两票比较，复用 TopKLinear.two_sets、TopKPaper、TopKBarrier。对 2≤k≤n，exact_iff 证明 Wₖ(n)=2n/k−1 当且仅当 n≥(3+√5)k/2，least_cutoff 给 Nₖ=⌈(3+√5)k/2⌉−1，plurality 给 N₁=0。分界以下有统一上界 2+√5。[查重及定义复核](top-k-review.md)已修正，Frank–Peters 2608.28340v1 定理 3 加短计数论证直接蕴含充分性，不能声称首解。必要性见[一般整数反例](top-k-linear.md)和两张相反票。未定位整个判据的在先陈述。全仓构建通过（原 Erdős #677 警告），五模块隔离重编后 60 项公理输出与仓内一致，均在标准三公理内。MCP 初次检查曾报 sorryAx，重启后复查 least_cutoff 和 plurality 正常。未枚举。待独立复核、人工核对及必要性的进一步查重。分界以下的精确失真仍待研究。
 
 [同文 §6 第 1 问的否定答案](top-k-polar.md) 已完成。TopKPolar 对任意票型用两步首选率界证明 11n≤12k、1≤k<n 时 polar 最坏值≤869/250。TopKNonpolar 用 223、157、75、45 张四组票和最大值距离平面证明 k≥3、n≥k+3 时原始 W 严格更大。Biased.polar_eq 核对二值半径，transfer 证明所需归约方向，Biased.separation、counterexample 直接给两个上确界的严格不等式和 k=33、n=36 反例。全仓构建通过（已有 Erdős #677 警告），六模块隔离重编与仓内导入的新增 33 项公理报告相同，仅标准公理，Lean MCP 诊断与主定理抽查通过。未枚举。初查未定位同结论先例，待独立复核、人工核对与继续查重。未证明反例最小性。
