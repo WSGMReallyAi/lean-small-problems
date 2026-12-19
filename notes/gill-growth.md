@@ -26,7 +26,7 @@
 
     n ≤ 2(k+d) + 8k(k+d)²R²，d ≤ g(2k)。
 
-这里 g 是 Landau 函数。Lean 输出的是和至多 2k、最小公倍数为 d 的多重集，故可补若干长度 1 的环到 2k。由 [Landau 估计，见 Nicolas 综述](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.644.pdf) 的 log g(s) = O(√(s log s))，得 log n = Oδ(√(k log(2k)))。若 k ≥ (log n)² 已够，否则 log(2k) = O(log log n)。这给出所需下界。
+这里 g 是 Landau 函数。Lean 输出的是和至多 2k、最小公倍数为 d 的多重集，故可补若干长度 1 的环到 2k。由 [Landau 估计，见 Deléglise、Nicolas、Zimmermann](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.644.pdf) 的 log g(s) = O(√(s log s))，得 log n = Oδ(√(k log(2k)))。若 k ≥ (log n)² 已够，否则 log(2k) = O(log log n)。这给出所需下界。
 
 ## 匹配上界
 
