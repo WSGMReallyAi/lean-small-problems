@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤道 GHZ 实验 · 单活动接收者</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142f42;--a:#006e65;--b:#be591c;--bg:#f2f6f5;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;margin:0}
+main{margin:4vh auto;padding:0 4%;max-width:1080px}h1{font:700 clamp(24px,4vw,36px)/1.4 Georgia,serif;margin:9px 0}
+header{border-bottom:2px solid var(--a);margin-bottom:22px}small,footer{color:#506779;font-size:13px}
+section{display:grid;gap:20px;grid-template-columns:1fr 1.3fr}article{background:white;border:1px solid #dbe5e2;padding:19px 22px;border-radius:12px;min-width:0}
+button{font:inherit;color:var(--a);border:1px solid #a4c4c1;background:#fff;border-radius:6px;padding:5px 10px;margin:4px 4px 4px 0;cursor:pointer}button:hover{background:#ebf5f2}
+h2{font-size:18px;margin:0 0 15px}input{accent-color:var(--a);width:100%;margin:7px 0 14px}output,strong,b{font-variant-numeric:tabular-nums}output{float:right;font-weight:650}
+.track{border-radius:4px;overflow:hidden;background:#edf1f3;height:13px;margin:6px 0 17px}.bar{height:100%;background:var(--a)}
+#fix{background:var(--b)}#budget{background:#5b778d}.callout{background:#ebf6f3;padding:10px 14px;margin:14px 0;border-radius:6px;overflow-wrap:anywhere}
+.gap{display:flex;justify-content:space-between;gap:8px;margin:6px 0}
+.gap strong{font-size:18px;padding-left:2px;text-align:right}footer{padding-top:16px}aside{display:flex;flex-wrap:wrap;margin:8px 0 13px}
+@media(max-width:720px){section{grid-template-columns:1fr}main{margin-top:17px}article{padding:16px}.gap{flex-wrap:wrap}}
+</style><main>
+<header><small>量子信息　／　共享随机性　·　离线公式计算器</small><h1>多一位候选接收者，能提高多少可见度？</h1>
+<p>每位接收者有两个测量方向，Alice 可以测整个赤道。种子在看到输入前选定一位活动接收者。角度指两条无向测量轴的夹角，等于论文中的 2α。</p></header>
+<aside><button data-set="12,12,1,1,2,1000">小角度双人</button><button data-set="15,52,1,1,2,900">不等夹角</button><button data-set="2,3,4,5,4,1000">多位候选人</button><button data-set="90,45,1,2,2,1000">正交端点</button></aside>
+<section><article><h2>设置两组接收者</h2>
+<div id="inputs"></div><small>组内每人有相同的夹角，仍可独立选择测量输入。把两组人数都设成 1 可查看精确 TV 误差。</small>
+</article><article aria-live="polite">
+<h2>精确可见度阈值</h2>
+<div id="bars"></div>
+<div id="desc" class="callout"></div>
+<h2 id="heading"></h2><div id="detail"></div>
+<small id="explain"></small>
+</article></section>
+<footer>阈值越高，越能保留 GHZ 关联。TV 表示最坏输入下完整联合分布的总变差距离，越小越好。公式见研究稿第 4、7、9–11 页。数值用双精度浮点计算，显示值有舍入。所有计算均在本地完成。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const inputs=[['x','甲组夹角',0,90,0.1],['y','乙组夹角',0,90,0.1],['m','甲组人数',1,50,1],['n','乙组人数',1,50,1],['k','候选人数上限',1,2,1],['t','目标可见度',0,1000,1]];
+$('inputs').innerHTML=inputs.map(([i,s,min,max,step])=>`<label for="${i}">${s} <output id="o${i}"></output></label><input type=range id="${i}" min="${min}" max="${max}" step="${step}">`).join('');
+const fmt=x=>x===0?'0':x<0.0001?x.toExponential(4):String(Number(x.toFixed(7)));
+const row=(t,x)=>`<div class="gap"><span>${t}</span><strong>${x}</strong></div>`;
+function update(){
+ let [x,y,m,n,k,t]=inputs.map(([i])=>+$(i).value);
+ t/=1000;
+ const N=m+n;
+ $('k').max=N;k=Math.min(k,N);
+ for(const [i] of inputs) $('o'+i).textContent=i==='t'?t.toFixed(3):$(i).value+('xy'.includes(i)?'°':'');
+ let a=x*Math.PI/360,b=y*Math.PI/360;
+ if(a<b){[a,b]=[b,a];[m,n]=[n,m]}
+ const s=Math.sin(2*a),u=Math.sin(2*b);
+ const logplus=m*Math.log1p(s)+n*Math.log1p(u);
+ const threshold=j=>{
+  const g=Math.min(m,j),h=j-g;
+  const rel=((1-s)/(1+s))**g*((1-u)/(1+u))**h;
+  return Math.min(1,Math.sqrt(2*Math.exp(-logplus)/(1+rel)));
+ };
+ const f=threshold(1),v=threshold(k),w=threshold(N);
+ $('bars').innerHTML=[['fix','最佳固定',f],['budget','限选 '+k+' 人',v],['all','全部 '+N+' 人可切换',w]].map(([id,l,val])=>`<b>${l}</b><output>${fmt(val)}</output><div class="track"><div id="${id}" class="bar" style="width:${100*val}%"></div></div>`).join('');
+ const ca=x>=y?Math.min(k,m):Math.max(0,k-m);
+ $('desc').textContent='最优候选名单可取甲组 '+ca+' 人、乙组 '+(k-ca)+' 人。'+(t<=v*(1+1e-13)?'目标可由这份名单精确模拟。':t<=w*(1+1e-13)?'当前候选人数不足，放开到全员可精确模拟。':'即使全员都能入选也无法精确模拟。')+' 全员阈值是固定阈值的 '+(w/f).toFixed(5)+' 倍。';
+ const A=m*a+n*b,R=(m-1)*a+n*b;
+ if(N===2){
+  const r=t*Math.cos(a-b),q=t*Math.sin(a+b);
+  const excess=(t-1)*(t+1)+t*t*s*u;
+  const es=t<=w*(1+1e-13)?0:Math.max(0,excess)/(2*(r+q+Math.sqrt(2-(r-q)**2)));
+  const ef=t<=f*(1+1e-13)?0:Math.max(0,t*(Math.sin(b)+Math.cos(b))-1)/(2*Math.SQRT2);
+  $('heading').textContent='双人精确 TV 误差';
+  $('detail').innerHTML=row('最佳固定',fmt(ef))+row('允许切换',fmt(es))+row('误差比',es>0?(ef/es).toFixed(5):ef>0?'切换误差为零':'两者均为零');
+  $('explain').textContent='两个公式均适用于当前可见度。可见度为 1 时同步缩小两个非零夹角，固定误差与角度成一阶，切换误差成二阶。';
+ }else{
+  $('heading').textContent='多方误差的解析界';
+  if(t<1){
+   $('detail').innerHTML=row('总半角宽 A',fmt(A))+row('剩余半角宽 R',fmt(R));
+   $('explain').textContent='上方可见度阈值仍然精确。下方的稳定性界只针对纯态，请把目标可见度调到 1 查看。';
+  }else{
+   const exactP=a===b?Math.floor(N*N/4)*a*a:null;
+   const lo=exactP??(A*R/4),hi=exactP??Math.min(A*R,A*A/4);
+   const small=A<Math.PI/6;
+   const [fl,fh,sl,sh]=small?[(Math.cos(R)+Math.sin(R)-1)/(2*Math.SQRT2),R/(2*Math.SQRT2)+R*R/4,(1-A)*lo,hi]:[Math.min(1,R)/24,Math.min(.5,R),Math.min(1,A*R)/144,Math.min(.5,4*hi)];
+   const interval=(l,h)=>'['+fmt(Math.max(0,l))+', '+fmt(h)+']';
+   $('detail').innerHTML=row('总半角宽 A',fmt(A))+row('最佳固定 TV',interval(fl,fh))+row('全员切换 TV',interval(sl,Math.min(sh,fh)));
+   $('explain').textContent=(small?'使用小角度界。':'使用全尺度界。')+(exactP===null?'两组角度不等时，用 AR/4 ≤ P ≤ min(AR, A²/4) 代替精确分组优化。':'角度相同时，最大分组乘积可直接算出。')+' 区间端点按近似值显示。';
+  }
+ }
+}
+function preset(s){let l=s.split(',').map(Number);$('k').max=l[2]+l[3];inputs.forEach(([i],j)=>$(i).value=l[j]);update()}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>preset(b.dataset.set));
+$('inputs').oninput=update;
+preset('12,12,1,1,2,1000');
+</script>

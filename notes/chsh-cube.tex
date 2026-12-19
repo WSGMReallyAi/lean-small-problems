@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Switching the active receiver in a shared-randomness model},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{207099c09b57460e52a94c98d6c1ed954619062f}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}CUBE AND STABILITY}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\capq}{q}
+\newcommand{\dist}{\operatorname{dist}}
+
+\newcommand{\sw}{\mathrm{sw}}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\U}{\mathbb D}
+\newcommand{\WW}{\href{https://arxiv.org/abs/quant-ph/0102024}{Werner and Wolf}}
+\newcommand{\BH}{\href{https://arxiv.org/abs/0706.1415}{Busch and Heinosaari}}
+\newcommand{\refpaper}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/c1dfa74/notes/chsh-shared.pdf}{Shared Randomness}}
+\begin{document}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad EQUATORIAL GHZ LAWS}\par
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Switching the active receiver\\[3pt] in a shared-randomness model\par}
+\vspace{4pt}
+{\large Exact visibility on the binary cube and uniform error bounds for arbitrary angular menus\par}
+\medskip
+Alice can share a quantum system with at most one receiver in each branch of a classical random seed. Which receiver should she choose? We allow the choice to depend on the seed, fixed before the settings are supplied. Alice measures the whole equator. We ask for the smallest worst-setting total variation distance to a prescribed GHZ law.
+
+\step{Two settings at each of $m$ receivers.}
+After outcome relabeling and rotation, write the angles as $\pm\alpha_i$, with $0\le\alpha_i\le\pi/4$. Put $s_i=\sin(2\alpha_i)$. The critical visibility for exact simulation is
+\barbox{\[
+ t_{\sw}=\left[\frac{\prod_i(1+s_i)+\prod_i(1-s_i)}2\right]^{-1/2}.
+\]}
+For these two-setting target tables, conditional Bell locality at every Alice direction suffices for a common simulation. A joint decomposition proves the converse to the familiar scalar Bell test. We exhibit a three-setting failure of this equivalence. An isotonic regression gives a feasibility test for conjugate-symmetric tables. A second-order cone program on cube edges gives the exact distance at any visibility. With a common angle it has only $O(m)$ variables and cones.
+
+\step{Arbitrary menus at unit visibility.}
+Let $\alpha_i$ be half the angular diameter modulo $\pi$ at receiver $i$. Define
+\[
+ A=\sum_i\alpha_i,\quad R=A-\max_i\alpha_i,\qquad
+ P=\max_{J\subseteq[m]}\left(\sum_{i\in J}\alpha_i\right)
+                       \left(\sum_{i\notin J}\alpha_i\right).
+\]
+The best fixed choice has error of order $\min(1,R)$ and switching has error of order $\min(1,AR)$, with absolute constants. For $A<\pi/6$ we prove
+\barbox{\[
+ (1-A)P\le E_{\sw}\le P,\qquad
+ E_{\fix}=\frac{R}{2\sqrt2}+O(R^2).
+\]}
+The estimates are uniform even when the number of receivers grows or the diameters have very different scales. Along positive-error sequences the ratio $E_{\fix}/E_{\sw}$ tends to infinity exactly when $A\to0$.
+\entry{Scope on page 11. This note distinguishes theorems checked on vector tables from the operational arguments on paper. No priority claim is made.}
+
+\page{The operational distance}
+Let $m\ge1$ be finite. Each of the $m$ receivers has a nonempty set of angles $\Theta_i$, possibly infinite, and a binary output $b_i$. Alice chooses $|x|=1$ and outputs $a=\pm1$. For $Z$ valued in the closed complex disk $\U$, define
+\[
+ P_Z(a,b\mid x,\theta)=2^{-m-1}\left(1+a\prod_i b_i\,
+      \Re(\bar x Z_\theta)\right),\qquad T_\theta=\exp(\ii\sum_i\theta_i).
+\]
+Our target is $P_{tT}$ for $0\le t\le1$. The state $(|0^{m+1}\rangle+|1^{m+1}\rangle)/\sqrt2$ with equatorial Pauli measurements at $-\arg x,\theta_1,\dots,\theta_m$ realizes $P_T$. The full product exchanges the two basis strings with conjugate phases. Every nonempty proper product flips a strict subset of bits and has zero mean. Mixing with white noise realizes $P_{tT}$.
+
+\step{Comparison class.}
+An input-independent shared seed specifies a branch. Alice has fixed direction labels and measures a linear Clifford representation $\Gamma(x)$ in that branch. Its generators are self-adjoint and satisfy $\Gamma(x)^2=|x|^2 I$. Alice and the active receiver have a quantum strategy with commuting observables, while the others use local stochastic responses. We allow arbitrary seed distributions, without communication. The best fixed model chooses $k$ once for the entire simulation. The switched model chooses $k$ as a function of the seed.
+
+Let $K_k$ consist of mixtures of tables
+\[
+ Z_\theta=u(\theta_k)\prod_{i\ne k}d_i(\theta_i),\qquad
+ |u|\le1,\quad d_i\in\{-1,1\}.
+\]
+Write $K_{\fix}=\bigcup_k K_k$ and $K_{\sw}=\operatorname{conv}\bigcup_k K_k$.
+With $E$ the minimum over simulations of the supremum over all settings of TV, we have
+\[
+                  E(P_{tT})=\tfrac12\min_{Z\in K}\|tT-Z\|_\infty .\tag{1}
+\]
+Indeed, refine all spectator coins into the seed. In a branch the expectation of the Alice--active product is a real linear functional of $x$ of norm at most one. Thus its vector is in $\U$. The full product expectation changes by at most twice TV. Maximizing over $x$ yields the lower bound.
+
+Conversely the maximally entangled qubit pair with transposed planar observables on the active side realizes every $u$ simultaneously, using the effects $(I\pm B)/2$ for a contraction $B$. Give each receiver an independent fair random sign and Alice their product, and multiply outputs by those signs. This preserves full parity and makes all proper marginals uniform. Alice's flip is absorbed in the representation. Summing absolute differences gives equality in (1).
+\entry{For infinite menus use probability measures on the compact product of all sign and disk choices, with a finite disjoint union over $k$. Evaluation is continuous. Finite intersection compactness yields the minimum and allows passage from finite restrictions. See also \refpaper, pp.~4 and 6.}
+
+\page{The geometry of binary settings}
+Reducing each angle modulo $\pi$ amounts to flipping a local output. A simultaneous phase rotation of the table preserves every comparison class. Swapping local inputs is also harmless. With two settings we may therefore take
+\[
+ X=\{-1,1\}^m,\qquad T(x)=\prod_i(a_i+\ii b_i x_i),\qquad
+ a_i=\cos\alpha_i,\quad b_i=\sin\alpha_i .
+\]
+Here and through page 7, $x$ denotes the receiver input string. For $S\subseteq[m]$ put $\chi_S(x)=\prod_{j\in S}x_j$ and $\widehat Z_S=\av_x Z(x)\chi_S(x)$ under uniform inputs.
+
+\step{One branch.}
+A spectator sign on two settings is constant or the input bit up to an overall sign. Consequently an atom with active $k$ is exactly
+\[
+           \chi_S(x)(c+d x_k),\qquad k\notin S,\quad |c\pm d|\le1 .
+\]
+It has just two possible coefficients, at the ends of an edge $(S,S\cup\{k\})$. The sign is absorbed into $c,d$. Every atom of this form is physically available by the two disk choices $c+d,c-d$.
+
+\step{Conjugate symmetry.}
+Both the target and $K_{\sw}$ are invariant under $Z(x)\mapsto\overline{Z(-x)}$ (for the set, the map permutes atoms). Average an approximant with its image, which cannot increase its error. This averaging preserves each edge separately. Write $\widehat Z_S=\ii^{|S|}z_S$ with $z_S$ real. On an averaged edge the disk constraint becomes
+\[
+         |\,\ii^{|S|}v+\ii^{|S|+1}w\,|=\sqrt{v^2+w^2}\le1.
+\]
+Thus the feasible set in these coordinates is the convex hull of ordinary Euclidean disks supported on cube edges. The fixed-$k$ version keeps only edges parallel to $k$.
+
+\step{A lower bound on the required mass.}
+The gauge is the least total atom weight needed, allowing unnormalized mixtures. For nonnegative coefficients $z_S$ put $E=\sum_{|S|\ {\rm even}}z_S$ and $O=\sum_{|S|\ {\rm odd}}z_S$. Summing the even and odd coordinates separately sends each edge disk to the unit disk. Hence the gauge is at least $\sqrt{E^2+O^2}$. For general signed coefficients the same bound with absolute values follows from the triangle inequality at each vertex.
+
+For $T$, the coefficients $z_S=\prod_{i\notin S}a_i\prod_{i\in S}b_i$ are nonnegative. They satisfy
+\[
+                  E+O=\prod_i(a_i+b_i),\qquad E-O=\prod_i(a_i-b_i).
+\]
+We next show that the lower bound is tight for every such product.
+\entry{The real scalar full-correlation polytope in Walsh coordinates is the classical cross-polytope of \WW. The two real components of a complex table can share one active setting, which replaces isolated vertices by edge disks.}
+
+\page{Exact visibility by a common coupling}
+\step{Theorem 1.}
+For any finite list of nonnegative pairs $(a_i,b_i)$, the switched gauge of $\prod_i(a_i+\ii b_i x_i)$ is $\sqrt{E^2+O^2}$. For unit pairs this gives the visibility on page 1 by squaring $a_i\pm b_i$.
+
+\step{Proof.}
+Normalize the even and odd coefficient masses separately. We couple the resulting two probability laws on subsets so that the two random subsets differ at exactly one index. Start with one site and the edge from the empty set to the singleton. If a parity has zero total mass, a freely chosen conditional distribution for that parity is allowed.
+
+Suppose the old even and odd subsets $U,V$ are coupled in this way. Add a site $j$ with factors $a,b$. Put $E'=aE+bO$ and $O'=aO+bE$. For the new even and odd sets, respectively, use
+\[
+ U'=\begin{cases}
+ U &\text{with probability } aE/E',\\
+ V\cup\{j\}&\text{otherwise},
+ \end{cases}\quad
+ V'=\begin{cases}
+ V &\text{with probability } aO/O',\\
+ U\cup\{j\}&\text{otherwise}.
+ \end{cases}
+\]
+Use the same old draw and fresh independent coins. If a denominator vanishes take the first option. Each marginal has the required weights when its mass is positive. Every pairing is an edge. Either the old edge is retained with a common extra bit, or the two sets differ only at $j$.
+
+On the random edge assign coefficient $E$ at the even end and $O$ at the odd end in the dephased coordinates of page 3. Averaging recovers the target, at cost $\sqrt{E^2+O^2}$. The zero table costs zero. This proves the claim. Sampling a branch needs only the cumulative mass pairs and a linear number of coin tosses.
+
+\step{Best fixed comparison.}
+Along axis $k$ the edges form a matching. Summing their Euclidean costs gives $\prod_{i\ne k}(a_i+b_i)$ for unit pairs. Consequently,
+\[
+ t_{\fix}^{-2}=\frac{\prod_i(1+s_i)}{1+\max_i s_i},\qquad
+ \frac{t_{\sw}^2}{t_{\fix}^2}=
+ \frac{2}{(1+\max_i s_i)\left[1+\prod_i\frac{1-s_i}{1+s_i}\right]} ,
+\]
+where the product in brackets is over the ratios. The gain is strict exactly when at least two angles are positive and none is $\pi/4$. The upper factor $\sqrt2$ in visibility is sharp as a supremum, by taking all $s_i=m^{-1/2}$ as $m\to\infty$.
+\step{Restricted choice of active site.}
+If only axes in a nonempty set $D$ may become active, the graph splits into disjoint $D$-cubes indexed by the complementary bits. Their costs add, since each edge belongs to one component. Each component is the same product on $D$ scaled by its complementary coefficient. Hence
+\[
+ t_D^{-2}=\tfrac12\prod_i(1+s_i)
+          \left(1+\prod_{i\in D}\frac{1-s_i}{1+s_i}\right).
+\]
+With a budget of $k$ candidate receivers, taking the $k$ largest $s_i$ is optimal.
+\entry{\src{SharedCube}{Cube.angle\_iff} checks the trigonometric criterion. The Lean upper bound uses the equivalent pair of probes obtained by evaluating the multilinear extension at $(\pm\ii,\dots,\pm\ii)$. The sum of the two squared moduli is at most two on every atom.}
+
+\page{Exact error on the cube}
+\step{Theorem 2.}
+For any conjugate-symmetric target with dephased coefficients $c_S$, the following optimum is twice the switched TV error. For each undirected edge $e$ give each incident vertex $S$ a real variable $v_{e,S}$, and let $z_S=\sum_{e\ni S}v_{e,S}$. Minimize $d\ge0$ subject to
+\[
+ \sum_{e=\{S,U\}}\sqrt{v_{e,S}^2+v_{e,U}^2}\le1,\qquad
+ \left|\sum_S\ii^{|S|}(c_S-z_S)\chi_S(x)\right|\le d\quad(x\in X).
+ \tag{2}
+\]
+Indeed, grouping atoms on one edge cannot increase the sum of costs. Conversely, assign a seed of weight equal to the norm of each nonzero edge contribution and normalize that edge. Fill any unused weight with the zero table. Walsh inversion and (1) give the objective. This proof also allows fixed ownership by retaining only the appropriate matching.
+
+\step{Removing conjugate symmetry.}
+For a completely arbitrary disk-valued target, use its ordinary complex Walsh coefficients without dephasing. Give each edge two complex endpoint contributions $v,w$, replacing the edge cost in (2) by $\max(|v+w|,|v-w|)$ and dropping $\ii^{|S|}$ from the error constraint. The single-branch formula on page 3 proves this version directly. For the fixed model minimize separately over the $m$ matchings.
+
+\step{The equal-angle reduction.}
+If $c_S$ depends only on $j=|S|$, average the program over coordinate permutations. Convexity gives an optimal invariant solution. Write $C_j=\binom mj c_S$ for target layer totals. Let $L_j,H_j$ be the aggregate lower- and upper-end contributions on all edges from layer $j$ to $j+1$. The approximating layer totals are $Z_j=L_j+H_{j-1}$ with $H_{-1}=L_m=0$. The program becomes
+\[
+ \sum_{j=0}^{m-1}\sqrt{L_j^2+H_j^2}\le1,\qquad
+ \left|\sum_{j=0}^m \ii^j(C_j-Z_j)
+ \frac{K_j(h)}{\binom mj}\right|\le d \quad (0\le h\le m),
+\]
+where $K_j(h)=[y^j](1-y)^h(1+y)^{m-h}$ is the sum of $\chi_S$ over layer $j$ at an input with $h$ negative bits. Each pair of totals is spread uniformly over its edges. All of those edges then have identical contributions, so the aggregate cost is exact.
+
+For GHZ, $C_j=t\binom mj\cos^{m-j}\alpha\sin^j\alpha$. The number of variables and cones grows linearly in $m$, though the displayed matrix has quadratic size. With $g$ angle classes of sizes $m_i$, average within classes. Layers become count vectors and each edge increments one count. The Krawtchouk factors multiply, giving $O(g\prod_i(m_i+1))$ variables for fixed $g$.
+\entry{The distance program is an exact finite optimization description. Page 4 gives a closed formula for its zero-error threshold. Page 7 solves the distance itself for two receivers.}
+
+\page{A test for arbitrary symmetric tables}
+No product assumption is needed for this membership test. Use a conjugate-symmetric table with dephased coefficients $c_v$ as on page 5. The graph may be the full cube or just the edges in a nonempty set of allowed directions. Put $w_v=|c_v|$ and $y_v=1$ on even vertices, $0$ on odd vertices.
+
+\step{Theorem 2a.}
+Compute any weighted isotonic regression
+\[
+ \min_{0\le h_v\le1}\sum_v w_v(h_v-y_v)^2,\qquad
+ h_e\le h_o\quad\text{on edges from even $e$ to odd $o$}.
+\]
+For each distinct fitted value $\lambda$ let $E_\lambda,O_\lambda$ be the total even and odd weights on its level. Omit levels of zero mass.
+\barbox{The minimum mass in the edge program for exact synthesis is
+\[
+             \gamma(c)=\sum_\lambda\sqrt{E_\lambda^2+O_\lambda^2}.
+\]
+In particular the table is feasible exactly when $\gamma(c)\le1$.}
+
+\step{Proof.}
+Moving an entire level by a small common displacement shows that $\lambda=E_\lambda/(E_\lambda+O_\lambda)$. At 0 or 1 the feasible one-sided derivative gives the same conclusion. Set $F(t)=t/\sqrt{t^2+(1-t)^2}$. A dual coefficient has magnitude $F(h_e)$ on even vertices and $F(1-h_o)$ on odd vertices, and takes the sign of $c_v$. Each edge sees squared norm at most one by monotonicity and $F(t)^2+F(1-t)^2=1$. Pairing with $c$ gives the displayed lower bound.
+
+On an interior level take any collection $D$ of its even vertices and all their neighbors $N(D)$ within that level. Raise precisely these fitted values by a small common amount. The order constraints hold, since all edges leaving the level have strict slack. Nonnegative directional derivative implies
+\[
+    (1-\lambda)w(D)\le\lambda w(N(D)),\qquad
+    w(D)/E_\lambda\le w(N(D))/O_\lambda .
+\]
+By the weighted Hall criterion (or max-flow min-cut), the two normalized weight laws admit a coupling on level edges. As on page 4 assign the two totals at the endpoints with their prescribed signs. The cost is the Euclidean norm of the totals. A level at 0 or 1 needs only singleton contributions, realized on any incident edge. Summing proves the formula, even with zero weights.
+
+\entry{The edge cost is the latent graph Lasso norm of \href{https://arxiv.org/abs/1110.0413}{Obozinski, Jacob and Vert}, \S9. Their Lemma 18 gives the four-cycle formula used implicitly on page 7. The weighted neighborhood condition also occurs in the bipartite entropy decomposition of \href{https://doi.org/10.1137/0401008}{K\"orner and Marton}, cf.\ \href{https://arxiv.org/abs/1311.6561}{Theorem 2.7}. Here the level cost is Euclidean. The proof works on any finite bipartite graph without isolated vertices.}
+
+\page{Two unequal menus}
+Take half-angles $a,b\in[0,\pi/4]$. Write
+\[
+ B(p,q,r,u)=\begin{pmatrix}p+\ii q&r+\ii u\\r-\ii u&p-\ii q\end{pmatrix},
+ \qquad
+ \begin{array}{l}
+ (p,q)=t(\cos(a+b),\sin(a+b)),\\
+ (r,u)=t(\cos(a-b),\sin(a-b)).
+ \end{array}
+\]
+Thus $|p|\le r$, $|u|\le q$ and $r^2+q^2=t^2(1+\sin(2a)\sin(2b))$.
+
+\barbox{\textbf{Theorem 3.} The switched TV error is zero for $r^2+q^2\le1$. Otherwise it is
+\[
+           E_{\sw}=\frac{r+q-\sqrt{2-(r-q)^2}}4 .
+\]}
+\step{The feasible slice.}
+Every switched table $Z$ has its probe
+\[
+ \mathcal P(Z)=\tfrac12\big(\Re(Z_{12}+Z_{21}),\,\Im(Z_{11}-Z_{22})\big)
+\]
+in the unit disk. For rows $(v,w),e(v,w)$ with $e=\pm1$ this is the average of $(e\Re v,\Im v)$ and $(\Re w,-e\Im w)$. The probe is transpose invariant. For a block $B$ its value is $(r,q)$.
+
+Conversely hold $r,q$ fixed in the first quadrant of the disk. The whole rectangle $|p|\le r, |u|\le q$ is feasible. For $p=er$ and $u=-eq$ the second row is $e$ times the first. Transposition gives the other sign of $u$. Interpolating the four corners proves the assertion, including collapsed rectangles.
+
+\step{Optimal displacement.}
+Outside the disk let $d$ be the smaller root of $(r-d)^2+(q-d)^2=1$. Moving equally in both coordinates reaches the disk before either becomes negative, since $r,q\le1$. An entrywise vector error less than $d$ leaves both probe coordinates strictly above $r-d,q-d$, a contradiction. For attainment use $B(p,q-d,r-d,u)$. Indeed
+\[
+             p^2\le 1-q^2\le(r-d)^2,\quad
+             u^2\le 1-r^2\le(q-d)^2.
+\]
+The rectangle argument applies. Its vector error is $d$, so (1) proves the formula. Setting $a=b$ and $t=1$ recovers the symmetric expression of \refpaper, p.~7.
+\step{Best fixed choice.}
+For comparison, put $v=\min(a,b)$. The best fixed TV error is
+$[t(\cos v+\sin v)-1]_+/(2\sqrt2)$. Indeed the smaller-angle spectator minimizes the two-vector score on page 10. For a positive excess, subtract half the excess from both $t\cos v$ and $t\sin v$. Both stay nonnegative, and their new sum is one. The two sign patterns with these probabilities work for every active setting after rotating the active vector by that setting's phase. With no excess use the original components and pad by zero.
+\entry{\src{SharedAsym}{Plane.unequal\_distance} proves the outside-disk optimum, including equality on the boundary. \src{SharedAsym}{Plane.block\_iff} covers the inside. The probe is also implied by conditional CHSH inequalities.}
+
+\page{What conditional locality can miss}
+Condition on an Alice direction and any positive-probability Alice outcome. In a switched model the posterior seed is independent of receiver settings and there is at most one active receiver. The conditional receiver law must therefore be Bell local. For $P_{tT}$ it has uniform proper marginals and product expectation $\pm t\Re(e^{-\ii\phi}T)$.
+
+\step{Two settings per site.}
+In the scalar problem, deterministic full correlations are precisely $\pm\chi_S$. Their convex hull has Walsh $\ell_1$ norm at most one and contains the whole unit ball of that norm [\WW, eq.~(12)]. Random signs of product $+1$ enforce uniform proper marginals. Thus the conditional scalar criterion is
+\[
+            t(E|\cos\phi|+O|\sin\phi|)\le1\qquad(\text{all }\phi).
+\]
+Its maximum gives exactly Theorem 1. The coupling on page 4 turns these separate tests into one input-independent seed.
+
+\step{Beyond products.}
+For any conjugate-symmetric table, take $E,O$ to be the total absolute even and odd weights. The maximum scalar cost is again $\sqrt{E^2+O^2}$. By page 6 it equals the switched gauge exactly when all positive-mass level pairs $(E_\lambda,O_\lambda)$ are proportional, by equality in the triangle inequality. For $EO>0$ this is equivalent to the weighted Hall condition on the whole graph. Proportional levels give a global coupling by mixing their couplings, and a global coupling attains the scalar cost by page 4.
+
+\step{Three settings can separate the tests.}
+Let two receivers have angles $j\pi/3,k\pi/3$ for $j,k=0,1,2$. Write $\omega=e^{\ii\pi/3}$ and $T_{jk}=\omega^{j+k}$. On any switched atom,
+\[
+ \left|\tfrac19\sum_{j,k}\bar\omega^{j+k}Z_{jk}\right|\le 2/3 .
+\]
+Indeed the active average has modulus at most one. The signed spectator sum has modulus at most two, since the sum of the absolute projections of the three directions is at most two (reduce the projection angle to $[-\pi/6,\pi/6]$). The test attains $t$ on $tT$. For attainment use the identity $\tfrac13\sum_{h=0}^2\omega^h\operatorname{sgn}(\cos((j-h)\pi/3))=\tfrac23\omega^j$. Draw $h$ uniformly, use that sign at the first site and $\omega^{h+k}$ at the second.
+
+For an explicit conditional local model let $f$ be $+1$ on the first three residues modulo six and $-1$ on the rest. For uniform $h$ modulo six the outputs $f(h+j), f(h-k)$ have correlation
+\[
+ 1-\tfrac23\operatorname{dist}(j+k,6\mathbb Z)
+   =\tfrac89\cos((j+k)\pi/3)+\tfrac19(-1)^{j+k}.
+\]
+The first equality counts the symmetric difference of two length-three arcs. The second follows from the cosine addition formula on the six-cycle. Mix with weight $1/10$ of the deterministic correlation $-(-1)^{j+k}$, keeping weight $9/10$ of the first model. The result has cosine amplitude $4/5$. Shifting one argument yields six phases. Their convex hull contains the disk of radius $2\sqrt3/5$. A common random flip gives fair marginals. Hence every conditional law is local at $t=2\sqrt3/5>2/3$, yet no common switched simulation exists.
+\entry{The target is a noisy GHZ law. The conditional decompositions may depend on the Alice input and outcome. This dependence is precisely what a common simulation must reconcile.}
+
+\page{Arbitrary menus near a single axis}
+On the projective circle use distance $\min_{j\in\mathbb Z}|\theta-\phi-j\pi|$ and put $\alpha_i=\tfrac12\operatorname{diam}(\Theta_i)$. Take $A,R,P$ from page 1. All estimates below refer to $t=1$. If $A<\pi/6$, each menu can be centered inside $[-\alpha_i,\alpha_i]$ after sign flips. Indeed, relative to any reference angle all representatives lie within $2\alpha_i$. Their span is at most $4\alpha_i<\pi-2\alpha_i$, so no separation exceeding $2\alpha_i$ is possible. The two extreme values may be taken in the closure.
+
+\barbox{\textbf{Theorem 4.} For $A<\pi/6$,
+\[
+ (1-A)P\le E_{\sw}\le P,\qquad
+ f(R)\le E_{\fix}\le R/(2\sqrt2)+R^2/4 ,
+ \qquad f(v)=\tfrac{\cos v+\sin v-1}{2\sqrt2}.
+\]}
+\step{Switching upper bound.}
+If $A=0$ the simulation is exact. Otherwise set $p_i=\alpha_i/A$, $x_i=\theta_i/\alpha_i$, omitting zero widths. Choose receiver $i$ with probability $p_i$ and use active vector $\exp(\ii A x_i)$ with all spectator signs positive. For $Y=A x_i$ under this distribution, $\av Y=\sum_i\theta_i$. The tangent remainder of the exponential gives
+\[
+ \left|\av e^{\ii Y}-e^{\ii\av Y}\right|\le\tfrac12\operatorname{Var}(Y)
+  =\tfrac12 A^2\left[\sum_i p_i x_i^2-(\sum_i p_i x_i)^2\right].
+\]
+The bracket is convex in each $x_i$ separately, so its maximum occurs at signs. At a sign pattern with positive group of total width $a$ it equals $4a(A-a)/A^2$. Apply (1).
+
+\step{Matching lower bound.}
+Choose a partition attaining $P=ab$ with $a+b=A$. Within each group synchronize the two endpoint choices and multiply all outputs in that group. A branch still has only one active group. The target reduces to page 7 with half-angles $a,b$. If necessary use endpoint limits, since the error lower bound is continuous. With $r=\cos(a-b), q=\sin(a+b)$ and $d$ as on page 7,
+\[
+ 2d(r+q-d)=\sin(2a)\sin(2b)\ge4ab(1-A^2).
+\]
+The inequality follows from $\sin v\ge v-v^3/6$. Since $r+q\le1+A$, (1) yields $E_{\sw}\ge(1-A)ab$. For $P=0$ the lower bound is immediate.
+\entry{\src{SharedWidth}{Width.balanced} verifies the exponential variance bound followed by reduction to signs. \src{SharedWidth}{Width.synchronized\_gap} verifies the lower estimate in vector units. The channel and grouping arguments are on paper.}
+
+\page{Uniform stability at every scale}
+\step{Fixed-owner part of Theorem 4.}
+Freeze the active input and synchronize the spectators at their endpoints, with half-width sum $v\ge R$. The resulting pair of vectors must have half-sum and half-difference with norms adding to at most one. The target score is $\cos v+\sin v$. An entrywise error $d$ changes the score by at most $\sqrt2 d$ by the parallelogram identity. Thus TV is at least $f(v)\ge f(R)$, as in \BH, Prop.~10.
+
+Take a largest-width site as active. For each other site put $\delta=(\cos\alpha_i+\sin\alpha_i-1)/2$. Replace the two phases by $(\cos\alpha_i-\delta)\pm\ii(\sin\alpha_i-\delta)$. These are mixtures of a constant and opposite signs times $\ii$, with nonnegative weights summing to one. Interpolate the signs for interior settings by a local coin. Chord interpolation of the original phases costs at most $\alpha_i^2/2$ by the variance bound. The endpoint change costs $\sqrt2\delta$. Multiply independent corrections into the active vector. Telescoping in the disk and dividing by two gives the stated upper bound.
+
+\step{Theorem 5.}
+For arbitrary menus, including infinite sets of settings, one has
+\[
+ \frac{\min(1,R)}{24}\le E_{\fix}\le\min(1/2,R),\qquad
+ \frac{\min(1,AR)}{144}\le E_{\sw}\le\min(1/2,4AR).
+\]
+\textit{Proof.} Center at a menu point so $|\theta_i|\le2\alpha_i$. Ignoring all but a widest site gives the fixed upper bound. Double the widths in the variance construction to get $4P\le4AR$. The zero table gives $1/2$.
+
+Set $c=\pi/12$. From any group of total width $w$ select a subcollection of width $v\in[\min(w,c),\pi/4]$. Use a single site of width at least $c$ if present, otherwise accumulate to $c$ or exhaustion. Freeze unused inputs, keeping their outputs in the parity by assigning them to a group. Synchronizing the selected spectators gives $E_{\fix}\ge f(v)\ge v/6$ by concavity on $[0,\pi/4]$. For a group test one only needs one pair approaching each diameter.
+
+For a fair independent partition the mean product is $(A^2-\sum_i\alpha_i^2)/4\ge AR/4$, so $P\ge AR/4$. If $A\le\pi/4$, the synchronized lower bound on page 9 applies to pairs alone and gives $(1-\pi/4)AR/4$. Otherwise, if a widest site has width at least $c$, take it and select from the rest. If all are smaller, accumulate to $c$, leaving at least $c$, and select again. The two groups have widths $a,b\le\pi/4$ satisfying $ab\ge c^2\min(1,R)$. Page 7 yields $E_{\sw}\ge\sin(2a)\sin(2b)/8\ge 2ab/\pi^2$. Finally $\min(1,AR)\le2\min(1,R)$ since $A\le R+\pi/4$.
+\entry{All constants are absolute. The two-sided estimates imply exact simulation at unit visibility precisely when at most one menu is nonconstant modulo $\pi$.}
+
+\page{Consequences and verification}
+\step{When is switching much better?}
+For $R>0$ the bounds imply
+\[
+      \frac{E_{\fix}}{E_{\sw}}\asymp \max(1,1/A)
+\]
+uniformly in the number of receivers and settings. Indeed for $A\le1$ the two scales are $R$ and $AR$. For $A>1$ the upper bound follows from $\min(1,AR)\ge\min(1,R)$, and switching always contains the fixed model. Along any sequence with positive errors the ratio tends to infinity exactly when $A\to0$. If $\alpha_i=\alpha$ for all $i$, then $P=\lfloor m^2/4\rfloor\alpha^2$ and $R=(m-1)\alpha$. The small-width result recovers the two-receiver coefficient and remains valid for $m\to\infty$ with $m\alpha\to0$.
+
+\step{Large total spread.}
+Repeatedly select disjoint groups as on page 10 while the remaining width is at least $c$. If $g$ groups are formed then $g\pi/4+c>A$. Synchronize each group to obtain a $g$-cube with angles $\beta_j\in[c,\pi/4]$. Test by the real part of the uniform average against the conjugate target. The target scores one. An atom scores at most $\cos(c)^{g-1}$ for $g\ge1$, since each spectator contributes at most $\max(\cos\beta_j,\sin\beta_j)$. Therefore
+\[
+            (1-\cos(c)^{g-1})/2\le E_{\sw}\le E_{\fix}\le1/2 .
+\]
+Both distances tend to $1/2$ as $A\to\infty$. Here $m$ may grow, but each tested GHZ experiment has finitely many receivers.
+
+\step{Verification record.}
+The \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{Lean source at \texttt{207099c}} uses the first $m$ bits of an infinite stream as the input type. \texttt{Cube.K} is the convex hull of recursively generated masks and a single disk-valued site. Its level zero allows a constant disk value. \texttt{Cube.angle\_iff} tests membership of a scaled product table. \texttt{Plane.unequal\_distance} minimizes the maximum of four Euclidean distances. \texttt{Width.balanced} uses probabilities $p_i$ and a signed-variance bound $4B$ with $B=P/A^2$. The \href{\base/scripts/chsh/cube.txt}{declarations and axiom audit} cover 11 results. Reproduce with
+\begin{quote}\small\ttfamily
+lake build\\
+lake env lean scripts/chsh/Cube.lean\\
+lake env leanchecker -v LeanSmallProblems.CHSHShared\{Cube,Asym,Width\}
+\end{quote}
+The operational reduction, symmetry program, isotonic formula, three-setting comparison, global stability conclusions and links to prior work are mathematical arguments in this note. General multi-setting closed distance formulas remain open here.
+\label{last}
+\entry{Background and earlier derivations are collected in \refpaper\ and its \href{https://github.com/WSGMReallyAi/lean-small-problems/blob/c1dfa74/notes/chsh-shared-prior.pdf}{literature review}. That review predates the present results.}
+\end{document}
