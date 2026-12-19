@@ -2,6 +2,8 @@
 
 [FairEight](../LeanSmallProblems/FairEight.lean) · [FairShift](../LeanSmallProblems/FairShift.lean) · [FairSource](../LeanSmallProblems/FairSource.lean) · [FairBoundary](../LeanSmallProblems/FairBoundary.lean) · [一般集合判据](fair-cover.md) · [上轮符号及下界](fair-source.md)
 
+[受限分配与多人新下界](fair-frontier.md) 已解决三人十一件，并将四人十二件收紧为同一单件物品保留的 7、2、2、1。
+
 ## n+8 件的结论
 
 n≥1，人数和物品集有限，各人随严格包含严格增值，允许不可比集合同价。每份的假想删除对所有观察者共用。eight_reduction 证明 m≤n+8 时，存在一个完整的全局 PO 分配，统一删除五件一定够用。若这个分配四件仍不够，就只有一份需要第五件，而且在 m=n+8 时只能出现下列形状。

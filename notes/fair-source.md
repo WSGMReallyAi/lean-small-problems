@@ -2,6 +2,8 @@
 
 [FairSource](../LeanSmallProblems/FairSource.lean) · [FairShift](../LeanSmallProblems/FairShift.lean) · [通用交换引理](../LeanSmallProblems/FairReach.lean) · [上一轮](fair-exchange.md) · [Teh 的多人问题](https://arxiv.org/abs/2607.23367v1)
 
+[后续的受限优化证明](fair-frontier.md) 已改进固定人数的分段界。
+
 ## 已证的范围
 
 n≥1 人、m 件物品、k≥1，均有限。每个人的效用随严格包含严格增加，不可比集合可同价，不要求可加性。给每份 Yⱼ 选一个至多 k 件的子集 Dⱼ，所有人 i 同时满足 uᵢ(Yᵢ)≥uᵢ(Yⱼ∖Dⱼ)。删除只用于比较。分配本身完整且全局帕累托最优。

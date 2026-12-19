@@ -2,6 +2,8 @@
 
 [FairRematch](../LeanSmallProblems/FairRematch.lean) · [FairShift](../LeanSmallProblems/FairShift.lean) · [集合覆盖判据](fair-cover.md) · [上一层形状限制](fair-eight.md) · [Best 的构造](fair-growing.md)
 
+**后续进展**　[受限分配与多人新下界](fair-frontier.md) 已无条件证明下述三人参数族，并推广到任意固定人数的无穷多个预算点。本文记录此前的结构归约。
+
 ## 结论
 
 参与者与物品集有限，人数非零。效用随严格包含严格增加，不可比集合可同价。目标是完整、全局帕累托最优（PO）的分配，每一份能假想删除至多 k 件，使所有人同时不嫉妒这份。每份的删除集可以不同。

@@ -35,6 +35,9 @@ public import LeanSmallProblems.FairWeak
 public import LeanSmallProblems.FairCover
 public import LeanSmallProblems.FairEight
 public import LeanSmallProblems.FairRematch
+public import LeanSmallProblems.FairCap
+public import LeanSmallProblems.FairFrontier
+public import LeanSmallProblems.FairThree
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.PowerSemigroup
