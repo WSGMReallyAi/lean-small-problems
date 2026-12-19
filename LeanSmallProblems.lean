@@ -106,6 +106,7 @@ public import LeanSmallProblems.GillLandau
 public import LeanSmallProblems.GillMod
 public import LeanSmallProblems.GillGrowth
 public import LeanSmallProblems.GillSmallGap
+public import LeanSmallProblems.GillPhase
 public import LeanSmallProblems.HomProfile
 public import LeanSmallProblems.HomIsolation
 public import LeanSmallProblems.HomChannels
