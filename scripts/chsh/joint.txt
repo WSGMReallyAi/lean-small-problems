@@ -1,0 +1,346 @@
+def CHSH.Quantum.Spin.Strategy.single.{u_1, u_2, u_3, u_4} : {J : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      {H : Type u_4} →
+        [inst : NormedAddCommGroup.{u_3} E] →
+          [inst_1 : InnerProductSpace.{0, u_3} ℝ E] →
+            [inst_2 : NormedAddCommGroup.{u_4} H] →
+              [inst_3 : InnerProductSpace.{0, u_4} ℝ H] →
+                {o : J → I} → Spin.Strategy.{u_1, u_2, u_3, u_4} E H o → Prop :=
+fun {J} {I} {E} {H} [NormedAddCommGroup.{u_3} E] [InnerProductSpace.{0, u_3} ℝ E] [NormedAddCommGroup.{u_4} H]
+    [InnerProductSpace.{0, u_4} ℝ H] {o} s =>
+  ∃ k, ∀ (j : J), Ne.{u_2 + 1} k ↑(o j) → Spin.Scalar.{u_4} (Spin.Strategy.B.{u_1, u_2, u_3, u_4} s j)
+def CHSH.Quantum.Joint.effect.{u_2} : {H : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} H] → [inst_1 : InnerProductSpace.{0, u_2} ℝ H] → Op.{u_2} H → Bool → Op.{u_2} H :=
+fun {H} [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H] T b =>
+  HSMul.hSMul.{0, u_2, u_2} (Inv.inv.{0} 2)
+    (HAdd.hAdd.{u_2, u_2, u_2} LinearMap.id.{0, u_2} (HSMul.hSMul.{0, u_2, u_2} (Joint.eps b) T))
+def CHSH.Quantum.Joint.word.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  {H : Type u_2} →
+    {I : Type u_4} →
+      {J : Type u_5} →
+        [inst : NormedAddCommGroup.{u_1} E] →
+          [inst_1 : InnerProductSpace.{0, u_1} ℝ E] →
+            [inst_2 : NormedAddCommGroup.{u_2} H] →
+              [inst_3 : InnerProductSpace.{0, u_2} ℝ H] →
+                {o : J → I} → Spin.Strategy.{u_5, u_4, u_1, u_2} E H o → List.{u_5} (Prod.{u_5, 0} J Bool) → H :=
+fun {E} {H} {I} {J} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] {o} s x =>
+  List.brecOn.{u_2 + 1, u_5} x (Joint.word._f.{u_1, u_2, u_4, u_5} s)
+def CHSH.Quantum.Joint.test.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  {H : Type u_2} →
+    {I : Type u_4} →
+      {J : Type u_5} →
+        [inst : NormedAddCommGroup.{u_1} E] →
+          [inst_1 : InnerProductSpace.{0, u_1} ℝ E] →
+            [inst_2 : NormedAddCommGroup.{u_2} H] →
+              [inst_3 : InnerProductSpace.{0, u_2} ℝ H] →
+                {o : J → I} → Spin.Strategy.{u_5, u_4, u_1, u_2} E H o → Option.{u_1} (Prod.{u_1, 0} E Bool) → H :=
+fun {E} {H} {I} {J} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] {o} s x =>
+  match x with
+  | none.{u_1} => Spin.Strategy.w.{u_5, u_4, u_1, u_2} s
+  | some.{u_1} (Prod.mk.{u_1, 0} x b) =>
+    (Joint.effect.{u_2} ((Spin.Strategy.A.{u_5, u_4, u_1, u_2} s) x) b) (Spin.Strategy.w.{u_5, u_4, u_1, u_2} s)
+def CHSH.Quantum.Joint.law.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  {H : Type u_2} →
+    {I : Type u_4} →
+      {J : Type u_5} →
+        [inst : NormedAddCommGroup.{u_1} E] →
+          [inst_1 : InnerProductSpace.{0, u_1} ℝ E] →
+            [inst_2 : NormedAddCommGroup.{u_2} H] →
+              [inst_3 : InnerProductSpace.{0, u_2} ℝ H] →
+                {o : J → I} →
+                  Spin.Strategy.{u_5, u_4, u_1, u_2} E H o →
+                    Option.{u_1} (Prod.{u_1, 0} E Bool) → List.{u_5} (Prod.{u_5, 0} J Bool) → ℝ :=
+fun {E} {H} {I} {J} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] {o} s a t =>
+  inner.{0, u_2} ℝ (Joint.test.{u_1, u_2, u_4, u_5} s a) (Joint.word.{u_1, u_2, u_4, u_5} s t)
+def CHSH.Quantum.Joint.Valid.{u_4, u_5} : {I : Type u_4} →
+  {J : Type u_5} → (J → I) → List.{u_5} (Prod.{u_5, 0} J Bool) → Prop :=
+fun {I} {J} o t => List.Nodup.{u_4} (List.map.{u_5, u_4} (fun j => o j.1) t)
+def CHSH.Quantum.Joint.Allowed.{u_1} : {E : Type u_1} → Set.{u_1} E → Option.{u_1} (Prod.{u_1, 0} E Bool) → Prop :=
+fun {E} U x =>
+  match x with
+  | none.{u_1} => True
+  | some.{u_1} (Prod.mk.{u_1, 0} x snd) => Membership.mem.{u_1, u_1} U x
+def CHSH.Quantum.Joint.Same.{u_1, u_2, u_3, u_4, u_5} : {E : Type u_1} →
+  {H : Type u_2} →
+    {K : Type u_3} →
+      {I : Type u_4} →
+        {J : Type u_5} →
+          [inst : NormedAddCommGroup.{u_1} E] →
+            [inst_1 : InnerProductSpace.{0, u_1} ℝ E] →
+              [inst_2 : NormedAddCommGroup.{u_2} H] →
+                [inst_3 : InnerProductSpace.{0, u_2} ℝ H] →
+                  [inst_4 : NormedAddCommGroup.{u_3} K] →
+                    [inst_5 : InnerProductSpace.{0, u_3} ℝ K] →
+                      {o : J → I} →
+                        Set.{u_1} E →
+                          Spin.Strategy.{u_5, u_4, u_1, u_2} E H o → Spin.Strategy.{u_5, u_4, u_1, u_3} E K o → Prop :=
+fun {E} {H} {K} {I} {J} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] [NormedAddCommGroup.{u_3} K] [InnerProductSpace.{0, u_3} ℝ K] {o} U s q =>
+  ∀ (a : Option.{u_1} (Prod.{u_1, 0} E Bool)),
+    Joint.Allowed.{u_1} U a →
+      ∀ (t : List.{u_5} (Prod.{u_5, 0} J Bool)),
+        Joint.Valid.{u_4, u_5} o t →
+          Eq.{1} (Joint.law.{u_1, u_2, u_4, u_5} s a t) (Joint.law.{u_1, u_3, u_4, u_5} q a t)
+def CHSH.Quantum.Joint.spectators.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  {H : Type u_2} →
+    {I : Type u_4} →
+      {J : Type u_5} →
+        [inst : NormedAddCommGroup.{u_1} E] →
+          [inst_1 : InnerProductSpace.{0, u_1} ℝ E] →
+            [inst_2 : NormedAddCommGroup.{u_2} H] →
+              [inst_3 : InnerProductSpace.{0, u_2} ℝ H] →
+                {o : J → I} →
+                  Spin.Strategy.{u_5, u_4, u_1, u_2} E H o → OnePoint.{u_4} I → List.{u_5} (Prod.{u_5, 0} J Bool) → ℝ :=
+fun {E} {H} {I} {J} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] {o} s k t =>
+  List.prod.{0}
+    (List.map.{u_5, 0} (fun j => Joint.law.{u_1, u_2, u_4, u_5} s none.{u_1} (List.cons.{u_5} j List.nil.{u_5}))
+      (List.filter.{u_5} (fun j => !Joint.keep.{u_4, u_5} o k j) t))
+def CHSH.Quantum.Joint.Factors.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  {H : Type u_2} →
+    {I : Type u_4} →
+      {J : Type u_5} →
+        [inst : NormedAddCommGroup.{u_1} E] →
+          [inst_1 : InnerProductSpace.{0, u_1} ℝ E] →
+            [inst_2 : NormedAddCommGroup.{u_2} H] →
+              [inst_3 : InnerProductSpace.{0, u_2} ℝ H] →
+                {o : J → I} → Set.{u_1} E → Spin.Strategy.{u_5, u_4, u_1, u_2} E H o → OnePoint.{u_4} I → Prop :=
+fun {E} {H} {I} {J} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] {o} U s k =>
+  ∀ (a : Option.{u_1} (Prod.{u_1, 0} E Bool)),
+    Joint.Allowed.{u_1} U a →
+      ∀ (t : List.{u_5} (Prod.{u_5, 0} J Bool)),
+        Joint.Valid.{u_4, u_5} o t →
+          Eq.{1} (Joint.law.{u_1, u_2, u_4, u_5} s a t)
+            (HMul.hMul.{0, 0, 0} (Joint.spectators.{u_1, u_2, u_4, u_5} s k t)
+              (Joint.law.{u_1, u_2, u_4, u_5} s a (List.filter.{u_5} (Joint.keep.{u_4, u_5} o k) t)))
+def CHSH.Quantum.Joint.replace.{u_1, u_2, u_4, u_5} : {E : Type u_1} →
+  {H : Type u_2} →
+    {I : Type u_4} →
+      {J : Type u_5} →
+        [inst : NormedAddCommGroup.{u_1} E] →
+          [inst_1 : InnerProductSpace.{0, u_1} ℝ E] →
+            [inst_2 : NormedAddCommGroup.{u_2} H] →
+              [inst_3 : InnerProductSpace.{0, u_2} ℝ H] →
+                {o : J → I} →
+                  Spin.Strategy.{u_5, u_4, u_1, u_2} E H o →
+                    OnePoint.{u_4} I → Spin.Strategy.{u_5, u_4, u_1, u_2} E H o :=
+fun {E} {H} {I} {J} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] {o} s k =>
+  let B := fun j =>
+    ite.{u_2 + 1} (Eq.{u_4 + 1} k ↑(o j)) (Spin.Strategy.B.{u_5, u_4, u_1, u_2} s j)
+      (Joint.coin.{u_2} (Joint.bias.{u_1, u_2, u_4, u_5} s j));
+  have sc := ⋯;
+  Spin.Strategy.mk.{u_5, u_4, u_1, u_2} (Spin.Strategy.A.{u_5, u_4, u_1, u_2} s) B
+    (Spin.Strategy.w.{u_5, u_4, u_1, u_2} s) ⋯ ⋯ ⋯ ⋯ ⋯
+def CHSH.Quantum.Joint.miss : ℝ → ℝ → ℝ :=
+fun x y => HSub.hSub.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (min.{0} (1 / 2) x) (min.{0} (1 / 2) y))
+def CHSH.Quantum.Joint.mirror.{u, u_1} : {E : Type u} →
+  {H : Type u_1} →
+    [inst : NormedAddCommGroup.{u} E] →
+      [inst_1 : InnerProductSpace.{0, u} ℝ E] →
+        [inst_2 : NormedAddCommGroup.{u_1} H] →
+          [inst_3 : InnerProductSpace.{0, u_1} ℝ H] →
+            Spin.Bell.{u, u_1} E H →
+              {x : E} → Eq.{1} (inner.{0, u} ℝ x x) 1 → Spin.Strategy.{0, 0, u, u_1} E H Joint.twoOwners :=
+fun {E} {H} [NormedAddCommGroup.{u} E] [InnerProductSpace.{0, u} ℝ E] [NormedAddCommGroup.{u_1} H]
+    [InnerProductSpace.{0, u_1} ℝ H] s {x} hx =>
+  Spin.Strategy.mk.{0, 0, u, u_1} (Spin.Bell.A.{u, u_1} s) (fun x_1 => (Spin.Bell.C.{u, u_1} s) x)
+    (Spin.Bell.w.{u, u_1} s) ⋯ ⋯ ⋯ ⋯ ⋯
+def CHSH.Quantum.Joint.tv.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} → [Fintype.{u_1} X] → [Fintype.{u_2} Y] → (X → Y → ℝ) → (X → Y → ℝ) → ℝ :=
+fun {X} {Y} [Fintype.{u_1} X] [Fintype.{u_2} Y] P Q =>
+  HDiv.hDiv.{0, 0, 0} (∑ i, ∑ j, abs.{0} (HSub.hSub.{0, 0, 0} (P i j) (Q i j))) 2
+def CHSH.Quantum.Joint.prodLaw.{u_1, u_2} : {X : Type u_1} → {Y : Type u_2} → (X → ℝ) → (Y → ℝ) → X → Y → ℝ :=
+fun {X} {Y} p q i j => HMul.hMul.{0, 0, 0} (p i) (q j)
+@[reducible] def CHSH.Quantum.Joint.Code.{u_1, u_2} : (I : Type u_1) →
+  (Y : Type u_2) → [Fintype.{u_1} I] → [AddCommGroup.{u_2} Y] → Type (max 0 u_1 u_2) :=
+fun I Y [Fintype.{u_1} I] [AddCommGroup.{u_2} Y] => Subtype.{max (u_1 + 1) (u_2 + 1)} fun x => Eq.{u_2 + 1} (∑ i, x i) 0
+def CHSH.Quantum.Joint.pin.{u_2, u_3} : {Y : Type u_2} →
+  [Fintype.{u_2} Y] → {B : Type u_3} → [AddCommGroup.{u_3} B] → [DecidableEq.{u_3 + 1} B] → Prod.{u_2, u_3} Y B → ℝ :=
+fun {Y} [Fintype.{u_2} Y] {B} [AddCommGroup.{u_3} B] [DecidableEq.{u_3 + 1} B] a =>
+  ite.{1} (Eq.{u_3 + 1} a.2 0) (HDiv.hDiv.{0, 0, 0} 1 ↑(Fintype.card.{u_2} Y)) 0
+@Joint.factor.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {I : Type u_3} {J : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] {o : J → I} (s : Spin.Strategy.{u_4, u_3, u_1, u_2} E H o)
+  (k : OnePoint.{u_3} I),
+  (∀ (j : J), Ne.{u_3 + 1} k ↑(o j) → Spin.Scalar.{u_2} (Spin.Strategy.B.{u_4, u_3, u_1, u_2} s j)) →
+    ∀ (a : Option.{u_1} (Prod.{u_1, 0} E Bool)) (t : List.{u_4} (Prod.{u_4, 0} J Bool)),
+      Eq.{1} (Joint.law.{u_1, u_2, u_3, u_4} s a t)
+        (HMul.hMul.{0, 0, 0} (Joint.spectators.{u_1, u_2, u_3, u_4} s k t)
+          (Joint.law.{u_1, u_2, u_3, u_4} s a (List.filter.{u_4} (Joint.keep.{u_3, u_4} o k) t)))
+@Joint.active.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {I : Type u_3} {J : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] {o : J → I} (s : Spin.Strategy.{u_4, u_3, u_1, u_2} E H o)
+  (k : OnePoint.{u_3} I) (a : Option.{u_1} (Prod.{u_1, 0} E Bool)) (t : List.{u_4} (Prod.{u_4, 0} J Bool)),
+  Eq.{1}
+    (Joint.law.{u_1, u_2, u_3, u_4} (Joint.replace.{u_1, u_2, u_3, u_4} s k) a
+      (List.filter.{u_4} (Joint.keep.{u_3, u_4} o k) t))
+    (Joint.law.{u_1, u_2, u_3, u_4} s a (List.filter.{u_4} (Joint.keep.{u_3, u_4} o k) t))
+@Joint.replacement_law.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {I : Type u_3} {J : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] {o : J → I} (s : Spin.Strategy.{u_4, u_3, u_1, u_2} E H o)
+  (k : OnePoint.{u_3} I) (a : Option.{u_1} (Prod.{u_1, 0} E Bool)) (t : List.{u_4} (Prod.{u_4, 0} J Bool)),
+  Eq.{1} (Joint.law.{u_1, u_2, u_3, u_4} (Joint.replace.{u_1, u_2, u_3, u_4} s k) a t)
+    (HMul.hMul.{0, 0, 0} (Joint.spectators.{u_1, u_2, u_3, u_4} s k t)
+      (Joint.law.{u_1, u_2, u_3, u_4} s a (List.filter.{u_4} (Joint.keep.{u_3, u_4} o k) t)))
+@Joint.necessary.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {E : Type u_1} {H : Type u_2} {K : Type u_3} {I : Type u_4} {J : Type u_5}
+  [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] [inst_4 : NormedAddCommGroup.{u_3} K]
+  [inst_5 : InnerProductSpace.{0, u_3} ℝ K] {o : J → I} {U : Set.{u_1} E} {s : Spin.Strategy.{u_5, u_4, u_1, u_2} E H o}
+  {q : Spin.Strategy.{u_5, u_4, u_1, u_3} E K o},
+  Joint.Same.{u_1, u_2, u_3, u_4, u_5} U s q →
+    Spin.Strategy.single.{u_5, u_4, u_1, u_3} q → ∃ k, Joint.Factors.{u_1, u_2, u_4, u_5} U s k
+@Joint.classification.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {I : Type u_3} {J : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] {o : J → I} (U : Set.{u_1} E)
+  (s : Spin.Strategy.{u_4, u_3, u_1, u_2} E H o),
+  (∃ q, Spin.Strategy.single.{u_4, u_3, u_1, u_2} q ∧ Joint.Same.{u_1, u_2, u_2, u_3, u_4} U s q) ↔
+    ∃ k, Joint.Factors.{u_1, u_2, u_3, u_4} U s k
+@Joint.product_gap : ∀ {p q : ℝ},
+  Membership.mem.{0, 0} (Set.Icc.{0} 0 1) p →
+    Membership.mem.{0, 0} (Set.Icc.{0} 0 1) q →
+      LE.le.{0} (HSub.hSub.{0, 0, 0} (√2) 1)
+        (Joint.miss (HMul.hMul.{0, 0, 0} p q) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p) (HSub.hSub.{0, 0, 0} 1 q)))
+Joint.product_attains : Eq.{1}
+  (Joint.miss (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (√2) 2) (HDiv.hDiv.{0, 0, 0} (√2) 2))
+    (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} (√2) 2))
+      (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} (√2) 2))))
+  (HSub.hSub.{0, 0, 0} (√2) 1)
+@Joint.compressed_gap.{u_1,
+    u_2} : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H]
+  (s : Spin.Strategy.{0, 0, u_1, u_2} E H Joint.twoOwners),
+  Spin.Strategy.single.{0, 0, u_1, u_2} s →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} (√2) 1) (Joint.miss (Joint.diag.{u_1, u_2} s true) (Joint.diag.{u_1, u_2} s false))
+@Joint.mirrored.{u_1,
+    u_2} : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H] (s : Spin.Bell.{u_1, u_2} E H) {x : E}
+  (hx : Eq.{1} (inner.{0, u_1} ℝ x x) 1) (b : Bool),
+  Eq.{1} (Joint.diag.{u_1, u_2} (Joint.mirror.{u_1, u_2} s hx) b) (1 / 2)
+@Joint.impossible.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H] {K : Type u_3}
+  [inst_4 : NormedAddCommGroup.{u_3} K] [inst_5 : InnerProductSpace.{0, u_3} ℝ K] (U : Set.{u_1} E)
+  (s : Spin.Bell.{u_1, u_2} E H) {x : E} (hx : Eq.{1} (inner.{0, u_1} ℝ x x) 1)
+  (q : Spin.Strategy.{0, 0, u_1, u_3} E K Joint.twoOwners),
+  Spin.Strategy.single.{0, 0, u_1, u_3} q → ¬Joint.Same.{u_1, u_2, u_3, 0, 0} U (Joint.mirror.{u_1, u_2} s hx) q
+@Joint.witness.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  (U : Set.{u_1} E) {x : E},
+  Eq.{1} (inner.{0, u_1} ℝ x x) 1 →
+    ∃ H x x_1 s, ¬∃ q, Spin.Strategy.single.{0, 0, u_1, u_1} q ∧ Joint.Same.{u_1, u_1, u_1, 0, 0} U s q
+@Joint.freeze.{u_1,
+    u_2} : ∀ {X : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} Y] (P : X → Y → ℝ)
+  (p : X → ℝ) (q : Y → ℝ),
+  (∀ (j : Y), LE.le.{0} 0 (q j)) →
+    Eq.{1} (∑ j, q j) 1 →
+      LE.le.{0} (Joint.tv.{u_1, u_2} P (Joint.prodLaw.{u_1, u_2} (Joint.marginal.{u_1, u_2} P) q))
+        (HMul.hMul.{0, 0, 0} 2 (Joint.tv.{u_1, u_2} P (Joint.prodLaw.{u_1, u_2} p q)))
+@Joint.matching_gap.{u_1} : ∀ {X : Type u_1} [inst : Fintype.{u_1} X] [inst_1 : DecidableEq.{u_1 + 1} X]
+  [Nonempty.{u_1 + 1} X] (p q : X → ℝ),
+  (∀ (i : X), LE.le.{0} 0 (p i)) →
+    (∀ (j : X), LE.le.{0} 0 (q j)) →
+      Eq.{1} (∑ i, p i) 1 →
+        Eq.{1} (∑ j, q j) 1 →
+          LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 1 √↑(Fintype.card.{u_1} X)))
+            (Joint.tv.{u_1, u_1} Joint.matching.{u_1} (Joint.prodLaw.{u_1, u_1} p q))
+@Joint.cover_bound.{u_1,
+    u_2} : ∀ {X : Type u_1} {I : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} I] [Nonempty.{u_2 + 1} I]
+  (q : X → ℝ) (f : I → X → ℝ) {a r : ℝ} {d : ℕ},
+  (∀ (x : X), LE.le.{0} 0 (q x)) →
+    (∀ (i : I) (x : X), LE.le.{0} 0 (f i x)) →
+      (∀ (i : I), LE.le.{0} (∑ x, f i x) 1) →
+        (∀ (x : X), Eq.{1} (∏ i, f i x) (HPow.hPow.{0, 0, 0} (q x) d)) →
+          LE.le.{0} d (Fintype.card.{u_2} I) →
+            LE.le.{0} 0 a →
+              LE.le.{0} 0 r →
+                Eq.{1} (HPow.hPow.{0, 0, 0} r (Fintype.card.{u_2} I))
+                    (HPow.hPow.{0, 0, 0} a (HSub.hSub.{0, 0, 0} (Fintype.card.{u_2} I) d)) →
+                  LE.le.{0} (∑ x, min.{0} a (q x)) r
+@Joint.deletion_bound.{u_1,
+    u_2} : ∀ {X : Type u_1} {I : Type u_2} [inst : Fintype.{u_1} X] [inst_1 : Fintype.{u_2} I] [Nonempty.{u_2 + 1} I]
+  [inst_3 : DecidableEq.{u_2 + 1} I] (z : I → X → ℝ) {r : ℝ},
+  (∀ (i : I) (x : X), LE.le.{0} 0 (z i x)) →
+    (∀ (i : I), LE.le.{0} (∑ x, ∏ j ∈ Finset.erase.{u_2} Finset.univ.{u_2} i, z j x) 1) →
+      LE.le.{0} 0 r → LE.le.{0} (∑ x, min.{0} (HPow.hPow.{0, 0, 0} r (Fintype.card.{u_2} I)) (∏ i, z i x)) r
+@Joint.puncture.{u_1,
+    u_2} : {I : Type u_1} →
+  {Y : Type u_2} →
+    [inst : Fintype.{u_1} I] →
+      [DecidableEq.{u_1 + 1} I] →
+        [inst_2 : AddCommGroup.{u_2} Y] →
+          (i : I) →
+            Equiv.{max (u_2 + 1) (u_1 + 1), max (u_1 + 1) (u_2 + 1)} (Joint.Code.{u_1, u_2} I Y)
+              ((Subtype.{u_1 + 1} fun j => Ne.{u_1 + 1} j i) → Y)
+@Joint.code_size.{u_1,
+    u_2} : ∀ {I : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  [inst_2 : AddCommGroup.{u_2} Y] [inst_3 : Fintype.{u_2} Y] [inst_4 : DecidableEq.{u_2 + 1} Y] (i : I),
+  Eq.{1} (Fintype.card.{max u_2 u_1} (Joint.Code.{u_1, u_2} I Y))
+    (HPow.hPow.{0, 0, 0} (Fintype.card.{u_2} Y) (HSub.hSub.{0, 0, 0} (Fintype.card.{u_1} I) 1))
+@Joint.delete_mass.{u_1,
+    u_2} : ∀ {I : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  [inst_2 : AddCommGroup.{u_2} Y] [inst_3 : Fintype.{u_2} Y] [inst_4 : DecidableEq.{u_2 + 1} Y] (p : I → Y → ℝ),
+  (∀ (i : I), Eq.{1} (∑ y, p i y) 1) →
+    ∀ (i : I), Eq.{1} (∑ x, ∏ j ∈ Finset.erase.{u_1} Finset.univ.{u_1} i, p j (↑x j)) 1
+@Joint.parity_overlap.{u_1,
+    u_2} : ∀ {I : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  [inst_2 : AddCommGroup.{u_2} Y] [inst_3 : Fintype.{u_2} Y] [inst_4 : DecidableEq.{u_2 + 1} Y] [Nonempty.{u_1 + 1} I]
+  (p : I → Y → ℝ),
+  (∀ (i : I) (y : Y), LE.le.{0} 0 (p i y)) →
+    (∀ (i : I), Eq.{1} (∑ y, p i y) 1) →
+      ∀ {r : ℝ},
+        LE.le.{0} 0 r →
+          Eq.{1} (HPow.hPow.{0, 0, 0} r (Fintype.card.{u_1} I))
+              (HDiv.hDiv.{0, 0, 0} 1 ↑(Fintype.card.{max u_2 u_1} (Joint.Code.{u_1, u_2} I Y))) →
+            LE.le.{0}
+              (∑ x,
+                min.{0} (HDiv.hDiv.{0, 0, 0} 1 ↑(Fintype.card.{max u_2 u_1} (Joint.Code.{u_1, u_2} I Y)))
+                  (∏ i, p i (↑x i)))
+              r
+@Joint.pin_prob.{u_1,
+    u_2} : ∀ {Y : Type u_1} [AddCommGroup.{u_1} Y] [inst : Fintype.{u_1} Y] {B : Type u_2}
+  [inst_1 : AddCommGroup.{u_2} B] [inst_2 : Fintype.{u_2} B] [inst_3 : DecidableEq.{u_2 + 1} B],
+  (∀ (y : Prod.{u_1, u_2} Y B), LE.le.{0} 0 (Joint.pin.{u_1, u_2} y)) ∧ Eq.{1} (∑ y, Joint.pin.{u_1, u_2} y) 1
+@Joint.parity_attains.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  [inst_2 : AddCommGroup.{u_2} Y] [inst_3 : Fintype.{u_2} Y] [inst_4 : DecidableEq.{u_2 + 1} Y] {B : Type u_3}
+  [inst_5 : AddCommGroup.{u_3} B] [inst_6 : Fintype.{u_3} B] [inst_7 : DecidableEq.{u_3 + 1} B] (i : I),
+  Eq.{1} (Fintype.card.{max (max u_3 u_2) u_1} (Joint.Code.{u_1, max u_3 u_2} I (Prod.{u_2, u_3} Y B)))
+      (HPow.hPow.{0, 0, 0} (Fintype.card.{u_2} Y) (Fintype.card.{u_1} I)) →
+    Eq.{1}
+      (∑ x,
+        min.{0}
+          (HDiv.hDiv.{0, 0, 0} 1
+            ↑(Fintype.card.{max (max u_3 u_2) u_1} (Joint.Code.{u_1, max u_3 u_2} I (Prod.{u_2, u_3} Y B))))
+          (∏ j, Joint.pin.{u_2, u_3} (↑x j)))
+      (HDiv.hDiv.{0, 0, 0} 1 ↑(Fintype.card.{u_2} Y))
+'CHSH.Quantum.Joint.factor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.active' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.replacement_law' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.necessary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.classification' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.product_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.product_attains' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.compressed_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.mirrored' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.impossible' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.witness' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.freeze' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.matching_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.cover_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.deletion_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.puncture' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.code_size' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.delete_mass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.parity_overlap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.pin_prob' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Joint.parity_attains' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
