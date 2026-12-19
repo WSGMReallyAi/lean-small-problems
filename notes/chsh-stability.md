@@ -1,6 +1,6 @@
 # 一个活动接收者的最优误差与四轴稳定性
 
-[研究稿 PDF](chsh-stability.pdf) · [LaTeX](chsh-stability.tex) · [Lean 源码版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/3137b9f249699870eda8237981532c6d48787ec5) · [类型及公理输出](../scripts/chsh/stability.txt) · [原分类论文](chsh-review.pdf) · [全标量误差](chsh-audit.md)
+[研究稿 PDF](chsh-stability.pdf) · [LaTeX](chsh-stability.tex) · [初稿 Lean 版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/3137b9f249699870eda8237981532c6d48787ec5) · [类型及公理输出](../scripts/chsh/stability.txt) · [原分类论文](chsh-review.pdf) · [全标量误差](chsh-audit.md)
 
 沿用原论文的实对易模型，只保留每个标签的一项带符号相关值。允许整表重选策略和至多一个活动接收者。用每项绝对误差的上确界衡量损失。
 
@@ -16,14 +16,14 @@
 
 作为精确非零例子，原稿第 10 页四项等值的表，其最小误差恰为 √(800/1539)−1/√2。四个单位权重给下界，全标量中心 e₁ 达到。该值只是对应方向族最坏误差的下界。
 
-## 统一稳定性定理（纸笔证明）
+## 统一稳定性定理（Lean 已证）
 
 令 D 为所有标签、接收者、分配与可行表的最坏误差，D₄ 只测两人各持同样至多四轴的情形。d 为原族到精确可压缩方向族的最小一致弦距离（取下确界），w₃ 为到至多三维线性子空间的最小一致距离。对任意实内积方向空间和任意基数的方向族，稿中给出
 
     D₄ ≤ D ≤ min(1, 2d)
     w₃¹⁸ ≤ 2³⁹ D₄
     d ≤ √2 (2w₃ + 11 D₄^(1/4))
-    (d/32)¹⁸ ≤ D₄,    D ≤ 64 D₄^(1/18).
+    (d/13)¹⁸ ≤ D₄,    D ≤ 26 D₄^(1/18).
 
 所以即使沿序列改变方向维数、标签基数和接收者数量，D、D₄、d 也同时趋零。这个模量在小误差时很保守，没有证明幂次最优或 D=D₄。
 
@@ -35,8 +35,8 @@
 
 * [SpinModel](../LeanSmallProblems/CHSHSpinModel.lean) 提取不要求有限维的 Bell.realize。[SpinFullBell](../LeanSmallProblems/CHSHSpinFullBell.lean) 沿同一有限子空间超滤子构造左右作用，极限空间的层级只取决于方向空间。
 * [SpinError](../LeanSmallProblems/CHSHSpinError.lean) 证明截断、符号恢复、扰动转移和邻近精确族给出的上界。[SpinUniform](../LeanSmallProblems/CHSHSpinUniform.lean) 证明任意空间的判据、有限子表归约、带权版本、最小误差存在与零误差分类。[SpinTwoRows](../LeanSmallProblems/CHSHSpinTwoRows.lean) 证明每轴两项归约。
-* [SpinStability](../LeanSmallProblems/CHSHSpinStability.lean) 证明有限维方向空间的球冠下界和由给定参数界推出指数 18 的标量计算。**尚未把加权接触、四维体积与算符扰动的对应、近球冠拼接和矩层级收敛在 Lean 中接通。** 完整定理 A 和矩层级公式仍需独立复核。只核对了 [NPA 2008 定理 8](https://arxiv.org/pdf/0803.4290v1) 的矩方法来源，尚未对定量扩展做系统查新。
-* 全仓构建通过，Erdos677 有无关既存 sorry。旧的 168 项与 19 项输出复跑一致，新增 28 项只依赖标准三公理。使用 Lean 自身内核从导入环境重放变更模块。归档包验证复用本地的编译缓存。
+* [SpinStability](../LeanSmallProblems/CHSHSpinStability.lean) 证明有限维方向空间的球冠下界和由给定参数界推出指数 18 的标量计算。[SpinModulus](../LeanSmallProblems/CHSHSpinModulus.lean) 已将不等权接触、体积混合项、三维宽度、近球冠拼接和舍入接通至定理 A，常数由 64 改进为 26。见[新增 14 个模块的证明对应、内核重放与定向检索](chsh-modulus.md)。矩层级未形式化，来源参见 [NPA 2008 定理 8](https://arxiv.org/pdf/0803.4290v1)。独立复核仍待进行。
+* 初稿全仓构建通过，Erdos677 有无关既存 sorry。旧的 168 项与 19 项输出复跑一致，新增 28 项只依赖标准三公理。使用 Lean 自身内核从导入环境重放变更模块。归档包验证复用本地的编译缓存。
 
 ```sh
 lake build
