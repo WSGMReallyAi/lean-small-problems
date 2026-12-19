@@ -4,7 +4,7 @@
 
 Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md` 引用该文件。邮件草稿和邮件所需链接改用仓库外的纯文本附件交付，勿直接贴进对话，交付前按 AGENTS.md 检查不可见字符。给论文作者的中英文邮件模板按实际参与情况填写 Claude Code 或 OpenAI Codex。有实质进展的任务结束前更新本笔记，随对应改动提交并推送到 `main`。只有笔记更新时单独提交。
 
-当前云环境如未列出 Lean MCP，可在仓库目录检查本地入口 `/workspace/lean-tools/lmcp`，配套 `source /workspace/lean-tools/activate.sh`。本轮通过 `lmcp -` 持续会话使用诊断、目标查看和公理验证。
+科研任务的[启动与同步](../AGENTS.md#开始或恢复科研任务)、[工具与离线检索](../AGENTS.md#云端科研工具)已集中到仓库 AGENTS.md。已验证环境激活、版本查询与 leanref 定向检索。以下为此前的 MCP 使用记录。曾通过 `lmcp -` 持续会话使用诊断、目标查看和公理验证。
 
 ## 多变量问题的研究顺序
 
