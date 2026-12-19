@@ -171,3 +171,7 @@ public import LeanSmallProblems.TopKPolar
 public import LeanSmallProblems.TopKNonpolar
 public import LeanSmallProblems.TopKBiased
 public import LeanSmallProblems.TopKTwelve
+public import LeanSmallProblems.TopKOmissions
+public import LeanSmallProblems.TopKTen
+public import LeanSmallProblems.TopKPolarLimit
+public import LeanSmallProblems.TopKTwoOmissions
