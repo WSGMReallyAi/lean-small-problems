@@ -13,6 +13,8 @@ public import LeanSmallProblems.CHSHMany
 public import LeanSmallProblems.CHSHQuantum
 public import LeanSmallProblems.CHSHFamilies
 public import LeanSmallProblems.CHSHBias
+public import LeanSmallProblems.CHSHFrame
+public import LeanSmallProblems.CHSHPlane
 public import LeanSmallProblems.ClassSizeProduct
 public import LeanSmallProblems.CusickBaseTwo
 public import LeanSmallProblems.CyclotomicGap

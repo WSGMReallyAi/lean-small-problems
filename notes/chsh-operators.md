@@ -1,6 +1,6 @@
 # 从任意维对易算符到一个两量子比特态
 
-[原逐输入问题和三人反例](chsh-quantum.md) · [文献比对](chsh-literature.md) · [任意平面方向的限制](chsh-directions.md)
+[压缩与三人判据查重](chsh-priority.md) · [平面方向推广](chsh-plane.md) · [原逐输入问题和三人反例](chsh-quantum.md) · [文献比对](chsh-literature.md) · [任意平面方向的限制](chsh-directions.md)
 
 ## 在 Lean 中验证的范围
 
