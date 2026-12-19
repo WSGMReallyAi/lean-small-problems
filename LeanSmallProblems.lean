@@ -211,6 +211,9 @@ public import LeanSmallProblems.RotationMixedBound
 public import LeanSmallProblems.RotationCircuit
 public import LeanSmallProblems.RotationLightSets
 public import LeanSmallProblems.RotationPenta
+public import LeanSmallProblems.RotationBlowup
+public import LeanSmallProblems.RotationFibers
+public import LeanSmallProblems.RotationHinge
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear

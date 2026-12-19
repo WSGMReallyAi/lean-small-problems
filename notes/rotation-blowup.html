@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七电荷的局部覆盖保证范围</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f5;color:#193748;font:16px/1.65 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:4vw 18px}h1{font-size:clamp(23px,4vw,34px);margin:4px 0}p{margin:8px 0}header,footer{padding:0 6px 12px}small,footer{font-size:14px;color:#49616f}article{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;background:white;border:1px solid #dce3e6;border-radius:18px;padding:22px;margin-bottom:18px}svg{width:100%;display:block;font-size:16px;fill:#193748}aside{border-left:1px solid #dae3e8;padding-left:20px}label{display:block;font-weight:600}input{width:100%;accent-color:#126f72;margin:10px 0 18px}output{float:right;font-variant-numeric:tabular-nums}button{border:1px solid #b6c6cf;border-radius:7px;background:white;font-size:14px;color:#193748;padding:6px 10px;cursor:pointer}button:hover{background:#ecf6f6}#result{font-size:20px;font-weight:bold;margin-top:19px}#explain{min-height:5em}strong{font-variant-numeric:tabular-nums}a{color:#096866} @media(max-width:720px){article{grid-template-columns:1fr;padding:14px;gap:10px}aside{border:0;padding:0}svg{max-height:46vh}}
+</style>
+<main>
+<header><small>四维旋转黑洞　/　首临界面　/　五个临界振幅</small>
+<h1>七个电荷，哪些变化有解？</h1>
+<p>每个点代表一组背景与配套耦合。固定这一组后，检验任意小的场邻域能否实现所有足够小的独立电荷变化。</p></header>
+<article><section>
+<svg viewBox="0 0 500 355" role="img" aria-label="横轴权重参数，纵轴混合幅度。左侧可覆盖，右侧不覆盖，中间未定">
+<text x="14" y="21">混合幅度 |δ| × 10⁴</text>
+<path fill="#d5efe9" d="M48 40H109.6L268 300H48Z"/>
+<path fill="#f5e8c7" d="M109.6 40H426.4L268 300Z"/>
+<path fill="#f8dcd6" d="M426.4 40H488V300H268Z"/>
+<path d="M48 40H488V300H48Z M268 40V300 M48 170H488" fill="none" stroke="#899ca8" stroke-dasharray="4 5"/>
+<path d="M109.6 40L268 300L426.4 40" fill="none" stroke="#ae833b" stroke-width="1.5"/>
+<g text-anchor="middle"><text x="268" y="94">未定</text><text x="114" y="246">覆盖</text><text x="419" y="246">不覆盖</text>
+<text x="48" y="322">0</text><text x="268" y="322">0.5</text><text x="488" y="322">1</text>
+<text x="268" y="348">权重参数 λ</text><text x="27" y="46">4</text><text x="27" y="176">2</text><text x="27" y="305">0</text></g>
+<path id="guide" stroke="#1a4259" fill="none" stroke-dasharray="3 3"/>
+<circle id="pos" r="7" fill="#102f45" stroke="white" stroke-width="2"/>
+</svg>
+<p>两组总权分别为 3 和 9。下列七个数除以 12 就是各电荷平方占比。</p><strong id="weights"></strong>
+</section>
+<aside>
+<label for="mix">权重参数 λ <output id="m"></output></label>
+<input id="mix" type="range" min="0" max="1000" value="260">
+<label for="delta">混合幅度 |δ| <output id="d"></output></label>
+<input id="delta" type="range" min="0" max="400" value="100">
+<div><button id="a">例 A</button> <button id="mid">恰半</button> <button id="b">例 B</button></div>
+<div aria-live="polite"><div id="result"></div><p id="explain"></p></div>
+<small>“未定”表示误差界不足以判决。图中两条斜线是证明给出的保证范围边缘，实际分界仍待确定。</small>
+</aside></article>
+<footer>混合按 h = (0,0,0,1,1,1,1) + δg 取值，g 每项绝对值至多 1。沿用平衡背景的解析约化与首临界谱假设。图中未进行场方程数值求解。<br>
+<a href="https://github.com/WSGMReallyAi/lean-small-problems/blob/main/notes/rotation-blowup.md">阅读证明稿 §§14–16</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+function update(){
+ const i=+el('mix').value,j=+el('delta').value,x=48+.44*i,y=300-.65*j
+ const diff=10000-20*i, band=18*j
+ el('m').textContent=(i/1000).toFixed(3)
+ el('d').textContent=(j/1e6).toFixed(6)
+ el('pos').setAttribute('cx',x);el('pos').setAttribute('cy',y)
+ el('guide').setAttribute('d','M48 '+y+'H'+x+'V300')
+ el('weights').textContent='1　1　1　 |　'+(4+i/1000).toFixed(3)+'　2　'+(2-i/1000).toFixed(3)+'　1'
+ let title,detail
+ if(j===0&&i===500){ title='恰半，需四次正性';detail='在前稿的四次正性假设下覆盖。这里没有给出二次开球下界。' }
+ else if(Math.abs(diff)<=band){title='未定';detail='当前 |1 − 2λ| 没有严格超过 1800|δ|，混合误差可能掩盖原来的差距。'}
+ else {title=diff>0?'保证覆盖':'保证不覆盖';detail='权重差 '+(Math.abs(diff)/10000).toFixed(4)+' 严格超过扰动界 '+(band/10000).toFixed(4)+'。'+(diff>0?'负集的拓扑保证有解。':'梯度仍有缺失方向。')}
+ el('result').textContent=title;el('explain').textContent=detail
+}
+function setPoint(i,j){el('mix').value=i;el('delta').value=j;update()}
+el('mix').oninput=el('delta').oninput=update
+el('a').onclick=()=>setPoint(0,400);el('mid').onclick=()=>setPoint(500,0);el('b').onclick=()=>setPoint(1000,400)
+update()
+</script>
+</html>
