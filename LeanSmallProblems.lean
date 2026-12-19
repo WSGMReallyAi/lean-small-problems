@@ -59,6 +59,16 @@ public import LeanSmallProblems.FairClose
 public import LeanSmallProblems.FairRelease
 public import LeanSmallProblems.FairStill
 public import LeanSmallProblems.FairSingle
+public import LeanSmallProblems.FairRoutes
+public import LeanSmallProblems.FairRelay
+public import LeanSmallProblems.FairSplice
+public import LeanSmallProblems.FairTurn
+public import LeanSmallProblems.FairLimited
+public import LeanSmallProblems.FairPriority
+public import LeanSmallProblems.FairNarrow
+public import LeanSmallProblems.FairStart
+public import LeanSmallProblems.FairObstruction
+public import LeanSmallProblems.FairGroups
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap

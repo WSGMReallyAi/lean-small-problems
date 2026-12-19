@@ -48,7 +48,7 @@ lemma Growing.SmallOutside.any_item (small : SmallOutside u Z Y j)
   exact (low y hy i).trans_le (hv i)
 
 omit [Finite G] in
-private lemma four_product (a r : ℕ) (room : a + r ≤ 4 + 2) :
+lemma four_product (a r : ℕ) (room : a + r ≤ 4 + 2) :
     a * r ≤ 4 + r + 2 := by
   have t := Nat.mul_le_mul_right r room
   have sq : 5 * r ≤ r * r + 6 := by
