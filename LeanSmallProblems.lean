@@ -167,6 +167,8 @@ public import LeanSmallProblems.HomStrip
 public import LeanSmallProblems.HomOrient
 public import LeanSmallProblems.HomForest
 public import LeanSmallProblems.HomBudget
+public import LeanSmallProblems.HomProjection
+public import LeanSmallProblems.HomOrbit
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
