@@ -269,14 +269,14 @@ def verify_spd(M, label):
     )
 
 
-def lower(data, s, charge=False):
+def lower(data, s, charge=False, mass_shift=Q(1, 10**6), check_negative=True):
     W, A, L, Z, di, bad, h, mask = data
     H = A + L * (s / 2) + Z * (s / 2) ** 2
     if charge:
-        # subtract 10^-6 times the scalar mass
+        # Subtract the requested scalar mass before applying the penalty.
         for r in mask:
             for k in range(W.ncols()):
-                H[r, k] -= W[r, k] * Q(1, 10**6)
+                H[r, k] -= W[r, k] * mass_shift
     w, b = map(dense, (W, H))
     # J selects a subspace. Only M below certifies its sign.
     d0 = np.array(list(map(float, di)))
@@ -308,7 +308,7 @@ def lower(data, s, charge=False):
             inverse[i, k] /= den
     M -= images.transpose() * inverse
     verify_spd(M, "charge" if charge else "lower")
-    if charge:
+    if charge and check_negative:
         C = proposal(w.T @ dense(A + L * (s / 2) + Z * (s / 2) ** 2), 1, negative=True)
         verify_spd(
             -((W * C).transpose() * ((A + L * (s / 2) + Z * (s / 2) ** 2) * C)),

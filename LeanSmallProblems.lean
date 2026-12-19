@@ -168,6 +168,8 @@ public import LeanSmallProblems.RotationWindow
 public import LeanSmallProblems.RotationCompression
 public import LeanSmallProblems.RotationParity
 public import LeanSmallProblems.RotationMotion
+public import LeanSmallProblems.RotationCubic
+public import LeanSmallProblems.RotationCusp
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear

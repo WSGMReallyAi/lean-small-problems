@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一组电荷，为什么会有三支解？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#182e38;font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1040px;margin:auto;padding:5vh 4vw}h1{font-size:clamp(1.55rem,4.5vw,2.5rem);line-height:1.25;margin:.45em 0}header p{margin:.7em 0 1.6em;color:#46585d}
+small{color:#006963;font-weight:650;letter-spacing:.1em}.grid{display:grid;grid-template-columns:1fr 300px;background:#fff;border:1px solid #d6dedb;border-radius:16px;overflow:hidden}
+article{padding:20px 14px 12px;min-width:0}aside{padding:26px 24px;background:#e6efeb}svg{display:block;width:100%;font-size:15px;touch-action:pan-y}
+.big{font:600 28px/1.25 system-ui;margin:4px 0 10px}.value{font-variant-numeric:tabular-nums;float:right;font-weight:600}
+label{display:block;margin:16px 0 4px}input{width:100%;accent-color:#006963;margin:7px 0;cursor:pointer}#y{accent-color:#b65027}
+button{border:1px solid #9fb2ab;border-radius:7px;background:white;font:inherit;font-size:14px;color:#184945;cursor:pointer;padding:6px 11px}button:hover{background:#d9e4df}
+footer{font-size:14px;margin:20px 0;color:#46585d}.formula{font:italic 24px Georgia,serif;text-align:center;letter-spacing:1px}.legend{display:flex;justify-content:center;gap:18px;font-size:14px;flex-wrap:wrap}
+#why{font-size:14px;min-height:74px;margin-top:18px}.cuts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}#xs{font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:760px){main{padding:22px 12px}.grid{display:flex;flex-direction:column}aside{padding:18px}article{padding:14px 0}svg{font-size:19px}#why{min-height:0}}
+</style>
+<main>
+<header><small>旋转黑洞　/　首个临界耦合</small>
+<h1>同一组电荷，为什么会有三支解？</h1>
+<p>每个圆点代表一个可取的标量场振幅。先保持电荷差为零，把共同电荷从临界值以下拖到以上，再改变电荷差。</p></header>
+<div class="grid"><article>
+<div class="formula">Y = X³ − A X</div>
+<svg viewBox="0 0 610 430" role="img" aria-label="三次曲线与水平线的交点"><defs><clipPath id="clip"><rect x="42" y="28" width="535" height="348"/></clipPath></defs>
+<g id="grid"></g><g clip-path="url(#clip)"><path id="line" stroke="#006963" stroke-width="3.5" fill="none"/><path id="level" stroke="#b65027" stroke-width="2.5" stroke-dasharray="8 5"/><g id="dots"></g></g>
+<text x="42" y="20" fill="#526972">Y　电荷差（缩放后）</text><text x="307" y="422" text-anchor="middle" fill="#526972">X　零模式振幅</text></svg>
+<div class="legend"><span style="color:#006963">━　允许的解</span><span style="color:#b65027">┅　给定的电荷差</span><span>●　交点</span></div></article>
+<aside>
+<small>当前交点数</small><div class="big" id="count" aria-live="polite"></div><div id="xs"></div>
+<label for="a">共同电荷偏移 A <output class="value" id="oa"></output></label><input id="a" type="range" min="-1" max="1" step=".01" value=".75">
+<label for="y">电荷差 Y <output class="value" id="oy"></output></label><input id="y" type="range" min="-1" max="1" step=".01" value="0">
+<div class="cuts"><button data-p="-.7,0">临界前</button><button data-p="0,0">临界点</button><button data-p=".75,0">三支</button><button data-p=".75,.25">两支合并</button></div>
+<div id="why"></div>
+</aside></div>
+<footer>这是局部三次近似，忽略了高阶项。X、A、Y 为重新缩放的振幅、共同电荷偏移和带符号的电荷差。滑块数值没有物理单位，不能据此读取实际电荷范围。图中计数只适用于该近似式，不表示动力学稳定性。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), X=x=>309.5+160*x,Y=y=>202-158*y;
+function roots(a,y){
+ if(a===0)return [Math.cbrt(y)];
+ const r=Math.sqrt(Math.max(0,a/3)),edges=a>0?[-2,-r,r,2]:[-2,2],ans=[],f=x=>x*x*x-a*x-y;
+ for(let i=1;i<edges.length;i++){
+  let l=edges[i-1],h=edges[i],x;
+  if(Math.abs(f(l))<1e-12)x=l;
+  else if(Math.abs(f(h))<1e-12)x=h;
+  else if(f(l)*f(h)>0)continue;
+  else{for(let k=0;k<60;k++){let mid=(l+h)/2;if(f(l)*f(mid)<=0)h=mid;else l=mid}x=(l+h)/2}
+  if(!ans.length||Math.abs(x-ans[ans.length-1])>1e-8)ans.push(x)
+ }
+ return ans
+}
+let bg='';
+for(let k=-2;k<=2;k++){
+ let v=k/2,c=k?'#e1e9e6':'#a2b3b2';
+ bg+='<path stroke="'+c+'" d="M42 '+Y(v)+' H577 M'+X(v)+' 28 V376"/><g fill="#607477"><text text-anchor="middle" x="'+X(v)+'" y="398">'+v+'</text><text text-anchor="end" x="35" y="'+(Y(v)+5)+'">'+v+'</text></g>'
+}
+el('grid').innerHTML=bg;
+function draw(){
+ const a=+el('a').value,y=+el('y').value,ans=roots(a,y),f=x=>x*x*x-a*x;
+ el('oa').textContent=a.toFixed(2);el('oy').textContent=y.toFixed(2);
+ let t=2,k=(3*t*t-a)*2*t/3;
+ el('line').setAttribute('d','M'+X(-t)+' '+Y(f(-t))+' C'+X(-t/3)+' '+Y(f(-t)+k)+' '+X(t/3)+' '+Y(f(t)-k)+' '+X(t)+' '+Y(f(t)));
+ el('level').setAttribute('d','M42 '+Y(y)+' H577');
+ el('dots').innerHTML=ans.map(x=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="6.5" fill="#102e3c" stroke="white" stroke-width="2"/>').join('');
+ el('count').textContent=ans.length+' 个解';el('xs').textContent='X ≈ '+ans.map(x=>(Math.abs(x)<.0005?0:x).toFixed(3)).join('，');
+ el('why').textContent=a<0?'曲线始终上升，每个电荷差只有一个对应的振幅。':a===0?'此时 X 是 Y 的实立方根。解在原点连续，但斜率没有有限极限。':ans.length===2?'水平线恰好与曲线相切，两个根合并。再向外调节，交点就只剩一个。':ans.length===3?'水平线在两个转折值之间。若从下往上扫过整个区间，单独跟随一支解会遇到转折，无法连续走完全程。':'水平线已越过转折值。把电荷差调回零，可以看到另外两支解。'
+}
+for(let id of ['a','y'])el(id).oninput=draw;
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{[el('a').value,el('y').value]=b.dataset.p.split(',');draw()});draw();
+</script></html>
