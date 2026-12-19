@@ -30,6 +30,8 @@ public import LeanSmallProblems.CHSHSpinTwoRows
 public import LeanSmallProblems.CHSHSpinModulus
 public import LeanSmallProblems.CHSHSpinCluster
 public import LeanSmallProblems.CHSHJointParity
+public import LeanSmallProblems.CHSHSharedFixed
+public import LeanSmallProblems.CHSHSharedGame
 public import LeanSmallProblems.ClassSizeProduct
 public import LeanSmallProblems.CusickBaseTwo
 public import LeanSmallProblems.CyclotomicGap

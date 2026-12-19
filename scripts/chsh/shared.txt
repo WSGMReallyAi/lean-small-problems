@@ -1,0 +1,506 @@
+structure CHSH.Quantum.Shared.Block.{u_6, u_7, u_8} (E : Type u_6) (Y : Type u_7) (B : Type u_8) :
+  Type (max (max u_6 u_7) u_8)
+number of parameters: 3
+fields:
+  CHSH.Quantum.Shared.Block.p.{u_6, u_7, u_8} : Y → B → ℝ
+  CHSH.Quantum.Shared.Block.v.{u_6, u_7, u_8} : Y → B → E
+constructor:
+  CHSH.Quantum.Shared.Block.mk.{u_6, u_7, u_8} {E : Type u_6} {Y : Type u_7} {B : Type u_8} (p : Y → B → ℝ)
+    (v : Y → B → E) : Shared.Block.{u_6, u_7, u_8} E Y B
+structure CHSH.Quantum.Shared.Readout.{u_6, u_7, u_8, u_9, u_10} (I : Type u_6) (E : Type u_7) (Y : Type u_8)
+  (B : Type u_9) (C : Type u_10) : Type (max (max (max (max u_10 u_6) u_7) u_8) u_9)
+number of parameters: 5
+fields:
+  CHSH.Quantum.Shared.Readout.gate.{u_6, u_7, u_8, u_9, u_10} : I → C → ℝ
+  CHSH.Quantum.Shared.Readout.axis.{u_6, u_7, u_8, u_9, u_10} : C → E
+  CHSH.Quantum.Shared.Readout.setting.{u_6, u_7, u_8, u_9, u_10} : I → C → Y
+  CHSH.Quantum.Shared.Readout.outcome.{u_6, u_7, u_8, u_9, u_10} : I → C → B
+constructor:
+  CHSH.Quantum.Shared.Readout.mk.{u_6, u_7, u_8, u_9, u_10} {I : Type u_6} {E : Type u_7} {Y : Type u_8} {B : Type u_9}
+    {C : Type u_10} (gate : I → C → ℝ) (axis : C → E) (setting : I → C → Y) (outcome : I → C → B) :
+    Shared.Readout.{u_6, u_7, u_8, u_9, u_10} I E Y B C
+def CHSH.Quantum.Shared.Good.{u_1, u_2, u_3} : {E : Type u_1} →
+  {Y : Type u_2} →
+    {B : Type u_3} → [NormedAddCommGroup.{u_1} E] → [Fintype.{u_3} B] → Shared.Block.{u_1, u_2, u_3} E Y B → ℝ → Prop :=
+fun {E} {Y} {B} [NormedAddCommGroup.{u_1} E] [Fintype.{u_3} B] b t =>
+  LE.le.{0} 0 t ∧
+    (∀ (y : Y) (a : B),
+        LE.le.{0} (norm.{u_1} (Shared.Block.v.{u_1, u_2, u_3} b y a)) (Shared.Block.p.{u_1, u_2, u_3} b y a)) ∧
+      (∀ (y : Y), Eq.{1} (∑ a, Shared.Block.p.{u_1, u_2, u_3} b y a) t) ∧
+        ∃ r, ∀ (y : Y), Eq.{u_1 + 1} (∑ a, Shared.Block.v.{u_1, u_2, u_3} b y a) r
+def CHSH.Quantum.Shared.entry.{u, u_1, u_2, u_3, u_4} : {I : Type u} →
+  {E : Type u_1} →
+    {Y : Type u_2} →
+      {B : Type u_3} →
+        {C : Type u_4} →
+          [inst : NormedAddCommGroup.{u_1} E] →
+            [InnerProductSpace.{0, u_1} ℝ E] →
+              Shared.Readout.{u, u_1, u_2, u_3, u_4} I E Y B C → I → Shared.Block.{u_1, u_2, u_3} E Y B → C → ℝ :=
+fun {I} {E} {Y} {B} {C} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] R i b c =>
+  HMul.hMul.{0, 0, 0} (Shared.Readout.gate.{u, u_1, u_2, u_3, u_4} R i c)
+    (HAdd.hAdd.{0, 0, 0}
+      (Shared.Block.p.{u_1, u_2, u_3} b (Shared.Readout.setting.{u, u_1, u_2, u_3, u_4} R i c)
+        (Shared.Readout.outcome.{u, u_1, u_2, u_3, u_4} R i c))
+      (inner.{0, u_1} ℝ (Shared.Readout.axis.{u, u_1, u_2, u_3, u_4} R c)
+        (Shared.Block.v.{u_1, u_2, u_3} b (Shared.Readout.setting.{u, u_1, u_2, u_3, u_4} R i c)
+          (Shared.Readout.outcome.{u, u_1, u_2, u_3, u_4} R i c))))
+def CHSH.Quantum.Shared.joint.{u_1, u_3, u_4, u_5, u_6} : {E : Type u_1} →
+  {Y : Type u_3} →
+    {B : Type u_4} →
+      {J : Type u_5} →
+        {I : Type u_6} →
+          (I → J) →
+            (I → J → Y → B) →
+              Shared.Readout.{u_6, u_1, u_3, u_4, max (max (max u_4 u_3) u_5) u_1} I E Y B
+                (Shared.Cell.{u_1, u_5, u_3, u_4} E J Y B) :=
+fun {E} {Y} {B} {J} {I} k d =>
+  Shared.Readout.mk.{u_6, u_1, u_3, u_4, max (max (max u_1 u_3) u_4) u_5}
+    (fun i c => ite.{1} (∀ (j : J), Ne.{u_5 + 1} j (k i) → Eq.{u_4 + 1} (d i j (c.2.1 j)) (c.2.2 j)) (1 / 2) 0)
+    Prod.fst.{u_1, max (max u_3 u_4) u_5} (fun i c => c.2.1 (k i)) fun i c => c.2.2 (k i)
+def CHSH.Quantum.Shared.Mixture.{u, u_1, u_2, u_3, u_4} : {I : Type u} →
+  {E : Type u_1} →
+    {Y : Type u_2} →
+      {B : Type u_3} →
+        {C : Type u_4} →
+          [inst : NormedAddCommGroup.{u_1} E] →
+            [InnerProductSpace.{0, u_1} ℝ E] →
+              [Fintype.{u_3} B] → Shared.Readout.{u, u_1, u_2, u_3, u_4} I E Y B C → (C → ℝ) → Prop :=
+fun {I} {E} {Y} {B} {C} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [Fintype.{u_3} B] R P =>
+  ∃ Ω x f w b,
+    (∀ (j : Ω), LE.le.{0} 0 (w j)) ∧
+      Eq.{1} (∑ j, w j) 1 ∧
+        (∀ (j : Ω), Shared.Good.{u_1, u_2, u_3} (b j) 1) ∧
+          ∀ (c : C),
+            Eq.{1} (P c) (∑ j, HMul.hMul.{0, 0, 0} (w j) (Shared.entry.{u, u_1, u_2, u_3, u_4} R (f j) (b j) c))
+def CHSH.Quantum.Shared.System.{u, u_1, u_2, u_3, u_4} : {I : Type u} →
+  {E : Type u_1} →
+    {Y : Type u_2} →
+      {B : Type u_3} →
+        {C : Type u_4} →
+          [inst : NormedAddCommGroup.{u_1} E] →
+            [InnerProductSpace.{0, u_1} ℝ E] →
+              [Fintype.{u_3} B] → [Fintype.{u} I] → Shared.Readout.{u, u_1, u_2, u_3, u_4} I E Y B C → (C → ℝ) → Prop :=
+fun {I} {E} {Y} {B} {C} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [Fintype.{u_3} B] [Fintype.{u} I]
+    R P =>
+  ∃ t a,
+    Eq.{1} (∑ i, t i) 1 ∧
+      (∀ (i : I), Shared.Good.{u_1, u_2, u_3} (a i) (t i)) ∧
+        ∀ (c : C), Eq.{1} (P c) (∑ i, Shared.entry.{u, u_1, u_2, u_3, u_4} R i (a i) c)
+def CHSH.Quantum.Shared.Realizes.{u_1, u_2, u_3, u_4} : {E : Type u_1} →
+  {H : Type u_2} →
+    {Y : Type u_3} →
+      {B : Type u_4} →
+        [inst : NormedAddCommGroup.{u_1} E] →
+          [inst_1 : InnerProductSpace.{0, u_1} ℝ E] →
+            [inst_2 : NormedAddCommGroup.{u_2} H] →
+              [inst_3 : InnerProductSpace.{0, u_2} ℝ H] →
+                [Fintype.{u_4} B] →
+                  LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) E (Op.{u_2} H) →
+                    Shared.Block.{u_1, u_3, u_4} E Y B → Prop :=
+fun {E} {H} {Y} {B} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] [Fintype.{u_4} B] A b =>
+  ∃ w M,
+    Eq.{1} (inner.{0, u_2} ℝ w w) 1 ∧
+      (∀ (y : Y) (j : B) (u z : H), Eq.{1} (inner.{0, u_2} ℝ u ((M y j) z)) (inner.{0, u_2} ℝ ((M y j) u) z)) ∧
+        (∀ (y : Y) (j : B) (z : H), LE.le.{0} 0 (inner.{0, u_2} ℝ z ((M y j) z))) ∧
+          (∀ (y : Y) (z : H), Eq.{u_2 + 1} (∑ j, (M y j) z) z) ∧
+            (∀ (y : Y) (j : B) (x : E), Function.Commute.{u_2} ⇑(A x) ⇑(M y j)) ∧
+              (∀ (y : Y) (j : B), Eq.{1} (inner.{0, u_2} ℝ w ((M y j) w)) (Shared.Block.p.{u_1, u_3, u_4} b y j)) ∧
+                ∀ (y : Y) (j : B) (x : E),
+                  Eq.{1} (inner.{0, u_2} ℝ ((A x) w) ((M y j) w))
+                    (inner.{0, u_1} ℝ x (Shared.Block.v.{u_1, u_3, u_4} b y j))
+def CHSH.Quantum.Shared.QuantumMix.{u, u_1, u_2, u_3, u_4, u_5} : {I : Type u} →
+  {E : Type u_1} →
+    {H : Type u_2} →
+      {Y : Type u_3} →
+        {B : Type u_4} →
+          {C : Type u_5} →
+            [inst : NormedAddCommGroup.{u_1} E] →
+              [inst_1 : InnerProductSpace.{0, u_1} ℝ E] →
+                [inst_2 : NormedAddCommGroup.{u_2} H] →
+                  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] →
+                    [Fintype.{u_4} B] →
+                      Spin.Bell.{u_1, u_2} E H → Shared.Readout.{u, u_1, u_3, u_4, u_5} I E Y B C → (C → ℝ) → Prop :=
+fun {I} {E} {H} {Y} {B} {C} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] [Fintype.{u_4} B] s R P =>
+  ∃ Ω x f w b,
+    (∀ (j : Ω), LE.le.{0} 0 (w j)) ∧
+      Eq.{1} (∑ j, w j) 1 ∧
+        (∀ (j : Ω), Shared.Realizes.{u_1, u_2, u_3, u_4} (Spin.Bell.A.{u_1, u_2} s) (b j)) ∧
+          ∀ (c : C),
+            Eq.{1} (P c) (∑ j, HMul.hMul.{0, 0, 0} (w j) (Shared.entry.{u, u_1, u_3, u_4, u_5} R (f j) (b j) c))
+def CHSH.Quantum.Shared.Plane.rows : ℝ → ℂ → ℂ → Shared.Plane.Table :=
+fun e u v i j =>
+  ite.{1} (Eq.{1} i true) (ite.{1} (Eq.{1} j true) u v) (HSMul.hSMul.{0, 0, 0} e (ite.{1} (Eq.{1} j true) u v))
+def CHSH.Quantum.Shared.Plane.Atoms : Set.{0} Shared.Plane.Table :=
+Set.ofPred.{0} fun T =>
+  ∃ e u v,
+    (Eq.{1} e 1 ∨ Eq.{1} e (-1)) ∧
+      LE.le.{0} (norm.{0} u) 1 ∧ LE.le.{0} (norm.{0} v) 1 ∧ Eq.{1} T (Shared.Plane.rows e u v)
+def CHSH.Quantum.Shared.Plane.Fixed : Set.{0} Shared.Plane.Table :=
+(convexHull.{0, 0} ℝ) Shared.Plane.Atoms
+def CHSH.Quantum.Shared.Plane.Switch : Set.{0} Shared.Plane.Table :=
+(convexHull.{0, 0} ℝ) (Shared.Plane.Atoms ∪ Set.image.{0, 0} Shared.Plane.flip Shared.Plane.Atoms)
+def CHSH.Quantum.Shared.Plane.shape : ℝ → ℝ → ℝ → Shared.Plane.Table :=
+fun x y z i j =>
+  ite.{1} (Eq.{1} i true) (ite.{1} (Eq.{1} j true) { re := x, im := y } { re := z, im := 0 })
+    (ite.{1} (Eq.{1} j true) { re := z, im := 0 } { re := x, im := Neg.neg.{0} y })
+def CHSH.Quantum.Shared.Plane.Near : Shared.Plane.Table → Shared.Plane.Table → ℝ → Prop :=
+fun T U d => ∀ (i j : Bool), LE.le.{0} (norm.{0} (HSub.hSub.{0, 0, 0} (T i j) (U i j))) d
+def CHSH.Quantum.Shared.Plane.cost : ℝ → ℝ → ℝ :=
+fun a b => HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) 1) √2
+def CHSH.Quantum.Shared.Plane.radius : ℝ → ℝ :=
+fun s =>
+  HDiv.hDiv.{0, 0, 0}
+    (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 s)
+      √(HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s)) (HPow.hPow.{0, 0, 0} s 2)))
+    2
+def CHSH.Quantum.Shared.Game.pay : List.{0} ℝ → (ℕ → ℝ) → ℝ :=
+fun x x_1 => List.brecOn.{1, 0} (motive := fun x => (ℕ → ℝ) → ℝ) x Shared.Game.pay._f x_1
+def CHSH.Quantum.Shared.Game.iid : ℝ → ℕ → (ℕ → ℝ) → ℝ :=
+fun p n g => Shared.Game.pay (List.replicate.{0} n p) g
+def CHSH.Quantum.Shared.Game.test : ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun p q n k =>
+  ite.{1}
+    (LE.le.{0}
+      (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} q k)
+        (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 q) (HSub.hSub.{0, 0, 0} n k)))
+      (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} p k)
+        (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p) (HSub.hSub.{0, 0, 0} n k))))
+    1 0
+@Shared.merge_good.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {Y : Type u_2} {B : Type u_3} {Ω : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : Fintype.{u_3} B] (s : Finset.{u_4} Ω) {w : Ω → ℝ}
+  {b : Ω → Shared.Block.{u_1, u_2, u_3} E Y B},
+  (∀ (j : Ω), LE.le.{0} 0 (w j)) →
+    (∀ (j : Ω), Shared.Good.{u_1, u_2, u_3} (b j) 1) →
+      Shared.Good.{u_1, u_2, u_3} (Shared.merge.{u_1, u_2, u_3, u_4} s w b) (∑ j ∈ s, w j)
+@Shared.merge_entry.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : ∀ {I : Type u_1} {E : Type u_2} {Y : Type u_3} {B : Type u_4} {C : Type u_5} {Ω : Type u_6}
+  [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E]
+  (R : Shared.Readout.{u_1, u_2, u_3, u_4, u_5} I E Y B C) (i : I) (s : Finset.{u_6} Ω) (w : Ω → ℝ)
+  (b : Ω → Shared.Block.{u_2, u_3, u_4} E Y B) (c : C),
+  Eq.{1} (Shared.entry.{u_1, u_2, u_3, u_4, u_5} R i (Shared.merge.{u_2, u_3, u_4, u_6} s w b) c)
+    (∑ j ∈ s, HMul.hMul.{0, 0, 0} (w j) (Shared.entry.{u_1, u_2, u_3, u_4, u_5} R i (b j) c))
+@Shared.normalize.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {I : Type u_1} {E : Type u_2} {Y : Type u_3} {B : Type u_4} {C : Type u_5}
+  [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E] [inst_2 : Fintype.{u_4} B]
+  [Nonempty.{u_4 + 1} B] (R : Shared.Readout.{u_1, u_2, u_3, u_4, u_5} I E Y B C) (i : I)
+  {b : Shared.Block.{u_2, u_3, u_4} E Y B} {t : ℝ},
+  Shared.Good.{u_2, u_3, u_4} b t →
+    ∃ a,
+      Shared.Good.{u_2, u_3, u_4} a 1 ∧
+        ∀ (c : C),
+          Eq.{1} (HMul.hMul.{0, 0, 0} t (Shared.entry.{u_1, u_2, u_3, u_4, u_5} R i a c))
+            (Shared.entry.{u_1, u_2, u_3, u_4, u_5} R i b c)
+@Shared.collect.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : ∀ {I : Type u_1} {E : Type u_2} {Y : Type u_3} {B : Type u_4} {C : Type u_5} {Ω : Type u_6}
+  [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E] [inst_2 : Fintype.{u_4} B]
+  [inst_3 : Fintype.{u_1} I] [inst_4 : Fintype.{u_6} Ω] (R : Shared.Readout.{u_1, u_2, u_3, u_4, u_5} I E Y B C)
+  (P : C → ℝ) (f : Ω → I) (w : Ω → ℝ) (b : Ω → Shared.Block.{u_2, u_3, u_4} E Y B),
+  (∀ (j : Ω), LE.le.{0} 0 (w j)) →
+    Eq.{1} (∑ j, w j) 1 →
+      (∀ (j : Ω), Shared.Good.{u_2, u_3, u_4} (b j) 1) →
+        (∀ (c : C),
+            Eq.{1} (P c) (∑ j, HMul.hMul.{0, 0, 0} (w j) (Shared.entry.{u_1, u_2, u_3, u_4, u_5} R (f j) (b j) c))) →
+          Shared.System.{u_1, u_2, u_3, u_4, u_5} R P
+@Shared.mixture_iff.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {I : Type u_1} {E : Type u_2} {Y : Type u_3} {B : Type u_4} {C : Type u_5}
+  [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E] [inst_2 : Fintype.{u_4} B]
+  [inst_3 : Fintype.{u_1} I] [Nonempty.{u_4 + 1} B] (R : Shared.Readout.{u_1, u_2, u_3, u_4, u_5} I E Y B C)
+  (P : C → ℝ), Shared.Mixture.{u_1, u_2, u_3, u_4, u_5} R P ↔ Shared.System.{u_1, u_2, u_3, u_4, u_5} R P
+@Shared.positive.{u_1,
+    u_2} : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H] (s : Spin.Bell.{u_1, u_2} E H) {p : ℝ}
+  {v : E}, LE.le.{0} (norm.{u_1} v) p → ∀ (z : H), LE.le.{0} 0 (inner.{0, u_2} ℝ z ((Shared.lin.{u_1, u_2} s p 1 v) z))
+@Shared.mass_value.{u_1,
+    u_2} : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H] (s : Spin.Bell.{u_1, u_2} E H) (p : ℝ)
+  (v : E),
+  Eq.{1} (inner.{0, u_2} ℝ (Spin.Bell.w.{u_1, u_2} s) ((Shared.lin.{u_1, u_2} s p 1 v) (Spin.Bell.w.{u_1, u_2} s))) p
+@Shared.spin_value.{u_1,
+    u_2} : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H] (s : Spin.Bell.{u_1, u_2} E H) (p : ℝ)
+  (v x : E),
+  Eq.{1}
+    (inner.{0, u_2} ℝ (((Spin.Bell.A.{u_1, u_2} s) x) (Spin.Bell.w.{u_1, u_2} s))
+      ((Shared.lin.{u_1, u_2} s p 1 v) (Spin.Bell.w.{u_1, u_2} s)))
+    (inner.{0, u_1} ℝ x v)
+@Shared.root.{u_1,
+    u_2} : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H] (s : Spin.Bell.{u_1, u_2} E H) {r : E}
+  {a b : ℝ},
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) b) 1 →
+    Eq.{1}
+        (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2)
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} b 2) (inner.{0, u_1} ℝ r r)))
+        1 →
+      ∀ (z : H),
+        Eq.{u_2 + 1} ((Shared.lin.{u_1, u_2} s a b r) ((Shared.lin.{u_1, u_2} s a b r) z))
+          ((Shared.lin.{u_1, u_2} s 1 1 r) z)
+@Shared.inverse.{u_1,
+    u_2} : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H] (s : Spin.Bell.{u_1, u_2} E H) {r : E}
+  {a b : ℝ},
+  Eq.{1} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) b) 1 →
+    Eq.{1}
+        (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2)
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} b 2) (inner.{0, u_1} ℝ r r)))
+        1 →
+      LT.lt.{0} (inner.{0, u_1} ℝ r r) 1 →
+        ∃ c d,
+          (∀ (z : H), Eq.{u_2 + 1} ((Shared.lin.{u_1, u_2} s c d r) ((Shared.lin.{u_1, u_2} s a b r) z)) z) ∧
+            ∀ (z : H), Eq.{u_2 + 1} ((Shared.lin.{u_1, u_2} s a b r) ((Shared.lin.{u_1, u_2} s c d r) z)) z
+@Shared.total.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {Y : Type u_3} {B : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] [inst_4 : Fintype.{u_4} B] (s : Spin.Bell.{u_1, u_2} E H)
+  {b : Shared.Block.{u_1, u_3, u_4} E Y B} {r : E},
+  (∀ (y : Y), Eq.{1} (∑ j, Shared.Block.p.{u_1, u_3, u_4} b y j) 1) →
+    (∀ (y : Y), Eq.{u_1 + 1} (∑ j, Shared.Block.v.{u_1, u_3, u_4} b y j) r) →
+      ∀ (y : Y) (z : H),
+        Eq.{u_2 + 1}
+          (∑ j,
+            (Shared.lin.{u_1, u_2} s (Shared.Block.p.{u_1, u_3, u_4} b y j) 1 (Shared.Block.v.{u_1, u_3, u_4} b y j)) z)
+          ((Shared.lin.{u_1, u_2} s 1 1 r) z)
+@Shared.interior.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {Y : Type u_3} {B : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] [inst_4 : Fintype.{u_4} B] (s : Spin.Bell.{u_1, u_2} E H)
+  {b : Shared.Block.{u_1, u_3, u_4} E Y B} {r : E},
+  (∀ (y : Y) (j : B),
+      LE.le.{0} (norm.{u_1} (Shared.Block.v.{u_1, u_3, u_4} b y j)) (Shared.Block.p.{u_1, u_3, u_4} b y j)) →
+    (∀ (y : Y), Eq.{1} (∑ j, Shared.Block.p.{u_1, u_3, u_4} b y j) 1) →
+      (∀ (y : Y), Eq.{u_1 + 1} (∑ j, Shared.Block.v.{u_1, u_3, u_4} b y j) r) →
+        LT.lt.{0} (inner.{0, u_1} ℝ r r) 1 → Shared.Realizes.{u_1, u_2, u_3, u_4} (Spin.Bell.A.{u_1, u_2} s) b
+@Shared.pure_column.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {Y : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : Fintype.{u_3} B] {b : Shared.Block.{u_1, u_2, u_3} E Y B} {r : E},
+  (∀ (y : Y) (j : B),
+      LE.le.{0} (norm.{u_1} (Shared.Block.v.{u_1, u_2, u_3} b y j)) (Shared.Block.p.{u_1, u_2, u_3} b y j)) →
+    (∀ (y : Y), Eq.{1} (∑ j, Shared.Block.p.{u_1, u_2, u_3} b y j) 1) →
+      (∀ (y : Y), Eq.{u_1 + 1} (∑ j, Shared.Block.v.{u_1, u_2, u_3} b y j) r) →
+        Eq.{1} (inner.{0, u_1} ℝ r r) 1 →
+          ∀ (y : Y) (j : B),
+            Eq.{u_1 + 1} (Shared.Block.v.{u_1, u_2, u_3} b y j)
+              (HSMul.hSMul.{0, u_1, u_1} (Shared.Block.p.{u_1, u_2, u_3} b y j) r)
+@Shared.boundary.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {Y : Type u_3} {B : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] [inst_4 : Fintype.{u_4} B] (s : Spin.Bell.{u_1, u_2} E H)
+  {b : Shared.Block.{u_1, u_3, u_4} E Y B} {r : E},
+  (∀ (y : Y) (j : B),
+      LE.le.{0} (norm.{u_1} (Shared.Block.v.{u_1, u_3, u_4} b y j)) (Shared.Block.p.{u_1, u_3, u_4} b y j)) →
+    (∀ (y : Y), Eq.{1} (∑ j, Shared.Block.p.{u_1, u_3, u_4} b y j) 1) →
+      (∀ (y : Y), Eq.{u_1 + 1} (∑ j, Shared.Block.v.{u_1, u_3, u_4} b y j) r) →
+        Eq.{1} (inner.{0, u_1} ℝ r r) 1 → Shared.Realizes.{u_1, u_2, u_3, u_4} (Spin.Bell.A.{u_1, u_2} s) b
+@Shared.realize.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {Y : Type u_3} {B : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] [inst_4 : Fintype.{u_4} B] (s : Spin.Bell.{u_1, u_2} E H)
+  {b : Shared.Block.{u_1, u_3, u_4} E Y B} [Nonempty.{u_3 + 1} Y],
+  Shared.Good.{u_1, u_3, u_4} b 1 → Shared.Realizes.{u_1, u_2, u_3, u_4} (Spin.Bell.A.{u_1, u_2} s) b
+@Shared.effect_bound.{u_1,
+    u_2} : ∀ {E : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} ℝ H]
+  {A : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) E (Op.{u_2} H)},
+  Rank.Clifford.{u_1, u_2} A →
+    ∀ {w : H} {M : Op.{u_2} H},
+      (∀ (z : H), LE.le.{0} 0 (inner.{0, u_2} ℝ z (M z))) →
+        (∀ (x : E), Function.Commute.{u_2} ⇑(A x) ⇑M) →
+          ∀ {v : E},
+            (∀ (x : E), Eq.{1} (inner.{0, u_2} ℝ ((A x) w) (M w)) (inner.{0, u_1} ℝ x v)) →
+              LE.le.{0} (norm.{u_1} v) (inner.{0, u_2} ℝ w (M w))
+@Shared.necessary.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {Y : Type u_3} {B : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] [inst_4 : Fintype.{u_4} B] [Nonempty.{u_3 + 1} Y]
+  {A : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) E (Op.{u_2} H)},
+  Rank.Clifford.{u_1, u_2} A →
+    ∀ {b : Shared.Block.{u_1, u_3, u_4} E Y B},
+      Shared.Realizes.{u_1, u_2, u_3, u_4} A b → Shared.Good.{u_1, u_3, u_4} b 1
+@Shared.block_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {Y : Type u_3} {B : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] [inst_4 : Fintype.{u_4} B] [Nonempty.{u_3 + 1} Y]
+  (s : Spin.Bell.{u_1, u_2} E H) (b : Shared.Block.{u_1, u_3, u_4} E Y B),
+  Shared.Realizes.{u_1, u_2, u_3, u_4} (Spin.Bell.A.{u_1, u_2} s) b ↔ Shared.Good.{u_1, u_3, u_4} b 1
+@Shared.quantum_iff.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : ∀ {I : Type u_1} {E : Type u_2} {H : Type u_3} {Y : Type u_4} {B : Type u_5} {C : Type u_6}
+  [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E] [inst_2 : NormedAddCommGroup.{u_3} H]
+  [inst_3 : InnerProductSpace.{0, u_3} ℝ H] [inst_4 : Fintype.{u_5} B] [Nonempty.{u_4 + 1} Y] [inst_6 : Fintype.{u_1} I]
+  [Nonempty.{u_5 + 1} B] (s : Spin.Bell.{u_2, u_3} E H) (R : Shared.Readout.{u_1, u_2, u_4, u_5, u_6} I E Y B C)
+  (P : C → ℝ), Shared.QuantumMix.{u_1, u_2, u_3, u_4, u_5, u_6} s R P ↔ Shared.System.{u_1, u_2, u_4, u_5, u_6} R P
+@Shared.extract.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} {H : Type u_2} {Y : Type u_3} {B : Type u_4} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} H]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ H] [inst_4 : Fintype.{u_4} B] [Nonempty.{u_3 + 1} Y]
+  [FiniteDimensional.{0, u_1} ℝ E] {A : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) E (Op.{u_2} H)},
+  Rank.Clifford.{u_1, u_2} A →
+    ∀ {w : H} {M : Y → B → Op.{u_2} H},
+      Eq.{1} (inner.{0, u_2} ℝ w w) 1 →
+        (∀ (y : Y) (j : B) (u z : H), Eq.{1} (inner.{0, u_2} ℝ u ((M y j) z)) (inner.{0, u_2} ℝ ((M y j) u) z)) →
+          (∀ (y : Y) (j : B) (z : H), LE.le.{0} 0 (inner.{0, u_2} ℝ z ((M y j) z))) →
+            (∀ (y : Y) (z : H), Eq.{u_2 + 1} (∑ j, (M y j) z) z) →
+              (∀ (y : Y) (j : B) (x : E), Function.Commute.{u_2} ⇑(A x) ⇑(M y j)) →
+                ∃ b,
+                  Shared.Good.{u_1, u_3, u_4} b 1 ∧
+                    (∀ (y : Y) (j : B),
+                        Eq.{1} (Shared.Block.p.{u_1, u_3, u_4} b y j) (inner.{0, u_2} ℝ w ((M y j) w))) ∧
+                      ∀ (y : Y) (j : B) (x : E),
+                        Eq.{1} (inner.{0, u_1} ℝ x (Shared.Block.v.{u_1, u_3, u_4} b y j))
+                          (inner.{0, u_2} ℝ ((A x) w) ((M y j) w))
+@Shared.price.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {Y : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : Fintype.{u_3} B] [Nonempty.{u_2 + 1} Y] [inst_4 : Fintype.{u_2} Y]
+  {b : Shared.Block.{u_1, u_2, u_3} E Y B} {t : ℝ},
+  Shared.Good.{u_1, u_2, u_3} b t →
+    ∀ {a : Y → B → ℝ} {g : Y → B → E} {u : Y → ℝ} {z : Y → E},
+      (∀ (y : Y) (j : B),
+          LE.le.{0} (HAdd.hAdd.{0, 0, 0} (a y j) (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (g y j) (z y)))) (u y)) →
+        LE.le.{0}
+          (∑ y,
+            ∑ j,
+              HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (a y j) (Shared.Block.p.{u_1, u_2, u_3} b y j))
+                (inner.{0, u_1} ℝ (g y j) (Shared.Block.v.{u_1, u_2, u_3} b y j)))
+          (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (∑ y, u y) (norm.{u_1} (∑ y, z y))) t)
+@Shared.Plane.probe_bound : ∀ {T : Shared.Plane.Table},
+  Membership.mem.{0, 0} Shared.Plane.Switch T → LE.le.{0} (norm.{0} (Shared.Plane.probe T)) 1
+@Shared.Plane.endpoint : ∀ {e y z : ℝ},
+  Eq.{1} e 1 ∨ Eq.{1} e (-1) →
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} z 2) (HPow.hPow.{0, 0, 0} y 2)) 1 →
+      Membership.mem.{0, 0} Shared.Plane.Switch (Shared.Plane.shape (HMul.hMul.{0, 0, 0} e z) y z)
+@Shared.Plane.shape_iff : ∀ {x y z : ℝ},
+  LE.le.{0} (abs.{0} x) z →
+    (Membership.mem.{0, 0} Shared.Plane.Switch (Shared.Plane.shape x y z) ↔
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} z 2) (HPow.hPow.{0, 0, 0} y 2)) 1)
+@Shared.Plane.radius_spec : ∀ {s : ℝ},
+  LE.le.{0} 0 s →
+    LE.le.{0} s 1 →
+      LE.le.{0} 0 (Shared.Plane.radius s) ∧
+        LE.le.{0} (Shared.Plane.radius s) s ∧
+          Eq.{1}
+            (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (Shared.Plane.radius s)) 2)
+              (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} s (Shared.Plane.radius s)) 2))
+            1
+@Shared.Plane.probe_close : ∀ {c s d : ℝ} {Q : Shared.Plane.Table},
+  Shared.Plane.Near (Shared.Plane.shape c s 1) Q d →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} 1 d) (Shared.Plane.probe Q).re ∧
+      LE.le.{0} (HSub.hSub.{0, 0, 0} s d) (Shared.Plane.probe Q).im
+@Shared.Plane.switch_distance : ∀ {c s : ℝ},
+  LE.le.{0} 0 s →
+    Eq.{1} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 2) (HPow.hPow.{0, 0, 0} s 2)) 1 →
+      IsLeast.{0}
+        (Set.ofPred.{0} fun d =>
+          ∃ Q, Membership.mem.{0, 0} Shared.Plane.Switch Q ∧ Shared.Plane.Near (Shared.Plane.shape c s 1) Q d)
+        (Shared.Plane.radius s)
+@Shared.Plane.switch_visibility : ∀ {c s t : ℝ},
+  LE.le.{0} (abs.{0} c) 1 →
+    LE.le.{0} 0 t →
+      (Membership.mem.{0, 0} Shared.Plane.Switch
+          (Shared.Plane.shape (HMul.hMul.{0, 0, 0} t c) (HMul.hMul.{0, 0, 0} t s) t) ↔
+        LE.le.{0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} s 2))) 1)
+@Shared.Plane.fixed_bound : ∀ {T : Shared.Plane.Table},
+  Membership.mem.{0, 0} Shared.Plane.Fixed T → LE.le.{0} (Shared.Plane.score T) 1
+@Shared.Plane.score_le : ∀ {T : Shared.Plane.Table} {d : ℝ},
+  (∀ (i j : Bool), LE.le.{0} (norm.{0} (T i j)) d) → LE.le.{0} (Shared.Plane.score T) (HMul.hMul.{0, 0, 0} (√2) d)
+@Shared.Plane.target_score : ∀ {a b : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      Eq.{1} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) (HPow.hPow.{0, 0, 0} b 2)) 1 →
+        Eq.{1}
+          (Shared.Plane.score
+            (Shared.Plane.shape (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) (HPow.hPow.{0, 0, 0} b 2))
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) b) 1))
+          (HAdd.hAdd.{0, 0, 0} a b)
+@Shared.Plane.construction : ∀ {a b : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      Eq.{1} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) (HPow.hPow.{0, 0, 0} b 2)) 1 →
+        ∃ T,
+          Membership.mem.{0, 0} Shared.Plane.Fixed T ∧
+            Shared.Plane.Near
+              (Shared.Plane.shape (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) (HPow.hPow.{0, 0, 0} b 2))
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) b) 1)
+              T (Shared.Plane.cost a b)
+@Shared.Plane.fixed_distance : ∀ {a b : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      Eq.{1} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) (HPow.hPow.{0, 0, 0} b 2)) 1 →
+        IsLeast.{0}
+          (Set.ofPred.{0} fun d =>
+            ∃ Q,
+              Membership.mem.{0, 0} Shared.Plane.Fixed Q ∧
+                Shared.Plane.Near
+                  (Shared.Plane.shape (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) (HPow.hPow.{0, 0, 0} b 2))
+                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) b) 1)
+                  Q d)
+          (Shared.Plane.cost a b)
+@Shared.Game.ordered : ∀ {xs : List.{0} ℝ},
+  (∀ (x : ℝ), Membership.mem.{0, 0} xs x → Membership.mem.{0, 0} (Set.Icc.{0} 0 1) x) →
+    ∀ {f g : ℕ → ℝ}, (∀ (k : ℕ), LE.le.{0} (f k) (g k)) → LE.le.{0} (Shared.Game.pay xs f) (Shared.Game.pay xs g)
+@Shared.Game.domination : ∀ {q : ℝ},
+  Membership.mem.{0, 0} (Set.Icc.{0} 0 1) q →
+    ∀ {xs : List.{0} ℝ},
+      (∀ (x : ℝ), Membership.mem.{0, 0} xs x → Membership.mem.{0, 0} (Set.Icc.{0} 0 q) x) →
+        ∀ {g : ℕ → ℝ}, Monotone.{0, 0} g → LE.le.{0} (Shared.Game.pay xs g) (Shared.Game.iid q (List.length.{0} xs) g)
+@Shared.Game.test_mono : ∀ {p q : ℝ},
+  LT.lt.{0} 0 q → LE.le.{0} q p → LT.lt.{0} p 1 → ∀ (n : ℕ), Monotone.{0, 0} (Shared.Game.test p q n)
+Shared.Game.best : ∀ (p q : ℝ) (n : ℕ) (f : ℕ → ℝ),
+  (∀ (k : ℕ), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (f k)) →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} (Shared.Game.iid p n f) (Shared.Game.iid q n f))
+      (HSub.hSub.{0, 0, 0} (Shared.Game.iid p n (Shared.Game.test p q n))
+        (Shared.Game.iid q n (Shared.Game.test p q n)))
+@Shared.Game.seed_bound.{u_1} : ∀ {Ω : Type u_1} [inst : Fintype.{u_1} Ω] {p q : ℝ},
+  LT.lt.{0} 0 q →
+    LE.le.{0} q p →
+      LT.lt.{0} p 1 →
+        ∀ (n : ℕ) (w : Ω → ℝ),
+          (∀ (j : Ω), LE.le.{0} 0 (w j)) →
+            Eq.{1} (∑ j, w j) 1 →
+              ∀ (games : Ω → List.{0} ℝ),
+                (∀ (j : Ω), Eq.{1} (List.length.{0} (games j)) n) →
+                  (∀ (j : Ω) (x : ℝ), Membership.mem.{0, 0} (games j) x → Membership.mem.{0, 0} (Set.Icc.{0} 0 q) x) →
+                    ∀ (f : ℕ → ℝ),
+                      (∀ (k : ℕ), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (f k)) →
+                        LE.le.{0} (HSub.hSub.{0, 0, 0} (Shared.Game.iid p n f) (Shared.Game.iid q n f))
+                          (HSub.hSub.{0, 0, 0} (Shared.Game.iid p n (Shared.Game.test p q n))
+                            (∑ j, HMul.hMul.{0, 0, 0} (w j) (Shared.Game.pay (games j) (Shared.Game.test p q n))))
+'CHSH.Quantum.Shared.merge_good' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.merge_entry' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.normalize' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.collect' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.mixture_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.positive' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.mass_value' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.spin_value' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.root' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.inverse' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.total' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.interior' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.pure_column' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.boundary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.realize' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.effect_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.necessary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.block_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.quantum_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.extract' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.price' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.probe_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.endpoint' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.shape_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.radius_spec' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.probe_close' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.switch_distance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.switch_visibility' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.fixed_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.score_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.target_score' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.construction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Plane.fixed_distance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Game.ordered' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Game.domination' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Game.test_mono' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Game.best' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Game.seed_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
