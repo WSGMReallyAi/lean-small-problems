@@ -110,6 +110,9 @@ public import LeanSmallProblems.RotationSplit
 public import LeanSmallProblems.RotationBridge
 public import LeanSmallProblems.RotationExceptions
 public import LeanSmallProblems.RotationParameters
+public import LeanSmallProblems.RotationRadius
+public import LeanSmallProblems.RotationCertificate
+public import LeanSmallProblems.RotationResponse
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
