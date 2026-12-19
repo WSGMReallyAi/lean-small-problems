@@ -219,6 +219,9 @@ public import LeanSmallProblems.RotationPenta
 public import LeanSmallProblems.RotationBlowup
 public import LeanSmallProblems.RotationFibers
 public import LeanSmallProblems.RotationHinge
+public import LeanSmallProblems.RotationMixedJet
+public import LeanSmallProblems.RotationChargeWall
+public import LeanSmallProblems.RotationWallBounds
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear

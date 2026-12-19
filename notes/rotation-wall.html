@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相距十五个百万分之一的两个临界值</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:#153849;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:930px;margin:auto;padding:36px 20px}p,h1,h2{margin:5px 0 12px}h1{font-size:clamp(23px,4vw,34px)}h2{font-size:18px}small,footer{color:#49616c;font-size:14px}
+article{background:white;padding:24px;border:1px solid #dce6e8;border-radius:16px;margin:20px 0}section{display:grid;grid-template-columns:1fr 1fr;gap:26px}section>div{min-width:0}
+output{float:right;font-weight:bold}input[type=range]{width:100%;accent-color:#03695f;margin:15px 0 8px}input[type=number]{border:1px solid #91a7aa;padding:5px 6px;border-radius:5px;width:158px;font-size:16px;color:inherit;float:right;background:#f9fbfb}
+button{padding:6px 11px;font-size:14px;border:1px solid #c6d5d8;background:white;color:#184353;border-radius:7px;margin:3px 3px 3px 0;cursor:pointer}button:hover{background:#ecf5f3}label{display:block}
+.axis{position:relative;margin:65px 0 42px;height:42px;border-radius:7px;background:linear-gradient(to right,#a5dace 33.3333%,#319384 33.3333% 66.6667%,#f6cabe 66.6667%);display:flex;align-items:center;text-align:center;font-weight:600}
+.axis span{flex:1}.axis span:nth-child(2){color:white}.mark{position:absolute;bottom:100%;line-height:1.45;font-size:14px;font-weight:500;width:33%;transform:translateX(-50%);padding-bottom:6px}.lo{left:33.3333%}.hi{left:66.6667%}
+#pos{position:absolute;transform:translateX(-50%);top:calc(100% - 6px);height:10px;width:3px;background:#183348;box-shadow:0 0 0 1px white}#pos:after{position:absolute;content:'λ';top:100%;left:50%;transform:translate(-50%,2px);background:#183348;color:white;border-radius:6px;padding:0 6px;font-size:13px}
+#card{border-left:4px solid #047369;background:#eef7f6;padding:14px 17px;margin:16px 0 0}#outcome{font-size:20px}a{color:#026661}
+@media(max-width:650px){main{padding:20px 12px}article{padding:16px}section{grid-template-columns:1fr;gap:15px}.axis{font-size:14px}.mark{font-size:12px;width:48%}.lo{left:23%}.hi{left:77%}.mark:after{content:'';position:absolute;height:8px;border-left:1px solid #163849;bottom:0}.lo:after{left:71.5%}.hi:after{left:28.5%}}
+</style>
+<main><small>四维旋转黑洞　/　七个电荷　/　五个首临界标量</small>
+<h1>两个临界值，哪一个决定覆盖？</h1>
+<p>固定混合方向，改变权重参数 λ。经过第一个临界值后，仍能实现所有足够小的电荷变化。超过第二个临界值后，就有电荷方向无法实现。</p>
+<article>
+<section><div><label for="delta">混合幅度 δ <output id="d"></output></label>
+<input id="delta" type="range" min="1" max="400" value="400"><small>改变 δ 时，自动保持在放大图中的相对位置。</small></div>
+<div><label for="lam">权重参数 λ <input id="lam" type="number" step="any" min="0" max="1" value="0.501600"></label>
+<input id="track" type="range" min="-1500" max="1500" value="0" aria-label="局部移动权重参数">
+<small>可输入 0 到 1 之间的数，也可在局部拖动。</small></div></section>
+<div class="axis"><span>覆盖</span><span>仍覆盖</span><span>不覆盖</span>
+<div class="mark lo">第一临界值<br><b id="low"></b></div>
+<div class="mark hi">第二临界值<br><b id="high"></b></div><div id="pos"></div></div>
+<small id="gap"></small><div>
+<button id="atLo">第一临界点</button><button id="middle">两点之间</button><button id="atHi">第二临界点</button><button id="after">越过分界</button><button id="reset">重置</button>
+</div>
+<div id="card" aria-live="polite"><strong id="outcome"></strong><div id="detail"></div></div>
+</article><h2>图中固定了哪些条件？</h2>
+<p>七项权重为 (1, 1, 1, 4+λ, 2, 2−λ, 1)，除以 12 即电荷平方占比。第二条关系取 (0, 0, 0, 1, 1, 1, 1) 加上 δ 倍的 (−1, 0, 1, −1, −⅓, ⅓, 1)。每个点按这两条关系重新构造相应的耦合矩阵。</p>
+<footer>图示无额外标量，采用前稿的解析、谱与四次正性条件。临界值按单调方程以双精度近似计算，精确等号以方程为准。放大图的范围随两点间距调整。<br><a href="https://github.com/WSGMReallyAi/lean-small-problems/blob/main/notes/rotation-wall.md">查看推导与区间复算方法</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+function wall(t,sign){
+ const g=[-1,-1/3,1/3,1], h=g.map(v=>1+t*v)
+ function at(x){
+  const q=Math.sqrt(x*x+1),r=Math.sqrt(x*x+2),s=h.map(v=>Math.sqrt(v+t*(x*x+1)))
+  const b=h.map((v,i)=>v*s[i]/s[0])
+  const u=(2*b[1]+1.5*b[2]+b[3]-4.5*h[0]+sign*t*Math.sqrt(t)*(x+r)/s[0])/(b[0]+b[2])
+  const D=Math.sqrt(t)*(2*(2/3)*s[1]+(1.5-u)*(4/3)*s[2]+2*s[3])
+  return [x+(1-t)*q-(1-2*t)*r+sign*D,0.5+u]
+ }
+ let a=0,b=1
+ for(let j=0;j<55;j++){const m=(a+b)/2;if(at(m)[0]<0)a=m;else b=m}
+ return at((a+b)/2)[1]
+}
+let low,high,mid,gap
+function compute(){
+ const t=+el('delta').value/1e6
+ low=wall(t,-1);high=wall(t,1);gap=high-low;mid=(low+high)/2
+ el('low').textContent=low.toFixed(11);el('high').textContent=high.toFixed(11)
+ el('d').textContent=t.toFixed(6)
+}
+function show(v,endpoint=0){
+ let good=v>=0&&v<=1,rel=(v-mid)/gap
+ let off=Math.abs(rel)>1.5
+ el('pos').hidden=!good||off
+ el('pos').style.left=(50+rel*100/3)+'%'
+ el('track').value=good?Math.round(rel*1000):0
+ el('gap').textContent='局部放大　两点相距约 '+gap.toPrecision(6)+(good&&off?'　当前 λ 位于图外'+(rel<0?'左侧':'右侧'):'')
+ let title='保证覆盖',note='球面负集保留了非零同调，足以保证存在局部解。',color='#047369'
+ if(!good){title='请输入有效的 λ';note='允许范围为 0 至 1。'}
+ else if(endpoint){title='临界点仍覆盖';note='这里取方程定义的精确临界值。临界方向的四次项为正，保证局部解存在。'}
+ else if(Math.min(Math.abs(v-low),Math.abs(v-high))<2e-14){title='接近临界点';note='浮点精度不足以判定。可用区间程序复核或点击临界点按钮。'}
+ else if(v>high){title='不覆盖';note='存在一个指定方向，沿它改变电荷时，任意靠近背景仍有无法实现的电荷组合。';color='#a44234'}
+ else if(v>low){title='两点之间仍覆盖';note='球面负集出现不可收缩的环，因而所有足够小的独立电荷变化仍有解。'}
+ el('outcome').textContent=title;el('detail').textContent=note;el('card').style.borderColor=color
+}
+function move(r){let v=mid+gap*r;el('lam').value=v.toFixed(14);show(v,Math.abs(r)===0.5)}
+el('delta').oninput=()=>{let r=+el('track').value/1000;compute();move(r)}
+el('track').oninput=()=>move(+el('track').value/1000)
+el('lam').oninput=()=>show(el('lam').valueAsNumber)
+el('atLo').onclick=()=>move(-.5);el('atHi').onclick=()=>move(.5)
+el('middle').onclick=()=>move(0);el('after').onclick=()=>move(1)
+function reset(){el('delta').value=400;compute();el('lam').value='0.501600';show(.5016)}
+el('reset').onclick=reset;reset()
+</script></html>
