@@ -1,0 +1,120 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Clifford correlations: quantifiers and scalar error},pdfauthor={WSGMReallyAi | Author supplement}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{f2d363b9cf63a2574686425345e1a6ab79b7909e}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\footnotesize\sffamily\color{muted}LEAN 4\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}SUPPLEMENT TO DRAFT 02}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Author verification}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\begin{document}
+\page{Checking the quantifiers of Theorem 1}
+\textit{Supplement to Universal single-receiver compression of Clifford correlations.}
+This is an author check of Review Draft 02. We restate the model in Lean, prove equivalences with the earlier definitions and reuse the classification proof. The argument on page two also sharpens Proposition 7.
+
+\step{A second formulation.}
+Let $n:J\to E$ be a unit family in a real inner product space. For arbitrary labels $L$, owners $I$, $f:L\to J$ and $o:L\to I$, put $u_j=n_{f(j)}$. On a real inner product space $H$, impose the Clifford and commutation equations of the paper pointwise on every vector. Use symmetric linear maps, a unit vector $w$ and $\|B_jv\|\le\|v\|$. The table is signed throughout,
+\[
+ t_j=\ip{w}{\G(u_j)B_jw}=\ip{\G(u_j)w}{B_jw}.
+\]
+The second expression follows by symmetry. Squaring the norm constraints gives exactly the inner-product constraints in the original code. Neither space requires completeness.
+
+Write $S_j$ if $B_j=b_j I_H$ for some $|b_j|\le1$. Our new compression requirement is
+\[
+ \forall j,k,\qquad o(j)\ne o(k)\ \Longrightarrow\ S_j\lor S_k.
+\]
+If $S_j$ fails, all nonscalar labels belong to $o(j)$. If none fails, choose the extra point in the old definition, including when $I$ is empty. Conversely one exceptional receiver implies this pairwise condition. Both formulations choose one strategy for the entire table.
+
+\barbox{\textbf{Machine-checked equivalence.} Universal compression, the doubled test, its restrictions to at most four axes, and the following condition are equivalent.
+\[
+ \dim\operatorname{span}n(J)\le3,\qquad
+ \exists z\in E,\quad\|z\|\le1,\quad
+ \forall j,\ |\ip{n_j}z|\ge1/\sqrt2 .
+\]
+Lean uses cardinal rank of the actual span, including when it is infinite.}
+
+\step{Size of the types.}
+For $E$ in universe $u$, the label and owner levels are independent of each other and of $J$. Input and output state levels are $\max(u,v)$ and $\max(u,w')$ with arbitrary $v,w'$. Sufficiency separately accepts inputs of any level and produces an output at $u$. A failing test excludes outputs at any chosen level. Renumbering its finite axes by $\mathrm{Fin}(|F|)$ lets the test fit even a smaller label universe. Lifting the state space preserves the operators by conjugation. These levels must allow the ambient Clifford action. For example, on any unit state $w$, the map $x\mapsto\G(x)w$ embeds $E$ isometrically into $H$. An artificially small input level could make every test vacuous.
+\entry{\src{SpinAudit}{Paper.classification}, \texttt{Paper.sufficient}, \texttt{Paper.obstruction}. Full definitions, types and axiom reports are in \href{\base/scripts/chsh/audit.txt}{\texttt{scripts/chsh/audit.txt}}.}
+
+\page{The sharp all-scalar error}
+Assume $J\ne\varnothing$ and $V=\operatorname{span}n(J)$ is finite-dimensional. Neither $J$ nor the ambient space $E$ needs to be finite. Define
+\[
+ p_* = \max_{z\in V,\ \|z\|=1}\ \inf_{j\in J}|\ip z{n_j}|.
+\]
+The infimum is upper semicontinuous on the compact sphere. Projecting a centre onto $V$ and normalizing cannot decrease its floor. For a zero projection use any unit vector of $V$.
+
+\barbox{\textbf{Scalar threshold.} Over all owner assignments and feasible tables on this family, the smallest uniform entrywise error guaranteed using only scalar replies is $1-p_*$. The upper bound keeps the input space and Alice operators. The lower bound holds even if both may change.}
+
+\step{Upper bound.}
+Take a maximizing centre and apply Proposition 7 to reproduce $p_*t$ on the original representation. Each error is at most $1-p_*$.
+
+\step{Lower bound.}
+Assign every label to one owner. The constant table $t_j=1$ is feasible by Lemma 2 with $r=0$ and this owner active. If an all-scalar table $s$ approximates it within $\delta$, then
+\[
+ 1-\delta\le |s_j|\le |\ip{n_j}r|\qquad (j\in J)
+\]
+for a single $r\in V$ of norm at most one. Indeed, duplicate all the scalar replies for two receivers. They commute, and at least one copy is passive in Lemma 2. This gives $1-\delta\le p_*$. The example itself is already compressed when one active receiver is allowed.
+
+\step{A better centre for the example on page 11.}
+Let $x=\varepsilon^2\in(0,1)$, $u_1=e_1$ and $u_j=(e_1+\varepsilon e_j)/\sqrt{1+x}$ for $j=2,3,4$. For any unit $z$ choose signs aligning the last three projections. Their mutual inner products are positive, so
+\[
+ \min_{j\ge2}|\ip z{u_j}|\le
+ \tfrac13\sum_{j=2}^4 |\ip z{u_j}|
+ \le \tfrac13\|u_2+u_3+u_4\|=\sqrt{\frac{1+x/3}{1+x}} .
+\]
+The normalized sum attains equality on the three axes. Its first projection is $1/\sqrt{1+x/3}$, at least the displayed value since $(1+x/3)^2\le1+x$. Hence the bound equals $p_*$. The sharp scalar error is $\varepsilon^2/3+O(\varepsilon^4)$. This still gives only an upper bound for one active receiver.
+\entry{\src{SpinSharp}{Spin.scalar\_threshold}, \texttt{Spin.perfect\_table} and \texttt{Spin.scalar\_lower} prove the threshold criterion. Optimization over the sphere and the example are paper deductions.}
+
+\page{What follows from earlier results}
+\step{The scalar part has a direct antecedent.}
+For a finite family of unit directions let $T_{jk}=\ip{u_j}{u_k}$ and $g_j=\ip{w}{\G(u_j)w}$. Kaniewski, Tomamichel and Wehner, \href{https://arxiv.org/pdf/1402.5722v1}{\textit{Entropic uncertainty from effective anticommutators}}, Appendix B, Lemmas B.1 and B.2, prove the ellipsoid condition $gg^\top\preceq T$ and give a realization using anticommuting generators. In our case the effective anticommutator is the given Gram matrix for every state. For all real $c_j$ the condition says
+\[
+ \Big|\sum_j c_jg_j\Big|\le\Big\|\sum_j c_ju_j\Big\|.
+\]
+The assignment $\sum_j c_ju_j\mapsto\sum_j c_jg_j$ thus defines a linear functional of norm at most one on the span. Equivalently $g_j=\ip{u_j}r$ with $\|r\|\le1$. Multiplying independently by scalar replies gives exactly $|t_j|\le|\ip{u_j}r|$. For qubits compare also \href{https://arxiv.org/pdf/1512.02383v2}{Abbott et al.}, Lemmas 1--3. We make no priority claim for this geometry or for optimizing its uniform floor.
+
+\step{An extra step for an active receiver.}
+Here is a finite-dimensional derivation from the state construction in Lemma B.2. Use traceless symmetric Clifford generators (double the representation with its negative if needed). In dimension $D$ take $\rho=(I+\G(r))/D$ and purify it by vectorizing $\sqrt\rho$. Set $s=\sqrt{1-\|r\|^2}$, $a=\sqrt{(1+s)/2}$, $b=1/(2a)$. Then $\sqrt{D\rho}=aI+b\G(r)$. For $U=\G(u)$, $\|u\|=1$, direct multiplication gives
+\[
+ D\sqrt\rho\, U\sqrt\rho=\ip u r I+\G(q),\qquad
+ q=su+\frac{\ip u r}{1+s}r,\qquad \|q\|^2=s^2+\ip u r^2.
+\]
+The eigenvalues of $\G(q)$ are $\pm\|q\|$ with equal multiplicity for $q\ne0$. Thus $\|\sqrt\rho\, U\sqrt\rho\|_1=\|q\|$, also at zero. Indeed a reply $B$ on the purifying factor gives $\tr(\sqrt\rho\, U\sqrt\rho\, B^\top)$. The transposed matrix sign attains the trace norm. Scaling the reply realizes each allowed signed entry independently for the active receiver. The scalar replies use $\tr(\rho U)=\ip u r$. The same argument with Hermitian Pauli matrices and a complex purification realizes the benchmark on page 12 of the draft with the referee's three Pauli operators fixed.
+
+\step{Why a linear score alone can miss failure.}
+In Lemma 5 the failing table is the midpoint of two compressed tables. It therefore passes every linear inequality valid for compressed tables. This rules out inferring the classification solely from linear support values without a reconstruction or convexity argument.
+\entry{These literature comparisons and the purification argument are mathematical checks. We did not formalize them or establish priority for the full classification.}
+\label{last}
+\end{document}
