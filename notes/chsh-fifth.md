@@ -1,6 +1,6 @@
 # 单活动接收者压缩的五次方界
 
-[稳定性第二版](chsh-stability.pdf) · [Lean 主定理](../LeanSmallProblems/CHSHSpinFifth.lean) · [退化四轴族](../LeanSmallProblems/CHSHSpinCluster.lean) · [类型和公理输出](../scripts/chsh/fifth.txt)
+[六页补充稿](chsh-fifth.pdf) · [LaTeX](chsh-fifth.tex) · [Lean 源码版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/97eb47751897a863641a0fac8523a754292aaf8f) · [稳定性第二版](chsh-stability.pdf) · [Lean 主定理](../LeanSmallProblems/CHSHSpinFifth.lean) · [退化四轴族](../LeanSmallProblems/CHSHSpinCluster.lean) · [类型和公理输出](../scripts/chsh/fifth.txt)
 
 沿用[原误差模型](chsh-stability.md)和[第二版的量词约定](chsh-modulus.md)。只控制指定的单项相关值。记 δ=D₄，w=w₃，L 为任意两条轴夹角正弦的上确界，空族取零。D 为任意分配的最坏最优单端误差，d 为到精确可压缩族的一致弦距离。现已证明
 

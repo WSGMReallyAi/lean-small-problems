@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={A fifth-power bound for Clifford correlation compression},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{97eb47751897a863641a0fac8523a754292aaf8f}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}LEAN 4\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}FIFTH-POWER BOUND}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\capq}{q}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cH}{\widehat E}
+\newcommand{\Dloc}{D_4}
+\newcommand{\draft}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/fed54b7952ba7535cde0851b0818933d94ecf9aa/notes/chsh-review.pdf}{Review Draft 02}}
+\begin{document}
+\newcommand{\prev}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/abbbd69bb2fd4de9aff7a5c80b0be80cb1bf16b7/notes/chsh-stability.pdf}{Stability Draft 02}}
+\newcommand{\gr}{\operatorname{Gram}}
+{\sffamily\color{teal}\bfseries QUANTUM INFORMATION\quad / \quad RESEARCH NOTE}\par
+{\sffamily\color{ink}\bfseries\LARGE A fifth-power bound for Clifford\\[3pt]correlation compression\par}
+\medskip
+\textit{A supplement to \prev. Two opposite Bell filters give an exact increase in a weighted sum of squared correlations. A separate angular estimate converts this increase into a bound for arbitrary receiver assignments.}
+
+\step{Model.}
+Let $n:J\to E$ be a unit family in a real inner product space. Each label $\ell$ has direction $u_\ell=n_{f(\ell)}$ and receiver $o(\ell)$. In a feasible table
+\[
+ t_\ell=\ip{\Gamma(u_\ell)w}{B_\ell w},\qquad \|w\|=1,\qquad
+ \{\Gamma(x),\Gamma(y)\}=2\ip xy I .
+\]
+The linear Clifford family on $E$ has symmetric values. The symmetric contractions $B_\ell$ commute with that family and across different receivers. A compressed table has scalar replies outside at most one receiver, common to the table. All strategy data may change. We compare the indicated signed entries in the uniform norm.
+
+Write $D$ for the worst optimal compression error over feasible tables and all assignments. Write $\delta=D_4$ for the same quantity restricted to two receivers each holding a copy of the same at most four settings. Let $w_3$ be the infimal uniform distance to a linear subspace of dimension at most three. Let $d$ be the infimal uniform chord distance to a unit family $(m_j)$ spanning at most three dimensions in a signed $45^\circ$ cap. Such a cap has a centre $z$ of norm at most one with $|\ip{m_j}z|\ge1/\sqrt2$ for all $j$. Put
+\[
+ L=\sup_{i,j}\sqrt{1-\ip{n_i}{n_j}^2}.
+\]
+For an empty family set all these quantities to zero.
+
+\barbox{\textbf{Theorem.} For arbitrary index sets and possibly incomplete spaces,
+\[
+ w_3\le L,\quad L^6w_3^4\le293601280\,\delta,\quad D\le8Ld.
+\]
+In particular
+\[
+ w_3^{10}\le293601280\,\delta,\quad d\le22\delta^{1/10},\quad
+ D\le\min\{1,1200\delta^{1/5}\}.
+\]}
+The earlier bound was $D\le26\delta^{1/18}$. The exponents and constants here are sufficient. Sharpness remains open.
+\entry{\src{SpinProduct}{Coherent.product} and \src{SpinFifth}{Coherent.stability}. See page 6 for verification and the input results from the earlier notes.}
+
+\page{Two opposite filters}
+Fix unit axes $u,v$ for Bob and $p,q$ for Charlie in a finite span. Let $e,h,k$ be unit vectors with $h,k\perp u,v$ and $k\perp e,h$. Use a real Clifford Bell pair $A,C,\Omega$ from Lemma 2 of \draft. The actions commute, $C(x)\Omega=A(x)\Omega$, $\|\Omega\|=1$, and $\ip{A(x)\Omega}\Omega=0$. Set
+\[
+ r=\tfrac45e,\quad a=\sqrt{4/5},\quad b=(2a)^{-1},\quad
+ w_\pm=a\Omega\pm b A(r)\Omega,\qquad W=2^{-1/2}(w_+,w_-).
+\]
+Both branches are unit since $a^2+b^2\|r\|^2=1$. Alice acts diagonally on both copies by $A$. For any unit $x$ the Bell identities give
+\[
+ \ip{A(x)w_\pm}{w_\pm}=\pm\ip xr,\qquad
+ \ip{A(x)w_\pm}{C(y)w_\pm}=\ip{Q_x}y,\qquad
+ Q_x=\tfrac35 x+\tfrac25\ip xe e .
+\]
+Bob uses $C(Q_x/\|Q_x\|)$ on both copies for $x=u,v$. Thus his squared entries equal $9/25+(16/25)\ip xe^2$.
+
+\step{Charlie can read a transition.}
+Put $h'=h-\tfrac25\ip eh e$ and $T=C(h')C(k)$. Since $h'\perp k$ and $\|h'\|\le1$, $T$ is a skew contraction. Both $h'$ and $k$ are orthogonal to $Q_u,Q_v$, so two anticommutations make $T$ commute with Bob. It commutes with Alice as well. Charlie can use
+\[
+ S(\alpha,\gamma)=\begin{pmatrix}\alpha I&\gamma T\\-\gamma T&-\alpha I\end{pmatrix},
+ \qquad \alpha^2+\gamma^2=1 .
+\]
+It is symmetric, with square bounded by $I$ because its diagonal blocks after squaring are $\alpha^2 I-\gamma^2 T^2$ and the others vanish.
+
+For clarity put $M=\ip{A(x)A(r)\Omega}{T\Omega}$. Moving $C(r)$ through the inner product gives $M=\ip{A(x)\Omega}{C(r)C(h')C(k)\Omega}$. As $r\perp k$,
+\[
+ C(r)C(h')C(k)=2\ip r{h'}C(k)+TC(r).
+\]
+The second term contributes $-M$ by skew symmetry and commutation. Hence $M=\ip r{h'}\ip xk$. In the off-diagonal entry the equal-vector terms vanish and $2ab=1$, giving $\ip{A(x)w_+}{Tw_-}=M=\tfrac{12}{25}\ip eh\ip xk$.
+
+\barbox{Charlie obtains $\alpha\ip xr+\gamma M$. Optimizing separately for $x=p,q$ gives
+\[
+ t_x^2=\tfrac{16}{25}\ip xe^2+g_x,\qquad g_x=\big(\tfrac{12}{25}\ip eh\ip xk\big)^2 .
+\]}
+\entry{\src{SpinSkew}{best\_dial}, \src{SpinFilter}{opposite} and \src{SpinBranches}{table} in the namespace \texttt{CHSH.Quantum.Coherent}.}
+
+\page{An exact gain at contact}
+Write $G(u,v,p,q)$ for the determinant of the Gram matrix. Assume $S=1-\ip uv^2>0$, $|\ip pq|<1$, and $|\ip up|\ge1/4$. Set
+\[
+ Q_1=(31uu^\top+vv^\top)/32,\qquad Q_2=(pp^\top+qq^\top)/2.
+\]
+Both have norm below one. Testing on $u$ gives $\|Q_1+Q_2\|\ge1$. By continuity choose $0<\beta\le1$ and a unit $e$ with $Q=Q_1+\beta Q_2\preceq I$, $Qe=e$. Put $m=\beta\ip e{Q_2e}$. The smaller positive eigenvalue of $Q_1$ is at least the product of the two, so
+\[
+ \beta\ge m=1-\ip e{Q_1e}\ge 31S/1024\ge S/64 .
+\]
+For weights $\mu=(31/32,1/32,\beta/2,\beta/2)$ any compressed table has $\sum\mu_j t_j^2\le1$ by the single-receiver bound on page 6. An entrywise error at most $\delta$ raises this to at most $1+4\delta$ since both magnitudes are at most one. Every four-row table here can be used in a doubled test by filling missing replies with zeros. If necessary, extend the finite-span strategy to $E$ as in \prev.
+
+On page 2 the terms independent of $g_p,g_q$ contribute exactly $9/25+(16/25)\ip e{Qe}=1$. Thus
+\[
+ \beta(g_p+g_q)\le8\delta.
+\]
+\step{Extracting the area.}
+For $x=p$ or $q$, take $h$ along the residual of $e$ perpendicular to $\bspan(u,v)$, and $k$ along the residual of $x$ perpendicular to $\bspan(u,v,e)$. Gram--Schmidt gives
+\[
+ G(u,v,e,x)=S\ip eh^2\ip xk^2,\qquad
+ \beta G(u,v,e,x)\le(8\cdot625/144)S\delta\le35S\delta.
+\]
+If a residual vanishes the determinant is zero and the bound is automatic. The two inequalities may use different feasible tables. Each is covered by the same uniform tolerance.
+
+Since $e=Qe$, the coefficients of $p,q$ in this expansion of $e$ are $\beta\ip pe/2,\beta\ip qe/2$. Replacing one column and the corresponding row gives
+\[
+ G(u,v,e,p)+G(u,v,e,q)=\tfrac12\beta m G(u,v,p,q).
+\]
+Adding the two bounds and using $m\ge S/64$ gives $\beta^2G(u,v,p,q)\le8960\delta$. Using $\beta\ge S/64$ once more proves
+\barbox{\[
+ S^2 G(u,v,p,q)\le 36700160\,\delta. \tag{1}
+\]}
+\entry{\src{SpinArea}{area}, \src{SpinSignalGap}{gain\_sum} and \src{SpinSpread}{scaled\_gap}. The determinant occurs to the first power in the gain.}
+
+\page{Choosing a separated pair first}
+Projection on any one axis gives $w_3\le L$. Suppose both are positive and take $0<r<w_3$. Put $s=L^2/2$. Choose $u,v$ with $1-\ip uv^2\ge s$ by the supremum property. Choose $p$ at distance greater than $r$ from their span and $q$ at distance greater than $r$ from the span of the first three. This gives
+\[
+ G(u,v,p,q)\ge s r^4 .
+\]
+All pairs are linearly independent. We show $s^3r^4\le36700160\delta$.
+
+\step{Finding the required cross pair.}
+If $\delta\ge1/36700160$ the claim holds immediately. Otherwise, by the local floor estimate of \prev, page 4, these axes admit a common choice of signs and a unit-ball centre with projections at least
+\[
+ 1/\sqrt2-\sqrt{3\delta}\ge2/3 .
+\]
+The squared norm of their signed sum is at least $64/9$. If every pair had absolute inner product below $1/4$, the squared norm would be below $4+12/4=7$. Thus some pair has absolute inner product at least $1/4$.
+
+If one such pair crosses the partition $\{u,v\},\{p,q\}$, order the axes within the groups to apply (1). Otherwise every pair across that partition has squared sine above $15/16$. Regroup as $\{u,p\},\{v,q\}$. The large inner product now crosses the new partition, and the first pair has squared sine at least $s$. Put the two members of the large-inner-product pair first in their respective groups. In either case (1) applies with unchanged determinant and $S\ge s$.
+
+Let $r$ tend to $w_3$ from below. Since $s^3=L^6/8$,
+\barbox{\[
+ w_3^{10}\le L^6w_3^4\le293601280\,\delta,\qquad
+ (Lw_3)^5\le L^6w_3^4 . \tag{2}
+\]}
+No compactness or maximizer for the original family is required. The zero cases are immediate.
+
+\step{A coalescing family.}
+Take $n_1=e_1$, $n_j=(e_1+\varepsilon e_j)/\sqrt{1+\varepsilon^2}$ for $2\le j\le4$, and $0<\varepsilon<1$. Put $c=(1+\varepsilon^2)^{-1/2}$. Use $u=n_2,v=n_3,p=n_1,q=n_4$. Then $S=1-c^4$, $G=(1-c^2)^3$, and $|\ip up|=c$. The scalar centre $e_1$ gives
+\[
+ \frac{(1-c^4)^2(1-c^2)^3}{36700160}\le\delta\le D\le1-c\le\varepsilon^2/2 .
+\]
+The new lower bound is of order $\varepsilon^{10}$. The true order is unknown here.
+\entry{\src{SpinProduct}{spread\_width}, \src{SpinProduct}{product} and \src{SpinCluster}{cluster}. The last result takes the inner products as input.}
+
+\page{Transfer in a narrow cap}
+We prove $D\le8Ld$. The claim holds for $L\ge1/4$ by $D\le2d$. For $L=0$ a common scalar axis suffices. Assume $0<L<1/4$ and fix an axis $z$. Every axis $x$ has $\ip xz^2\ge1-L^2$, so the scalar strategy gives $D\le L^2$.
+
+Take an exactly compressible comparison family at uniform distance at most $\eta>0$. It suffices to treat $3\eta\le L$, as otherwise $L^2\le8\eta L$. Put $b=3\eta/L$. Evaluate an input strategy on the comparison family, compress there, then evaluate the compressed strategy on the original family. In a given row call the three entries $t,s,y$, where $s$ is the common comparison entry.
+
+\step{The cost of a move.}
+Let $X,Y$ be unit vectors with $\|X-Y\|\le\eta$ and $V$ in the unit ball, $\|V\|\le1$. For $t=\ip XV$, $s=\ip YV$, write $Z=V-tX$, $U=X-Y$. Then $\|Z\|^2\le1-t^2$ and $t-s=\ip UZ+t\|U\|^2/2$. By $t^2-s^2\le 2t(t-s)$ and $\|(b/2) Z-2tU\|^2\ge0$,
+\[
+ 1-s^2\le(1+b/4)(1-t^2)+5\eta^2/b .
+\]
+Use $X=\Gamma(x)w$ and the analogous $Y$ for the moved axis, with $V=B_\ell w$. The Clifford relation makes the direction map isometric on $w$. Applying the estimate on both legs and using $(1-b)(1+b/4)^2\le1-b/2$ gives
+\[
+ (1-b)(1-y^2)\le(1-b/2)(1-t^2)+10\eta^2/b .
+\]
+Consequently
+\[
+ (1-b)y^2+b\ip xz^2\ge t^2+(b/2)(1-t^2)-(19/3)\eta L.
+\]
+For $|t|\le4/5$ the middle term covers the last since $L\le1/4$. For $|t|\ge4/5$ and $|t|\ge8\eta L$, truncating the magnitude reduces its square by at least $8\eta L|t|$. Truncation to zero needs no estimate. Thus
+\barbox{\[
+ (|t|-8\eta L)_+^2\le (1-b)y^2+b\ip xz^2 . \tag{3}
+\]}
+The right side mixes the squares of a compressed table and a scalar table. Both pass every weighted test on page 6. By linearity in the squares, (3) passes them too. The cap criterion gives a single common branch at error $8\eta L$. Taking the infimum in $\eta$ proves the assertion.
+\entry{\src{SpinDeficit}{defect}, \src{SpinNarrow}{interpolate} and \src{SpinNarrow}{narrow}. The convex combination is used inside a family of inequalities.}
+
+\page{Rates, inputs and verification}
+\step{Completing the bounds.}
+Write $t=\delta^{1/5}$, $z=\delta^{1/10}$, $x=\delta^{1/4}$. By (2), $Lw_3\le50t$ and $w_3\le7.1z$. We use the earlier rounding estimate
+\[
+ d\le\sqrt2(2w_3+11x).
+\]
+If $z\ge1/11$ use $d\le2$. Otherwise $x\le z^2\le z/11$, giving $d\le22z$. If $t\ge1/256$ use $D\le1$. Otherwise $x=t^{5/4}\le t/4$, hence
+\[
+ D\le8Ld\le8\sqrt2(2Lw_3+11Lx)
+ \le8\sqrt2(100+11/4)t\le1200t .
+\]
+If $L\ge L_0>0$, inserting $w_3\le(293601280\,\delta/L^6)^{1/4}$ instead gives $D=O_{L_0}(\delta^{1/4})$. This is a corollary with a separation hypothesis.
+
+\step{Inputs from the earlier notes.}
+For one common receiver $k$ and a vector $\|r\|\le1$ in the completion, the compressed squared entries are bounded by
+\[
+ y_\ell^2\le\ip{u_\ell}r^2+\mathbf 1_{o(\ell)=k}(1-\|r\|^2).
+\]
+This proves the weighted bound on page 3 by summing and using $Q\preceq I$ and receiver masses at most one. For a signed $45^\circ$ cap, \prev, page 2, proves that error $\rho$ is attainable exactly when $\sum_\ell\mu_\ell(|t_\ell|-\rho)_+^2\le1$ for every finitely supported $\mu\ge0$ with $\sum\mu_\ell u_\ell u_\ell^\top\preceq I$ and mass at most one per receiver. The same note gives the local projection floor on page 4, and the rounding estimate on page 8. The moment hierarchy plays no role.
+
+\step{Reproduction.}
+The namespace is \texttt{CHSH.Quantum.Coherent}. The input universe of the doubled tests is that of $E$. The global upper bound allows independent label, receiver and state universes. In the comparison $\delta\le D$ use the levels containing the tests, as detailed in \prev, page 9. The theorem \texttt{from\_four} accepts every $\varepsilon\ge0$ and a local tolerance $(\varepsilon/1200)^5$. For $\varepsilon=0.01$ this sufficient local tolerance is about $4.02\cdot10^{-26}$. The bound is conservative.
+
+\entry{Build \texttt{LeanSmallProblems.CHSHSpinCluster} and run \texttt{lake env lean scripts/chsh/Fifth.lean}. \href{\base/scripts/chsh/Fifth.lean}{Audit script} \quad / \quad \href{\base/scripts/chsh/fifth.txt}{Types and axiom dependencies} \quad / \quad \href{\base/notes/chsh-fifth.md}{Proof map}.}
+\label{last}
+\end{document}
