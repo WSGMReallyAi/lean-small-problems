@@ -193,3 +193,4 @@ public import LeanSmallProblems.TopKOmissions
 public import LeanSmallProblems.TopKTen
 public import LeanSmallProblems.TopKPolarLimit
 public import LeanSmallProblems.TopKTwoOmissions
+public import LeanSmallProblems.TopKBiasTwo
