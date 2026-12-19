@@ -265,6 +265,11 @@ public import LeanSmallProblems.RotationCollision
 public import LeanSmallProblems.RotationPuncture
 public import LeanSmallProblems.RotationTailPolar
 public import LeanSmallProblems.RotationTwoWindows
+public import LeanSmallProblems.RotationGramLift
+public import LeanSmallProblems.RotationChargeGroups
+public import LeanSmallProblems.RotationRowLimit
+public import LeanSmallProblems.RotationBoostSeed
+public import LeanSmallProblems.RotationDilation
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear

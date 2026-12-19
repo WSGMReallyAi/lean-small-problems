@@ -20,6 +20,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [多电荷一阶慢旋转与加权静态区间](slow-rotation.md) 已在 SlowRotation、RotationSystem、SparseRotation、WeightedStatic 完成约化系统唯一性和角速度比较。无轴子理论下，等权 n 个场中 0<s<n 个等大非零电荷与上轮预测一阶吻合当且仅当 4s=n。非零权重和至多 1/4 且非零电荷大小不全相同时严格偏低。n≥5 时全正互异电荷的偏差覆盖零附近开区间，Lean 明列连续性及边界假设。场方程约化、一般一阶存在性和参数连续性为纸笔推导。未求有限旋转，结论不外推至含轴子 STU。任意正实权重静态区间已证，原 n 换成最小权重的倒数。Lean MCP 检查与全仓构建通过（原 Erdős #677 警告保留），36 项仅标准三公理。未枚举，待物理推导与独立复核、人工核对和查重。
 
+[多电荷旋转黑洞的统一构造与尺度定理](rotation-unified.md) 回应用户希望优先统一变量的方向。用加权 Gram 行和求最粗一致分组，对单一 Maxwell 轮廓得 Gp=β²1 检验，精确提升 Kunz 等的 Kaluza–Klein 旋转解。允许质量随目标变化，特殊耦合行可给任意 D≥4、全部旋转平面与任意有限电荷。对一般矩阵，给出行和控制的抽象统一存在估计和大尺度转移。任意维物理分支仍以 §§12–18 的有界逆、参数块、规范和延拓为条件，不能用 Kodama 定理直接代替。五个 Lean 模块 34 项仅标准公理，全仓和 Lean MCP 抽核通过。[精确程序](../scripts/rotation_unified.py) 用一个指定三电荷例子恢复五维，未枚举。优先验证真空 Euclidean Schwarzschild–Tangherlini 上对称加权 Lichnerowicz 算子的 Fredholm 指数与残余规范。固定尺度、临界三重根、完整内部和任意矩阵闭式解未解决，纸面论证待复核及查重。
+
 [任意阶慢旋转](rotation-orders.md) 在固定非极端轴段长、纯电荷与渐近标量时，用轴向调和映射给出任意阶递推和小 J 解析分支证明稿，第 n 阶只用 ℓ=n,n−2,…。RotationModes 已证约化后所有角向模式零核、共同幂权屏障与 Kerr 二阶源，RotationBranch 从单位减紧算子型导数、解析性和零核给出解析局部解及唯一性。上轮全仓构建通过，12 项仅标准三公理。
 
 [任意阶收敛证明](rotation-convergence.md) 覆盖固定非极端背景、任意有限个带符号电荷、小 J 的约化边值问题。RotationSeries 用有限和归纳证明递推绝对收敛、逐阶误差和极限方程。RotationConvergence 用解析性与 Fredholm 理论导出正半径。RotationResidual 写出四组非线性方程并证明解析性与线性化。RotationMoments 通过幂矩归纳连接径向零核，主定理为条件定理。具体加权 Hölder 空间、三角同构、紧余项、投影与端点条件由纸笔证明给出，尚未在 Lean 中实例化。优先独立复核这些输入和上轮多场约化，时空重建与数值半径仍待研究。Lean MCP 诊断及主定理检查通过，全仓构建通过（保留原 Erdős #677 警告），新增 45 项仅标准三公理，未枚举。

@@ -1,0 +1,20 @@
+{
+  "groups": [
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "group_charge_squared": [
+    "6"
+  ],
+  "group_gram": [
+    [
+      "8/3"
+    ]
+  ],
+  "Lambda": "128/3",
+  "group_Lambda": "16",
+  "single_profile_KK_dimension": 5
+}
