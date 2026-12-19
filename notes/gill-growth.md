@@ -4,7 +4,7 @@
 
     K(n) = Θδ((log n)² / log log n)，n → ∞。
 
-下面给出两侧有限界和渐近换算。前者已经 Lean 验证，后者用经典数论，尚未写进 Lean。仅对这族串给出匹配的增长率。机器可以随 n 改变。常数可以依赖 δ。未确认首创性。
+下面给出两侧有限界和渐近换算。[Gill.two_runs_theta](../LeanSmallProblems/GillGrowth.lean)已经在 Lean 中把两侧有限界合成最少状态数的 IsTheta。仅对这族串给出匹配的增长率。机器可以随 n 改变。常数可以依赖 δ。未确认首创性。
 
 ## 下界的核心是有限时间估计
 
@@ -22,11 +22,15 @@
 
 ## 从近似周期到换串
 
-[GillLandau](../LeanSmallProblems/GillLandau.lean) 的 landau。给定可行的 k 状态机器，取 R = 4(3k+1)/δ²，N = ⌊n/2⌋，T=2N。对串 aᵗbⁿ 和 bᵗ 从每种状态出发的接受概率列向量分别用上面的估计。设 d 为两组环长合在一起的最小公倍数。若 k+d ≤ N 且 N > 4k(k+d)²R²，则每个坐标在 N+k 与 N+k+d 的差绝对值小于 δ/2。任意公共前缀只作凸组合。先把 a 的个数从 n 增至 n+d，再把 b 的个数从 n 减至 n−d。得到另一条等长串，总损失至多 δ。这与严格间隔冲突。因此 Lean 给出
+[GillLandau](../LeanSmallProblems/GillLandau.lean) 的 landau。给定可行的 k 状态机器，取 R = 16k/δ² ≥ 4(3k+1)/δ²，N = ⌊n/2⌋，T=2N。对串 aᵗbⁿ 和 bᵗ 从每种状态出发的接受概率列向量分别用上面的估计。设 d 为两组环长合在一起的最小公倍数。若 k+d ≤ N 且 N > 4k(k+d)²R²，则每个坐标在 N+k 与 N+k+d 的差绝对值小于 δ/2。任意公共前缀只作凸组合。先把 a 的个数从 n 增至 n+d，再把 b 的个数从 n 减至 n−d。得到另一条等长串，总损失至多 δ。这与严格间隔冲突。因此 Lean 给出
 
     n ≤ 2(k+d) + 8k(k+d)²R²，d ≤ g(2k)。
 
-这里 g 是 Landau 函数。Lean 输出的是和至多 2k、最小公倍数为 d 的多重集，故可补若干长度 1 的环到 2k。由 [Landau 估计，见 Deléglise、Nicolas、Zimmermann](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.644.pdf) 的 log g(s) = O(√(s log s))，得 log n = Oδ(√(k log(2k)))。若 k ≥ (log n)² 已够，否则 log(2k) = O(log log n)。这给出所需下界。
+这里 g 是 Landau 函数。Lean 输出的是和至多 2k、最小公倍数为 d 的多重集，故可补若干长度 1 的环到 2k。[Landau 的渐近估计](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.644.pdf) 也可推出所需阶。实际的 [GillLower](../LeanSmallProblems/GillLower.lean) 在 Mathlib 的切比雪夫估计上直接证明了以下不等式，对所有 y ≥ 0 有
+
+    y log d ≤ 7y² + 2k log(2k).
+
+长度不超过 y 的环均整除 1 到 ⌊y⌋ 的最小公倍数，其对数至多 7y。其余每个长度 m 的代价 y log m 至多 m log(2k)。令 x=log n，D=16/δ²，则 n ≤ (4+32D²)k⁵d²。当 k ≤ x² 时，对充分大的 n，log(4+32D²) ≤ x/4，10 log x ≤ x/4，故 log d ≥ x/4。取 y=x/56，利用 log(2k) ≤ 3 log x，得到 x² ≤ 2688 k log x。若 k > x² 结论也成立。
 
 ## 匹配上界
 
@@ -34,11 +38,17 @@
 
 初态均匀选一个分支。在该分支读初始的 a 时按 pᵢ 计数；读到第一个 b 时检查余数是否等于 n 的余数，此后只允许 b。每个分支预留 H 个计数状态、一个接受状态、一个陷阱。目标必被接受。其余等长串若有分支接受，则形如 aʳbˢ，r≠n，所有接受分支的模数都整除 |r−n| ∈ [1,n]。若有至少 t 个分支接受，模数乘积至少 Lᵗ>n，矛盾。错误接受概率严格低于 1−δ。
 
-取 L = ⌈C log n⌉，H=2L，取 [L,2L] 内全部素数，t = ⌊log n / log L⌋+1。由素数定理 q ∼ L/log L，t/q → 1/C。取固定 C > 1/(1−δ)，对充分大 n 条件成立，总状态数 Oδ((log n)²/log log n)。
+[GillUpper](../LeanSmallProblems/GillUpper.lean) 用切比雪夫估计代替素数定理。取固定整数 M ≥ 1 满足 (1−δ)(M log 2 / 2−4) ≥ 2。令 L=⌈log n⌉，H=ML，取 (L,H] 内全部素数，t=⌊log n / log L⌋+1。对充分大的 n，有 M≤L 和 z log 2 ≤ π(z) log z ≤ 4z（z=L,H）。因此
+
+    2L ≤ (1−δ) q log L，q log L ≤ 4H.
+
+由 t log L ≤ log n + log L ≤ 2L 得到所需间隔。状态数满足 q(H+2) log log n ≤ 8H² ≤ 32M²(log n)²。最终定理分别将上下界应用于最小状态数，并在 log log n > 0 的尾部相除。
 
 ## 核验和相关工作
 
-三模块全仓构建通过。Period.cycles、Period.approx、landau、Modular.upper 导入后仅依赖标准三公理，后三者另用 Lean MCP 验证。无确切数值枚举。未独立复核、人工核对或确认优先权。上界的随机模数与下界的置换阶均属经典工具。[Mereghetti、Palano、Pighizzini](https://www.numdam.org/article/ITA_2001__35_5_477_0.pdf) 研究一元循环语言的状态数，另有[一元 PFA 的确定化界](https://doi.org/10.25596/jalc-2001-481)。这里仅约束给定长度的竞争串，不能默认一台机器在所有长度上都有孤立切点。仍需深入查有限时随机矩阵幂的先例。
+[核验脚本](../scripts/gill/Check.lean) 展示 PFA 定义，另以概率差及 IsLeast 检查严格间隔与最小性。运行 `lake build LeanSmallProblems.GillGrowth`，再运行 `lake env lean scripts/gill/Check.lean`。全仓构建通过，十个结果仅用 propext、Classical.choice、Quot.sound。新定理没有引入额外数论假设。已自行对照 Gill v4 定义 1.1–1.3、2.1–2.2，检查了随机初态、行随机转移、0/1 终态、机器随 n 变化、等长竞争和严格不等号。对于 n≥1 且 a≠b 竞争集非空，空串约定不影响无穷远处的结论。没有实例枚举。尚未独立复核、人工核对或确认优先权。
+
+上界的随机模数与下界的置换阶均属经典工具。[Mereghetti、Palano、Pighizzini](https://www.numdam.org/article/ITA_2001__35_5_477_0.pdf) 研究一元循环语言的状态数，另有[一元 PFA 的确定化界](https://doi.org/10.25596/jalc-2001-481)。这里仅约束给定长度的竞争串，不能默认一台机器在所有长度上都有孤立切点。仍需深入查有限时随机矩阵幂的先例。
 
 ## 查重记录（2026-12-19）
 
@@ -56,4 +66,4 @@
 
 另一个查重入口是有限长度的一元承诺问题。给每个 n 单独选机器，要求在 0 ≤ j ≤ 2n 中，长度 n 比任何 j ≠ n 高出固定 δ。对单个转移矩阵和终态向量用上面的估计，环长之和只需 k，直接比较 n 与 n+d。上界只需在余数为 n 模 pᵢ 时接受。因而这一版本也有相同的渐近阶。这是纸笔推论，尚未单独形式化。Gill 原定义在一元字母表上没有其他等长竞争串，二者应分开。
 
-检索使用 Exa、alphaXiv，交叉查作者主页、arXiv、GitHub、Zenodo 和 Hexagon 的可检索记录。关键词包括 probabilistic automatic complexity、fixed gap、isolated cut point、unary promise problems、finite-time periodicity、stochastic matrix powers、Landau function、separating words 及作者姓名。查了不同记号 δ 和 γ。仍有漏检旧会议论文、学位论文与未索引稿件的可能。下一优先项是请独立读者检查 Gill 定义转写和有限时间一致性，再补渐近换算。
+检索使用 Exa、alphaXiv，交叉查作者主页、arXiv、GitHub、Zenodo 和 Hexagon 的可检索记录。关键词包括 probabilistic automatic complexity、fixed gap、isolated cut point、unary promise problems、finite-time periodicity、stochastic matrix powers、Landau function、separating words 及作者姓名。查了不同记号 δ 和 γ。仍有漏检旧会议论文、学位论文与未索引稿件的可能。下一优先项是请独立读者检查 Gill 定义转写和有限时间一致性，并检查原陈述到形式化的对应。
