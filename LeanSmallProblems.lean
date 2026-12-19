@@ -50,6 +50,9 @@ public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
 public import LeanSmallProblems.GillBound
+public import LeanSmallProblems.GillPeriod
+public import LeanSmallProblems.GillLandau
+public import LeanSmallProblems.GillMod
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
