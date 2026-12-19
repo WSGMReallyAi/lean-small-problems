@@ -274,17 +274,14 @@ def Edge (u : I → Set G → R) (Z Y : I → Set G) (k d : ℕ) (j : I) : Prop 
       (Y j \ Items Z (Big Z)).ncard = (Free Z).ncard * 2 ∧
       {i ∈ Big Z | ¬ (Z i ⊆ Y j ∧ (Z i).ncard = r)}.ncard = 2))
 
-/-- One Pareto allocation controls all budgets at once. Its construction
-does not use the budget or the arithmetic product bound. -/
-theorem simultaneous_edges [Nonempty I] (hu : ∀ i, StrictMono (u i))
-    (enough : Nat.card I ≤ Nat.card G) :
-    ∃ Z Y, Best u Z ∧ Feasible Y ∧ (∀ x, ∃ i, x ∈ Y i) ∧ Efficient u Y ∧
+/-- The starting reference can be prescribed. -/
+theorem Best.edges [Nonempty I] (hz : Best u Z) (hu : ∀ i, StrictMono (u i)) :
+    ∃ Y, Feasible Y ∧ (∀ x, ∃ i, x ∈ Y i) ∧ Efficient u Y ∧
       (∀ i, u i (Z i) ≤ u i (Y i)) ∧
       ∀ k d : ℕ, Nat.card G = Nat.card I + k + d → d ≤ k → 2 ≤ d →
         (∀ a r : ℕ, a ≤ Nat.card I → 2 ≤ r → a + r ≤ d + 2 → a * r ≤ k + r + 2) →
         ∀ j, Fails u Y k (Y j) → Edge u Z Y k d j := by
   classical
-  obtain ⟨Z,hz⟩ := best_exists u enough
   obtain ⟨T,ht,ac,weak,strict⟩ := pool_or_access hz
   have choose : ∃ D ⊆ T, D.ncard ≤ (Free Z).ncard ∧
       (T = ∅ ∨ D.ncard = (Free Z).ncard) := by
@@ -297,7 +294,7 @@ theorem simultaneous_edges [Nonempty I] (hu : ∀ i, StrictMono (u i))
   obtain ⟨A,ha,hv,up,_⟩ := boost hz.alloc hu D dc
   obtain ⟨Y,hy,hy',po,vy⟩ := extend hu ha
   have value (i) := (hv i).trans (vy i)
-  refine ⟨Z,Y,hz,hy,hy',po,value,fun k d hm hdk hd2 hk j bad ↦ ?_⟩
+  refine ⟨Y,hy,hy',po,value,fun k d hm hdk hd2 hk j bad ↦ ?_⟩
   have est := estimate ht hd hu hz.toGood hy value
     (fun i hi ↦ (up i hi).trans_le (vy i)) weak strict hm j
   by_cases small : (Y j).ncard ≤ k
@@ -364,6 +361,19 @@ theorem simultaneous_edges [Nonempty I] (hu : ∀ i, StrictMono (u i))
   have q := stock Z
   unfold Q at *
   omega
+
+/-- One Pareto allocation controls all budgets at once. Its construction
+does not use the budget or the arithmetic product bound. -/
+theorem simultaneous_edges [Nonempty I] (hu : ∀ i, StrictMono (u i))
+    (enough : Nat.card I ≤ Nat.card G) :
+    ∃ Z Y, Best u Z ∧ Feasible Y ∧ (∀ x, ∃ i, x ∈ Y i) ∧ Efficient u Y ∧
+      (∀ i, u i (Z i) ≤ u i (Y i)) ∧
+      ∀ k d : ℕ, Nat.card G = Nat.card I + k + d → d ≤ k → 2 ≤ d →
+        (∀ a r : ℕ, a ≤ Nat.card I → 2 ≤ r → a + r ≤ d + 2 → a * r ≤ k + r + 2) →
+        ∀ j, Fails u Y k (Y j) → Edge u Z Y k d j := by
+  obtain ⟨Z,hz⟩ := best_exists u enough
+  obtain ⟨Y,h⟩ := hz.edges hu
+  exact ⟨Z,Y,hz,h⟩
 
 theorem edge_boundary [Nonempty I] (hu : ∀ i, StrictMono (u i))
     (hm : Nat.card G = Nat.card I + k + d)
