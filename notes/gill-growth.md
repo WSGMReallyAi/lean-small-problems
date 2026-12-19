@@ -1,6 +1,30 @@
 # 固定间隔下 aⁿbⁿ 的渐近阶
 
-最新结果见[英文投稿稿](gill-variable-paper.pdf)、[LaTeX](gill-variable-paper.tex)、[文献逐项核查](gill-prior-art.md)与[形式化复现](#第三版与-lean-复现)。早期版本保留当时的验证状态。第三版第 1 页关于一般零间隔问题仍开放的说明有误，Kjos-Hanssen 定理 1.2 已给出三状态上界，新稿已更正。
+最新结果见[英文投稿稿](gill-variable-paper.pdf)、[LaTeX](gill-variable-paper.tex)、[文献逐项核查](gill-prior-art.md)与[形式化复现](#最优分差与幂差加强)。早期版本保留当时的验证状态。第三版第 1 页关于一般零间隔问题仍开放的说明有误，Kjos-Hanssen 定理 1.2 已给出三状态上界，新稿已更正。
+
+## 最优分差与幂差加强
+
+[Lean 版本 914d338](https://github.com/WSGMReallyAi/lean-small-problems/tree/914d338f1a91d235da8bb4677847ffdf65a97b59) 对应十页英文稿。有限证明把近似特征向量阈值换成 $1/(448k^6)$。因为 $448=7\cdot8^2$，沿长度至多 $k$ 的环求和后，误差至多 $k\sqrt{7k^2/(448k^6)}=1/(8k)$。相位系数为 896，残差为 897，有限傅里叶证明的端点损失为 2。[GillPower](../LeanSmallProblems/GillPower.lean) 中的 `common_period` 得到 $1794k^7d/(t+1)$，继而推出 `common_period_8193`。Dolzhenko–Spijker 路线给出幂差常数 897，仍只在论文中推导。
+
+[GillOptimal](../LeanSmallProblems/GillOptimal.lean) 用紧参数空间上的连续最小分差证明最大值能达到。对有限字母表、非空竞争集、$k\ge1$ 与 $\delta<1$，有 $A_{P,\delta}(w)\le k$ 当且仅当 $\delta<\gamma^k(w)$。当 $a\ne b$、$n\ge1$、$k\ge2$ 时，
+
+$$
+\frac1{64n^2}\le\gamma^k(a^nb^n)\le\min\left(1,\frac{10^{10}k^{14}g(2k)^2}{n^2}\right).
+$$
+
+$g(m)$ 是总和至多 $m$ 的正整数多重集的最大最小公倍数。固定状态数后两界同阶。[SourceAudit](../scripts/gill/SourceAudit.lean) 用显式矩阵乘积和竞争串最小差复述了最大值与渐近式。没有要求同一台机器适用于不同的 $n$。
+
+在空项目输出目录复用依赖缓存，重编 21 个模块并运行下列脚本。74 项声明都只用标准三公理。全仓构建另有 Erdos677 既有警告。
+
+```sh
+lake build LeanSmallProblems.GillOptimal
+for f in Check SourceAudit Alphabet SmallGap Phase Power Variable Optimal
+do
+  lake env lean "scripts/gill/$f.lean"
+done
+```
+
+## 早期固定间隔结果
 
 [英文研究说明](gill-two-runs.pdf) · [LaTeX 源文件](gill-two-runs.tex) · [代码提交](https://github.com/WSGMReallyAi/lean-small-problems/tree/7afdecec3ad76c45228edaabe7fe22565d0d4f98)
 
