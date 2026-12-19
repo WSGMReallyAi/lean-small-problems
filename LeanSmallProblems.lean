@@ -270,6 +270,8 @@ public import LeanSmallProblems.RotationChargeGroups
 public import LeanSmallProblems.RotationRowLimit
 public import LeanSmallProblems.RotationBoostSeed
 public import LeanSmallProblems.RotationDilation
+public import LeanSmallProblems.RotationVacuumInverse
+public import LeanSmallProblems.RotationVacuumGauge
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
