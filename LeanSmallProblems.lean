@@ -91,6 +91,12 @@ public import LeanSmallProblems.FairWeight
 public import LeanSmallProblems.FairReserve
 public import LeanSmallProblems.FairDemand
 public import LeanSmallProblems.FairTiered
+public import LeanSmallProblems.FairRefund
+public import LeanSmallProblems.FairCoalition
+public import LeanSmallProblems.FairOverlap
+public import LeanSmallProblems.FairSupplements
+public import LeanSmallProblems.FairFlexible
+public import LeanSmallProblems.FairCollisions
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
