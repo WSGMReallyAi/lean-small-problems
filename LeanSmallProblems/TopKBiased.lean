@@ -158,14 +158,16 @@ lemma guarantee {D : ℝ} (hD : 1 ≤ D) (h : W k n ≤ ENNReal.ofReal D) :
     (le_iInf fun c => hw c (mem_univ _)).trans (iSup_le_iff.mp h σ)
   exact ⟨w, fun _ _ v u hc o => transfer hD σ w h₁ v u hc o⟩
 
+theorem quantitative (hk : 3 ≤ k) (hkn : k + 3 ≤ n) :
+    ENNReal.ofReal (963 / 277) ≤ W k n :=
+  Nonpolar.certificate_le hk hkn _ fun _ hD => guarantee hD
+
 theorem separation (hk : 3 ≤ k) (hkn : k + 3 ≤ n) (hd : 11 * n ≤ 12 * k) :
     polarW k n < W k n := by
   rw [polar_eq]
   apply lt_of_le_of_lt (Polar.upper (by omega) (by omega) hd)
-  apply lt_of_not_ge
-  intro h
-  have hb : 1 ≤ Polar.bound := by norm_num [Polar.bound]
-  exact (Nonpolar.lower hk hkn).not_ge ((Paper.guarantee_iff hb).mp (guarantee hb h))
+  exact lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 963 / 277)).mpr
+    (by norm_num [Polar.bound])) (quantitative hk hkn)
 
 theorem counterexample : polarW 33 36 < W 33 36 :=
   separation (by norm_num) (by norm_num) (by norm_num)

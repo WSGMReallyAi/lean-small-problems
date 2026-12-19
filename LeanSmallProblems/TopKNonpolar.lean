@@ -146,38 +146,74 @@ lemma alignedC (h : k + 3 ≤ n) : Consistent (report h) vc (uc n) := by
 lemma alignedD (h : k + 3 ≤ n) : Consistent (report h) vd (ud n) := by
   apply aligned <;> norm_num [Prod.dist_eq, Real.dist_eq]
 
-/-- Every deterministic choice on this single profile exceeds 3.476
-in one of four placements. No optimality of the comparator is needed. -/
-theorem failure (h : k + 3 ≤ n) : ¬ Guarantee (k + 3) (n + 3) Polar.bound := by
+/-- The weakest of the four ratios is 963/277, from electing B. -/
+theorem certificate (h : k + 3 ≤ n) {D : ℝ} (hD : D < 963 / 277) :
+    ¬ Guarantee (k + 3) (n + 3) D := by
   intro hg
   obtain ⟨w, hw⟩ := hg Voters (report h)
   cases w using Fin.cases with
   | zero =>
     have he := hw Point va (ua n) (alignedA h) (0 : Fin (n + 2)).succ
-    norm_num [va, ua, places, total, Prod.dist_eq, Real.dist_eq, Polar.bound] at he
+    norm_num [va, ua, places, total, Prod.dist_eq, Real.dist_eq] at he
+    linarith
   | succ j =>
     cases j using Fin.cases with
     | zero =>
       have he := hw Point vb (ub n) (alignedB h) 0
-      norm_num [vb, ub, places, total, Prod.dist_eq, Real.dist_eq, Polar.bound] at he
+      norm_num [vb, ub, places, total, Prod.dist_eq, Real.dist_eq] at he
+      linarith
     | succ l =>
       cases l using Fin.cases with
       | zero =>
         have he := hw Point vc (uc n) (alignedC h) (0 : Fin (n + 2)).succ
         simp only [uc, places, Fin.cons_succ, Fin.cons_zero] at he
-        norm_num [vc, total, Prod.dist_eq, Real.dist_eq, Polar.bound] at he
+        norm_num [vc, total, Prod.dist_eq, Real.dist_eq] at he
+        linarith
       | succ e =>
         have he := hw Point vd (ud n) (alignedD h) (0 : Fin (n + 1)).succ.succ
         simp only [ud, places, Fin.cons_succ, Fin.cons_zero] at he
-        norm_num [vd, total, Prod.dist_eq, Real.dist_eq, Polar.bound] at he
+        norm_num [vd, total, Prod.dist_eq, Real.dist_eq] at he
+        linarith
 
-theorem lower [NeZero n] (hk : 3 ≤ k) (hkn : k + 3 ≤ n) :
-    ENNReal.ofReal Polar.bound < Paper.W k n := by
-  apply lt_of_not_ge
-  rw [← Paper.guarantee_iff (by norm_num [Polar.bound] : 1 ≤ Polar.bound)]
+theorem failure (h : k + 3 ≤ n) : ¬ Guarantee (k + 3) (n + 3) Polar.bound :=
+  certificate h (by norm_num [Polar.bound])
+
+/-- A quantitative lower bound for any extended-real value that gives
+a multiplicative guarantee. This applies to both unrestricted and biased costs. -/
+theorem certificate_le [NeZero n] (hk : 3 ≤ k) (hkn : k + 3 ≤ n)
+    (v : ENNReal) (hv : ∀ D : ℝ, 1 ≤ D → v ≤ ENNReal.ofReal D → Guarantee k n D) :
+    ENNReal.ofReal (963 / 277) ≤ v := by
+  by_contra! h
+  have ht := ne_of_lt (h.trans ENNReal.ofReal_lt_top)
+  have hl : max 1 v.toReal < 963 / 277 := by
+    refine max_lt (by norm_num) (lt_of_not_ge fun he => h.not_ge ?_)
+    exact (ENNReal.ofReal_le_ofReal he).trans (ENNReal.ofReal_toReal ht).le
+  have hg := hv _ (le_max_left 1 v.toReal)
+    ((ENNReal.ofReal_toReal ht).symm.le.trans (ENNReal.ofReal_le_ofReal (le_max_right _ _)))
   obtain ⟨l, rfl⟩ : ∃ l, k = l + 3 := ⟨k - 3, by omega⟩
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 3 := ⟨n - 3, by omega⟩
-  exact failure (by omega)
+  exact certificate (by omega) hl hg
+
+theorem quantitative [NeZero n] (hk : 3 ≤ k) (hkn : k + 3 ≤ n) :
+    ENNReal.ofReal (963 / 277) ≤ Paper.W k n :=
+  certificate_le hk hkn _ fun _ hD => (Paper.guarantee_iff hD).mpr
+
+/-- The numerical guarantee in Anagnostides et al., Proposition 4.7,
+would fail in this range. Their proposition is conditional. -/
+theorem afp_bound_fails [NeZero n] (hk : 3 ≤ k) (hkn : k + 3 ≤ n)
+    (hd : 277 * n < 310 * k) :
+    ENNReal.ofReal (4 * (n : ℝ) / k - 1) < Paper.W k n := by
+  apply lt_of_lt_of_le _ (quantitative hk hkn)
+  rw [ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 963 / 277)]
+  have hk' : (3 : ℝ) ≤ k := by exact_mod_cast hk
+  have hd' : 277 * (n : ℝ) < 310 * k := by exact_mod_cast hd
+  rw [sub_lt_iff_lt_add, div_lt_iff₀ (by positivity)]
+  linarith
+
+theorem lower [NeZero n] (hk : 3 ≤ k) (hkn : k + 3 ≤ n) :
+    ENNReal.ofReal Polar.bound < Paper.W k n :=
+  lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff (by norm_num : (0 : ℝ) < 963 / 277)).mpr
+    (by norm_num [Polar.bound])) (quantitative hk hkn)
 
 /-- Negative answer to the first question of §6, for a whole range of k,n. -/
 theorem separation [NeZero n] (hk : 3 ≤ k) (hkn : k + 3 ≤ n) (hd : 11 * n ≤ 12 * k) :
