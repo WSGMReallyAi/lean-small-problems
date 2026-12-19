@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旋转黑洞的标量场 · 视界纬度</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#17373b;font:16px/1.7 system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:32px 20px}header,footer{padding:0 8px}small{letter-spacing:.1em;font-weight:600;color:#416669}h1{font-size:clamp(24px,4vw,35px);margin:6px 0;line-height:1.4}
+p{margin:8px 0 18px}.grid{display:grid;grid-template-columns:46% 54%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 32px #2039460b}
+figure{margin:0;background:#102e36;color:#e8f4f3;padding:14px 18px 20px;text-align:center}
+svg{display:block;max-width:350px;width:100%;margin:auto}svg text{fill:#ebf3ee;font-size:14px}figcaption{font-size:14px}section{padding:22px 28px}output,strong{font-variant-numeric:tabular-nums}label{display:flex;justify-content:space-between;font-weight:600}input{width:100%;display:block;margin:9px 0 17px;accent-color:#11776f;cursor:pointer;height:22px}button{border:1px solid #aac6c5;border-radius:20px;padding:6px 11px;background:#fff;color:#185d5b;cursor:pointer}button:hover{background:#edf5ee}
+.read{border-top:1px solid #dce5e2;padding-top:13px;margin:18px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+strong{display:block;font:600 30px/1.35 system-ui,sans-serif;color:#106d68}#explain{font-size:15px;margin:0;min-height:52px}
+footer{font-size:14px;color:#456063;margin-top:20px}summary{cursor:pointer;font-weight:600}a{color:#14635d}
+@media(max-width:690px){.grid{grid-template-columns:1fr}main{padding:18px 12px}section{padding:18px}figure{padding:8px 8px 13px}svg{max-height:235px}}
+</style>
+<main>
+<header><small>旋转黑洞研究 · 小电荷展开</small>
+<h1>旋转越快，视界两极会发生什么？</h1>
+<p>拖动自旋和纬度，比较同一黑洞的选定位置与赤道。自旋超过 0.7071 后，源项开始在极区反号，标量场仍保持方向。</p></header>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 340 322" role="img" aria-label="视界纬度示意图，橙色区域为源项反号区">
+<defs><clipPath id="disk"><circle cx="170" cy="161" r="121"/></clipPath></defs>
+<circle cx="170" cy="161" r="121" fill="#166963"/>
+<g clip-path="url(#disk)" fill="#b64e23"><rect id="north" x="0" y="40" width="340" height="0"/><rect id="south" x="0" y="282" width="340" height="0"/></g>
+<g fill="none" stroke="#c1e0db" stroke-opacity=".54"><circle cx="170" cy="161" r="121"/><ellipse cx="170" cy="161" rx="69" ry="121"/><path d="M170 30 V292 M49 161 H291" stroke-dasharray="4 4"/><path d="M65 100.5 H275 M65 221.5 H275 M109.5 56.2 H230.5 M109.5 265.8 H230.5"/></g>
+<text x="170" y="22" text-anchor="middle">北极</text><text x="170" y="315" text-anchor="middle">南极</text><text x="8" y="166">赤道</text>
+<line id="latline" stroke="#ffe099" stroke-width="2.5"/><circle id="mark" r="6.5" fill="#ffe099" stroke="#112e38" stroke-width="2"/>
+</svg>
+<figcaption id="cap"></figcaption>
+</figure>
+<section>
+<label for="spin">无量纲自旋 |a|/M <output id="j"></output></label>
+<input type="range" id="spin" min="0" max="0.999" step="0.001" value="0.8">
+<label for="latitude">纬度 <output id="lat"></output></label>
+<input type="range" id="latitude" min="-90" max="90" step="1" value="90">
+<button data-val="0">静止</button> <button data-val="0.8">自旋 0.8</button> <button data-val="0.99">接近极端</button>
+<div class="read" aria-live="polite">
+<div>源项相对赤道<strong id="source"></strong></div>
+<div>场强相对赤道<strong id="field"></strong></div>
+</div>
+<p id="explain"></p>
+</section></div>
+<footer>
+<p>图中圆盘只表示纬度。读数是电荷二阶项与各自赤道值的比，适用于平衡向量非零的情形。源项指约化标量方程右端，场强指所求标量向量的长度。任意高阶修正没有画入图中。</p>
+<details><summary>公式与适用范围</summary>
+<p>令 j = |a|/M，k = j/(1 + √(1 − j²))，纬度为 λ，z = k² sin²λ。场强比为 1/(1+z)，源项比为 (1−6z+z²)/(1+z)³。自旋上限取 0.999，避免把极端情形包含进来。只有二阶场强比是这个精确数值。完整约化解另有小电荷下的符号估计。</p>
+</details>
+</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+function update(){
+ const j=+el('spin').value,l=+el('latitude').value,rad=l*Math.PI/180;
+ const k=j/(1+Math.sqrt(1-j*j)),z=(k*Math.sin(rad))**2;
+ const f=1/(1+z),s=(1-6*z+z*z)/(1+z)**3;
+ const t=k===0?1:Math.min(1,(Math.SQRT2-1)/k);
+ const h=121*(1-t),Y=161-121*Math.sin(rad),w=121*Math.cos(rad);
+ el('north').setAttribute('height',h);el('south').setAttribute('y',282-h);el('south').setAttribute('height',h);
+ const line=el('latline');line.setAttribute('x1',170-w);line.setAttribute('x2',170+w);
+ line.setAttribute('y1',Y);line.setAttribute('y2',Y);
+ el('mark').setAttribute('cx',170+w*.54);el('mark').setAttribute('cy',Y);
+ el('j').value=j.toFixed(3);el('lat').value=(l>0?'北纬 ':l<0?'南纬 ':'赤道 ')+Math.abs(l)+'°';
+ el('field').textContent=(100*f).toFixed(1)+'%';
+ el('source').textContent=(s<0?'−':'')+(100*Math.abs(s)).toFixed(1)+'%';
+ el('source').style.color=s<0?'#ab4417':'#106d68';
+ el('cap').textContent=h>0?'橙色为反号区，南北纬 '+(Math.asin(t)*180/Math.PI).toFixed(1)+'° 以外':'此自旋下，整个视界没有反号区';
+ el('explain').textContent=s<0?'这里的源项与赤道异号。场由整个区域的方程和边界条件共同决定，所以仍与赤道同向。':j===0?'静止时，各个纬度的二阶场强都相同。':'这里的源项与赤道同号。试试将位置移到两极，再提高自旋。';
+}
+document.querySelectorAll('input').forEach(n=>n.addEventListener('input',update));
+document.querySelectorAll('button').forEach(n=>n.onclick=()=>{el('spin').value=n.dataset.val;update()});update();
+</script>
+</html>

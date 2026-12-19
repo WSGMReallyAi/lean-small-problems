@@ -88,6 +88,10 @@ public import LeanSmallProblems.RotationMoments
 public import LeanSmallProblems.RotationCoupling
 public import LeanSmallProblems.RotationBalance
 public import LeanSmallProblems.RotationKerr
+public import LeanSmallProblems.RotationJacobi
+public import LeanSmallProblems.RotationScalar
+public import LeanSmallProblems.RotationBarrier
+public import LeanSmallProblems.RotationRemainder
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
