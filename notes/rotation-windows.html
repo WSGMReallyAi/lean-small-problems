@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七电荷模型的两个覆盖区间</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f4;color:#16394b;font:16px/1.68 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}main{max-width:970px;margin:32px auto;padding:0 18px}small,footer{color:#536b75;font-size:14px}h1{font-size:clamp(24px,4vw,36px);margin:4px 0}p{margin:0 0 12px}
+article{background:white;border:1px solid #d5e2e4;border-radius:20px;padding:26px;margin:24px 0}header,.panel{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}output{font-weight:bold;font-size:19px}#answer{font-size:21px;font-weight:700}.yes{color:#006b60}.no{color:#a43c1c}
+.track{position:relative;display:flex;height:54px;margin:48px 10px 12px}.track button{border:0;border-radius:0;margin:0;padding:0;font-weight:600;font-size:16px}.track button:first-child{border-radius:10px 0 0 10px}.track button:nth-child(4){border-radius:0 10px 10px 0}.good{background:#c6ebe0;color:#075c50}.bad{background:repeating-linear-gradient(120deg,#fae2d5,#fae2d5 6px,#f6d9ca 6px,#f6d9ca 8px);color:#8e3415}
+.track span{position:absolute;bottom:59px;transform:translateX(-50%);font-weight:600}.track i{position:absolute;bottom:-5px;height:64px;border-left:2px solid #14354c;pointer-events:none}.track i:before{content:"";display:block;position:absolute;left:-6px;top:-6px;width:10px;height:10px;background:#14354c;border-radius:50%}
+input[type=range]{display:block;margin:0 2px;width:calc(100% - 4px);accent-color:#14354c}input[type=checkbox]{accent-color:#00756a;width:17px;height:17px;vertical-align:middle}button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #aec5c8;color:inherit;background:white;border-radius:8px;padding:6px 10px}button[aria-pressed=true]{background:#164457;color:white}button:hover{filter:brightness(.95)}.ends{display:flex;justify-content:space-between;margin:7px 0 18px}.panel{border-top:1px solid #e0e9e9;padding-top:16px}.panel div{display:flex;gap:6px}.panel label{font-size:15px}section{margin:20px 0 0;padding:18px;border-radius:12px;background:#f3f7f7}section strong{display:block;font-size:19px;margin-bottom:4px}.notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:15px}.notes b{display:block;font-size:19px}a{color:#006a66}
+@media(max-width:620px){main{padding:0 12px;margin:18px auto}article{padding:15px}.track button{font-size:13px}.panel div{width:100%}.panel button{flex:1;padding:6px 2px}.ends{font-size:11px}.notes{gap:8px}.notes b{font-size:16px}output{font-size:16px}#answer{font-size:18px}section{padding:12px}}
+</style>
+<main>
+<small>四维旋转黑洞　/　七个独立电荷　/　证明稿 §12</small>
+<h1>覆盖消失后，在哪里恢复？</h1>
+<p>从左往右拖动，或点击色块查看区间内部。选择精确端点，再切换四次项是否抵消，可以比较三处边界。</p>
+<article>
+<header aria-live="polite"><output id="position"></output><span id="answer"></span></header>
+<div class="track" id="track"><button class="good" id="first">覆盖</button><button class="bad" id="gap">缺解</button><button class="good" id="second">覆盖</button><button class="bad" id="end">缺解</button>
+<span>u₀</span><span>u₁</span><span>u₂</span><i id="marker"></i></div>
+<input aria-label="模型参数 u 的放大位置" type="range" id="slider" min="0" max="2500" value="800">
+<small class="ends"><span>0.0013497280</span><span>0.0013497305</span></small>
+<div class="panel"><div><button id="b0">端点 u₀</button><button id="b1">端点 u₁</button><button id="b2">端点 u₂</button></div>
+<label><input type="checkbox" id="cancel" disabled> 取该端点的抵消强度</label></div>
+<section aria-live="polite"><strong id="power"></strong><div id="message"></div></section>
+</article>
+<div class="notes"><p>中间缺口的宽度<b class="no">4.26354 × 10⁻¹⁰</b></p><p>第二个覆盖区间的宽度<b class="yes">1.01828 × 10⁻⁹</b></p></div>
+<footer>图中只显示 u 轴的一小段。改变 u 会同时改变背景权重和耦合矩阵。覆盖指在该模型内能实现全部足够小的独立电荷变化。缺解表示至少有一个方向无法实现。端点按钮对应精确方程的根，显示值为近似。三个抵消强度各自定义。<a href="https://github.com/WSGMReallyAi/lean-small-problems/blob/main/notes/rotation-windows.md">条件证明和适用范围</a></footer>
+</main>
+<script>
+const id=s=>document.getElementById(s), walls=[574.3773220124139,1000.7314603867007,2019.0141133844078]
+const labels=['u₀','u₁','u₂'], prefix=['0.001349728574377322','0.001349729000731460','0.001349730019014113']
+const slider=id('slider'),cancel=id('cancel')
+let node=-1
+function paint(n=-1){
+ node=n
+ const x=n<0?+slider.value:walls[n]
+ if(n>=0)slider.value=Math.round(x)
+ let region=walls.filter(w=>x>w).length
+ const good=n<0?region%2===0:(!cancel.checked||n===1)
+ cancel.disabled=n<0
+ id('marker').style.left=x/25+'%'
+ id('position').value=n<0?'u = '+(.001349728+x*1e-12).toFixed(12):labels[n]+' ≈ '+prefix[n]
+ id('answer').textContent=good?'局部覆盖':'局部缺解'
+ id('answer').className=good?'yes':'no'
+ for(let i=0;i<3;i++)id('b'+i).setAttribute('aria-pressed',n===i)
+ id('power').textContent=good?'电荷球半径与 '+(n<0?'R²':cancel.checked?'R⁴':'R³')+' 同阶':'没有正半径的中心电荷球'
+ id('message').textContent=n<0?['两个对称节点的临界值为正。这里仍可独立微调全部七个电荷。','沿轴向检验仍能找到解。改用倾斜的电荷方向，才能看出缺口。','同号分支的两个临界值一负一正。全部小电荷变化重新可达。','三个临界值都为负。沿轴向就能找到无法实现的电荷变化。'][region]:!cancel.checked?'四次项非零。把场半径 R 减半，电荷球的标度变为原来的八分之一。':n===1?'五次项与倾斜方向的配对都为负。两者之比为正，覆盖保留，允许的电荷范围进一步缩小。':'五次项为负，方向配对为正。沿选定的正方向，任意小的电荷变化都没有邻近解。'
+}
+const edges=[0,...walls,2500]
+document.querySelectorAll('.track button').forEach((el,i)=>{
+ el.style.width=(edges[i+1]-edges[i])/25+'%'
+ el.onclick=()=>{slider.value=(edges[i+1]+edges[i])/2;paint()}
+})
+document.querySelectorAll('.track span').forEach((el,i)=>{
+ el.style.left=walls[i]/25+'%'
+ id('b'+i).onclick=()=>paint(i)
+})
+slider.oninput=()=>paint()
+cancel.onchange=()=>paint(node)
+paint()
+</script></html>

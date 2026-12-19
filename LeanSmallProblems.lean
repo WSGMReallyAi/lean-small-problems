@@ -251,6 +251,8 @@ public import LeanSmallProblems.RotationFifthBounds
 public import LeanSmallProblems.RotationFourthFold
 public import LeanSmallProblems.RotationCollision
 public import LeanSmallProblems.RotationPuncture
+public import LeanSmallProblems.RotationTailPolar
+public import LeanSmallProblems.RotationTwoWindows
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
