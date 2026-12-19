@@ -11,6 +11,8 @@ public import LeanSmallProblems.CalibrationMinimax
 public import LeanSmallProblems.CHSH
 public import LeanSmallProblems.CHSHMany
 public import LeanSmallProblems.CHSHQuantum
+public import LeanSmallProblems.CHSHFamilies
+public import LeanSmallProblems.CHSHBias
 public import LeanSmallProblems.ClassSizeProduct
 public import LeanSmallProblems.CusickBaseTwo
 public import LeanSmallProblems.CyclotomicGap
