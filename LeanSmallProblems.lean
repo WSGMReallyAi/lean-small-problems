@@ -28,6 +28,8 @@ public import LeanSmallProblems.FairBoundary
 public import LeanSmallProblems.FairSource
 public import LeanSmallProblems.FairShift
 public import LeanSmallProblems.FairWeak
+public import LeanSmallProblems.FairCover
+public import LeanSmallProblems.FairEight
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.PowerSemigroup

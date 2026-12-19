@@ -85,14 +85,14 @@ lemma outside_slots (hu : ∀ i, StrictMono (u i)) (hz : Good u Z) (hy : Feasibl
     omega
 
 /-- Equality in the tier estimate forces every other bundle to cost two. -/
-lemma tight_weights (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
+lemma tight_tier {H : Set G} (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
     (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
-    (hs : ∀ x ∉ Rigid Z ∅, ∀ i, u i {x} < u i (Z i))
-    (tight : (Y j).ncard + (Big Z).ncard + Nat.card I = Nat.card G + 2)
-    (i : I) (hi : i ≠ j) : tier (Rigid Z ∅) 1 (Y i) ≤ 2 := by
+    (hs : ∀ x ∉ H, ∀ i, u i {x} < u i (Z i))
+    (tight : (Y j).ncard + (Y j ∩ H).ncard + Nat.card I * 2 ≥
+      Nat.card G + H.ncard + 2)
+    (i : I) (hi : i ≠ j) : tier (H) 1 (Y i) ≤ 2 := by
   classical
   let := Fintype.ofFinite I
-  let H := Rigid Z ∅
   let w := tier H 1
   have need (l) : 2 ≤ w (Y l) := by
     apply Nat.lt_of_not_ge
@@ -116,8 +116,7 @@ lemma tight_weights (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
     Finset.sum_erase_add _ _ (Finset.mem_univ j)
   have cs : s.card = Nat.card I - 1 := by simp [s,Nat.card_eq_fintype_card]
   have un : w univ = Nat.card G + H.ncard := by simp [w,tier,ncard_univ]
-  have lb : (Y j).ncard ≤ w (Y j) := by simp [w,tier]
-  have hh : H.ncard + (Big Z).ncard ≤ Nat.card I := rigid_size Z ∅
+  have lb : (Y j).ncard + (Y j ∩ H).ncard = w (Y j) := by simp [w,tier]
   change w (Y i) ≤ 2
   rw [cs] at sub
   change (Nat.card I - 1 - 1) * 2 ≤ ∑ l ∈ s.erase i, w (Y l) at sub
@@ -125,18 +124,32 @@ lemma tight_weights (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
   omega
 
 
-lemma saturated_pieces (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
+lemma tight_weights_with (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
+    (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
+    (hs : ∀ x ∉ Rigid Z ∅, ∀ i, u i {x} < u i (Z i))
+    (tight : (Y j).ncard + (Big Z).ncard + Nat.card I +
+      (Y j ∩ Rigid Z ∅).ncard ≥ Nat.card G + 2)
+    (i : I) (hi : i ≠ j) : tier (Rigid Z ∅) 1 (Y i) ≤ 2 := by
+  exact tight_tier hu hz hy hv hs (by have := rigid_size Z ∅; omega) i hi
+
+lemma tight_weights (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
+    (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
+    (hs : ∀ x ∉ Rigid Z ∅, ∀ i, u i {x} < u i (Z i))
+    (tight : (Y j).ncard + (Big Z).ncard + Nat.card I = Nat.card G + 2)
+    (i : I) (hi : i ≠ j) : tier (Rigid Z ∅) 1 (Y i) ≤ 2 := by
+  exact tight_weights_with hu hz hy hv hs (by omega) i hi
+
+lemma outer_pieces (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
     (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
     (full : ∀ x, ∃ i, x ∈ Y i)
     (hs : ∀ x ∉ Rigid Z ∅, ∀ i, u i {x} < u i (Z i))
-    (tight : (Y j).ncard + (Big Z).ncard + Nat.card I = Nat.card G + 2)
-    (avoid : (Y j ∩ Rigid Z ∅).ncard = 0) :
-    Saturated Z Y ∧ (∀ i, i ≠ j → Piece u Z (Y i)) ∧
-      ∀ x ∈ Y j, ∀ i, u i {x} < u i (Z i) := by
-  have dis : Y j ∩ Rigid Z ∅ = ∅ := (ncard_eq_zero (by toFinite_tac)).mp avoid
+    (tight : (Y j).ncard + (Big Z).ncard + Nat.card I +
+      (Y j ∩ Rigid Z ∅).ncard ≥ Nat.card G + 2) :
+    (∀ l ∉ Big Z, Z l ⊆ Y j ∨ ∃ i, Y i = Z l) ∧
+      ∀ i, i ≠ j → Piece u Z (Y i) := by
   have weight (i) (hi : i ≠ j) :
       (Y i).ncard + (Y i ∩ Rigid Z ∅).ncard ≤ 2 := by
-    simpa only [tier,one_mul] using tight_weights hu hz hy hv hs tight i hi
+    simpa only [tier,one_mul] using tight_weights_with hu hz hy hv hs tight i hi
   have ne (i) : (Y i).Nonempty := by
     apply Set.ne_empty_iff_nonempty.mp
     intro e
@@ -146,18 +159,15 @@ lemma saturated_pieces (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
     have := (ncard_pos (s := Y i ∩ Rigid Z ∅) (by toFinite_tac)).mpr ⟨x,hx,h⟩
     exact eq_of_subset_of_ncard_le (singleton_subset_iff.mpr hx)
       (by rw [ncard_singleton]; omega) |>.symm
-  refine ⟨?_,?_,fun x hx ↦ hs x (fun h ↦ by
-    have : x ∈ Y j ∩ Rigid Z ∅ := ⟨hx,h⟩
-    simp [dis] at this)⟩
+  constructor
   · intro l hl
     obtain ⟨x,e⟩ := ncard_eq_one.mp (not_not.mp hl)
     have h : x ∈ Rigid Z ∅ := ⟨l,by simp [hl],by simp [e]⟩
     obtain ⟨i,hi⟩ := full x
-    have ij : i ≠ j := by
-      rintro rfl
-      have : x ∈ Y i ∩ Rigid Z ∅ := ⟨hi,h⟩
-      simp [dis] at this
-    exact ⟨i,(unit i ij x hi h).trans e.symm⟩
+    by_cases ij : i = j
+    · left
+      rw [e,← ij]; exact singleton_subset_iff.mpr hi
+    exact .inr ⟨i,(unit i ij x hi h).trans e.symm⟩
   · intro i hi
     refine ⟨ne i,fun big ↦ ?_⟩
     have low (x) (hx : x ∈ Y i) := hs x (fun h ↦ big (ncard_eq_one.mpr ⟨x,unit i hi x hx h⟩))
@@ -172,6 +182,25 @@ lemma saturated_pieces (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
       exact (low x (ha.1 (by simp [hx])) l).le
     rw [not_nonempty_iff_eq_empty.mp e]
     exact (hu l).monotone (empty_subset _)
+
+lemma saturated_pieces (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
+    (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
+    (full : ∀ x, ∃ i, x ∈ Y i)
+    (hs : ∀ x ∉ Rigid Z ∅, ∀ i, u i {x} < u i (Z i))
+    (tight : (Y j).ncard + (Big Z).ncard + Nat.card I = Nat.card G + 2)
+    (avoid : (Y j ∩ Rigid Z ∅).ncard = 0) :
+    Saturated Z Y ∧ (∀ i, i ≠ j → Piece u Z (Y i)) ∧
+      ∀ x ∈ Y j, ∀ i, u i {x} < u i (Z i) := by
+  have dis : Y j ∩ Rigid Z ∅ = ∅ := (ncard_eq_zero (by toFinite_tac)).mp avoid
+  obtain ⟨sat,pieces⟩ := outer_pieces hu hz hy hv full hs (j := j) (by omega)
+  refine ⟨?_,pieces,fun x hx ↦ hs x (fun h ↦ by
+    have : x ∈ Y j ∩ Rigid Z ∅ := ⟨hx,h⟩
+    simp [dis] at this)⟩
+  intro l hl
+  refine (sat l hl).resolve_left fun sub ↦ ?_
+  obtain ⟨x,hx⟩ := hz.ne l
+  have : x ∈ Y j ∩ Rigid Z ∅ := ⟨sub hx,l,by simp [hl],hx⟩
+  simp [dis] at this
 
 lemma terminal (hu : ∀ i, StrictMono (u i)) (hz : Best u Z)
     (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))

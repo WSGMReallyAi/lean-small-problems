@@ -108,15 +108,17 @@ lemma residual_slots (hu : ∀ i, StrictMono (u i)) (hz : Good u Z) (hy : Feasib
 
 /-- The accessible branch. Slack would permit increasing r in the
 product hypothesis. At equality we can omit one root. -/
-lemma accessible_bound (hu : ∀ i, StrictMono (u i)) (hz : Best u Z)
+lemma accessible_edge (hu : ∀ i, StrictMono (u i)) (hz : Best u Z)
     (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
     (all : ∀ x, ∃ i, x ∈ Y i) (acc : Accessible u Z)
     (low : ∀ x ∉ Rigid Z ∅, ∀ i, u i {x} < u i (Z i))
     (bad : Fails u Y k (Y j)) (size : (Y j).ncard = k + r)
     (hm : Nat.card G = Nat.card I + k + d) (hdk : d ≤ k) (hr : 2 ≤ r)
     (room : (Y j ∩ Rigid Z ∅).ncard + (Big Z).ncard + r ≤ d + 2)
-    (hk : ∀ a b : ℕ, a ≤ Nat.card I → 2 ≤ b → a + b ≤ d + 2 → a * b ≤ k + b + 1) :
-    False := by
+    (hk : ∀ a b : ℕ, a ≤ Nat.card I → 2 ≤ b → a + b ≤ d + 2 → a * b ≤ k + b + 2) :
+    (Y j ∩ Rigid Z ∅).ncard = 0 ∧ (Big Z).ncard + r = d + 2 ∧
+    (Big Z).ncard * r = k + r + 2 ∧
+    (Reach u Z Y j ∩ Big Y).ncard ≤ 1 := by
   let c := (Y j ∩ Rigid Z ∅).ncard
   have hc := ncard_le_ncard (show Y j ∩ Rigid Z ∅ ⊆ Rigid Z ∅ from inter_subset_right)
   have := rigid_size Z ∅
@@ -126,31 +128,54 @@ lemma accessible_bound (hu : ∀ i, StrictMono (u i)) (hz : Best u Z)
   have := block_limit hu hz hv acc bad size low
   have := ncard_inter_add_ncard_sdiff_eq_ncard (Y j) (Rigid Z ∅)
   unfold c at *
-  have avoid : (Y j ∩ Rigid Z ∅).ncard = 0 := by omega
-  have eq : (Big Z).ncard * r = k + r + 1 := by omega
   have big : 2 ≤ (Big Z).ncard := by
     by_contra! h
     have := Nat.mul_le_mul_right r (show (Big Z).ncard ≤ 1 by omega)
     omega
-  have tight : (Big Z).ncard + r = d + 2 := by
+  let a := (Big Z).ncard + (Y j ∩ Rigid Z ∅).ncard
+  have lo : k + r + 1 ≤ a * r := by unfold a; rw [Nat.add_mul]; omega
+  have three : 3 ≤ a := by
+    by_contra! h
+    have := Nat.mul_le_mul_right r (show a ≤ 2 by omega)
+    omega
+  have tight : a + r = d + 2 := by
     by_contra h
-    have t := hk _ (r+1) (ncard_le_card (Big Z)) (by omega) (by omega)
+    have t := hk a (r+1) (by unfold a; omega) (by omega) (by unfold a at *; omega)
     rw [Nat.mul_succ] at t
     omega
-  obtain ⟨sat,pieces,small⟩ := saturated_pieces hu hz.toGood hy hv all low (by omega) avoid
-  obtain ⟨_,pos,lim⟩ := omit_limit hu hz hy hv acc sat pieces bad size small hr (by omega)
+  unfold a at tight
+  obtain ⟨sat,pieces⟩ := outer_pieces hu hz.toGood hy hv all low (j := j) (by omega)
+  obtain ⟨cnt,pos,lim⟩ := omit_subset hu hz hy hv acc sat pieces bad size
+    (show Y j \ Rigid Z ∅ ⊆ Y j from sdiff_subset) (fun x hx ↦ low x hx.2) hr (by omega)
+  exact ⟨by omega,by omega,by omega,by omega⟩
+
+lemma accessible_bound (hu : ∀ i, StrictMono (u i)) (hz : Best u Z)
+    (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
+    (all : ∀ x, ∃ i, x ∈ Y i) (acc : Accessible u Z)
+    (low : ∀ x ∉ Rigid Z ∅, ∀ i, u i {x} < u i (Z i))
+    (bad : Fails u Y k (Y j)) (size : (Y j).ncard = k + r)
+    (hm : Nat.card G = Nat.card I + k + d) (hdk : d ≤ k) (hr : 2 ≤ r)
+    (room : (Y j ∩ Rigid Z ∅).ncard + (Big Z).ncard + r ≤ d + 2)
+    (hk : ∀ a b : ℕ, a ≤ Nat.card I → 2 ≤ b → a + b ≤ d + 2 → a * b ≤ k + b + 1) :
+    False := by
+  obtain ⟨_,t,e,_⟩ := accessible_edge hu hz hy hv all acc low bad size hm hdk hr room
+    (fun a b h l r ↦ (hk a b h l r).trans (by omega))
+  have := hk _ _ (ncard_le_card (Big Z)) hr t.le
   omega
 
 /-- The flexible branch. Losing one intersection good leaves at most
 one exceptional block, so all but one other agent need outside goods. -/
-lemma flexible_bound (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
+lemma flexible_edge (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
     (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
     (bad : Fails u Y k (Y j)) (size : (Y j).ncard = k + r)
     (hm : Nat.card G = Nat.card I + k + d) (hdk : d ≤ k) (hr : 2 ≤ r)
     (room : (Big Z).ncard + (Free Z).ncard + r ≤ d + 2)
     (num : (Big Z).ncard + (Free Z).ncard ≤ Nat.card I) (pos : 0 < k)
-    (hk : ∀ a b : ℕ, a ≤ Nat.card I → 2 ≤ b → a + b ≤ d + 2 → a * b ≤ k + b + 1) :
-    False := by
+    (hk : ∀ a b : ℕ, a ≤ Nat.card I → 2 ≤ b → a + b ≤ d + 2 → a * b ≤ k + b + 2) :
+    (Big Z).ncard + (Free Z).ncard + r = d + 2 ∧
+    ((Big Z).ncard + (Free Z).ncard) * r = k + r + 2 ∧
+    (Y j \ Items Z (Big Z)).ncard = (Free Z).ncard * 2 ∧
+    {i ∈ Big Z | ¬ (Z i ⊆ Y j ∧ (Z i).ncard = r)}.ncard = 2 := by
   let s := min (d + 2 - ((Big Z).ncard + r)) (Nat.card I - (Big Z).ncard)
   have fs : (Free Z).ncard ≤ s := by unfold s; omega
   have lim : (Big Z).ncard + s + r ≤ d + 2 := by unfold s; omega
@@ -161,8 +186,6 @@ lemma flexible_bound (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
   have le : (Y j \ Items Z (Big Z)).ncard ≤ s * 2 := by unfold s; omega
   have c := ncard_inter_add_ncard_sdiff_eq_ncard (Y j) (Items Z (Big Z))
   have loss := deficit hz hv bad size (by omega)
-  have few : {i ∈ Big Z | ¬ (Z i ⊆ Y j ∧ (Z i).ncard = r)}.ncard ≤ 1 := by omega
-  have slots := residual_slots hu hz hy hv few
   have o : (Y j ∩ Items Z (Big Z)).ncard < (Big Z).ncard * r := by
     by_contra! h
     have all := (overlap hz hv bad).2 (by rw [size,Nat.add_sub_cancel_left]; omega)
@@ -171,24 +194,97 @@ lemma flexible_bound (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
     by_cases e : (Big Z).ncard = 0
     · rw [e,zero_mul] at loss
       omega
+    have small : (Big Z).ncard + s ≤ 2 := by omega
+    have a := Nat.mul_le_mul_right r small
+    rw [Nat.add_mul] at a
     have one : (Big Z).ncard = 1 := by omega
     rw [one,one_mul] at loss
     omega
-  have small : (Big Z).ncard + s ≤ 2 := by omega
-  have t := Nat.mul_le_mul_right r small
-  rw [Nat.add_mul] at t
-  have one : (Big Z).ncard + s ≤ 1 := by omega
-  have := Nat.mul_le_mul_right r one
-  rw [Nat.add_mul] at this
+  have three : 3 ≤ (Big Z).ncard + s := by
+    by_contra! h
+    have t := Nat.mul_le_mul_right r (show (Big Z).ncard + s ≤ 2 by omega)
+    rw [Nat.add_mul] at t
+    have small : (Big Z).ncard + s ≤ 1 := by omega
+    have := Nat.mul_le_mul_right r small
+    rw [Nat.add_mul] at this
+    omega
+  have tight : (Big Z).ncard + s + r = d + 2 := by
+    by_contra h
+    have t := hk ((Big Z).ncard + s) (r+1) (by unfold s; omega) (by omega) (by omega)
+    rw [Nat.mul_succ,Nat.add_mul] at t
+    omega
+  have many : 2 ≤ {i ∈ Big Z | ¬ (Z i ⊆ Y j ∧ (Z i).ncard = r)}.ncard := by
+    by_contra h
+    have slots := residual_slots hu hz hy hv (show
+      {i ∈ Big Z | ¬ (Z i ⊆ Y j ∧ (Z i).ncard = r)}.ncard ≤ 1 by omega)
+    have ge : 3 ≤ r := by
+      by_contra! h'
+      have := Nat.mul_le_mul_right r (show (Big Z).ncard + s ≤ 3 by omega)
+      rw [Nat.add_mul] at this
+      omega
+    have := Nat.mul_le_mul_left s ge
+    omega
+  have eq : (Free Z).ncard = s := by omega
+  rw [eq,Nat.add_mul]
+  exact ⟨tight,by omega,by omega,by omega⟩
+
+lemma flexible_bound (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
+    (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
+    (bad : Fails u Y k (Y j)) (size : (Y j).ncard = k + r)
+    (hm : Nat.card G = Nat.card I + k + d) (hdk : d ≤ k) (hr : 2 ≤ r)
+    (room : (Big Z).ncard + (Free Z).ncard + r ≤ d + 2)
+    (num : (Big Z).ncard + (Free Z).ncard ≤ Nat.card I) (pos : 0 < k)
+    (hk : ∀ a b : ℕ, a ≤ Nat.card I → 2 ≤ b → a + b ≤ d + 2 → a * b ≤ k + b + 1) :
+    False := by
+  obtain ⟨t,e,_⟩ := flexible_edge hu hz hy hv bad size hm hdk hr room num pos
+    (fun a b h l r ↦ (hk a b h l r).trans (by omega))
+  have := hk _ _ num hr t.le
   omega
 
-theorem shifted_boundary [Nonempty I] (hu : ∀ i, StrictMono (u i))
-    (hm : Nat.card G = Nat.card I + k + d)
-    (hdk : d ≤ k) (hd2 : 2 ≤ d)
-    (hk : ∀ a r : ℕ, a ≤ Nat.card I → 2 ≤ r → a + r ≤ d + 2 → a * r ≤ k + r + 1) :
-    ∃ X, Feasible X ∧ (∀ x, ∃ i, x ∈ X i) ∧ Efficient u X ∧ UniformEF k u X := by
+/-- At equality, each other bundle is either a singleton or a pair of
+goods strictly below every agent's initial value. -/
+def SmallOutside (u : I → Set G → R) (Z Y : I → Set G) (j : I) : Prop :=
+  ∀ i, i ≠ j → (Y i).ncard = 1 ∨
+    ((Y i).ncard = 2 ∧ ∀ x ∈ Y i, ∀ l, u l {x} < u l (Z l))
+
+lemma outer_small {H : Set G} (hu : ∀ i, StrictMono (u i)) (hz : Good u Z)
+    (hy : Feasible Y) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
+    (hs : ∀ x ∉ H, ∀ i, u i {x} < u i (Z i))
+    (tight : (Y j).ncard + (Y j ∩ H).ncard + Nat.card I * 2 ≥
+      Nat.card G + H.ncard + 2) : SmallOutside u Z Y j := by
+  intro i hi
+  have w := tight_tier hu hz hy hv hs tight i hi
+  simp only [tier,one_mul] at w
+  have ne : (Y i).Nonempty := ne_empty_iff_nonempty.mp fun e ↦
+    (hu i (empty_ssubset.mpr (hz.ne i))).not_ge (by simpa [e] using hv i)
+  have := (ncard_pos (by toFinite_tac)).mpr ne
+  by_cases h : (Y i).ncard = 1
+  · exact .inl h
+  refine .inr ⟨by omega,fun x hx ↦ hs x (fun he ↦ ?_)⟩
+  have := (ncard_pos (by toFinite_tac)).mpr (show (Y i ∩ H).Nonempty from ⟨x,hx,he⟩)
+  omega
+
+/-- The two possible obstructions when the product bound is relaxed by one. -/
+def Edge (u : I → Set G → R) (Z Y : I → Set G) (k d : ℕ) (j : I) : Prop :=
+  ∃ a r : ℕ, a ≤ Nat.card I ∧ 2 ≤ r ∧ a + r = d + 2 ∧ a * r = k + r + 2 ∧
+    (Y j).ncard = k + r ∧ SmallOutside u Z Y j ∧
+    ((a = (Big Z).ncard ∧ (Y j ∩ Rigid Z ∅).ncard = 0 ∧
+      (Reach u Z Y j ∩ Big Y).ncard ≤ 1) ∨
+    (a = (Big Z).ncard + (Free Z).ncard ∧ a < Nat.card I ∧
+      (Y j \ Items Z (Big Z)).ncard = (Free Z).ncard * 2 ∧
+      {i ∈ Big Z | ¬ (Z i ⊆ Y j ∧ (Z i).ncard = r)}.ncard = 2))
+
+/-- One Pareto allocation controls all budgets at once. Its construction
+does not use the budget or the arithmetic product bound. -/
+theorem simultaneous_edges [Nonempty I] (hu : ∀ i, StrictMono (u i))
+    (enough : Nat.card I ≤ Nat.card G) :
+    ∃ Z Y, Best u Z ∧ Feasible Y ∧ (∀ x, ∃ i, x ∈ Y i) ∧ Efficient u Y ∧
+      (∀ i, u i (Z i) ≤ u i (Y i)) ∧
+      ∀ k d : ℕ, Nat.card G = Nat.card I + k + d → d ≤ k → 2 ≤ d →
+        (∀ a r : ℕ, a ≤ Nat.card I → 2 ≤ r → a + r ≤ d + 2 → a * r ≤ k + r + 2) →
+        ∀ j, Fails u Y k (Y j) → Edge u Z Y k d j := by
   classical
-  obtain ⟨Z,hz⟩ := best_exists u (by omega)
+  obtain ⟨Z,hz⟩ := best_exists u enough
   obtain ⟨T,ht,ac,weak,strict⟩ := pool_or_access hz
   have choose : ∃ D ⊆ T, D.ncard ≤ (Free Z).ncard ∧
       (T = ∅ ∨ D.ncard = (Free Z).ncard) := by
@@ -201,15 +297,19 @@ theorem shifted_boundary [Nonempty I] (hu : ∀ i, StrictMono (u i))
   obtain ⟨A,ha,hv,up,_⟩ := boost hz.alloc hu D dc
   obtain ⟨Y,hy,hy',po,vy⟩ := extend hu ha
   have value (i) := (hv i).trans (vy i)
-  refine ⟨Y,hy,hy',po,fun j ↦ ?_⟩
+  refine ⟨Z,Y,hz,hy,hy',po,value,fun k d hm hdk hd2 hk j bad ↦ ?_⟩
   have est := estimate ht hd hu hz.toGood hy value
     (fun i hi ↦ (up i hi).trans_le (vy i)) weak strict hm j
   by_cases small : (Y j).ncard ≤ k
-  · refine ⟨_,Subset.rfl,small,fun i ↦ ?_⟩
+  · exfalso
+    apply bad
+    refine ⟨_,Subset.rfl,small,fun i ↦ ?_⟩
     rw [sdiff_self]
     exact (hu i).monotone (empty_subset _)
   by_cases mid : (Y j).ncard = k + 1
-  · have ex : (Y j \ Rigid Z T).Nonempty := by
+  · exfalso
+    apply bad
+    have ex : (Y j \ Rigid Z T).Nonempty := by
       have := ncard_inter_add_ncard_sdiff_eq_ncard (Y j) (Rigid Z T)
       by_contra hn
       have no := not_nonempty_iff_eq_empty.mp hn
@@ -235,16 +335,58 @@ theorem shifted_boundary [Nonempty I] (hu : ∀ i, StrictMono (u i))
   let r := (Y j).ncard - k
   have hr : 2 ≤ r := by unfold r; omega
   have total : (Y j).ncard = k + r := by unfold r; omega
-  change ∃ E ⊆ Y j, E.ncard ≤ k ∧ Safe u Y (Y j \ E)
-  by_contra bad
-  rcases alt with e | e
+  by_cases hEmpty : T = ∅
   · subst T
-    exact accessible_bound hu hz hy value hy' (ac rfl) (fun x hx i ↦ strict x hx i (by simp))
+    have low := fun x hx i ↦ strict x hx i (by simp)
+    obtain ⟨avoid,t,eq,cnt⟩ := accessible_edge hu hz hy value hy' (ac rfl) low
       bad total hm hdk hr (by omega) hk
+    refine ⟨_,r,ncard_le_card (Big Z),hr,t,eq,total,?_,.inl ⟨rfl,avoid,cnt⟩⟩
+    exact outer_small hu hz.toGood hy value low (by have := rigid_size Z ∅; omega)
+  have e := alt.resolve_left hEmpty
   have cD := ncard_le_card (D ∪ Big Z)
   rw [ncard_union_eq (ht.mono_left hd)] at cD
-  exact flexible_bound hu hz.toGood hy value bad total hm hdk hr (by omega) (by omega)
-    (by omega) hk
+  have num : (Big Z).ncard + (Free Z).ncard ≤ Nat.card I := by omega
+  obtain ⟨t,eq,w,loss⟩ := flexible_edge hu hz.toGood hy value bad total hm hdk hr
+    (by omega) num (by omega) hk
+  have lt : (Big Z).ncard + (Free Z).ncard < Nat.card I := by
+    have := many hz hu ht (ne_empty_iff_nonempty.mp hEmpty) strict weak
+    have hT := ncard_le_card (T ∪ Big Z)
+    rw [ncard_union_eq ht] at hT
+    omega
+  refine ⟨_,r,num,hr,t,eq,total,?_,.inr ⟨rfl,lt,w,loss⟩⟩
+  let Q := Items Z (Big Z)
+  have low (x) (hx : x ∉ Qᶜ) (i) : u i {x} < u i (Z i) := by
+    obtain ⟨l,hl,h⟩ := (show x ∈ Q from not_not.mp hx)
+    exact hz.low l hl x h i
+  apply outer_small hu hz.toGood hy value low
+  rw [← sdiff_eq]
+  have := ncard_add_ncard_compl Q
+  have q := stock Z
+  unfold Q at *
+  omega
+
+theorem edge_boundary [Nonempty I] (hu : ∀ i, StrictMono (u i))
+    (hm : Nat.card G = Nat.card I + k + d)
+    (hdk : d ≤ k) (hd2 : 2 ≤ d)
+    (hk : ∀ a r : ℕ, a ≤ Nat.card I → 2 ≤ r → a + r ≤ d + 2 → a * r ≤ k + r + 2) :
+    ∃ Z Y, Best u Z ∧ Feasible Y ∧ (∀ x, ∃ i, x ∈ Y i) ∧ Efficient u Y ∧
+      (∀ i, u i (Z i) ≤ u i (Y i)) ∧ ∀ j, Fails u Y k (Y j) → Edge u Z Y k d j := by
+  obtain ⟨Z,Y,hz,hy,full,po,hv,e⟩ := simultaneous_edges hu (by omega)
+  exact ⟨Z,Y,hz,hy,full,po,hv,e k d hm hdk hd2 hk⟩
+
+theorem shifted_boundary [Nonempty I] (hu : ∀ i, StrictMono (u i))
+    (hm : Nat.card G = Nat.card I + k + d)
+    (hdk : d ≤ k) (hd2 : 2 ≤ d)
+    (hk : ∀ a r : ℕ, a ≤ Nat.card I → 2 ≤ r → a + r ≤ d + 2 → a * r ≤ k + r + 1) :
+    ∃ X, Feasible X ∧ (∀ x, ∃ i, x ∈ X i) ∧ Efficient u X ∧ UniformEF k u X := by
+  obtain ⟨Z,Y,_,hy,full,po,_,lim⟩ := edge_boundary (k := k) hu hm hdk hd2
+    (fun a r b e c ↦ (hk a r b e c).trans (by omega))
+  refine ⟨Y,hy,full,po,fun j ↦ ?_⟩
+  change ∃ E ⊆ Y j, E.ncard ≤ k ∧ Safe u Y (Y j \ E)
+  by_contra bad
+  obtain ⟨a,r,ha,hr,t,eq,_⟩ := lim j bad
+  have := hk a r ha hr t.le
+  omega
 
 end FairMany.Growing
 
