@@ -272,6 +272,9 @@ public import LeanSmallProblems.RotationBoostSeed
 public import LeanSmallProblems.RotationDilation
 public import LeanSmallProblems.RotationVacuumInverse
 public import LeanSmallProblems.RotationVacuumGauge
+public import LeanSmallProblems.RotationUniformResponse
+public import LeanSmallProblems.RotationMassControl
+public import LeanSmallProblems.RotationPrescribedData
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
