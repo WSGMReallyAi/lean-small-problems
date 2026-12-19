@@ -131,6 +131,11 @@ public import LeanSmallProblems.RotationEnergyRadius
 public import LeanSmallProblems.RotationEnergyFrame
 public import LeanSmallProblems.RotationEnergyOrders
 public import LeanSmallProblems.RotationEnergyExample
+public import LeanSmallProblems.RotationLift
+public import LeanSmallProblems.RotationEnds
+public import LeanSmallProblems.RotationWeyl
+public import LeanSmallProblems.RotationCorner
+public import LeanSmallProblems.RotationHorizon
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
