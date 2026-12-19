@@ -4,7 +4,7 @@
 
 ## 原题到底要求什么
 
-核实 [arXiv 摘要及版本历史](https://arxiv.org/abs/2607.03564)，本轮所见最新为 Sun 和 Zhu 的 [v2，2026-10-10](https://arxiv.org/pdf/2607.03564v2)。以 PDF 页码为准。第 7 页 §6 第二问要求每个固定 k 存在某个 nₖ，使所有 n>nₖ 满足 Wₖ(n)=2n/k−1。第一问是能否对每个 n 仅以 polar metrics 求出同一最坏值，是不同的问题。主文用 n 表示候选人数。不要把早期索引的随机化题名或其他论文中 n 表示选民数的写法带入本题。
+核实 [arXiv 摘要及版本历史](https://arxiv.org/abs/2607.03564)，本轮所见最新为 Sun 和 Zhu 的 [v2，2026-10-10](https://arxiv.org/pdf/2607.03564v2)。以 PDF 页码为准。第 7 页 §6 第二问要求每个固定 k 存在某个 nₖ，使所有 n>nₖ 满足 Wₖ(n)=2n/k−1。第一问是能否对每个 n 仅以 polar metrics 求出同一最坏值，另见[四组票反例与查重](top-k-polar.md)。主文用 n 表示候选人数。不要把早期索引的随机化题名或其他论文中 n 表示选民数的写法带入本题。
 
 **结论**　旧定理的表述经过了等价改写，在所断言的范围内给出了原题的肯定答案。它比单纯的存在命题多给了一个可取的阈值。新模块 [TopKPaper](../LeanSmallProblems/TopKPaper.lean) 直接定义论文的 W，形式化了改写的依据和原题的存在量词。以下用 [TopKVoting](../LeanSmallProblems/TopKVoting.lean) 的短名称及 Paper 命名空间定位。
 

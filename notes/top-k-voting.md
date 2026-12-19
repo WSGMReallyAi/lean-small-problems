@@ -4,7 +4,7 @@
 
 Sun 和 Zhu，[Deterministic Metric Distortion of Top-2 Voting，v2](https://arxiv.org/pdf/2607.03564v2)，§6 最后一问。每人只按顺序报告前 k 名，候选人数为 n。作者问，对每个固定 k，是否存在 nₖ，使所有 n > nₖ 都有 Wₖ(n) = 2n/k − 1。
 
-[TopKVoting.sharp](../LeanSmallProblems/TopKVoting.lean) 给出肯定答案。对每个 k ≥ 1 可取 nₖ = k²+k。没有断言这是最小值。例如 k=2 时论文已证 n>5 就够了。未解决 §6 另一问，即一般 n、k 的最坏情形能否只考虑 polar metrics。
+[TopKVoting.sharp](../LeanSmallProblems/TopKVoting.lean) 给出肯定答案。对每个 k ≥ 1 可取 nₖ = k²+k。没有断言这是最小值。例如 k=2 时论文已证 n>5 就够了。§6 另一问，即一般 n、k 的最坏情形能否只考虑 polar metrics，后续已有[否定答案](top-k-polar.md)。
 
 ## 模型与规则
 

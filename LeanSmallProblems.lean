@@ -61,3 +61,6 @@ public import LeanSmallProblems.TopKLinear
 public import LeanSmallProblems.TopKPaper
 public import LeanSmallProblems.TopKBarrier
 public import LeanSmallProblems.TopKGolden
+public import LeanSmallProblems.TopKPolar
+public import LeanSmallProblems.TopKNonpolar
+public import LeanSmallProblems.TopKBiased
