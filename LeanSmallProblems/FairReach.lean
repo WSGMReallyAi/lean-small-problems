@@ -176,11 +176,21 @@ lemma threat (hv : ∀ i, u i (Z i) ≤ u i (Y i)) (bad : Fails u Y k B)
   exact fun i ↦ (safe i).trans (hv i)
 
 
+/-- It suffices to optimize against old bundles and new pieces up to r. -/
+def LocalBest (u : I → Set G → R) (Z : I → Set G) (r : ℕ) : Prop :=
+  ∀ X, Good u X → (∀ l, (X l).ncard ≤ r ∨ ∃ i, X l = Z i) →
+    (∀ l, u l (Z l) ≤ u l (X l)) → ∀ l, u l (X l) ≤ u l (Z l)
+
+omit [Finite I] [Finite G] in
+lemma Best.localBest (hz : Best u Z) (r : ℕ) : LocalBest u Z r :=
+  fun X a _ h ↦ (hz.opt X a h).1
+
 omit [Finite G] in
 /-- If each original block can use some unused goods to form a disjoint,
 strictly desired piece, one can improve along a cycle. Agents off the
 cycle retain their original bundles. -/
-theorem block_cycle_on {S P : Set I} (hz : Best u Z)
+theorem block_cycle_local {S P : Set I} (hz : Good u Z)
+    (opt : LocalBest u Z r) (sizes : ∀ l, (X l).ncard ≤ r ∨ ∃ i, X l = Z i)
     (acc : ∀ U, S ⊆ U → SinglesClosed u Z U → ∀ i ∉ P, i ∈ U)
     (non : S.Nonempty) (hx : Feasible X)
     (hs : ∀ i, X i ⊆ Z i ∪ Free Z)
@@ -206,7 +216,7 @@ theorem block_cycle_on {S P : Set I} (hz : Best u Z)
   have pieces (i) : Piece u Z (A i) := by
     unfold A
     split
-    · exact hz.toGood.piece i
+    · exact hz.piece i
     · exact hp _
   have val (i) : u i (Z i) ≤ u i (A i) := by
     by_cases e : i = q
@@ -230,8 +240,25 @@ theorem block_cycle_on {S P : Set I} (hz : Best u Z)
     · rename_i _ el
       exact hf ((cross _ _ _ hl hi).symm.trans el.1)
     exact hf (hx hi hl)
-  exact hq.not_ge (by rw [← aq]; exact (hz.opt A (good_of_pieces ha pieces val) val).1 q)
+  have caps (l) : (A l).ncard ≤ r ∨ ∃ i, A l = Z i := by
+    unfold A
+    split
+    · exact .inr ⟨l,rfl⟩
+    exact sizes _
+  exact hq.not_ge (by rw [← aq]; exact opt A (good_of_pieces ha pieces val) caps val q)
 
+
+omit [Finite G] in
+theorem block_cycle_on {S P : Set I} (hz : Best u Z)
+    (acc : ∀ U, S ⊆ U → SinglesClosed u Z U → ∀ i ∉ P, i ∈ U)
+    (non : S.Nonempty) (hx : Feasible X)
+    (hs : ∀ i, X i ⊆ Z i ∪ Free Z)
+    (keep : ∀ i ∉ Big Z, X i = Z i)
+    (hp : ∀ i, Piece u Z (X i)) (want : ∀ i ∈ S, ∃ q ∉ P, u q (Z q) < u q (X i)) :
+    False := by
+  obtain ⟨r,h⟩ := (finite_range (fun i ↦ (X i).ncard)).bddAbove
+  exact block_cycle_local hz.toGood (hz.localBest r)
+    (fun i ↦ .inl (h (mem_range_self i))) acc non hx hs keep hp want
 
 omit [Finite G] in
 theorem block_cycle (hz : Best u Z) (acc : Accessible u Z)
@@ -324,8 +351,8 @@ lemma desired_piece (hu : ∀ i, StrictMono (u i))
 
 /-- Complete a selected family of blocks from V. Only agents who can
 strictly prefer a candidate piece have to be accessible from the family. -/
-theorem parts_limit {S P : Set I} {V : Set G}
-    (hu : ∀ i, StrictMono (u i)) (hz : Best u Z)
+theorem parts_local {S P : Set I} {V : Set G}
+    (hu : ∀ i, StrictMono (u i)) (hz : Good u Z) (opt : LocalBest u Z r)
     (hv : ∀ i, u i (Z i) ≤ u i (Y i))
     (bad : Fails u Y k B) (size : B.ncard = k + r)
     (acc : ∀ U, S ⊆ U → SinglesClosed u Z U → ∀ i ∉ P, i ∈ U)
@@ -370,17 +397,33 @@ theorem parts_limit {S P : Set I} {V : Set G}
       · exact ha (inside _ a hi) (inside _ b hl)
       exact compat _ _ _ hi (stay l b ▸ hl)
     exact (compat _ _ _ hl (stay i a ▸ hi)).symm
-  apply block_cycle_on hz acc non hx bound (fun i hi ↦ stay i (fun h ↦ hi (sm h)))
+  have caps (i) : (X i).ncard ≤ r ∨ ∃ l, X i = Z l := by
+    by_cases h : i ∈ S
+    · exact .inl ((ncard_le_ncard (inside i h)).trans (hp i h).2.le)
+    exact .inr ⟨i,stay i h⟩
+  apply block_cycle_local hz opt caps acc non hx bound (fun i hi ↦ stay i (fun h ↦ hi (sm h)))
   · intro i
     by_cases h : i ∈ S
     · simpa [X,h] using cp i h
-    rw [stay i h]; exact hz.toGood.piece i
+    rw [stay i h]; exact hz.piece i
   intro i hi
   obtain ⟨q,hq⟩ := cw i hi
   have subC := (cs i hi).trans ((hp i hi).1.trans inter_subset_left)
   have sizeC := (ncard_le_ncard (cs i hi)).trans (hp i hi).2.le
   refine ⟨q,fun h ↦ hq.not_ge (avoid _ subC (cp i hi) sizeC q h),?_⟩
   simpa [X,hi] using hq
+
+theorem parts_limit {S P : Set I} {V : Set G}
+    (hu : ∀ i, StrictMono (u i)) (hz : Best u Z)
+    (hv : ∀ i, u i (Z i) ≤ u i (Y i))
+    (bad : Fails u Y k B) (size : B.ncard = k + r)
+    (acc : ∀ U, S ⊆ U → SinglesClosed u Z U → ∀ i ∉ P, i ∈ U)
+    (non : S.Nonempty) (sm : S ⊆ Big Z) (vb : V ⊆ B)
+    (sub : V ⊆ Items Z S ∪ Free Z)
+    (low : ∀ x ∈ V, ∀ i, u i {x} < u i (Z i))
+    (avoid : ∀ C ⊆ V, Piece u Z C → C.ncard ≤ r → ∀ q ∈ P, u q C ≤ u q (Z q)) :
+    V.ncard < S.ncard * r := by
+  exact parts_local hu hz.toGood (hz.localBest r) hv bad size acc non sm vb sub low avoid
 
 /-- A failed bundle cannot contain enough ordinary goods to complete
 every initial block if the original singletons are accessible. -/

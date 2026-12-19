@@ -87,11 +87,13 @@ theorem pool_or_access (hz : Best u Z) :
 
 omit [Finite G] in
 /-- Fill the transported gap with part of the removed bundle. -/
-lemma fill (hx : Feasible X) (hv : ∀ i, u i (Z i) ≤ u i (X i))
+lemma fill_caps {r : ℕ} (cap : ∀ i, i ≠ p → (X i).ncard ≤ r) (c : B.ncard ≤ r)
+    (hx : Feasible X) (hv : ∀ i, u i (Z i) ≤ u i (X i))
     (hp : ∀ i, i ≠ p → Piece u Z (X i))
     (hq : q ∈ Reach u Z X p) (hb : B ⊆ X p) (piece : Piece u Z B)
     (gain : u q (Z q) ≤ u q B) :
-    ∃ A, Good u A ∧ (∀ i, u i (Z i) ≤ u i (A i)) ∧ A q = B ∧ X p \ B ⊆ Free A := by
+    ∃ A, Good u A ∧ (∀ i, u i (Z i) ≤ u i (A i)) ∧ A q = B ∧ (∀ l, (A l).ncard ≤ r) ∧
+      X p \ B ⊆ Free A := by
   classical
   obtain ⟨f,hf,he,hw⟩ := move hq
   let A (i : I) := if i = q then B else X (f i)
@@ -107,14 +109,30 @@ lemma fill (hx : Feasible X) (hv : ∀ i, u i (Z i) ≤ u i (X i))
     have t : u i (Z i) ≤ u i (X (f i)) :=
       (hw i e).elim (fun a ↦ by rw [← a]; exact hv i) id
     simpa [A,e] using t
-  refine ⟨A,good_of_pieces ha ?_ val,val,aq,?_⟩
+  refine ⟨A,good_of_pieces ha ?_ val,val,aq,?_,?_⟩
   · intro i
     by_cases e : i = q
     · rwa [e,aq]
     simpa [A,e] using hp (f i) (fun h ↦ e (hf (h.trans he.symm)))
+  · intro i
+    by_cases e : i = q
+    · rwa [e,aq]
+    simpa [A,e] using cap (f i) (fun h ↦ e (hf (h.trans he.symm)))
   rintro x ⟨h,hn⟩ i hi
   have e : i = q := hf ((hx (sub i hi) h).trans he.symm)
   exact hn (by rwa [← aq,← e])
+
+omit [Finite G] in
+lemma fill (hx : Feasible X) (hv : ∀ i, u i (Z i) ≤ u i (X i))
+    (hp : ∀ i, i ≠ p → Piece u Z (X i))
+    (hq : q ∈ Reach u Z X p) (hb : B ⊆ X p) (piece : Piece u Z B)
+    (gain : u q (Z q) ≤ u q B) :
+    ∃ A, Good u A ∧ (∀ i, u i (Z i) ≤ u i (A i)) ∧ A q = B ∧ X p \ B ⊆ Free A := by
+  obtain ⟨r,h⟩ := (finite_range (fun i ↦ (X i).ncard)).bddAbove
+  obtain ⟨A,a,v,e,_,f⟩ := fill_caps (r := max r B.ncard)
+    (fun i _ ↦ (h (mem_range_self i)).trans (le_max_left _ _))
+    (le_max_right _ _) hx hv hp hq hb piece gain
+  exact ⟨A,a,v,e,f⟩
 
 /-- The part of a failing bundle outside any cheap replacement remains
 large enough to supply a further strict improvement. -/

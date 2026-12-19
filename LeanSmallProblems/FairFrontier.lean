@@ -307,41 +307,40 @@ lemma Growing.Best.only_singleton {Z : I → Set G} (hz : Best u Z)
   exact h ⟨l,(eq_of_subset_of_ncard_le (singleton_subset_iff.mpr hl)
     (by rw [ncard_singleton]; exact (show (Z l).ncard = 1 from e).le)).symm⟩
 
-/-- At the next boundary the product has two possible maximizers.
-Eliminating the full-population one leaves exactly one singleton in
-every Best reference, and also in the selected Pareto allocation. -/
-theorem one_singleton {p : ℕ} (hu : ∀ i, StrictMono (u i))
-    (n : Nat.card I = p + 2) (hp : 2 ≤ p) (prod : p * (p + 1) = k + 2)
-    (m : Nat.card G = k + 3 * p + 2)
+/-- At either of the adjacent product maxima, only the one-singleton case remains. -/
+theorem singleton_edge {p : ℕ} (hu : ∀ i, StrictMono (u i))
+    (n : Nat.card I = p + 2) (hp : 2 ≤ p)
+    (hr : 3 ≤ r) (lo : p ≤ r) (hi : r ≤ p + 1) (prod : p * r = k + 2)
+    (m : Nat.card G = k + 2 * p + r + 1)
     (no : ¬ ∃ Y, Partitioned Y ∧ Efficient u Y ∧ UniformEF k u Y)
     {Z : I → Set G} (hz : Best u Z) :
     (Big Z).ncard = p + 1 ∧
       ∃ Y, Partitioned Y ∧ Efficient u Y ∧ (∀ i, u i (Z i) ≤ u i (Y i)) ∧
-        ∃ j, Fails u Y k (Y j) ∧ (Y j).ncard = k + p + 1 ∧
+        ∃ j, Fails u Y k (Y j) ∧ (Y j).ncard = k + r ∧
           {i | (Y i).ncard = 2}.ncard = p ∧ SmallOutside u Z Y j ∧
           ∃ l t x, Z l = {x} ∧ Y t = {x} := by
-  have lim (a b : ℕ) (ha : a ≤ Nat.card I) (room : a + b ≤ 2 * p + 2) :
+  have lim (a b : ℕ) (ha : a ≤ Nat.card I) (room : a + b ≤ p + r + 1) :
       a * b ≤ k + b + 2 ∧ (a * b = k + b + 2 → a = p + 1 ∨ a = Nat.card I) := by
     by_cases h : a = Nat.card I
     · subst a
       rw [n,Nat.add_mul]
-      have := Nat.mul_le_mul_left p (show b ≤ p by omega)
-      rw [Nat.mul_succ] at prod
+      have := Nat.mul_le_mul_left p (show b + 1 ≤ r by omega)
+      rw [Nat.mul_succ] at this
       omega
-    have t := end_product (N := p + 1) (r := p + 1) (k := k) (by omega) (by omega)
+    have t := end_product (N := p + 1) (r := r) (k := k) (by omega) (by omega)
       (by rw [Nat.add_sub_cancel]; exact prod.le) a b (by omega) (by omega)
     exact ⟨t.1,fun e ↦ .inl (t.2 e)⟩
-  have dk : 2 * p ≤ k := by
-    have := Nat.mul_le_mul_right p hp
-    rw [Nat.mul_succ] at prod
+  have dk : p + r - 1 ≤ k := by
+    have := Nat.mul_le_mul_right r hp
+    have := Nat.mul_le_mul_left p hr
     omega
   obtain ⟨Y,hy,full,po,hv,h⟩ := hz.edges hu
   have fail : ¬ UniformEF k u Y := fun t ↦ no ⟨Y,⟨hy,full⟩,po,t⟩
   obtain ⟨j,bad⟩ := not_forall.mp fail
   obtain ⟨a,b,ha,hb,room,t,size,small,alt⟩ :=
-    h k (2 * p) (by omega) dk (by omega) (fun i l hi _ w ↦ (lim i l hi w).1) j bad
+    h k (p + r - 1) (by omega) dk (by omega) (fun i l hi _ w ↦ (lim i l hi (by omega)).1) j bad
   have eq : a = p + 1 := by
-    rcases (lim a b ha room.le).2 t with e|e
+    rcases (lim a b ha (by omega)).2 t with e|e
     · exact e
     subst a
     have big : Big Z = univ := by
@@ -350,7 +349,7 @@ theorem one_singleton {p : ℕ} (hu : ∀ i, StrictMono (u i))
       exact False.elim (lt_irrefl _ z.2.1)
     exact False.elim (no (full_restart hu hz ⟨hy,full⟩ hv bad size big
       (by omega) hb (by omega) t (by omega)))
-  have b' : b = p + 1 := by omega
+  have b' : b = r := by omega
   have blocks : (Big Z).ncard = p + 1 := by
     rcases alt with z|⟨z,_,w,loss⟩
     · exact z.1.symm.trans eq
@@ -379,5 +378,21 @@ theorem one_singleton {p : ℕ} (hu : ∀ i, StrictMono (u i))
     exact (hz.only_singleton hu (by omega) x h' t).not_ge (by rw [← v]; exact hv t)
   obtain ⟨l,z⟩ := old
   exact ⟨l,t,x,z,v⟩
+
+/-- At the next boundary the product has two possible maximizers.
+Eliminating the full-population one leaves exactly one singleton in
+every Best reference, and also in the selected Pareto allocation. -/
+theorem one_singleton {p : ℕ} (hu : ∀ i, StrictMono (u i))
+    (n : Nat.card I = p + 2) (hp : 2 ≤ p) (prod : p * (p + 1) = k + 2)
+    (m : Nat.card G = k + 3 * p + 2)
+    (no : ¬ ∃ Y, Partitioned Y ∧ Efficient u Y ∧ UniformEF k u Y)
+    {Z : I → Set G} (hz : Best u Z) :
+    (Big Z).ncard = p + 1 ∧
+      ∃ Y, Partitioned Y ∧ Efficient u Y ∧ (∀ i, u i (Z i) ≤ u i (Y i)) ∧
+        ∃ j, Fails u Y k (Y j) ∧ (Y j).ncard = k + p + 1 ∧
+          {i | (Y i).ncard = 2}.ncard = p ∧ SmallOutside u Z Y j ∧
+          ∃ l t x, Z l = {x} ∧ Y t = {x} := by
+  simpa [Nat.add_assoc] using
+    singleton_edge (r := p + 1) hu n hp (by omega) (by omega) le_rfl prod (by omega) no hz
 
 end FairMany

@@ -47,6 +47,13 @@ public import LeanSmallProblems.FairFrontier
 public import LeanSmallProblems.FairThree
 public import LeanSmallProblems.FairDetach
 public import LeanSmallProblems.FairRestart
+public import LeanSmallProblems.FairJoint
+public import LeanSmallProblems.FairPatch
+public import LeanSmallProblems.FairPivot
+public import LeanSmallProblems.FairClose
+public import LeanSmallProblems.FairRelease
+public import LeanSmallProblems.FairStill
+public import LeanSmallProblems.FairSingle
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap

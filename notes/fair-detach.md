@@ -2,6 +2,8 @@
 
 [FairDetach](../LeanSmallProblems/FairDetach.lean) · [FairRestart](../LeanSmallProblems/FairRestart.lean) · [FairCap](../LeanSmallProblems/FairCap.lean) · [FairFrontier](../LeanSmallProblems/FairFrontier.lean) · [前一轮受限优化](fair-frontier.md) · [Teh 的多人问题](https://arxiv.org/abs/2607.23367v1)
 
+后续[替代包和空位的联合重组](fair-joint.md)已去掉唯一单件边界的偏好条件，包含四人十二件。本文保留多位单件持有人的条件性结果和当时的推导。
+
 ## 结果与适用范围
 
 有限 n≥1 人、m 件物品，k≥1，每人估值随集合严格扩大而严格增加，不可比集合可同价。要求分配完整，对所有可行分配全局帕累托最优（PO），并且每份可以在比较时统一删去至多 k 件，让所有人都不嫉妒该份。不同份可选不同的删除集。

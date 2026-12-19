@@ -54,9 +54,9 @@ lemma deficit (hz : Good u Z) (hv : ∀ i, u i (Z i) ≤ u i (Y i))
 
 /-- If at most one initial block is not wholly absorbed, at most one
 other agent can live on block goods alone. -/
-lemma residual_slots (hu : ∀ i, StrictMono (u i)) (hz : Good u Z) (hy : Feasible Y)
+lemma uncovered_slots (hu : ∀ i, StrictMono (u i)) (hz : Good u Z) (hy : Feasible Y)
     (hv : ∀ i, u i (Z i) ≤ u i (Y i))
-    (few : {i ∈ Big Z | ¬ (Z i ⊆ Y j ∧ (Z i).ncard = r)}.ncard ≤ 1) :
+    (few : {i ∈ Big Z | ¬ Z i ⊆ Y j}.ncard ≤ 1) :
     (Big Z).ncard + (Y j \ Items Z (Big Z)).ncard ≤ (Free Z).ncard + 2 := by
   classical
   let Q := Items Z (Big Z)
@@ -75,7 +75,7 @@ lemma residual_slots (hu : ∀ i, StrictMono (u i)) (hz : Good u Z) (hy : Feasib
       intro y hy'
       obtain ⟨b,hb,yb⟩ := ht.2 hy'
       have e : b = p := (ncard_le_one (by toFinite_tac)).mp few b
-        ⟨hb,fun h ↦ ht.1 (hy hy' (h.1 yb))⟩ p ⟨hp,fun h ↦ hl.1 (hy hx (h.1 xp))⟩
+        ⟨hb,fun h ↦ ht.1 (hy hy' (h yb))⟩ p ⟨hp,fun h ↦ hl.1 (hy hx (h xp))⟩
       exact e ▸ yb
     have more : ¬ Y l ⊆ {x} := by
       intro he
@@ -105,6 +105,15 @@ lemma residual_slots (hu : ∀ i, StrictMono (u i)) (hz : Good u Z) (hy : Feasib
   have := stock Z
   unfold Q at *
   omega
+
+lemma residual_slots (hu : ∀ i, StrictMono (u i)) (hz : Good u Z) (hy : Feasible Y)
+    (hv : ∀ i, u i (Z i) ≤ u i (Y i))
+    (few : {i ∈ Big Z | ¬ (Z i ⊆ Y j ∧ (Z i).ncard = r)}.ncard ≤ 1) :
+    (Big Z).ncard + (Y j \ Items Z (Big Z)).ncard ≤ (Free Z).ncard + 2 := by
+  exact uncovered_slots hu hz hy hv
+    ((ncard_le_ncard (show {i ∈ Big Z | ¬ Z i ⊆ Y j} ⊆
+      {i ∈ Big Z | ¬ (Z i ⊆ Y j ∧ (Z i).ncard = r)} from
+        fun _ a ↦ ⟨a.1,fun b ↦ a.2 b.1⟩)).trans few)
 
 /-- The accessible branch. Slack would permit increasing r in the
 product hypothesis. At equality we can omit one root. -/
