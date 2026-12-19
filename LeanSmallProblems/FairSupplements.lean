@@ -39,6 +39,42 @@ def Protected (u : I → Set G → R) (Z : I → Set G) (P : Set G) (r : ℕ) (i
   u i (Z i) ≤ u i B ∧ (i ∈ Big Z → u i (Z i) < u i B) ∧
     ∀ A ⊆ P, A.ncard = r → u i A ≤ u i B
 
+omit [Finite G] in
+/-- Start with any partial allocation, even an empty one. A supplement
+may consist of several goods. Each must be available, and different
+labels must represent disjoint sets. -/
+theorem supplement_thresholds {T : I → Set (Set G)} {B : L → Set G}
+    (hw : Feasible W) (avail : ∀ x, B x ⊆ Free W)
+    (dis : Feasible B)
+    (hall : ∀ A ⊆ {i | W i ∉ T i},
+      A.ncard ≤ (Neighbors (fun i x ↦ W i ∪ B x ∈ T i) A).ncard) :
+    ∃ X, Feasible X ∧ ∀ i, X i ∈ T i := by
+  classical
+  let D := {i | W i ∉ T i}
+  obtain ⟨f,inj,h⟩ := assign_neighbors hall
+  let extra i := if a : i ∈ D then B (f ⟨i,a⟩) else ∅
+  have stock (i) : extra i ⊆ Free W := by
+    unfold extra; split
+    · exact avail _
+    exact empty_subset _
+  have safe : Feasible extra := by
+    intro i l x a b
+    unfold extra at a b
+    split at a <;> split at b
+    · exact congrArg Subtype.val (inj (dis a b))
+    all_goals contradiction
+  refine ⟨fun i ↦ W i ∪ extra i,?_,?_⟩
+  · rintro i l x (a|a) (b|b)
+    · exact hw a b
+    · exact False.elim (stock l b i a)
+    · exact False.elim (stock i a l b)
+    exact safe a b
+  intro i
+  by_cases a : i ∈ D
+  · simpa only [extra,dite_eq_left a] using (show W i ∪ B (f ⟨i,a⟩) ∈ T i from h ⟨i,a⟩)
+  have g : W i ∈ T i := not_not.mp a
+  simpa [extra,a] using g
+
 def Pending (u : I → Set G → R) (Z W : I → Set G) (P : Set G) (r : ℕ) :=
   {i | ¬ Protected u Z P r i (W i)}
 
@@ -55,32 +91,8 @@ theorem supplement {B : L → Set G}
     (dis : Feasible B)
     (hall : ∀ A ⊆ Pending u Z W P r,
       A.ncard ≤ (Neighbors (Helps u Z W P r B) A).ncard) :
-    ∃ X, Feasible X ∧ ∀ i, Protected u Z P r i (X i) := by
-  classical
-  let D := Pending u Z W P r
-  obtain ⟨f,inj,h⟩ := assign_neighbors hall
-  let T i := if a : i ∈ D then B (f ⟨i,a⟩) else ∅
-  have stock (i) : T i ⊆ Free W := by
-    unfold T; split
-    · exact avail _
-    exact empty_subset _
-  have safe : Feasible T := by
-    intro i l x a b
-    unfold T at a b
-    split at a <;> split at b
-    · exact congrArg Subtype.val (inj (dis a b))
-    all_goals contradiction
-  refine ⟨fun i ↦ W i ∪ T i,?_,?_⟩
-  · rintro i l x (a|a) (b|b)
-    · exact hw a b
-    · exact False.elim (stock l b i a)
-    · exact False.elim (stock i a l b)
-    exact safe a b
-  intro i
-  by_cases a : i ∈ D
-  · simpa only [T,dite_eq_left a] using (show Protected u Z P r i (W i ∪ B (f ⟨i,a⟩)) from h ⟨i,a⟩)
-  have g : Protected u Z P r i (W i) := not_not.mp a
-  simpa [T,a] using g
+    ∃ X, Feasible X ∧ ∀ i, Protected u Z P r i (X i) :=
+  supplement_thresholds (T := fun i ↦ {A | Protected u Z P r i A}) hw avail dis hall
 
 variable [Nonempty I]
 

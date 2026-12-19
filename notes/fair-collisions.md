@@ -2,6 +2,8 @@
 
 [Teh 的多人问题](https://arxiv.org/abs/2607.23367v1) · [上一步的闲置权重](fair-demand.md) · [主定理](../LeanSmallProblems/FairCollisions.lean) · [无条件乘积界](fair-descent.md)
 
+后续见[任意部分分配与共同效用下界](fair-owner.md)。其中给出原保护目标在所有部分分配下的极小人群，以及利用不同失败包主人共同计数的新判据。
+
 ## 结论
 
 有限 n≥1 人，m 件不可分物品，效用在真包含下严格递增，不可比的包可同价，不要求加性。目标为 [完整分配、统一 EFk 和全局 PO](../LeanSmallProblems/FairMany.lean)。每份包在比较时至多删除 k 件，所有观察者对该包共用同一删除集。PO 针对所有可行分配，包括不完整分配。

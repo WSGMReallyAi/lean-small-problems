@@ -97,6 +97,14 @@ public import LeanSmallProblems.FairOverlap
 public import LeanSmallProblems.FairSupplements
 public import LeanSmallProblems.FairFlexible
 public import LeanSmallProblems.FairCollisions
+public import LeanSmallProblems.FairThresholds
+public import LeanSmallProblems.FairCritical
+public import LeanSmallProblems.FairAllMenus
+public import LeanSmallProblems.FairExchange
+public import LeanSmallProblems.FairReversal
+public import LeanSmallProblems.FairOwner
+public import LeanSmallProblems.FairQuota
+public import LeanSmallProblems.FairOwnerPacking
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
