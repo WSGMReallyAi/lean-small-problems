@@ -115,6 +115,11 @@ public import LeanSmallProblems.RotationParameters
 public import LeanSmallProblems.RotationRadius
 public import LeanSmallProblems.RotationCertificate
 public import LeanSmallProblems.RotationResponse
+public import LeanSmallProblems.RotationPotential
+public import LeanSmallProblems.RotationEnergyRadius
+public import LeanSmallProblems.RotationEnergyFrame
+public import LeanSmallProblems.RotationEnergyOrders
+public import LeanSmallProblems.RotationEnergyExample
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
