@@ -1,0 +1,173 @@
+def CHSH.Quantum.Shared.Load.block.{u_1, u_2} : {V : Type u_1} →
+  {W : Type u_2} →
+    [Fintype.{u_1} V] →
+      [DecidableEq.{u_2 + 1} W] →
+        (V → W → ℝ) → Matrix.{max u_2 u_1, max u_2 u_1, 0} (Sum.{u_1, u_2} V W) (Sum.{u_1, u_2} V W) ℝ :=
+fun {V} {W} [Fintype.{u_1} V] [DecidableEq.{u_2 + 1} W] a =>
+  Matrix.of.{0, max u_1 u_2, max u_1 u_2} fun i j =>
+    match i, j with
+    | Sum.inl.{u_1, u_2} val, Sum.inl.{u_1, u_2} val_1 => 0
+    | Sum.inl.{u_1, u_2} x, Sum.inr.{u_1, u_2} y => a x y
+    | Sum.inr.{u_1, u_2} y, Sum.inl.{u_1, u_2} x => a x y
+    | Sum.inr.{u_1, u_2} y, Sum.inr.{u_1, u_2} z => ite.{1} (Eq.{u_2 + 1} y z) (HSub.hSub.{0, 0, 0} 1 (∑ x, a x y)) 0
+def CHSH.Quantum.Shared.Peel.Light.{u_1} : {V : Type u_1} →
+  [DecidableEq.{u_1 + 1} V] → (V → V → ℝ) → ℝ → Finset.{u_1} V → Prop :=
+fun {V} [DecidableEq.{u_1 + 1} V] e d S =>
+  ∀ T ⊆ S,
+    Finset.Nonempty.{u_1} T → ∃ j, Membership.mem.{u_1, u_1} T j ∧ LE.le.{0} (∑ i ∈ Finset.erase.{u_1} T j, e j i) d
+def CHSH.Quantum.Shared.Peel.Order.{u_1} : {V : Type u_1} → (V → V → ℝ) → ℝ → Finset.{u_1} V → (V → ℕ) → Prop :=
+fun {V} e d S r =>
+  Set.InjOn.{u_1, 0} r ↑S ∧
+    (∀ (i : V), Membership.mem.{u_1, u_1} S i → LT.lt.{0} (r i) (Finset.card.{u_1} S)) ∧
+      ∀ (j : V), Membership.mem.{u_1, u_1} S j → LE.le.{0} (∑ i ∈ S with LT.lt.{0} (r i) (r j), e j i) d
+def CHSH.Quantum.Shared.Peel.contrast : ℝ → ℝ → ℝ → ℝ :=
+fun x a b => HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} x (HSub.hSub.{0, 0, 0} a b)) 2
+def CHSH.Quantum.Shared.Peel.miss : ℝ → ℝ → ℝ → ℝ :=
+fun z a b => HAdd.hAdd.{0, 0, 0} (ite.{1} (Eq.{1} z a) 0 1) (ite.{1} (Eq.{1} z b) 0 1)
+@Load.block_mem.{u_1,
+    u_2} : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype.{u_1} V] [inst_1 : Fintype.{u_2} W]
+  [inst_2 : DecidableEq.{u_1 + 1} V] [inst_3 : DecidableEq.{u_2 + 1} W] {a : V → W → ℝ},
+  (∀ (x : V) (y : W), LE.le.{0} 0 (a x y)) →
+    (∀ (x : V), Eq.{1} (∑ y, a x y) 1) →
+      (∀ (y : W), LE.le.{0} (∑ x, a x y) 1) →
+        Membership.mem.{max u_2 u_1, max u_1 u_2} (doublyStochastic.{0, max u_2 u_1} ℝ (Sum.{u_1, u_2} V W))
+          (Load.block.{u_1, u_2} a)
+@Load.injection.{u_1,
+    u_2} : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype.{u_1} V] [inst_1 : Fintype.{u_2} W]
+  [inst_2 : DecidableEq.{u_1 + 1} V] [inst_3 : DecidableEq.{u_2 + 1} W] {a : V → W → ℝ},
+  (∀ (x : V) (y : W), LE.le.{0} 0 (a x y)) →
+    (∀ (x : V), Eq.{1} (∑ y, a x y) 1) →
+      (∀ (y : W), LE.le.{0} (∑ x, a x y) 1) →
+        ∃ w,
+          (∀ (σ : Equiv.Perm.{max (u_2 + 1) (u_1 + 1)} (Sum.{u_1, u_2} V W)), LE.le.{0} 0 (w σ)) ∧
+            Eq.{1} (∑ σ, w σ) 1 ∧
+              (∀ (σ : Equiv.Perm.{max (u_2 + 1) (u_1 + 1)} (Sum.{u_1, u_2} V W)),
+                  LT.lt.{0} 0 (w σ) →
+                    ∀ (i : V), ∃ j, Eq.{max (u_1 + 1) (u_2 + 1)} (σ (Sum.inl.{u_1, u_2} i)) (Sum.inr.{u_1, u_2} j)) ∧
+                ∀ (i : V) (j : W),
+                  Eq.{1}
+                    (∑ σ,
+                      ite.{1} (Eq.{max (u_1 + 1) (u_2 + 1)} (σ (Sum.inl.{u_1, u_2} i)) (Sum.inr.{u_1, u_2} j)) (w σ) 0)
+                    (a i j)
+@Load.capacities.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V] {p : V → V → ℝ},
+  (∀ (i j : V), LE.le.{0} 0 (p i j)) →
+    (∀ (i : V), Eq.{1} (∑ j, p i j) 1) →
+      ∃ c,
+        (∀ (i : V), LT.lt.{0} 0 (c i)) ∧
+          (∀ (j : V), LE.le.{0} (∑ i, p i j) ↑(c j)) ∧
+            LE.le.{0} (∑ j, c j) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_1} V))
+@Load.sample.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V] [inst_1 : DecidableEq.{u_1 + 1} V] {p : V → V → ℝ},
+  (∀ (i j : V), LE.le.{0} 0 (p i j)) →
+    (∀ (i : V), Eq.{1} (∑ j, p i j) 1) →
+      ∃ c w,
+        LE.le.{0} (∑ j, c j) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_1} V)) ∧
+          (∀ (f : V → V), LE.le.{0} 0 (w f)) ∧
+            Eq.{1} (∑ f, w f) 1 ∧
+              (∀ (f : V → V),
+                  LT.lt.{0} 0 (w f) → ∀ (j : V), LE.le.{0} (Finset.card.{u_1} {i | Eq.{u_1 + 1} (f i) j}) (c j)) ∧
+                ∀ (i j : V), Eq.{1} (∑ f, ite.{1} (Eq.{u_1 + 1} (f i) j) (w f) 0) (p i j)
+@Load.core.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V] [inst_1 : DecidableEq.{u_1 + 1} V] {e : V → V → ℝ} {d : ℝ},
+  LT.lt.{0} 0 d →
+    (∀ (i j : V), LE.le.{0} 0 (e i j)) →
+      (∀ (i : V), Eq.{1} (e i i) 0) →
+        (∀ (i : V), LE.le.{0} d (∑ j, e i j)) →
+          ∃ c w,
+            LE.le.{0} (∑ j, c j) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_1} V)) ∧
+              (∀ (f : V → V), LE.le.{0} 0 (w f)) ∧
+                Eq.{1} (∑ f, w f) 1 ∧
+                  (∀ (f : V → V),
+                      LT.lt.{0} 0 (w f) →
+                        ∀ (j : V),
+                          Ne.{u_1 + 1} (f j) j ∧ LE.le.{0} (Finset.card.{u_1} {i | Eq.{u_1 + 1} (f i) j}) (c j)) ∧
+                    ∀ (i j : V), LE.le.{0} (HMul.hMul.{0, 0, 0} (∑ f, ite.{1} (Eq.{u_1 + 1} (f i) j) (w f) 0) d) (e i j)
+@Peel.peel.{u_1} : ∀ {V : Type u_1} [inst : DecidableEq.{u_1 + 1} V] {e : V → V → ℝ} {d : ℝ} {S : Finset.{u_1} V},
+  Peel.Light.{u_1} e d S → ∃ r, Peel.Order.{u_1} e d S r
+@Peel.light_iff.{u_1} : ∀ {V : Type u_1} [inst : DecidableEq.{u_1 + 1} V] {e : V → V → ℝ},
+  (∀ (i j : V), LE.le.{0} 0 (e i j)) →
+    ∀ (d : ℝ) (S : Finset.{u_1} V), Peel.Light.{u_1} e d S ↔ ∃ r, Peel.Order.{u_1} e d S r
+@Peel.obstruction.{u_1} : ∀ {V : Type u_1} [inst : DecidableEq.{u_1 + 1} V] {e : V → V → ℝ},
+  (∀ (i j : V), LE.le.{0} 0 (e i j)) →
+    ∀ {d : ℝ},
+      LT.lt.{0} 0 d →
+        ∀ (S : Finset.{u_1} V),
+          (¬∃ r, Peel.Order.{u_1} e d S r) →
+            ∃ T ⊆ S,
+              Finset.Nonempty.{u_1} T ∧
+                ∃ c w,
+                  LE.le.{0} (∑ j, c j) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_1} ↥T)) ∧
+                    (∀ (f : ↥T → ↥T), LE.le.{0} 0 (w f)) ∧
+                      Eq.{1} (∑ f, w f) 1 ∧
+                        (∀ (f : ↥T → ↥T),
+                            LT.lt.{0} 0 (w f) →
+                              ∀ (j : ↥T),
+                                Ne.{u_1 + 1} (f j) j ∧ LE.le.{0} (Finset.card.{u_1} {i | Eq.{u_1 + 1} (f i) j}) (c j)) ∧
+                          ∀ (i j : ↥T),
+                            LE.le.{0} (HMul.hMul.{0, 0, 0} (∑ f, ite.{1} (Eq.{u_1 + 1} (f i) j) (w f) 0) d) (e ↑i ↑j)
+@Peel.contrast_le : ∀ {x a b : ℝ},
+  LE.le.{0} (abs.{0} x) 1 → LE.le.{0} (abs.{0} a) 1 → LE.le.{0} (abs.{0} b) 1 → LE.le.{0} (Peel.contrast x a b) 1
+@Peel.contrast_miss : ∀ {x a b : ℝ},
+  LE.le.{0} (abs.{0} x) 1 →
+    LE.le.{0} (abs.{0} a) 1 → LE.le.{0} (abs.{0} b) 1 → ∀ (z : ℝ), LE.le.{0} (Peel.contrast x a b) (Peel.miss z a b)
+@Peel.flag_bound.{u_1,
+    u_2} : ∀ {A : Type u_1} {F : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : DecidableEq.{u_2 + 1} F] (p X Z : A → ℝ)
+  (fx fz read : A → F) (δ : ℝ),
+  (∀ (a : A), LE.le.{0} 0 (p a)) →
+    (∀ (a : A), LE.le.{0} (X a) 1) →
+      (∀ (a : A), LE.le.{0} 0 (Z a)) →
+        (∀ (a : A), Eq.{u_2 + 1} (fx a) (fz a) → LE.le.{0} (X a) (Z a)) →
+          LE.le.{0} (∑ a, ite.{1} (Eq.{u_2 + 1} (fx a) (read a)) 0 (p a)) δ →
+            LE.le.{0} (∑ a, ite.{1} (Eq.{u_2 + 1} (fz a) (read a)) 0 (p a)) δ →
+              LE.le.{0}
+                (HSub.hSub.{0, 0, 0} (∑ a, HMul.hMul.{0, 0, 0} (p a) (X a)) (∑ a, HMul.hMul.{0, 0, 0} (p a) (Z a)))
+                (HMul.hMul.{0, 0, 0} 2 δ)
+@Peel.separation : ∀ {t c δ X Z : ℝ},
+  LE.le.{0} 0 c →
+    LE.le.{0} 0 t →
+      LE.le.{0} t (1 / 2) →
+        Eq.{1} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 2) (HPow.hPow.{0, 0, 0} t 2)) 1 →
+          LE.le.{0} (HSub.hSub.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} t 2) X) (HMul.hMul.{0, 0, 0} 3 δ) →
+            LE.le.{0} (HSub.hSub.{0, 0, 0} Z (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 c) 2))
+                (HMul.hMul.{0, 0, 0} 3 δ) →
+              LE.le.{0} (HSub.hSub.{0, 0, 0} X Z) (HMul.hMul.{0, 0, 0} 2 δ) → LE.le.{0} (HDiv.hDiv.{0, 0, 0} t 32) δ
+@Peel.guard : ∀ {p q d D t a : ℝ},
+  LE.le.{0} 0 p →
+    LE.le.{0} 0 q →
+      LT.lt.{0} 0 d →
+        LT.lt.{0} 0 D →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} p d) a →
+            LE.le.{0} (HMul.hMul.{0, 0, 0} q d) a →
+              LE.le.{0} (HPow.hPow.{0, 0, 0} t 2) D →
+                LE.le.{0}
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} d D) (HAdd.hAdd.{0, 0, 0} p q))
+                    (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) 2))
+                  a
+@Peel.scaling.{u_1} : ∀ {V : Type u_1} [inst : Fintype.{u_1} V] [Nonempty.{u_1 + 1} V] (c : V → ℕ),
+  LE.le.{0} (∑ j, c j) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_1} V)) →
+    ∀ (i : V),
+      LE.le.{0}
+        (HMul.hMul.{0, 0, 0}
+          (HDiv.hDiv.{0, 0, 0} (∑ j, HAdd.hAdd.{0, 0, 0} (↑(c j)) 1)
+            (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_1} V)) (HAdd.hAdd.{0, 0, 0} (↑(c i)) 1)))
+          (HAdd.hAdd.{0, 0, 0} (↑(c i)) 1))
+        3
+@Peel.incidence.{u_1} : ∀ {V : Type u_1} [inst : DecidableEq.{u_1 + 1} V] [inst_1 : Fintype.{u_1} V] (c : V → ℕ)
+  (f : V → V),
+  (∀ (j : V), LE.le.{0} (Finset.card.{u_1} {i | Eq.{u_1 + 1} (f i) j}) (c j)) →
+    ∀ (j : V),
+      LE.le.{0} (∑ i, HAdd.hAdd.{0, 0, 0} (ite.{1} (Eq.{u_1 + 1} i j) 1 0) (ite.{1} (Eq.{u_1 + 1} (f i) j) 1 0))
+        (HAdd.hAdd.{0, 0, 0} (c j) 1)
+'CHSH.Quantum.Shared.Load.block_mem' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Load.injection' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Load.capacities' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Load.sample' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Load.core' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Peel.peel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Peel.light_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Peel.obstruction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Peel.contrast_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Peel.contrast_miss' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Peel.flag_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Peel.separation' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Peel.guard' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Peel.scaling' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Peel.incidence' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
