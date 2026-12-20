@@ -9,9 +9,9 @@
     L(n) = max { 1.406, 2/(n−2), (u−1+√((u+1)²+4))/2 }。
     W(n−2,n) ≤ 1 + 2 L(n)。
 
-见 [AllSizes.formula](../LeanSmallProblems/TopKAll.lean)。公式中的三项依次来自排除环、未配对者的上榜率、已配对两人的上榜率之和。所有有限小数均为精确有理数。无需较小规模的等价性假设、置换分类、环长上限或外部计算证书。
+见 [AllSizes.formula](../LeanSmallProblems/TopKVoting/All.lean)。公式中的三项依次来自排除环、未配对者的上榜率、已配对两人的上榜率之和。所有有限小数均为精确有理数。无需较小规模的等价性假设、置换分类、环长上限或外部计算证书。
 
-**对全部 n≥4，能共用的最小上界恰为 1+2√2。** 四人的 polar、biased 和原距离模型的上确界均为此值。五人起全部降至不超过 3.812。三人时公式给 5，等额首选票达到 5，亦见 [Golden.plurality](../LeanSmallProblems/TopKGolden.lean)。这些数值来自同一个上界，四人的下界另证。
+**对全部 n≥4，能共用的最小上界恰为 1+2√2。** 四人的 polar、biased 和原距离模型的上确界均为此值。五人起全部降至不超过 3.812。三人时公式给 5，等额首选票达到 5，亦见 [Golden.plurality](../LeanSmallProblems/TopKVoting/Golden.lean)。这些数值来自同一个上界，四人的下界另证。
 
 | 候选人数 | polar 精确值 | 本轮一般上界 |
 |---|---:|---:|
@@ -24,7 +24,7 @@
 
 ## 2. 对所有 n、k 同时实现半径模型
 
-[Biased.pointwise、global_eq](../LeanSmallProblems/TopKRealize.lean) 不限制每票遗漏数。固定票型、赢家 w 和非负半径向量 x，至少一项为零。记 D_i 为第 i 票中半径沿报告次序下降的最大值与零的较大者，Z_i(a) 为 a 自身及明确排在其后的候选人中最小的半径。若 a 未列出，Z_i(a)=x_a。定义
+[Biased.pointwise、global_eq](../LeanSmallProblems/TopKVoting/Realize.lean) 不限制每票遗漏数。固定票型、赢家 w 和非负半径向量 x，至少一项为零。记 D_i 为第 i 票中半径沿报告次序下降的最大值与零的较大者，Z_i(a) 为 a 自身及明确排在其后的候选人中最小的半径。若 a 未列出，Z_i(a)=x_a。定义
 
     d_i(a) = D_i + 2 Z_i(a)。
 
@@ -37,7 +37,7 @@
 
     |d_i(b)−d_i(a)| ≤ 2 max(x_a,x_b) ≤ d_i(b)+d_i(a)。
 
-因此每个坐标差的绝对值至多 d_i(a)，坐标 a 上恰好相等。所有选民与候选人的距离同时实现。半径零的候选人达到最小总成本 ∑D_i。换成平均成本不改变比值，包括 0/0=1 和正数除零为无穷。反向沿用 [Biased.transfer](../LeanSmallProblems/TopKBiased.lean)，以最优候选人为中心取半径。于是对同一票型和同一赢家，biased 最坏值等于所有一致距离的最坏值。取最小和上确界后，再用 [Paper.minimax](../LeanSmallProblems/TopKPaper.lean) 得全局等式。这里没有将 biased 与 polar 混同。
+因此每个坐标差的绝对值至多 d_i(a)，坐标 a 上恰好相等。所有选民与候选人的距离同时实现。半径零的候选人达到最小总成本 ∑D_i。换成平均成本不改变比值，包括 0/0=1 和正数除零为无穷。反向沿用 [Biased.transfer](../LeanSmallProblems/TopKVoting/Biased.lean)，以最优候选人为中心取半径。于是对同一票型和同一赢家，biased 最坏值等于所有一致距离的最坏值。取最小和上确界后，再用 [Paper.minimax](../LeanSmallProblems/TopKVoting/Paper.lean) 得全局等式。这里没有将 biased 与 polar 混同。
 
 ## 3. 比较得分向后传播
 
@@ -45,7 +45,7 @@
 
     S_ab = (1+L) h_ab + L q_ab，    f(z) = 1−L+Lz。
 
-称 t_a≥s 的人为达标者。画边 a→b 表示 a 达标且存在 x≥0、x_b=0 使 a 的失真严格超过 1+2L。该边蕴含 S_ab<1，见 [Pairs.duel_lt](../LeanSmallProblems/TopKPairs.lean) 与 AllSizes.weak_edge。反向必有 S_ba≥1，因为两个得分和至少 1+L。S_ab<1 只作必要条件。
+称 t_a≥s 的人为达标者。画边 a→b 表示 a 达标且存在 x≥0、x_b=0 使 a 的失真严格超过 1+2L。该边蕴含 S_ab<1，见 [Pairs.duel_lt](../LeanSmallProblems/TopKVoting/Pairs.lean) 与 AllSizes.weak_edge。反向必有 S_ba≥1，因为两个得分和至少 1+L。S_ab<1 只作必要条件。
 
 关键事实为
 
@@ -59,18 +59,18 @@
 
     h_ab > 0.211421+(0.4965−t_c)，    h_bc < 0.292079。
 
-若 S_ac≥1，[Square.descent](../LeanSmallProblems/TopKSquare.lean) 给出两种可能
+若 S_ac≥1，[Square.descent](../LeanSmallProblems/TopKVoting/Square.lean) 给出两种可能
 
     h_ab < f(h_bc)，或
     t_a + (1+L)h_ab < 2−L+L h_bc。
 
-该引理只用 a→b 这一条真实失败边。它来自 [Paths.path_loss](../LeanSmallProblems/TopKPath.lean) 在第三个半径处拆分后对重叠项的估计。第一种要求 h_ab<0.004664，第二种左侧至少 1.005178926 而右侧至多 1.004663074，均矛盾。这就证明了 AllSizes.propagate。
+该引理只用 a→b 这一条真实失败边。它来自 [Paths.path_loss](../LeanSmallProblems/TopKVoting/Path.lean) 在第三个半径处拆分后对重叠项的估计。第一种要求 h_ab<0.004664，第二种左侧至少 1.005178926 而右侧至多 1.004663074，均矛盾。这就证明了 AllSizes.propagate。
 
 ## 4. 环上必有一人上榜率低于 0.4965
 
 设非空集合 B 内每人都有指向 B 内的边。没有自环或二环，故至少三人。使用[双份票签配对](top-k-block.md)选 w∈B，固定一条 w→c 的见证。每票在 B 中有首选，给它两张票签。每票复制两份，交换其末两名。依次让各副本删掉当前排得最靠后的票签，最后删掉的名字为 w。
 
-记 t=t_w，h=h_wc，m 为漏选 w 同时漏选另一位 B 成员的概率。写 X=x_w，D、Z 为 D_i、Z_i(w) 的平均值，U 为漏选 w 的票上 D_i 的和除以全部票数。令 M 为列出 w 时 Z_i(w) 的最大值，A=X−M，e=Z−D，Y=X−Z。见 [Block.account](../LeanSmallProblems/TopKBlock.lean)，本轮将原先配对证明中的下列约束一并保留
+记 t=t_w，h=h_wc，m 为漏选 w 同时漏选另一位 B 成员的概率。写 X=x_w，D、Z 为 D_i、Z_i(w) 的平均值，U 为漏选 w 的票上 D_i 的和除以全部票数。令 M 为列出 w 时 Z_i(w) 的最大值，A=X−M，e=Z−D，Y=X−Z。见 [Block.account](../LeanSmallProblems/TopKVoting/Block.lean)，本轮将原先配对证明中的下列约束一并保留
 
     0≤A≤X， U≥0， Z>LD， X+U≤D+Z，
     2e≤mX， 2e≤mA+U， m≤1−t，
@@ -97,7 +97,7 @@
 
 若有环，选上榜率最小的环上点 c。第 4 节给出 t_c<0.4965。其前驱对 c 的得分小于 1，沿环反向反复用第 3 节，直到 c 的后继对 c 的得分也小于 1，与 c 指向后继矛盾。
 
-Lean 的 [AllSizes.acyclic](../LeanSmallProblems/TopKAll.lean) 使用等价的有限集合证明。取基数最小的非空内部全有出边集合 B，取其中上榜率最低的 c。保留 c 以及对 c 得分至少 1 的成员。由传播的逆否和边的反向得分，留下的人仍有内部出边，故一个人都没删掉。于是没人能指向 c，单独删掉 c 后依然非空且内部全有出边，再次矛盾。这个最小集合在同一票型内部选择，不涉及更小规模选举的最坏值。
+Lean 的 [AllSizes.acyclic](../LeanSmallProblems/TopKVoting/All.lean) 使用等价的有限集合证明。取基数最小的非空内部全有出边集合 B，取其中上榜率最低的 c。保留 c 以及对 c 得分至少 1 的成员。由传播的逆否和边的反向得分，留下的人仍有内部出边，故一个人都没删掉。于是没人能指向 c，单独删掉 c 后依然非空且内部全有出边，再次矛盾。这个最小集合在同一票型内部选择，不涉及更小规模选举的最坏值。
 
 ## 6. 配对上榜率与公式反解
 
@@ -154,15 +154,15 @@ Lean 的 [AllSizes.acyclic](../LeanSmallProblems/TopKAll.lean) 使用等价的�
 | 2 | 0 | L | 2 |
 | 3 | 1 | L | 2 |
 
-例如赢家 2 在第一种票中排在 0 之后，第二种票中两者都被漏选，第三种票中 2 在 0 前。后缀依次是 1、1、0，最大下降依次是 0、1、1。由 L²=2 四个比值相同。权重 L−1 是无理数。给定任意 T<L，改用足够接近的正有理权重后，四个 ∑Z>T∑D 同时成立。清分母即得到一个有限选民集。因此四人的最坏值至少 1+2√2。Lean 的 Four.election 调用 [Simultaneous.possible](../LeanSmallProblems/TopKSimultaneous.lean) 的严格不等式版本完成有限选民实现，Four.lower 再取极限。这里没有断言一个有限票型达到无理的最大值。
+例如赢家 2 在第一种票中排在 0 之后，第二种票中两者都被漏选，第三种票中 2 在 0 前。后缀依次是 1、1、0，最大下降依次是 0、1、1。由 L²=2 四个比值相同。权重 L−1 是无理数。给定任意 T<L，改用足够接近的正有理权重后，四个 ∑Z>T∑D 同时成立。清分母即得到一个有限选民集。因此四人的最坏值至少 1+2√2。Lean 的 Four.election 调用 [Simultaneous.possible](../LeanSmallProblems/TopKVoting/Simultaneous.lean) 的严格不等式版本完成有限选民实现，Four.lower 再取极限。这里没有断言一个有限票型达到无理的最大值。
 
-[AllSizes.exact_four 和 sharp](../LeanSmallProblems/TopKAll.lean) 由此得到三个模型在四人时的精确值，以及原始距离模型在 n≥4 上的上确界。五人起的界严格更低，故只有四人这一规模的最坏值等于该共同常数。
+[AllSizes.exact_four 和 sharp](../LeanSmallProblems/TopKVoting/All.lean) 由此得到三个模型在四人时的精确值，以及原始距离模型在 n≥4 上的上确界。五人起的界严格更低，故只有四人这一规模的最坏值等于该共同常数。
 
 ## 8. 核验范围和后续问题
 
-新增 [TopKRealize](../LeanSmallProblems/TopKRealize.lean)、[TopKAll](../LeanSmallProblems/TopKAll.lean)，从 [TopKBlock](../LeanSmallProblems/TopKBlock.lean) 提取 account，原 peel 的类型保持不变。可运行
+新增 [TopKRealize](../LeanSmallProblems/TopKVoting/Realize.lean)、[TopKAll](../LeanSmallProblems/TopKVoting/All.lean)，从 [TopKBlock](../LeanSmallProblems/TopKVoting/Block.lean) 提取 account，原 peel 的类型保持不变。可运行
 
-    lake build LeanSmallProblems.TopKAll LeanSmallProblems.TopKWindow
+    lake build LeanSmallProblems.TopKVoting.All LeanSmallProblems.TopKVoting.Window
     lake env lean scripts/top-k/CheckAll.lean
     lake env lean scripts/top-k/CheckBlock.lean
 

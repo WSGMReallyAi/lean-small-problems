@@ -1,8 +1,8 @@
-import LeanSmallProblems.TopKScale
-import LeanSmallProblems.TopKPair
-import LeanSmallProblems.TopKKernel
-import LeanSmallProblems.TopKSlots
-import LeanSmallProblems.TopKBlocks
+import LeanSmallProblems.TopKVoting.Scale
+import LeanSmallProblems.TopKVoting.Pair
+import LeanSmallProblems.TopKVoting.Kernel
+import LeanSmallProblems.TopKVoting.Slots
+import LeanSmallProblems.TopKVoting.Blocks
 
 #check TopKVoting.Jump.weights
 #print axioms TopKVoting.Jump.weights

@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKAtoms
+import LeanSmallProblems.TopKVoting.Atoms
 
 #check TopKVoting.Atoms.Row
 #print axioms TopKVoting.Atoms.Row

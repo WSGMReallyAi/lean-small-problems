@@ -10,7 +10,7 @@
     Z_i(a,x) = a 的后缀中的最小半径，
     Φ_w(x) = 平均 [ Z_i(w,x) − L D_i(x) ]。
 
-当 L≥0 且至少一个半径为零，失真严格超过 1+2L 当且仅当 Φ_w>0，含零分母约定。见 [Joint.test](../LeanSmallProblems/TopKJoint.lean)。
+当 L≥0 且至少一个半径为零，失真严格超过 1+2L 当且仅当 Φ_w>0，含零分母约定。见 [Joint.test](../LeanSmallProblems/TopKVoting/Joint.lean)。
 
 | 想保留什么 | 可以使用的表示 | 保证 |
 |---|---|---|
@@ -18,7 +18,7 @@
 | 各票 D 及部分指定 Z 的准确数值 | 增加下降取等的比较对及后缀取等的名字 | 带符号路径判据，充要 |
 | 各票 D 及所有名字的 Z | 直接计算各坐标上限 | 充要，可恢复整组解 |
 
-前两行的路径定义见 [TopKFold](../LeanSmallProblems/TopKFold.lean)，第三行见 [TopKRestore](../LeanSmallProblems/TopKRestore.lean)。三个任务都允许对同一个底层半径向量提出联合要求。没有把不同攻击原本可分别选取的半径强制设成相同。
+前两行的路径定义见 [TopKFold](../LeanSmallProblems/TopKVoting/Fold.lean)，第三行见 [TopKRestore](../LeanSmallProblems/TopKVoting/Restore.lean)。三个任务都允许对同一个底层半径向量提出联合要求。没有把不同攻击原本可分别选取的半径强制设成相同。
 
 ## 2. 最坏失真只需检验非负票长
 
@@ -28,7 +28,7 @@
 
 若有人给出一组能同时达成目标的半径 x，取 d=D(x)，得到 R≥x，所以同一份 R 使每一票每一个 Z 都不减，且每一个 D 都不增。由此证明 Fold.joint，任何对 Z 递增、对 D 递减的要求，存在性都可以无损地改为只检查满足 d=D(R) 的票长。若要指定精确零点集，在这些名字上设 u=0，从已实现该零点集的向量出发，其他正坐标仍为正。对任意给定票长进行反向测试时仍需检查其他坐标为正。
 
-固定单个零点 b，令 u_b=0，其余 u_a=1。未归一化的非负半径可乘同一正数缩进此盒，严格超标保持。记相应的最大解为 R_b(d)。[Fold.single、global_iff](../LeanSmallProblems/TopKFold.lean) 得到
+固定单个零点 b，令 u_b=0，其余 u_a=1。未归一化的非负半径可乘同一正数缩进此盒，严格超标保持。记相应的最大解为 R_b(d)。[Fold.single、global_iff](../LeanSmallProblems/TopKVoting/Fold.lean) 得到
 
     W_k(n) ≤ 1+2L
     ⇔ 每份 σ 都有一个 w，对每个 b 和每个 d≥0，
@@ -56,7 +56,7 @@
 2. 在 s_iw 增加一个停止费用 z_iw。
 3. 对每个起点 a，所有路径的总费用都至少是 l_a，且至少是每个后缀包含 a 的观测值 z_iw。
 
-[Fold.exact_iff](../LeanSmallProblems/TopKFold.lean) 证明所求 x 存在，当且仅当存在一组这样的名字选择，满足上述全部条件。正反边迫使下降取等。后缀的下界和一个取等名字迫使最小值取等。给定可行选择，路径费用下确界就是满足这些要求的最大解。若有负环，从环上反复走圈再停止会违反有限下界。可用带负边的最短路算法检查每组选择，不能直接用非负边的 Dijkstra。这里没有声称离散选择可以忽略，也未运行选择枚举。
+[Fold.exact_iff](../LeanSmallProblems/TopKVoting/Fold.lean) 证明所求 x 存在，当且仅当存在一组这样的名字选择，满足上述全部条件。正反边迫使下降取等。后缀的下界和一个取等名字迫使最小值取等。给定可行选择，路径费用下确界就是满足这些要求的最大解。若有负环，从环上反复走圈再停止会违反有限下界。可用带负边的最短路算法检查每组选择，不能直接用非负边的 Dijkstra。这里没有声称离散选择可以忽略，也未运行选择枚举。
 
 ## 4. 给出完整后缀表后不再需要选择
 
@@ -79,7 +79,7 @@
 
 ## 5. 两遗漏情形下，把受保护者的判断压到一个平均量
 
-沿用[三档保护](top-k-pack.md)与[失败环](top-k-ring.md)。设 L=4/3，票签选出的 w 在集合内有真实失败边，t 为 w 的上榜率，h 为 w 排在攻击零点之前的比例。假设 t≥1/2、逐票未保护比例至多一半、平均上限 B≤(1−t)/2 且例外项为零，即 Pack.Ticket 的参数为 (1/2,B,0)。[mean_required](../LeanSmallProblems/TopKPartners.lean) 给出必要条件
+沿用[三档保护](top-k-pack.md)与[失败环](top-k-ring.md)。设 L=4/3，票签选出的 w 在集合内有真实失败边，t 为 w 的上榜率，h 为 w 排在攻击零点之前的比例。假设 t≥1/2、逐票未保护比例至多一半、平均上限 B≤(1−t)/2 且例外项为零，即 Pack.Ticket 的参数为 (1/2,B,0)。[mean_required](../LeanSmallProblems/TopKVoting/Partners.lean) 给出必要条件
 
     B > 3/13。
 
@@ -164,7 +164,7 @@
 
 ## 7. 核验范围
 
-    lake build LeanSmallProblems.TopKPartners
+    lake build LeanSmallProblems.TopKVoting.Partners
     lake env lean scripts/top-k/CheckFold.lean
     python -B -S scripts/top-k/check-fold.py
 

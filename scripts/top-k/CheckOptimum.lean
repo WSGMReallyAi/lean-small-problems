@@ -1,5 +1,5 @@
-import LeanSmallProblems.TopKClones
-import LeanSmallProblems.TopKRatio
+import LeanSmallProblems.TopKVoting.Clones
+import LeanSmallProblems.TopKVoting.Ratio
 
 #check TopKVoting.Mixed.Attack
 #print axioms TopKVoting.Mixed.Attack

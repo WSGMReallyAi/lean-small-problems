@@ -26,13 +26,13 @@ n 名候选人，每人报告 k=n−m 名不同候选人。报告内按顺序，
 
 两边权重均可分别归一化。矩阵 (u_b z_x) 的秩为一。若让攻击权重随选票或最终赢家变化，所得判据不再是本问题的等价判据。单个 x 的见证在整份选举中用同一个半径向量和同一个距离空间。不同 x 代表不同世界。
 
-**证明。** [Variable.lottery](../LeanSmallProblems/TopKVariable.lean) 给出已知选举的充要条件。每个攻击 x 给出 n 维向量，坐标为按选民加权的 A。若没有安全分布，[Decision.obstruction](../LeanSmallProblems/TopKDecision.lean) 给出至多 n 个攻击的同一非负组合，所有坐标严格为正。固定这个组合，把每张票映成向量 (Σ_x z_x A_bxa)_a。再次使用锥分离与支持压缩，保留至多 n 张票即可。反向先固定 z，因为所有不等式严格，可把 u 同时逼近为有理数再放大为整数。按这个整数票数构造有限等权选举，任何分布 p 对 (1) 按 a 加权均得到正数，至少一个攻击违反保证。
+**证明。** [Variable.lottery](../LeanSmallProblems/TopKVoting/Variable.lean) 给出已知选举的充要条件。每个攻击 x 给出 n 维向量，坐标为按选民加权的 A。若没有安全分布，[Decision.obstruction](../LeanSmallProblems/TopKVoting/Decision.lean) 给出至多 n 个攻击的同一非负组合，所有坐标严格为正。固定这个组合，把每张票映成向量 (Σ_x z_x A_bxa)_a。再次使用锥分离与支持压缩，保留至多 n 张票即可。反向先固定 z，因为所有不等式严格，可把 u 同时逼近为有理数再放大为整数。按这个整数票数构造有限等权选举，任何分布 p 对 (1) 按 a 加权均得到正数，至少一个攻击违反保证。
 
 由此，允许任意有限非负实权选民不改变最优常数。对每个严格低于最优的阈值，都能用至多 n 种票型击败所有随机规则。选民总人数仍可能随阈值改变，不保证最坏选举由固定整数票数达到。
 
 **最优规则存在。** 对给定票、攻击和权重，(1) 关于 D 是开条件，任意并仍开。可行的 D≥1 构成闭上射线，非空性由确定性上界给出。它的下端点属于该集合。再对各份报告选择满足保证的分布，得到同一个全域规则。可行分布的具体求法见第 4 节。
 
-Lean 对应 [Mixed.rectangle、sparse、exact_test、weighted_iff](../LeanSmallProblems/TopKMixed.lean)，[Mixed.attained、strict_cut、best_rule](../LeanSmallProblems/TopKOptimum.lean)。其中 strict_cut 直接使用最优常数。R 的 Lean 定义只在 1≤k≤n 下用于取值，空票情形另判。
+Lean 对应 [Mixed.rectangle、sparse、exact_test、weighted_iff](../LeanSmallProblems/TopKVoting/Mixed.lean)，[Mixed.attained、strict_cut、best_rule](../LeanSmallProblems/TopKVoting/Optimum.lean)。其中 strict_cut 直接使用最优常数。R 的 Lean 定义只在 1≤k≤n 下用于取值，空票情形另判。
 
 ### 消去规则与阈值后的单一比值
 
@@ -45,7 +45,7 @@ Lean 对应 [Mixed.rectangle、sparse、exact_test、weighted_iff](../LeanSmallP
 
     R(n,k) = sup ( {1} ∪ { 1 + 2G/B : B>0，两组支持各至多 n } ).        (1a)
 
-特别地，式中没有选民人数、分布规则或待检阈值。分母必须对应同一对权重。若 B=0 且 G>0，式 (1) 将对任意 D 成立，与最优值可取且有限矛盾。其余有效见证可直接除以 B。两侧恰有相同的严格下切集，故相等。见 [Mixed.quotient_cut、value_formula](../LeanSmallProblems/TopKRatio.lean)。第 4 节可进一步把可选半径替换为有限整数库。取上确界保留了逼近最坏选举的情形。
+特别地，式中没有选民人数、分布规则或待检阈值。分母必须对应同一对权重。若 B=0 且 G>0，式 (1) 将对任意 D 成立，与最优值可取且有限矛盾。其余有效见证可直接除以 B。两侧恰有相同的严格下切集，故相等。见 [Mixed.quotient_cut、value_formula](../LeanSmallProblems/TopKVoting/Ratio.lean)。第 4 节可进一步把可选半径替换为有限整数库。取上确界保留了逼近最坏选举的情形。
 
 ## 3. 第二名信息的定量价值
 
@@ -89,7 +89,7 @@ Lean 对应 [Mixed.rectangle、sparse、exact_test、weighted_iff](../LeanSmallP
           ≥ 1+t + (s(1+t)−t)² + s²
           ≥ 1+t + 1/(n²+(n−1)²) = H_n.
 
-末步是配方，矛盾。实际上证明只使用前两名，因此可以先截到两名再求安全分布。见 [Second.pair_loss、accounting、budget、upper](../LeanSmallProblems/TopKSecond.lean) 和 Mixed.more_information。整个 (2) 已形式化。
+末步是配方，矛盾。实际上证明只使用前两名，因此可以先截到两名再求安全分布。见 [Second.pair_loss、accounting、budget、upper](../LeanSmallProblems/TopKVoting/Second.lean) 和 Mixed.more_information。整个 (2) 已形式化。
 
 ## 4. 从阈值判据到有限代数取值
 
@@ -99,7 +99,7 @@ Lean 对应 [Mixed.rectangle、sparse、exact_test、weighted_iff](../LeanSmallP
 
 每个攻击分解为共锥射线的非负组合后，再按 n 维候选人总得分压缩一次，至多 n 个库元素仍足够。也可先把单份选举的全部约束限制在该库上，再做两次压缩。对给定报告和已知 D，把每根射线的要求 Σ_a p_a Σ_b u_b A_bxa(D)≤0 与概率单纯形相交即可求规则。最优阈值处集合非空，可按固定坐标序依次最小化，得到确定的分布选取方式。
 
-**确定性。** 为每个赢家 a 各选一根攻击射线 x(a)，取至多 n 张票，形成矩阵 M_ab=A_{b,x(a),a}(D)。严格失败等价于存在 u≥0 使 Mu>0。该方向也可由 [Atoms.strict_test](../LeanSmallProblems/TopKAtoms.lean) 和 [Ballots.build](../LeanSmallProblems/TopKImage.lean) 得到。每个方子式是 L 的次数至多 n 的整系数多项式。忽略恒零多项式，全部实根把数轴切成有限多个区间，同一区间严格可行性不变。故有限最优常数的 L 是某个这样的根，或基准端点。仿射变换 D=1+2L 不增加代数次数。
+**确定性。** 为每个赢家 a 各选一根攻击射线 x(a)，取至多 n 张票，形成矩阵 M_ab=A_{b,x(a),a}(D)。严格失败等价于存在 u≥0 使 Mu>0。该方向也可由 [Atoms.strict_test](../LeanSmallProblems/TopKVoting/Atoms.lean) 和 [Ballots.build](../LeanSmallProblems/TopKVoting/Image.lean) 得到。每个方子式是 L 的次数至多 n 的整系数多项式。忽略恒零多项式，全部实根把数轴切成有限多个区间，同一区间严格可行性不变。故有限最优常数的 L 是某个这样的根，或基准端点。仿射变换 D=1+2L 不增加代数次数。
 
 **子式符号为何足够。** 由于严格余量，Mu>0 与 u≥0 可改为 Mu>0 与 u>0。把单位行加到 M 下方。由 Gordan 二择一，失败恰当且仅当增广矩阵的行不存在非零非负线性依赖。若存在，取支撑极小的这种依赖，其核为一维，否则沿另一核向量移动到系数首次为零即可缩小支撑。秩和唯一依赖的符号由子式决定，具体可取独立列后按行展开余子式。增广矩阵的子式除符号和常数外均是原矩阵子式。
 
@@ -135,13 +135,13 @@ Lean 对应 [Mixed.rectangle、sparse、exact_test、weighted_iff](../LeanSmallP
 
     V(n,k) ≤ V(nr,l).                                              (6)
 
-把每名候选人替换成 r 个同位置副本。每票按原顺序连续报告各个副本块，截取前 l 人。新规则的输出映回原名称，随机分布则对同名副本概率相加。每个原相容度量都在新报告中相容，最优基准完全不变。见 [Clones.consistent、pure、random、optimal_le](../LeanSmallProblems/TopKClones.lean)。纯策略形式化用任意 D 的保证反向转移表述。
+把每名候选人替换成 r 个同位置副本。每票按原顺序连续报告各个副本块，截取前 l 人。新规则的输出映回原名称，随机分布则对同名副本概率相加。每个原相容度量都在新报告中相容，最优基准完全不变。见 [Clones.consistent、pure、random、optimal_le](../LeanSmallProblems/TopKVoting/Clones.lean)。纯策略形式化用任意 D 的保证反向转移表述。
 
 **严格性。** 对每个 q≥2 都有
 
     W(q,q−1)=3 < 963/277 ≤ W(3q,3q−3).
 
-两者 x=1/q。右边来自此前四组构造，见 [Clones.jump、scale_gap](../LeanSmallProblems/TopKClones.lean)。x=1/2 时还可比较 W(2,1)=3 与 W(4,2)=1+2√2，见 Mixed.no_fraction。
+两者 x=1/q。右边来自此前四组构造，见 [Clones.jump、scale_gap](../LeanSmallProblems/TopKVoting/Clones.lean)。x=1/2 时还可比较 W(2,1)=3 与 W(4,2)=1+2√2，见 Mixed.no_fraction。
 
 **全部有理比例上的最小共同常数。** 将 x 写成最简分数 p/q，0≤p<q。可定义
 

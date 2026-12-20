@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKBlock
+import LeanSmallProblems.TopKVoting.Block
 
 #check TopKVoting.Block.internal
 #print axioms TopKVoting.Block.internal

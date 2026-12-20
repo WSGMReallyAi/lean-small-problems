@@ -10,7 +10,7 @@
 
     F_R(x) ≥ 1 + 2(2−x)/(3−2x) ≥ 7/3.                            (1)
 
-[Blocks.curve](../LeanSmallProblems/TopKBlocks.lean) 在 Lean 中直接证明任意 1≤k<n 的倍数上确界下界。实数扩展由有理数从下逼近。它严格改善此前循环票的 2+x²，差为 (1−x)²(1+2x)/(3−2x)。[Scale.factorial_limit](../LeanSmallProblems/TopKScale.lean) 对随机和确定性两者都证明
+[Blocks.curve](../LeanSmallProblems/TopKVoting/Blocks.lean) 在 Lean 中直接证明任意 1≤k<n 的倍数上确界下界。实数扩展由有理数从下逼近。它严格改善此前循环票的 2+x²，差为 (1−x)²(1+2x)/(3−2x)。[Scale.factorial_limit](../LeanSmallProblems/TopKVoting/Scale.lean) 对随机和确定性两者都证明
 
     sup_{r≥1} V(nr,kr) = lim_{j→∞} V(n·j!,k·j!).
 
@@ -26,7 +26,7 @@
 - k 张把全部特殊名字按逆序放最前面，再补同样的普通人。
 - v 张只列普通人，在 v 个循环起点各取连续 k 名。
 
-对每个特殊名字 o 取一个世界，半径 o 为零，其余全为一。记每票的最大半径下降为 I，赢家 a 及其已知后继的最小半径为 Z(a)。由 [Variable.lottery](../LeanSmallProblems/TopKVariable.lean)，安全分布 p 必须满足 Σ票 Σ_a p_a Z(a) ≤ (D−1) Σ票 I/2。对这 h 个世界相加。
+对每个特殊名字 o 取一个世界，半径 o 为零，其余全为一。记每票的最大半径下降为 I，赢家 a 及其已知后继的最小半径为 Z(a)。由 [Variable.lottery](../LeanSmallProblems/TopKVoting/Variable.lean)，安全分布 p 必须满足 Σ票 Σ_a p_a Z(a) ≤ (D−1) Σ票 I/2。对这 h 个世界相加。
 
 单个世界总下降至多 2k+v。固定 a≠o，若它特殊，正逆序中至少一组将 o 放在 a 前面，另有 v 张票同时遗漏二者。若它普通，前两组给 2k，循环中有 v−k 张遗漏 a。两种情况 Z 的票数总和均至少 k+v。不等式不依赖 p。至多牺牲一个 o=a，得到
 
@@ -75,7 +75,7 @@
 
     1+4r/(r²+3)，    最优概率 (A,B,C)=(2,2,r²−1)/(r²+3).           (4)
 
-其余人概率为零。见 [Jump.three](../LeanSmallProblems/TopKJump.lean) 与 [Pair.upper、exact_pair](../LeanSmallProblems/TopKPair.lean)。下界的三个直线世界如下，O 表示所有普通名字。
+其余人概率为零。见 [Jump.three](../LeanSmallProblems/TopKVoting/Jump.lean) 与 [Pair.upper、exact_pair](../LeanSmallProblems/TopKVoting/Pair.lean)。下界的三个直线世界如下，O 表示所有普通名字。
 
 | 世界 | A,B,O 位置 | 三组选民位置 | A,B,O 总成本 |
 |---|---|---|---|
@@ -101,7 +101,7 @@
 
     r_bj + r_cl ≥ 1.
 
-事实上逐个半径向量看，若选定零点在 c 的前 l−1 名，b 第 j 位的后缀为零，而 c 第 l 位的后缀至多是 b 第 j 名半径。否则 c 第 l 位后缀为零。相加后再取攻击加权和，损失至少为 c 第 l 名的 X。见 [Slots.disjoint](../LeanSmallProblems/TopKSlots.lean)，允许不同票长。
+事实上逐个半径向量看，若选定零点在 c 的前 l−1 名，b 第 j 位的后缀为零，而 c 第 l 位的后缀至多是 b 第 j 名半径。否则 c 第 l 位后缀为零。相加后再取攻击加权和，损失至少为 c 第 l 名的 X。见 [Slots.disjoint](../LeanSmallProblems/TopKVoting/Slots.lean)，允许不同票长。
 
 记 C_t 为该图非负实数顶点覆盖的最小加权成本。每条边两端的变量之和至少 1，(b,j) 的单价为 u_b v_a/(1−v_a)。若 B_a 是所有非首位出现 a 的加权损失和，(1−v_a)X_a≥1+B_a。首名半径的票权平均不超过总下降，故总下降至少 H₀+C_t。由反证书定理得到
 
@@ -131,7 +131,7 @@ R(3,2)=R(3,3) 是下列多项式在 2 以上的唯一根，约 2.026128092909359
 
     1421D⁶−1736D⁵−931D⁴−2824D³+103D²−144D+15.
 
-SymPy 对有理域不可约性返回真。将 D=2+u 代入，常数为 −1957，其余系数均正。[Kernel.isolate](../LeanSmallProblems/TopKKernel.lean) 验证在 [2,∞) 严格递增及 2.026128、2.026129 处异号。与 [Charikar–Ramakrishnan §5 及附录 A](https://arxiv.org/pdf/2111.03694) 的三候选人结果相符。这里用它核对求值器。不可约性、完整遍历及其与 R 的等同未在 Lean 中证明。
+SymPy 对有理域不可约性返回真。将 D=2+u 代入，常数为 −1957，其余系数均正。[Kernel.isolate](../LeanSmallProblems/TopKVoting/Kernel.lean) 验证在 [2,∞) 严格递增及 2.026128、2.026129 处异号。与 [Charikar–Ramakrishnan §5 及附录 A](https://arxiv.org/pdf/2111.03694) 的三候选人结果相符。这里用它核对求值器。不可约性、完整遍历及其与 R 的等同未在 Lean 中证明。
 
 ### 4.2 对任意 n 的代数次数
 
@@ -204,7 +204,7 @@ n≥2，允许空票。给定正票长的总质量 p>0，其他票长自由，�
     G_si=Σ_b u_b c_sbi，   B_s=Σ_b u_b d_sb，
     固定票权值 = min_p max_s (Σ_i p_i G_si)/B_s.
 
-这里 0/0 取 1，正数除零为无穷，确定性只允许单位向量。可先删去任何在某个零基准场景上成本为正的行动，删光则无界，再求线性规划且值至少 1。外层若允许任意票权，可对 g_sbi=c_sbi−D d_sb 直接用 [Kernel.reduce](../LeanSmallProblems/TopKKernel.lean)。严格失败当且仅当有至多 N 张票和 N 个场景的独立非负权使所有 N 列总得分严格为正。纯输出则每列单独挑一个场景。严格性允许用有理票权逼近，再转等权。实闭域消元给出有无有限上界以及有界时的精确代数端点，次数见 (5)。此步骤对每个有限 n,s,q 都适用，避免假定委员会代价表可以任意独立指定。
+这里 0/0 取 1，正数除零为无穷，确定性只允许单位向量。可先删去任何在某个零基准场景上成本为正的行动，删光则无界，再求线性规划且值至少 1。外层若允许任意票权，可对 g_sbi=c_sbi−D d_sb 直接用 [Kernel.reduce](../LeanSmallProblems/TopKVoting/Kernel.lean)。严格失败当且仅当有至多 N 张票和 N 个场景的独立非负权使所有 N 列总得分严格为正。纯输出则每列单独挑一个场景。严格性允许用有理票权逼近，再转等权。实闭域消元给出有无有限上界以及有界时的精确代数端点，次数见 (5)。此步骤对每个有限 n,s,q 都适用，避免假定委员会代价表可以任意独立指定。
 
 若给定各票长的总质量，直接附加各档质量的线性等式，用全票库求端点。也可把各档归一化后每档各选一种票组成一个新行动向量，再对这些组合取混合，恰好得到原票权的各档边际。质量有理时同样可作有理逼近，次数界保持。若权重为任意实数则在生成它们的系数域上解释代数性。若每名选民权重和票长已指定且不可分，逐人选合法票后取有限最大，不能用自由混合代替。这里只给出统一有限算法，尚未实现通用委员会程序。
 
@@ -221,7 +221,7 @@ n≥2，允许空票。给定正票长的总质量 p>0，其他票长自由，�
 
 **证明。** k<q 让所有人报告同一前缀。每个包含前缀的 q 人集合都可与全体选民同点，其余名字放远。最优成本零，任何有正输出概率的委员会需同时包含所有这些集合，合并即所有名字。L=1 用 Committee.majority 将委员会视作候选人并利用已知前 q 个名字得到首选委员会，已有单赢家界保证有限。
 
-若 n<(L+1)q，按每种前 q 人无序集合的出现质量从大到小扫描，只要与此前已选集合都不交就选入。至多 L 组，取并后补足 s 人。每一组 i 都与一组质量至少同样大的已选组 j 有交。记 O 为任意比较委员会，v_i 为选民 i 对 O 的成本，u_i 为对输出的成本。第 q 近距离定义保证该选民到自己前 q 个名字的距离至多 v_i。通过公共名字和组 j 里的任一选民，三边绕行给 u_i≤v_i+2v_j。对两组所有选民分别平均，乘组质量后求和。若有 M 种组，总成本至多 (1+2M) 倍基准，M≤binom(n,q)。[Slots.overlap、charge](../LeanSmallProblems/TopKSlots.lean) 证明单次比较与按组收费的不等式，贪心及分组平均仍为纸笔。
+若 n<(L+1)q，按每种前 q 人无序集合的出现质量从大到小扫描，只要与此前已选集合都不交就选入。至多 L 组，取并后补足 s 人。每一组 i 都与一组质量至少同样大的已选组 j 有交。记 O 为任意比较委员会，v_i 为选民 i 对 O 的成本，u_i 为对输出的成本。第 q 近距离定义保证该选民到自己前 q 个名字的距离至多 v_i。通过公共名字和组 j 里的任一选民，三边绕行给 u_i≤v_i+2v_j。对两组所有选民分别平均，乘组质量后求和。若有 M 种组，总成本至多 (1+2M) 倍基准，M≤binom(n,q)。[Slots.overlap、charge](../LeanSmallProblems/TopKVoting/Slots.lean) 证明单次比较与按组收费的不等式，贪心及分组平均仍为纸笔。
 
 最后，取 L+1 个互不相交的 q 人块。前 L 块各有 T 位支持者，最后一块一位。人人先列自己的块，第一、二块支持者接着列对方块，补成完整顺序。考虑两个相容的离散簇世界，同簇距离零，异簇为一。
 
@@ -235,4 +235,4 @@ n≥2，允许空票。给定正票长的总质量 p>0，其他票长自由，�
 - [精确求值器](../scripts/top-k/exact_optimum.py) 的运行命令为 `python scripts/top-k/exact_optimum.py 3 2 random --cache /tmp/top-three`。三个实际活跃对与最小多项式见 §4.1。脚本通过严格可行性与投影取全局端点。
 - [小规模探索脚本](../scripts/top-k/block_search.py) 取一个必报名 0，另有 2、3、4 个特殊名字。候选人半径取 0、1、2，最小值为零且不全为零。票允许任意子集和顺序但必须包含 0。对手权和票权交替做 LP，按 25、55、120 个起点分配，每次至多 50 轮。每个起点完成后保存进度。0 可替换为整段同半径普通人，若 k≥5 且 m≥4，每张局部票在 0 的位置补足普通人。此时至少有一名普通人上榜，可能另有普通人被遗漏。复制可能在原本排在 0 之后的特殊名字与遗漏普通人间新增比较，因此不能直接把任意搜索结果移植。三组最佳证书中 0 均在各票末位。此时新比较只涉及同半径的普通人或早已在 0 前面的特殊名字，下降不变。普通人被遗漏时后缀等于自身半径，列出时后缀与原 0 相同，故得分不减。
 - [搜索结果](../scripts/top-k/block-results.json) 使用有理权重新计算了每个保存证书的最小收益和总下降。最好的一项约 2.34323523，0 在各张票末位，故可以复制，未超过 (3) 在零点右侧的极限下界。搜索没有给出全局最优性。
-- `lake build` 与 `lake env lean scripts/top-k/CheckNext.lean`。六个模块 [Jump](../LeanSmallProblems/TopKJump.lean)、[Pair](../LeanSmallProblems/TopKPair.lean)、[Scale](../LeanSmallProblems/TopKScale.lean)、[Blocks](../LeanSmallProblems/TopKBlocks.lean)、[Kernel](../LeanSmallProblems/TopKKernel.lean)、[Slots](../LeanSmallProblems/TopKSlots.lean) 的 [60 项类型与公理检查](../scripts/top-k/CheckNext.lean) 仅依赖标准公理的子集。Lean MCP 复核 15 个 theorem。§1.2、§1.3、§3 的完整上界、§4 的投影与分类、§5、§6 的整体算法与有限性分类仍是纸笔或计算结果。
+- `lake build` 与 `lake env lean scripts/top-k/CheckNext.lean`。六个模块 [Jump](../LeanSmallProblems/TopKVoting/Jump.lean)、[Pair](../LeanSmallProblems/TopKVoting/Pair.lean)、[Scale](../LeanSmallProblems/TopKVoting/Scale.lean)、[Blocks](../LeanSmallProblems/TopKVoting/Blocks.lean)、[Kernel](../LeanSmallProblems/TopKVoting/Kernel.lean)、[Slots](../LeanSmallProblems/TopKVoting/Slots.lean) 的 [60 项类型与公理检查](../scripts/top-k/CheckNext.lean) 仅依赖标准公理的子集。Lean MCP 复核 15 个 theorem。§1.2、§1.3、§3 的完整上界、§4 的投影与分类、§5、§6 的整体算法与有限性分类仍是纸笔或计算结果。

@@ -1,9 +1,9 @@
-import LeanSmallProblems.TopKUniversal
-import LeanSmallProblems.TopKBelow
-import LeanSmallProblems.TopKDecision
-import LeanSmallProblems.TopKVariable
-import LeanSmallProblems.TopKWorld
-import LeanSmallProblems.TopKCommittee
+import LeanSmallProblems.TopKVoting.Universal
+import LeanSmallProblems.TopKVoting.Below
+import LeanSmallProblems.TopKVoting.Decision
+import LeanSmallProblems.TopKVoting.Variable
+import LeanSmallProblems.TopKVoting.World
+import LeanSmallProblems.TopKVoting.Committee
 
 #check TopKVoting.Universal.phi
 #print axioms TopKVoting.Universal.phi

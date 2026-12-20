@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKMany
+import LeanSmallProblems.TopKVoting.Many
 
 #check TopKVoting.Many.upper
 #print axioms TopKVoting.Many.upper

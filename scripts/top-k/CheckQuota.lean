@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKQuotaCut
+import LeanSmallProblems.TopKVoting.QuotaCut
 
 #check TopKVoting.Quota.Fits
 #print axioms TopKVoting.Quota.Fits

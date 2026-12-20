@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKFlow
+import LeanSmallProblems.TopKVoting.Flow
 
 #check TopKVoting.Flow.unit
 #print axioms TopKVoting.Flow.unit

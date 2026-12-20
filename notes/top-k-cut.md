@@ -8,7 +8,7 @@
 
     若存在 c∉F 使 x_c=0，则 Biased.value(σ,x,w) ≤ 1+2β.
 
-所以任何能击败该赢家的测试，其整个零点集合都必须包含在 F 内。特别地，至少有五个零点时可以同时保证此界。F 和 w 都在选择半径之前确定。即使零点只有一个，只要它在 F 外也已覆盖。见 [Cut.except_four](../LeanSmallProblems/TopKCut.lean)。
+所以任何能击败该赢家的测试，其整个零点集合都必须包含在 F 内。特别地，至少有五个零点时可以同时保证此界。F 和 w 都在选择半径之前确定。即使零点只有一个，只要它在 F 外也已覆盖。见 [Cut.except_four](../LeanSmallProblems/TopKVoting/Cut.lean)。
 
 **截环。** 若只要求截断环，可以去掉 n≥7 的限制。对 1.2052≤L≤1.206，存在 U，|U|≥n−4，失败关系在 U 内没有有向环。对 n≥7 可以进一步要求 U 中每人覆盖率都达标。见 Cut.four、cubic、high_only。删点只在失败图内进行，选票和失真计算仍用原始 n 人。特别注意，环本身可以比四长。
 
@@ -16,7 +16,7 @@
 
     3 + 4m/(2+m).
 
-例如 m≤2/9 时失真≤3.4。所有人上榜次数相同且 n≥9 时，得到 3+4/(n+1)。对任意 1≤k<n 的等频票型还有上界 4n/(k+1)−1。由 Biased.transfer，同样的无条件逐票型上界适用于一般相容伪度量。等频指各候选人被列出的次数相同，不要求首选票数相同。见 [Mirror.global、regular](../LeanSmallProblems/TopKMirror.lean) 和 [Load.regular](../LeanSmallProblems/TopKLoad.lean)。
+例如 m≤2/9 时失真≤3.4。所有人上榜次数相同且 n≥9 时，得到 3+4/(n+1)。对任意 1≤k<n 的等频票型还有上界 4n/(k+1)−1。由 Biased.transfer，同样的无条件逐票型上界适用于一般相容伪度量。等频指各候选人被列出的次数相同，不要求首选票数相同。见 [Mirror.global、regular](../LeanSmallProblems/TopKVoting/Mirror.lean) 和 [Load.regular](../LeanSmallProblems/TopKVoting/Load.lean)。
 
 这些结果均有独立的 Lean 证明，无需 [上一轮](top-k-path.md) 的局部投影假设或整数证书。一般等价性仍待解决。若另用上一轮的结果，反例必须含至少六人简单环，所有这样的环都要经过本轮给出的同一个至多四人的截断集。这两个结论相容。
 
@@ -24,7 +24,7 @@
 
 设 t_w 是列出 w 的比例，m_w=1−t_w。选票列出的人严格排序并优于全部遗漏者，遗漏者互不可比较。称 (1+L)t_w≥1 的人达标。对达标者 w，若存在非负半径向量 x，使 x_c=0 且 w 失真严格超过 1+2L，则写 w→c。不同边可用不同向量。Bad(S) 表示 S 非空且每个顶点至少有一条指向 S 内的边。有限图有环当且仅当存在这样的子集。由已有的无自环、无二环结论，L≥1.2 时 Bad(S) 蕴含 |S|≥3。
 
-沿用 [Cycles.Witness](../LeanSmallProblems/TopKCycles.lean)，固定失败见证，记 X=x_w，D_i 为票 i 的最大非负半径降幅，Z_i 为 w 的后缀最小半径。记 D、Z 为各自平均值。有 Z>LD，故 X>0。令 M 为列出 w 的票中 Z_i 的最大值，A=X−M。逐票有
+沿用 [Cycles.Witness](../LeanSmallProblems/TopKVoting/Cycles.lean)，固定失败见证，记 X=x_w，D_i 为票 i 的最大非负半径降幅，Z_i 为 w 的后缀最小半径。记 D、Z 为各自平均值。有 Z>LD，故 X>0。令 M 为列出 w 的票中 Z_i 的最大值，A=X−M。逐票有
 
     D_i ≥ X−Z_i，    Z_i≤X，
     w 入选时 D_i≥A、Z_i≤M，    w 漏选时 Z_i=X，

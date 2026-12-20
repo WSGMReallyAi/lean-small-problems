@@ -1,6 +1,6 @@
 # 每票遗漏两人时，任意半径的失败图必须有多长的环？
 
-沿用 [Sun–Zhu v2 §6 第一问](https://arxiv.org/pdf/2607.03564v2#page=7) 的有序 top-k 模型和[短循环笔记](top-k-cycles.md)。设 n≥7，k=n−2，任意有限非空选民集。令 L=β 是 [1.205,1.206] 内满足 L³+L²−L=2 的根，r=1/(1+L)，f(s)=1−L+Ls。所有有限小数表示精确有理数。已有 [TwoOmissions.exact_polar](../LeanSmallProblems/TopKTwoOmissions.lean) 给出 polar 最优最坏值 1+2L。
+沿用 [Sun–Zhu v2 §6 第一问](https://arxiv.org/pdf/2607.03564v2#page=7) 的有序 top-k 模型和[短循环笔记](top-k-cycles.md)。设 n≥7，k=n−2，任意有限非空选民集。令 L=β 是 [1.205,1.206] 内满足 L³+L²−L=2 的根，r=1/(1+L)，f(s)=1−L+Ls。所有有限小数表示精确有理数。已有 [TwoOmissions.exact_polar](../LeanSmallProblems/TopKVoting/TwoOmissions.lean) 给出 polar 最优最坏值 1+2L。
 
 **本轮结论（纸笔证明和可复算整数证书）**　如果存在一个票型，使每名赢家都能被某个非负实数半径向量击败，即失真严格大于 1+2L，那么其失败图中必有至少六个不同候选人组成的简单有向环。可选取这样的环，使从环上任一顶点出发都无法到达低覆盖率候选人。等价地，如果每个有向环都至多五人，或所有候选人都能到达某个低覆盖率候选人，则至少一名赢家对全部 biased 测试安全。
 
@@ -8,12 +8,12 @@
 
 ## 1. 记号与独立的 Lean 结果
 
-记 t_w 为列出 w 的比例，h_wc 为报告 w 在 c 前的比例，q_wc 为同时漏选两者的比例。遗漏的两人不可比较。称 t_w≥r 为高覆盖率，t_w<r 为低覆盖率。实边 w→c 表示 w 高覆盖，存在任意非负半径向量 x，满足 x_c=0 且 w 失真严格超过 1+2L。各边的向量彼此独立，c 不必是唯一零点。沿用 Cycles.Edge 和 [Cycles.Witness](../LeanSmallProblems/TopKCycles.lean)。
+记 t_w 为列出 w 的比例，h_wc 为报告 w 在 c 前的比例，q_wc 为同时漏选两者的比例。遗漏的两人不可比较。称 t_w≥r 为高覆盖率，t_w<r 为低覆盖率。实边 w→c 表示 w 高覆盖，存在任意非负半径向量 x，满足 x_c=0 且 w 失真严格超过 1+2L。各边的向量彼此独立，c 不必是唯一零点。沿用 Cycles.Edge 和 [Cycles.Witness](../LeanSmallProblems/TopKVoting/Cycles.lean)。
 
-- [TopKPath.lean](../LeanSmallProblems/TopKPath.lean) 的 Paths.escape 和 guarantee 证明总有一个高覆盖率赢家，可同时应付所有在低覆盖率者或其直接前驱处取零的半径向量。
-- [TopKSquare.lean](../LeanSmallProblems/TopKSquare.lean) 的 Square.no_square 证明即使只要求每票至多遗漏两人，只要四人覆盖率均至少 1+L−L²，就不可能成四环。
-- [TopKProjection.lean](../LeanSmallProblems/TopKProjection.lean) 的 Projection.project 证明任一实边在任意保留集上满足下述投影约束。shortcut 和 no_ten 处理两个特殊的代数步骤。
-- [TopKLongCycle.lean](../LeanSmallProblems/TopKLongCycle.lean) 的 LongCycle.reduction **以 Local 为显式假设**，从四项局部断言推出上述长环结论。第 3–5 节用纸笔推理和整数证书给出 Local 的四项断言。顶点归约、行数据生成和证书核验仍在 Lean 之外。
+- [TopKPath.lean](../LeanSmallProblems/TopKVoting/Path.lean) 的 Paths.escape 和 guarantee 证明总有一个高覆盖率赢家，可同时应付所有在低覆盖率者或其直接前驱处取零的半径向量。
+- [TopKSquare.lean](../LeanSmallProblems/TopKVoting/Square.lean) 的 Square.no_square 证明即使只要求每票至多遗漏两人，只要四人覆盖率均至少 1+L−L²，就不可能成四环。
+- [TopKProjection.lean](../LeanSmallProblems/TopKVoting/Projection.lean) 的 Projection.project 证明任一实边在任意保留集上满足下述投影约束。shortcut 和 no_ten 处理两个特殊的代数步骤。
+- [TopKLongCycle.lean](../LeanSmallProblems/TopKVoting/LongCycle.lean) 的 LongCycle.reduction **以 Local 为显式假设**，从四项局部断言推出上述长环结论。第 3–5 节用纸笔推理和整数证书给出 Local 的四项断言。顶点归约、行数据生成和证书核验仍在 Lean 之外。
 
 ### 两步路径
 

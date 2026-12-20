@@ -9,7 +9,7 @@
     Y_ia ≥ 0，
     Y_ia ≤ Y_ib + Y_jb + Y_ja                    对所有 i,j,a,b。       (1)
 
-**距离表等价定理。** (1) 当且仅当存在一个共同的伪度量实现整张表。必要性来自三角不等式。充分性可直接构造，在最大范数空间中把选民 i 放到第 i 行。候选人 a 的第 a 坐标取零，其他 b 坐标取所有 j 上 Y_jb+Y_ja 的下确界。记该点为 u_a。(1) 给出 Y_ib−Y_ia≤u_a(b)≤Y_ib+Y_ia，第 a 坐标恰取到所需距离。即使选民无穷也不必取得下确界。空选民集直接成立。见 [World.embedding、table_iff](../LeanSmallProblems/TopKWorld.lean)。
+**距离表等价定理。** (1) 当且仅当存在一个共同的伪度量实现整张表。必要性来自三角不等式。充分性可直接构造，在最大范数空间中把选民 i 放到第 i 行。候选人 a 的第 a 坐标取零，其他 b 坐标取所有 j 上 Y_jb+Y_ja 的下确界。记该点为 u_a。(1) 给出 Y_ib−Y_ia≤u_a(b)≤Y_ib+Y_ia，第 a 坐标恰取到所需距离。即使选民无穷也不必取得下确界。空选民集直接成立。见 [World.embedding、table_iff](../LeanSmallProblems/TopKVoting/World.lean)。
 
 给定观察信息，合法世界是满足 (1) 及全部已知约束的表。对有序前缀，只需加入每项明确比较 Y_ia≤Y_ib。两名被遗漏者没有比较。对有同距票序的协议可把合法补全和其他外生信号并入世界，此时用下面的抽象版。
 
@@ -24,7 +24,7 @@
 
 其中允许 O_s=0。反证书可归一化。一个计划若在同一个世界内产生多个输出或累积代价，只要 g_s(i) 定义清楚即可。失真指最坏世界中的期望代价比。若要对每一次随机结果都保证，则需支持中的每个纯计划都安全。
 
-**证明。** 若 (2) 成立，按 p 加权求和得矛盾。反向在有限维概率单纯形上，每个世界切出一个闭半空间。若交为空，紧性给出有限个已足以使交为空。用严格正正交象限与有限世界向量生成的锥做分离，得到每坐标为正的非负组合。再用锥版本的 Carathéodory 消元将它压到至多 N 项。Lean 复用 Ballots.mix 和 compress。见 [Decision.obstruction、plans](../LeanSmallProblems/TopKDecision.lean) 和 [World.universal](../LeanSmallProblems/TopKWorld.lean)。
+**证明。** 若 (2) 成立，按 p 加权求和得矛盾。反向在有限维概率单纯形上，每个世界切出一个闭半空间。若交为空，紧性给出有限个已足以使交为空。用严格正正交象限与有限世界向量生成的锥做分离，得到每坐标为正的非负组合。再用锥版本的 Carathéodory 消元将它压到至多 N 项。Lean 复用 Ballots.mix 和 compress。见 [Decision.obstruction、plans](../LeanSmallProblems/TopKVoting/Decision.lean) 和 [World.universal](../LeanSmallProblems/TopKVoting/World.lean)。
 
 几个量词边界很重要。
 
@@ -43,7 +43,7 @@
 
 取 S={i:k_i≥j} 得每个深度的最大 p_j。所有正质量层中可以选择最小的右端。非空票可以有任意小但正的质量。此结论对任意概率空间成立，只需每名候选人的距离函数可积。对报告纤维可测的通常模型，选出的赢家可只依赖有效报告的权重分布。
 
-直观证明是先在 S 内选 w。对任何对手 o，三角不等式给 p d(w,o)≤C_S(w)+C_S(o)≤(D_j+1)C_S(o)。S 外增加的代价差至多为 (1−p)d(w,o)。两部分合起来就是 (3)。Lean 的 [Variable.integral_tests、layer、heterogeneous](../LeanSmallProblems/TopKVariable.lean) 还证明了从有限等权选民到任意概率空间的转移，直接对偶化到有限候选人上的价格向量，再积分有限和。没有对无穷选民作无依据的极限交换。
+直观证明是先在 S 内选 w。对任何对手 o，三角不等式给 p d(w,o)≤C_S(w)+C_S(o)≤(D_j+1)C_S(o)。S 外增加的代价差至多为 (1−p)d(w,o)。两部分合起来就是 (3)。Lean 的 [Variable.integral_tests、layer、heterogeneous](../LeanSmallProblems/TopKVoting/Variable.lean) 还证明了从有限等权选民到任意概率空间的转移，直接对偶化到有限候选人上的价格向量，再积分有限和。没有对无穷选民作无依据的极限交换。
 
 **什么时候存在有限上界。** n≥2 时只要正质量的选民报告第一名就有有限上界。若几乎处处空票，确定性及随机化单赢家都无有限统一保证，任选一个有正输出概率的名字置远，其余名字与选民重合，无信息者不作比较，零测例外可另行安放或按几乎处处一致理解。若允许正质量趋零，取比例 p 的知情者在两端均分，其余空票选民在规则选完后放在对手端，两端候选人距离 1。任意确定性选择可遭遇 (2−p)/p，故不能删掉 p 的依赖。
 
@@ -61,7 +61,7 @@
     X ∈ conv{F(b): b∈B}
     ⇔ 对每个实系数向量 c，都有 c·X ≤ max_{b∈B} c·F(b).           (5)
 
-[Decision.joint_domain、moment_image](../LeanSmallProblems/TopKDecision.lean) 证明该充要条件。一个共同的概率向量 p_b 同时生成所有坐标，可以直接用线性可行性求解。若只检查例如 h_ab+h_ba+q_ab=1（a≠b）等坐标恒等式，会遗漏不同坐标之间的联合限制。
+[Decision.joint_domain、moment_image](../LeanSmallProblems/TopKVoting/Decision.lean) 证明该充要条件。一个共同的概率向量 p_b 同时生成所有坐标，可以直接用线性可行性求解。若只检查例如 h_ab+h_ba+q_ab=1（a≠b）等坐标恒等式，会遗漏不同坐标之间的联合限制。
 
 **四种不同的取值域。**
 
@@ -86,7 +86,7 @@
 
 没有唯一的委员会代价定义。(1) 与 (2) 允许任何定义好的代价函数。下面给出第 q 近距离这一个常见目标的进一步结果。选取 s 人，1≤q≤s≤n，每位选民的代价为到第 q 近委员的距离。
 
-当 **2q>s**，将任意允许的委员会各当成一个候选人。新代价表仍满足 (1)。证明如下。选民 i,j 在委员会 B 中各有 q 名最近委员，这两个集合相交于某个 c。选出 j 在委员会 A 中最近的 q 人，其中至少一名 e 到 i 的距离不小于 i 对 A 的代价。把 e,c 代入原表 (1) 即可。见 [Committee.exists_cost、majority](../LeanSmallProblems/TopKCommittee.lean)。
+当 **2q>s**，将任意允许的委员会各当成一个候选人。新代价表仍满足 (1)。证明如下。选民 i,j 在委员会 B 中各有 q 名最近委员，这两个集合相交于某个 c。选出 j 在委员会 A 中最近的 q 人，其中至少一名 e 到 i 的距离不小于 i 对 A 的代价。把 e,c 代入原表 (1) 即可。见 [Committee.exists_cost、majority](../LeanSmallProblems/TopKVoting/Committee.lean)。
 
 若允许全部 s 人委员会，数量 N=binom(n,s)，每票能按第 q 个成员出现的位置报告前
 
@@ -112,7 +112,7 @@
     α=ρ²−2≈0.147899，β=φ−1≈0.618034，
     H(x)=max{ρ,√(2+x),x/(1−x)}.
 
-[Universal.domain、parameter](../LeanSmallProblems/TopKUniversal.lean) 证明旧参数约束恰为闭区间 [ρ,φ]。因为 ρ>√2，和 (√2,∞) 取交不改变区间。对任意其中的 L 及 m≥1，若
+[Universal.domain、parameter](../LeanSmallProblems/TopKVoting/Universal.lean) 证明旧参数约束恰为闭区间 [ρ,φ]。因为 ρ>√2，和 (√2,∞) 取交不改变区间。对任意其中的 L 及 m≥1，若
 
     1/(L−1)+(m−1)/(L²−2) ≤ n，
 
@@ -130,7 +130,7 @@
 
     W_{n−m}(n)=1+2H(m/n)  ⇔  β≤m/n.                               (6)
 
-[Below.tight_iff](../LeanSmallProblems/TopKBelow.lean) 直接陈述对原始 Paper.W 的等价。证明分成三段。
+[Below.tight_iff](../LeanSmallProblems/TopKVoting/Below.lean) 直接陈述对原始 Paper.W 的等价。证明分成三段。
 
 1. 稀疏段由原有 Golden.exact_value。此时 W=2n/k−1=1+2m/k。故只要 m/n→1 就最终落入此段，W 渐近等于 2n/k，无统一有限常数。
 2. 中段令 L=√(2+x)。有 L²−2=x<L−1，所以上述有限规模约束严格成立。若 L>ρ，连续性允许把 L 略微减小。见 Universal.improve。
@@ -140,7 +140,7 @@
 
 ## 6. 常数段为什么还能严格压低
 
-[Below](../LeanSmallProblems/TopKBelow.lean) 的新参数均为实数。记 T=2−L，f(z)=1−L+Lz，g=f(T)，ε=f(g)=1−L²(L−1)。考虑
+[Below](../LeanSmallProblems/TopKVoting/Below.lean) 的新参数均为实数。记 T=2−L，f(z)=1−L+Lz，g=f(T)，ε=f(g)=1−L²(L−1)。考虑
 
     1.42 ≤ L ≤ ρ，
     G_i = g + (3^i−1) ε，
@@ -183,7 +183,7 @@
 
 ## 8. 核验入口
 
-    lake build LeanSmallProblems.TopKBelow LeanSmallProblems.TopKCommittee
+    lake build LeanSmallProblems.TopKVoting.Below LeanSmallProblems.TopKVoting.Committee
     lake env lean scripts/top-k/CheckUniversal.lean
 
 [检查脚本](../scripts/top-k/CheckUniversal.lean) 覆盖 6 个文件、77 项声明。73 项仅依赖 propext、Classical.choice、Quot.sound，4 项无公理。有关旧势下降反例的票型计算、联合统计量的流表示与同像例子、委员会的报告转换和反例、多轮具体协议的解释以及极限推论为纸笔部分。各策略模型的精确数值依赖信息和目标。一般的充要判据并不意味着每个变体已经有闭式最优常数。

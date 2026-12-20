@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKTwoOmissions
+import LeanSmallProblems.TopKVoting.TwoOmissions
 
 #check TopKVoting.Omissions.Graph.root
 #print axioms TopKVoting.Omissions.Graph.root

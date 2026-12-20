@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKBiasTwo
+import LeanSmallProblems.TopKVoting.BiasTwo
 
 #check TopKVoting.TwoOmissions.mono
 #print axioms TopKVoting.TwoOmissions.mono

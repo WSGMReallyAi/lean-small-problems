@@ -9,7 +9,7 @@
     w → c  当且仅当 w 的覆盖率达标，且存在半径向量 x≥0，
            满足 x_c=0 并使 w 的失真严格大于 1+2L。
 
-不同边可取不同 x，不要求 c 是唯一的零点。见 [TopKCycles.lean](../LeanSmallProblems/TopKCycles.lean) 中的 Cycles.Edge。
+不同边可取不同 x，不要求 c 是唯一的零点。见 [TopKCycles.lean](../LeanSmallProblems/TopKVoting/Cycles.lean) 中的 Cycles.Edge。
 
 - **no_pair** 对任意 k 都没有二环。
 - **no_triangle** 当 n≤k+2 时没有三环。
@@ -64,7 +64,7 @@ w 第一时，D_i≥X，z_i=0。b 第一时，D_i≥T，若 w 也入选，则还
 
 ## 2. 三名选民的逐票型判定
 
-见 [TopKThreeVoters.lean](../LeanSmallProblems/TopKThreeVoters.lean)。恰有三名等权选民，令 H 为被至少两人列出的候选人集合。
+见 [TopKThreeVoters.lean](../LeanSmallProblems/TopKVoting/ThreeVoters.lean)。恰有三名等权选民，令 H 为被至少两人列出的候选人集合。
 
 - **ThreeVoters.shared** 若 H 非空，则存在 w 使 Biased.worst σ w≤3。
 - **ThreeVoters.upper** 若 3k>n，则 H 必然非空。

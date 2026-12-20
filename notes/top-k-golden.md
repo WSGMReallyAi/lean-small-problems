@@ -2,7 +2,7 @@
 
 [Sun–Zhu v2 §6 第 2 问](https://arxiv.org/pdf/2607.03564v2#page=7)问的是最终等式是否成立。用 n 表示候选人数，k 表示每名选民有序报告的人数。按[原文定义的复核](top-k-review.md)，Wₖ(n) 对确定性机制取下确界，对有限非空选民、票型及相容伪度量取最坏值。记 Nₖ 为使所有 n>Nₖ 满足等式的最小非负整数。
 
-[TopKGolden.lean](../LeanSmallProblems/TopKGolden.lean) 证明了更强的逐点判据。对 2≤k≤n，
+[TopKGolden.lean](../LeanSmallProblems/TopKVoting/Golden.lean) 证明了更强的逐点判据。对 2≤k≤n，
 
     Wₖ(n) = 2n/k − 1   ⇔   n ≥ (3+√5)k/2，
     Nₖ = ⌈(3+√5)k/2⌉ − 1。
@@ -50,7 +50,7 @@ Lean 没有把外部定理作为假设。下面直接用前缀比较和求和证
 
 ## 必要性和 Lean 入口
 
-- 对 k+2≤n<(3+√5)k/2，[TopKBarrier.strict](../LeanSmallProblems/TopKBarrier.lean) 用三组票直接排除取等。它也排除了任何过小的最终阈值，无须假定失真或取等性质单调。
+- 对 k+2≤n<(3+√5)k/2，[TopKBarrier.strict](../LeanSmallProblems/TopKVoting/Barrier.lean) 用三组票直接排除取等。它也排除了任何过小的最终阈值，无须假定失真或取等性质单调。
 - 对 k≤n≤k+1 且 k≥2，取两张相反完整排序的前 k 名。把第一张票的首选放在 0，其余候选人放在 2。若前者获选，将两名选民放在 1、2，否则放在 0、1。两种放法都相容，赢家与另一端候选人的成本分别为 3 和 1，而 2n/k−1≤2。
 - k=1 且 n≥2 时只需深度 1。前一档为空，p=0，故只需 a≤1−a，取 a=1/n 即可。n=1 单独按原文零分母约定处理。
 
@@ -65,4 +65,4 @@ Lean 没有把外部定理作为假设。下面直接用前缀比较和求和证
 | 两人下界、严格不等式和逐点充要条件 | Golden.opposite、strict、exact_iff |
 | 单候选人和 k=1 | Golden.singleton、plurality |
 
-以上名称都在 TopKVoting 下。Valid 中 n 从正整数取值，N<n 与原文相同。对于 k≥2，任何满足 Valid 的 N 均已有 N+1≥(3+√5)k/2>k，故不会利用 k>n 时不存在合法选票的空真性。原始定义、量词和零分母等价证明保留在 [TopKPaper](../LeanSmallProblems/TopKPaper.lean)。
+以上名称都在 TopKVoting 下。Valid 中 n 从正整数取值，N<n 与原文相同。对于 k≥2，任何满足 Valid 的 N 均已有 N+1≥(3+√5)k/2>k，故不会利用 k>n 时不存在合法选票的空真性。原始定义、量词和零分母等价证明保留在 [TopKPaper](../LeanSmallProblems/TopKVoting/Paper.lean)。

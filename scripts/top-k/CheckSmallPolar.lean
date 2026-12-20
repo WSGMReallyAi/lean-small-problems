@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKSmallPolar
+import LeanSmallProblems.TopKVoting.SmallPolar
 
 #check TopKVoting.SmallPolar.joint
 #print axioms TopKVoting.SmallPolar.joint

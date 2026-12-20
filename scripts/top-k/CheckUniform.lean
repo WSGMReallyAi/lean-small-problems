@@ -1,6 +1,6 @@
-import LeanSmallProblems.TopKWeightedVote
-import LeanSmallProblems.TopKUniform
-import LeanSmallProblems.TopKContinuous
+import LeanSmallProblems.TopKVoting.WeightedVote
+import LeanSmallProblems.TopKVoting.Uniform
+import LeanSmallProblems.TopKVoting.Continuous
 
 #check TopKVoting.Stride.L
 #print axioms TopKVoting.Stride.L

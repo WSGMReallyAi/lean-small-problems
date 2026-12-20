@@ -12,7 +12,7 @@
 
 ## 一、上界
 
-[TopKLinear.lean](../LeanSmallProblems/TopKLinear.lean) 用完整的前 k 名信息。原来仅用首选和上榜集合的规则仍见旧模块。下文把选民人数归一为 1，Lean 按人数求和。
+[TopKLinear.lean](../LeanSmallProblems/TopKVoting/Linear.lean) 用完整的前 k 名信息。原来仅用首选和上榜集合的规则仍见旧模块。下文把选民人数归一为 1，Lean 按人数求和。
 
 令 a=k/n。只要 a≤(1−a)(1−2a) 且 0<a≤1/2，以下规则就能达到 2/a−1。解此不等式得到 n≥(2+√2)k。
 
@@ -55,11 +55,11 @@
 
     tD ≤ Y+A ≤ 2Y，       E z ≤ (1−t)D+A ≤ (1−t)D+Y。
 
-此时 t≥2a，故 a E z ≤ (1−a)Y。见 charged、total_bound、high。一般下界复用原文 Corollary 4 的循环票。用 [TopKPaper](../LeanSmallProblems/TopKPaper.lean) 的 guarantee_iff 还原原文的 W，得到 exact_value 和 eventual。
+此时 t≥2a，故 a E z ≤ (1−a)Y。见 charged、total_bound、high。一般下界复用原文 Corollary 4 的循环票。用 [TopKPaper](../LeanSmallProblems/TopKVoting/Paper.lean) 的 guarantee_iff 还原原文的 W，得到 exact_value 和 eventual。
 
 ## 二、下界
 
-[TopKBarrier.lean](../LeanSmallProblems/TopKBarrier.lean) 证明 k≥2、k+2≤n 且 (n−k)²<nk 时严格有 Wₖ(n)>2n/k−1。最后一个条件在该范围内等价于 n<(3+√5)k/2。构造受原文 Lemma 10 中 n=5 的票型启发。
+[TopKBarrier.lean](../LeanSmallProblems/TopKVoting/Barrier.lean) 证明 k≥2、k+2≤n 且 (n−k)²<nk 时严格有 Wₖ(n)>2n/k−1。最后一个条件在该范围内等价于 n<(3+√5)k/2。构造受原文 Lemma 10 中 n=5 的票型启发。
 
 令 m=n−2，指定候选人 C、W，其余 m 人循环排列。令 L=n+2k+1。对每个循环起点各放下面三组票。每组所需的普通候选人从该起点开始顺序取，足够填满且没有重复。
 

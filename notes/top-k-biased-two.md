@@ -1,6 +1,6 @@
 # 每票漏两人时，任意核心集合与多层半径
 
-[Sun–Zhu v2 §6 第一问](https://arxiv.org/pdf/2607.03564v2#page=7)的一个子问题。沿用[遗漏数笔记](top-k-omissions.md)和 [TopKBiased](../LeanSmallProblems/TopKBiased.lean) 的模型。这里的二值族和混合族是本次定义的中间对象。相关证明见 [TopKBiasTwo](../LeanSmallProblems/TopKBiasTwo.lean)，命名空间为 TopKVoting.TwoOmissions。
+[Sun–Zhu v2 §6 第一问](https://arxiv.org/pdf/2607.03564v2#page=7)的一个子问题。沿用[遗漏数笔记](top-k-omissions.md)和 [TopKBiased](../LeanSmallProblems/TopKVoting/Biased.lean) 的模型。这里的二值族和混合族是本次定义的中间对象。相关证明见 [TopKBiasTwo](../LeanSmallProblems/TopKVoting/BiasTwo.lean)，命名空间为 TopKVoting.TwoOmissions。
 
 ## 已证明的范围
 

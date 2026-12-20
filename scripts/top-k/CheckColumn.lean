@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKRoute
+import LeanSmallProblems.TopKVoting.Route
 
 #check TopKVoting.Pairs.event_rows
 #print axioms TopKVoting.Pairs.event_rows

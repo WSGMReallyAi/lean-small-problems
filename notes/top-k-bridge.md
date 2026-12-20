@@ -4,7 +4,7 @@
 
 ## 1. 结果
 
-写 λ=(5+√193)/14≈1.349460285。由 [Bridge.upper、biased](../LeanSmallProblems/TopKBridge.lean)，
+写 λ=(5+√193)/14≈1.349460285。由 [Bridge.upper、biased](../LeanSmallProblems/TopKVoting/Bridge.lean)，
 
     W_k(n) = W_k^bias(n) ≤ 1+2λ = (12+√193)/7 ≈ 3.698920570。
 
@@ -27,7 +27,7 @@
 
 在至少三人的集合内，复制每张票两次，轮换两名遗漏者的末位顺序。每张票在集合内的首选提供两枚票签。按副本顺序依次删掉最不喜欢的剩余票签，最后删到的名字 w 在每个副本上都不劣于分给该副本的票签。下述估计只需这个匹配性质。
 
-若 w 对集合内某目标严格失败，令 t=t_w，m=1−t。将赢家半径归一化为 1。D 为最大非负下降的均值，Z 为赢家后缀最小值的均值，Y=1−Z。A 为 1 减去赢家上榜时的最大后缀最小值，U 为赢家未上榜各票的下降之和除以总票数。由 [Block.account_for](../LeanSmallProblems/TopKBlock.lean) 及 [Link.capped](../LeanSmallProblems/TopKLink.lean)，
+若 w 对集合内某目标严格失败，令 t=t_w，m=1−t。将赢家半径归一化为 1。D 为最大非负下降的均值，Z 为赢家后缀最小值的均值，Y=1−Z。A 为 1 减去赢家上榜时的最大后缀最小值，U 为赢家未上榜各票的下降之和除以总票数。由 [Block.account_for](../LeanSmallProblems/TopKVoting/Block.lean) 及 [Link.capped](../LeanSmallProblems/TopKVoting/Link.lean)，
 
     LD < Z，1+U ≤ D+Z，2(Z−D) ≤ min(m,mA+U)，
     Y ≥ A+m(1−3A)/2， 2Z ≤ 2(mA+t(1−A))+3U。
@@ -48,7 +48,7 @@
 
     S_cb ≥ 1，  q_bc ≥ f(h_bc)，  t_c+q_bc ≥ 2−L，                  (1)
 
-则 c 的真实后继对 c 的比较均不弱。若 t_a≥t_c 且 a→b，则 b 对 c 的弱比较还能反推到 a。事实上第一项排除 a=c，同时漏 b,c 的票一定列 a，故 h_ab≥q_bc。反设 h_ac≥f(t_c)，则 S_ac≥1。由 [Paths.path_loss](../LeanSmallProblems/TopKPath.lean) 和 Link.disjoint，
+则 c 的真实后继对 c 的比较均不弱。若 t_a≥t_c 且 a→b，则 b 对 c 的弱比较还能反推到 a。事实上第一项排除 a=c，同时漏 b,c 的票一定列 a，故 h_ab≥q_bc。反设 h_ac≥f(t_c)，则 S_ac≥1。由 [Paths.path_loss](../LeanSmallProblems/TopKVoting/Path.lean) 和 Link.disjoint，
 
     L(h_ac−h_bc) < 2−L−t_a−h_ab ≤ 0，
 
@@ -134,7 +134,7 @@ L=4/3 时，第一个表取 t=9/17，五组人数为 24、15、15、32、16。�
 
 ## 6. 复核
 
-    lake build LeanSmallProblems.TopKBridge
+    lake build LeanSmallProblems.TopKVoting.Bridge
     lake env lean scripts/top-k/CheckBridge.lean
     python -B -S scripts/top-k/check-bridge.py
     python -B -S scripts/top-k/check-link.py

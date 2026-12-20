@@ -4,7 +4,7 @@
 
 ## 1. 结论
 
-[Pack.upper、biased、flows](../LeanSmallProblems/TopKPack.lean) 证明
+[Pack.upper、biased、flows](../LeanSmallProblems/TopKVoting/Pack.lean) 证明
 
     W_k(n) = W_k^bias(n) ≤ 369/100。
 
@@ -116,7 +116,7 @@ B 的界直接用 h≥m−B。上界及常数下界用 (2)。第一行另用 t�
 
 ## 6. 单调增加保护比例的限制
 
-把等级较高者的保护比例改为 1/2+δ，其中 0≤δ≤1/2，同级仍对半。若只保留 (1) 并把 L 换成 4/3，最高档仅利用一位伙伴的下界 q>4/3−7t/3，最低档仅利用 h≤1/6，那么**没有任何这样的 δ 能单靠这两组标量条件排除失败**。见 [Pack.Relax、scalar_limit](../LeanSmallProblems/TopKPackBarrier.lean)。具体地，取 d=0。
+把等级较高者的保护比例改为 1/2+δ，其中 0≤δ≤1/2，同级仍对半。若只保留 (1) 并把 L 换成 4/3，最高档仅利用一位伙伴的下界 q>4/3−7t/3，最低档仅利用 h≤1/6，那么**没有任何这样的 δ 能单靠这两组标量条件排除失败**。见 [Pack.Relax、scalar_limit](../LeanSmallProblems/TopKVoting/PackBarrier.lean)。具体地，取 d=0。
 
 - δ≥3/26 时，用最低档 p=1/2+δ、B=p(1−t)，取 t=3/5，h=2/13，A=0，U=2/5，D=3/5，Z=11/13。此时 Z−D=16/65，所有条件同时成立。
 - δ<3/26 时，用最高档 p=1/2，令 ε=(3/26−δ)/20，t=1/2+ε，q=1/6−2ε，B=(1−t)/2−δq。此时 B>3/13。取 h=1−t−B，A=1/2，U=B/3，D=(3−B)/6，Z=(1+B)/2。直接代入可见 Z>4D/3 且其余条件成立。这里 h>7/39，q 也严格大于上面使用的伙伴下界。
@@ -125,7 +125,7 @@ B 的界直接用 h≥m−B。上界及常数下界用 (2)。第一行另用 t�
 
 ## 7. 复核范围
 
-    lake build LeanSmallProblems.TopKPackBarrier
+    lake build LeanSmallProblems.TopKVoting.PackBarrier
     lake env lean scripts/top-k/CheckPack.lean
     python -B -S scripts/top-k/check-bridge.py
     python -B -S scripts/top-k/check-link.py

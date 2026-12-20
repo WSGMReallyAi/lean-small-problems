@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKArbitrary
+import LeanSmallProblems.TopKVoting.Arbitrary
 
 #check TopKVoting.Arbitrary.cut
 #print axioms TopKVoting.Arbitrary.cut

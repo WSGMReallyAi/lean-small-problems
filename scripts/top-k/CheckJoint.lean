@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKJoint
+import LeanSmallProblems.TopKVoting.Joint
 
 #check TopKVoting.Joint.test
 #print axioms TopKVoting.Joint.test

@@ -4,12 +4,12 @@
 
 ## 1. 结论和范围
 
-沿用[上一轮](top-k-many.md)的 [Many.W](../LeanSmallProblems/TopKMany.lean)。给定 2≤r≤n，先取票型，再选赢家，最后允许攻击者自由指定所有非负实数半径，至少 r 个不同名字的半径为零。记相应的 biased 最优最坏失真为 W(r)。有
+沿用[上一轮](top-k-many.md)的 [Many.W](../LeanSmallProblems/TopKVoting/Many.lean)。给定 2≤r≤n，先取票型，再选赢家，最后允许攻击者自由指定所有非负实数半径，至少 r 个不同名字的半径为零。记相应的 biased 最优最坏失真为 W(r)。有
 
     W(2) ≤ 25/7，
     W(r) ≤ 1 + (1 + √(4r²+1))/r，  r≥3。
 
-见 [Block.pair、many](../LeanSmallProblems/TopKBlock.lean)。上界的数值如下，尚未证明最优。
+见 [Block.pair、many](../LeanSmallProblems/TopKVoting/Block.lean)。上界的数值如下，尚未证明最优。
 
 | r | 旧公式 | 本轮 |
 |---|---:|---:|
@@ -27,7 +27,7 @@
 
 **共同赢家。** 另有一个固定的 w 和至多四个人组成的 F，不含 w。只要某个零点在 F 外，或至少有三个零点，这名赢家的失真就不超过 3.4，改进了此前共用赢家的 3.4104。见 Block.common。各 r 单独优化的赢家可以不同。
 
-**例外集内的正半径。** n≥5 时，[Window.region、test](../LeanSmallProblems/TopKWindow.lean) 进一步给出一名这样的赢家，覆盖率至少 0.6。以下三条中任意一条均保证失真至多 3.4。
+**例外集内的正半径。** n≥5 时，[Window.region、test](../LeanSmallProblems/TopKVoting/Window.lean) 进一步给出一名这样的赢家，覆盖率至少 0.6。以下三条中任意一条均保证失真至多 3.4。
 
 - F 外有一个零点。
 - F 内至少三个名字的半径各自不超过赢家半径的 3/28。
@@ -57,7 +57,7 @@
 
 有 Z>LD 和 X+U≤D+Z。后者对列出 w 的票用 X≤D_i+Z_i，对遗漏 w 的票用 Z_i=X。
 
-同一套配对可以反复使用。因 c∈S 且半径为零，D_j 至少是标签 b 的半径。无损配对都有 Z_i≤D_j。在可能有损的副本上，损失至多 X。又由 [Cycles.Witness.pay](../LeanSmallProblems/TopKCycles.lean)，漏选 b 时 D_i≥M−x_b，故损失也至多 A+D_i。最后，标签为 w 的票一定报告 w 在 c 前。由此得到
+同一套配对可以反复使用。因 c∈S 且半径为零，D_j 至少是标签 b 的半径。无损配对都有 Z_i≤D_j。在可能有损的副本上，损失至多 X。又由 [Cycles.Witness.pay](../LeanSmallProblems/TopKVoting/Cycles.lean)，漏选 b 时 D_i≥M−x_b，故损失也至多 A+D_i。最后，标签为 w 的票一定报告 w 在 c 前。由此得到
 
     2e ≤ m X，    2e ≤ m A + U，    h ≥ 1−t−m/2。
 
@@ -100,7 +100,7 @@
 
     μ(H,T) ≥ d |T|，   μ(H∖{w},T) ≥ d (|T|−1)。
 
-这是 [Pairs.Run.targets_on](../LeanSmallProblems/TopKPairs.lean) 的局部版本，只要求在 H 的子集上满足删除条件。若 T 非空，第一步必发生删除，代价严格超过 d。剩下的 T 至多少一人，故 Q(H)>d |T|。同时 H 外的总遗漏率至多 2(1−Q(H))。由此 d |F|<1，严格性来自 F 内部非空时的删除或 H 外非空时的严格遗漏界。两者都空则 F 为空。见 Block.strict_mass、outside、exceptions。
+这是 [Pairs.Run.targets_on](../LeanSmallProblems/TopKVoting/Pairs.lean) 的局部版本，只要求在 H 的子集上满足删除条件。若 T 非空，第一步必发生删除，代价严格超过 d。剩下的 T 至多少一人，故 Q(H)>d |T|。同时 H 外的总遗漏率至多 2(1−Q(H))。由此 d |F|<1，严格性来自 F 内部非空时的删除或 H 外非空时的严格遗漏界。两者都空则 F 为空。见 Block.strict_mass、outside、exceptions。
 
 若同一次失败在集合 R 上同时取零，必有 R⊆F。令 J 为一张票上的费用，漏选 R 中至少一人时取 L 加上 w 入选的指示量，否则为零。若遗漏对在 H 内，用上式计费。若不在 H 内，每漏掉一个 R∖H 的成员至少能分到 (1+L)/2，因为一旦漏掉两个这样的成员，w 一定上榜。令 T=R∩H，于是
 
@@ -111,7 +111,7 @@
 
     R ⊈ F    或    d ((1+L)|R|−1) ≥ 1。
 
-再用 [Pairs.lift](../LeanSmallProblems/TopKPairs.lean)，所有 a∈R 同时满足 (1+B)x_a≤(B−L)X 时，失真至多 1+2B，其中 B≥L。反过来给定 t∈[0,1)，取 B=(L+t)/(1−t) 即可。见 Block.family、ranked。
+再用 [Pairs.lift](../LeanSmallProblems/TopKVoting/Pairs.lean)，所有 a∈R 同时满足 (1+B)x_a≤(B−L)X 时，失真至多 1+2B，其中 B≥L。反过来给定 t∈[0,1)，取 B=(L+t)/(1−t) 即可。见 Block.family、ranked。
 
 - r=2 时，(L,d)=(9/7,7/25) 恰好使 d(2(1+L)−1)=1。且 d|F|<1，故此赢家还只需至多三个例外名字。
 - r≥3 时，令 L=1+d，解 d((2+d)r−1)=1 得 d=(1+√(4r²+1))/(2r)−1。此根落在 (0,1/4]，见 Block.inc_spec、params。
@@ -137,7 +137,7 @@ n≥5 时平均上榜率至少 0.6，可直接从上榜率至少 0.6 的集合�
 
 ## 6. 复核入口
 
-    lake build LeanSmallProblems.TopKWindow LeanSmallProblems.TopKBlock LeanSmallProblems.TopKMany LeanSmallProblems.TopKUnified LeanSmallProblems.TopKPairs
+    lake build LeanSmallProblems.TopKVoting.Window LeanSmallProblems.TopKVoting.Block LeanSmallProblems.TopKVoting.Many LeanSmallProblems.TopKVoting.Unified LeanSmallProblems.TopKVoting.Pairs
     lake env lean scripts/top-k/CheckPairs.lean
     lake env lean scripts/top-k/CheckBlock.lean
     lake env lean scripts/top-k/CheckWindow.lean

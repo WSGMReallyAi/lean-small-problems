@@ -8,7 +8,7 @@
 
     W_{n−m}(n) ≤ 1 + 2 max{ρ, √(2+m/n), m/(n−m)}.                  (1)
 
-[Lean 主文件](../LeanSmallProblems/TopKArbitrary.lean) 的 Arbitrary.omissions 证明 (1)。weighted 通过 [Stride.weighted_iff](../LeanSmallProblems/TopKWeightedVote.lean) 把相同保证推广到任意非负实权重，赢家可以依赖权重。下面的直接计数规则和 Python 程序用等权选票。对任意权重的存在性定理没有验证这段 Python 程序。
+[Lean 主文件](../LeanSmallProblems/TopKVoting/Arbitrary.lean) 的 Arbitrary.omissions 证明 (1)。weighted 通过 [Stride.weighted_iff](../LeanSmallProblems/TopKVoting/WeightedVote.lean) 把相同保证推广到任意非负实权重，赢家可以依赖权重。下面的直接计数规则和 Python 程序用等权选票。对任意权重的存在性定理没有验证这段 Python 程序。
 
 **更强的有限规模判据。** 取 1≤m<n，ρ≤L≤φ。只要
 
@@ -23,7 +23,7 @@
 | n=1，k=0 或 1 | 唯一赢家的失真为 1，见 sole |
 | n≥2，k=0 | W=∞，见 blank。对空报告选出的 w，把所有选民放在另一候选人处，令 w 距离为 1 |
 | n≥2，m≤1 | W=3，见 complete_exact。未报告者之间没有待决的比较 |
-| k>0，m/k≥φ | W=2n/k−1，见 [Golden.exact_value](../LeanSmallProblems/TopKGolden.lean) |
+| k>0，m/k≥φ | W=2n/k−1，见 [Golden.exact_value](../LeanSmallProblems/TopKVoting/Golden.lean) |
 | m=2，n≥5 | 已有[专门的 3.68 上界](top-k-uniform.md)，继续取较强者 |
 
 以往 [Golden.upper](top-k-golden.md) 的一般界是 max{2+√5,2n/k−1}，使用 Frank–Peters 的前缀规则和求和证明。在 0≤m/n<1/φ 时，(1) 严格降低其中的常数项。固定 m 时，(2) 在足够大 n 下统一给出 1+2ρ。若 m 随 n 任意增长，不存在独立于 n,m 的有限常数，k=1 时已有 2n−1。本文给的是上界，尚未确定整个稠密区间的精确值，也没有给出一般 polar 等价性的判定。未进行本结果的独立文献查重。
@@ -36,7 +36,7 @@
 
 在上述 L 的范围有 0<δ≤u，(1+L)T≥1，f(f(T))=1−L²(L−1)≤0。称 t_a≥T 的人为高覆盖者。用 s 表示当前深度或前一深度，t'_c 是前 s 名中的覆盖率。比较 h 一律按当前深度计算。
 
-沿用 [Biased](../LeanSmallProblems/TopKBiased.lean)、[Cycles](../LeanSmallProblems/TopKCycles.lean) 和 [Paths](../LeanSmallProblems/TopKPath.lean)。若 (1+L)t_a≥1 且有非负半径向量 x，x_b=0，使 a 的 biased 失真大于 1+2L，记作 a→b。每条边可用不同的 x。记 X=x_a，Z_i 为 a 的后缀最小半径，I_i 为本票最大非负半径下降。失败等价于
+沿用 [Biased](../LeanSmallProblems/TopKVoting/Biased.lean)、[Cycles](../LeanSmallProblems/TopKVoting/Cycles.lean) 和 [Paths](../LeanSmallProblems/TopKVoting/Path.lean)。若 (1+L)t_a≥1 且有非负半径向量 x，x_b=0，使 a 的 biased 失真大于 1+2L，记作 a→b。每条边可用不同的 x。记 X=x_a，Z_i 为 a 的后缀最小半径，I_i 为本票最大非负半径下降。失败等价于
 
     E[X−Z_i+L I_i] < X.
 
@@ -47,7 +47,7 @@
 由此得到以下三条只涉及报告的推论。设 a→b，t_a≥T。
 
 1. **进入约束** h_ab<f(t'_b)。写 A=X−M。逐票损失至少为 A(1+L) 乘 a 上榜指示量，加上 M 乘「a 在 b 前的指示量加 L 倍 b 不在前 s 名的指示量」。对列出 a 的票分别考虑 a 在 b 前和 b 在 a 前。未列出 a 时由跨深度支付给出。取平均，若结论不成立则损失至少为 A+M。见 incoming。
-2. **反向比较** 若 t'_a<T，则 h_ba≥f(t'_a)。由 [Bridge.opposite](../LeanSmallProblems/TopKBridge.lean) 和 AllSizes.weak_edge 得 t_a−h_ba+L(1−h_ba)<1，故 (1+L)h_ba>1。而 (1+L)f(T)≤1。见 forward。
+2. **反向比较** 若 t'_a<T，则 h_ba≥f(t'_a)。由 [Bridge.opposite](../LeanSmallProblems/TopKVoting/Bridge.lean) 和 AllSizes.weak_edge 得 t_a−h_ba+L(1−h_ba)<1，故 (1+L)h_ba>1。而 (1+L)f(T)≤1。见 forward。
 3. **沿边传递** 对 c 异于 a,b，若 t'_c<T 且 h_ac≥f(t'_c)，则 h_bc≥f(t'_c)。见 row 和 propagate。
 
 第三条的细节如下。写 R=min(M,x_c)，O 为出现 c 在 b 前、b 在 a 前且 a 上榜的比例。逐票不等式取平均得到
@@ -73,7 +73,7 @@
 
 对任一高覆盖者间的真实失败边 a→b，必有 K_j(a)<K_j(b)。原因是 a 的每一分 b 都能得到。参照人恰为 b 时由进入约束排除 a 得分，其他情形用沿边传递。若 a 在前一层低于门槛，则 b 由反向比较另得参照人 a 的一分。故同分时 a 必然在前一层达到门槛。这时若 b 上一层低于门槛，其附加分严格较高。否则删掉最后一位，继续用上一层的严格增分性质。深度 0 没有高覆盖者。见 marks、key、increase。
 
-因此只需在非空 U 内选最终分数最大者，平手选编号最小者。真实失败必然指向分数更高的集合内成员，矛盾。[Biased.transfer](../LeanSmallProblems/TopKBiased.lean) 把半径检验转回所有相容几何实现。见 select、winner、winner_safe、metric。规则不需要知道任何真实距离。只要 U 非空，即使 (2) 不满足，这个针对当前选票的保证仍成立。
+因此只需在非空 U 内选最终分数最大者，平手选编号最小者。真实失败必然指向分数更高的集合内成员，矛盾。[Biased.transfer](../LeanSmallProblems/TopKVoting/Biased.lean) 把半径检验转回所有相容几何实现。见 select、winner、winner_safe、metric。规则不需要知道任何真实距离。只要 U 非空，即使 (2) 不满足，这个针对当前选票的保证仍成立。
 
 ## 为什么候选集非空
 
@@ -95,9 +95,9 @@
 
     echo '{"n":6,"ballots":[[0,1,2,3],[2,3,4,5],[4,5,0,1]]}' | python -B -S scripts/top-k/arbitrary.py
     python -B -S scripts/top-k/check-arbitrary.py
-    lake build LeanSmallProblems.TopKArbitrary
+    lake build LeanSmallProblems.TopKVoting.Arbitrary
     lake env lean scripts/top-k/CheckArbitrary.lean
 
-**500 人手算对照。** [原例](top-k-polar.md) 取 (n,k)=(12,9)，四组分别 223、157、75、45 人，票面依次从编号 0、1、2、3 起连续列九人。脚本选出 B，编号 1。这一份报告上其最坏失真正好为 963/277。取 L=343/277，上榜门槛 (1+L)t_B≥1 已满足。由 [AllSizes.weak_edge](../LeanSmallProblems/TopKAll.lean)，若有更坏的半径攻击，其零点 c 必须满足 (1+L)h_Bc+Lq_Bc<1。对 A，左端为 ((1+L)157+120L)/500=1。对其余不同于 B 的人，h_Bc=380/500 已足够。零点不能是赢家本身。结合四组半径下界得此结论。这里的精确值只针对这一份报告，(2) 对整个规模的保证更宽。
+**500 人手算对照。** [原例](top-k-polar.md) 取 (n,k)=(12,9)，四组分别 223、157、75、45 人，票面依次从编号 0、1、2、3 起连续列九人。脚本选出 B，编号 1。这一份报告上其最坏失真正好为 963/277。取 L=343/277，上榜门槛 (1+L)t_B≥1 已满足。由 [AllSizes.weak_edge](../LeanSmallProblems/TopKVoting/All.lean)，若有更坏的半径攻击，其零点 c 必须满足 (1+L)h_Bc+Lq_Bc<1。对 A，左端为 ((1+L)157+120L)/500=1。对其余不同于 B 的人，h_Bc=380/500 已足够。零点不能是赢家本身。结合四组半径下界得此结论。这里的精确值只针对这一份报告，(2) 对整个规模的保证更宽。
 
 **验证边界。** [检查脚本](../scripts/top-k/CheckArbitrary.lean) 输出 44 项声明的类型及公理依赖，仅 propext、Classical.choice、Quot.sound。目标和全仓构建均通过，全仓已有的 Erdős 677 占位证明与本题无依赖关系。Lean MCP 最终诊断无消息，lean_verify 抽查 18 项均为标准依赖。Lean 验证了实数比较下的选法及上界。Python 实现、复杂度分析及上述 500 人手算使用纸笔核对和[回归样例](../scripts/top-k/check-arbitrary.py)，没有完成代码等价性的形式化。

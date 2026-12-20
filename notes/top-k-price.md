@@ -2,7 +2,7 @@
 
 继续研究 [Sun–Zhu v2 §6 第一问](https://arxiv.org/pdf/2607.03564v2#page=7)。一般的等价性已被每票漏三人的例子否定。这里研究每票漏两人的情形，沿用[共同票型与有限模板](top-k-image.md)的定义。记 W 为 Biased.W，P 为 Biased.polarW，写下标 k 和自变量 n 表示选票长度与候选人数。
 
-**精确值。** [SmallPolar.exact_value](../LeanSmallProblems/TopKSmallPolar.lean) 和原有的 [TwoOmissions.exact_polar](../LeanSmallProblems/TopKTwoOmissions.lean) 合起来给出
+**精确值。** [SmallPolar.exact_value](../LeanSmallProblems/TopKVoting/SmallPolar.lean) 和原有的 [TwoOmissions.exact_polar](../LeanSmallProblems/TopKVoting/TwoOmissions.lean) 合起来给出
 
     P₃(5) = P₄(6) = 1 + √6 ≈ 3.449490，
     Pₙ₋₂(n) = 1 + 2β ≈ 3.411139，n ≥ 7。
@@ -14,13 +14,13 @@
 - 一个覆盖全体的环。
 - 两个不交的环，每环长 4、5 或 6。因而 n ≥ 13 时只剩第一种。
 
-[Price.shape、one_orbit、all_sizes](../LeanSmallProblems/TopKPrice.lean) 用不变子集表达这个限制。下面给出证明和等价判据。无需假设四环或五环的外部证书成立。七人基例仍需单独解决。
+[Price.shape、one_orbit、all_sizes](../LeanSmallProblems/TopKVoting/Price.lean) 用不变子集表达这个限制。下面给出证明和等价判据。无需假设四环或五环的外部证书成立。七人基例仍需单独解决。
 
 ## 1. 投影保留什么信息
 
 令 S 为 m 个候选人组成的集合，用单射 s 从 Fin m 给它们编号。一名选民在全部 n 人中提交有序前 k 人。排在前面的名字优于后面和遗漏的名字，两名遗漏者之间无比较。任取 h ≥ 0，只要 n+h ≤ k+m，每张票至少列出 h 个 S 成员。删掉 S 外的名字，仅保留剩余序列的前 h 人。
 
-新产生的每个比较都已由原票报告。尤其对于被截掉的名字，新票上每个列出者在原票中都排在它之前。因而对任意赢家 w∈S、任意半径 x 和 L≥0，投影使最大逆序降幅 D 不增，后缀最小半径 Z 不减，得分 g=Z−LD 不减。每张票只投影一次，之后可同时用于全部测试。见 [Price.restrict、compare、descend](../LeanSmallProblems/TopKSubset.lean)。
+新产生的每个比较都已由原票报告。尤其对于被截掉的名字，新票上每个列出者在原票中都排在它之前。因而对任意赢家 w∈S、任意半径 x 和 L≥0，投影使最大逆序降幅 D 不增，后缀最小半径 Z 不减，得分 g=Z−LD 不减。每张票只投影一次，之后可同时用于全部测试。见 [Price.restrict、compare、descend](../LeanSmallProblems/TopKVoting/Subset.lean)。
 
 这保留了严格超标，但若要在小选举中把 x 的限制当成合法的 biased 半径，还必须有一个零点留在 S。若在 S 中每个人都能选到一行攻击，且各行至少保留一个零点，就得到 Wₕ(m)>1+2L。不同攻击无需共用零点。见 Price.closed。
 
@@ -36,9 +36,9 @@
 
 若原票型能击败所有赢家，每个人至少有一条出边。同一人无法同时被两个不同的 j 强制。于是 n 个 j 各自强制一个不同的人，用尽所有候选人。反过来，每个人的全部出边恰有一个终点，终点映射 f 是无不动点置换。这个结论量化了给定票型上所有合法攻击，无需预先固定矩阵。若有人上榜率低于 1/(1+L)，只让此人半径为 1，其余全零，就能严格击败他。当 n≥3 时该行至少两个零点，产生矛盾。见 Price.permutation、low、record。
 
-现在每票漏两人，L=β，n≥8 是从七人开始的第一个失败规模。所有人都达到高覆盖率，故 [Cycles.no_pair、no_triangle](../LeanSmallProblems/TopKCycles.lean) 排除长度 2 和 3。任何非空真不变集及其补集都能保留各自所有失败边。若其中一个至少有七人，投影到它就违背最小性。故两边各至多六人。这正是 Price.Pattern。由置换的循环分解，若有三个或更多环，任选其中两个的并就已至少八人，且是真不变集，矛盾。由此得到开头的两种情况。在 n≥13 时，Lean 直接证明任意非空不变集都是全集。
+现在每票漏两人，L=β，n≥8 是从七人开始的第一个失败规模。所有人都达到高覆盖率，故 [Cycles.no_pair、no_triangle](../LeanSmallProblems/TopKVoting/Cycles.lean) 排除长度 2 和 3。任何非空真不变集及其补集都能保留各自所有失败边。若其中一个至少有七人，投影到它就违背最小性。故两边各至多六人。这正是 Price.Pattern。由置换的循环分解，若有三个或更多环，任选其中两个的并就已至少八人，且是真不变集，矛盾。由此得到开头的两种情况。在 n≥13 时，Lean 直接证明任意非空不变集都是全集。
 
-**联合判据。** 令 Aₙ 为 [Atoms.library](../LeanSmallProblems/TopKAtoms.lean)，Y 为每名赢家各选一行的模板矩阵。要对所有 n≥7 证明 W=P，充要条件是下面两类矩阵都存在权重 p，使 p 非负、和为 1，并对每张有序票 b 满足 Σᵢ pᵢ gᵢ(b)≤0。
+**联合判据。** 令 Aₙ 为 [Atoms.library](../LeanSmallProblems/TopKVoting/Atoms.lean)，Y 为每名赢家各选一行的模板矩阵。要对所有 n≥7 证明 W=P，充要条件是下面两类矩阵都存在权重 p，使 p 非负、和为 1，并对每张有序票 b 满足 Σᵢ pᵢ gᵢ(b)≤0。
 
 1. n=7 时，每行属于 A₇ 且至少有一个零点的全部矩阵。
 2. n≥8 时，每行属于 Aₙ，且存在满足 Pattern 的置换 f 使 Yᵢⱼ=0 当且仅当 j=f(i) 的矩阵。
@@ -49,7 +49,7 @@
 
 ## 3. 如何直接构造对偶权重
 
-[TopKLocalPrice.lean](../LeanSmallProblems/TopKLocalPrice.lean) 提供两个不依赖选民人数的显式构造。给定 t 个测试，每行测试的赢家 wᵢ 和至少一个零点都在 S 中。每票至少列出一名 S 成员时，设其中排最前的是 a。第 i 行的 D 至少是 xᵢₐ，若 wᵢ=a 则 Z=0，否则 Z 至多是赢家半径。因此
+[TopKLocalPrice.lean](../LeanSmallProblems/TopKVoting/LocalPrice.lean) 提供两个不依赖选民人数的显式构造。给定 t 个测试，每行测试的赢家 wᵢ 和至少一个零点都在 S 中。每票至少列出一名 S 成员时，设其中排最前的是 a。第 i 行的 D 至少是 xᵢₐ，若 wᵢ=a 则 Z=0，否则 Z 至多是赢家半径。因此
 
     gᵢ(b) ≤ Gₐᵢ = 1[wᵢ≠a] xᵢ,wᵢ − Lᵢ xᵢₐ。
 
@@ -84,7 +84,7 @@
     pᵢ < pⱼ， pᵢ < F(pⱼ)， tᵢ < tⱼ + F(pⱼ)，
     zᵢⱼ > 1 − tⱼ − F(pⱼ)。
 
-这是 [PolarLimit.from_failure](../LeanSmallProblems/TopKPolarLimit.lean) 的两个 polar 测试。每名高者选一条这样的边。首选率沿边上升，终点都是低者。
+这是 [PolarLimit.from_failure](../LeanSmallProblems/TopKVoting/PolarLimit.lean) 的两个 polar 测试。每名高者选一条这样的边。首选率沿边上升，终点都是低者。
 
 若存在连续两条边，取路径末两步 i→j→d。由 t_d<ρ 得 pⱼ<F(ρ)。两项 zᵢⱼ 和 z_dⱼ 的和至多为 1−tⱼ，因此 zⱼd<F(pⱼ)≤F(F(ρ))≤L−1。但 j→d 给出 zⱼd>1−ρ−F(ρ)=L−1，矛盾。所以全部挑战者都是低者。每名高者上榜率小于 ρ+F(ρ)=2−L。
 

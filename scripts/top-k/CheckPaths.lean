@@ -1,6 +1,6 @@
-import LeanSmallProblems.TopKSquare
-import LeanSmallProblems.TopKLongCycle
-import LeanSmallProblems.TopKProjection
+import LeanSmallProblems.TopKVoting.Square
+import LeanSmallProblems.TopKVoting.LongCycle
+import LeanSmallProblems.TopKVoting.Projection
 
 #check TopKVoting.Paths.cmp_eq
 #print axioms TopKVoting.Paths.cmp_eq

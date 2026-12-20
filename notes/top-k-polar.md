@@ -41,7 +41,7 @@
 2. 若 w→c 且 t(c)<0.447，则 t(w)<0.447+0.3154=0.7624。若 t(c)≥0.447，则 c 有出边，于是 p(w)<f(0.3154)=0.1524652<0.1525。
 3. 若 t(w)≥11/12，则 w 有出边 w→c。第二步迫使 t(c)≥0.447。把第二步用于 c 得到 p(c)<0.1525 或 t(c)<0.7624。前者使 f(p(c))<0，与 h(w,c)≥0 矛盾。后者给出 t(w)<0.7624+0.1525=0.9149<11/12，同样矛盾。
 
-但平均上榜率为 k/n≥11/12。故必有赢家通过全部 polar 测试。形式化见 [TopKPolar](../LeanSmallProblems/TopKPolar.lean) 中的 approval、single、margins、cap、upper。
+但平均上榜率为 k/n≥11/12。故必有赢家通过全部 polar 测试。形式化见 [TopKPolar](../LeanSmallProblems/TopKVoting/Polar.lean) 中的 approval、single、margins、cap、upper。
 
 ### 修订稿加强到 26n ≤ 30k+15
 
@@ -63,7 +63,7 @@ Lean 中 Polar.group_size 以漏选次数双计数，aggregate 直接求和代�
 
 ### 每票恰漏三人时加强到 n ≥ 12
 
-用户提供的七页稿 GPT 复核提出同时计算相邻两层箭头的漏选次数。以下论证及[独立 Lean 文件](../LeanSmallProblems/TopKTwelve.lean)保留一般 k 的原定理。取 r=500/1119、λ=619/500、f(x)=1−λ+λx。假设每名候选人都未能同时通过两项测试。对每个 t_w≥r 的 w 选一条失败箭头 w→c。仍有 max(p_w,t_w−t_c)≤h_wc<f(p_c)≤p_c，路径最多两步，终点恰为 t_d<r 的候选人。令 M 为同时有出入箭头的中间点集合，L_c 为 c 的直接前驱集合。
+用户提供的七页稿 GPT 复核提出同时计算相邻两层箭头的漏选次数。以下论证及[独立 Lean 文件](../LeanSmallProblems/TopKVoting/Twelve.lean)保留一般 k 的原定理。取 r=500/1119、λ=619/500、f(x)=1−λ+λx。假设每名候选人都未能同时通过两项测试。对每个 t_w≥r 的 w 选一条失败箭头 w→c。仍有 max(p_w,t_w−t_c)≤h_wc<f(p_c)≤p_c，路径最多两步，终点恰为 t_d<r 的候选人。令 M 为同时有出入箭头的中间点集合，L_c 为 c 的直接前驱集合。
 
 记 z_wc 为同时遗漏 w 和 c 的票占比（这里 z 仅指共同漏选）。每票漏三人，故
 
@@ -108,7 +108,7 @@ Lean 中 Polar.group_size 以漏选次数双计数，aggregate 直接求和代�
 
 ## 三、相容平面位置及 Lean 对照
 
-[TopKNonpolar](../LeanSmallProblems/TopKNonpolar.lean) 还直接在最大值距离平面构造了相容位置。每个坐标对为 (横坐标,纵坐标)。普通候选人可重合，允许距离相等。
+[TopKNonpolar](../LeanSmallProblems/TopKVoting/Nonpolar.lean) 还直接在最大值距离平面构造了相容位置。每个坐标对为 (横坐标,纵坐标)。普通候选人可重合，允许距离相等。
 
 | 赢家 | A、B、C、所有 O 的坐标 | I、II、III、IV 组选民坐标 | 用于比较 |
 | --- | --- | --- | --- |
@@ -117,9 +117,9 @@ Lean 中 Polar.group_size 以漏选次数双计数，aggregate 直接求和代�
 | C | (0,−2), (0,0), (2,0), (0,2) | (−1,−1), (0,0), (1,1), (−1,1) | B |
 | 任一 O | (−2,0), (0,−2), (0,0), (4,0) | (−1,−1), (1,−1), (1,1), (2,0) | C |
 
-report 固定四组票，alignedA 至 alignedD 检查每个位置与所有已报告比较相容。普通候选人同距，证明把整段尾部作为一个整体。certificate 对任意赢家分别应用位置，排除所有 D<963/277 的保证。certificate_le 将其转为扩展非负实数下界，quantitative 给出 Wₖ(n)≥963/277，failure、lower 和 separation 保留原有结论。这里用 [Paper.guarantee_iff](../LeanSmallProblems/TopKPaper.lean) 回到原始 W。
+report 固定四组票，alignedA 至 alignedD 检查每个位置与所有已报告比较相容。普通候选人同距，证明把整段尾部作为一个整体。certificate 对任意赢家分别应用位置，排除所有 D<963/277 的保证。certificate_le 将其转为扩展非负实数下界，quantitative 给出 Wₖ(n)≥963/277，failure、lower 和 separation 保留原有结论。这里用 [Paper.guarantee_iff](../LeanSmallProblems/TopKVoting/Paper.lean) 回到原始 W。
 
-[TopKBiased](../LeanSmallProblems/TopKBiased.lean) 直接比较 §6 指定的两个量。inversion 是定义 2 的 2y，suffix 是 z，value 以二倍总成本计算论文的比值，沿用 0/0=1、正数/0=∞。polarW 限定只有一个核心或者只有一个非核心，W 允许任意非负半径且至少有一个零。inversion_binary、suffix_binary 和 polar_eq 验证极端二值半径和第一节指示量完全相同。
+[TopKBiased](../LeanSmallProblems/TopKVoting/Biased.lean) 直接比较 §6 指定的两个量。inversion 是定义 2 的 2y，suffix 是 z，value 以二倍总成本计算论文的比值，沿用 0/0=1、正数/0=∞。polarW 限定只有一个核心或者只有一个非核心，W 允许任意非负半径且至少有一个零。inversion_binary、suffix_binary 和 polar_eq 验证极端二值半径和第一节指示量完全相同。
 
 为了从平面证书推出 biased 下界，transfer 取比较对象 o，设 x(c)=d(c,o)。相容性和三角不等式给出每名选民 i 的 2yᵢ≤2d(i,o) 以及 zᵢ,w≥d(i,w)−d(i,o)。由此若所有 biased 比值至多 D≥1，则所有原始位置都有相同乘法界。这里只需原文 Corollary 1 的这一方向。Lean 以此证明 Biased.quantitative、Biased.separation 和 Biased.counterexample，未将原文归约作为公理，也无需形式化逆方向。第二节半径表供手算核对，Lean 直接核验的是第三节位置及两个 963/277 下界。
 

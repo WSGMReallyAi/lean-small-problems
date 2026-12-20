@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKPackBarrier
+import LeanSmallProblems.TopKVoting.PackBarrier
 
 #check TopKVoting.Pack.budget
 #print axioms TopKVoting.Pack.budget

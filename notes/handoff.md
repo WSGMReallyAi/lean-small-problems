@@ -204,6 +204,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [有序投票最优随机规则与尺度](top-k-optimum.md)。Mixed.value_formula 用单个比值的上确界消去随机规则和阈值。Mixed.strict_cut、attained、best_rule 直接针对最优随机常数，任意有限实权等价，严格反例至多 n 票型 × n 场景，权重必须分离。Second.upper 在 n≥3、k≥2 时给出 1+2/[n/(n−1)+1/(n²+(n−1)²)]。Clones 给出候选人成块复制与缩短的单调性、任意 q≥2 时 x=1/q 的尺度分离。全仓通过，CheckOptimum.lean 核验 56 项。纸笔有限代数求值及参考脚本见正文 §4，后续已遍历三人例。x 单独不能决定有限最优值。下一步可研究固定比例的统一常数及两项确定性猜想。
 
+[有序投票模块目录](../LeanSmallProblems/TopKVoting/Index.lean)。参照 RingPatterns 保留基础文件 LeanSmallProblems/TopKVoting.lean，原有 75 个子模块移入同名目录，去掉文件名 TopK 前缀。迁移后逐文件比对，仅改 import。统一入口 LeanSmallProblems.TopKVoting.Index 构建通过。同步更新 README、核验脚本、专题笔记的相对链接与构建命令，固定历史版本的链接保留。
+
 [随机跳跃、精确算例与委员会](top-k-next.md)。Blocks.curve 直接证明正有理遗漏比例的 F_R≥1+2(2−x)/(3−2x)，完整排名 2.1248 引自 Cai 等 v2 定理 1。Pair.exact_pair 是三组票权 1,1,r 的精确局部值，Scale.factorial_limit 覆盖两类规则。Kernel.reduce、Slots 给出通用压缩及槽位、委员会比较。六模块 60 项公理审计和 15 项 MCP 核验通过，全仓构建通过。MCP 个别进程答复后有异步清理警告。获准运行 n=3,k=2 的 200 个支持对，复现 R≈2.02612809，另跑三值半径交替 LP 共 200 起点。纸笔有更强 F_R(0+)≥3497/1481、随机代数次数、前 t 位损失图、四组下界优化、委员会有限性分类。尚无完整消元形式化、一般稠密区精确值或独立查重。下一步检查单核攻击中重原子的最优分配及一般半径上界。
 
 [有序投票的统一决策判据与等号区域](top-k-universal.md)。TopKBelow.tight_iff 证明三项界取等当且仅当 m/n≥(√5−1)/2，空档传递使每个固定规模的常数段可严格低于 ρ，尚无一致改进。原 K 在 1<L<ρ 失效的四组票见笔记，√2 处数值已核。TopKVariable 证明异长任意概率空间的分层界、有限实权抽签充要条件。TopKDecision、World、Committee 覆盖精确联合统计域、一般计划与距离表、2q>s 的委员会转移及随机上界。全仓通过，77 项无额外公理，MCP 6 个模块诊断和 31 项核验通过。继续方向是去掉随 n 增长的误差放大或找渐近下界，补独立查重。规则语义、未形式化部分和反例见笔记。

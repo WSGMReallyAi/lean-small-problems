@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKMirror
+import LeanSmallProblems.TopKVoting.Mirror
 
 #check TopKVoting.Cycles.witness_nonneg
 #print axioms TopKVoting.Cycles.witness_nonneg

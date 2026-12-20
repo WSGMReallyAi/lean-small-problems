@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKWindow
+import LeanSmallProblems.TopKVoting.Window
 
 #check TopKVoting.Window.large
 #print axioms TopKVoting.Window.large

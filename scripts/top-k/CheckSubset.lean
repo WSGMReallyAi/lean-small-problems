@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKSubset
+import LeanSmallProblems.TopKVoting.Subset
 
 #check TopKVoting.Price.pad
 #print axioms TopKVoting.Price.pad

@@ -17,13 +17,13 @@
     若 (a,1) 或 (b,1) 在 T 外，则 R_i(T)=0。
     否则 R_i(T)=max(0, D−P_ia·1[(a,0)∉T]−P_ib·1[(b,0)∉T])。
 
-**联合可行性定理**（[Quota.region_iff](../LeanSmallProblems/TopKQuotaCut.lean)）。存在一份分配满足全部上限，当且仅当
+**联合可行性定理**（[Quota.region_iff](../LeanSmallProblems/TopKVoting/QuotaCut.lean)）。存在一份分配满足全部上限，当且仅当
 
     对每个 T，Σ_i R_i(T) ≤ Σ_{s∈T} Q_s。                    (1)
 
 必要性直接按 T 外能接收多少计数。充分性的关键是同时做到每一个 T 的下界。给第 i 票的副本编号 0 到 D−1。两个例外位置始终开放。普通位置 a 只在前 P_ia 份开放，b 只在后 P_ib 份开放，超出 D 的部分截去。两个区间允许重叠。这样允许位置全落在 T 内的副本数恰为 R_i(T)，因为 T 外的两个普通区间从两端覆盖，留下的空隙正好等于上式。只剩一个普通区间或没有普通区间时公式也成立。
 
-一般地，每个物件 j 有允许集合 A_j，位置 s 有容量 Q_s。可同时安置所有物件，当且仅当每个 T 的容量之和至少是满足 A_j⊆T 的物件数。将每个位置展开为 Q_s 份，对任意一组物件取其允许集合的并作为 T，即得 Hall 条件。见 [Quota.cut_iff](../LeanSmallProblems/TopKQuota.lean)。代入刚才同一份区间安排即证 (1)。这证明了分配**存在性**没有信息损失。具体采用哪份分配、最后删到哪个名字，仍可能有多个答案。
+一般地，每个物件 j 有允许集合 A_j，位置 s 有容量 Q_s。可同时安置所有物件，当且仅当每个 T 的容量之和至少是满足 A_j⊆T 的物件数。将每个位置展开为 Q_s 份，对任意一组物件取其允许集合的并作为 T，即得 Hall 条件。见 [Quota.cut_iff](../LeanSmallProblems/TopKVoting/Quota.lean)。代入刚才同一份区间安排即证 (1)。这证明了分配**存在性**没有信息损失。具体采用哪份分配、最后删到哪个名字，仍可能有多个答案。
 
 有理比例可以统一清分母。求解时把允许集合相同的副本合并，用整数最大流分配。源点向每组连需求容量，组向允许位置连大于总需求的容量，位置向汇点连配额容量。无法满流时，残量网络从源点可达的位置给出一组违反条件的 T。无需枚举子集。两个区间端点只把一张票分成至多三段。[程序](../scripts/top-k/quota.py)的 allocate 处理任意分组，certify 采用 P_iw=D/2，每票只有两组。
 
@@ -35,7 +35,7 @@ D>0 时，每票给 S 内的首选 D 枚票签。每个副本把记账者排在�
 
     p=p_w，B=(Q_w0+Q_w1)/(vD)，e=Q_w1/(vD)。
 
-这里 e 就是此前的例外量 d。匹配发生在选取攻击半径之前。见 [ticket、allow、simultaneous](../LeanSmallProblems/TopKQuota.lean)。
+这里 e 就是此前的例外量 d。匹配发生在选取攻击半径之前。见 [ticket、allow、simultaneous](../LeanSmallProblems/TopKVoting/Quota.lean)。
 
 假设每个 w∈S 均有 t=t_w≥1/2，取 h=h_w,g(w) 和 p=1/2。若每人至少满足以下一条 Safe 条件，就能排除票签赢家 w 的指定边，见 reject、prune。
 
@@ -56,7 +56,7 @@ D>0 时，每票给 S 内的首选 D 枚票签。每个副本把记账者排在�
 
 令 f(x)=(4x−1)/3。以下结论不要求预先找到安全配额。
 
-**定理**（[Quota.guarantee](../LeanSmallProblems/TopKDonate.lean) 的逆否形式）。若 n≥5 且每个赢家都可能遭受严格超过 11/3 的失真，则存在互异的 w,a,b 同时满足
+**定理**（[Quota.guarantee](../LeanSmallProblems/TopKVoting/Donate.lean) 的逆否形式）。若 n≥5 且每个赢家都可能遭受严格超过 11/3 的失真，则存在互异的 w,a,b 同时满足
 
     19/37 < t_w < 7/13，
     h_aw ≥ f(t_w) > h_bw，
@@ -93,7 +93,7 @@ D>0 时，每票给 S 内的首选 D 枚票签。每个副本把记账者排在�
 
 ## 4. 两种检验的结合
 
-[Quota.combined](../LeanSmallProblems/TopKQuotaCut.lean) 给出一条只涉及报告的充分条件。考虑至少三人组成的简单有向环，后继记为 g。只需考虑其中每人上榜率严格超过 1/2、每条边都满足
+[Quota.combined](../LeanSmallProblems/TopKVoting/QuotaCut.lean) 给出一条只涉及报告的充分条件。考虑至少三人组成的简单有向环，后继记为 g。只需考虑其中每人上榜率严格超过 1/2、每条边都满足
 
     S_ab=(7h_ab+4q_ab)/3 < 1
 
@@ -116,7 +116,7 @@ D>0 时，每票给 S 内的首选 D 枚票签。每个副本把记账者排在�
 
 ## 6. 复核
 
-    lake build LeanSmallProblems.TopKQuotaCut
+    lake build LeanSmallProblems.TopKVoting.QuotaCut
     lake env lean scripts/top-k/CheckQuota.lean
     python -B -S scripts/top-k/check-quota.py
     python -B -S scripts/top-k/check-bridge.py

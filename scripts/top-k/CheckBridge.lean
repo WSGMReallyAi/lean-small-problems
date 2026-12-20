@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKBridge
+import LeanSmallProblems.TopKVoting.Bridge
 
 #check TopKVoting.Bridge.paid
 #print axioms TopKVoting.Bridge.paid

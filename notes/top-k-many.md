@@ -4,7 +4,7 @@
 
 ## 1. 一个公式覆盖所有 r≥2
 
-用 W(r) 表示限制至少 r 个不同候选人半径为零的 biased 最优最坏失真。先取票型，再选赢家，最后测试非负实数半径。任意其余坐标都可独立指定，允许多于 r 个零。正式定义为 [Many.W k n r](../LeanSmallProblems/TopKMany.lean)。以下讨论 2≤r≤n。
+用 W(r) 表示限制至少 r 个不同候选人半径为零的 biased 最优最坏失真。先取票型，再选赢家，最后测试非负实数半径。任意其余坐标都可独立指定，允许多于 r 个零。正式定义为 [Many.W k n r](../LeanSmallProblems/TopKVoting/Many.lean)。以下讨论 2≤r≤n。
 
     A(r) = (3 + √(16r² − 8r + 9)) / (4r)
     W(r) ≤ 1 + 2A(r)。
@@ -15,7 +15,7 @@
 
     ∀ a∈Z，x_a ≤ t x_w    ⇒    失真 ≤ (1 + 2A(r) + t) / (1 − t)。
 
-见 [Pairs.ranked](../LeanSmallProblems/TopKPairs.lean)。三个半径的情形取 t=(β−A(3))/(1+β) ≈ 0.00411898，就已能保证 polar 目标。赢家可以依赖 r，不能把每个 r 各自优化所得的数值拼给同一名赢家。t=1 时本公式不给有限上界。x_w=0 时仍适用，无须除以 x_w。
+见 [Pairs.ranked](../LeanSmallProblems/TopKVoting/Pairs.lean)。三个半径的情形取 t=(β−A(3))/(1+β) ≈ 0.00411898，就已能保证 polar 目标。赢家可以依赖 r，不能把每个 r 各自优化所得的数值拼给同一名赢家。t=1 时本公式不给有限上界。x_w=0 时仍适用，无须除以 x_w。
 
 ## 2. 误差与一致收敛
 
@@ -33,7 +33,7 @@
 
     d = 2(A−1)/(1+A)。
 
-[Pairs.family](../LeanSmallProblems/TopKPairs.lean) 给出一名仅由 A 和票型决定的赢家 w。选定 w 后，可以任取 L≥A、候选人子集 Z、B≥L 以及非负 x。只要
+[Pairs.family](../LeanSmallProblems/TopKVoting/Pairs.lean) 给出一名仅由 A 和票型决定的赢家 w。选定 w 后，可以任取 L≥A、候选人子集 Z、B≥L 以及非负 x。只要
 
     d ((1+L)|Z| − 1) ≥ 1，
     对每个 a∈Z，(1+B)x_a ≤ (B−L)x_w，
@@ -62,7 +62,7 @@
 
 同一论证也可把事件换成“没有报告 c 在 w 之前”，其中 x_c=0 且 c≠w。若 w 入选，就有 w 在 c 前，若 w 落选就同时遗漏 c。由此沿一条失败边，该事件的指示量乘以 (A+1[w 被列出]) 的均值小于 1。反向费用与正向逐票相加至少为 2，故 A≥1 就没有二环。这个范围允许 A(r) 随 r 增大降至接近 1。另由后缀最小值不超过赢家半径，失败图无自环。见 Pairs.no_two、size_one。
 
-**第二步，选择赢家并保留删除过程。** 从 S=H 出发。若有人没有指向 S 内的失败边，就选他为 w。否则称 S 为 Bad，此时至少有三人。令 Q(S) 为遗漏对完全在 S 内的票占比，d_S(a)=Q(S)−Q(S∖{a})。由 [Load.density](../LeanSmallProblems/TopKLoad.lean) 的逆否命题，某个 U⊆S 满足
+**第二步，选择赢家并保留删除过程。** 从 S=H 出发。若有人没有指向 S 内的失败边，就选他为 w。否则称 S 为 Bad，此时至少有三人。令 Q(S) 为遗漏对完全在 S 内的票占比，d_S(a)=Q(S)−Q(S∖{a})。由 [Load.density](../LeanSmallProblems/TopKVoting/Load.lean) 的逆否命题，某个 U⊆S 满足
 
     (1+A) Q(U) > (A−1)|U|。
 
@@ -85,7 +85,7 @@ U 中剩余度之和至少为 2Q(U)，所以 S 中最大剩余度严格大于 d�
 
 ## 5. 同一赢家兼顾四个例外名字和三个小半径
 
-[Unified.common](../LeanSmallProblems/TopKUnified.lean) 固定 A=1.2052。对 n≥4、k=n−2 的任意票型，存在 |F|≤4 和 w∉F，使对所有 B≥A 同时成立。写
+[Unified.common](../LeanSmallProblems/TopKVoting/Unified.lean) 固定 A=1.2052。对 n≥4、k=n−2 的任意票型，存在 |F|≤4 和 w∉F，使对所有 B≥A 同时成立。写
 
     Z = {a | (1+B) x_a ≤ (B−A) x_w}。
 
@@ -93,7 +93,7 @@ U 中剩余度之和至少为 2Q(U)，所以 S 中最大剩余度严格大于 d�
 
 **证明。** 在上节取 d=0.186，满足 (1+A)d≤2(A−1)，故所有 Bad 集合都能删除剩余度大于 d 的点。记录完整的删除过程，最终赢家为 w。令 F 为 w 的全部出边终点，包括低覆盖率者。若没有低覆盖率者且 |F|≥5，第一次删除最大度点 a 后，至少四个终点仍在剩余集合内。第 4 节的 μ 下界给出 t_a=Q(全集∖{a})≥4d=0.744。由于 a 的遗漏率最高，所有人的上榜率都至少为 0.744。
 
-[Cut.sparse](../LeanSmallProblems/TopKCut.lean) 此时保证每次删除前 Q>0.214。故最后一次删除前的质量下界比通常的 d 多出 0.028。对第一步以后的删除过程归纳，剩余四个终点迫使 t_a>4d+0.028=0.772。然而 [Mirror.bottleneck](../LeanSmallProblems/TopKMirror.lean) 在第一次删除前保证某人遗漏率大于 2(A−1)/(3−A)>0.228，矛盾。见 Unified.extra、full。
+[Cut.sparse](../LeanSmallProblems/TopKVoting/Cut.lean) 此时保证每次删除前 Q>0.214。故最后一次删除前的质量下界比通常的 d 多出 0.028。对第一步以后的删除过程归纳，剩余四个终点迫使 t_a>4d+0.028=0.772。然而 [Mirror.bottleneck](../LeanSmallProblems/TopKVoting/Mirror.lean) 在第一次删除前保证某人遗漏率大于 2(A−1)/(3−A)>0.228，矛盾。见 Unified.extra、full。
 
 若有 l 个低覆盖率者，则 Q(H)<0.454 且 0.546l<2(1−Q(H))，因为每票恰好有两个遗漏名额。由此 l≤3。若 l≤2，则 |F∩H|≤2。若 l=3，则 Q(H)<0.181，故 |F∩H|=0。两者都给 |F|≤4。见 Unified.four。
 
@@ -105,7 +105,7 @@ U 中剩余度之和至少为 2Q(U)，所以 S 中最大剩余度严格大于 d�
 
 在仓库根目录运行
 
-    lake build LeanSmallProblems.TopKPairs LeanSmallProblems.TopKUnified LeanSmallProblems.TopKMany
+    lake build LeanSmallProblems.TopKVoting.Pairs LeanSmallProblems.TopKVoting.Unified LeanSmallProblems.TopKVoting.Many
     lake env lean scripts/top-k/CheckPairs.lean
     lake env lean scripts/top-k/CheckUnified.lean
     lake env lean scripts/top-k/CheckMany.lean

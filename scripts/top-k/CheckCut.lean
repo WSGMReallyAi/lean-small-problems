@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKCut
+import LeanSmallProblems.TopKVoting.Cut
 
 #check TopKVoting.Cut.mass_avg
 #print axioms TopKVoting.Cut.mass_avg

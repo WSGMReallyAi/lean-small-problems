@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKLoad
+import LeanSmallProblems.TopKVoting.Load
 
 #check TopKVoting.Load.double_count
 #print axioms TopKVoting.Load.double_count

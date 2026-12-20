@@ -1,6 +1,6 @@
 # 有序 top-k 的共享预算流与有限失真
 
-研究 [Sun–Zhu v2 §6 第一问](https://arxiv.org/pdf/2607.03564v2#page=7) 中的一般度量一侧。固定 n≥1、0≤k≤n、m≥1 名选民，每张票报告有序的 k 个不同名字，遗漏者之间不可比较。以下定理同时覆盖所有这些参数。Lean 源码见 [TopKFlow](../LeanSmallProblems/TopKFlow.lean)。
+研究 [Sun–Zhu v2 §6 第一问](https://arxiv.org/pdf/2607.03564v2#page=7) 中的一般度量一侧。固定 n≥1、0≤k≤n、m≥1 名选民，每张票报告有序的 k 个不同名字，遗漏者之间不可比较。以下定理同时覆盖所有这些参数。Lean 源码见 [TopKFlow](../LeanSmallProblems/TopKVoting/Flow.lean)。
 
 ## 1. 一张票只需保留相邻的边
 
@@ -29,11 +29,11 @@
 
 **Flow.exact_price 证明 K 恰好是所有可行平均余额的集合。**
 
-1. 由 [Joint.price_hull](../LeanSmallProblems/TopKJoint.lean)，K 是以下平均向量的凸包。每张票独立贡献 e_s+L(e_v−e_u)，其中 s 等于 w 或排在 w 后，且 u=v 或 u 排在 v 前。每个明确比较都能沿本票的边走通。先从 w 送 1 到 s，再从 u 送 L 到 v，所得余额就是该向量，负余额总量至多 L。各票取相同比例的凸组合，非负流和平均余额线性变化，负余额总量是凸函数，故预算仍满足。见 Flow.send、atomic、of_price。
+1. 由 [Joint.price_hull](../LeanSmallProblems/TopKVoting/Joint.lean)，K 是以下平均向量的凸包。每张票独立贡献 e_s+L(e_v−e_u)，其中 s 等于 w 或排在 w 后，且 u=v 或 u 排在 v 前。每个明确比较都能沿本票的边走通。先从 w 送 1 到 s，再从 u 送 L 到 v，所得余额就是该向量，负余额总量至多 L。各票取相同比例的凸组合，非负流和平均余额线性变化，负余额总量是凸函数，故预算仍满足。见 Flow.send、atomic、of_price。
 2. 反过来，后缀最小值沿边非递减，故 y_i·z_i≥z_i(w)。又对每个 a 有 0≤x_a−z_i(a)≤D_i，因而 y_i·(x−z_i)≥−c_i D_i。合并后取平均便得到 p·x≥Φ(x)。见 Flow.local_bound、to_price。
 3. 对任意有限组本票允许的转移，各沿路径发送再叠加，净变化等于各端点变化之和，见 Flow.packed。这保证了实现端点变化，满足指定预算还要检查叠加后的 c_i。
 
-指定一组名字 Z 同时取零，其余半径任意非负。由 Joint.common_zero 和上述等价，所有这种半径都安全，当且仅当存在一个非负可行平均余额，全部质量落在 Z 上。单零点即 e_b。见 Flow.zeros、single。用 [Biased.pointwise](../LeanSmallProblems/TopKRealize.lean) 转回一般度量，最后用 Paper.minimax 取全局量词。允许多个名字同时为零与逐个单独测试每个名字的要求不同。
+指定一组名字 Z 同时取零，其余半径任意非负。由 Joint.common_zero 和上述等价，所有这种半径都安全，当且仅当存在一个非负可行平均余额，全部质量落在 Z 上。单零点即 e_b。见 Flow.zeros、single。用 [Biased.pointwise](../LeanSmallProblems/TopKVoting/Realize.lean) 转回一般度量，最后用 Paper.minimax 取全局量词。允许多个名字同时为零与逐个单独测试每个名字的要求不同。
 
 ## 3. 有限性只看可达性
 

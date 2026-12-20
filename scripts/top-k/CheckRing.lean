@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKRing
+import LeanSmallProblems.TopKVoting.Ring
 
 #check TopKVoting.RingCut.double_charge
 #print axioms TopKVoting.RingCut.double_charge

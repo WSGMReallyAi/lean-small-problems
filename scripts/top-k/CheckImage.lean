@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKImage
+import LeanSmallProblems.TopKVoting.Image
 
 #check TopKVoting.Ballots.Blocker
 #print axioms TopKVoting.Ballots.Blocker

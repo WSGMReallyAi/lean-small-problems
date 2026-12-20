@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKSimultaneous
+import LeanSmallProblems.TopKVoting.Simultaneous
 
 #check TopKVoting.Simultaneous.scores
 #print axioms TopKVoting.Simultaneous.scores

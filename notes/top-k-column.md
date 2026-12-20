@@ -10,7 +10,7 @@
 - μ 为至少漏掉 Z 中一人的票占比。
 - η 为同时列出 w 且至少漏掉 Z 中一人的票占比。
 
-对任意 L≥0，定义 A=(1+L)t，B=Lμ+η。记 D_i 为第 i 票的最大逆序半径降幅与 0 的较大者，Y_i 为 w 自身及明确排在其后的名字的最小半径。令 J=平均值(Y_i−L D_i)。由 [Joint.test](../LeanSmallProblems/TopKJoint.lean)，失真不超过 1+2L 等价于 J≤0。约定 0/0=1，正数除零为无穷。
+对任意 L≥0，定义 A=(1+L)t，B=Lμ+η。记 D_i 为第 i 票的最大逆序半径降幅与 0 的较大者，Y_i 为 w 自身及明确排在其后的名字的最小半径。令 J=平均值(Y_i−L D_i)。由 [Joint.test](../LeanSmallProblems/TopKVoting/Joint.lean)，失真不超过 1+2L 等价于 J≤0。约定 0/0=1，正数除零为无穷。
 
 **精确界。** 对所有允许的重排与半径，J≤(1−min(A,B))x_w。当 x_w=1 时取最大值得到
 
@@ -21,7 +21,7 @@ A、B 都只需要原始名单。对每位选民，将列出的 Z 成员移到�
 1. 仅 w 半径为 1，其他人半径为 0。
 2. Z 上半径为 0，其余半径为 1。
 
-见 [Column.upper、hit_bound、simultaneous](../LeanSmallProblems/TopKColumn.lean)。对失真问题取非空 Z。所有重排和合法半径下失真都不超过 1+2L，当且仅当
+见 [Column.upper、hit_bound、simultaneous](../LeanSmallProblems/TopKVoting/Column.lean)。对失真问题取非空 Z。所有重排和合法半径下失真都不超过 1+2L，当且仅当
 
     (1+L)t ≥ 1，    Lμ+η ≥ 1。
 
@@ -31,7 +31,7 @@ A、B 都只需要原始名单。对每位选民，将列出的 Z 成员移到�
 
     sup_{σ 重排 P} D_σ(w) = sup_{σ 重排 P} D_σ^pol(w)。
 
-见 Column.criterion、unordered、unordered_eq。左侧为所有一致距离，使用 [Biased.pointwise](../LeanSmallProblems/TopKRealize.lean)。右侧只用唯一核心和唯一非核心两类 polar 度量。写 t_c 为 c 上榜率，q_wc 为 w,c 同时漏选率。单点的第二个条件等价于
+见 Column.criterion、unordered、unordered_eq。左侧为所有一致距离，使用 [Biased.pointwise](../LeanSmallProblems/TopKVoting/Realize.lean)。右侧只用唯一核心和唯一非核心两类 polar 度量。写 t_c 为 c 上榜率，q_wc 为 w,c 同时漏选率。单点的第二个条件等价于
 
     (1+L)(1−t_c)−q_wc ≥ 1。
 
@@ -43,7 +43,7 @@ A、B 都只需要原始名单。对每位选民，将列出的 Z 成员移到�
 
     (X−M)(1+L)H_i + M(L+H_i)P_i ≤ X−Y_i+L D_i。   (1)
 
-这是从 [Pairs.event_rows](../LeanSmallProblems/TopKPairs.lean) 提出的逐票估计，适用于所有 L≥0。
+这是从 [Pairs.event_rows](../LeanSmallProblems/TopKVoting/Pairs.lean) 提出的逐票估计，适用于所有 L≥0。
 
 若 H_i=P_i=1，则 Y_i=0，D_i≥X。若 H_i=0 且 P_i=1，则 D_i≥M。后一结论的理由是，取达到 M 的票 j，第 i 票的 k 人不可能都在第 j 票除 w 外的 k−1 人中。因此 i 列出了一个半径至少 M 的名字，又漏掉了零点。若没有票列出 w，则 M=0。其余两种情况用 Y_i≤X，以及 w 上榜时 Y_i≤M、X−Y_i≤D_i。平均后得到
 
@@ -55,7 +55,7 @@ A、B 都只需要原始名单。对每位选民，将列出的 Z 成员移到�
 
 现在完全固定有序票型 σ，L>0。只保留完整列出 Z 的票，在所有名字上画有向边 a→b，当且仅当至少一张保留票明确把 a 排在 b 前，包括 a 上榜、b 未上榜的情形。这里的边由比较关系定义，与[上一轮](top-k-all.md)的真实失败边不同。
 
-[Column.ordered、cut_iff](../LeanSmallProblems/TopKColumn.lean) 给出以下充要条件
+[Column.ordered、cut_iff](../LeanSmallProblems/TopKVoting/Column.lean) 给出以下充要条件
 
     存在合法 x，x_w=1，J=1−min(A,B)
     ⇔ A≤B 或者 w 没有通向 Z 的有向路径。
@@ -72,7 +72,7 @@ A≤B 时用第一种方案。若 B<A，取等迫使 M=1，且 (1) 必须逐票�
 
 ## 5. 路径能定量压低有序票型的上界
 
-[Route.rebate](../LeanSmallProblems/TopKRoute.lean) 保留了 (1) 在完整列出 Z 的票上的差额。任选 g_i∈[0,1]，要求漏掉 Z 成员时 g_i=0。若
+[Route.rebate](../LeanSmallProblems/TopKVoting/Route.lean) 保留了 (1) 在完整列出 Z 的票上的差额。任选 g_i∈[0,1]，要求漏掉 Z 成员时 g_i=0。若
 
     B + (1+L) 平均值(g_i H_i) ≤ A，
 
@@ -123,12 +123,12 @@ A≤B 时用第一种方案。若 B<A，取等迫使 M=1，且 (1) 必须逐票�
 
 ## 7. 验证和边界
 
-- [TopKColumn](../LeanSmallProblems/TopKColumn.lean) 和 [TopKRoute](../LeanSmallProblems/TopKRoute.lean) 为新增模块。[TopKPairs](../LeanSmallProblems/TopKPairs.lean) 提取 event_rows，保留了 event_bound 的原接口。
+- [TopKColumn](../LeanSmallProblems/TopKVoting/Column.lean) 和 [TopKRoute](../LeanSmallProblems/TopKVoting/Route.lean) 为新增模块。[TopKPairs](../LeanSmallProblems/TopKVoting/Pairs.lean) 提取 event_rows，保留了 event_bound 的原接口。
 - [新增 41 项](../scripts/top-k/CheckColumn.lean)和[原配对 21 项](../scripts/top-k/CheckPairs.lean)均只用 propext、Classical.choice、Quot.sound。Lean MCP 通过 lean_diagnostic_messages 检查三个文件，lean_verify 抽查 16 项，均返回标准公理。客户端在所有结果返回后报告 asyncio 清理错误，另用 Lake 和 Lean 独立检查。
 - 没有进行新枚举或专项文献查重。这里不主张优先权。每票漏两人、n≥5 的有序问题仍开放，原有[统一上界](top-k-all.md)不变。
 
 复核命令如下。
 
-    lake build LeanSmallProblems.TopKRoute LeanSmallProblems.TopKWindow
+    lake build LeanSmallProblems.TopKVoting.Route LeanSmallProblems.TopKVoting.Window
     lake env lean scripts/top-k/CheckColumn.lean
     lake env lean scripts/top-k/CheckPairs.lean

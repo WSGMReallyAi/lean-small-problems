@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKTwelve
+import LeanSmallProblems.TopKVoting.Twelve
 
 -- Statements and dependencies of all results in TopKTwelve.
 #check TopKVoting.Twelve.quota_add

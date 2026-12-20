@@ -8,7 +8,7 @@
 
     (1+L) x_a ≤ (L−1.2) x_w，
 
-则 Biased.value(σ,x,w) ≤ 1+2L。见 [Triple.near](../LeanSmallProblems/TopKTriple.lean)。特别地：
+则 Biased.value(σ,x,w) ≤ 1+2L。见 [Triple.near](../LeanSmallProblems/TopKVoting/Triple.lean)。特别地：
 
 - 三个零点足以保证失真至多 3.4，其余半径没有层数限制。见 Triple.three。
 - 对 n≥7，取 [polar 精确值](top-k-omissions.md)对应的 β∈[1.205,1.206]，β³+β²−β=2。若攻击该赢家并严格超过 1+2β，则 x_w>0，按从小到大排列的第三个半径须严格超过 (β−1.2)/(1+β) 倍的 x_w，约为 0.00252517 倍。相等的半径按名字分别计数。
@@ -24,7 +24,7 @@
     D_i(x) = max { x_u − x_v | u 在 v 前，或 u=v }，
     Φ(x) = E[z_i(x) − L D_i(x)]。
 
-E 是对选民的均值。非负 x 下失真严格超过 1+2L 当且仅当 Φ(x)>0。此处按原比例约定处理分母为零，见 [Joint.test](../LeanSmallProblems/TopKJoint.lean)。
+E 是对选民的均值。非负 x 下失真严格超过 1+2L 当且仅当 Φ(x)>0。此处按原比例约定处理分母为零，见 [Joint.test](../LeanSmallProblems/TopKVoting/Joint.lean)。
 
 用 e_j 表示第 j 个单位向量。每票选 a∈S_i，并独立选一对 u,v 满足上式条件。这票贡献 e_a + L(e_v−e_u)。所有这种选择的平均向量的凸包记为 K。K 中的向量坐标和为 1，个别分量可以为负。取最小时每票可同时达到最小后缀和最大逆序降幅，所以对任意有符号 x，
 
@@ -94,7 +94,7 @@ E 是对选民的均值。非负 x 下失真严格超过 1+2L 当且仅当 Φ(x)
 
 它计数遗漏对在 S 内且碰到 T 的票。令 w→c 表示 w 达标并有某个非负向量在 c 取零、失真严格超过 3.4。不同边这里可以用不同向量。
 
-从 S=H 出发。若 S 中存在没有内部出边的名字，就选它作 w 并停止。否则 [Cut.size](../LeanSmallProblems/TopKCut.lean) 保证至少三人，[Load.dense_core](../LeanSmallProblems/TopKLoad.lean) 给出非空 U⊆S，Q(U)>|U|/11。对 U 中名字求度数和至少得到 2Q(U)，故 S 内最大剩余度超过 2/11>0.18。删除一个最大剩余度的名字，重复此步。见 Triple.peel18。
+从 S=H 出发。若 S 中存在没有内部出边的名字，就选它作 w 并停止。否则 [Cut.size](../LeanSmallProblems/TopKVoting/Cut.lean) 保证至少三人，[Load.dense_core](../LeanSmallProblems/TopKVoting/Load.lean) 给出非空 U⊆S，Q(U)>|U|/11。对 U 中名字求度数和至少得到 2Q(U)，故 S 内最大剩余度超过 2/11>0.18。删除一个最大剩余度的名字，重复此步。见 Triple.peel18。
 
 关键是最后选出的 w 对每个由其出边终点组成的 T⊆H 同时满足
 
@@ -131,13 +131,13 @@ E 是对选民的均值。非负 x 下失真严格超过 1+2L 当且仅当 Φ(x)
 
 两端相减得 2.2(A−LD)≤0。这证明了 Triple.near，不需要最小正半径假设。
 
-同一个推导还有一个纸笔推论。对任意相容伪度量 d 和最优候选人 o，令 x_a=d(a,o)。若三个名字满足同样的相对距离条件，则这个 w 的社会成本至多为 o 的 1+2L 倍。逐向量使用 [Biased.transfer](../LeanSmallProblems/TopKBiased.lean) 证明中的两条估计即可，即成本差至多为后缀之和，最大逆序降幅之和至多为 o 的两倍成本。此推论没有直接调用要求全部向量安全的 transfer 定理。
+同一个推导还有一个纸笔推论。对任意相容伪度量 d 和最优候选人 o，令 x_a=d(a,o)。若三个名字满足同样的相对距离条件，则这个 w 的社会成本至多为 o 的 1+2L 倍。逐向量使用 [Biased.transfer](../LeanSmallProblems/TopKVoting/Biased.lean) 证明中的两条估计即可，即成本差至多为后缀之和，最大逆序降幅之和至多为 o 的两倍成本。此推论没有直接调用要求全部向量安全的 transfer 定理。
 
 ## 7. 核验和剩余问题
 
 在仓库根目录运行
 
-    lake build LeanSmallProblems.TopKJoint LeanSmallProblems.TopKTriple
+    lake build LeanSmallProblems.TopKVoting.Joint LeanSmallProblems.TopKVoting.Triple
     lake env lean scripts/top-k/CheckJoint.lean
     lake env lean scripts/top-k/CheckTriple.lean
 

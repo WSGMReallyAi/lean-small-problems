@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKPrice
+import LeanSmallProblems.TopKVoting.Price
 
 #check TopKVoting.Price.Pattern
 #print axioms TopKVoting.Price.Pattern

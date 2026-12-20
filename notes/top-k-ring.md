@@ -4,7 +4,7 @@
 
 ## 1. 结论
 
-由 [RingCut.upper、biased、uniform_flows](../LeanSmallProblems/TopKRing.lean)，
+由 [RingCut.upper、biased、uniform_flows](../LeanSmallProblems/TopKVoting/Ring.lean)，
 
     W_k(n) = W_k^bias(n) ≤ 184939/50000 = 3.69878。
 
@@ -145,7 +145,7 @@ A≤1/2 时，将右侧减去 1+4(1−t)A 得 (5−9t)(1−2A)≥0，违反 5Y<1
 
 赢家自身半径为零时失真为 1，无需除法。这两个精确值指指定赢家，未声称其在该票型上最优。脚本复核计数和达到上界的半径，以上两段上界为纸笔证明。
 
-    lake build LeanSmallProblems.TopKRing
+    lake build LeanSmallProblems.TopKVoting.Ring
     lake env lean scripts/top-k/CheckRing.lean
     python -B -S scripts/top-k/check-bridge.py
     python -B -S scripts/top-k/check-link.py

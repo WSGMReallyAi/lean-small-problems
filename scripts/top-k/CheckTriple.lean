@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKTriple
+import LeanSmallProblems.TopKVoting.Triple
 
 #check TopKVoting.Triple.touch_avg
 #print axioms TopKVoting.Triple.touch_avg

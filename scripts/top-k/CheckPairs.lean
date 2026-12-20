@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKPairs
+import LeanSmallProblems.TopKVoting.Pairs
 
 #check TopKVoting.Pairs.event_lt
 #print axioms TopKVoting.Pairs.event_lt

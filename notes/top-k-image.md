@@ -12,7 +12,7 @@
 
     g_j(b) = Z_b(xʲ,w_j) − L_j D_b(xʲ)。
 
-**规律。** 第 j 项失真严格大于 1+2L_j，当且仅当 g_j 在所有选民上的和严格为正。若 D 的总和为零，该等价仍成立。见 [Simultaneous.pass_iff](../LeanSmallProblems/TopKSimultaneous.lean)。
+**规律。** 第 j 项失真严格大于 1+2L_j，当且仅当 g_j 在所有选民上的和严格为正。若 D 的总和为零，该等价仍成立。见 [Simultaneous.pass_iff](../LeanSmallProblems/TopKVoting/Simultaneous.lean)。
 
 **可能性。** 全部给定测试能在同一份票型上严格超标，当且仅当不存在以下非负权重 p：
 
@@ -21,9 +21,9 @@
 
 这完整刻画了任意有限个严格测试的联合可行性。固定半径时，改变阈值也只需改变各列的 L_j。见 Simultaneous.possible。p 是在测试上分配的权重。它能随整组测试改变，但要对所有 b 同时成立。
 
-**实现。** 可行时至多需要 m 种不同选票，每种选票重复整数次。不同种类的重复次数没有被 m 限制。见 Simultaneous.sparse 和 [Ballots.build](../LeanSmallProblems/TopKImage.lean)。
+**实现。** 可行时至多需要 m 种不同选票，每种选票重复整数次。不同种类的重复次数没有被 m 限制。见 Simultaneous.sparse 和 [Ballots.build](../LeanSmallProblems/TopKVoting/Image.lean)。
 
-**进一步消除连续的半径。** 对每个 n 存在一个有限的非负整数半径集合 Aₙ，只依赖 n，与 k、选民人数、票型、赢家和阈值无关。给定票型、赢家、L≥0 和任意必须为零的名字集合，若有满足这些要求的实数半径使失真严格超过 1+2L，则 Aₙ 中已有这样的向量。见 [Atoms.finite、fixed](../LeanSmallProblems/TopKAtoms.lean)。允许额外的零点，不能用这一句替换要求恰好若干零点的题目。
+**进一步消除连续的半径。** 对每个 n 存在一个有限的非负整数半径集合 Aₙ，只依赖 n，与 k、选民人数、票型、赢家和阈值无关。给定票型、赢家、L≥0 和任意必须为零的名字集合，若有满足这些要求的实数半径使失真严格超过 1+2L，则 Aₙ 中已有这样的向量。见 [Atoms.finite、fixed](../LeanSmallProblems/TopKVoting/Atoms.lean)。允许额外的零点，不能用这一句替换要求恰好若干零点的题目。
 
 ### 对原问题的充要判据
 
@@ -93,7 +93,7 @@ Aₙ 取所有非零整数向量中，编码按逐坐标偏序极小的向量。
 
 ## 6. 复核入口与限制
 
-    lake build LeanSmallProblems.TopKImage LeanSmallProblems.TopKSimultaneous LeanSmallProblems.TopKAtoms
+    lake build LeanSmallProblems.TopKVoting.Image LeanSmallProblems.TopKVoting.Simultaneous LeanSmallProblems.TopKVoting.Atoms
     lake env lean scripts/top-k/CheckImage.lean
     lake env lean scripts/top-k/CheckSimultaneous.lean
     lake env lean scripts/top-k/CheckAtoms.lean

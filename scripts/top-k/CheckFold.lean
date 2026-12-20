@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKPartners
+import LeanSmallProblems.TopKVoting.Partners
 
 #check TopKVoting.Fold.Route
 #print axioms TopKVoting.Fold.Route

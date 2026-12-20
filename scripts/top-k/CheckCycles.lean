@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKThreeVoters
+import LeanSmallProblems.TopKVoting.ThreeVoters
 
 #check TopKVoting.Cycles.avg_add
 #print axioms TopKVoting.Cycles.avg_add

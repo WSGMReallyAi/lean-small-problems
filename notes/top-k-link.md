@@ -4,7 +4,7 @@
 
 ## 1. 定理与范围
 
-[Link.upper、biased、flows](../LeanSmallProblems/TopKLink.lean) 给出
+[Link.upper、biased、flows](../LeanSmallProblems/TopKVoting/Link.lean) 给出
 
     W_k(n) = W_k^bias(n) ≤ 37/10，
     对每个票型 σ，存在 w，对每个 b，存在一套流实现平均余额 e_b，
@@ -29,7 +29,7 @@
     M=列出 w 的票中最大的 Z_i，A=X−M，t=t_w，m=1−t，
     D=E D_i，Z=E Z_i，U=E[1[w 未列出] D_i]，Y=X−Z。
 
-达标保证 w 在某票上出现。严格失败给出 Z>LD，尤其 X>0。把 [Block.account_for](../LeanSmallProblems/TopKBlock.lean) 的内部共同遗漏率放宽为 m，得到
+达标保证 w 在某票上出现。严格失败给出 Z>LD，尤其 X>0。把 [Block.account_for](../LeanSmallProblems/TopKVoting/Block.lean) 的内部共同遗漏率放宽为 m，得到
 
     X+U ≤ D+Z，  2(Z−D) ≤ mX，  2(Z−D) ≤ mA+U，
     Y ≥ tA+h_wc(X−A)，  h_wc ≥ m/2。                        (1)
@@ -83,7 +83,7 @@
     h_ab ≥ q_bc ≥ 1−t_c−h_bc > 1−t_c−f(t_c) ≥ 0.1327，
     f(h_bc) < f(f(0.518)) = 0.121555。
 
-应用[路径分解 Paths.path_loss](../LeanSmallProblems/TopKPath.lean)，记 R 为三人都列出且按 c,b,a 排列的比例。有
+应用[路径分解 Paths.path_loss](../LeanSmallProblems/TopKVoting/Path.lean)，记 R 为三人都列出且按 c,b,a 排列的比例。有
 
     (1+L)t_a−1+h_ab−f(h_bc) < L R。
 
@@ -126,7 +126,7 @@
 ## 7. 复核
 
     python -B -S scripts/top-k/check-link.py
-    lake build LeanSmallProblems.TopKLink
+    lake build LeanSmallProblems.TopKVoting.Link
     lake env lean scripts/top-k/CheckLink.lean
     lake env lean scripts/top-k/CheckBlock.lean
     echo '[[1,0,2,3,4],[2,1,0,5,6],[1,0,3,4,5],[0,2,3,4,6],[0,2,3,5,6]]' | python scripts/top-k/winner.py

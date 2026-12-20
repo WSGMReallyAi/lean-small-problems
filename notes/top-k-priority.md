@@ -29,13 +29,13 @@
 
     猜想 4.6 成立  ⇒  存在失真至多 4n/k−1 的确定性 top-k 机制。
 
-[Nonpolar.lower](../LeanSmallProblems/TopKNonpolar.lean) 的成立范围比 polar 分离更大。只要 3≤k、k+3≤n，就有 Wₖ(n)>869/250。又有
+[Nonpolar.lower](../LeanSmallProblems/TopKVoting/Nonpolar.lean) 的成立范围比 polar 分离更大。只要 3≤k、k+3≤n，就有 Wₖ(n)>869/250。又有
 
     4n/k−1 ≤ 869/250   ⇔   1000n ≤ 1119k。
 
 故三个条件同时成立时，预期的数值保证不可能达到。例如 n=36、k=33 时 4n/k−1=37/11，约为 3.364。取 k=n−3 时，n≥29 即足够。这里无需任何关于 polar 充分性的假设。n=29 的例子仅排除这条上界，不能把 polar 分离也外推到 n=29。
 
-**定量加强。** 英文稿采用 [Nonpolar.quantitative 和 afp_bound_fails](../LeanSmallProblems/TopKNonpolar.lean)。已在 Lean 中证明 3≤k≤n−3 时 Wₖ(n)≥963/277，故只要 277n<310k，就有 4n/k−1<963/277≤Wₖ(n)。这扩大了上面的参数范围，k=n−3 时仍为 n≥29。下方代码片段保留早期临时验证的较弱结论。
+**定量加强。** 英文稿采用 [Nonpolar.quantitative 和 afp_bound_fails](../LeanSmallProblems/TopKVoting/Nonpolar.lean)。已在 Lean 中证明 3≤k≤n−3 时 Wₖ(n)≥963/277，故只要 277n<310k，就有 4n/k−1<963/277≤Wₖ(n)。这扩大了上面的参数范围，k=n−3 时仍为 n≥29。下方代码片段保留早期临时验证的较弱结论。
 
 **匹配的解释。** 定义 5.4 在完整排序 σ 上写出边条件 a ⪰ᵢ top(j)。在猜想 4.6 的部分输入 P 下，若要求每条边由已报告信息保证，即相同候选人或票面已知的严格比较，则这个猜想也有直接的组合反例。若允许按某个补全添加未报告的比较，匹配可能依赖补全，命题 4.7 的推理就需要另行说明为何能对全部相容位置同时使用。应明确论证采用哪一种解释。不能说上述反例否定了条件命题本身。
 
@@ -48,7 +48,7 @@
 每种结果均不可能有完美匹配。这个组合反例是纸笔核对，未形式化。数值推论的早期版本用 Lean MCP 在临时文件中核过。复核片段如下。
 
 ```lean
-import LeanSmallProblems.TopKNonpolar
+import LeanSmallProblems.TopKVoting.Nonpolar
 
 open TopKVoting
 

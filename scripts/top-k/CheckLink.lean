@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKLink
+import LeanSmallProblems.TopKVoting.Link
 
 #check TopKVoting.Link.capped
 #print axioms TopKVoting.Link.capped

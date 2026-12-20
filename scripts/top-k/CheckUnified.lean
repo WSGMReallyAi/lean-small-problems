@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKUnified
+import LeanSmallProblems.TopKVoting.Unified
 
 #check TopKVoting.Unified.erase_bound
 #print axioms TopKVoting.Unified.erase_bound
