@@ -30,7 +30,7 @@ def path():
     f = 1 - L + L * t
     require(cmp(b, c) == Q(6, 17) < f <= Q(7, 17) == cmp(a, c), "no propagation")
     require(Q(15, 11) > L and Q(11, 8) > L, "strict failures")
-    require(select(votes)[1] == "173/47", "adaptive bound")
+    require(select(votes)[1] == "11/3", "cycle bound")
     print("17 ballots: a -> b -> c, backward comparison fails. Rule:", select(votes))
 
 

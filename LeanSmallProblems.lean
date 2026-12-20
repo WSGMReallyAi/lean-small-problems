@@ -483,6 +483,7 @@ public import LeanSmallProblems.TopKRoute
 public import LeanSmallProblems.TopKFlow
 public import LeanSmallProblems.TopKLink
 public import LeanSmallProblems.TopKBridge
+public import LeanSmallProblems.TopKRing
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror

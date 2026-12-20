@@ -1,11 +1,12 @@
 """Choose a winner for ordered top-(n-2) reports using exact arithmetic.
 
 Run with a JSON array of ballots on standard input. Candidate labels are
-0,...,n-1. See notes/top-k-bridge.md (n >= 5) and notes/top-k-all.md (n = 3,4).
+0,...,n-1. See notes/top-k-ring.md (n >= 5) and notes/top-k-all.md (n = 3,4).
 """
 
 from collections import Counter
 from fractions import Fraction as Q
+from functools import cache
 import json
 import sys
 
@@ -30,6 +31,7 @@ def select(ballots: list[list[int]]) -> tuple[int, str]:
             row[a] = position
         ranks.append(row)
 
+    @cache
     def comparisons(a: int, b: int) -> tuple[int, int]:
         ahead = sum(row[a] < row[b] for row in ranks)
         omitted = sum(row[a] == row[b] == k for row in ranks)
@@ -52,11 +54,93 @@ def select(ballots: list[list[int]]) -> tuple[int, str]:
                 return False
         return True
 
+    def ticket(pool: set[int]) -> int:
+        # Each ballot lists at least one member of this pool. The two copies
+        # reverse the order of the omitted names. Only these ranks can tie.
+        tokens = Counter()
+        for vote in ballots:
+            tokens[next(a for a in vote if a in pool)] += 2
+        for row in ranks:
+            for sign in (1, -1):
+                label = max(tokens, key=lambda a: (row[a], sign * a))
+                tokens[label] -= 1
+                if not tokens[label]:
+                    del tokens[label]
+        return label
+
+    def cycle_rule(L: Q) -> int | None:
+        # A necessary graph on the original profile. Every real internal
+        # failure survives both the direct test and each three-name test.
+        def f(count: int) -> Q:
+            return size - L * (size - count)
+
+        def safe(a: int, b: int) -> bool:
+            h, q = comparisons(a, b)
+            return (1 + L) * h + L * q >= size
+
+        def possible(a: int, b: int) -> bool:
+            if a == b or safe(a, b):
+                return False
+            ab = comparisons(a, b)[0]
+            for c in names:
+                if c in (a, b) or not safe(a, c):
+                    continue
+                ac = comparisons(a, c)[0]
+                bc = comparisons(b, c)[0]
+                if ab >= f(bc) and L * (ac - bc) >= (2 - L) * size - hits[a] - ab:
+                    return False
+            return True
+
+        low = {a for a in names if 7 * hits[a] < 3 * size}
+        pool = sorted(a for a in names if a not in low
+                      and all(comparisons(a, b)[0] >= f(hits[b]) for b in low))
+        if not pool:
+            raise AssertionError("The initial pool cannot be empty.")
+        # Keep one successor per vertex. Advance it only when the current
+        # edge has been disproved. No search through possible cycles.
+        pending = {a: iter(pool) for a in pool}
+        successor = {}
+        path = []
+        pos = {}
+        a = pool[0]
+        while True:
+            if a in pos:
+                cycle = set(path[pos[a]:])
+                if len(cycle) < 3:
+                    raise AssertionError("The direct tests forbid short cycles.")
+                w = ticket(cycle)
+                # Only this particular ticket winner can use this test.
+                if (3 + L) * hits[w] < (9 - 5 * L) * size:
+                    if (L != Q(4, 3) or 2 * hits[w] <= size
+                            or 5 * comparisons(w, successor[w])[0] + 9 * hits[w] < 6 * size):
+                        return None
+                del successor[w]
+                a = w
+                path.clear()
+                pos.clear()
+            if a not in successor:
+                b = next((b for b in pending[a] if possible(a, b)), None)
+                if b is None:
+                    return a
+                successor[a] = b
+            pos[a] = len(path)
+            path.append(a)
+            a = successor[a]
+
     if n >= 5:
         L = Q(4, 3)
         if not all(covered(c, L) for c in names):
+            w = cycle_rule(L)
+            if w is not None:
+                return w, str(1 + 2 * L)
             L = max(L, max(min(Q(2 * size, 2 * size - t), Q(9 * size - 3 * t, 5 * size + t))
                            for t in hits))
+            uniform = Q(134939, 100000)
+            if L > uniform:
+                w = cycle_rule(uniform)
+                if w is None:
+                    raise AssertionError("The expansion bound forbids this cycle.")
+                return w, str(1 + 2 * uniform)
         bound = str(1 + 2 * L)
         low = {a for a in names if 7 * hits[a] < 3 * size}
     elif n == 4:
@@ -100,18 +184,7 @@ def select(ballots: list[list[int]]) -> tuple[int, str]:
         a, b = sorted(pool)
         return (a if safe_score(a, b) else b), bound
 
-    # Each ballot lists at least one member of this pool. The two copies
-    # reverse the order of the omitted names. Only these ranks can tie.
-    tokens = Counter()
-    for vote in ballots:
-        tokens[next(a for a in vote if a in pool)] += 2
-    for row in ranks:
-        for sign in (1, -1):
-            label = max(tokens, key=lambda a: (row[a], sign * a))
-            tokens[label] -= 1
-            if not tokens[label]:
-                del tokens[label]
-    return label, bound
+    return ticket(pool), bound
 
 
 def winner(ballots: list[list[int]]) -> int:
