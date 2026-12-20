@@ -24,7 +24,7 @@ $$
 
 则存在两组不共边的**完美匹配**。每组都把右段全部 $k$ 个整数一一对应到左段，两个对应在每一行都不同。取 $H=k$ 得到 $2k$ 个不同素数。这里超过 $k$ 的是素数幂，不能直接把素数本身也限制在 $k$ 以上。这里的 $m$ 只需达到 $\exp(O(k\log k))$ 量级，远低于[要求每格均有大素数幂](erdos677-gcd.md)的已有充分阈值，结论也较弱。
 
-以上有限结论分别见 [Erdos677Cuts.lean](../LeanSmallProblems/Erdos677Cuts.lean) 的 many_primes 和 [Erdos677Match.lean](../LeanSmallProblems/Erdos677Match.lean) 的 two_matchings、two_perfect。完美匹配在 Lean 中表为定义域覆盖右段且取值在左段的单射，满射性由等长立即推出。两模块专题构建通过，15 项公开定理的公理检查只有 propext、Classical.choice、Quot.sound。下文的渐近取参、与既有分析估计的合并和中国剩余定理例子没有形式化。主猜想仍开放。
+以上有限结论分别见 [Erdos677/Cuts.lean](../LeanSmallProblems/Erdos677/Cuts.lean) 的 many_primes 和 [Erdos677/Match.lean](../LeanSmallProblems/Erdos677/Match.lean) 的 two_matchings、two_perfect。完美匹配在 Lean 中表为定义域覆盖右段且取值在左段的单射，满射性由等长立即推出。两模块专题构建通过，15 项公开定理的公理检查只有 propext、Classical.choice、Quot.sound。下文的渐近取参、与既有分析估计的合并和中国剩余定理例子没有形式化。主猜想仍开放。
 
 ## 1. 先控制所有行的共同损失
 

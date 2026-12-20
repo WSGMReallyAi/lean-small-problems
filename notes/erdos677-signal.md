@@ -23,7 +23,7 @@ W_S=\prod_{z\in S}U_z,\qquad
 Q_S(a,b)=\prod_{z\in S}\gcd(U_z,|ah_z-bl_z|).
 $$
 
-即便一个格子没通过，$Q_S$ 也保留其中通过的素数幂。[Signal](../LeanSmallProblems/Erdos677Signal.lean) 的 score_eq、fits_iff、product_test 证明
+即便一个格子没通过，$Q_S$ 也保留其中通过的素数幂。[Signal](../LeanSmallProblems/Erdos677/Signal.lean) 的 score_eq、fits_iff、product_test 证明
 
 $$
 \boxed{Q_S(a,b)=\gcd(W_S,|\Delta(a,b)|)},\qquad
@@ -59,7 +59,7 @@ $$
 
 由此得到两种用法。
 
-- **先看全局大小。** 若 $W_S\ge LB$，原等式成立当且仅当 $\mathcal L$ 成立、$A<B$ 且 $S$ 全部通过。这是 [Threshold.test](../LeanSmallProblems/Erdos677Threshold.lean)。更一般地，若 $\mathcal L$ 和 $A<B$ 成立而两段不等，则任意区域都满足 $Q_S<LB$，这是 lift_score 的直接逆否推论。
+- **先看全局大小。** 若 $W_S\ge LB$，原等式成立当且仅当 $\mathcal L$ 成立、$A<B$ 且 $S$ 全部通过。这是 [Threshold.test](../LeanSmallProblems/Erdos677/Threshold.lean)。更一般地，若 $\mathcal L$ 和 $A<B$ 成立而两段不等，则任意区域都满足 $Q_S<LB$，这是 lift_score 的直接逆否推论。
 - **只看保留格子。** 定义条件 $\mathcal E(S)$ 为
   $$
   A<B,\qquad BP_m\le F W_S Q_S. \tag{4}
@@ -76,9 +76,9 @@ $$
  \big(M_m=M_n\iff\mathcal E(S)\big). \tag{5}
 $$
 
-相等时由 (3) 得 $P_m\le FL W_S J$，两边平方再代入门槛即可得 $BP_m\le F W_S^2$，此时 $Q_S=W_S$。反向由 §2 已证。[Erase](../LeanSmallProblems/Erdos677Erase.lean) 还给出不含 $B$ 的充分门槛 $FL^3J^2\le(m+1)^k$。不删格时，$m+1\ge64k$ 就足够，因为 $L\le4^k$ 且 $F\le k^k$。
+相等时由 (3) 得 $P_m\le FL W_S J$，两边平方再代入门槛即可得 $BP_m\le F W_S^2$，此时 $Q_S=W_S$。反向由 §2 已证。[Erase](../LeanSmallProblems/Erdos677/Erase.lean) 还给出不含 $B$ 的充分门槛 $FL^3J^2\le(m+1)^k$。不删格时，$m+1\ge64k$ 就足够，因为 $L\le4^k$ 且 $F\le k^k$。
 
-若被删格可由 $t$ 条直线覆盖，直线 $ai+bj=c$ 上每格的 $U_z$ 都整除 $|am+bn+c|$。每条线对应的这个整数在 $1$ 和 $3(m+1)$ 之间时，可取 $J=(3(m+1))^t$。行、列、正反对角线都满足这个范围，允许混用。故 $2t<k$ 时，[Regions](../LeanSmallProblems/Erdos677Regions.lean) 给出的一个充分门槛为
+若被删格可由 $t$ 条直线覆盖，直线 $ai+bj=c$ 上每格的 $U_z$ 都整除 $|am+bn+c|$。每条线对应的这个整数在 $1$ 和 $3(m+1)$ 之间时，可取 $J=(3(m+1))^t$。行、列、正反对角线都满足这个范围，允许混用。故 $2t<k$ 时，[Regions](../LeanSmallProblems/Erdos677/Regions.lean) 给出的一个充分门槛为
 
 $$
 (m+1)^{k-2t}\ge F L^3\,3^{2t}.
@@ -88,7 +88,7 @@ $$
 
 ## 4. 单行与完美匹配
 
-**单行。** [OneRow.single](../LeanSmallProblems/Erdos677OneRow.lean) 证明对任意 $i\in[1,k]$，若 $m+i\ge L^3$，则
+**单行。** [OneRow.single](../LeanSmallProblems/Erdos677/OneRow.lean) 证明对任意 $i\in[1,k]$，若 $m+i\ge L^3$，则
 
 $$
 M_m=M_n\iff\mathcal L\ \land\ A<B\ \land\ \text{第 }i\text{ 行全部通过}.
@@ -102,7 +102,7 @@ $$
 
 门槛保证 $W_i\ge LB$，可用 §2 的第一种检验。单行结论仍需全局大小条件，不能把它误读成仅凭一行就能判断相等。
 
-**完美匹配。** [Failure](../LeanSmallProblems/Erdos677Failure.lean) 证明，若
+**完美匹配。** [Failure](../LeanSmallProblems/Erdos677/Failure.lean) 证明，若
 
 $$
  F L^3 (m+k)^{k-1}\le P_m, \qquad \mathcal L,\qquad A<B, \tag{6}

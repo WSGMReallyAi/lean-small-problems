@@ -54,7 +54,7 @@ $$
 X^{j+1}\le 2^{2j+1}(2j)!\,L(2L)k^j W(S_j).
 $$
 
-[Radius](../LeanSmallProblems/Erdos677Radius.lean) 的 anti_window、anti_error、anti_uniform 验证这些结论。与[正带下界](erdos677-diagonal.md)合并，以 $K_j$ 表示上述系数和 $2L^2 k(2j)!\prod_{i=1}^j(k^2-i^2)$ 两者之大，则任一种带 $S$ 都满足 $X^{j+1}\le K_j W(S)$，且 $K_j\le B_k$。
+[Radius](../LeanSmallProblems/Erdos677/Radius.lean) 的 anti_window、anti_error、anti_uniform 验证这些结论。与[正带下界](erdos677-diagonal.md)合并，以 $K_j$ 表示上述系数和 $2L^2 k(2j)!\prod_{i=1}^j(k^2-i^2)$ 两者之大，则任一种带 $S$ 都满足 $X^{j+1}\le K_j W(S)$，且 $K_j\le B_k$。
 
 ## 3. 任意两带的交集和差集
 
@@ -74,7 +74,7 @@ X^{(a+b+2)e}&\le (K_a K_b W(S\cup T))^e J.
 \end{aligned}
 $$
 
-这是 $W(S)W(T)=W(S\cup T)I$ 与两种下界的结果。若找到非零整数 $z$ 使每个交叠格都满足 $g_{il}^e\mid z$，就可以取 $J=|z|$。见 [Crossing](../LeanSmallProblems/Erdos677Crossing.lean) 的 intersection_dvd、joint 和 certificate。以上结论仍只用单向整除。
+这是 $W(S)W(T)=W(S\cup T)I$ 与两种下界的结果。若找到非零整数 $z$ 使每个交叠格都满足 $g_{il}^e\mid z$，就可以取 $J=|z|$。见 [Crossing](../LeanSmallProblems/Erdos677/Crossing.lean) 的 intersection_dvd、joint 和 certificate。以上结论仍只用单向整除。
 
 ## 4. 从乘积到两组配对
 
@@ -92,7 +92,7 @@ $$
 X^{2(j+1)}\le B_k^2 L^3 (2k)^q 2^{2t} X^{q+2t}.
 $$
 
-若 $q<2(j+1-t)$，则 $q+2t<2(j+1)\le2k$，前面的系数至多为 $H_k<X$，矛盾。取 $R=\{U_{il}\mid T\}$，两两互素保证 $W(S\cap R)\mid T$。见 [Survival](../LeanSmallProblems/Erdos677Survival.lean) 的 survive、avoid。
+若 $q<2(j+1-t)$，则 $q+2t<2(j+1)\le2k$，前面的系数至多为 $H_k<X$，矛盾。取 $R=\{U_{il}\mid T\}$，两两互素保证 $W(S\cap R)\mid T$。见 [Survival](../LeanSmallProblems/Erdos677/Survival.lean) 的 survive、avoid。
 
 对任意保留行集 $A_0$ 和被排除列集 $B_0$，把屏蔽整数 $T$ 再乘上全部未保留行对应的 $m+i$ 和被排除列对应的 $n+l$。这些数都不超过 $2X$。调用上面的计数就得到
 
@@ -101,7 +101,7 @@ $$
 \ge 2(j+1-t-k+|A_0|-|B_0|).
 $$
 
-将这个割条件代入从原匹配证明提取的通用二部图定理 [pack_graph](../LeanSmallProblems/Erdos677Match.lean)。它用 Hall 定理先分配两份位置，再拆成两组不共边的配对。见 [BandMatch](../LeanSmallProblems/Erdos677BandMatch.lean) 中 local_cut、two、screen、large、difference、outside_band、certified。任一行、列或两种对角线对应一个至多 $2X$ 的正整数，同线所有格的 $U$ 均整除它，所以第 1 节的几何删除条件由整数屏蔽条件直接推出。
+将这个割条件代入从原匹配证明提取的通用二部图定理 [pack_graph](../LeanSmallProblems/Erdos677/Match.lean)。它用 Hall 定理先分配两份位置，再拆成两组不共边的配对。见 [BandMatch](../LeanSmallProblems/Erdos677/BandMatch.lean) 中 local_cut、two、screen、large、difference、outside_band、certified。任一行、列或两种对角线对应一个至多 $2X$ 的正整数，同线所有格的 $U$ 均整除它，所以第 1 节的几何删除条件由整数屏蔽条件直接推出。
 
 ## 5. 等宽交集的高阶估计（纸笔，待独立复核）
 

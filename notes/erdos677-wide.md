@@ -55,7 +55,7 @@ $$
 
 这里右边与左边的全称命题等价。必要性取单行单列，充分性由 (1) 和 $p^r>q^r$。因此仅靠这种严格比较去找失败割，等价于找一对截断成员次序反转或相等。更一般地，把各侧分别排序，固定 $r$ 时，所有 $a_IW_+/(b_JW_-)$ 中最小的恰为最小 $r$ 个 $X_i'$ 的乘积除以最大 $r$ 个 $Y_j'$ 的乘积，最大值反过来选。这个排序推论也允许随 $r$ 改变比较阈值。
 
-见 [Margins](../LeanSmallProblems/Erdos677Margins.lean) 的 capped、ratio、all_cuts、recover_prod、corrected。形式化内容包括 (1)、(2) 的自然数权版本、(3) 的严格比较和全族等价。端点、排序是纸笔推论。
+见 [Margins](../LeanSmallProblems/Erdos677/Margins.lean) 的 capped、ratio、all_cuts、recover_prod、corrected。形式化内容包括 (1)、(2) 的自然数权版本、(3) 的严格比较和全族等价。端点、排序是纸笔推论。
 
 ## 2. 全部等势割和全部格子检验可以同时通过
 
@@ -70,7 +70,7 @@ P_{m'}>(k-1)!\,L\,W([k]^2).
 \tag{4}
 $$
 
-这直接违反反例的必要条件。见 [Shadow](../LeanSmallProblems/Erdos677Shadow.lean) 的 cells、low、same_mass、same_test、escape。周期性本身还需要一个满足所需观测的起始样本。下一节给出构造。
+这直接违反反例的必要条件。见 [Shadow](../LeanSmallProblems/Erdos677/Shadow.lean) 的 cells、low、same_mass、same_test、escape。周期性本身还需要一个满足所需观测的起始样本。下一节给出构造。
 
 ### 2.2 在同一对起点指定整张表及各格通过层级（纸笔，约分步骤已用 Lean 验证）
 
@@ -162,7 +162,7 @@ F_0^s Hm^d B^s<(m+1)^{ks}
 \tag{7}
 $$
 
-保证所有 $W(D)\le B$ 的删除保留 $r$ 阶扩张。因为 $W(S^c)^s\le |z|$，而 $(m+1)^k\le F_0W(S)W(S^c)$，故每个这样的 $W(S)>B$。见 [Robust](../LeanSmallProblems/Erdos677Robust.lean) 的 after_delete、hereditary、product_budget、occupied、connected、connected_iff、connected_hereditary、area、expansion、deletion_bound。形式化给出图判据和从证书到 (7) 的推论。
+保证所有 $W(D)\le B$ 的删除保留 $r$ 阶扩张。因为 $W(S^c)^s\le |z|$，而 $(m+1)^k\le F_0W(S)W(S^c)$，故每个这样的 $W(S)>B$。见 [Robust](../LeanSmallProblems/Erdos677/Robust.lean) 的 after_delete、hereditary、product_budget、occupied、connected、connected_iff、connected_hereditary、area、expansion、deletion_bound。形式化给出图判据和从证书到 (7) 的推论。
 
 在 $M_m=M_n$ 下接入[前篇第 6 节](erdos677-matrix.md)的纸笔证书，可取 $s=kh$，$d=h(k^2-a)+k-1$，$H=B_*$。只要 $ha>k-1$，以下显式条件充分
 
@@ -194,7 +194,7 @@ $$
 \mid |c+a\cdot M|.
 $$
 
-在原网格中取 $x_z=-z$，$g_z$ 为 $M+z$ 各坐标的公因数。不同格的低层可以重复，因此这里用最小公倍数。约化出两两互素的模数时才可直接相乘。任意多方向分别用此式，多个法向量也能同时描述一条高维直线。见 [Gradient](../LeanSmallProblems/Erdos677Gradient.lean) 的 taylor、tangent、direction、grid。无限坐标时，有限批多项式和法向量只涉及有限坐标即可投影后应用。无穷支撑内积需另给收敛和整除传递条件。
+在原网格中取 $x_z=-z$，$g_z$ 为 $M+z$ 各坐标的公因数。不同格的低层可以重复，因此这里用最小公倍数。约化出两两互素的模数时才可直接相乘。任意多方向分别用此式，多个法向量也能同时描述一条高维直线。见 [Gradient](../LeanSmallProblems/Erdos677/Gradient.lean) 的 taylor、tangent、direction、grid。无限坐标时，有限批多项式和法向量只涉及有限坐标即可投影后应用。无穷支撑内积需另给收敛和整除传递条件。
 
 **作用范围。** 梯度张成条件保证一层加强整除。给定一个特殊 $v$ 时，偶然正交也能产生整除。若问所有满足梯度同余的 $v$ 都强迫哪些方向，则模 $D$ 的行模恰好给出全部答案。纸笔证明可将有限梯度矩阵作整数 Smith 标准形。对角元 $s_i$ 的核坐标是 $D/\gcd(s_i,D)$ 的倍数，消去整个核要求相应法向量坐标是 $\gcd(s_i,D)$ 的倍数，正是该坐标上的行模。零对角元同理。这一逆向结论针对线性化后的全部切向量，未断言它们都能提升到真实曲面上的整数点。
 
@@ -218,7 +218,7 @@ $$
 
 若这些集合闭，且对该 $p$ 至少有一个阶段的集合紧，则存在同一位置 $i_p$ 对所有阶段都合格。因为 $K_{pu}\subseteq K_{pt}$，有限多个阶段有共同上界，可以在那一阶段选位。紧性给出全交非空。用选出的位置在阶段 $t$ 分配 $p^{v_p(N_t)}$，就得到 $u_{t,i}=\gcd(N_t,u_{u,i})$ 的相容实现。每个阶段仍只有至多 $\omega(N_t)$ 个非平凡位置，整个过程可以涉及无限多个素数或无界指数。没有紧性时，取离散位置 $i\ge1$，容量 $2^i$，无观测，$N_t=2^t$，则位置会逃向无穷。
 
-见 [Moving](../LeanSmallProblems/Erdos677Moving.lean) 的 finite_basis、shrink、moving、coherent。coherent 的 Lean 结论到每个素数的共同选位，逐阶段组合是前篇 joint_iff 的构造。若不同阶段的总量不按整除递增，仍可直接检查每个素数在所有阶段的候选集是否有公共点，不能由各批单独有解推出这一点。
+见 [Moving](../LeanSmallProblems/Erdos677/Moving.lean) 的 finite_basis、shrink、moving、coherent。coherent 的 Lean 结论到每个素数的共同选位，逐阶段组合是前篇 joint_iff 的构造。若不同阶段的总量不按整除递增，仍可直接检查每个素数在所有阶段的候选集是否有公共点，不能由各批单独有解推出这一点。
 
 ## 6. 先取观测极限、任意路径和固定起点
 
@@ -245,7 +245,7 @@ $$
 * 固定有限起点时，$h$ 次重复并按 $h$ 归一化只给出恒等式 $\log(W(S)^h)/h=\log W(S)$，不会自动得到均匀分布。若用权重 $(-1)^h$ 乘一个非零偏差，内极限甚至不存在。把辅助阶数本身强制设为 $kh$ 后，在固定 $m$ 上直接让它趋于无穷也无法维持高度条件。可以将 $h$ 理解为允许阶数的上限，在 $s\le h$ 中选择可用的估计。将误差上界与一个有限的平凡上界取最小值后，固定样本的最优上界单调下降且有下界，内极限存在。对任意固定 $s$，最终 $h\ge s$，因此在 $Z,h\to\infty$ 时该最优界趋零。
 * 若使用未归一化的权，须另控制它的放大倍数。比如 $\max_z |w_{m,h,z}|=o(\sqrt Z)$ 仍足够。不能无条件交换任意发散权的两个极限。
 
-见 [Limits](../LeanSmallProblems/Erdos677Limits.lean) 的 weighted、envelope、path、reverse。Lean 验证从一致子集估计到有界权估计、抽象高度误差到一致收敛、任意路径、先取内极限的推理。将具体辅助证书接入、误差阶和最优界的渐近推导仍依赖纸笔。没有假设已知存在无限多个相等解。
+见 [Limits](../LeanSmallProblems/Erdos677/Limits.lean) 的 weighted、envelope、path、reverse。Lean 验证从一致子集估计到有界权估计、抽象高度误差到一致收敛、任意路径、先取内极限的推理。将具体辅助证书接入、误差阶和最优界的渐近推导仍依赖纸笔。没有假设已知存在无限多个相等解。
 
 ## 7. 对原问题的影响
 

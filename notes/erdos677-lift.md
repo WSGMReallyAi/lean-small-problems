@@ -16,11 +16,11 @@ $$
 0<A<B,\quad B\mid L,\qquad A P(m,k)=B P(n,k).
 $$
 
-[已有的乘积比引理](../LeanSmallProblems/Erdos677Packets.lean)仅需 $M(m,\ell)\mid M(n,k),\ \ell\ge k$。下文的精确公式只用乘积恒等式和 $A>0$。素数幂排除与高度界另用最小公倍数相等。
+[已有的乘积比引理](../LeanSmallProblems/Erdos677/Packets.lean)仅需 $M(m,\ell)\mid M(n,k),\ \ell\ge k$。下文的精确公式只用乘积恒等式和 $A>0$。素数幂排除与高度界另用最小公倍数相等。
 
-- [Forms](../LeanSmallProblems/Erdos677Forms.lean) 给出对所有整数斜率的最大公因数等式，允许窗口任意移动。包含正向与反向商，也允许系数相消。
-- [Lift](../LeanSmallProblems/Erdos677Lift.lean) 限制同一素数幂同时出现在窗口共同因子与商中的重数。
-- [Neighbors](../LeanSmallProblems/Erdos677Neighbors.lean) 排除间距两邻项分别含有超界素数幂的情形。偶数长度对反向两邻项也成立。若两边各除去一个素数幂后余因子不超过 $C_0$，则有显式高度上界。
+- [Forms](../LeanSmallProblems/Erdos677/Forms.lean) 给出对所有整数斜率的最大公因数等式，允许窗口任意移动。包含正向与反向商，也允许系数相消。
+- [Lift](../LeanSmallProblems/Erdos677/Lift.lean) 限制同一素数幂同时出现在窗口共同因子与商中的重数。
+- [Neighbors](../LeanSmallProblems/Erdos677/Neighbors.lean) 排除间距两邻项分别含有超界素数幂的情形。偶数长度对反向两邻项也成立。若两边各除去一个素数幂后余因子不超过 $C_0$，则有显式高度上界。
 
 ## 2. 任意整数斜率的等式
 
@@ -43,7 +43,7 @@ $$
 G=\gcd(D,M(z,l)),\qquad R=D/G.
 $$
 
-则 [slope](../LeanSmallProblems/Erdos677Forms.lean) 证明
+则 [slope](../LeanSmallProblems/Erdos677/Forms.lean) 证明
 
 $$
 \boxed{\gcd(U,R)=\gcd(U,|b+s a|)}. \tag{1}
@@ -58,7 +58,7 @@ $$
 
 这里 $R$ 统称窗口约化商。沿用[正向递推](erdos677-diagonal.md)的记号，原商 $R_\delta=\rho_\delta\gcd(G_\delta,L)$，上式用的是 $\rho_\delta$。两式分别适用各自的窗口。若 $b+s a=0$，该式给出 $U\mid R$。若 $b+s a\ne0$，则共享因子至多为 $|b+s a|$。分清这两种情形是应用上界的关键。
 
-**证明。** 令 $T(z)=k\binom{z+k}{k}$。[member_unit](../LeanSmallProblems/Erdos677Overlap.lean) 将原来的模 $U^2$ 展开写成
+**证明。** 令 $T(z)=k\binom{z+k}{k}$。[member_unit](../LeanSmallProblems/Erdos677/Overlap.lean) 将原来的模 $U^2$ 展开写成
 
 $$
 c_i T(m)=x v,\quad c_j T(n)=y w,\qquad v\equiv w\equiv1\pmod U.
@@ -113,7 +113,7 @@ $$
 
 若相等成立，且窗口在左区间内，则 $R^2>H$。证明如下。令 $u=\gcd(Q,G),v=Q/u$，则 $u\mid G,v\mid R$。由已有的 power_square 得 $u^2\le H$。若 $R^2\le H$ 则 $v^2\le H$，所以 $u,v$ 都大于 $1$，排除 $e=1$。它们都是同一素数的幂，较小者同时整除 $G,R$，故 $p\le2L^2$ 且 $\min(u,v)\le2L^3$。这给出 $Q^2\le4L^6 H$，与 (2) 矛盾。
 
-取 $Y=d$，或在 $k$ 为偶数时取 $Y=X$。相等时对应的两个商之积至多 $H$。正向用 small_product。反向用 sum_bound 及 $\gcd(\sigma_{-1},\sigma_1)\mid 2$，得到 sum_product。故 **$Y-1,Y+1$ 不可能各有一个满足 (2) 的素数幂因子**。两边的底数与指数可以独立选取。奇数 $k$ 的反向邻项可能出现系数相消，(1) 仍成立，新的排除条件在该方向未覆盖奇数长度。原有的[大素数排除](../LeanSmallProblems/Erdos677Pivot.lean)仍适用于所有 $k\ge2$。
+取 $Y=d$，或在 $k$ 为偶数时取 $Y=X$。相等时对应的两个商之积至多 $H$。正向用 small_product。反向用 sum_bound 及 $\gcd(\sigma_{-1},\sigma_1)\mid 2$，得到 sum_product。故 **$Y-1,Y+1$ 不可能各有一个满足 (2) 的素数幂因子**。两边的底数与指数可以独立选取。奇数 $k$ 的反向邻项可能出现系数相消，(1) 仍成立，新的排除条件在该方向未覆盖奇数长度。原有的[大素数排除](../LeanSmallProblems/Erdos677/Pivot.lean)仍适用于所有 $k\ge2$。
 
 ## 4. 余因子与高度
 

@@ -21,7 +21,7 @@ $$
 
 对任意 $k\ge2$、给定行 $i$ 和任意下界 $N$，取相邻列 $j$，令 $g=N+2k+3L^3+1,\ m=2g-i,\ n=g-j$。有 $n\ge N,\ m\ge n+k,\ g^2> L^3(2g+g)$。因此这一行有指定的失败格。这里允许随指定行调整区间，未要求构造同时通过两项全局必要条件。
 
-对应 [Erdos677Cell.lean](../LeanSmallProblems/Erdos677Cell.lean) 中的 left_zero、cell_dvd_difference、odd_dvd、odd_miss 和 arbitrarily_high。
+对应 [Erdos677/Cell.lean](../LeanSmallProblems/Erdos677/Cell.lean) 中的 left_zero、cell_dvd_difference、odd_dvd、odd_miss 和 arbitrarily_high。
 
 ## 2. 两个互素因子的联合上界
 
@@ -35,7 +35,7 @@ $$
 
 ### 二阶项
 
-由 [Cross.scale](../LeanSmallProblems/Erdos677Gcd.lean)，可取正整数 $t,s\mid L$ 使
+由 [Cross.scale](../LeanSmallProblems/Erdos677/Gcd.lean)，可取正整数 $t,s\mid L$ 使
 
 $$
  M_m=k\binom{m+k}k t=k\binom{n+k}k s=M_n.
@@ -78,7 +78,7 @@ $$
  u^3v^2\le Q\le 5L^{10}x^2.
 $$
 
-两边平方，再乘上旧界 $v^2\le 2L^3x$，得到 (1)。对应 [Erdos677Central.lean](../LeanSmallProblems/Erdos677Central.lean) 中的 column、join 和 pair。
+两边平方，再乘上旧界 $v^2\le 2L^3x$，得到 (1)。对应 [Erdos677/Central.lean](../LeanSmallProblems/Erdos677/Central.lean) 中的 column、join 和 pair。
 
 ## 3. 从两因子回到单行
 
@@ -86,7 +86,7 @@ $$
 * 若 $\mathcal L$ 和 $A<B$ 成立，且 $x>50L^{23}$ 并至多有两种素因子，由单行判据知中心行必有失败格。任取不同两列，若 $(U_{ij}U_{il})^6>50L^{23}x^5$ 且 $x\ge L^3$，也能推出中心行失败，不限制其他格。
 * 更精确地，若其余列的 $U$ 都等于 1，在相等假设下整行乘积为 $x/\gcd(x,L)$，故 $x\le L U_{ij}U_{il}$。代入 (1) 得 $x\le50L^{29}$。超过此界且通过两项全局必要条件时，指定的两格至少一格失败。此处允许两格各自含任意多种素因子。
 
-对应 [Erdos677RowFailure.lean](../LeanSmallProblems/Erdos677RowFailure.lean) 中的 pair_bound、sparse_miss、pair_miss 和 two_miss。
+对应 [Erdos677/RowFailure.lean](../LeanSmallProblems/Erdos677/RowFailure.lean) 中的 pair_bound、sparse_miss、pair_miss 和 two_miss。
 
 ## 4. 边界与下一步
 

@@ -56,7 +56,7 @@ $$
 c_i Z(m)\equiv m+i\pmod{U^2},\qquad c_j Z(n)\equiv n+j\pmod{U^2}.
 $$
 
-目标是找一对固定的整数 $V,W$，使交集内每格都存在相同作用于两端的系数 $c$，满足 $V\equiv c Z(m), W\equiv c Z(n)\pmod{U^2}$。允许 $c$ 随格改变。这样每格的 $U^2$ 都整除 $AV-BW$，合并得 $I^2\mid AV-BW$。[Overlap](../LeanSmallProblems/Erdos677Overlap.lean) 中 linear、together 证明了这两步。
+目标是找一对固定的整数 $V,W$，使交集内每格都存在相同作用于两端的系数 $c$，满足 $V\equiv c Z(m), W\equiv c Z(n)\pmod{U^2}$。允许 $c$ 随格改变。这样每格的 $U^2$ 都整除 $AV-BW$，合并得 $I^2\mid AV-BW$。[Overlap](../LeanSmallProblems/Erdos677/Overlap.lean) 中 linear、together 证明了这两步。
 
 ### 偶数长度的二次式
 
@@ -112,7 +112,7 @@ $$
 \boxed{6I^2\le k^3 Ld^3.}
 $$
 
-[Core](../LeanSmallProblems/Erdos677Core.lean) 中 odd_sign、odd_bound 和 odd_gap 证明了上述三步。取两种上界的较小者即可。
+[Core](../LeanSmallProblems/Erdos677/Core.lean) 中 odd_sign、odd_bound 和 odd_gap 证明了上述三步。取两种上界的较小者即可。
 
 ## 4. 反带下界与扣除交集
 
@@ -130,7 +130,7 @@ $$
 
 仅用 $C\ge1$ 已够。分别把两带乘积拆成独有部分乘 $I$，再用 $W(D)W(S)=W(D\cup S) I$。平方后代入交集上界，约去 $X^4$ 就得到 (1)。
 
-最后假设原题的相等条件。若 $d=k$，已有边界定理直接排除。任一格满足 $U_{ij}^2\le 2L^3 X$，这是 Cross.cross_square 的推论。若某个格集的占用格数为 $q$，则其乘积平方至多 $(2L^3 X)^q$。将四格目标和两个独有部分目标分别代入，若少一格就与 (2) 矛盾。并集计数取一条完整带，加上另一条的独有部分。详见 [Bands](../LeanSmallProblems/Erdos677Bands.lean) 中 anti_bound、joint 和 counts。
+最后假设原题的相等条件。若 $d=k$，已有边界定理直接排除。任一格满足 $U_{ij}^2\le 2L^3 X$，这是 Cross.cross_square 的推论。若某个格集的占用格数为 $q$，则其乘积平方至多 $(2L^3 X)^q$。将四格目标和两个独有部分目标分别代入，若少一格就与 (2) 矛盾。并集计数取一条完整带，加上另一条的独有部分。详见 [Bands](../LeanSmallProblems/Erdos677/Bands.lean) 中 anti_bound、joint 和 counts。
 
 ## 5. 剩余问题
 

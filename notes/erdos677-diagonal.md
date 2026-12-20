@@ -24,11 +24,11 @@ $$
 
 | Lean 模块 | 公开定理的主要内容 |
 | --- | --- |
-| [Erdos677Diagonal](../LeanSmallProblems/Erdos677Diagonal.lean) | 对角线公因数的最小公倍数、商分解、任意偏移的端点同余 |
-| [Erdos677Recurrence](../LeanSmallProblems/Erdos677Recurrence.lean) | 长度与间距互换、终止恒等式、整系数比例关系 |
-| [Erdos677Joint](../LeanSmallProblems/Erdos677Joint.lean) | 余项归零、严格正性、任意两侧的联合整除、相邻步不等式 |
-| [Erdos677Strip](../LeanSmallProblems/Erdos677Strip.lean) | 任意半宽的带内乘积下界、间距与高度关系及两邻项商的上界 |
-| [Erdos677Gap](../LeanSmallProblems/Erdos677Gap.lean) | exclude_neighbors、twin_gap、twin_height，给出开头的排除与高度界 |
+| [Diagonal](../LeanSmallProblems/Erdos677/Diagonal.lean) | 对角线公因数的最小公倍数、商分解、任意偏移的端点同余 |
+| [Recurrence](../LeanSmallProblems/Erdos677/Recurrence.lean) | 长度与间距互换、终止恒等式、整系数比例关系 |
+| [Joint](../LeanSmallProblems/Erdos677/Joint.lean) | 余项归零、严格正性、任意两侧的联合整除、相邻步不等式 |
+| [Strip](../LeanSmallProblems/Erdos677/Strip.lean) | 任意半宽的带内乘积下界、间距与高度关系及两邻项商的上界 |
+| [Gap](../LeanSmallProblems/Erdos677/Gap.lean) | exclude_neighbors、twin_gap、twin_height，给出开头的排除与高度界 |
 
 五个模块合计 29 项公开定理。专题构建和逐项公理检查通过，依赖均包含于 propext、Classical.choice、Quot.sound，未使用主猜想。以下第 6 节另列的推广为纸笔推论。尚未独立复核或判定优先权。
 

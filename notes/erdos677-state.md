@@ -12,7 +12,7 @@
 
 ## 1. 从起点余数算出系数并限制它们的乘积
 
-[Period](../LeanSmallProblems/Erdos677Period.lean) 给出整数递推
+[Period](../LeanSmallProblems/Erdos677/Period.lean) 给出整数递推
 
 $$
 c(a,0)=1,\qquad c(a,h+1)=c(a,h)\gcd(a+h+1,L_h),\qquad c(a,k)M(a,k)=P(a,k).
@@ -50,7 +50,7 @@ $$
 
 ## 2. 两列余项的可逆性及高度
 
-沿用[正向](erdos677-diagonal.md)和[反向](erdos677-reflect.md)的 $f_j,E_j,F_j$，其中 $E_0=B-A$。系数取 §1 的约分值。对 $d>k$，[State](../LeanSmallProblems/Erdos677State.lean) 的 collision_iff 给出
+沿用[正向](erdos677-diagonal.md)和[反向](erdos677-reflect.md)的 $f_j,E_j,F_j$，其中 $E_0=B-A$。系数取 §1 的约分值。对 $d>k$，[State](../LeanSmallProblems/Erdos677/State.lean) 的 collision_iff 给出
 
 $$
 \boxed{M(m,k)=M(n,k)\iff E_k=0\iff F_k=0.}
@@ -65,7 +65,7 @@ E_i=B u_1-A u_2,\quad F_j=B v_1-A v_2,\qquad
 \Delta_{ij}(d,X)=u_1 v_2-u_2 v_1
 $$
 
-其中 $u=(f_i(k,d,X),f_i(k,-d,X))$，$v=(f_j(k,X,d),(-1)^k f_j(k,-X,d))$。[Minor](../LeanSmallProblems/Erdos677Minor.lean) 的 recover 给出显式逆公式
+其中 $u=(f_i(k,d,X),f_i(k,-d,X))$，$v=(f_j(k,X,d),(-1)^k f_j(k,-X,d))$。[Minor](../LeanSmallProblems/Erdos677/Minor.lean) 的 recover 给出显式逆公式
 
 $$
  A=(v_1 E_i-u_1 F_j)/\Delta_{ij},\qquad B=(v_2 E_i-u_2 F_j)/\Delta_{ij}
@@ -95,7 +95,7 @@ $$
 
 对格子 $z=(i,j)$ 写 $x=m+i,\ y=n+j,\ c_i^*=(-1)^{i-1}\binom{k-1}{i-1}$。把 $(c_j^*x,c_i^*y)$ 除以这两数的正最大公因数，得到有符号互素对 $(h_z,l_z)$。沿用 $U_z=\gcd(x,y)/\gcd(x,y,L)$，$W(S)=\prod_{z\in S}U_z$。
 
-[Readout](../LeanSmallProblems/Erdos677Readout.lean) 的 sample 先在[上一轮的整数恒等式](erdos677-lift.md)中约去公因数，才取模。相等时每格都满足 $A h_z\equiv B l_z\pmod{U_z}$。用两对数各自互素和不同格子的 $U_z$ 两两互素，对任意整数 $v,w$ 有
+[Readout](../LeanSmallProblems/Erdos677/Readout.lean) 的 sample 先在[上一轮的整数恒等式](erdos677-lift.md)中约去公因数，才取模。相等时每格都满足 $A h_z\equiv B l_z\pmod{U_z}$。用两对数各自互素和不同格子的 $U_z$ 两两互素，对任意整数 $v,w$ 有
 
 $$
 \boxed{\gcd(W(S),|vB-wA|)=
@@ -112,7 +112,7 @@ $$
 
 则 $CB,DA<W(S)$，两积相等，约分后系数对完全相同。没有假设候选存在。找不到候选即可排除原等式，找到唯一候选仍要核对 §1 或 §2。
 
-[Row](../LeanSmallProblems/Erdos677Row.lean) 证明，若 $M(m,k)\mid M(n,k)$，第 $i$ 行满足
+[Row](../LeanSmallProblems/Erdos677/Row.lean) 证明，若 $M(m,k)\mid M(n,k)$，第 $i$ 行满足
 
 $$
 W(\text{第 }i\text{ 行})=\frac{m+i}{\gcd(m+i,L)}.
@@ -130,7 +130,7 @@ $$
 
 证明中令左侧为 $q$。两列的整除关系给出 $q\mid E_i,F_j$。用 §2 的交叉乘法可知 $q\mid A\Delta_{ij},B\Delta_{ij}$，进而 $q\mid\Delta_{ij}$。又 $q\mid d+\delta,X+\nu$，故能将两参数替换成负偏移。右侧只涉及长度、偏移和步数。这个整除结论无须除以行列式，行列式为零时没有限制力。例如两偏移均为 $\pm1$ 且 $i=j=1$ 时，奇数长度得到 $2(k^2-1)$，偶数长度得到零。
 
-**交点给出更强结论。** [Directions](../LeanSmallProblems/Erdos677Directions.lean) 完全不假设区间相等。设 $x,y$ 是同一格的两成员。取 $D=|a x+b y|,\ S=|c x+e y|$，两个左窗口都含 $y$，约化商分别为 $D/\gcd(D,M_1),S/\gcd(S,M_2)$，其中 $M_1,M_2$ 为窗口最小公倍数。若 $q$ 同时整除这两个商，则
+**交点给出更强结论。** [Directions](../LeanSmallProblems/Erdos677/Directions.lean) 完全不假设区间相等。设 $x,y$ 是同一格的两成员。取 $D=|a x+b y|,\ S=|c x+e y|$，两个左窗口都含 $y$，约化商分别为 $D/\gcd(D,M_1),S/\gcd(S,M_2)$，其中 $M_1,M_2$ 为窗口最小公倍数。若 $q$ 同时整除这两个商，则
 
 $$
 q\mid ae-bc.

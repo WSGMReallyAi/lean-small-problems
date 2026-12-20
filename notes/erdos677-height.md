@@ -48,7 +48,7 @@ $$
 
 取 $p\mid B$，因为 $B>A\ge1$，这样的素数存在。$p\nmid A$，故 $k\mid v_p(B)$。但 $0<v_p(B)\le v_p(L)=\lfloor\log_p k\rfloor<k$，矛盾。这里始终保留两侧首项的乘积相同，仅知道各行各列分别接近某个整数倍不够。
 
-见 [Leading](../LeanSmallProblems/Erdos677Leading.lean) 的 no_power、edges、low_ratio、extract、leading。取 $Z$ 为所有行列乘积的最小值并令 $r_i=s_j=1$，可得最大值与最小值之差必须大于 $(Z-k)/L$。这个推论无需预设任何线性放大形式。
+见 [Leading](../LeanSmallProblems/Erdos677/Leading.lean) 的 no_power、edges、low_ratio、extract、leading。取 $Z$ 为所有行列乘积的最小值并令 $r_i=s_j=1$，可得最大值与最小值之差必须大于 $(Z-k)/L$。这个推论无需预设任何线性放大形式。
 
 ## 2. 整族排除与严格的最小起点界
 
@@ -75,7 +75,7 @@ $$
 \boxed{(m+1)^k>FLW.} \tag{2}
 $$
 
-因为 $W(S)\ge t^{|S|}$，若 (2) 不成立，第 5 节的区域判据会推出相等。见 [Scale](../LeanSmallProblems/Erdos677Scale.lean) 的 expansion、scaled_line、scale_exclude、scale_strict。
+因为 $W(S)\ge t^{|S|}$，若 (2) 不成立，第 5 节的区域判据会推出相等。见 [Scale](../LeanSmallProblems/Erdos677/Scale.lean) 的 expansion、scaled_line、scale_exclude、scale_strict。
 
 **对前篇构造的直接结论。** 前篇第 2.3 节取 $e_{ij}=1$。可在原来要求的公倍数中任取 $t\ge LD_*$。当 $k\ge3$ 时 $t\ge L2^k\ge 32$，故任意一整行通过已足够用 (2)。固定这张表后，无论另外要求哪些割、图、周期和窗口，只要候选集非空且保留上述通过条件，其最小右起点 $H_{\min}$ 也满足 (2)。这排除了同一矩阵的**全部**低处实现，包含与前篇所选中国剩余代表元不同的实现。前篇的任意高局部构造仍然成立。
 
@@ -103,7 +103,7 @@ $$
 
 因而 $W_u\ge m+k>m\ge n$。最后一个二项式估计由 $2L_k\le\binom{2k}{k}$ 得到。对 $k$ 强归纳，用 $L_k\mid L_{\lceil k/2\rceil}\binom{k}{\lfloor k/2\rfloor}$，再用 $\binom{2k}{k}=\sum_i\binom{k}{i}^2$，偶数取中央一项，奇数取中央两项，$k=1$ 直接成立。
 
-见 [Height](../LeanSmallProblems/Erdos677Height.lean) 的 double_lcm、period_bound，[Decode](../LeanSmallProblems/Erdos677Decode.lean) 的 Plan.decode_iff、unique、feasible、reject 和 [Range](../LeanSmallProblems/Erdos677Range.lean) 的 finite_height。任意多条件的逻辑等价不承诺任意谓词可计算。若固定 $u$ 且加入全表界，每个有限子族有实现就能推出整个族有实现，因为唯一候选相同。只有有限高度时也可用有限候选集的有限交性质。撤去两种限制后没有这一步保证。
+见 [Height](../LeanSmallProblems/Erdos677/Height.lean) 的 double_lcm、period_bound，[Decode](../LeanSmallProblems/Erdos677/Decode.lean) 的 Plan.decode_iff、unique、feasible、reject 和 [Range](../LeanSmallProblems/Erdos677/Range.lean) 的 finite_height。任意多条件的逻辑等价不承诺任意谓词可计算。若固定 $u$ 且加入全表界，每个有限子族有实现就能推出整个族有实现，因为唯一候选相同。只有有限高度时也可用有限候选集的有限交性质。撤去两种限制后没有这一步保证。
 
 ## 4. 双侧乘积决定整张表是否恰好实现
 
@@ -122,7 +122,7 @@ $$
 
 证明。$LW_u\mid\gcd(M_m,M_n)$，故左右两个商都是正整数。约掉损耗后不等式说两商之积小于 2，因此都为 1。此时 $W=W_u$，逐格整除迫使逐格相等。反向直接代回。特别地，对真实矩阵，(3) 左边的比值恰等于前篇两侧缺额乘积 $R_{[k]}S_{[k]}$（以 $\lambda_m\lambda_n(LW)^2$ 为分母），由前篇公式 (1) 和 $\prod a_i=L\lambda_m,\prod b_j=L\lambda_n$ 得到。
 
-令 $C(u)$ 表示解码出的起点满足分离、逐格下界和 (3) 的左式。则存在实现 $u$ 且满足 $\mathcal P$ 的反例，**当且仅当** $C(u)\land\mathcal P(m_0,n_0)$。其必要性用相等时 $P_m\le FLW$，再用第 3 节。于是猜想等价于对所有 $k>0$ 和所有计划矩阵 $u$ 排除 $C(u)$。见 [Sharp](../LeanSmallProblems/Erdos677Sharp.lean) 的 Plan.sharp、inverse、obstruction。这里消除了未知起点和直接比较两段最小公倍数的步骤，矩阵仍有无穷多种。
+令 $C(u)$ 表示解码出的起点满足分离、逐格下界和 (3) 的左式。则存在实现 $u$ 且满足 $\mathcal P$ 的反例，**当且仅当** $C(u)\land\mathcal P(m_0,n_0)$。其必要性用相等时 $P_m\le FLW$，再用第 3 节。于是猜想等价于对所有 $k>0$ 和所有计划矩阵 $u$ 排除 $C(u)$。见 [Sharp](../LeanSmallProblems/Erdos677/Sharp.lean) 的 Plan.sharp、inverse、obstruction。这里消除了未知起点和直接比较两段最小公倍数的步骤，矩阵仍有无穷多种。
 
 ## 5. 较弱幂界、局部通过量与最小起点
 
@@ -147,7 +147,7 @@ $$
 1. $W(S)\ge32^k$ 保证达到门槛，因为 $B\le L\le4^k$。例如 $3k$ 个不小于 4 的格子足够。对固定 $u,S$ 满足该条件，右侧三个要求与第 3 节的分离、实现及任意 $\mathcal P$ 联合可行，当且仅当 $C(u)\land\mathcal P(m_0,n_0)$。所以若解码不通过，所有满足其余要求的实现都有严格幂界，非空时最小起点也如此。若另有一格被要求失败，则直接排除，因为相等必使全部格子通过。
 2. $S=[k]^2$ 且 $m+1\ge128k$。若幂界成立，则 $W\ge32^k$，因为 $F L\le k^k4^k$。所以 (4) 仍成立。固定左起点和总量，在符合指定条件的最小右起点 $H$ 上若有 $H+1\ge128k$、$A<B$ 和全表通过，则 $(H+1)^k>FLW$ **等价于** $M_H\ne M_n$。任意更高起点若满足同一总量的弱幂界，最小起点也满足。若 $W$ 随候选改变，不能直接用这个单调性。
 
-见 [Gate](../LeanSmallProblems/Erdos677Gate.lean) 的 lift_power、region_iff、tall_iff、strict_iff、minimum_iff 和 [Range](../LeanSmallProblems/Erdos677Range.lean) 的 dense、weak_inverse、strict_family。**未证明所有可能配置均有严格幂界。** 对小高度、小通过量的情形也不能从 (4) 略去门槛。第 3 节的 $P_m\le FLW$ 比弱幂界强，排除前者本身不足以排除后者。
+见 [Gate](../LeanSmallProblems/Erdos677/Gate.lean) 的 lift_power、region_iff、tall_iff、strict_iff、minimum_iff 和 [Range](../LeanSmallProblems/Erdos677/Range.lean) 的 dense、weak_inverse、strict_family。**未证明所有可能配置均有严格幂界。** 对小高度、小通过量的情形也不能从 (4) 略去门槛。第 3 节的 $P_m\le FLW$ 比弱幂界强，排除前者本身不足以排除后者。
 
 ## 6. 正反窗口与任意多个同余的共同高度区间
 
@@ -163,7 +163,7 @@ $$
 \boxed{D=C\gcd(G,L),\qquad C\mid D\mid LC,\qquad C\le D\le LC.} \tag{5}
 $$
 
-因此固定左子段、$C$ 和 $D\bmod L$ 后，$D$ 唯一。见 [WindowHeight](../LeanSmallProblems/Erdos677WindowHeight.lean) 的 window_exact、window_height、window_bounds、window_rigid。
+因此固定左子段、$C$ 和 $D\bmod L$ 后，$D$ 唯一。见 [WindowHeight](../LeanSmallProblems/Erdos677/WindowHeight.lean) 的 window_exact、window_height、window_bounds、window_rigid。
 
 **共同应用的纸笔推论。** 固定 $n$ 后，对正向偏移 $\delta=i-j$ 和反向偏移 $\nu=i+j-k-1$，分别写 $\beta=-n+\delta$ 和 $\beta=n+k+1+\nu$。每个窗口有 $D=m+\beta$。预先指定各 $C_\alpha$ 时，全部窗口与外部上限 $H$ 强迫
 
@@ -178,7 +178,7 @@ $$
 
 还可以把周期、各格的必要同余及固定系数下的递推首项整除都写成 $q_i\mid a_i m+b_i$，其中 $q_i>0$，系数可有符号。先固定会随起点改变的模数和系数，最后回代检查。单式可解当且仅当 $\gcd(q_i,|a_i|)\mid b_i$。约去公因子得周期 $h_i=q_i/\gcd(q_i,|a_i|)$，$h_i=1$ 时无剩余限制。有限族可由广义中国剩余定理求共同解，所需条件为各代表元之差被对应周期的最大公因数整除。
 
-[Lock](../LeanSmallProblems/Erdos677Lock.lean) 的 Test.congruent、joint_iff、minimum、bounded 从任一已知共同解 $r$ 出发，证明整族的精确周期 $h=\operatorname{lcm}_i h_i$ 和不低于下限 $b$ 的第一解 $H_0=b+((r-b)\bmod h)$。若上限 $a<H_0+h$，满足全部同余及任意额外条件的有界实现存在，当且仅当 $H_0\le a$ 且额外条件在 $H_0$ 成立。若上限更大，所有待验起点为不超过 $a$ 的 $H_0+jh$。没有共同解时无候选。第一同余解未必是所有条件的最小解。
+[Lock](../LeanSmallProblems/Erdos677/Lock.lean) 的 Test.congruent、joint_iff、minimum、bounded 从任一已知共同解 $r$ 出发，证明整族的精确周期 $h=\operatorname{lcm}_i h_i$ 和不低于下限 $b$ 的第一解 $H_0=b+((r-b)\bmod h)$。若上限 $a<H_0+h$，满足全部同余及任意额外条件的有界实现存在，当且仅当 $H_0\le a$ 且额外条件在 $H_0$ 成立。若上限更大，所有待验起点为不超过 $a$ 的 $H_0+jh$。没有共同解时无候选。第一同余解未必是所有条件的最小解。
 
 ## 7. 两个递推首项的加权高度界
 
@@ -189,7 +189,7 @@ P_*\le E_1=kd S-XD,\qquad
 Q_*\le F_1=kX(B+\epsilon A)-d(B-\epsilon A),
 $$
 
-其中 $P_*,Q_*$ 为 [Coupled](../LeanSmallProblems/Erdos677Coupled.lean) 的 needE、needF，包含正反中心因子、邻窗商、共享项和全表仿射整除。取非负整数 $u,v$，定义 $R=uP_*+vQ_*$，写 $uE_1+vF_1=pS-qD$，具体为
+其中 $P_*,Q_*$ 为 [Coupled](../LeanSmallProblems/Erdos677/Coupled.lean) 的 needE、needF，包含正反中心因子、邻窗商、共享项和全表仿射整除。取非负整数 $u,v$，定义 $R=uP_*+vQ_*$，写 $uE_1+vF_1=pS-qD$，具体为
 
 $$
 p+q=u(kd+X)+v\epsilon(kX+d),\qquad
@@ -202,7 +202,7 @@ $$
 \boxed{(R+qr)^2\le (r^2+4T)p^2.} \tag{6}
 $$
 
-因为 $R+qD\le pS$，$S^2=D^2+4AB\le D^2+4T$。从 $D$ 降到 $r$ 时，左侧比右侧多减少 $2Rq(D-r)+(q^2-p^2)(D^2-r^2)\ge0$。取 $(u,v,r)=(1,0,1)$ 且 $X\ge kd$ 恢复原界。若已知 $D$ 可取 $r=D$，无需 $X\ge kd$。见 [Blend](../LeanSmallProblems/Erdos677Blend.lean) 的 quadratic、blend。必要时可先用 (5) 统一起点，再将所有适用权重的 (6) 并入 $\mathcal P$。条件式 (6) 不声称单独足以判定相等。
+因为 $R+qD\le pS$，$S^2=D^2+4AB\le D^2+4T$。从 $D$ 降到 $r$ 时，左侧比右侧多减少 $2Rq(D-r)+(q^2-p^2)(D^2-r^2)\ge0$。取 $(u,v,r)=(1,0,1)$ 且 $X\ge kd$ 恢复原界。若已知 $D$ 可取 $r=D$，无需 $X\ge kd$。见 [Blend](../LeanSmallProblems/Erdos677/Blend.lean) 的 quadratic、blend。必要时可先用 (5) 统一起点，再将所有适用权重的 (6) 并入 $\mathcal P$。条件式 (6) 不声称单独足以判定相等。
 
 ## 8. 证据范围和未完问题
 

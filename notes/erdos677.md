@@ -79,7 +79,7 @@ T4（低优先级）：边界情形 m=n+k。所需 Nagura 定理大概率不在 
   - L4：`lcmInterval_dvd_lcmInterval_diff`；推论 `pow_le_of_lcmInterval_eq_diff`（固定 d 时 m 有界）、`smooth_of_lcmInterval_eq`（光滑性）。
   - 合并归约：`counterexample_necessary`。
   - 忠实性：`statementFC_imp_strict`（`m ≥ n+k` 版本蕴含 `m > n+k` 版本；原名 `statementFC_imp_original`）。
-- L2 的周期性已由 [Period.periodic](../LeanSmallProblems/Erdos677Period.lean) 形式化，周期可取 lcm(1..k−1)。见[逐层消去与新高度界](erdos677-state.md)。
+- L2 的周期性已由 [Period.periodic](../LeanSmallProblems/Erdos677/Period.lean) 形式化，周期可取 lcm(1..k−1)。见[逐层消去与新高度界](erdos677-state.md)。
 
 ### T2（k=4：已完成，提交于 main）
 - 结论：`lcmInterval_four_classification`：若 n < m 且 M(m,4) = M(n,4)，则 (m,n) = (2,1)。`erdos_677_k_four`：k=4 时猜想（m ≥ n+4 版本）成立。只用标准公理，无 `native_decide`。

@@ -4,7 +4,7 @@
 
 令 $M(a,k)=\operatorname{lcm}(a+1,\ldots,a+k)$，$L_H=\operatorname{lcm}(1,\ldots,H)$。假设 $m\ge n+k$，$k\ge2$，$M(m,k)\mid M(n,k)$。若右段的实际长度为 $\ell\ge k$，截取最初的 $k$ 项就得到这里的单向整除。所有对数为自然对数。
 
-**有限定理（Lean）。** [Erdos677Packets](../LeanSmallProblems/Erdos677Packets.lean) 给出互素因子分解、任意直线上的乘积整除和全矩阵乘积恒等式。[Erdos677Interpolate](../LeanSmallProblems/Erdos677Interpolate.lean) 证明大格集中到同一条低次曲线的判据、素因子计数，以及给定高阶整除证书后的乘积界。两个模块共 25 项公开定理，专题构建通过，公理检查只有 propext、Classical.choice、Quot.sound。未调用主猜想。
+**有限定理（Lean）。** [Packets](../LeanSmallProblems/Erdos677/Packets.lean) 给出互素因子分解、任意直线上的乘积整除和全矩阵乘积恒等式。[Interpolate](../LeanSmallProblems/Erdos677/Interpolate.lean) 证明大格集中到同一条低次曲线的判据、素因子计数，以及给定高阶整除证书后的乘积界。两个模块共 25 项公开定理，专题构建通过，公理检查只有 propext、Classical.choice、Quot.sound。未调用主猜想。
 
 **渐近推论（纸笔，待独立复核）。** 沿任意满足上述单向整除且 $k\to\infty,\ \log m/\log k\to\infty$ 的序列，令
 

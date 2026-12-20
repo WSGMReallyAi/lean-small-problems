@@ -32,7 +32,7 @@ $$
 
 当各列都可用时，全部可实现乘积恰是 $K_x(J)$ 的所有因子，最大值也能达到。允许同一列拆成任意多个位置不改变乘积范围。这个压缩针对乘积是无损的，但不能从 $K_x(J)$ 恢复具体位置分配或每格是否通过同余。固定列集时，给定 $d$ 的不同分配也可用上述逐素数选择来描述。
 
-见 [Erdos677Factors.lean](../LeanSmallProblems/Erdos677Factors.lean) 的 Fits.finite、Fits.stable、Fits.support_bound、range_iff、capacity_iff 和 Fits.capacity。
+见 [Erdos677/Factors.lean](../LeanSmallProblems/Erdos677/Factors.lean) 的 Fits.finite、Fits.stable、Fits.support_bound、range_iff、capacity_iff 和 Fits.capacity。
 
 ## 2. 两列与全部列（Lean）
 
@@ -42,7 +42,7 @@ $$
 * 若 $M_m=M_n$，$k$ 为奇数且 $i=(k+1)/2$，则对任意 $a,b\in Y$，有 $K_x(\{a,b\})^6\le 50L^{23}x^5$。把容量本身实现为两因子，再用 Central.pair。因此上轮的指数 $5/6$ 适用于分配到这两列的任意指标族。若 $x\le R K_x(\{a,b\})$，则 $x\le 50L^{23} R^6$，容许其余列仍有贡献。
 * 对任意 $J$ 和正整数 $s$，$K_x(J)^s\mid N$ 当且仅当所有 $\gcd(x,y)^s\mid N$。用容量的互素实现即可证明。在单行内合并高阶整除时，连小素数幂也无须丢弃。
 
-见 Factors.pair_capacity、Fits.two 和 [Erdos677Capacity.lean](../LeanSmallProblems/Erdos677Capacity.lean) 中的 full_iff、two_remainder、power_iff。
+见 Factors.pair_capacity、Fits.two 和 [Erdos677/Capacity.lean](../LeanSmallProblems/Erdos677/Capacity.lean) 中的 full_iff、two_remainder、power_iff。
 
 ## 3. 任意列数的统一幂界（纸笔推导，部分环节已形式化）
 
@@ -118,7 +118,7 @@ $$
 
 取 $M_{ij}=0$ 的一格，交换 $i,j$ 再用一次上式，得 $a^2=b^2$。另一方面最高齐次部分的所有线性因子 $Y-\lambda X$ 均满足 $|\lambda|=(A/B)^{1/k}$，故 $|a/b|=(A/B)^{d/k}\ne1$，矛盾。
 
-[Grid](../LeanSmallProblems/Erdos677Grid.lean) 的 moment_eq、trace_square、symmetric 证明了实插值矩阵部分，leading 验证给定实系数行列分解时的绝对值结论。复因子情形可在乘积等式中取绝对值后相乘，或先将 $a,b$ 同除以 $b$，由任一非零格得 $a/b$ 为实数。由多项式分解构造矩阵及最高齐次部分的论证仍为纸笔。
+[Grid](../LeanSmallProblems/Erdos677/Grid.lean) 的 moment_eq、trace_square、symmetric 证明了实插值矩阵部分，leading 验证给定实系数行列分解时的绝对值结论。复因子情形可在乘积等式中取绝对值后相乘，或先将 $a,b$ 同除以 $b$，由任一非零格得 $a/b$ 为实数。由多项式分解构造矩阵及最高齐次部分的论证仍为纸笔。
 
 ## 5. 统一常数与高阶消去
 
@@ -144,7 +144,7 @@ $$
  (H+1)^N(CH+1)^{E-rs}>((2M+3)CH)^E .
 $$
 
-故有两组输入输出相同。取差得到所需系数。辅助系数映射单射，因为 $F$ 在每格的最低次数为 1，非零 $Q_j$ 的最低次数至多 $s-2$。因此两组输入的主系数必不同。空列集时同样适用。抽屉原理的两个系数范围及其线性映射版本见 [Boxes](../LeanSmallProblems/Erdos677Boxes.lean) 的 box_budget 和 small_solution。
+故有两组输入输出相同。取差得到所需系数。辅助系数映射单射，因为 $F$ 在每格的最低次数为 1，非零 $Q_j$ 的最低次数至多 $s-2$。因此两组输入的主系数必不同。空列集时同样适用。抽屉原理的两个系数范围及其线性映射版本见 [Boxes](../LeanSmallProblems/Erdos677/Boxes.lean) 的 box_budget 和 small_solution。
 
 由第 4 节的不可约性和 $\deg_Y G<k$，结式 $\operatorname{Res}_Y(F,G)$ 非零。对 Sylvester 行列式逐行用系数绝对值之和估计，其范数不超过
 

@@ -67,7 +67,7 @@ $$
 F_{j+1}=(k^2-j^2)(X^2-j^2)F_{j-1}-(2j+1)dF_j,\quad j\ge1.
 $$
 
-[Reflect](../LeanSmallProblems/Erdos677Reflect.lean) 中 reverse_block 把反序乘积变为带符号的原乘积，结合 terminal 得 $F_k=0$。由 $F_0>0$ 与终点为零向内反推，$j<k$ 时 $F_j>0$。把 $X\equiv\mp t$ 代入第 $t$ 步，利用参数交换及 proportional 将递推系数改写为端点乘积。反序带来 $(-1)^t$，与上面同余中的 $(-1)^{k-t}$ 相乘恰得 $(-1)^k$。从而 $\sigma_{\pm t}\mid F_t$。因 $\sigma_{\pm t}\mid X^2-t^2$，整除关系传到每个 $j\ge t$。$t=0$ 时直接用首两项。所有偏移共用同一组 $A,B$。
+[Reflect](../LeanSmallProblems/Erdos677/Reflect.lean) 中 reverse_block 把反序乘积变为带符号的原乘积，结合 terminal 得 $F_k=0$。由 $F_0>0$ 与终点为零向内反推，$j<k$ 时 $F_j>0$。把 $X\equiv\mp t$ 代入第 $t$ 步，利用参数交换及 proportional 将递推系数改写为端点乘积。反序带来 $(-1)^t$，与上面同余中的 $(-1)^{k-t}$ 相乘恰得 $(-1)^k$。从而 $\sigma_{\pm t}\mid F_t$。因 $\sigma_{\pm t}\mid X^2-t^2$，整除关系传到每个 $j\ge t$。$t=0$ 时直接用首两项。所有偏移共用同一组 $A,B$。
 
 ## 3. 两列余项共享的因子
 
@@ -98,7 +98,7 @@ $$
 
 若 $X\pm1$ 均素，二者都大于对应左子段的所有项，故 $H_-=H_+=h=1$。若两侧各有一个超过平方界的素因子，由 Cross.power_square，两者均不整除共同最小公倍数，故分别整除两个约化商。它们不同，乘积超过 $L^3(m+n+2k)\ge 2kLX$，矛盾。
 
-[Pivot](../LeanSmallProblems/Erdos677Pivot.lean) 中 middle、shared、gap_bound、sum_bound、each_sum、sum_mass、twin_sum、exclude_sum 分别验证上述主要结论。§1 中常数 4 的乘积界由 sum_mass 和 $h\mid2$ 直接推出。
+[Pivot](../LeanSmallProblems/Erdos677/Pivot.lean) 中 middle、shared、gap_bound、sum_bound、each_sum、sum_mass、twin_sum、exclude_sum 分别验证上述主要结论。§1 中常数 4 的乘积界由 sum_mass 和 $h\mid2$ 直接推出。
 
 ## 5. 缺口
 

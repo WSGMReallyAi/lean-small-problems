@@ -66,7 +66,7 @@ $$
 
 列同理。若窗口另给一组允许的尺度，先取其中符合所有右端上界的最大者。它同时最有利于全部左端下界，故只需检验这一个值。若没有符合右端上界的尺度，该方法没有证书。取有限集合没有损失，因为任一正首项已经给出有限上限。此处保证选法的完备性，未证明每张矩阵都存在可用尺度。
 
-见 [Carry](../LeanSmallProblems/Erdos677Carry.lean) 的 digit、digits、ratio_power、power_residue 和 [Select](../LeanSmallProblems/Erdos677Select.lean) 的 choose_scale、no_carry、residue_test。
+见 [Carry](../LeanSmallProblems/Erdos677/Carry.lean) 的 digit、digits、ratio_power、power_residue 和 [Select](../LeanSmallProblems/Erdos677/Select.lean) 的 choose_scale、no_carry、residue_test。
 
 ### 正反窗口对余量的限制
 
@@ -76,7 +76,7 @@ $$
 \boxed{Z\le a_i\alpha_i+b_j\beta_j\le L(\alpha_i+\beta_j).} \tag{4}
 $$
 
-因为中间量为 $Z$ 的倍数，若为零则 $Z$ 同时整除两个边际，矛盾。这比只用 $Z>U_{ij}$ 更一般，且完全不需要首项总积假设。见 [WindowCarry](../LeanSmallProblems/Erdos677WindowCarry.lean)。
+因为中间量为 $Z$ 的倍数，若为零则 $Z$ 同时整除两个边际，矛盾。这比只用 $Z>U_{ij}$ 更一般，且完全不需要首项总积假设。见 [WindowCarry](../LeanSmallProblems/Erdos677/WindowCarry.lean)。
 
 **纸笔应用。** 对一条反向窗口 $x_i+y_j=D_0$，可直接取上一轮的 $Z=q W(\text{窗口})$，因为 $Z\mid D_0$。若该窗口至少有两个非平凡格子，则 $Z$ 大于窗口内任一格子的值，(4) 在整条窗口同时成立。对正向窗口取相应的和差因子得同余。若要求多个窗口强迫同一尺度，可在各和差的最大公因数的正因子中用上面的最大值判据。例如同一行或列反复出现时，不能为它独立指定多个不同余量。若最大公因数太小，窗口未必提供有效尺度。
 
@@ -91,7 +91,7 @@ $$
 \boxed{t\ge k+L\max_J(E_J-D_J)} \tag{5}
 $$
 
-就能排除相等。因为非最高次项之和至多为 $t^{k-1}(E_J-D_J)$，乘 $L$ 再加 $k$ 后不超过 $t^k$，使用上一轮首项定理即可。新阈值至多为旧的 $L\max_J E_J$，因为 $L D_J\ge k$。全部截距为 1 时，斜率的最高次数从 $k$ 降到 $k-1$。见 [Scale](../LeanSmallProblems/Erdos677Scale.lean) 的 tighter_line、tighter。
+就能排除相等。因为非最高次项之和至多为 $t^{k-1}(E_J-D_J)$，乘 $L$ 再加 $k$ 后不超过 $t^k$，使用上一轮首项定理即可。新阈值至多为旧的 $L\max_J E_J$，因为 $L D_J\ge k$。全部截距为 1 时，斜率的最高次数从 $k$ 降到 $k-1$。见 [Scale](../LeanSmallProblems/Erdos677/Scale.lean) 的 tighter_line、tighter。
 
 ### 3.2 所有正参数都适用的因子限制
 
@@ -118,7 +118,7 @@ $P(T)=T\prod_{\ell\ne j}U_{i\ell}$，
 $Q(T)=T\prod_{\ell\ne i}U_{\ell j}$。
 这样只看同一行列的其余 $2k-2$ 格就能得到当前格的有限候选集，无需给全表共同参数。各格仍相互依赖，不能由逐格有限推出全体矩阵有限。
 
-见 [Path](../LeanSmallProblems/Erdos677Path.lean) 的 root_dvd、nonzero、parameter、margins 和 [Restriction](../LeanSmallProblems/Erdos677Restriction.lean) 的 allowed、restrict、family、single。这里未枚举参数、因子或矩阵。
+见 [Path](../LeanSmallProblems/Erdos677/Path.lean) 的 root_dvd、nonzero、parameter、margins 和 [Restriction](../LeanSmallProblems/Erdos677/Restriction.lean) 的 allowed、restrict、family、single。这里未枚举参数、因子或矩阵。
 
 ## 4. 任意互素表的精确检验和起点个数
 
@@ -131,7 +131,7 @@ $$
 
 反向证明用单段恒等式 $M_m=L\prod_i(x_i/\gcd(x_i,L))$，它来自把同一段同时放在左右两侧。故 (6) 给出两段的最小公倍数都是 $LW_u$，此时真实矩阵与目标表的行列乘积相同。对两张表各用 $\gcd(R_i,S_j)=U_{ij}$ 即逐格恢复。
 
-对指定表先用上一轮中国剩余解码得到 $m_0,n_0\in[0,W_u)$。相等时 $m+k\le W_u$，所以只需在这对代表元上检验分离、(6) 和任意附加谓词 $\mathcal P$。这消除了直接重算全表的步骤。见 [Reconstruct](../LeanSmallProblems/Erdos677Reconstruct.lean) 的 entry、line_product、recover_iff、direct。
+对指定表先用上一轮中国剩余解码得到 $m_0,n_0\in[0,W_u)$。相等时 $m+k\le W_u$，所以只需在这对代表元上检验分离、(6) 和任意附加谓词 $\mathcal P$。这消除了直接重算全表的步骤。见 [Reconstruct](../LeanSmallProblems/Erdos677/Reconstruct.lean) 的 entry、line_product、recover_iff、direct。
 
 **没有相等或全表大小条件时**，任何真实实现仍有 $m=m_0+W_u a,\ n=n_0+W_u b$。若 $n+k\le m\le H$，则 $0\le b\le a\le q=\lfloor H/W_u\rfloor$，所以至多有
 
@@ -139,7 +139,7 @@ $$
 \frac{(q+1)(q+2)}2
 $$
 
-对起点。给定任意附加条件，保留三角形中满足分离、高度、真实矩阵和附加条件的项即可。撤掉高度后，若有一次真实实现，固定 $n$，沿 $P_n^2$ 周期能得到无穷多个右起点，甚至都违反全表大小界。这里没有断言任意额外非周期谓词也会保留。见 [Count](../LeanSmallProblems/Erdos677Count.lean) 的 count、infinite。
+对起点。给定任意附加条件，保留三角形中满足分离、高度、真实矩阵和附加条件的项即可。撤掉高度后，若有一次真实实现，固定 $n$，沿 $P_n^2$ 周期能得到无穷多个右起点，甚至都违反全表大小界。这里没有断言任意额外非周期谓词也会保留。见 [Count](../LeanSmallProblems/Erdos677/Count.lean) 的 count、infinite。
 
 对可判定的附加要求，上述有限判据可作为算法。任意逻辑谓词则只有充要条件，不能一概要求算法决定。例如给定一个已知可行的有限高度局部实例，把附加谓词取为某段程序是否停机，统一决定存在性就能决定停机问题。
 
@@ -155,7 +155,7 @@ $$
 
 因为 $FL\le (16k)^{k-1}$。$k=1$ 单独成立，$k\ge2$ 用 $L\le4^k\le16^{k-1}$ 与 $F\le k^{k-1}$。故一旦 $W\ge16k$，即使没有通过任何格子检验，满足弱幂界的实现也只能是解码的一对。若 $W<16k$，全部例外都在 $m<16k$。结合第 4 节的三角形可得有限判据，适用于全部指定表。
 
-**最小高度。** 目标族非空时，$(H_{\min}+1)^k>FLW_u$ 当且仅当上述候选范围内没有满足弱幂界及所有要求的实现。若目标族为空，全称严格不等式为真，不能给不存在的最小起点赋值。见 [Short](../LeanSmallProblems/Erdos677Short.lean) 的 cutoff、short、weak_direct 和 [Count](../LeanSmallProblems/Erdos677Count.lean) 的 all_strict。
+**最小高度。** 目标族非空时，$(H_{\min}+1)^k>FLW_u$ 当且仅当上述候选范围内没有满足弱幂界及所有要求的实现。若目标族为空，全称严格不等式为真，不能给不存在的最小起点赋值。见 [Short](../LeanSmallProblems/Erdos677/Short.lean) 的 cutoff、short、weak_direct 和 [Count](../LeanSmallProblems/Erdos677/Count.lean) 的 all_strict。
 
 **通过量。** 对任意格集 $J$，用[前篇第 5 节](erdos677-height.md)的 $Q_J$ 表示实际通过的素数幂乘积，令 $C_*=\max(A,B)$。本轮不要求 $A<B$，也不要求区域中每一格完全通过。若
 
@@ -172,7 +172,7 @@ M_m=M_n\iff\text{全部格子通过且 }(m+1)^k\le FLW.
 $$
 
 全表通过给出 $Q=W$。由 $C_*\le L\le4^k$ 和 $64k(m+k)<(m+1)^2$ 可得
-$F C_*L^2(m+k)^k<(m+1)^{2k}$，再用弱幂界得到 (8)。见 [ScoreHeight](../LeanSmallProblems/Erdos677ScoreHeight.lean) 的 promote、failure、high 和 [Short](../LeanSmallProblems/Erdos677Short.lean) 的 split。对全部格子通过的目标族，弱幂界有实现当且仅当解码后满足分离、(6) 及附加条件，或者在 $m+1<65k$ 的短区间已有满足全部要求和弱幂界的实例。前一项不需额外高度下限。
+$F C_*L^2(m+k)^k<(m+1)^{2k}$，再用弱幂界得到 (8)。见 [ScoreHeight](../LeanSmallProblems/Erdos677/ScoreHeight.lean) 的 promote、failure、high 和 [Short](../LeanSmallProblems/Erdos677/Short.lean) 的 split。对全部格子通过的目标族，弱幂界有实现当且仅当解码后满足分离、(6) 及附加条件，或者在 $m+1<65k$ 的短区间已有满足全部要求和弱幂界的实例。前一项不需额外高度下限。
 
 ## 6. 余因子最优值
 
@@ -186,7 +186,7 @@ $$
 $C_0(Y)=\max(c_1(Y-1),c_1(Y+1))$。在 $k\ge2,\ d=m-n\ge k,\ X=m+n+k+1$，取 $Y=d$ 或偶数 $k$ 下的 $Y=X$，高度上界成为
 $X\le32Z_0^2 C_0(Y)^2 L^9$，其中 $Y=d$ 时 $Z_0=2Lk$，否则为 1。这里最优指给定邻项下可选素数幂的最小共同余因子，不声称常数 32 或 $L$ 的指数最优。
 
-更精确地，取 $w=1$ 当 $e=1$ 或 $p>2L^2$，其余取 $2L^3$。写 $H=L^3(m+n+2k)$，则某邻项 $N$ 含满足原大素数幂条件的幂，当且仅当 $N^2>c_w(N)^2 H$。因此相等时至少一邻项满足反向弱不等式。见 [Optimum](../LeanSmallProblems/Erdos677Optimum.lean) 的 best_iff、both_iff、optimal_height、trigger、weighted_alternative。
+更精确地，取 $w=1$ 当 $e=1$ 或 $p>2L^2$，其余取 $2L^3$。写 $H=L^3(m+n+2k)$，则某邻项 $N$ 含满足原大素数幂条件的幂，当且仅当 $N^2>c_w(N)^2 H$。因此相等时至少一邻项满足反向弱不等式。见 [Optimum](../LeanSmallProblems/Erdos677/Optimum.lean) 的 best_iff、both_iff、optimal_height、trigger、weighted_alternative。
 
 不存在针对任意正整数邻项的统一有限常数。取 $Y-1=N(N+1)$，由互素性，任一素数幂只能落在一个因子里，除去后至少还剩 $N$。这是一般输入的纸笔反例，不蕴含存在这种形式的真实反例。
 
@@ -208,11 +208,11 @@ $$
 4. 对任意列集及其补集有相应证书时，令 $x=m+i,\ r=|J|,\ s=kh$。单行容量 $K_x(J)=\operatorname{lcm}_{y\in J}\gcd(x,y)$ 满足
 $K_x(J)^{kh}\le B_*x^{hr+k-1}$ 及 $x^{hr}\le B_*x^{k-1}K_x(J)^{kh}$。有效列数可以随样本改变。
 
-见 [Resultant](../LeanSmallProblems/Erdos677Resultant.lean) 的 value、on_curve、res_ne、obstruction、avoid_dvd、avoid 和 [Jets](../LeanSmallProblems/Erdos677Jets.lean) 的 estimate、jet_dvd、from_irred、row_cert、matrix_cert、effective。**尚未完成**[原纸笔推导](erdos677-factors.md)中一般曲线不可约性的完整形式化、从系数盒自动构造全部局部恒等式、统一的结式范数上界。这里不把证书的存在当作已证明的普遍事实。
+见 [Resultant](../LeanSmallProblems/Erdos677/Resultant.lean) 的 value、on_curve、res_ne、obstruction、avoid_dvd、avoid 和 [Jets](../LeanSmallProblems/Erdos677/Jets.lean) 的 estimate、jet_dvd、from_irred、row_cert、matrix_cert、effective。**尚未完成**[原纸笔推导](erdos677-factors.md)中一般曲线不可约性的完整形式化、从系数盒自动构造全部局部恒等式、统一的结式范数上界。这里不把证书的存在当作已证明的普遍事实。
 
 ## 8. 先取内极限
 
-若对每个 $\varepsilon>0$，外层最终对所有 $h$ 有 $|f(m,h)|<\varepsilon$，则对任意非退化内滤子，外层的 $\liminf_h f(m,h)$ 与 $\limsup_h f(m,h)$ 都趋零。无需假设普通内极限存在。最坏有界权的精确大小为 $\sum_z|a_z|$，取符号权达到，故这也是一致趋零的充要控制量。见 [Envelopes](../LeanSmallProblems/Erdos677Envelopes.lean) 的 oscillation、worst。
+若对每个 $\varepsilon>0$，外层最终对所有 $h$ 有 $|f(m,h)|<\varepsilon$，则对任意非退化内滤子，外层的 $\liminf_h f(m,h)$ 与 $\limsup_h f(m,h)$ 都趋零。无需假设普通内极限存在。最坏有界权的精确大小为 $\sum_z|a_z|$，取符号权达到，故这也是一致趋零的充要控制量。见 [Envelopes](../LeanSmallProblems/Erdos677/Envelopes.lean) 的 oscillation、worst。
 
 若要求普通迭代极限无条件存在，这个要求不成立。纸笔例子 $f(m,h)=(-1)^h/(m+1)$ 对 $h$ 一致趋零，但每个固定 $m$ 的内极限都不存在。若连一致性也去掉，$f(m,h)=\mathbf 1_{h\ge m}$ 的两种迭代极限分别为 0 和 1。原问题中把高度条件直接去掉所需的算术一致估计仍未知。
 
