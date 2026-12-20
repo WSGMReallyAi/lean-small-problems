@@ -585,6 +585,12 @@ public import LeanSmallProblems.RotationFixedInterior
 public import LeanSmallProblems.RotationFixedWave
 public import LeanSmallProblems.RotationFixedMass
 public import LeanSmallProblems.RotationFixedOrders
+public import LeanSmallProblems.RotationJetViscosity
+public import LeanSmallProblems.RotationJetEnvelope
+public import LeanSmallProblems.RotationJetSurvival
+public import LeanSmallProblems.RotationJetOrders
+public import LeanSmallProblems.RotationJetTwist
+public import LeanSmallProblems.RotationJetGeometry
 public import LeanSmallProblems.RotationPole
 public import LeanSmallProblems.RotationLogKernel
 public import LeanSmallProblems.RotationAlgebraicSlice
