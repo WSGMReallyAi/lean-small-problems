@@ -543,6 +543,11 @@ public import LeanSmallProblems.RotationDomainPeak
 public import LeanSmallProblems.RotationDomainLift
 public import LeanSmallProblems.RotationDomainRank
 public import LeanSmallProblems.RotationDomainDual
+public import LeanSmallProblems.RotationRangeMass
+public import LeanSmallProblems.RotationRangeHorizon
+public import LeanSmallProblems.RotationRangeSlice
+public import LeanSmallProblems.RotationRangeCharge
+public import LeanSmallProblems.RotationRangeMode
 public import LeanSmallProblems.RotationPole
 public import LeanSmallProblems.RotationLogKernel
 public import LeanSmallProblems.RotationAlgebraicSlice
