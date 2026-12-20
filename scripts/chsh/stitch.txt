@@ -1,0 +1,155 @@
+structure CHSH.Quantum.Shared.Stitch.Form.{u_3} (H : Type u_3) [AddCommGroup.{u_3} H] [Module.{0, u_3} ℝ H] : Type u_3
+number of parameters: 3
+fields:
+  CHSH.Quantum.Shared.Stitch.Form.q.{u_3} : LinearMap.{0, 0, u_3, u_3} (RingHom.id.{0} ℝ) H
+      (LinearMap.{0, 0, u_3, 0} (RingHom.id.{0} ℝ) H ℝ)
+  CHSH.Quantum.Shared.Stitch.Form.sym.{u_3} : ∀ (x y : H),
+      Eq.{1} (((Form.q.{u_3} self) x) y) (((Form.q.{u_3} self) y) x)
+  CHSH.Quantum.Shared.Stitch.Form.pos.{u_3} : ∀ (x : H), LE.le.{0} 0 (((Form.q.{u_3} self) x) x)
+constructor:
+  CHSH.Quantum.Shared.Stitch.Form.mk.{u_3} {H : Type u_3} [AddCommGroup.{u_3} H] [Module.{0, u_3} ℝ H]
+    (q : LinearMap.{0, 0, u_3, u_3} (RingHom.id.{0} ℝ) H (LinearMap.{0, 0, u_3, 0} (RingHom.id.{0} ℝ) H ℝ))
+    (sym : ∀ (x y : H), Eq.{1} ((q x) y) ((q y) x)) (pos : ∀ (x : H), LE.le.{0} 0 ((q x) x)) : Form.{u_3} H
+structure CHSH.Quantum.Shared.Stitch.Form.Step.{u_1} {H : Type u_1} [AddCommGroup.{u_1} H] [Module.{0, u_1} ℝ H]
+  (F : Form.{u_1} H) (T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H) : Prop
+number of parameters: 5
+fields:
+  CHSH.Quantum.Shared.Stitch.Form.Step.sym.{u_1} : ∀ (x y : H),
+      Eq.{1} (((Form.q.{u_1} F) (T x)) y) (((Form.q.{u_1} F) x) (T y))
+  CHSH.Quantum.Shared.Stitch.Form.Step.low.{u_1} : ∀ (x : H),
+      LE.le.{0} (((Form.q.{u_1} F) (T x)) (T x)) (((Form.q.{u_1} F) x) (T x))
+  CHSH.Quantum.Shared.Stitch.Form.Step.high.{u_1} : ∀ (x : H),
+      LE.le.{0} (((Form.q.{u_1} F) x) (T x)) (((Form.q.{u_1} F) x) x)
+constructor:
+  CHSH.Quantum.Shared.Stitch.Form.Step.mk.{u_1} {H : Type u_1} [AddCommGroup.{u_1} H] [Module.{0, u_1} ℝ H]
+    {F : Form.{u_1} H} {T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H}
+    (sym : ∀ (x y : H), Eq.{1} (((Form.q.{u_1} F) (T x)) y) (((Form.q.{u_1} F) x) (T y)))
+    (low : ∀ (x : H), LE.le.{0} (((Form.q.{u_1} F) (T x)) (T x)) (((Form.q.{u_1} F) x) (T x)))
+    (high : ∀ (x : H), LE.le.{0} (((Form.q.{u_1} F) x) (T x)) (((Form.q.{u_1} F) x) x)) : Form.Step.{u_1} F T
+def CHSH.Quantum.Shared.Stitch.Form.chain.{u_1, u_2} : {H : Type u_1} →
+  {I : Type u_2} →
+    [inst : AddCommGroup.{u_1} H] →
+      [inst_1 : Module.{0, u_1} ℝ H] →
+        (I → LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H) →
+          List.{u_2} I → LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H :=
+fun {H} {I} [AddCommGroup.{u_1} H] [Module.{0, u_1} ℝ H] T x =>
+  List.brecOn.{u_1 + 1, u_2} x (Form.chain._f.{u_1, u_2} T)
+def CHSH.Quantum.Shared.Stitch.Form.cost.{u_1, u_2} : {H : Type u_1} →
+  {I : Type u_2} →
+    [inst : AddCommGroup.{u_1} H] →
+      [inst_1 : Module.{0, u_1} ℝ H] →
+        Form.{u_1} H → (I → LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H) → H → List.{u_2} I → ℝ :=
+fun {H} {I} [AddCommGroup.{u_1} H] [Module.{0, u_1} ℝ H] F T v l =>
+  List.sum.{0}
+    (List.map.{u_2, 0} (fun i => HSub.hSub.{0, 0, 0} (((Form.q.{u_1} F) v) v) (((Form.q.{u_1} F) v) ((T i) v))) l)
+@scaled_young.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  (u z : H) {h : ℝ},
+  LT.lt.{0} 0 h →
+    LE.le.{0} (inner.{0, u_1} ℝ u z)
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} h 4) (HPow.hPow.{0, 0, 0} (norm.{u_1} u) 2))
+        (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} z) 2) h))
+@sample_step.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  (A B : CHSH.Quantum.Op.{u_1} H) (w v : H) {h : ℝ},
+  LT.lt.{0} 0 h →
+    LE.le.{0} (inner.{0, u_1} ℝ (A w) w) (inner.{0, u_1} ℝ (A w) v) →
+      (∀ (x y : H), Eq.{1} (inner.{0, u_1} ℝ (B x) y) (inner.{0, u_1} ℝ x (B y))) →
+        (∀ (x : H), LE.le.{0} 0 (inner.{0, u_1} ℝ (B x) x)) →
+          LE.le.{0} (HDiv.hDiv.{0, 0, 0} (inner.{0, u_1} ℝ (B w) w) 2)
+            (HAdd.hAdd.{0, 0, 0}
+              (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (inner.{0, u_1} ℝ (B v) v) 2)
+                (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} h 4)
+                  (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (A w) (B w))) 2)))
+              (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} v w)) 2) h))
+@sampled.{u_1,
+    u_2} : ∀ {H : Type u_1} {S : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} S] (A : CHSH.Quantum.Op.{u_1} H) (B : S → CHSH.Quantum.Op.{u_1} H) (w : H) (v : S → H)
+  (p : S → ℝ) {h e d : ℝ},
+  LT.lt.{0} 0 h →
+    (∀ (i : S), LE.le.{0} 0 (p i)) →
+      Eq.{1} (∑ i, p i) 1 →
+        (∀ (i : S), LE.le.{0} (inner.{0, u_1} ℝ (A w) w) (inner.{0, u_1} ℝ (A w) (v i))) →
+          (∀ (i : S) (x y : H), Eq.{1} (inner.{0, u_1} ℝ ((B i) x) y) (inner.{0, u_1} ℝ x ((B i) y))) →
+            (∀ (i : S) (x : H), LE.le.{0} 0 (inner.{0, u_1} ℝ ((B i) x) x)) →
+              (∀ (i : S), LE.le.{0} (inner.{0, u_1} ℝ ((B i) (v i)) (v i)) e) →
+                (∀ (i : S), LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (v i) w)) 2) d) →
+                  Eq.{1} (∑ i, HMul.hMul.{0, 0, 0} (p i) (inner.{0, u_1} ℝ ((B i) w) w)) (inner.{0, u_1} ℝ (A w) w) →
+                    LE.le.{0}
+                        (HMul.hMul.{0, 0, 0} h
+                          (∑ i,
+                            HMul.hMul.{0, 0, 0} (p i)
+                              (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (A w) ((B i) w))) 2)))
+                        (inner.{0, u_1} ℝ (A w) w) →
+                      LE.le.{0} (inner.{0, u_1} ℝ (A w) w)
+                        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 e)
+                          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 d) h))
+@centered.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (p : I → ℝ) (x : I → H) (y : H),
+  Eq.{1} (∑ i, p i) 1 →
+    Eq.{u_1 + 1} (∑ i, HSMul.hSMul.{0, u_1, u_1} (p i) (x i)) y →
+      LE.le.{0}
+        (∑ i, HMul.hMul.{0, 0, 0} (p i) (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (x i) y)) 2))
+        (∑ i, HMul.hMul.{0, 0, 0} (p i) (HPow.hPow.{0, 0, 0} (norm.{u_1} (x i)) 2))
+@secondMoment.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {S : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} S] (p : S → ℝ)
+  (x : I → S → H) {r : ℝ},
+  (∀ (i : I), LE.le.{0} (∑ s, HMul.hMul.{0, 0, 0} (p s) (HPow.hPow.{0, 0, 0} (norm.{u_1} (x i s)) 2)) r) →
+    (∀ (i j : I), Ne.{u_2 + 1} i j → Eq.{1} (∑ s, HMul.hMul.{0, 0, 0} (p s) (inner.{0, u_1} ℝ (x i s) (x j s))) 0) →
+      LE.le.{0} (∑ s, HMul.hMul.{0, 0, 0} (p s) (HPow.hPow.{0, 0, 0} (norm.{u_1} (∑ i, x i s)) 2))
+        (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} I)) r)
+@CHSH.Quantum.Shared.Stitch.residual : ∀ {x y u v s t r : ℝ},
+  LE.le.{0} 0 x →
+    LE.le.{0} 0 y →
+      LE.le.{0} 0 s →
+        LE.le.{0} 0 t →
+          LE.le.{0} 0 r →
+            LE.le.{0} s u →
+              LE.le.{0} t v →
+                LE.le.{0} (HMul.hMul.{0, 0, 0} r u) x →
+                  LE.le.{0} (HMul.hMul.{0, 0, 0} r v) y →
+                    Eq.{1} (HPow.hPow.{0, 0, 0} x 2)
+                        (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} u 2) (HPow.hPow.{0, 0, 0} s 2)) →
+                      Eq.{1} (HPow.hPow.{0, 0, 0} y 2)
+                          (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} v 2) (HPow.hPow.{0, 0, 0} t 2)) →
+                        LE.le.{0}
+                          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} r 2)
+                            (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} x y) 2))
+                          (HMul.hMul.{0, 0, 0} 2
+                            (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} u v) 2)
+                              (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} s t) 2)))
+@Form.of_bounded.{u_1} : ∀ {H : Type u_1} [inst : AddCommGroup.{u_1} H] [inst_1 : Module.{0, u_1} ℝ H]
+  (F : Form.{u_1} H) (T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H),
+  (∀ (x y : H), Eq.{1} (((Form.q.{u_1} F) (T x)) y) (((Form.q.{u_1} F) x) (T y))) →
+    (∀ (x : H), LE.le.{0} 0 (((Form.q.{u_1} F) x) (T x))) →
+      (∀ (x : H),
+          ∃ M,
+            ∀ (n : ℕ),
+              LE.le.{0} (((Form.q.{u_1} F) (Nat.iterate.{u_1 + 1} (⇑T) n x)) (Nat.iterate.{u_1 + 1} (⇑T) n x)) M) →
+        Form.Step.{u_1} F T
+@Form.drop.{u_1} : ∀ {H : Type u_1} [inst : AddCommGroup.{u_1} H] [inst_1 : Module.{0, u_1} ℝ H] (F : Form.{u_1} H)
+  {T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H},
+  Form.Step.{u_1} F T →
+    ∀ (v x : H),
+      LE.le.{0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (((Form.q.{u_1} F) v) x)) (((Form.q.{u_1} F) x) x))
+        (HAdd.hAdd.{0, 0, 0}
+          (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (((Form.q.{u_1} F) v) (T x))) (((Form.q.{u_1} F) (T x)) (T x)))
+          (HMul.hMul.{0, 0, 0} 4 (HSub.hSub.{0, 0, 0} (((Form.q.{u_1} F) v) v) (((Form.q.{u_1} F) v) (T v)))))
+@Form.product.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : AddCommGroup.{u_1} H] [inst_1 : Module.{0, u_1} ℝ H]
+  (F : Form.{u_1} H) (T : I → LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H),
+  (∀ (i : I), Form.Step.{u_1} F (T i)) →
+    ∀ (v : H) (l : List.{u_2} I),
+      LE.le.{0}
+        (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (((Form.q.{u_1} F) v) v))
+          (HMul.hMul.{0, 0, 0} 2 (((Form.q.{u_1} F) v) ((Form.chain.{u_1, u_2} T l) v))))
+        (HMul.hMul.{0, 0, 0} 4 (Form.cost.{u_1, u_2} F T v l))
+'CHSH.Quantum.Shared.Stitch.scaled_young' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Stitch.sample_step' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Stitch.sampled' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Stitch.centered' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Stitch.secondMoment' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Stitch.residual' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Stitch.Form.of_bounded' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Stitch.Form.drop' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Stitch.Form.product' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
