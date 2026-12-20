@@ -1,0 +1,155 @@
+def CHSH.Quantum.Shared.Graph.Free.{u_2} : {I : Type u_2} → (I → I → Prop) → Finset.{u_2} I → Prop :=
+fun {I} edge S => ∀ (i : I), Membership.mem.{u_2, u_2} S i → ∀ (j : I), Membership.mem.{u_2, u_2} S j → ¬edge i j
+def CHSH.Quantum.Shared.Graph.miss.{u_2} : {I : Type u_2} → Finset.{u_2} I → I → ℝ :=
+fun {I} S i => ite.{1} (Membership.mem.{u_2, u_2} S i) 0 1
+def CHSH.Quantum.Shared.Graph.menu.{u_2} : {I : Type u_2} → (I → I → Prop) → Set.{u_2} (I → ℝ) :=
+fun {I} edge =>
+  Set.ofPred.{u_2} fun a =>
+    ∃ S, CHSH.Quantum.Shared.Graph.Free.{u_2} edge S ∧ Eq.{u_2 + 1} (CHSH.Quantum.Shared.Graph.miss.{u_2} S) a
+@CHSH.Quantum.Shared.Graph.cubic.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {X Y : CHSH.Quantum.Op.{u_1} H},
+  Function.Commute.{u_1} ⇑X ⇑Y →
+    ∀ (w : H),
+      Eq.{u_1 + 1} (X w) (Y w) →
+        ∀ {s : ℝ},
+          (∀ (z : H), Eq.{u_1 + 1} (Y (Y (Y z))) (HSMul.hSMul.{0, u_1, u_1} s (Y z))) →
+            Eq.{u_1 + 1} (X (X (X w))) (HSMul.hSMul.{0, u_1, u_1} s (X w))
+@CHSH.Quantum.Shared.Graph.residual.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {P Q : CHSH.Quantum.Op.{u_1} H},
+  CHSH.Quantum.Shared.Reverse.Projection.{u_1} P →
+    CHSH.Quantum.Shared.Reverse.Projection.{u_1} Q →
+      ∀ {t : ℝ} (v : H),
+        Eq.{u_1 + 1}
+            ((HSub.hSub.{u_1, u_1, u_1} P Q) ((HSub.hSub.{u_1, u_1, u_1} P Q) ((HSub.hSub.{u_1, u_1, u_1} P Q) v)))
+            (HSMul.hSMul.{0, u_1, u_1} (HSub.hSub.{0, 0, 0} 1 t) ((HSub.hSub.{u_1, u_1, u_1} P Q) v)) →
+          Eq.{u_1 + 1} (HSub.hSub.{u_1, u_1, u_1} (P (Q (P v))) (HSMul.hSMul.{0, u_1, u_1} t (P v)))
+            (HSub.hSub.{u_1, u_1, u_1} (Q (P (Q v))) (HSMul.hSMul.{0, u_1, u_1} t (Q v)))
+@CHSH.Quantum.Shared.Graph.residual_sq.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {P Q : CHSH.Quantum.Op.{u_1} H},
+  CHSH.Quantum.Shared.Reverse.Projection.{u_1} P →
+    CHSH.Quantum.Shared.Reverse.Projection.{u_1} Q →
+      ∀ {t : ℝ} (v : H),
+        Eq.{u_1 + 1} (HSub.hSub.{u_1, u_1, u_1} (P (Q (P v))) (HSMul.hSMul.{0, u_1, u_1} t (P v)))
+            (HSub.hSub.{u_1, u_1, u_1} (Q (P (Q v))) (HSMul.hSMul.{0, u_1, u_1} t (Q v))) →
+          have z := HSub.hSub.{u_1, u_1, u_1} (P (Q (P v))) (HSMul.hSMul.{0, u_1, u_1} t (P v));
+          Eq.{1} (inner.{0, u_1} ℝ z z) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 t) (inner.{0, u_1} ℝ z v))
+@CHSH.Quantum.Shared.Graph.calibrate.{u_1,
+    u_2} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] {P : CHSH.Quantum.Op.{u_1} H},
+  CHSH.Quantum.Shared.Reverse.Projection.{u_1} P →
+    ∀ (Q : B → CHSH.Quantum.Op.{u_1} H),
+      (∀ (b : B), CHSH.Quantum.Shared.Reverse.Projection.{u_1} (Q b)) →
+        (∀ (z : H), Eq.{u_1 + 1} (∑ b, (Q b) z) z) →
+          ∀ {t : ℝ},
+            Eq.{1} (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} B)) t) 1 →
+              ∀ (v : H),
+                (∀ (b : B),
+                    Eq.{u_1 + 1}
+                      ((HSub.hSub.{u_1, u_1, u_1} P (Q b))
+                        ((HSub.hSub.{u_1, u_1, u_1} P (Q b)) ((HSub.hSub.{u_1, u_1, u_1} P (Q b)) v)))
+                      (HSMul.hSMul.{0, u_1, u_1} (HSub.hSub.{0, 0, 0} 1 t) ((HSub.hSub.{u_1, u_1, u_1} P (Q b)) v))) →
+                  ∀ (b : B), Eq.{u_1 + 1} (P ((Q b) (P v))) (HSMul.hSMul.{0, u_1, u_1} t (P v))
+@CHSH.Quantum.Shared.Graph.overlap_sq.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {P Q : CHSH.Quantum.Op.{u_1} H},
+  CHSH.Quantum.Shared.Reverse.Projection.{u_1} P →
+    CHSH.Quantum.Shared.Reverse.Projection.{u_1} Q →
+      ∀ {s : ℝ},
+        (∀ (v : H), Eq.{u_1 + 1} (P (Q (P v))) (HSMul.hSMul.{0, u_1, u_1} (HPow.hPow.{0, 0, 0} s 2) (P v))) →
+          ∀ (v : H),
+            Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_1} (Q (P v))) 2)
+              (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} s 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} (P v)) 2))
+@CHSH.Quantum.Shared.Graph.round_edge.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {P Q : CHSH.Quantum.Op.{u_1} H},
+  CHSH.Quantum.Shared.Reverse.Projection.{u_1} P →
+    CHSH.Quantum.Shared.Reverse.Projection.{u_1} Q →
+      ∀ {s : ℝ},
+        LE.le.{0} 0 s →
+          (∀ (v : H), Eq.{u_1 + 1} (P (Q (P v))) (HSMul.hSMul.{0, u_1, u_1} (HPow.hPow.{0, 0, 0} s 2) (P v))) →
+            ∀ (v : H),
+              LE.le.{0} (inner.{0, u_1} ℝ v (Q v))
+                (HAdd.hAdd.{0, 0, 0} (inner.{0, u_1} ℝ v (HSub.hSub.{u_1, u_1, u_1} v (P v)))
+                  (HMul.hMul.{0, 0, 0} s (inner.{0, u_1} ℝ v v)))
+@CHSH.Quantum.Shared.Graph.split.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  (P : I → CHSH.Quantum.Op.{u_1} H),
+  (∀ (i : I), CHSH.Quantum.Shared.Reverse.Projection.{u_1} (P i)) →
+    (∀ (i j : I), Function.Commute.{u_1} ⇑(P i) ⇑(P j)) →
+      ∀ (F : H → ℝ),
+        (∀ (i : I) (v : H),
+            Eq.{1} (F v) (HAdd.hAdd.{0, 0, 0} (F ((P i) v)) (F (HSub.hSub.{u_1, u_1, u_1} v ((P i) v))))) →
+          ∀ (S : Finset.{u_2} I),
+            (∀ (v : H),
+                (∀ (i : I), Membership.mem.{u_2, u_2} S i → Eq.{u_1 + 1} ((P i) v) v ∨ Eq.{u_1 + 1} ((P i) v) 0) →
+                  LE.le.{0} (F v) 0) →
+              ∀ (v : H), LE.le.{0} (F v) 0
+@CHSH.Quantum.Shared.Graph.split_form.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {P T : CHSH.Quantum.Op.{u_1} H},
+  CHSH.Quantum.Shared.Reverse.Projection.{u_1} P →
+    Function.Commute.{u_1} ⇑T ⇑P →
+      ∀ (v : H),
+        Eq.{1} (inner.{0, u_1} ℝ v (T v))
+          (HAdd.hAdd.{0, 0, 0} (inner.{0, u_1} ℝ (P v) (T (P v)))
+            (inner.{0, u_1} ℝ (HSub.hSub.{u_1, u_1, u_1} v (P v)) (T (HSub.hSub.{u_1, u_1, u_1} v (P v)))))
+@CHSH.Quantum.Shared.Graph.weighted.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (edge : I → I → Prop) (w : I → ℝ) (L : ℝ),
+  (∀ (S : Finset.{u_2} I), CHSH.Quantum.Shared.Graph.Free.{u_2} edge S → LE.le.{0} (∑ i ∈ S, w i) L) →
+    ∀ (P : I → CHSH.Quantum.Op.{u_1} H),
+      (∀ (i : I), CHSH.Quantum.Shared.Reverse.Projection.{u_1} (P i)) →
+        (∀ (i j : I), Function.Commute.{u_1} ⇑(P i) ⇑(P j)) →
+          (∀ (i j : I), edge i j → ∀ (v : H), Eq.{u_1 + 1} ((P i) ((P j) v)) 0) →
+            ∀ (v : H),
+              LE.le.{0} (∑ i, HMul.hMul.{0, 0, 0} (w i) (inner.{0, u_1} ℝ v ((P i) v)))
+                (HMul.hMul.{0, 0, 0} L (inner.{0, u_1} ℝ v v))
+@CHSH.Quantum.Shared.Graph.restrict_cost.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {R A B' : CHSH.Quantum.Op.{u_1} H},
+  CHSH.Quantum.Shared.Reverse.Projection.{u_1} R →
+    Function.Commute.{u_1} ⇑A ⇑R →
+      Function.Commute.{u_1} ⇑B' ⇑R →
+        ∀ {s : ℝ},
+          LE.le.{0} 0 s →
+            (∀ (v : H),
+                LE.le.{0} (inner.{0, u_1} ℝ v (A v))
+                  (HAdd.hAdd.{0, 0, 0} (inner.{0, u_1} ℝ v (B' v)) (HMul.hMul.{0, 0, 0} s (inner.{0, u_1} ℝ v v)))) →
+              ∀ (v : H),
+                LE.le.{0} (inner.{0, u_1} ℝ v (A (R v)))
+                  (HAdd.hAdd.{0, 0, 0} (inner.{0, u_1} ℝ v (B' (R v))) (HMul.hMul.{0, 0, 0} s (inner.{0, u_1} ℝ v v)))
+@CHSH.Quantum.Shared.Graph.aggregate.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} B] (edge : I → I → Prop)
+  (w : I → ℝ),
+  (∀ (i : I), LE.le.{0} 0 (w i)) →
+    ∀ (L : ℝ),
+      (∀ (S : Finset.{u_2} I), CHSH.Quantum.Shared.Graph.Free.{u_2} edge S → LE.le.{0} (∑ i ∈ S, w i) L) →
+        ∀ (v : B → H),
+          Eq.{1} (∑ z, inner.{0, u_1} ℝ (v z) (v z)) 1 →
+            ∀ (P : B → I → CHSH.Quantum.Op.{u_1} H),
+              (∀ (z : B) (i : I), CHSH.Quantum.Shared.Reverse.Projection.{u_1} (P z i)) →
+                (∀ (z : B) (i j : I), Function.Commute.{u_1} ⇑(P z i) ⇑(P z j)) →
+                  (∀ (z : B) (i j : I), edge i j → ∀ (x : H), Eq.{u_1 + 1} ((P z i) ((P z j) x)) 0) →
+                    ∀ (hit : B → I → ℝ) (err : I → ℝ),
+                      (∀ (z : B) (i : I),
+                          LE.le.{0} (hit z i)
+                            (HAdd.hAdd.{0, 0, 0} (inner.{0, u_1} ℝ (v z) ((P z i) (v z)))
+                              (HMul.hMul.{0, 0, 0} (err i) (inner.{0, u_1} ℝ (v z) (v z))))) →
+                        LE.le.{0} (∑ i, HMul.hMul.{0, 0, 0} (w i) (∑ z, hit z i))
+                          (HAdd.hAdd.{0, 0, 0} L (∑ i, HMul.hMul.{0, 0, 0} (w i) (err i)))
+@CHSH.Quantum.Shared.Graph.menu_iff.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (edge : I → I → Prop) (a : I → ℝ),
+  Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.Loss.envelope.{u_1} (CHSH.Quantum.Shared.Graph.menu.{u_1} edge)) a ↔
+    ∀ (w : I → ℝ),
+      (∀ (i : I), LE.le.{0} 0 (w i)) →
+        ∀ (L : ℝ),
+          (∀ (S : Finset.{u_1} I), CHSH.Quantum.Shared.Graph.Free.{u_1} edge S → LE.le.{0} (∑ i ∈ S, w i) L) →
+            LE.le.{0} (∑ i, HMul.hMul.{0, 0, 0} (w i) (HSub.hSub.{0, 0, 0} 1 (a i))) L
+'CHSH.Quantum.Shared.Graph.cubic' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.residual' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.residual_sq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.calibrate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.overlap_sq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.round_edge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.split' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.split_form' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.weighted' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.restrict_cost' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.aggregate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Graph.menu_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
