@@ -98,6 +98,12 @@ public import LeanSmallProblems.Erdos677BandMatch
 public import LeanSmallProblems.Erdos677Lift
 public import LeanSmallProblems.Erdos677Neighbors
 public import LeanSmallProblems.Erdos677Forms
+public import LeanSmallProblems.Erdos677Period
+public import LeanSmallProblems.Erdos677State
+public import LeanSmallProblems.Erdos677Readout
+public import LeanSmallProblems.Erdos677Row
+public import LeanSmallProblems.Erdos677Minor
+public import LeanSmallProblems.Erdos677Directions
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision

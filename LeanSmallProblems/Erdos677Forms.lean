@@ -201,7 +201,7 @@ theorem slope {m n k i j A B z l : ℕ} (hi : i < k) (hj : j < k)
   rw [hd] at hw
   exact hw.trans hf
 
-private lemma mass_gcd {m n k : ℕ} {s : Finset (ℕ × ℕ)} (hs : s ⊆ grid k) (R : ℕ) :
+lemma mass_gcd {m n k : ℕ} {s : Finset (ℕ × ℕ)} (hs : s ⊆ grid k) (R : ℕ) :
     (Overlap.mass m n k s).gcd R = ∏ z ∈ s, (packet m n k z).gcd R := by
   apply Nat.dvd_antisymm
   · unfold Overlap.mass
