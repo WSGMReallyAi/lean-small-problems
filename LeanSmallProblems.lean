@@ -508,6 +508,9 @@ public import LeanSmallProblems.RotationAxisOrbit
 public import LeanSmallProblems.RotationAxisWindow
 public import LeanSmallProblems.RotationAxisTrace
 public import LeanSmallProblems.RotationAxisPair
+public import LeanSmallProblems.RotationAxisCalibrate
+public import LeanSmallProblems.RotationAxisIndex
+public import LeanSmallProblems.RotationAxisSpread
 public import LeanSmallProblems.RotationAxisLine
 public import LeanSmallProblems.RotationAxisEnds
 public import LeanSmallProblems.RotationAxisModes
