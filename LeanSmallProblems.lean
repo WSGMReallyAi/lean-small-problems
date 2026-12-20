@@ -137,6 +137,16 @@ public import LeanSmallProblems.Erdos677Moving
 public import LeanSmallProblems.Erdos677Robust
 public import LeanSmallProblems.Erdos677Limits
 public import LeanSmallProblems.Erdos677Shadow
+public import LeanSmallProblems.Erdos677Height
+public import LeanSmallProblems.Erdos677Decode
+public import LeanSmallProblems.Erdos677Gate
+public import LeanSmallProblems.Erdos677Lock
+public import LeanSmallProblems.Erdos677Sharp
+public import LeanSmallProblems.Erdos677WindowHeight
+public import LeanSmallProblems.Erdos677Blend
+public import LeanSmallProblems.Erdos677Range
+public import LeanSmallProblems.Erdos677Leading
+public import LeanSmallProblems.Erdos677Scale
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
