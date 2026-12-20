@@ -40,6 +40,7 @@ public import LeanSmallProblems.TopKVoting.Omissions
 public import LeanSmallProblems.TopKVoting.Optimum
 public import LeanSmallProblems.TopKVoting.Pack
 public import LeanSmallProblems.TopKVoting.PackBarrier
+public import LeanSmallProblems.TopKVoting.Packing
 public import LeanSmallProblems.TopKVoting.Pair
 public import LeanSmallProblems.TopKVoting.Pairs
 public import LeanSmallProblems.TopKVoting.Paper
@@ -48,6 +49,7 @@ public import LeanSmallProblems.TopKVoting.Path
 public import LeanSmallProblems.TopKVoting.Polar
 public import LeanSmallProblems.TopKVoting.PolarLimit
 public import LeanSmallProblems.TopKVoting.Price
+public import LeanSmallProblems.TopKVoting.Priority
 public import LeanSmallProblems.TopKVoting.Projection
 public import LeanSmallProblems.TopKVoting.Quota
 public import LeanSmallProblems.TopKVoting.Quartic
