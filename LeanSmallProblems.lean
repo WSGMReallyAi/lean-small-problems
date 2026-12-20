@@ -175,6 +175,15 @@ public import LeanSmallProblems.FairSharedPair
 public import LeanSmallProblems.FairSharedMarket
 public import LeanSmallProblems.FairFourBound
 public import LeanSmallProblems.FairOrdinaryBound
+public import LeanSmallProblems.FairShareCosts
+public import LeanSmallProblems.FairSharePO
+public import LeanSmallProblems.FairShareShape
+public import LeanSmallProblems.FairShareSplit
+public import LeanSmallProblems.FairShareRoute
+public import LeanSmallProblems.FairShareRealize
+public import LeanSmallProblems.FairShareBoundary
+public import LeanSmallProblems.FairShareRange
+public import LeanSmallProblems.FairShareQuotas
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
