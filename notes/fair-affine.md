@@ -2,6 +2,8 @@
 
 [Teh 多人问题](https://arxiv.org/abs/2607.23367v1) · [原问题](../LeanSmallProblems/FairMany.lean) · [首次失败](fair-join.md) · [旧乘积判据](fair-descent.md) · [整族检查](fair-shield.md) · [Lean 公理检查](../scripts/fair/CheckAffine.lean)
 
+**后续进展**　[两人选包与 PO 族](fair-weave.md) 给出第三套无条件判据，更新固定人数的系数端点，补充共同改善的两个截面与非严格单调模型。下文保留两套旧判据的独立结论。
+
 人数 $n\ge1$、物品数 $m\ge0$ 有限，删除预算 $k\ge1$。效用随真包含严格增加，不可比的包允许同价。系数 $a,c$ 取非负实数，供给要求为
 $$m\le an+ck,\qquad\text{即}\quad m\le\lfloor an+ck\rfloor.$$
 对总和取整一次。若先分别取整，非整数 $a$ 可能给出不同答案。
