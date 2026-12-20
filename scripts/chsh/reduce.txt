@@ -1,0 +1,167 @@
+def CHSH.Quantum.Shared.Reduce.form.{u_1, u_3} : {I : Type u_1} →
+  {E : Type u_3} →
+    [inst : NormedAddCommGroup.{u_3} E] →
+      [InnerProductSpace.{0, u_3} ℝ E] → [Fintype.{u_1} I] → (I → E) → (I → ℝ) → ℝ :=
+fun {I} {E} [NormedAddCommGroup.{u_3} E] [InnerProductSpace.{0, u_3} ℝ E] [Fintype.{u_1} I] x c =>
+  ∑ i, ∑ j, HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (c i) (c j)) (inner.{0, u_3} ℝ (x i) (x j))
+structure CHSH.Quantum.Shared.Reduce.Pattern.{u_6} (I : Type u_6) : Type u_6
+number of parameters: 1
+fields:
+  CHSH.Quantum.Shared.Reduce.Pattern.link.{u_6} : I → I → ℝ
+  CHSH.Quantum.Shared.Reduce.Pattern.diag.{u_6} : ∀ (i : I), Eq.{1} (Reduce.Pattern.link.{u_6} self i i) 1
+  CHSH.Quantum.Shared.Reduce.Pattern.bound.{u_6} : ∀ (i j : I),
+      LE.le.{0} (abs.{0} (Reduce.Pattern.link.{u_6} self i j)) 1
+  CHSH.Quantum.Shared.Reduce.Pattern.chain.{u_6} : ∀ (i j k : I),
+      Ne.{1} (Reduce.Pattern.link.{u_6} self i j) 0 →
+        Eq.{1} (Reduce.Pattern.link.{u_6} self i k)
+          (HMul.hMul.{0, 0, 0} (Reduce.Pattern.link.{u_6} self i j) (Reduce.Pattern.link.{u_6} self j k))
+constructor:
+  CHSH.Quantum.Shared.Reduce.Pattern.mk.{u_6} {I : Type u_6} (link : I → I → ℝ) (diag : ∀ (i : I), Eq.{1} (link i i) 1)
+    (bound : ∀ (i j : I), LE.le.{0} (abs.{0} (link i j)) 1)
+    (chain : ∀ (i j k : I), Ne.{1} (link i j) 0 → Eq.{1} (link i k) (HMul.hMul.{0, 0, 0} (link i j) (link j k))) :
+    Reduce.Pattern.{u_6} I
+def CHSH.Quantum.Shared.Reduce.Pattern.realizes.{u_1, u_3} : {I : Type u_1} →
+  {E : Type u_3} →
+    [inst : NormedAddCommGroup.{u_3} E] → [InnerProductSpace.{0, u_3} ℝ E] → Reduce.Pattern.{u_1} I → (I → E) → Prop :=
+fun {I} {E} [NormedAddCommGroup.{u_3} E] [InnerProductSpace.{0, u_3} ℝ E] p x =>
+  (∀ (i : I), LE.le.{0} (norm.{u_3} (x i)) 1) ∧
+    ∀ (i j : I),
+      Ne.{1} (Reduce.Pattern.link.{u_1} p i j) 0 →
+        Eq.{u_3 + 1} (x i) (HSMul.hSMul.{0, u_3, u_3} (Reduce.Pattern.link.{u_1} p i j) (x j))
+def CHSH.Quantum.Shared.Reduce.Pattern.refines.{u_1} : {I : Type u_1} →
+  Reduce.Pattern.{u_1} I → Reduce.Pattern.{u_1} I → Prop :=
+fun {I} q p =>
+  ∀ (i j : I),
+    Ne.{1} (Reduce.Pattern.link.{u_1} q i j) 0 →
+      Eq.{1} (Reduce.Pattern.link.{u_1} p i j) (Reduce.Pattern.link.{u_1} q i j)
+def CHSH.Quantum.Shared.Density.edges.{u_1} : {V : Type u_1} → (V → V → ℝ) → Finset.{u_1} V → ℝ :=
+fun {V} x S => ∑ i ∈ S, ∑ j ∈ S, x i j
+def CHSH.Quantum.Shared.Density.spread.{u_1} : {V : Type u_1} → [DecidableEq.{u_1 + 1} V] → (V → ℝ) → ℕ → V → V → ℝ :=
+fun {V} [DecidableEq.{u_1 + 1} V] a k i j =>
+  ite.{1} (Eq.{u_1 + 1} i j) 0 (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (a i) (a j)) (HSub.hSub.{0, 0, 0} (↑k) 1))
+@Reduce.factor.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {F : Type u_2} {V : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : NormedAddCommGroup.{u_2} F]
+  [inst_3 : InnerProductSpace.{0, u_2} ℝ F] [inst_4 : AddCommGroup.{u_3} V] [inst_5 : Module.{0, u_3} ℝ V]
+  [FiniteDimensional.{0, u_3} ℝ V] (X : LinearMap.{0, 0, u_3, u_1} (RingHom.id.{0} ℝ) V E)
+  (Y : LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℝ) V F),
+  (∀ (c : V), LE.le.{0} (norm.{u_1} (X c)) (norm.{u_2} (Y c))) →
+    ∃ T, (∀ (v : F), LE.le.{0} (norm.{u_1} (T v)) (norm.{u_2} v)) ∧ ∀ (c : V), Eq.{u_1 + 1} (T (Y c)) (X c)
+@Reduce.norm_form.{u_1,
+    u_2} : ∀ {I : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E]
+  [inst_2 : Fintype.{u_1} I] (x : I → E) (c : I → ℝ),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_2} ((Reduce.lin.{u_1, u_2} x) c)) 2) (Reduce.form.{u_1, u_2} x c)
+@Reduce.gram_iff.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {E : Type u_2} {F : Type u_3} [inst : NormedAddCommGroup.{u_2} E]
+  [inst_1 : InnerProductSpace.{0, u_2} ℝ E] [inst_2 : NormedAddCommGroup.{u_3} F]
+  [inst_3 : InnerProductSpace.{0, u_3} ℝ F] [inst_4 : Fintype.{u_1} I] (x : I → E) (y : I → F),
+  (∀ (c : I → ℝ), LE.le.{0} (Reduce.form.{u_1, u_2} x c) (Reduce.form.{u_1, u_3} y c)) ↔
+    ∃ T, (∀ (v : F), LE.le.{0} (norm.{u_2} (T v)) (norm.{u_3} v)) ∧ ∀ (i : I), Eq.{u_2 + 1} (T (y i)) (x i)
+@Reduce.transfer.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {J : Type u_2} {E : Type u_3} {F : Type u_4} [inst : NormedAddCommGroup.{u_3} E]
+  [inst_1 : InnerProductSpace.{0, u_3} ℝ E] [inst_2 : NormedAddCommGroup.{u_4} F]
+  [inst_3 : InnerProductSpace.{0, u_4} ℝ F] [inst_4 : Fintype.{u_1} I] [inst_5 : Fintype.{u_2} J] (x : I → E)
+  (y : I → F),
+  (∀ (c : I → ℝ), LE.le.{0} (Reduce.form.{u_1, u_3} x c) (Reduce.form.{u_1, u_4} y c)) →
+    ∀ (A : I → J → ℝ) (r : J → ℝ) (z : J → F),
+      (∀ (j : J), LE.le.{0} (norm.{u_4} (z j)) (r j)) →
+        (∀ (i : I), Eq.{u_4 + 1} (y i) (∑ j, HSMul.hSMul.{0, u_4, u_4} (A i j) (z j))) →
+          ∃ w,
+            (∀ (j : J), LE.le.{0} (norm.{u_3} (w j)) (r j)) ∧
+              ∀ (i : I), Eq.{u_3 + 1} (x i) (∑ j, HSMul.hSMul.{0, u_3, u_3} (A i j) (w j))
+@Reduce.inclusion.{u_1,
+    u_2} : ∀ {I : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E]
+  (p q : Reduce.Pattern.{u_1} I) (e : E),
+  Eq.{1} (norm.{u_2} e) 1 →
+    ((∀ (x : I → E), Reduce.Pattern.realizes.{u_1, u_2} p x → Reduce.Pattern.realizes.{u_1, u_2} q x) ↔
+      Reduce.Pattern.refines.{u_1} q p)
+@Reduce.exposed.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  (x y : E),
+  Eq.{1} (norm.{u_1} x) 1 → LE.le.{0} (norm.{u_1} y) 1 → LE.le.{0} 1 (inner.{0, u_1} ℝ x y) → Eq.{u_1 + 1} y x
+@Reduce.rigid.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {J : Type u_2} {E : Type u_3} [inst : NormedAddCommGroup.{u_3} E]
+  [inst_1 : InnerProductSpace.{0, u_3} ℝ E] [inst_2 : Fintype.{u_2} J] (w : J → ℝ) (x : I → E) (v : J → I → E),
+  (∀ (j : J), LE.le.{0} 0 (w j)) →
+    Eq.{1} (∑ j, w j) 1 →
+      (∀ (i : I), Eq.{1} (norm.{u_3} (x i)) 1) →
+        (∀ (j : J) (i : I), LE.le.{0} (norm.{u_3} (v j i)) 1) →
+          (∀ (i : I), Eq.{u_3 + 1} (x i) (∑ j, HSMul.hSMul.{0, u_3, u_3} (w j) (v j i))) →
+            ∀ {j : J}, LT.lt.{0} 0 (w j) → Eq.{max (u_1 + 1) (u_3 + 1)} (v j) x
+@Density.delete_mass.{u_1} : ∀ {V : Type u_1} [inst : DecidableEq.{u_1 + 1} V] (a : V → ℝ) (S : Finset.{u_1} V),
+  Eq.{1} (∑ i ∈ S, ∑ j ∈ Finset.erase.{u_1} S i, a j)
+    (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Finset.card.{u_1} S)) 1) (∑ j ∈ S, a j))
+@Density.delete_edges.{u_1} : ∀ {V : Type u_1} [inst : DecidableEq.{u_1 + 1} V] (x : V → V → ℝ),
+  (∀ (i : V), Eq.{1} (x i i) 0) →
+    ∀ (S : Finset.{u_1} V),
+      Eq.{1} (∑ i ∈ S, Density.edges.{u_1} x (Finset.erase.{u_1} S i))
+        (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Finset.card.{u_1} S)) 2) (Density.edges.{u_1} x S))
+@Density.average.{u_1} : ∀ {V : Type u_1} (x : V → V → ℝ),
+  (∀ (i : V), Eq.{1} (x i i) 0) →
+    ∀ (a : V → ℝ) {k : ℕ},
+      LE.le.{0} 2 k →
+        ∀ (S : Finset.{u_1} V),
+          LE.le.{0} k (Finset.card.{u_1} S) →
+            (∀ T ⊆ S,
+                Eq.{1} (Finset.card.{u_1} T) k →
+                  LE.le.{0} (Density.edges.{u_1} x T) (HMul.hMul.{0, 0, 0} 2 (∑ j ∈ T, a j))) →
+              LE.le.{0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑k) 1) (Density.edges.{u_1} x S))
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (↑(Finset.card.{u_1} S)) 1))
+                  (∑ j ∈ S, a j))
+@Density.attain.{u_1} : ∀ {V : Type u_1} [inst : DecidableEq.{u_1 + 1} V] (a : V → ℝ) (k : ℕ) (S : Finset.{u_1} V),
+  Eq.{1} (Density.edges.{u_1} (Density.spread.{u_1} a k) S)
+    (HDiv.hDiv.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (↑(Finset.card.{u_1} S)) 1)) (∑ i ∈ S, a i))
+      (HSub.hSub.{0, 0, 0} (↑k) 1))
+@Density.feasible.{u_1} : ∀ {V : Type u_1} [inst : DecidableEq.{u_1 + 1} V] (a : V → ℝ),
+  (∀ (i : V), LE.le.{0} 0 (a i)) →
+    ∀ {k : ℕ},
+      LE.le.{0} 2 k →
+        ∀ (S : Finset.{u_1} V),
+          LE.le.{0} (Finset.card.{u_1} S) k →
+            LE.le.{0} (Density.edges.{u_1} (Density.spread.{u_1} a k) S) (HMul.hMul.{0, 0, 0} 2 (∑ i ∈ S, a i))
+@Density.pair_mean.{u_1} : ∀ {V : Type u_1} (a : V → ℝ) (S : Finset.{u_1} V),
+  LE.le.{0} 2 (Finset.card.{u_1} S) →
+    ∀ (p : ℝ),
+      (∀ (i : V),
+          Membership.mem.{u_1, u_1} S i →
+            ∀ (j : V),
+              Membership.mem.{u_1, u_1} S j →
+                Ne.{u_1 + 1} i j → LE.le.{0} (HAdd.hAdd.{0, 0, 0} (a i) (a j)) (HMul.hMul.{0, 0, 0} 2 p)) →
+        LE.le.{0} (∑ i ∈ S, a i) (HMul.hMul.{0, 0, 0} (↑(Finset.card.{u_1} S)) p)
+@Density.upper.{u_1} : ∀ {V : Type u_1} (x : V → V → ℝ),
+  (∀ (i : V), Eq.{1} (x i i) 0) →
+    ∀ (a : V → ℝ),
+      (∀ (i : V), LE.le.{0} 0 (a i)) →
+        ∀ {k : ℕ},
+          LE.le.{0} 2 k →
+            ∀ (U : Finset.{u_1} V),
+              (∀ T ⊆ U,
+                  LE.le.{0} (Finset.card.{u_1} T) k →
+                    LE.le.{0} (Density.edges.{u_1} x T) (HMul.hMul.{0, 0, 0} 2 (∑ j ∈ T, a j))) →
+                ∀ (p : ℝ),
+                  (∀ (i : V),
+                      Membership.mem.{u_1, u_1} U i →
+                        ∀ (j : V),
+                          Membership.mem.{u_1, u_1} U j →
+                            Ne.{u_1 + 1} i j → LE.le.{0} (HAdd.hAdd.{0, 0, 0} (a i) (a j)) (HMul.hMul.{0, 0, 0} 2 p)) →
+                    LE.le.{0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Finset.card.{u_1} U)) 1) (∑ i ∈ U, a i))
+                        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑(Finset.card.{u_1} U)) (HSub.hSub.{0, 0, 0} (↑k) 1))
+                          p) →
+                      ∀ S ⊆ U,
+                        LE.le.{0} 2 (Finset.card.{u_1} S) →
+                          LE.le.{0} (Density.edges.{u_1} x S)
+                            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑(Finset.card.{u_1} S)) p)
+'CHSH.Quantum.Shared.Reduce.factor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reduce.norm_form' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reduce.gram_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reduce.transfer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reduce.inclusion' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reduce.exposed' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reduce.rigid' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Density.delete_mass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Density.delete_edges' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Density.average' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Density.attain' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Density.feasible' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Density.pair_mean' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Density.upper' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
