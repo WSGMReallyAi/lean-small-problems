@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Overlapping quantum reports with unrestricted alphabets},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{c392867ece2340104c51d0e49e622c655ed91f52}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}OVERLAPPING REPORTS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\om}{\omega}
+\newcommand{\ph}{\varphi}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\stitch}{\href{\base/notes/chsh-stitch.pdf}{block note}}
+\newcommand{\batch}{\href{\base/notes/chsh-batch.pdf}{allocation note}}
+\newcommand{\ls}{\lesssim}
+\newcommand{\tagref}{\href{\base/notes/chsh-tag.pdf}{tag note}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\supp}{\mathrm{supp}}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad QUANTUM INFORMATION}\par
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Overlapping quantum reports\\with unrestricted alphabets\par}
+\medskip
+A partner reports a prediction for every member of any requested $k$-subset of a spectator's $n$ settings. Each entry has disagreement probability at most $\eta$. Can we reproduce the original joint law with a single classical answer table at the spectator?
+
+\barbox{\textbf{A logarithmic gap.} Write $r=n\eta/k$. For $2\le k\le n$, $0<\eta\le1$, the worst optimal total variation errors satisfy
+\[
+ \frac1{32}\min(1,\sqrt r)\le E_w\le E_f
+ \le \min\{1,C\sqrt{r\log(2n/\eta)}\}.
+\]
+The constant $C$ is absolute. The finite output alphabets may grow arbitrarily fast. At zero budget both errors vanish.}
+
+\step{Power laws.} If $k\asymp n^\beta$ and $\eta\asymp n^{-\alpha}$, with $0\le\beta\le1$, then
+\[
+ E_w\longrightarrow0\quad\Longleftrightarrow\quad
+ E_f\longrightarrow0\quad\Longleftrightarrow\quad\alpha>1-\beta .
+\]
+In the convergent range the lower and upper bounds have the same polynomial exponent. For example, $k=\lfloor n/2\rfloor$ and $\eta=n^{-1/3}$ give bounds of orders $n^{-1/6}$ and $n^{-1/6}\sqrt{\log n}$.
+
+\step{Method.} A second random code lets us analyze the entire retained tuple by conditional entropy, with a finite continuity budget. We expose each tag comparison separately in a binary tree. A random thinning argument limits the information loss at one level. Finally we combine different spectator sites by summing squared errors.
+
+\entry{Research draft prepared with OpenAI Codex. This note uses the companion proofs linked on page 2. Its quantum and entropy arguments are paper proofs. The last page identifies the Lean lemmas and remaining gaps.}
+
+\page{Model and several sites}
+Alice, a partner $U$ and spectators $s$ share a commuting-operator strategy. Original inputs have a Cartesian menu. Outputs are finite for each input. At site $s$, $U$ has a supplementary question for each $k_s$-subset of $n_s$ settings, with $2\le k_s\le n_s$. Its answer is a tuple from one measurement. For every included setting, the unconditional probability of disagreement with that spectator when asked the setting is at most $\eta_s$. Different questions at $U$ need not be compatible.
+
+An input-independent seed chooses a quantum strategy for Alice and one receiver. The other receivers respond locally. Shared and private randomness are unrestricted. Minimize worst-input TV on all original outputs, then take the supremum over passing sources and finite alphabets, allowing arbitrary original menus for Alice and $U$. The chosen partner is always $U$ for $E_f$. For $E_w$ it can depend on the seed, from a list containing $U$.
+
+\barbox{\textbf{Several-site theorem.} With $r_s=n_s\eta_s/k_s$, set
+\[
+ R=\sum_s r_s,\qquad L=\sum_{s:\,\eta_s>0}r_s\log(2n_s/\eta_s).
+\]
+For the prescribed tests,
+\[
+ \tfrac1{32}\min(1,\sqrt R)\le E_w\le E_f\le\min(1,C\sqrt L).
+\]
+The lower construction uses binary spectators. Alice and $U$ may have growing alphabets. The upper construction works for each source, including sources satisfying extra tests.}
+
+We prove the finite result first. Page 12 treats arbitrary site sets with finite observed contexts. For one site the sufficient vanishing condition is $r\log(2k)\to0$, since $\log(2n/\eta)=\log(2k/r)$ and $r\log(1/r)\to0$ when $r\downarrow0$. Necessity of the logarithm is open.
+
+\step{Growing site count.} For $s(n)\asymp n^\gamma$ sites with $n$ settings each, common $k\asymp n^\beta$ and $\eta\asymp n^{-\alpha}$, both errors tend to zero exactly for $\alpha>1-\beta+\gamma$. More generally, if $0<R<\infty$ and $w_s=r_s/R$, then $L/R=\log(2/R)+\sum w_s\log k_s+\HH(w)$, omitting zero weights.
+
+\step{Dependencies.} We use the standard-form and product lemmas in the \stitch, the sample and tag estimates in the \tagref, and the overlap argument of the \batch. The essential formulas are recalled below. All entropies are in nats. The notation $\ls$ hides only absolute constants.
+\entry{Single-setting sites can measure in advance for free. The lower theorem assumes no additional restrictive tests. The worst case allows different sources at different parameter values.}
+
+\page{From a list to a physical operation}
+Dilate finite spectator and partner measurements locally to projections. For one spectator take a standard form $(\cA,K,J,\mathcal P)$ of its von Neumann algebra and its state $\om$ with natural cone vector $\xi$. A record is a list of subnormalized normal positive functionals $\sigma_a$ summing to $\om$. Write $v_a$ for their cone vectors. For a question $j$ with projections $P_b$ set
+\[
+ D_j=I-\sum_b P_b JP_bJ,\qquad
+ t_j(v)=\sum_a\|D_jv_a\|^2
+ =\tfrac12\sum_{a,b}\|(P_b-JP_bJ)v_a\|^2 .
+\]
+$D_j$ is a projection. The following facts are proved on pages 3--8 of the \stitch.
+
+\step{Splitting.} If the functionals split further by a prediction of $j$ with total wrong mass $p$, then $t_j(v)\le2p$. In particular $t_j(\xi)\le2\eta$. This uses the positive form $\operatorname{Re}\ip{JXJv_a}{Yv_a}$ on self-adjoint observables. A partner report supplies such a splitting by grouping the outcomes of its measurement.
+
+\step{Realization.} There exist $C_a\in\cA$ with $C_a\xi=v_a$, $\sum C_a^*C_a=I$ and $\sum_a\om(C_a^*\,\cdot\, C_a)=\om$. Extend the isometry $X\xi\mapsto(Xv_a)_a$ by zero and reflect its commutant components by $J$. Include the unused projection as one extra outcome with zero vector and give it any legal record.
+
+\step{Accumulation.} For a sequence of these operations, write $K_p$ for the ordered products along the prefix records $p$. If each preceding operation has $t_j(v)\le g_l$, then
+\[
+ \left(\sum_{p,b}\|[P_b,K_p]\xi\|^2\right)^{1/2}
+ \le4\sqrt{\eta}+2\sqrt{\sum_{l\ {\rm preceding}}g_l}.\tag{1}
+\]
+The proof uses the positive symmetric contraction property of $X\mapsto\sum C_a^*XC_a$ in the form at $\xi$. The individual operators need not commute. The actual operation on the source uses the same algebra elements. Any squared norm involving only the spectator algebra transfers by equality of the local state.
+\entry{We suppress the site index until page 12. Tags, codes, flags and samples used within one construction are finite.}
+
+\page{A sample of later settings}
+Take $0<\eta\le1/40$; larger values are covered by the trivial bound. Put
+\[
+ m=\lfloor k/2\rfloor,\quad h=k-m,\quad
+ N=\lceil4n/\eta\rceil,\quad B=N^{32},\quad \tau=N^{-24}.
+\]
+Order the settings in blocks of size $m$ with a possible shorter last block. Fix a block $A$ of size $b\le m$. For any probability distribution $p$ on later questions take $S=(J_1,\dots,J_h)$ independent with law $p$. Fix for each sample one test covering $A$ and all its distinct draws. At the final block take a fixed covering test, with no later constraints.
+
+\step{Transfer.} Suppose a procedure produces, conditional on $S$, a record $Z$ and quantum side $Q$ with marginal $\om$ on $Q$ alone. Denote the averaged list's cone vectors by $v$ and those conditional on $J_a=j$ by $v^{a,j}$. Then
+\[
+ \EE_{j\sim p}t_j(v)
+ \le\frac2h\sum_{a=1}^h\EE_{j\sim p}t_j(v^{a,j})
+       +\frac4h\II(S:ZQ).\tag{2}
+\]
+For normal states the squared cone distance is bounded by twice Araki relative entropy, by the projective comparison in the \stitch\ and classical squared Hellinger distance. Apply this to the direct sum indexed by $Z$ and use $\|D_j x\|^2\le2\|D_jy\|^2+2\|x-y\|^2$. The summed information of independent draws is at most the information of $S$. See page 5 of the \tagref.
+
+\step{Entropy convention.} For classical $X$ use
+$\HH(X|Q)=\HH(X)-\sum_x p_x\DD(\rho_x\|\bar\rho)$.
+The chain rule follows from Donald's identity. Data processing gives strong subadditivity, and $0\le\HH(X|Q)\le\log |X|$. At half predual distance $d$, conditional entropies of $X$ differ by at most
+\[
+ d\log |X|+(1+d)H_2(d/(1+d)),\tag{3}
+\]
+where $H_2$ denotes binary entropy. This follows by applying the binary mixing estimate to a common mixture built from the positive and negative parts of the state difference. No quantum side entropy is subtracted.
+\entry{The final operation needs a single list for all later questions. A minimax step on page 11 makes the bound uniform.}
+
+\page{Tags and a fresh report}
+Independently assign to each original answer $x$ at each $i\in A$ a uniform tag $F_i(x)\in[B]$. For fixed $F$, apply (2) to a preliminary sample and record only the reported tags. Each tag is predictable from the actual spectator measurement with error at most $\eta$. Thus the information in (2) is bounded by $b[H_2(\eta)+\eta\log B]$. The sampled later settings still have their predictions. Realize the averaged tag list by operators $C_z$ indexed by tag tuples, allowing one duplicate for the unused projection. Write $u_z=C_z\xi$. Then
+\[
+ \EE_j t_j(u)\ls\eta\log N,\quad
+ t_i(u)\le2\eta,\quad
+ \sum_z\|(I-P^F_{i,z_i})u_z\|^2\le\eta \quad(i\in A),\tag{4}
+\]
+where $P^F$ groups actual answers by their tags. The second inequality uses the original ungrouped predictions.
+
+\step{Validation.} Draw a fresh sample $S$ independent of $F$. Let $a$ be its full block report with conditional cone vectors $v_{S,a}$ independent of $F$. Given $S,a$, apply the tag operation, obtaining $z$ and vector $C_zv_{S,a}$. Define
+\[
+ Y_i=F_i(a_i),\quad M_i=\mathbf1_{z_i\ne Y_i},\qquad
+ K_i=\begin{cases}a_i&M_i=0,\\ \bot&M_i=1.\end{cases}
+\]
+Keep $Z=(F,Y,z,M,K)$. There is no whole-block rejection. As on page 7 of the \tagref, $\pr(M_i=1)\le20\eta$. To recall the estimate, insert the input projection for tag $z_i$. Wrong components cost at most $2\eta$, and the remaining term is at most $2\sum_z\|C_z(I-P^F_{i,z_i})\xi\|^2\le18\eta$ by inserting $JP^F_{i,z_i}J$.
+
+\step{After validation.} A prediction of $j$ in the fresh test still has wrong mass at most
+\[
+ 2\eta+2\sum_{z,c}\|[P_{jc},C_z]\xi\|^2
+ \le2\eta+8(t_j(\xi)+t_j(u)).
+\]
+Use the refined functionals for its original prediction and commute through $C_z$. Consequently a retained answer has unconditional wrong mass at most $34\eta$. Moreover $\EE_j t_j(v^{a,j})\ls\eta\log N$ in (2), by splitting and (4).
+\entry{It remains to bound the information of the full retained tuple without dependence on the original alphabet size.}
+
+\page{Two resolutions of the tag readout}
+Keep a coherent register for the tag operation by the isometry $Vv=(C_zv)_z$. It belongs to the matrix amplification of the spectator algebra as a column. At fixed $F,Y$, all compatibility checks are diagonal projections on the $z$ register. We will use two resolutions: reading all of $z$, or only checking $z_i=Y_i$ while retaining coherence among the matching records.
+
+Fix $i$. For the pre-measurement cutoff define
+\[
+ L_x=\EE_F\sum_{z:z_i=F_i(x)}C_z^*C_z,\qquad
+ G_x=\mathbf1_{[\tau,1]}(L_x).
+\]
+By the centered tag estimate on page 8 of the \tagref,
+\[
+ \sum_x(L_x-I/B)^2\preceq I,\qquad
+ \sum_x G_x\preceq4\tau^{-2}I.\tag{5}
+\]
+Indeed the functions $\mathbf1_{F_i(x)=d}-1/B$ of $(F,d)$ are orthogonal with squared norm at most one. Apply vector-valued Bessel to the tag effects acting on a fixed vector. Dependence of $C$ on the entire $F$ is allowed.
+
+\step{Transport.} Let $A$ temporarily denote a branch operator, either $C_z$ or $\Pi_i V$, where $\Pi_i$ selects $z_i=Y_i$. For that branch put
+\[
+ E_x=\mathbf1_{[\lambda,1]}(AG_xA^*),\qquad
+ \sum_x E_x\preceq L I,\quad L=4\tau^{-2}/\lambda .
+\]
+Fixing $Y$ for the coarse branch ensures the same $A$ for every candidate $x$. We have $\|(I-E_x)AG_x\|^2\le\lambda$ by multiplication with its adjoint. For a fixed true $x=a_i$ and $v=v_{S,a}$, the low part $(I-G_x)v$ has expected squared matching mass at most $\tau\|v\|^2$ by the definition of $L_x$. Hence
+\[
+ \EE_F\sum_{\rm matching\ branches}\|(I-E_x)Av\|^2\le4\tau\|v\|^2,\tag{6}
+\]
+taking $\lambda=\tau/(2B^b)$ for the full readout and $\lambda=\tau$ for the single matching branch. Sum (6) over the raw records and average over samples. The expectation in (6) is over the original random functions, before any conditioning on the value of $Y$.
+\entry{The two list bounds have very different logarithms. The large one, $O(b\log N)$, will set an auxiliary code size only. At a single matching branch it is $O(\log N)$.}
+
+\page{Recovering an auxiliary code}
+Write $W=(F,Y,z,M)$. Independently choose a uniform random function $G'_i$ from each original alphabet to a code alphabet of size $D=\lceil L/\tau\rceil$, with $L$ from the full readout on page 6. Keep erasures distinct. Let $G'$ denote these functions and let $X_i=G'_i(K_i)$ with this convention. In particular $\log(D+1)\ls b\log N$.
+
+\barbox{\textbf{Recovery.} From $W,G',X,Q$ there is a channel which reconstructs $K$ and returns a quantum side register. The joint output, including the untouched sample $S$, differs from the original $S,W,K,Q$ by at most $4\sqrt{5b\tau}$ in half predual norm.}
+
+On each retained coordinate test in fixed order the projections $E_x$ from page 6 whose labels have the supplied code. Return the unique passing label, using a fixed default if necessary. For the correct path require that only the true projection passes. Skip erased coordinates. For a fixed input vector, the sum of individual rejection costs along that path includes the true miss and the false hits. Each false label collides with probability $1/D$, hence the expected false cost per coordinate is bounded by $L/D\le\tau$ times the squared norm. The true cost averages to at most $4\tau$ by (6).
+
+For successive correct projections $R_l$, using $I-E_x$ for a false candidate, the overlap form of the quantum union bound gives
+\[
+ 2\|v\|^2-2\operatorname{Re}\ip{v}{R_d\cdots R_1 v}
+ \le4\sum_l\|(I-R_l)v\|^2 .
+\]
+It follows by telescoping the potential $4\operatorname{Re}\ip{v}{w}-\|w\|^2$, as in the \stitch. Compare the isometry of all paths to the same input with its ideal deterministic correct path appended. The mean squared distance is at most $20b\tau$. Trace out the path and use Cauchy--Schwarz. This proves the stated conservative bound, including the side register.
+
+By (3), $|S|\le n^n$ and data processing,
+\[
+ \II(S:ZQ)\le\II(S:W,G',X,Q)+O(\eta).\tag{7}
+\]
+The code is independent of the raw ensemble. It is only used to bound information and is never decoded by the simulator.
+\entry{This comparison requires returning the quantum side information. Correct decoding probabilities alone would not justify (7).}
+
+\page{What a partial readout costs}
+For an ensemble indexed by a finite classical variable $X$ and quantum side $Q$, consider dephasing by orthogonal projections, that is, deleting off-diagonal blocks. Let $\Delta$ denote this operation on states. With $\rho=\sum p_x\rho_x$ the mean, the increase in $\HH(X|Q)$ equals
+\[
+ \sum_x p_x c(\rho_x)-c(\rho),\qquad
+ c(\nu)=\DD(\nu\|\Delta\nu).\tag{8}
+\]
+To prove this, represent $\Delta$ by a uniform average of diagonal phase unitaries. Compute the information of the pair consisting of $X$ and the independent phase index in the two chain-rule orders. The phase information for fixed input $\nu$ equals $c(\nu)$ by unitary invariance.
+
+If the block label is $J$, then $c(\nu)\le\HH_\nu(J)$. Purify in a representation, dephase the vector state, compute relative entropy in the span of the orthogonal components, and restrict to the original algebra. Thus the cost is at most the entropy of the outcome. The argument applies conditional on classical flags by averaging.
+
+\step{A noisy comparison.} Given fixed $F,Y$, mark a coordinate if $z_i=Y_i$ and a private fair coin comes up heads. Write $U_i$ for this auxiliary mark. Use the efficient instrument, with one diagonal Kraus operator for each outcome, whose entries are the square roots of its conditional probabilities. It preserves coherence within the matching subspace on the marked outcome. To see the loss bound, coherently append the coin outcome with amplitudes $\sqrt{\pr(U_i=u|z)}$, then dephase just this new register.
+
+The fine term of (8) is at most $\log 2$. The mean term is at least $\pr(z_i=Y_i)\log 2$: measure $z$ in both states of its relative entropy and discard the old side. Given $z$, the appended state is pure before dephasing and has entropy $\log 2$ after dephasing on matches, zero otherwise. Data processing proves the lower bound. Therefore
+\[
+ \Delta\HH(X|Q)\le\pr(z_i\ne Y_i)\log 2.\tag{9}
+\]
+The isometry preceding the dephasing preserves information by reversibility on its range. Other coordinates' mark instruments commute with this one and preserve the marginal law of $z$ when outcomes are averaged.
+\entry{The fair coin cancels the cost of marking a correct answer in (8). A sharp comparison would instead cost up to the binary entropy of its mismatch.}
+
+\page{One coordinate on the tree}
+At a leaf apply only its own mark instrument to the coherent register, keeping the mark flag and the remaining side. Retain $X_i$ if marked, and use a fixed blank otherwise. Denote this variable by $X_i^\circ$. With $F,Y,G'$ known, we show
+\[
+ \HH(X_i^\circ|Q_{\{i\}},F,Y,G')\ls\eta\log N,\tag{10}
+\]
+where the subscript indicates the marks already performed. On the marked branch the vector is $2^{-1/2}\Pi_iVv_{S,a}$. The projections $VP_{ix}V^*$, with unused space assigned arbitrarily, guess the true label with unconditional error $O(\eta)$ there. Before applying $\Pi_i$ the error is at most $\eta$; the summed squared change caused by $\Pi_i$ is the mismatch probability, at most $20\eta$. Group these projections by the auxiliary code to guess $X_i$.
+
+\step{Entropy despite large output sets.} Use the single-branch $E_x$ from page 6. Its sum bound is $L_0=4\tau^{-3}$ and its true mean miss on marked branches is at most $4\tau$. For each code symbol $c$ use the positive test effect
+\[
+ A_c=(1-2\gamma)P'_c+
+   \frac{\gamma}{L_0}\sum_{x:G'_i(x)=c} E_x+\frac{\gamma}{D}I,
+ \qquad \gamma=\eta,
+\]
+where $P'_c$ is the grouped guess. The sum is at most $I$. For known unmarked flags the conditional entropy is zero.
+
+As in the \tagref, the conditional entropy is bounded by the expected negative log spectral value of the effect for the true code. Indeed apply data processing to each true state's relative entropy against the mean, measuring that effect. The scalar variational inequality with test $\log y$ and classical cross entropy give the bound since the mean test masses sum to at most one.
+
+Writing $y$ for the measured spectral value, $\EE(1-y)=O(\eta)$ on marked branches in unnormalized average. For $s>0$,
+\[
+ \pr(y\le s,\ {\rm marked})\le 2s L_0/\gamma+8\tau .
+\]
+Split the input at $E_x$, using $\|\mathbf1_{[0,s]}(A_c)E_x\|^2\le sL_0/\gamma$ for the true label. Integrate $-\log y$: above $1/2$ use $2(1-y)$, up to log depth $\log(L_0/\gamma^2)$ use probability $O(\eta)$, then use the displayed tail until $\log(D/\gamma)$. The result is $O(\eta\log N+\tau b\log N)$, giving (10).
+\entry{The test for a code symbol includes all labels mapping to it. No orthogonality of their spectral cutoffs is required.}
+
+\page{The complete record costs one level at a time}
+Condition throughout on the classical $F,Y,G'$. For $A'$ a subset of the block, let $Q_{A'}$ be the coherent tag side after exactly the mark instruments in $A'$, including their classical outcomes. Define
+\[
+ f(A')=\HH(X_{A'}^\circ|Q_{A'},F,Y,G').
+\]
+For disjoint children $A',A''$ use conditional subadditivity and then (9) on the sibling's coordinates. The instruments have diagonal Kraus operators in the same register, so both orders give the same parent. This gives
+\[
+ f(A'\cup A'')\le f(A')+f(A'')+
+   \sum_{i\in A'\cup A''}\pr(M_i=1)\log 2 .
+\]
+Each sibling measurement is charged once at this split. Divide as evenly as possible down to singletons. The depth is at most $\lceil\log_2 b\rceil$. From (10) we get $f(A)\ls b\eta\log N$.
+
+Now read the entire tag register $z$. The additional entropy loss is at most $\HH(z|F,Y)$ by (8). Ignoring the zero-mass extra outcome,
+\[
+ \HH(z|F,Y)\le b[H_2(20\eta)+20\eta\log B]\ls b\eta\log N .
+\]
+Once $z$ is read, the post-measurement side at each $z$ is unchanged by the auxiliary marks: their Kraus operators were scalar at fixed $z$. The joint law is precisely the original one with independent fair coins and marking only on matches.
+
+\step{Restoring the full tuple.} Conditional on $W,G'$ and the final side $Q$, the erased coordinates are known. Give all the coins as additional classical side information. The marked tuple, with those coins and the mismatch mask, determines the restriction of $X$ to the random half-subset $J$ selected by the coins, including its already erased coordinates. By the chain rule and strong subadditivity,
+\[
+ \tfrac12\HH(X|W,G',Q)
+ \le \EE_J\HH(X_J|W,G',Q)
+ \le f(A)+\HH(z|F,Y).
+\]
+The first inequality follows by expanding the coordinates in a fixed order and conditioning each term on all preceding entries. The second uses the preceding dephasing estimate and that conditioning on extra coins cannot increase entropy.
+\entry{The coins only appear in the argument. Every matching coordinate is kept in the actual record. In particular there is no constant erasure probability in the simulator.}
+
+\page{Uniform local approximation}
+In (7), $\II(S:W,G',Q)\le\HH(Y|F,Q_{\rm in})\ls b\eta\log N$. Indeed the input spectator marginal is independent of the sample, the auxiliary functions are independent, and the operation producing $z,Q$ is a channel given $F$. The mask is determined by $Y,z$. The input conditional entropy bound follows by predicting each tag from its actual measurement. Thus page 10 gives
+\[
+ \II(S:ZQ)\ls b\eta\log N,\qquad
+ \EE_{j\sim p}t_j(v)\ls\eta\log N ,
+\]
+by (2), $b\le h$, and page 5. All coordinate error guarantees are independent of $p$. The vectors of later costs are finite dimensional. Mixing lists with their choice flagged makes the costs affine. Separation of the convex hull from the coordinatewise upper box, with arbitrarily small slack, would give a nonnegative separating direction, contradicting the estimate for its normalized distribution. This gives a single operation for all later inputs.
+
+\step{A common spectator POVM.} Perform the block operations in order. Map erasures to a fixed legal answer. For a given $j$, let $K_p$ denote prefix products, $C_a$ its own block operators, and $d(a)$ the decoded answer. Then
+\[
+ \sum_{p,a,c}\|C_a K_p P_c\xi-\mathbf1_{d(a)=c} C_a K_p\xi\|^2
+ \ls (n/k)\eta\log N .\tag{11}
+\]
+Insert $C_a P_cK_p\xi$ and use (1), with at most $n/m\le3n/k$ earlier blocks. For the rest, stationarity of the prefix reduces the squared error to the sum for $(C_a P_c-\mathbf1_{d(a)=c} C_a)\xi$. Insert $JP_cJ$; the two squared costs are at most $4\eta$ and twice the total decoded error, bounded by $2(34+20)\eta$. This proves (11).
+
+Appending suffixes does not change the distance. If $F_c$ is the marginal effect of the resulting record POVM, the left side is $2-2\sum_c\operatorname{Re}\om(P_c F_c)$. Dilate the whole record locally and call its projective marginals $R_c$. In the original strategy, enlarged by its ancilla, this is exactly $\sum_c\|(P_c-R_c)\psi\|^2$. No right operator needs to be transported to the original strategy.
+\entry{At zero budget one may use the exact pair construction or take arbitrarily small positive bounds for the infimum. The zero-error statement here concerns the value of the infimum.}
+
+\page{Several spectators and the converse}
+For each actual site question, take a partner prediction projection $M_c$ from any covering test. Write
+\[
+ a_s=\tfrac12\sum_c\|(P_c-M_c)\psi\|^2,\qquad
+ b_s=\tfrac12\sum_c\|(M_c-R_c)\psi\|^2.
+\]
+We have $a_s\le\eta_s$ and $b_s\ls r_s\log(2n_s/\eta_s)$ by (11). For $K_s=\sum_c P_cR_c$, any contraction $W$ commuting with all three lists satisfies
+\[
+ \operatorname{Re}\ip{\psi}{(I-K_s)W\psi}\le2(a_s+b_s).
+\]
+Expand with $A_c=P_c-M_c$, $B_c=M_c-R_c$: $I-K_s=\sum_c[(A_c^2+B_c^2)/2+A_cB_c]$. Use Cauchy--Schwarz as on page 7 of the \batch. Each $K_s$ is contractive. Take $W$ to be the subsequent product of spectator overlaps. Telescope, then refine the two lists by square roots of joint Alice--partner effects. Cauchy--Schwarz yields $\tv^2\le4\sum_s(a_s+b_s)$. Measure the local record POVMs in advance and use their joint outcomes and conditional states as the simulator. The different $M$ lists never need to commute with one another.
+
+\step{Lower bound.} For $R>0$, choose site $s$ with probability $r_s/R$. On that site use the binary perfect matching construction on page 3 of the \tagref\ with tilt $t=\min(1/2,\sqrt R)$. Other sites are constant. Alice has one input and returns the selected site and matching. The active site's conditional disagreement at a tested vertex is at most $3k_st^2/(4n_s)$. After multiplying by $r_s/R$ this fits $\eta_s$. Sample an active-range vertex independently at every site before seeing the flag. Use the selected site's edge statistic. For any simulator, conditioning on Alice's only output makes the receiver law local after refining the seed. Thus $4\tv\ge t/4$, giving the claimed bound. Here TV denotes worst-context error.
+
+\step{Arbitrary sites.} For finite observed contexts use the upper construction on every finite restriction. Compactness of probability measures on the product of spectator answer tables and the weak-star state space of the original Alice--partner algebra gives one unrestricted seed law by the finite intersection property. Cylinder evaluations are continuous. Lower bounds use finite selections with constant answers outside. Take suprema over finite sums.
+\entry{The lower construction does not require unbounded output alphabets at the spectators. The original Alice and partner alphabets are allowed to grow.}
+
+\page{Verification and open questions}
+\step{What remains.} With one spectator and arbitrary finite alphabets, $r\to0$ is necessary and $r\log(2k)\to0$ is sufficient. For $k=\lfloor n/2\rfloor$ and $\eta=1/\log n$, the theorem alone does not decide convergence. It does decide every case $\eta=n^{-\alpha}$ with $\alpha>0$ at this same $k$. If the number of spectator answers is bounded uniformly, the \tagref\ already gives the exact vanishing criterion $r\to0$. No matching logarithmic obstruction is asserted.
+
+\step{Earlier tools.} For classical compression with quantum side information see Renes and Renner, \arx{1008.0452}. For sequential decoding see Wilde, \arx{1303.0808}, and for quantum union bounds see \arx{1804.08144}. Conditional quantum Shearer inequalities appear in \arx{1909.02383}, Proposition III.2. We use the classical-register case and include its short argument. For normal-state relative entropy and the finite-ensemble chain rule see the references on page 12 of the \tagref. This targeted check does not establish priority for the full result.
+
+\step{Lean.} The \src{SharedTree}{CHSHSharedTree} module at revision \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{c392867}} and the \href{\base/scripts/chsh/tree.txt}{audit} cover eleven declarations. These include the correct-path overlap bound from collision constraints, aggregation on a supplied split tree, a scalar thinning comparison given chain inequalities, the scalar cost cancellation, and the product and TV estimates from compatible projection lists and a refinement hypothesis.
+{\small\begin{verbatim}
+lake build LeanSmallProblems.CHSHSharedTree
+lake env lean scripts/chsh/Tree.lean
+lake env leanchecker -v LeanSmallProblems.CHSHSharedTree
+\end{verbatim}}
+The operator constructions, spectral estimates, information identities, existence and use of the particular tree, all physical translations, asymptotic theorems and lower constructions remain paper arguments. The module does not formalize the complete results. No independent review is claimed.
+
+\step{Reading order.} For a focused check, first verify the two resolutions on page 6, the side-preserving decoding on page 7, and the conditional dephasing accounting on pages 8--10. These steps remove the per-coordinate charge for the full transcript.
+\entry{Companions: \tagref, \stitch, \batch. The supplementary package contains the three proofs and their verification records.}
+\label{last}
+\end{document}
