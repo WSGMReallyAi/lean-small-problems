@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={The exact cost of a new joint prediction},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{58a45e5df0366aea0d9bf4ea422b358430701d80}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}JOINT PREDICTION}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\pre}[2]{\href{\base/notes/chsh-#1.pdf}{#2}}
+\newcommand{\ls}{\lesssim}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pack}{L_{\rm pack}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ST}{\operatorname{STAB}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\Idop}{\mathbf I}
+\newcommand{\ch}{\chi_{\rm f}}
+\newcommand{\im}{\operatorname{Im}}
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE\quad / \quad PREDICTION WITH QUANTUM SIDE INFORMATION\par}
+\vspace{11pt}
+{\sffamily\bfseries\color{ink}\fontsize{24}{29}\selectfont
+The exact cost of a new joint prediction\par}
+\vspace{7pt}
+Suppose a partner can perfectly predict a remote observer's answer to each of several settings. Certain groups can even be predicted in a single measurement. What error vector can one always guarantee when asked to predict all the answers at once?
+
+\step{The data.} There is a nonempty finite set $V$ of settings at one spectator. The nonempty perfect tests cover $V$. In each test the partner $U$ must return a list, with zero unconditional mismatch for each requested entry. Only one setting is actually asked at the spectator. The partner does not learn which entry will be checked. Separate tests can use separate measurements. Use the commuting model, arbitrary finite output alphabets, and no dimension bound. Additional original questions and other parties are permitted. Ordinary local dilations are allowed.
+
+\step{Conflict graph.} Join distinct $i,j$ by an edge of $G$ exactly when no perfect test covers both. Write $\ind(G)$ for the independent sets, including the empty set. Define $\ST(G)=\co\{\Id_C:C\in\ind(G)\}$ and $\alpha_w(G)=\max_{C\in\ind(G)}\sum_{i\in C}w_i$.
+
+\barbox{\textbf{Theorem.} The original perfect tests can be replaced losslessly by their singleton and pair requirements. An additional report with allowances $a\in[0,1]^V$ is guaranteed for every passing source exactly when
+\[
+                      \mathbf 1-a\in\ST(G).
+\]
+The least uniform additive relaxation of $a$ that is guaranteed equals
+\[
+ d_G(a)=\max_{\substack{w\ge0\\\sum_i w_i\le1}}
+         \left[\sum_i w_i(1-a_i)-\alpha_w(G)\right].
+\]}
+The same obstruction holds if one can change the realization while preserving every original joint probability, with the worst case taken over original menus. Pages 4--5 certify it by extra original questions to $U$. The game needs no postselection.
+\entry{The scalar is a prediction mismatch tolerance. The full-law simulation distances $E_f,E_w$ of the \pre{loss}{preceding note} are different objectives. The graph preserves the passing class here, so it also preserves those objectives for perfect premises.}
+
+\page{Sufficiency and the optimal slack}
+\step{From pairs to one record.} Dilate finite local measurements to projective ones using local ancillas in fixed states. For each $i$ choose a single partner copy $M_i$ from a covering test. Write $P_i$ for the spectator measurement and $\psi$ for the source vector. Zero mismatch implies $M_{ia}\psi=P_{ia}\psi$, since the sum of squared vector differences is twice the mismatch. If $i,j$ share a perfect test, its commuting marginals $R_i,R_j$ give
+\[
+ P_{ia}P_{jb}\psi=R_{jb}R_{ia}\psi=R_{ia}R_{jb}\psi=P_{jb}P_{ia}\psi.
+\]
+Every spectator word on $\psi$ is the reversed word of its partner copies. Thus any spectator polynomial killing $\psi$ kills the entire closed cyclic subspace generated by spectator words. The same holds with roles reversed for the chosen copies. In particular the copies of settings in an independent set commute on their cyclic subspace.
+
+Measure those copies successively in a fixed order. This defines a legal partner POVM whether or not they commute globally. On the cyclic subspace the marginal at each measured setting coincides with its copy, giving zero mismatch. To see this directly, move the requested projection through the earlier factors on that subspace, use $M_{ia}\psi=P_{ia}\psi$, and sum over the other outcomes. All spectator projections commute with all partner operations. This proves the replacement assertion in both directions.
+
+\step{From records to budgets.} Choose an independent set $C$ with probabilities $q_C$, predict it perfectly and fill other entries arbitrarily. The guaranteed successes are at least $\sum_C q_C\Id_C$. The polytope is downward closed in the positive orthant by independently discarding selected vertices. Therefore the smallest nonnegative slack obtained by this construction is
+\[
+ \min_{q\in\Delta(\ind(G))}\max\left(0,\max_i
+       \left[1-a_i-\sum_{C\ni i}q_C\right]\right).
+\]
+Replacing the maximum by the support of the nonnegative unit $\ell_1$ ball and applying finite minimax gives $d_G(a)$. Clipping relaxed budgets at one changes nothing. Page 3 shows no smaller uniform slack works.
+
+\step{A scalar case.} For $a=0$ the optimal guaranteed minimum success is $1/\ch(G)$. Divide the distribution by its minimum coverage to obtain a fractional coloring, or normalize a fractional coloring to obtain a distribution. Hence a five-cycle gives uniform mismatch $3/5$, a complete graph gives $1-1/|V|$, and an edgeless graph gives zero.
+\entry{On a five-cycle each independent set has at most two vertices and the uniform law on the five independent pairs covers each vertex with probability $2/5$. General weighted independent set optimization can be hard.}
+
+\page{A simultaneous obstruction for all prices}
+Choose an integer $D\ge2$. Place an independent maximally entangled pair of local dimension $D$ on each conflict edge. At the two endpoints the spectator measures, respectively, the computational and Fourier bases on its half of that pair. A setting returns the tuple on all incident edges, using a constant answer for an isolated vertex. Each independent set requests at most one basis per edge. The partner can report it perfectly by the transposed measurements. Alice can be trivial.
+
+\step{Fix one guessed tuple at every vertex.} For an edge let $P,Q$ be its two guessed rank-one outcome projections. They satisfy $PQP=D^{-1}P$. The following estimate holds for projections of any rank with this identity,
+\[
+                   Q\preceq (I-P)+D^{-1/2}I .\tag{1}
+\]
+Indeed $\|QPv\|=D^{-1/2}\|Pv\|$, so
+$2\operatorname{Re}\ip{Pv}{Qv}\le D^{-1/2}(\|Pv\|^2+\|Qv\|^2)$.
+Apply Cauchy--Schwarz to $\ip{v}{(P+Q)v}$ to obtain (1).
+
+Orient each edge toward its endpoint of smaller nonnegative price $w_i$, breaking ties arbitrarily. Designate that endpoint's projector as $Q$ and replace it by $I-P$. Projection factors belonging to different edges commute. Multiplying (1) by the product of the remaining factors at that vertex costs at most $D^{-1/2}I$ per replacement. Denote the original and replaced vertex products by $A_i$ and $B_i$. The $B_i$ commute and $B_i B_j=0$ on edges. Splitting into their joint eigenspaces gives
+\[
+ \sum_i w_i A_i\preceq
+ \left(\alpha_w(G)+D^{-1/2}\sum_{ij\in E(G)}\min(w_i,w_j)\right)I.\tag{2}
+\]
+\step{An arbitrary joint measurement.} For every report outcome $z$, use its proposed answers as the guesses and take the quadratic form of (2) on $F_z^{1/2}\psi$, where $F_z$ is the partner's effect. Sum over $z$. The squared norms sum to one and the left side is the weighted success. For $\sum_i w_i\le1$ the excess is at most $\Delta(G)/(2\sqrt D)$ by the maximum degree bound. Thus one source approximates the obstruction for every price. Choose a maximizing price for $d_G(a)$ and let $D$ grow. Any proposed strictly smaller slack fails at a finite $D$.
+\entry{The replacement projections may depend on the entire guess and on the price. They are used only for the inequality. The actual source depends only on $G,D$. No size-independent answer alphabet is asserted.}
+
+\page{Certifying the obstruction from observations}
+A fixed strategy may reveal too little about its measurements through its original inputs. We now specify original questions that force (2) for every realization of their full probability table. These questions are available because the worst case includes arbitrary original partner menus. We do not require that they already occur in every experiment.
+
+\step{Component questions.} View each incident edge answer as a component of the vertex output. Supply an original partner question copying each component perfectly. On different edges also supply questions copying each pair of components perfectly, including components measured in different spectator settings. The tensor construction realizes these questions. In any other realization use the dilation of page 2. Each component projection is a marginal of the vertex PVM. Components from different edges commute on the spectator cyclic subspace by the argument there. The full vertex projection is the product of its component projections. The output alphabet is the full tuple alphabet.
+
+\step{One edge.} Call its two component measurements $(P_a)$ and $(Q_b)$. For every pair $a,b$ the partner gets another original question, returning values in $\{-s,0,s\}$ with $s=\sqrt{1-1/D}$. In the exhibited model measure $(P_a-Q_b)^\top$ on the partner half. This is legal since the two bases have squared overlap $1/D$. Expanding the cube gives $(P_a-Q_b)^3=s^2(P_a-Q_b)$. Write $Y$ for the weighted observable of the partner in any dilated realization. The ideal data force
+\[
+             (P_a-Q_b)\psi=Y\psi,\qquad Y^3=s^2Y .
+\]
+For the first assertion expand the squared difference. The cross term with $Y$ and the second moment of $Y$ are observed. The remaining term $\operatorname{Re}\ip{P_a\psi}{Q_b\psi}$ is observed via the perfect partner copy of $Q_b$. The squared difference is zero in the ideal realization, hence in every realization. The second assertion follows from the output labels and projectivity.
+
+Set $X=P_a-Q_b$. Since $Y$ commutes with $X$, the equality on $\psi$ implies $X^3\psi=s^2X\psi$. Transport the spectator polynomial to the whole spectator cyclic subspace as on page 2. This proof uses only joint probabilities and cross-party commutation. It permits infinite-dimensional alternative realizations.
+\entry{The ternary difference observable and compression relations are closely related to Tavakoli et al., \arx{1912.03225}, Theorem III.1 and equation (9). Here we use explicit copy questions and a cyclic-subspace argument.}
+
+\page{From the cubic to a probability-table theorem}
+\step{Removing possible common ranges.} Work on the spectator cyclic subspace. Write $P=P_a$, $Q=Q_b$, $t=1/D$. The cubic yields
+\[
+                 R_b=PQP-tP=QPQ-tQ.
+\]
+This residual is self-adjoint and its range lies in both projection ranges. Hence $R_b^2=(1-t)R_b$, so $R_b$ is positive. For fixed $a$,
+\[
+                  \sum_b R_b=P\left(\sum_b Q_b\right)P-DtP=0 .
+\]
+Each residual vanishes. This proves the exact compression identity without assuming rank one or a faithful local state. Interchanging the roles gives the other identity.
+
+\step{The report may use extra systems.} For an added report let $v_z=F_z^{1/2}\psi$. This vector need not lie in the original spectator cyclic subspace. Every spectator polynomial identity there also holds on the closed span of spectator words applied to $v_z$, by commutation with $F_z^{1/2}$. Apply (2) separately on each of these subspaces. This removes any requirement that the added measurement preserve the cyclic subspace. Summation gives precisely the same finite-$D$ bound.
+
+\barbox{\textbf{Two quantifier orders.} Take the infimum of the required slack over joint reports for each fixed passing strategy and then the supremum over strategies. Alternatively, for each passing original probability table also optimize over all its compatible realizations before taking the supremum over tables. Both values equal $d_G(a)$ when original questions and finite alphabets may vary.}
+The upper construction works on any passing realization. The lower tables in this note impose the obstruction on every realization even if one discards the original auxiliary perfect tests after recording the table.
+
+\step{Minimality.} Two covering families of perfect tests on the same labels allow exactly the same passing strategies for all finite alphabets if and only if their graphs agree. Indeed, if a pair is forced in one family but is an edge in the other, demand zero error on that pair and allow one elsewhere. A weight of $1/2$ on each endpoint witnesses slack at least $1/2$ for the latter family. The same distinction works for admissible original tables with the extra original questions. Thus any universally lossless encoding must distinguish all $2^{\binom{|V|}{2}}$ labelled graphs. This gives a worst-case fixed-length lower bound of $\binom{|V|}{2}$ bits, attained by the adjacency bits.
+\entry{To realize an arbitrary graph as premises include all singleton tests and precisely the nonedge pairs. A dense hypergraph of larger perfect tests carries no further information for this objective.}
+
+\page{What survives additional noisy tests?}
+\step{Absorb every universally free test.} Start with covering perfect tests. Adjoin any finite family of further noisy tests, with independently chosen measurements. An added test whose success demand lies in $\ST(G)$ can always be deleted, even in the presence of the others. For example, three different perfect pair tests on three settings imply a perfect triple. The three padded error vectors $(0,0,1),(0,1,0),(1,0,0)$ have coordinate sum one. Their convex upper hull cannot contain zero. This is a strict improvement on closure under random mixtures alone.
+
+More generally, keep the perfect graph, pad the remaining budgets by ones, and adjoin all the vectors $\mathbf1-\Id_C$ for $C\in\ind(G)$ before taking the \pre{loss}{convex upper hull}. The resulting description preserves the passing class. Keep the setting labels and any external restrictions fixed. All the additional vectors are available by page 2. Every deleted vector is generated by mixing retained reports and relaxing bounds. We assert no general completeness of this reduction for noisy premises.
+
+\step{The perfect part of arbitrary tests.} Suppose every setting has some zero allowance. Extract all pairwise co-occurrences of zero allowances, even inside noisy reports. Use these pairs and singleton copies to define the graph as before. They determine \emph{all} implied perfect reports at the fixed-strategy level. Sufficiency is unchanged. Conversely, for any missing perfect pair, place a maximally entangled qubit pair there and use $Z$ and $X$ on its endpoints. Keep all other spectator answers constant. Mix this source with a deterministic source, on orthogonal flagged sectors, using positive weight no larger than the smallest strictly positive padded allowance.
+
+On the exceptional sector each old test needs at most one endpoint perfectly. Predict it exactly and fill remaining entries freely. Every positive allowance absorbs the whole exceptional weight. No single report can predict both endpoints perfectly, since a perfect pair would force their projections to commute on the state, which fails in that sector. Thus no new zero pair is forced. Premises involving the same mandatory measurement in different tests are outside this argument.
+
+\step{A limitation.} Positive budgets still matter beyond this graph. With singleton copies only, the uniform two-setting guarantee is $1/2$. Adding the explicit budget $(1/10,1/10)$ keeps the same perfect graph but makes the uniform guarantee at most $1/10$. The noisy budget data cannot be discarded.
+\entry{A test is always taken to constrain unconditional entry errors. Requiring bounds conditional on private flags or constraining the measurements jointly changes the model.}
+
+\page{Splitting a noisy report without loss}
+Assume every setting in the support $J=\{i:a_i<1\}$ has a perfect singleton copy. Put an edge between settings with no common zero-error test entry as on page 6. Let $J_1,\ldots,J_k$ be the connected components of the \emph{induced} conflict graph on $J$. Work in the commuting model with partner operations in a von Neumann algebra and local measurement dilations available.
+
+\barbox{\textbf{Product rule.} One report with allowances $a$ is feasible on this fixed strategy exactly when the restrictions to each $J_l$ are feasible separately. Thus the upward set of attainable allowances on $J$ is the Cartesian product of the corresponding sets on the components.}
+
+\step{Localizing a single report.} Use the perfect copies $M_{ia}$ of $P_{ia}$ and fix a component $C$. Let $K_C$ be the closed cyclic span of its spectator words on $\psi$. It reduces both families of component projections by the reversed word identity. The spectator algebra on $K_C$ has the vector trace. Indeed, for a generating projection $P$, its partner copy $M$, and any spectator word $W$,
+\[
+ \langle\psi,PW\psi\rangle=\langle\psi,MW\psi\rangle
+ =\langle\psi,WM\psi\rangle=\langle\psi,WP\psi\rangle .
+\]
+The trace extends normally and is faithful on this cyclic representation since the commuting copies also generate a dense orbit. The tracial commutant theorem on $L^2$ of a finite von Neumann algebra identifies the commutant with right multiplication. The copies act by exactly these right multiplications.
+
+Compress the given component-report POVM to $K_C$. Its effects commute with the spectator algebra there, so belong to the von Neumann algebra generated by the restricted copies. Lift them to a POVM in the partner algebra generated by the original component copies. Indeed restriction to the reducing subspace is a normal representation with that image. Its kernel is a central summand. Lift on the complementary summand by the inverse isomorphism, then assign the missing central projection to one outcome. All component agreement statistics are preserved because $\psi$ and $P_{ia}\psi$ belong to $K_C$.
+
+\step{Assembling the reports.} On $K_J$ the copy algebras for different components commute, by the perfect cross pairs and page 2. The lifted POVMs therefore commute on $K_J$. Sequentially apply their square-root instruments. On this reducing subspace they have exactly the prescribed individual marginals. This gives the required joint report. The converse forgets entries.
+\entry{Fix the perfect singleton and cross-pair requirements before splitting the noisy tests. This use of the standard tracial representation and the lifting argument are on paper.}
+
+\page{Stability for an approximately perfect graph}
+Keep the covering family, but allow every requested entry error at most $\eta$. Define $G$ from the same tested pairs as before. Let $k_*$ be the largest independent set size. For either slack objective of page 5 write $d_\eta(a)$ for the value. Then
+\[
+ d_G(a)\le d_\eta(a)\le
+ \min\{1,d_G(a)+[1+2(3+\sqrt2)\sqrt{k_*-1}]^2\eta\}.\tag{3}
+\]
+The lower bound follows by retaining the perfect sources. For the upper bound use one fixed partner measurement $M_i$ for each setting, with error at most $\eta$. In each independent set measure them sequentially. It suffices to bound the error of a setting $j$ after $\ell$ earlier ones. Write $P_{jc}$ for its actual spectator projections.
+
+\step{One earlier setting $i$.} Set $T_i=\sum_b P_{ib}M_{ib}$, an agreement projection. Choose a pair report for $i,j$ with commuting marginals $R_{ib},Y_{jc}$ and put $\widetilde T_i=\sum_b P_{ib}R_{ib}$. The norm of the list $((I-\widetilde T_i)P_{jc}\psi)_c$ is at most $\sqrt\eta+\sqrt{2\eta}$. Replace $P_{jc}\psi$ by $Y_{jc}\psi$ at cost $\sqrt{2\eta}$, then commute and use the pair error. Further, for any vector $v$,
+\[
+ \|(I-T_i)v\|^2=\tfrac12\sum_b\|(P_{ib}-M_{ib})v\|^2.
+\]
+Apply this to the list $v=P_{jc}\psi$. Replacing $R_i$ by $M_i$ costs at most $2\sqrt\eta$ in the scaled list norm, since both commute with every $P_{jc}$ and both are within $\sqrt{2\eta}$ of the list $P_{ib}\psi$. Thus $\sum_c\|(I-T_i)P_{jc}\psi\|^2\le(3+\sqrt2)^2\eta$.
+
+\step{All earlier settings.} Replace the partner prefix products $K_p$ on $P_{jc}\psi$ by the reversed spectator products $L_p$ with matching outcomes. The \pre{reverse}{reverse path inequality}, applied with parties exchanged and summed over $c$, bounds the norm of the list of differences by $2(3+\sqrt2)\sqrt{\ell\eta}$. Apply $I-M_{jc}$ entrywise. On the reversed list these projections commute with $L_p$, and $\sum_p L_p^*L_p=I$, so the remaining norm is at most $\sqrt\eta$. The original squared list norm after applying the projections is the sequential mismatch. Square the triangle bound and mix independent sets as in the exact case.
+\entry{This argument builds an actual new partner report. The $i,j$ pair reports appear only in its analysis. The graph-based error term is an upper bound for noisy data.}
+
+\page{Noise on all pairs and full-law scope}
+\step{Matching dependence on size and error.} For all pairs tested at price $\eta$, let $n=|V|\ge2$ and ask for one full report with a common error allowance. For the fixed-strategy worst case,
+\[
+ \min\left\{\frac{\lfloor n/2\rfloor}{n},(n-1)\eta\right\}
+ \le d_\eta(0)\le \min(1,100n\eta).
+\]
+The upper bound follows from (3). Put $m=\lfloor n/2\rfloor$. With probability $\lambda=\min(1,n(n-1)\eta/m)$ choose a uniform matching of $m$ disjoint pairs, placing the page 3 construction on its edges. Otherwise use a deterministic source. Use classical flags available to both parties. A requested pair is matched with unconditional probability $\lambda\,2m/[n(n-1)]$. If matched, choose one endpoint fairly to predict perfectly. Otherwise both can be predicted. Thus every entry fits $\eta$.
+
+Any full report has total expected mismatches at least $\lambda m(1-D^{-1/2})$ by (2) on the matching sectors with unit prices. Even a measurement across flag sectors cannot improve the average, since flags are classical. Divide by $n$ and let $D$ grow. More generally the same construction for all $k$-subsets gives a lower bound with $(n-1)\eta$ replaced by $(n-1)\eta/(k-1)$, by reducing the mixing probability by the corresponding factor before clipping.
+
+\step{Relation to the original simulation problem.} On perfect premises the graph determines the whole passing class. It therefore preserves any fixed optimization over that class, including single-receiver full-law simulation with specified resource rules. Conversely, equal numerical simulation errors need not identify the passing class. For approximately perfect premises one may feed a newly constructed report into the \pre{batch}{joint reports bound}. At one site an error allowance $u$ gives $E_f^2\le12u$ under the rules there. Page 8 by itself makes no converse assertion for TV.
+
+\step{Unbounded families.} The exact finite guarantee applies to every finite query. For infinitely many settings with finite answers and consistent cylinder reports, restrictions to finite subsets suffice. On a fixed source take the product of ultraweakly compact effect intervals in the partner von Neumann algebra, indexed by finite cylinder events. Consistency, POVM identities and each success bound are closed conditions with the finite intersection property. Conversely a finite obstruction extends with constant extra settings. Each perfect premise is interpreted through its finite restrictions.
+\entry{The lower constructions permit the local alphabet sizes to grow. The exact graph formula can change under fixed alphabet bounds, since a random guess already has positive success.}
+
+\page{Proof dependencies and verification}
+\step{Related results.} The following comparisons are based on targeted checks of the texts. They do not establish priority.
+\begin{itemize}
+\item Heunen, Fritz, Reyes, \emph{Quantum theory realises all joint measurability graphs}, \arx{1310.3698}, Theorems 1--3. Their nonedge construction supplies a direct graph realization precedent. Here an output consists of all incident components. Increasing the dimension per edge controls \emph{all} weighted joint prediction scores via (2).
+\item Tavakoli, Farkas, Rosset, Bancal and Kaniewski, \emph{Mutually unbiased bases and symmetric informationally complete measurements in Bell experiments}, \arx{1912.03225}, Theorem III.1, equation (9). We use the same compression relations and difference observable. The copy questions on page 4 also certify commutation between different edge components in arbitrary reproductions.
+\item Srivastava et al., \emph{Remote predictability of quantum measurement outcomes}, \arx{2602.16426}, Theorem 1. A maximally entangled state permits perfect prediction with the appropriate opposite measurement. Our added report must serve every setting simultaneously.
+\end{itemize}
+The independent set dual and fractional coloring are standard finite linear programming. The noisy upper bound uses the path estimate developed in the \pre{reverse}{earlier note}.
+
+\step{Lean.} At revision \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{58a45e5}}, \src{SharedGraph}{CHSHSharedGraph} and its \href{\base/scripts/chsh/graph.txt}{12-declaration audit} check the following parts in real inner product spaces.
+\begin{itemize}
+\item The cubic from a commuting copy, the residual identity and its squared form, and elimination by normalization. The one-edge projection inequality and restriction by another commuting factor.
+\item A splitting proof of the weighted independent set inequality, and its aggregation given a controlled replacement for each outcome and setting.
+\item The equivalence between the convex upper hull of missed independent sets and all nonnegative price inequalities, using \src{SharedLoss}{CHSHSharedLoss}.
+\end{itemize}
+The quantum construction, transport from the observed probabilities, assembly across tensor factors, minimax, the component product rule, noise and infinite extensions are mathematical arguments. No full Lean verification of the physical theorem or independent review is claimed.
+\label{last}
+\entry{The projection estimates pass to complex spaces by realification. No enumeration of graphs, independent sets or quantum strategies was used.}
+\end{document}
