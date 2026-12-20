@@ -55,6 +55,8 @@ public import LeanSmallProblems.CHSHSharedProduct
 public import LeanSmallProblems.CHSHSharedCover
 public import LeanSmallProblems.CHSHSharedCount
 public import LeanSmallProblems.CHSHSharedFace
+public import LeanSmallProblems.CHSHSharedSyndrome
+public import LeanSmallProblems.CHSHSharedCopies
 public import LeanSmallProblems.CHSHSharedPolygon
 public import LeanSmallProblems.CHSHSharedProfile
 public import LeanSmallProblems.CHSHSharedGame

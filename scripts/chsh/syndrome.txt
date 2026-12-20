@@ -1,0 +1,187 @@
+def CHSH.Quantum.Shared.Cover.Weights.{u_6} : (A : Type u_6) → [Fintype.{u_6} A] → Set.{u_6} (A → ℝ) :=
+fun A [Fintype.{u_6} A] => Set.ofPred.{u_6} fun p => (∀ (i : A), LE.le.{0} 0 (p i)) ∧ Eq.{1} (∑ i, p i) 1
+def CHSH.Quantum.Shared.Syndrome.hit : ℝ → ℝ :=
+fun s => ite.{1} (LT.lt.{0} 0 s) 1 0
+def CHSH.Quantum.Shared.Syndrome.Matches.{u_1, u_2} : {A : Type u_1} →
+  {W : Type u_2} → [Fintype.{u_1} A] → [Fintype.{u_2} W] → (A → ℝ) → (A → W) → (W → ℝ) → (W → ℝ) → Prop :=
+fun {A} {W} [Fintype.{u_1} A] [Fintype.{u_2} W] p D q g =>
+  Eq.{1} (∑ l, HMul.hMul.{0, 0, 0} (p l) (g (D l))) (∑ w, HMul.hMul.{0, 0, 0} (q w) (g w))
+def CHSH.Quantum.Shared.Syndrome.Seen.{u_1, u_2} : {A : Type u_1} →
+  {W : Type u_2} →
+    [Fintype.{u_1} A] → [Fintype.{u_2} W] → (A → ℝ) → (A → W) → (W → ℝ) → (A → ℝ) → (W → ℝ) → (W → ℝ) → Prop :=
+fun {A} {W} [Fintype.{u_1} A] [Fintype.{u_2} W] p D q a s g =>
+  Eq.{1} (∑ l, HMul.hMul.{0, 0, 0} (p l) (HMul.hMul.{0, 0, 0} (a l) (g (D l))))
+    (∑ w, HMul.hMul.{0, 0, 0} (q w) (HMul.hMul.{0, 0, 0} (Syndrome.hit (s w)) (g w)))
+def CHSH.Quantum.Shared.Syndrome.envelope.{u_2, u_3} : {W : Type u_2} →
+  {I : Type u_3} → [Fintype.{u_3} I] → (I → W → ℝ) → W → ℝ :=
+fun {W} {I} [Fintype.{u_3} I] s w => ∑ i, HMul.hMul.{0, 0, 0} (Syndrome.hit (s i w)) (s i w)
+def CHSH.Quantum.Shared.Syndrome.level : ℕ → ℕ → ℝ :=
+fun k i => HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑k) (HMul.hMul.{0, 0, 0} 2 ↑i)) 1
+@Syndrome.mirror.{u_1} : ∀ {A : Type u_1} [inst : Fintype.{u_1} A] {p a b : A → ℝ},
+  (∀ (l : A), LE.le.{0} 0 (p l)) →
+    (∀ (l : A), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (a l)) →
+      (∀ (l : A), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (b l)) →
+        Eq.{1}
+            (∑ l,
+              HMul.hMul.{0, 0, 0} (p l)
+                (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (a l) (HSub.hSub.{0, 0, 0} 1 (b l)))
+                  (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (a l)) (b l))))
+            0 →
+          ∀ (l : A), LT.lt.{0} 0 (p l) → Eq.{1} (a l) 0 ∧ Eq.{1} (b l) 0 ∨ Eq.{1} (a l) 1 ∧ Eq.{1} (b l) 1
+@Syndrome.force.{u_1, u_2,
+    u_3} : ∀ {A : Type u_1} {W : Type u_2} {I : Type u_3} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} W]
+  [inst_2 : Fintype.{u_3} I] {p : A → ℝ} {D : A → W} {q : W → ℝ} {a : I → A → ℝ} {s : I → W → ℝ},
+  (∀ (l : A), LE.le.{0} 0 (p l)) →
+    (∀ (i : I) (l : A), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (a i l)) →
+      (∀ (i : I) (w : W), Ne.{1} (s i w) 0) →
+        (∀ (i : I), Syndrome.Seen.{u_1, u_2} p D q (a i) (s i) (s i)) →
+          Syndrome.Matches.{u_1, u_2} p D q (Syndrome.envelope.{u_2, u_3} s) →
+            ∀ (i : I) (l : A), LT.lt.{0} 0 (p l) → Eq.{1} (a i l) (Syndrome.hit (s i (D l)))
+@Syndrome.read.{u_1,
+    u_2} : ∀ {A : Type u_1} {W : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} W] {p : A → ℝ} {D : A → W}
+  {q : W → ℝ} {a : A → ℝ} {s g : W → ℝ},
+  (∀ (l : A), LE.le.{0} 0 (p l)) →
+    (∀ (l : A), LT.lt.{0} 0 (p l) → Eq.{1} (a l) (Syndrome.hit (s (D l)))) →
+      Syndrome.Seen.{u_1, u_2} p D q a s g →
+        Syndrome.Matches.{u_1, u_2} p D q fun w => HMul.hMul.{0, 0, 0} (Syndrome.hit (s w)) (g w)
+@Syndrome.recover.{u_1, u_2,
+    u_3} : ∀ {A : Type u_1} {W : Type u_2} {I : Type u_3} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} W]
+  [inst_2 : Fintype.{u_3} I] {p : A → ℝ} {D : A → W} {q : W → ℝ} [inst_3 : DecidableEq.{u_2 + 1} W] {a : I → A → ℝ}
+  {s : I → W → ℝ},
+  (∀ (l : A), LE.le.{0} 0 (p l)) →
+    (∀ (i : I) (l : A), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (a i l)) →
+      (∀ (i : I) (w : W), Ne.{1} (s i w) 0) →
+        (∀ (i : I), Syndrome.Seen.{u_1, u_2} p D q (a i) (s i) (s i)) →
+          Syndrome.Matches.{u_1, u_2} p D q (Syndrome.envelope.{u_2, u_3} s) →
+            (∀ (w : W),
+                LT.lt.{0} 0 (q w) →
+                  ∃ i g,
+                    Syndrome.Seen.{u_1, u_2} p D q (a i) (s i) g ∧
+                      ∀ (u : W),
+                        Eq.{1} (HMul.hMul.{0, 0, 0} (Syndrome.hit (s i u)) (g u)) (ite.{1} (Eq.{u_2 + 1} w u) 1 0)) →
+              ∀ (w : W), LT.lt.{0} 0 (q w) → Eq.{1} (∑ l, ite.{1} (Eq.{u_2 + 1} w (D l)) (p l) 0) (q w)
+@Syndrome.support.{u_1,
+    u_2} : ∀ {A : Type u_1} {W : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} W] {p : A → ℝ} {D : A → W}
+  {q : W → ℝ} [inst_2 : DecidableEq.{u_2 + 1} W],
+  (∀ (w : W), LT.lt.{0} 0 (q w) → Eq.{1} (∑ l, ite.{1} (Eq.{u_2 + 1} w (D l)) (p l) 0) (q w)) →
+    LE.le.{0} (Finset.card.{u_2} {w | LT.lt.{0} 0 (q w)}) (Fintype.card.{u_1} A)
+Syndrome.level_hit : ∀ (k i : ℕ), Eq.{1} (Syndrome.hit (Syndrome.level k i)) (ite.{1} (LT.lt.{0} i k) 1 0)
+Syndrome.level_strict : ∀ (k i : ℕ), Ne.{1} (Syndrome.level k i) 0
+@Syndrome.square : ∀ {k n : ℕ},
+  LE.le.{0} k n →
+    Eq.{1} (∑ i, HMul.hMul.{0, 0, 0} (Syndrome.hit (Syndrome.level k ↑i)) (Syndrome.level k ↑i))
+      (HPow.hPow.{0, 0, 0} (↑k) 2)
+@Syndrome.thresholds.{u_1,
+    u_2} : ∀ {A : Type u_1} {W : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} W] {p : A → ℝ} {D : A → W}
+  {q : W → ℝ} {n : ℕ} {S : W → ℕ} {a : Fin n → A → ℝ},
+  (∀ (l : A), LE.le.{0} 0 (p l)) →
+    (∀ (i : Fin n) (l : A), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (a i l)) →
+      (∀ (w : W), LE.le.{0} (S w) n) →
+        (∀ (i : Fin n),
+            Syndrome.Seen.{u_1, u_2} p D q (a i) (fun w => Syndrome.level (S w) ↑i) fun w => Syndrome.level (S w) ↑i) →
+          (Syndrome.Matches.{u_1, u_2} p D q fun w => HPow.hPow.{0, 0, 0} (↑(S w)) 2) →
+            ∀ (i : Fin n) (l : A), LT.lt.{0} 0 (p l) → Eq.{1} (a i l) (ite.{1} (LT.lt.{0} (↑i) (S (D l))) 1 0)
+@Syndrome.unique_answer.{u_1,
+    u_2} : ∀ {A : Type u_1} [inst : Fintype.{u_1} A] {p : A → ℝ} {J : Type u_2} [inst_1 : Fintype.{u_2} J]
+  {x : J → A → ℝ},
+  Membership.mem.{u_1, u_1} (Cover.Weights.{u_1} A) p →
+    (∀ (i : J) (l : A), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (x i l)) →
+      (∀ (l : A), LT.lt.{0} 0 (p l) → ∀ (i j : J), LT.lt.{0} 0 (x i l) → LT.lt.{0} 0 (x j l) → Eq.{u_2 + 1} i j) →
+        Eq.{1} (∑ i, ∑ l, HMul.hMul.{0, 0, 0} (p l) (x i l)) 1 →
+          ∀ (l : A), LT.lt.{0} 0 (p l) → ExistsUnique.{u_2 + 1} fun i => LT.lt.{0} 0 (x i l)
+@Syndrome.point_mass.{u_1,
+    u_2} : ∀ {A : Type u_1} [inst : Fintype.{u_1} A] {p : A → ℝ} {J : Type u_2} [inst_1 : Fintype.{u_2} J]
+  [inst_2 : DecidableEq.{u_2 + 1} J] {x : J → A → ℝ},
+  Membership.mem.{u_1, u_1} (Cover.Weights.{u_1} A) p →
+    (∀ (i : J) (l : A), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (x i l)) →
+      (∀ (l : A), LT.lt.{0} 0 (p l) → ∀ (i j : J), LT.lt.{0} 0 (x i l) → LT.lt.{0} 0 (x j l) → Eq.{u_2 + 1} i j) →
+        Eq.{1} (∑ i, ∑ l, HMul.hMul.{0, 0, 0} (p l) (x i l)) 1 →
+          ∀ (l : A), LT.lt.{0} 0 (p l) → ∃ i, ∀ (j : J), Eq.{1} (x j l) (ite.{1} (Eq.{u_2 + 1} j i) 1 0)
+@Syndrome.separate.{u_1, u_2,
+    u_3} : ∀ {A : Type u_1} [inst : Fintype.{u_1} A] {p : A → ℝ} {J : Type u_2} {K : Type u_3} {code : J → K → ℝ}
+  {x : J → A → ℝ} {bits : K → A → ℝ},
+  Function.Injective.{u_2 + 1, u_3 + 1} code →
+    (∀ (l : A), LE.le.{0} 0 (p l)) →
+      (∀ (i : J) (l : A), LE.le.{0} 0 (x i l)) →
+        (∀ (i : J) (k : K),
+            Eq.{1}
+              (∑ l,
+                HMul.hMul.{0, 0, 0} (p l)
+                  (HMul.hMul.{0, 0, 0} (x i l) (abs.{0} (HSub.hSub.{0, 0, 0} (bits k l) (code i k)))))
+              0) →
+          ∀ (l : A), LT.lt.{0} 0 (p l) → ∀ (i j : J), LT.lt.{0} 0 (x i l) → LT.lt.{0} 0 (x j l) → Eq.{u_2 + 1} i j
+@Syndrome.crossed.{u_1, u_2,
+    u_3} : ∀ {A : Type u_1} [inst : Fintype.{u_1} A] {p : A → ℝ} {J : Type u_2} {K : Type u_3}
+  [inst_1 : Fintype.{u_2} J] [inst_2 : Fintype.{u_3} K] [Nonempty.{u_2 + 1} J] [Nonempty.{u_3 + 1} K] {x : J → A → ℝ}
+  {y : K → A → ℝ},
+  Membership.mem.{u_1, u_1} (Cover.Weights.{u_1} A) p →
+    (∀ (i : J) (l : A), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (x i l)) →
+      (∀ (j : K) (l : A), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (y j l)) →
+        (∀ (l : A), LT.lt.{0} 0 (p l) → ∀ (i j : J), LT.lt.{0} 0 (x i l) → LT.lt.{0} 0 (x j l) → Eq.{u_2 + 1} i j) →
+          (∀ (l : A), LT.lt.{0} 0 (p l) → ∀ (i j : K), LT.lt.{0} 0 (y i l) → LT.lt.{0} 0 (y j l) → Eq.{u_3 + 1} i j) →
+            Eq.{1} (∑ i, ∑ l, HMul.hMul.{0, 0, 0} (p l) (x i l)) 1 →
+              Eq.{1} (∑ j, ∑ l, HMul.hMul.{0, 0, 0} (p l) (y j l)) 1 →
+                LE.le.{0}
+                  (Finset.card.{max u_2 u_3}
+                    {w | LT.lt.{0} 0 (∑ l, HMul.hMul.{0, 0, 0} (p l) (HMul.hMul.{0, 0, 0} (x w.1 l) (y w.2 l)))})
+                  (Fintype.card.{u_1} A)
+'CHSH.Quantum.Shared.Syndrome.mirror' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.force' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.read' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.recover' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.support' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.level_hit' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.level_strict' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.square' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.thresholds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.unique_answer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.point_mass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.separate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Syndrome.crossed' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Copies.word.{u_1, u_2} : {H : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} H] →
+    [inst_1 : InnerProductSpace.{0, u_1} ℝ H] → {I : Type u_2} → (I → CHSH.Quantum.Op.{u_1} H) → H → List.{u_2} I → H :=
+fun {H} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] {I} P w x =>
+  List.brecOn.{u_1 + 1, u_2} x (Copies.word._f.{u_1, u_2} P w)
+@Copies.coincide.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  {x y : H},
+  LE.le.{0} (inner.{0, u_1} ℝ x x) (inner.{0, u_1} ℝ x y) →
+    LE.le.{0} (inner.{0, u_1} ℝ y y) (inner.{0, u_1} ℝ x y) → Eq.{u_1 + 1} x y
+@Copies.transport.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  {w : H} {P M T : CHSH.Quantum.Op.{u_1} H},
+  Eq.{u_1 + 1} (P w) (M w) → Function.Commute.{u_1} ⇑T ⇑M → Eq.{u_1 + 1} (T w) 0 → Eq.{u_1 + 1} (T (P w)) 0
+@Copies.intersection.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {P Q M : CHSH.Quantum.Op.{u_1} H} {w h : H},
+  (∀ (u v : H), Eq.{1} (inner.{0, u_1} ℝ (P u) v) (inner.{0, u_1} ℝ u (P v))) →
+    (∀ (u v : H), Eq.{1} (inner.{0, u_1} ℝ (Q u) v) (inner.{0, u_1} ℝ u (Q v))) →
+      (∀ (u v : H), Eq.{1} (inner.{0, u_1} ℝ (M u) v) (inner.{0, u_1} ℝ u (M v))) →
+        Function.Commute.{u_1} ⇑P ⇑M →
+          Function.Commute.{u_1} ⇑Q ⇑M →
+            Eq.{u_1 + 1} (Q w) (M w) →
+              Eq.{u_1 + 1} (P (P w)) (P w) →
+                Eq.{u_1 + 1} (Q (Q w)) (Q w) →
+                  Eq.{u_1 + 1} (P h) h →
+                    Eq.{u_1 + 1} (Q h) h →
+                      LE.le.{0} (inner.{0, u_1} ℝ h h) (inner.{0, u_1} ℝ w h) →
+                        Eq.{1} (inner.{0, u_1} ℝ w h) (inner.{0, u_1} ℝ (P w) (Q w)) → Eq.{u_1 + 1} (P (Q w)) h
+@Copies.slide.{u_1,
+    u_2} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {I : Type u_2}
+  {P M : I → CHSH.Quantum.Op.{u_1} H} {w : H},
+  (∀ (i : I), Eq.{u_1 + 1} ((P i) w) ((M i) w)) →
+    (∀ (i j : I), Function.Commute.{u_1} ⇑(P i) ⇑(M j)) →
+      ∀ (is : List.{u_2} I) (j : I),
+        Eq.{u_1 + 1}
+          (Copies.word.{u_1, u_2} P w (HAppend.hAppend.{u_2, u_2, u_2} is (List.cons.{u_2} j List.nil.{u_2})))
+          ((M j) (Copies.word.{u_1, u_2} P w is))
+@Copies.cyclic.{u_1,
+    u_2} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {I : Type u_2}
+  {P M : I → CHSH.Quantum.Op.{u_1} H} {T : CHSH.Quantum.Op.{u_1} H} {w : H},
+  (∀ (i : I), Eq.{u_1 + 1} ((P i) w) ((M i) w)) →
+    (∀ (i j : I), Function.Commute.{u_1} ⇑(P i) ⇑(M j)) →
+      (∀ (j : I), Function.Commute.{u_1} ⇑T ⇑(M j)) →
+        Eq.{u_1 + 1} (T w) 0 → ∀ (is : List.{u_2} I), Eq.{u_1 + 1} (T (Copies.word.{u_1, u_2} P w is)) 0
+'CHSH.Quantum.Shared.Copies.coincide' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Copies.transport' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Copies.intersection' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Copies.slide' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Copies.cyclic' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
