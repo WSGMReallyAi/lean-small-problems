@@ -439,6 +439,9 @@ public import LeanSmallProblems.HomCutRank
 public import LeanSmallProblems.HomOverlap
 public import LeanSmallProblems.HomFusion
 public import LeanSmallProblems.HomAnchors
+public import LeanSmallProblems.HomPowerChart
+public import LeanSmallProblems.HomCenter
+public import LeanSmallProblems.HomParity
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
