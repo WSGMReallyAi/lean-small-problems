@@ -666,6 +666,10 @@ public import LeanSmallProblems.TopKWeightedVote
 public import LeanSmallProblems.TopKArbitrary
 public import LeanSmallProblems.TopKBelow
 public import LeanSmallProblems.TopKCommittee
+public import LeanSmallProblems.TopKMixed
+public import LeanSmallProblems.TopKSecond
+public import LeanSmallProblems.TopKOptimum
+public import LeanSmallProblems.TopKClones
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror
