@@ -1,0 +1,536 @@
+def CHSH.Quantum.Shared.Parity.Physical.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J → Set.{max (max u_3 u_2) u_1} (Parity.Law.{u_1, u_2, u_3} J Y E) :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D =>
+  (convexHull.{0, max (max u_1 u_2) u_3} ℝ)
+    (Set.ofPred.{max (max u_1 u_2) u_3} fun P =>
+      ∃ k,
+        Membership.mem.{u_1, u_1} D k ∧
+          ∃ d g V x x_1 A w M,
+            CHSH.Quantum.Rank.Clifford.{u_3, 0} A ∧
+              Eq.{1} (inner.{0, 0} ℝ w w) 1 ∧
+                (∀ (y : Y) (c : Bool) (v z : V), Eq.{1} (inner.{0, 0} ℝ v ((M y c) z)) (inner.{0, 0} ℝ ((M y c) v) z)) ∧
+                  (∀ (y : Y) (c : Bool) (v : V), LE.le.{0} 0 (inner.{0, 0} ℝ v ((M y c) v))) ∧
+                    (∀ (y : Y) (v : V), Eq.{1} (∑ c, (M y c) v) v) ∧
+                      (∀ (y : Y) (c : Bool) (x_2 : E), Function.Commute.{0} ⇑(A x_2) ⇑(M y c)) ∧
+                        Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} P (Parity.born.{u_1, u_2, u_3, 0} k d g A w M))
+def CHSH.Quantum.Shared.Parity.target.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] → Parity.Table.{u_1, u_2, u_3} J Y E → Parity.Law.{u_1, u_2, u_3} J Y E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] Z s x a b =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0} 1
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Parity.sign a) (Parity.chi.{u_1} b)) (inner.{0, u_3} ℝ x (Z s))))
+    (HMul.hMul.{0, 0, 0} 2 ↑(Fintype.card.{u_1} (Parity.Out.{u_1} J)))
+def CHSH.Quantum.Shared.Parity.atom.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] → J → (J → Y → Bool) → (Y → E) → Parity.Table.{u_1, u_2, u_3} J Y E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] k d u s =>
+  HSMul.hSMul.{0, u_3, u_3} (Parity.chi.{u_1} (Parity.base.{u_1, u_2} k d s)) (u (s k))
+def CHSH.Quantum.Shared.Slice.Extend.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J →
+                Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) →
+                  Parity.Table.{u_1, u_2, u_3} J Y E →
+                    Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) → Parity.Table.{u_1, u_2, u_3} J Y E → Prop :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D H T F X =>
+  ∃ P,
+    Membership.mem.{max (max u_1 u_3) u_2, max (max u_3 u_2) u_1} (Parity.Physical.{u_1, u_2, u_3} D) P ∧
+      (∀ (s : Freedom.Row.{u_1, u_2} J Y),
+          Membership.mem.{max u_1 u_2, max u_1 u_2} H s →
+            ∀ (x : E), Eq.{1} (norm.{u_3} x) 1 → Eq.{u_1 + 1} (P s x) (Parity.target.{u_1, u_2, u_3} T s x)) ∧
+        ∀ (s : Freedom.Row.{u_1, u_2} J Y),
+          Membership.mem.{max u_1 u_2, max u_1 u_2} F s →
+            ∀ (x : E), Eq.{1} (norm.{u_3} x) 1 → Eq.{u_1 + 1} (P s x) (Parity.target.{u_1, u_2, u_3} X s x)
+def CHSH.Quantum.Shared.Slice.SliceSet.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J →
+                Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) →
+                  Parity.Table.{u_1, u_2, u_3} J Y E →
+                    Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) →
+                      Set.{max (max u_1 u_2) u_3} (Parity.Table.{u_1, u_2, u_3} J Y E) :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D H T F =>
+  Set.ofPred.{max (max u_1 u_2) u_3} fun X =>
+    ∃ W,
+      Membership.mem.{max (max u_1 u_3) u_2, max (max u_3 u_2) u_1} (Parity.K.{u_1, u_2, u_3} D) W ∧
+        Freedom.Agrees.{u_1, u_2, u_3} H T W ∧ Freedom.Agrees.{u_1, u_2, u_3} F X W
+def CHSH.Quantum.Shared.Slice.Anchor.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) →
+                Parity.Table.{u_1, u_2, u_3} J Y E → J → (Y → E) → Prop :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] H T k u =>
+  (∀ (y : Y), LE.le.{0} (norm.{u_3} (u y)) 1) ∧
+    ∃ d, Freedom.Agrees.{u_1, u_2, u_3} H T (Parity.atom.{u_1, u_2, u_3} k d u)
+def CHSH.Quantum.Shared.Slice.Choices.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J →
+                Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) →
+                  Parity.Table.{u_1, u_2, u_3} J Y E → Freedom.Row.{u_1, u_2} J Y → Set.{u_3} E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D H T r =>
+  Set.ofPred.{u_3} fun v =>
+    ∃ k,
+      Membership.mem.{u_1, u_1} D k ∧
+        (∃ u, Slice.Anchor.{u_1, u_2, u_3} H T k u) ∧
+          LE.le.{0} (norm.{u_3} v) 1 ∧
+            ∀ (s : Freedom.Row.{u_1, u_2} J Y),
+              Membership.mem.{max u_1 u_2, max u_1 u_2} H s →
+                Eq.{u_2 + 1} (s k) (r k) → Eq.{u_3 + 1} v (T s) ∨ Eq.{u_3 + 1} v (Neg.neg.{u_3} (T s))
+def CHSH.Quantum.Shared.Slice.Patterns.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J →
+                Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) →
+                  Parity.Table.{u_1, u_2, u_3} J Y E →
+                    Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) →
+                      Set.{max (max u_1 u_2) u_3} (Parity.Table.{u_1, u_2, u_3} J Y E) :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D H T F =>
+  Set.ofPred.{max (max u_1 u_2) u_3} fun X =>
+    ∃ k,
+      Membership.mem.{u_1, u_1} D k ∧
+        ∃ u,
+          Slice.Anchor.{u_1, u_2, u_3} H T k u ∧
+            ∀ (s : Freedom.Row.{u_1, u_2} J Y),
+              Membership.mem.{max u_1 u_2, max u_1 u_2} F s →
+                Eq.{u_3 + 1} (X s) (u (s k)) ∨ Eq.{u_3 + 1} (X s) (Neg.neg.{u_3} (u (s k)))
+def CHSH.Quantum.Shared.Slice.Room.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J →
+                Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) →
+                  Parity.Table.{u_1, u_2, u_3} J Y E → Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) → Prop :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D H T F =>
+  ∃ k,
+    Membership.mem.{u_1, u_1} D k ∧
+      (∃ u, Slice.Anchor.{u_1, u_2, u_3} H T k u) ∧
+        Set.InjOn.{max u_1 u_2, u_2} (fun s => s k) F ∧
+          ∀ (r : Freedom.Row.{u_1, u_2} J Y),
+            Membership.mem.{max u_1 u_2, max u_1 u_2} F r →
+              ∀ (s : Freedom.Row.{u_1, u_2} J Y),
+                Membership.mem.{max u_1 u_2, max u_1 u_2} H s → Ne.{u_2 + 1} (r k) (s k)
+def CHSH.Quantum.Shared.Freedom.Separate.{u_1, u_2} : {J : Type u_1} →
+  {Y : Type u_2} →
+    [Fintype.{u_1} J] → Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y) → Freedom.Row.{u_1, u_2} J Y → Prop :=
+fun {J} {Y} [Fintype.{u_1} J] S r =>
+  Freedom.Isolate.{u_1, u_2} (sdiff.{max u_2 u_1} S (singleton.{max u_1 u_2, max u_1 u_2} r)) r
+structure CHSH.Quantum.Shared.Energy.Probe.{u_1, u_3, u_4} {E : Type u_1} {Y : Type u_3} [NormedAddCommGroup.{u_1} E]
+  [InnerProductSpace.{0, u_1} ℝ E] {J : Type u_4} [Fintype.{u_4} J] [DecidableEq.{u_4 + 1} J] [DecidableEq.{u_3 + 1} Y]
+  (D : Set.{u_4} J) (H : Set.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y)) (T : Parity.Table.{u_4, u_3, u_1} J Y E)
+  (F : Finset.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y)) (e : Parity.Table.{u_4, u_3, u_1} J Y E) : Prop
+number of parameters: 13
+fields:
+  CHSH.Quantum.Shared.Energy.Probe.unit.{u_1, u_3,
+    u_4} : ∀ (i : Freedom.Row.{u_4, u_3} J Y),
+      Membership.mem.{max u_3 u_4, max u_3 u_4} F i → Eq.{1} (norm.{u_1} (e i)) 1
+  CHSH.Quantum.Shared.Energy.Probe.orth.{u_1, u_3,
+    u_4} : ∀ (k : J),
+      Membership.mem.{u_4, u_4} D k →
+        (∃ u, Slice.Anchor.{u_4, u_3, u_1} H T k u) →
+          ∀ (y : Y),
+            (¬∃ s, Membership.mem.{max u_3 u_4, max u_3 u_4} H s ∧ Eq.{u_3 + 1} (s k) y) →
+              Orthonormal.{0, u_1, max u_3 u_4} ℝ fun i => e ↑i
+  CHSH.Quantum.Shared.Energy.Probe.avoid.{u_1, u_3,
+    u_4} : ∀ (k : J),
+      Membership.mem.{u_4, u_4} D k →
+        (∃ u, Slice.Anchor.{u_4, u_3, u_1} H T k u) →
+          ∀ (i : Freedom.Row.{u_4, u_3} J Y),
+            Membership.mem.{max u_3 u_4, max u_3 u_4} F i →
+              ∀ (s : Freedom.Row.{u_4, u_3} J Y),
+                Membership.mem.{max u_3 u_4, max u_3 u_4} H s →
+                  Eq.{u_3 + 1} (s k) (i k) → Eq.{1} (inner.{0, u_1} ℝ (e i) (T s)) 0
+constructor:
+  CHSH.Quantum.Shared.Energy.Probe.mk.{u_1, u_3, u_4} {E : Type u_1} {Y : Type u_3} [NormedAddCommGroup.{u_1} E]
+    [InnerProductSpace.{0, u_1} ℝ E] {J : Type u_4} [Fintype.{u_4} J] [DecidableEq.{u_4 + 1} J]
+    [DecidableEq.{u_3 + 1} Y] {D : Set.{u_4} J} {H : Set.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y)}
+    {T : Parity.Table.{u_4, u_3, u_1} J Y E} {F : Finset.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y)}
+    {e : Parity.Table.{u_4, u_3, u_1} J Y E}
+    (unit :
+      ∀ (i : Freedom.Row.{u_4, u_3} J Y), Membership.mem.{max u_3 u_4, max u_3 u_4} F i → Eq.{1} (norm.{u_1} (e i)) 1)
+    (orth :
+      ∀ (k : J),
+        Membership.mem.{u_4, u_4} D k →
+          (∃ u, Slice.Anchor.{u_4, u_3, u_1} H T k u) →
+            ∀ (y : Y),
+              (¬∃ s, Membership.mem.{max u_3 u_4, max u_3 u_4} H s ∧ Eq.{u_3 + 1} (s k) y) →
+                Orthonormal.{0, u_1, max u_3 u_4} ℝ fun i => e ↑i)
+    (avoid :
+      ∀ (k : J),
+        Membership.mem.{u_4, u_4} D k →
+          (∃ u, Slice.Anchor.{u_4, u_3, u_1} H T k u) →
+            ∀ (i : Freedom.Row.{u_4, u_3} J Y),
+              Membership.mem.{max u_3 u_4, max u_3 u_4} F i →
+                ∀ (s : Freedom.Row.{u_4, u_3} J Y),
+                  Membership.mem.{max u_3 u_4, max u_3 u_4} H s →
+                    Eq.{u_3 + 1} (s k) (i k) → Eq.{1} (inner.{0, u_1} ℝ (e i) (T s)) 0) :
+    Energy.Probe.{u_1, u_3, u_4} D H T F e
+def CHSH.Quantum.Shared.Energy.cap.{u_3, u_4} : {Y : Type u_3} →
+  {J : Type u_4} → Set.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y) → J → Y → ℝ :=
+fun {Y} {J} H k y => ite.{1} (∃ s, Membership.mem.{max u_3 u_4, max u_3 u_4} H s ∧ Eq.{u_3 + 1} (s k) y) 0 1
+def CHSH.Quantum.Shared.Energy.Profiles.{u_1, u_3, u_4} : {E : Type u_1} →
+  {Y : Type u_3} →
+    [inst : NormedAddCommGroup.{u_1} E] →
+      [InnerProductSpace.{0, u_1} ℝ E] →
+        {J : Type u_4} →
+          [Fintype.{u_4} J] →
+            [DecidableEq.{u_4 + 1} J] →
+              [DecidableEq.{u_3 + 1} Y] →
+                Set.{u_4} J →
+                  Set.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y) →
+                    Parity.Table.{u_4, u_3, u_1} J Y E →
+                      Finset.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y) →
+                        Set.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y → ℝ) :=
+fun {E} {Y} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] {J} [Fintype.{u_4} J]
+    [DecidableEq.{u_4 + 1} J] [DecidableEq.{u_3 + 1} Y] D H T F =>
+  Set.ofPred.{max u_3 u_4} fun q =>
+    ∃ k,
+      Membership.mem.{u_4, u_4} D k ∧
+        (∃ u, Slice.Anchor.{u_4, u_3, u_1} H T k u) ∧
+          ∀ (y : Y),
+            LE.le.{0} (∑ i ∈ F, ite.{1} (Eq.{u_3 + 1} (i k) y) (HPow.hPow.{0, 0, 0} (q i) 2) 0)
+              (HPow.hPow.{0, 0, 0} (Energy.cap.{u_3, u_4} H k y) 2)
+def CHSH.Quantum.Shared.Energy.Approximates.{u_1, u_3, u_4} : {E : Type u_1} →
+  {Y : Type u_3} →
+    [inst : NormedAddCommGroup.{u_1} E] →
+      [InnerProductSpace.{0, u_1} ℝ E] →
+        {J : Type u_4} →
+          [Fintype.{u_4} J] →
+            [DecidableEq.{u_4 + 1} J] →
+              Set.{u_4} J →
+                Set.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y) →
+                  Parity.Table.{u_4, u_3, u_1} J Y E →
+                    Finset.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y) →
+                      Parity.Table.{u_4, u_3, u_1} J Y E → (Freedom.Row.{u_4, u_3} J Y → ℝ) → Prop :=
+fun {E} {Y} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] {J} [Fintype.{u_4} J]
+    [DecidableEq.{u_4 + 1} J] D H T F X δ =>
+  ∃ P,
+    Membership.mem.{max (max u_4 u_1) u_3, max (max u_1 u_3) u_4} (Parity.Physical.{u_4, u_3, u_1} D) P ∧
+      (∀ (s : Freedom.Row.{u_4, u_3} J Y),
+          Membership.mem.{max u_3 u_4, max u_3 u_4} H s →
+            ∀ (x : E), Eq.{1} (norm.{u_1} x) 1 → Eq.{u_4 + 1} (P s x) (Parity.target.{u_4, u_3, u_1} T s x)) ∧
+        ∀ (s : Freedom.Row.{u_4, u_3} J Y),
+          Membership.mem.{max u_3 u_4, max u_3 u_4} F s →
+            ∀ (x : E),
+              Eq.{1} (norm.{u_1} x) 1 →
+                LE.le.{0} (Parity.dist.{u_4} (Parity.target.{u_4, u_3, u_1} X s x) (P s x)) (δ s)
+def CHSH.Quantum.Shared.Energy.Covers.{u_1, u_3, u_4} : {E : Type u_1} →
+  {Y : Type u_3} →
+    [inst : NormedAddCommGroup.{u_1} E] →
+      [InnerProductSpace.{0, u_1} ℝ E] →
+        {J : Type u_4} →
+          [Fintype.{u_4} J] →
+            [DecidableEq.{u_4 + 1} J] →
+              Set.{u_4} J →
+                Set.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y) →
+                  Parity.Table.{u_4, u_3, u_1} J Y E →
+                    Finset.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y) →
+                      (Freedom.Row.{u_4, u_3} J Y → ℝ) → (Freedom.Row.{u_4, u_3} J Y → ℝ) → Prop :=
+fun {E} {Y} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] {J} [Fintype.{u_4} J]
+    [DecidableEq.{u_4 + 1} J] D H T F r δ =>
+  ∀ (X : Parity.Table.{u_4, u_3, u_1} J Y E),
+    (∀ (i : Freedom.Row.{u_4, u_3} J Y),
+        Membership.mem.{max u_3 u_4, max u_3 u_4} F i → LE.le.{0} (norm.{u_1} (X i)) (r i)) →
+      Energy.Approximates.{u_1, u_3, u_4} D H T F X δ
+def CHSH.Quantum.Shared.Energy.Budget.{u_1, u_3, u_4} : {E : Type u_1} →
+  {Y : Type u_3} →
+    [inst : NormedAddCommGroup.{u_1} E] →
+      [InnerProductSpace.{0, u_1} ℝ E] →
+        {J : Type u_4} →
+          [Fintype.{u_4} J] →
+            [DecidableEq.{u_4 + 1} J] →
+              [DecidableEq.{u_3 + 1} Y] →
+                Set.{u_4} J →
+                  Set.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y) →
+                    Parity.Table.{u_4, u_3, u_1} J Y E →
+                      Finset.{max u_3 u_4} (Freedom.Row.{u_4, u_3} J Y) →
+                        (Freedom.Row.{u_4, u_3} J Y → ℝ) → (Freedom.Row.{u_4, u_3} J Y → ℝ) → Prop :=
+fun {E} {Y} [NormedAddCommGroup.{u_1} E] [InnerProductSpace.{0, u_1} ℝ E] {J} [Fintype.{u_4} J]
+    [DecidableEq.{u_4 + 1} J] [DecidableEq.{u_3 + 1} Y] D H T F r δ =>
+  ∃ q,
+    Membership.mem.{max u_3 u_4, max u_4 u_3}
+        ((convexHull.{0, max u_4 u_3} ℝ) (Energy.Profiles.{u_1, u_3, u_4} D H T F)) q ∧
+      ∀ (i : Freedom.Row.{u_4, u_3} J Y),
+        Membership.mem.{max u_3 u_4, max u_3 u_4} F i →
+          LE.le.{0} (r i) (HAdd.hAdd.{0, 0, 0} (q i) (HMul.hMul.{0, 0, 0} 2 (δ i)))
+@Slice.extend_iff.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] {D : Set.{u_1} J}
+  {H F : Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y)} {T X : Parity.Table.{u_1, u_2, u_3} J Y E}
+  [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_3} ℝ E],
+  Disjoint.{max u_1 u_2} H F →
+    (Slice.Extend.{u_1, u_2, u_3} D H T F X ↔
+      Membership.mem.{max (max u_1 u_2) u_3, max (max u_3 u_2) u_1} (Slice.SliceSet.{u_1, u_2, u_3} D H T F) X)
+@Slice.necessary.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] {D : Set.{u_1} J}
+  {H F : Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y)} {T X : Parity.Table.{u_1, u_2, u_3} J Y E},
+  (∀ (s : Freedom.Row.{u_1, u_2} J Y), Membership.mem.{max u_1 u_2, max u_1 u_2} H s → Eq.{1} (norm.{u_3} (T s)) 1) →
+    Membership.mem.{max (max u_1 u_2) u_3, max (max u_3 u_2) u_1} (Slice.SliceSet.{u_1, u_2, u_3} D H T F) X →
+      Membership.mem.{max (max u_1 u_2) u_3, max (max u_3 u_2) u_1}
+        ((convexHull.{0, max (max u_3 u_2) u_1} ℝ) (Slice.Patterns.{u_1, u_2, u_3} D H T F)) X
+@Slice.patterns_iff.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] {D : Set.{u_1} J}
+  {H F : Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y)} {T X : Parity.Table.{u_1, u_2, u_3} J Y E},
+  (∀ (s : Freedom.Row.{u_1, u_2} J Y), Membership.mem.{max u_1 u_2, max u_1 u_2} H s → Eq.{1} (norm.{u_3} (T s)) 1) →
+    Disjoint.{max u_1 u_2} H F →
+      Set.Finite.{max u_1 u_2} F →
+        (∀ (s : Freedom.Row.{u_1, u_2} J Y),
+            Membership.mem.{max u_1 u_2, max u_1 u_2} F s → Freedom.Separate.{u_1, u_2} (H ∪ F) s) →
+          (Membership.mem.{max (max u_1 u_2) u_3, max (max u_3 u_2) u_1} (Slice.SliceSet.{u_1, u_2, u_3} D H T F) X ↔
+            Membership.mem.{max (max u_1 u_2) u_3, max (max u_3 u_2) u_1}
+              ((convexHull.{0, max (max u_3 u_2) u_1} ℝ) (Slice.Patterns.{u_1, u_2, u_3} D H T F)) X)
+@Slice.one_iff.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] {D : Set.{u_1} J}
+  {H : Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y)} {T X : Parity.Table.{u_1, u_2, u_3} J Y E}
+  {r : Freedom.Row.{u_1, u_2} J Y} [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_3} ℝ E],
+  (∀ (s : Freedom.Row.{u_1, u_2} J Y), Membership.mem.{max u_1 u_2, max u_1 u_2} H s → Eq.{1} (norm.{u_3} (T s)) 1) →
+    Freedom.row.{u_1, u_2} r ∉ Freedom.spanRows.{u_1, u_2} H →
+      (Slice.Extend.{u_1, u_2, u_3} D H T (singleton.{max u_1 u_2, max u_1 u_2} r) X ↔
+        Membership.mem.{u_3, u_3} ((convexHull.{0, u_3} ℝ) (Slice.Choices.{u_1, u_2, u_3} D H T r)) (X r))
+@Slice.room_suffices.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] {D : Set.{u_1} J}
+  {H F : Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y)} {T X : Parity.Table.{u_1, u_2, u_3} J Y E},
+  Slice.Room.{u_1, u_2, u_3} D H T F →
+    (∀ (s : Freedom.Row.{u_1, u_2} J Y),
+        Membership.mem.{max u_1 u_2, max u_1 u_2} F s → LE.le.{0} (norm.{u_3} (X s)) 1) →
+      Membership.mem.{max (max u_1 u_2) u_3, max (max u_3 u_2) u_1} (Slice.SliceSet.{u_1, u_2, u_3} D H T F) X
+@Slice.probe_iff.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] {D : Set.{u_1} J}
+  {H F : Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y)} {T X : Parity.Table.{u_1, u_2, u_3} J Y E}
+  [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_3} ℝ E],
+  (∀ (s : Freedom.Row.{u_1, u_2} J Y), Membership.mem.{max u_1 u_2, max u_1 u_2} H s → Eq.{1} (norm.{u_3} (T s)) 1) →
+    Disjoint.{max u_1 u_2} H F →
+      (∀ (r : Freedom.Row.{u_1, u_2} J Y),
+          Membership.mem.{max u_1 u_2, max u_1 u_2} F r → Eq.{1} (norm.{u_3} (X r)) 1) →
+        (∀ (r : Freedom.Row.{u_1, u_2} J Y),
+            Membership.mem.{max u_1 u_2, max u_1 u_2} F r →
+              ∀ (s : Freedom.Row.{u_1, u_2} J Y),
+                Membership.mem.{max u_1 u_2, max u_1 u_2} H s →
+                  Ne.{u_3 + 1} (X r) (T s) ∧ Ne.{u_3 + 1} (X r) (Neg.neg.{u_3} (T s))) →
+          (∀ (r : Freedom.Row.{u_1, u_2} J Y),
+              Membership.mem.{max u_1 u_2, max u_1 u_2} F r →
+                ∀ (s : Freedom.Row.{u_1, u_2} J Y),
+                  Membership.mem.{max u_1 u_2, max u_1 u_2} F s →
+                    Eq.{u_3 + 1} (X r) (X s) ∨ Eq.{u_3 + 1} (X r) (Neg.neg.{u_3} (X s)) →
+                      Eq.{max (u_1 + 1) (u_2 + 1)} r s) →
+            (Slice.Extend.{u_1, u_2, u_3} D H T F X ↔ Slice.Room.{u_1, u_2, u_3} D H T F)
+@Slice.balls_iff.{u_1, u_2,
+    u_3} : ∀ {J : Type u_1} {Y : Type u_2} {E : Type u_3} [inst : Fintype.{u_1} J] [inst_1 : DecidableEq.{u_1 + 1} J]
+  [inst_2 : NormedAddCommGroup.{u_3} E] [inst_3 : InnerProductSpace.{0, u_3} ℝ E] {D : Set.{u_1} J}
+  {H F : Set.{max u_2 u_1} (Freedom.Row.{u_1, u_2} J Y)} {T X : Parity.Table.{u_1, u_2, u_3} J Y E}
+  [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_3} ℝ E],
+  (∀ (s : Freedom.Row.{u_1, u_2} J Y), Membership.mem.{max u_1 u_2, max u_1 u_2} H s → Eq.{1} (norm.{u_3} (T s)) 1) →
+    Disjoint.{max u_1 u_2} H F →
+      (∀ (r : Freedom.Row.{u_1, u_2} J Y),
+          Membership.mem.{max u_1 u_2, max u_1 u_2} F r → Eq.{1} (norm.{u_3} (X r)) 1) →
+        (∀ (r : Freedom.Row.{u_1, u_2} J Y),
+            Membership.mem.{max u_1 u_2, max u_1 u_2} F r →
+              ∀ (s : Freedom.Row.{u_1, u_2} J Y),
+                Membership.mem.{max u_1 u_2, max u_1 u_2} H s →
+                  Ne.{u_3 + 1} (X r) (T s) ∧ Ne.{u_3 + 1} (X r) (Neg.neg.{u_3} (T s))) →
+          (∀ (r : Freedom.Row.{u_1, u_2} J Y),
+              Membership.mem.{max u_1 u_2, max u_1 u_2} F r →
+                ∀ (s : Freedom.Row.{u_1, u_2} J Y),
+                  Membership.mem.{max u_1 u_2, max u_1 u_2} F s →
+                    Eq.{u_3 + 1} (X r) (X s) ∨ Eq.{u_3 + 1} (X r) (Neg.neg.{u_3} (X s)) →
+                      Eq.{max (u_1 + 1) (u_2 + 1)} r s) →
+            ((∀ (V : Parity.Table.{u_1, u_2, u_3} J Y E),
+                (∀ (s : Freedom.Row.{u_1, u_2} J Y),
+                    Membership.mem.{max u_1 u_2, max u_1 u_2} F s → LE.le.{0} (norm.{u_3} (V s)) 1) →
+                  Slice.Extend.{u_1, u_2, u_3} D H T F V) ↔
+              Slice.Room.{u_1, u_2, u_3} D H T F)
+@Energy.split_pair.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] {u x : E} {R : ℝ},
+  LE.le.{0} 0 R →
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} u) 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2))
+        (HPow.hPow.{0, 0, 0} R 2) →
+      ∃ a b v w,
+        LE.le.{0} 0 a ∧
+          LE.le.{0} 0 b ∧
+            Eq.{1} (HAdd.hAdd.{0, 0, 0} a b) 1 ∧
+              LE.le.{0} (norm.{u_1} v) R ∧
+                LE.le.{0} (norm.{u_1} w) R ∧
+                  Eq.{u_1 + 1}
+                      (HAdd.hAdd.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} a v) (HSMul.hSMul.{0, u_1, u_1} b w)) u ∧
+                    Eq.{u_1 + 1}
+                      (HAdd.hAdd.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} a v)
+                        (HSMul.hSMul.{0, u_1, u_1} b (Neg.neg.{u_1} w)))
+                      x
+@Energy.fill.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {I : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ E] [inst_2 : DecidableEq.{u_3 + 1} Y] (g : I → Y) (s : Finset.{u_2} I)
+  (X : I → E) {A : Set.{max u_1 u_2} (I → E)},
+  Convex.{0, max u_1 u_2} ℝ A →
+    ∀ (R : Y → ℝ),
+      (∀ (y : Y), LE.le.{0} 0 (R y)) →
+        (∀ (y : Y),
+            LE.le.{0} (∑ i ∈ s, ite.{1} (Eq.{u_3 + 1} (g i) y) (HPow.hPow.{0, 0, 0} (norm.{u_1} (X i)) 2) 0)
+              (HPow.hPow.{0, 0, 0} (R y) 2)) →
+          (∀ (V : I → E) (u : Y → E),
+              (∀ (y : Y), LE.le.{0} (norm.{u_1} (u y)) (R y)) →
+                (∀ (i : I),
+                    Membership.mem.{u_2, u_2} s i →
+                      Eq.{u_1 + 1} (V i) (u (g i)) ∨ Eq.{u_1 + 1} (V i) (Neg.neg.{u_1} (u (g i)))) →
+                  (∀ i ∉ s, Eq.{u_1 + 1} (V i) (X i)) → Membership.mem.{max u_1 u_2, max u_1 u_2} A V) →
+            Membership.mem.{max u_1 u_2, max u_1 u_2} A X
+@Energy.from_profile.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  {J : Type u_3} [inst_2 : Fintype.{u_3} J] [inst_3 : DecidableEq.{u_3 + 1} J] [inst_4 : DecidableEq.{u_2 + 1} Y]
+  {D : Set.{u_3} J} {H : Set.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)}
+  {F : Finset.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)} {T X : Parity.Table.{u_3, u_2, u_1} J Y E}
+  {r : Freedom.Row.{u_3, u_2} J Y → ℝ},
+  Disjoint.{max u_2 u_3} H ↑F →
+    (∀ (i : Freedom.Row.{u_3, u_2} J Y),
+        Membership.mem.{max u_2 u_3, max u_2 u_3} F i → Freedom.Separate.{u_3, u_2} (H ∪ ↑F) i) →
+      Membership.mem.{max u_2 u_3, max u_3 u_2} (Energy.Profiles.{u_1, u_2, u_3} D H T F) r →
+        (∀ (i : Freedom.Row.{u_3, u_2} J Y),
+            Membership.mem.{max u_2 u_3, max u_2 u_3} F i → LE.le.{0} (norm.{u_1} (X i)) (abs.{0} (r i))) →
+          Membership.mem.{max (max u_1 u_2) u_3, max (max u_1 u_2) u_3} (Slice.SliceSet.{u_3, u_2, u_1} D H T ↑F) X
+@Energy.flexible.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  {J : Type u_3} [inst_2 : Fintype.{u_3} J] [inst_3 : DecidableEq.{u_3 + 1} J] [inst_4 : DecidableEq.{u_2 + 1} Y]
+  {D : Set.{u_3} J} {H : Set.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)}
+  {F : Finset.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)} {T X : Parity.Table.{u_3, u_2, u_1} J Y E}
+  {r : Freedom.Row.{u_3, u_2} J Y → ℝ},
+  Disjoint.{max u_2 u_3} H ↑F →
+    (∀ (i : Freedom.Row.{u_3, u_2} J Y),
+        Membership.mem.{max u_2 u_3, max u_2 u_3} F i → Freedom.Separate.{u_3, u_2} (H ∪ ↑F) i) →
+      Membership.mem.{max u_2 u_3, max u_3 u_2}
+          ((convexHull.{0, max u_3 u_2} ℝ) (Energy.Profiles.{u_1, u_2, u_3} D H T F)) r →
+        (∀ (i : Freedom.Row.{u_3, u_2} J Y),
+            Membership.mem.{max u_2 u_3, max u_2 u_3} F i → LE.le.{0} (norm.{u_1} (X i)) (abs.{0} (r i))) →
+          Membership.mem.{max (max u_1 u_2) u_3, max (max u_1 u_2) u_3} (Slice.SliceSet.{u_3, u_2, u_1} D H T ↑F) X
+@Energy.project.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  {J : Type u_3} [inst_2 : Fintype.{u_3} J] [inst_3 : DecidableEq.{u_3 + 1} J] [inst_4 : DecidableEq.{u_2 + 1} Y]
+  {D : Set.{u_3} J} {H : Set.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)}
+  {F : Finset.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)} {T e W : Parity.Table.{u_3, u_2, u_1} J Y E},
+  (∀ (s : Freedom.Row.{u_3, u_2} J Y), Membership.mem.{max u_2 u_3, max u_2 u_3} H s → Eq.{1} (norm.{u_1} (T s)) 1) →
+    Energy.Probe.{u_1, u_2, u_3} D H T F e →
+      Membership.mem.{max (max u_1 u_2) u_3, max (max u_1 u_2) u_3} (Parity.K.{u_3, u_2, u_1} D) W →
+        Freedom.Agrees.{u_3, u_2, u_1} H T W →
+          Membership.mem.{max u_2 u_3, max u_3 u_2}
+            ((convexHull.{0, max u_3 u_2} ℝ) (Energy.Profiles.{u_1, u_2, u_3} D H T F)) fun i =>
+            inner.{0, u_1} ℝ (e i) (W i)
+@Energy.sufficient.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  {J : Type u_3} [inst_2 : Fintype.{u_3} J] [inst_3 : DecidableEq.{u_3 + 1} J] [inst_4 : DecidableEq.{u_2 + 1} Y]
+  {D : Set.{u_3} J} {H : Set.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)}
+  {F : Finset.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)} {T : Parity.Table.{u_3, u_2, u_1} J Y E}
+  {r : Freedom.Row.{u_3, u_2} J Y → ℝ} [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_1} ℝ E]
+  {δ : Freedom.Row.{u_3, u_2} J Y → ℝ},
+  Disjoint.{max u_2 u_3} H ↑F →
+    (∀ (i : Freedom.Row.{u_3, u_2} J Y),
+        Membership.mem.{max u_2 u_3, max u_2 u_3} F i → Freedom.Separate.{u_3, u_2} (H ∪ ↑F) i) →
+      (∀ (i : Freedom.Row.{u_3, u_2} J Y), Membership.mem.{max u_2 u_3, max u_2 u_3} F i → LE.le.{0} 0 (δ i)) →
+        Energy.Budget.{u_1, u_2, u_3} D H T F r δ → Energy.Covers.{u_1, u_2, u_3} D H T F r δ
+@Energy.probe_budget.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  {J : Type u_3} [inst_2 : Fintype.{u_3} J] [inst_3 : DecidableEq.{u_3 + 1} J] [inst_4 : DecidableEq.{u_2 + 1} Y]
+  {D : Set.{u_3} J} {H : Set.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)}
+  {F : Finset.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)} {T : Parity.Table.{u_3, u_2, u_1} J Y E}
+  {r : Freedom.Row.{u_3, u_2} J Y → ℝ} [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_1} ℝ E]
+  {δ : Freedom.Row.{u_3, u_2} J Y → ℝ} {e : Parity.Table.{u_3, u_2, u_1} J Y E},
+  (∀ (s : Freedom.Row.{u_3, u_2} J Y), Membership.mem.{max u_2 u_3, max u_2 u_3} H s → Eq.{1} (norm.{u_1} (T s)) 1) →
+    Energy.Probe.{u_1, u_2, u_3} D H T F e →
+      Energy.Approximates.{u_1, u_2, u_3} D H T F (fun i => HSMul.hSMul.{0, u_1, u_1} (r i) (e i)) δ →
+        Energy.Budget.{u_1, u_2, u_3} D H T F r δ
+@Energy.covers_iff.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  {J : Type u_3} [inst_2 : Fintype.{u_3} J] [inst_3 : DecidableEq.{u_3 + 1} J] [inst_4 : DecidableEq.{u_2 + 1} Y]
+  {D : Set.{u_3} J} {H : Set.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)}
+  {F : Finset.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)} {T : Parity.Table.{u_3, u_2, u_1} J Y E}
+  {r : Freedom.Row.{u_3, u_2} J Y → ℝ} [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_1} ℝ E]
+  {δ : Freedom.Row.{u_3, u_2} J Y → ℝ} {e : Parity.Table.{u_3, u_2, u_1} J Y E},
+  (∀ (s : Freedom.Row.{u_3, u_2} J Y), Membership.mem.{max u_2 u_3, max u_2 u_3} H s → Eq.{1} (norm.{u_1} (T s)) 1) →
+    Disjoint.{max u_2 u_3} H ↑F →
+      (∀ (i : Freedom.Row.{u_3, u_2} J Y),
+          Membership.mem.{max u_2 u_3, max u_2 u_3} F i → Freedom.Separate.{u_3, u_2} (H ∪ ↑F) i) →
+        (∀ (i : Freedom.Row.{u_3, u_2} J Y), Membership.mem.{max u_2 u_3, max u_2 u_3} F i → LE.le.{0} 0 (r i)) →
+          (∀ (i : Freedom.Row.{u_3, u_2} J Y), Membership.mem.{max u_2 u_3, max u_2 u_3} F i → LE.le.{0} 0 (δ i)) →
+            Energy.Probe.{u_1, u_2, u_3} D H T F e →
+              (Energy.Covers.{u_1, u_2, u_3} D H T F r δ ↔ Energy.Budget.{u_1, u_2, u_3} D H T F r δ)
+@Energy.one_test.{u_1, u_2,
+    u_3} : ∀ {E : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : InnerProductSpace.{0, u_1} ℝ E]
+  {J : Type u_3} [inst_2 : Fintype.{u_3} J] [inst_3 : DecidableEq.{u_3 + 1} J] [inst_4 : DecidableEq.{u_2 + 1} Y]
+  {D : Set.{u_3} J} {H : Set.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)}
+  {F : Finset.{max u_2 u_3} (Freedom.Row.{u_3, u_2} J Y)} {T : Parity.Table.{u_3, u_2, u_1} J Y E}
+  {r : Freedom.Row.{u_3, u_2} J Y → ℝ} [Nonempty.{u_2 + 1} Y] [FiniteDimensional.{0, u_1} ℝ E]
+  {δ : Freedom.Row.{u_3, u_2} J Y → ℝ} {e : Parity.Table.{u_3, u_2, u_1} J Y E},
+  (∀ (s : Freedom.Row.{u_3, u_2} J Y), Membership.mem.{max u_2 u_3, max u_2 u_3} H s → Eq.{1} (norm.{u_1} (T s)) 1) →
+    Disjoint.{max u_2 u_3} H ↑F →
+      (∀ (i : Freedom.Row.{u_3, u_2} J Y),
+          Membership.mem.{max u_2 u_3, max u_2 u_3} F i → Freedom.Separate.{u_3, u_2} (H ∪ ↑F) i) →
+        (∀ (i : Freedom.Row.{u_3, u_2} J Y), Membership.mem.{max u_2 u_3, max u_2 u_3} F i → LE.le.{0} 0 (r i)) →
+          (∀ (i : Freedom.Row.{u_3, u_2} J Y), Membership.mem.{max u_2 u_3, max u_2 u_3} F i → LE.le.{0} 0 (δ i)) →
+            Energy.Probe.{u_1, u_2, u_3} D H T F e →
+              (Energy.Covers.{u_1, u_2, u_3} D H T F r δ ↔
+                Energy.Approximates.{u_1, u_2, u_3} D H T F (fun i => HSMul.hSMul.{0, u_1, u_1} (r i) (e i)) δ)
+'CHSH.Quantum.Shared.Slice.extend_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Slice.necessary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Slice.patterns_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Slice.one_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Slice.room_suffices' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Slice.probe_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Slice.balls_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Energy.split_pair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Energy.fill' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Energy.from_profile' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Energy.flexible' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Energy.project' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Energy.sufficient' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Energy.probe_budget' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Energy.covers_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Energy.one_test' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

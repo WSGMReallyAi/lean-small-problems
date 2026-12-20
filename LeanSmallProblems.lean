@@ -41,6 +41,8 @@ public import LeanSmallProblems.CHSHSharedNoise
 public import LeanSmallProblems.CHSHSharedBox
 public import LeanSmallProblems.CHSHSharedFreedom
 public import LeanSmallProblems.CHSHSharedIncidence
+public import LeanSmallProblems.CHSHSharedSlice
+public import LeanSmallProblems.CHSHSharedEnergy
 public import LeanSmallProblems.CHSHSharedPolygon
 public import LeanSmallProblems.CHSHSharedProfile
 public import LeanSmallProblems.CHSHSharedGame
