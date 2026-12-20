@@ -236,7 +236,9 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [公平分配查重与弱 PO](fair-literature.md) 核对第三轮 C 的贪心 Lean 证明，属于加性 MMS 有序实例还原。统一删除 k=1 已称 sEF1，Teh 已有两人 k=1 精确界，两人一般正向 4k+3 可较短地从 Chandramouleeswaran–Nimbhorkar 的证明推出。未定位覆盖多人 n+6 与分段界的公开结果，仍不主张首创。受 Jung 的弱 PO 讨论启发，FairWeak 用字典序细化把任意删除族判据、两人不对称精确界和多人分段保证移植到单调估值加弱 PO。全仓构建通过，9 项仅标准公理，Lean MCP 抽查通过。未枚举，待独立复核与人工核对。普通 PO 主线仍是 k=4。
 
-[删除预算的无损表示与独立位](fair-deletion.md) 和 [可变块递推](fair-clone.md)（Lean 49c7559）。FairMany.Deletion 中 packed_tests 把任意检查族压到一个拓扑顺序和一个集合函数，统一预算只看前缀，b 人检查只看至多 b+1 人集合。possible_iff 给出表的联合取值条件，逐行单调、次可加、本人零和嫉妒图无环。fixed_iff 补入固定分配时最小删除见证的重叠及空包条件。entails_iff 刻画同一 PO 分配上通用的检查蕴含。packed_bits 固定 4n² 件、同一分配和完整有向顺序，所有至少二人的子集各有一个可自由指定的二元位。偏好随位族变化。下一步研究同一偏好在不同 PO 分配间的可达表，特别是怎样同时压低所有前缀。
+[同一偏好下的多份预算表](fair-scene.md)（Lean 355586b，14 个 FairScene 模块）。在 FairMany.Deletion，atPoint_iff 证明任意有限非空合法表族都能恰为一个 PO 效用向量的所有预算表。joint_iff 同时指定个人排序，需无严格帕累托支配且表与分数对只有有限多种。uniform_region、matrix_region 刻画同点可行域，非空上闭且极小元分别有零坐标、正项图无环。isolated 排除有界换物且每步无人受损的普遍保证。固定单表的件数由逐行 width 给出，需求至多二时 binary_width 有精确公式。uniform_supply 证明精确需求向量 a 有零坐标且 m=Σa 或 m≥Σmax(1,a) 即充要。Grid.vectors 用 c 位标签和 cn²(2b+1) 件同时构造预算不超过 b 的至多 2^c 份向量。全仓构建通过，原 Erdos677.lean:64 有 sorry 警告。Lean LSP MCP 诊断和 lean_verify 抽查，CheckScene 76 项、CheckDemand 70 项仅标准公理或无公理。未枚举、独立复核或重新查重。下一步研究跨 PO 效用向量的全局限制。固定效用向量时仅靠逐项下降或局部无损移动不够。
+
+[删除预算的无损表示与独立位](fair-deletion.md) 和 [可变块递推](fair-clone.md)（Lean 49c7559）。FairMany.Deletion 中 packed_tests 把任意检查族压到一个拓扑顺序和一个集合函数，统一预算只看前缀，b 人检查只看至多 b+1 人集合。possible_iff 给出表的联合取值条件，逐行单调、次可加、本人零和嫉妒图无环。fixed_iff 补入固定分配时最小删除见证的重叠及空包条件。entails_iff 刻画同一 PO 分配上通用的检查蕴含。packed_bits 固定 4n² 件、同一分配和完整有向顺序，所有至少二人的子集各有一个可自由指定的二元位。偏好随位族变化。同一偏好下的延伸见上条。
 
 [两类偏好的反例](fair-clone.md) 用 deck_iff 把复用量判断压到指定首项、最大值和总和，用 direct_two_types 消去原对数开销。从两人 4k+4 件一次增至任意 n≥3。k=1 时首次失败至多 2n+5，k≥2、n≥4 时至多 2kn+4，三人至多 6k+5。上述件数及以上两种归一化、严格递增、自然数值、边际递减效用足以排除普通 EFk 与全局 PO，特殊参与者可以后选。ρₖ≤2k，取等仍等价于对所有 n≥2 在 2kn−1 件保证统一 EFk 与 PO。仅在当前布局中证明 k=1 额外一件必要。全仓构建通过，原 Erdos677.lean:64 有 sorry 警告。本轮用 Lean LSP MCP 诊断与 lean_verify 抽查，CheckDemand 70 项、CheckClone 59 项仅标准公理或无公理。未枚举、独立复核或重新查重。
 
