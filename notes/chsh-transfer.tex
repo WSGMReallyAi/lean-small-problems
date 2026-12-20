@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Noisy prediction menus and optimal simulation error},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{51a552bab06a7efff48c182e23fb32592c4e423b}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}MENUS AND SIMULATION}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\pre}[2]{\href{\base/notes/chsh-#1.pdf}{#2}}
+\newcommand{\ls}{\lesssim}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pack}{L_{\rm pack}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ST}{\operatorname{STAB}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\Idop}{\mathbf I}
+\newcommand{\ch}{\chi_{\rm f}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\cb}{\mathfrak M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\prc}{\gamma}
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\onev}{\mathbf 1}
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE\quad / \quad QUANTUM SIDE INFORMATION\par}
+\vspace{12pt}
+{\sffamily\bfseries\color{ink}\fontsize{25}{30}\selectfont
+Noisy prediction menus and\\ optimal simulation error\par}
+\vspace{6pt}
+{\large What a conflict graph remembers, and when finite tests suffice\par}
+\medskip
+
+A spectator chooses one of $n$ settings. A partner makes a single measurement and predicts the answers to all settings. Different tests can request different reports. What can one infer from the old tests about a further report or about the entire observed probability table?
+
+\step{The shared structure.} A row $b\in[0,1]^n$ specifies minimum unconditional success probabilities. Missing requirements are zero. Mixing a source with a perfectly predictable one at probability $p$ moves every old success vector $b$ to
+\[
+                 B_p(b)=(1-p)b+p\onev.
+\]
+The relative open neighborhoods obtained this way still work at perfect entries. They give continuity at the boundary, uniform word depth and a comparison of optimal simulation errors. Perfect entries also determine which higher-order conflicts can be recovered from pairs.
+
+\barbox{\textbf{Results.} At fixed finite experimental size a common finite word depth suffices at every positive accuracy for all real test menus, independently of their cardinalities. The proof gives existence. A separate reduction identifies the missing computability problem. For a single spectator there is a combinatorial test for when an ordinary graph with vertex reliabilities is exact. Beyond this class, all orders of interaction can be essential. The same menu comparison controls worst optimal total variation, even across varying output sizes.}
+
+\step{Guide.} Pages 2--4 treat word depth, real input certificates and computation. Pages 5--7 classify the graph case. Pages 8--9 relate predictions to total variation (TV). Pages 10--11 give a continuous replacement for the spectral cutoff and document the Lean boundary.
+
+\step{Scope.} All quantum suprema use commuting operators unless explicitly qualified. A fixed source keeps the partner's available algebra. A fixed table may admit more than one source. The TV loss always compares the original outcomes. The short answer tags used to analyze prediction do not replace outcomes in that loss.
+\entry{Research draft. The earlier \pre{prices}{price}, \pre{cutoff}{answer cutoff}, \pre{graph}{graph} and \pre{shared}{simulation} notes are linked at a fixed revision. This note does not establish priority.}
+
+\page{One finite depth across the entire menu space}
+On a fixed vector state $\xi$ the spectator POVMs $P_{ia}$ commute with the partner von Neumann algebra $M$. A report $F$ in $M$ has tuple outcomes $z$ and successes $c_i(F)=\sum_z\langle\xi,P_{i,z_i}F_z\xi\rangle$. Write $K_\sigma$ for the downward closure of these vectors in the cube. It is compact convex by ultraweak compactness. With several sites, $i$ specifies both site and setting, and distinct sites commute. We use individual success probabilities.
+
+Let $S$ be a nonempty compact subset of the cube. Taking closure of a menu changes no passing class, and one may adjoin the zero row. For $w\in\W=\{w\ge0:\|w\|_1\le1\}$ set
+\[
+ h_\sigma(w)=\max_F w\cdot c(F),\qquad
+ \gamma_{S,d}(w)=\inf_{\sigma:\,S\subseteq K_\sigma}h_\sigma(w).
+\]
+Each alphabet has at most $d$ letters. Pad by zero outcomes. Deleting $d$ allows arbitrary finite alphabets. Affine minimax gives $d_S(y)=\max_w(w\cdot y-\gamma_S(w))$, the worst least common relaxation of the new row $y$.
+
+\step{Input from the price note.} At fixed $d$ and finitely many rows $b$, the level-$k$ lower bound $g_{d,k}(b,w)$ increases to $\gamma_{b,d}(w)$. It minimizes the mass of a positive partner functional dominating every tuple score, with all positivity conditions tested on words up to length $k$. The old reports have separate generators. See the \pre{prices}{price note}, pp.~3--5 and 10, including the extra joint moments for multiple sites. We use its commuting-model convergence, the common Lipschitz bound in $w$ and the finite-submenu supremum from the \pre{cutoff}{cutoff note}, p.~9.
+
+\step{Fixed number of rows.} Each $g_{d,k}$ is continuous jointly in rows and weights. Compact moment bounds and closed constraints give lower semicontinuity by passing to a convergent subsequence of optimizers. For upper semicontinuity fix a menu and mix a feasible tuple of moments with deterministic perfect moments with mass $p>0$. Its objective increases by at most $p$. Each entry below one gains strictly in its lower guarantee. Perfect entries already dominate all nearby requirements. Thus the same mixture handles all sufficiently close rows. Let $p\downarrow0$ and use Lipschitz continuity in $w$.
+
+\step{Removing the row count.} Put
+\[
+ G_{d,k}(S,w)=\max_{b\in S^k} g_{d,k}(b,w).
+\]
+Repetitions are allowed. For fixed $k$ this is continuous in the Hausdorff metric and $w$ by uniform continuity on the compact finite product. Restriction of moments to fewer rows and shorter words gives monotonicity. Every finite sublist can be included eventually, so $G_{d,k}\uparrow\gamma_{S,d}$ pointwise.
+\entry{The index $k$ limits both the number of rows inspected and the word depth. The full finite-menu hierarchy also dominates $G_{d,k}$, since duplicated rows can use the same generators.}
+
+\page{Boundary continuity and strict certificates}
+For any $b\in S$ and fixed $0<p<1$, set
+\[
+ U_p(b)=\{x\in[0,1]^n:\ x_i<B_p(b)_i\text{ whenever } b_i<1\}.
+\]
+This relatively open set contains $b$ and every point of it lies below $B_p(b)$. The union over $S$ contains every sufficiently Hausdorff-close menu $S'$. Flag a perfect source with probability $p$ in any passing source for $S$. Use the direct sum of the partner algebras. Each row of $S'$ can now choose a suitable old report, and the optimal score increases by at most $p$. This proves upper semicontinuity of $\gamma_{S,d}$ in $S$. Lower semicontinuity follows from page 2. Joint continuity follows from the common Lipschitz bound in $w$.
+
+\barbox{\textbf{Theorem 1.} Fix $n,d$ and the assignment of sites. For each $\eta>0$ some finite $k_*$ satisfies, for all $k\ge k_*$,
+\[
+ 0\le\gamma_{S,d}(w)-G_{d,k}(S,w)<\eta
+ \quad\text{for every compact menu }S\text{ and every }w\in\W .
+\]}
+Indeed the nonempty compact subsets of a compact metric space form a compact Hausdorff hyperspace. Apply Dini's theorem on its product with $\W$. With the answer bound $d=D(n,\eta)$ from the \pre{cutoff}{cutoff note}, $|\gamma_S-G_{d,k}|\le\eta$ at such depths since both quantities lie in $[\gamma_{S,d}-\eta,\gamma_{S,d}]$. The maximum formula gives the same accuracy for $d_S$. The number of settings remains fixed.
+
+\step{Strict certificates over the reals.} For finite real data $(b,y,t)$,
+\[
+ d_b(y)<t\quad\Longleftrightarrow\quad
+ \exists\text{ rational }b^-\le b,\ y^+\ge y,\ t^-<t
+ \quad d_{b^-}(y^+)<t^- .
+\]
+Choose rational endpoints strictly below $b$ and strictly above $y$, then clip them to the cube to obtain $b^-,y^+$. Indeed $\gamma_b$ is continuous by uniform approximation by $\gamma_{b,d}$, and monotonicity proves the reverse direction. The inner strict inequality admits a finite certificate by the \pre{cutoff}{cutoff note}, p.~11. Thus the strict region is effectively open. Interval names for the real inputs suffice to validate the outward rational brackets. No equality oracle is required. An arbitrary real without access to approximations still satisfies the mathematical equivalence.
+
+\step{Infinite menus.} A strict success guarantee at fixed finite $n$ has a finite subcertificate by compactness or the finite-submenu result. Finding the relevant rows requires access to the menu. A dense supplied sequence suffices by continuity. No such presentation is automatic for an abstract set.
+\entry{To interpret strict bracketing at 0 or 1, compare the unclipped rational endpoints to the real data. Only the clipped values enter the finite test.}
+
+\page{What an effective word bound would require}
+Fix $d,n,m$ with $m$ old rows. Let $F$ be the positions of their perfect entries and $L$ all remaining positions. In a source choose one report per row, with resulting matrix $c$. Define a function independent of the nonperfect budgets,
+\[
+ J_F(\lambda,w)=\sup_{\sigma,\,c:\,c_F=1}
+        \{\lambda\cdot c_L-h_\sigma(w)\},\qquad \lambda\in\R_+^L .
+\]
+The negative term prices a new optimal report. In a row containing a forced perfect entry the report must meet that entry before it earns its other rewards.
+
+\barbox{\textbf{Theorem 2.} If $1-b_i\ge\eta>0$ on $L$, then
+\[
+ \gamma_{b,d}(w)=
+ \max_{\lambda\ge0,\ \|\lambda\|_1\le1/\eta}
+ \big(\lambda\cdot b_L-J_F(\lambda,w)\big).
+\]
+This holds also with unrestricted finite answers. For $L=\varnothing$ use just $\lambda=0$.}
+
+\step{Proof.} Let $v(u)$ be the price with requirements $u$ on $L$ and one on $F$, extended by $+\infty$ outside the cube. It is closed by continuity and convex by flagged mixtures. Its convex conjugate at nonnegative $\lambda$ is $J_F$ by maximizing first over $u\le c_L$. Replacing any negative prices by zero leaves the conjugate unchanged since $v$ is nondecreasing and the corresponding demands can be zeroed. Biconjugation gives the formula before truncation. The deterministic perfect source implies $J_F\ge\|\lambda\|_1-1$. Hence the objective is at most $1-\eta\|\lambda\|_1$ while $\lambda=0$ gives at least zero. Compactness and Lipschitz continuity give the maximum.
+
+\step{Effective equivalence at fixed alphabet size.} The following tasks reduce to each other, uniformly in finite integer sizes.
+\begin{enumerate}
+\item Give a computable sufficient depth for the fixed-$m$ hierarchy at any positive rational accuracy, uniform in budgets and weights.
+\item Compute $\gamma_{b,d}(w)$ to two-sided precision on rational inputs.
+\item Compute $J_F$ to two-sided precision on rational inputs, including every perfect mask.
+\end{enumerate}
+The first gives the second by real quantifier elimination. The second gives the third by rounding $u$ down in the conjugate formula, costing at most the mesh times $\|\lambda\|_1$. The third gives the second by Theorem 2 and a finite net, since the objective is Lipschitz in $\lambda$. For the second to imply the first, refine rational budget grids until all opposite corner price gaps are small at a finite weight net. This terminates by continuity. Find a depth approximating all grid prices from below. Monotonicity between corners and the weight Lipschitz bounds extend it to the cube.
+\entry{For uniformity also over $m$, apply task 2 to all subsets of a finite dyadic row grid. Round every row down and up to the adjacent grid corners. The lower and upper menus bracket the price by monotonicity. Their Hausdorff gap tends uniformly to zero, so a sufficiently fine grid can be certified by corner comparisons with task 2. For $G_{d,k}$ choose one original representative per occupied lower corner. This still requires two-sided computation of the signed values.}
+
+\page{Which simultaneous maxima are forced?}
+In this section take one spectator, unrestricted finite answer sizes and a compact menu $S$. Write $r_i=\max_{b\in S}b_i$ and keep the vertices $V=\{i:r_i>0\}$. A set $C\subseteq V$ is called tight here if one row attains every $r_i$ on $C$. A profile $r_C$ has these entries on $C$ and zero elsewhere. It is forced if every passing source has a report meeting this profile. The distinction is that a forced report might have to be constructed from several old ones.
+
+\barbox{\textbf{Theorem 3.} For every $C\subseteq V$ the following rules are exact.
+\begin{itemize}
+\item If all entries of $C$ are perfect, $r_C$ is forced precisely when every pair in $C$ is tight.
+\item If $C$ contains a nonperfect entry, $r_C$ is forced precisely when $C$ itself is tight.
+\end{itemize}}
+
+\step{Perfect case.} Each singleton here has a perfect copy by compactness. When all pairs are tight, the perfect-copy argument of the \pre{graph}{graph note}, section on perfect copies, gives a simultaneous perfect report. Briefly, after local dilation the matched spectator and partner projections agree on the state. Commuting partner marginals for a pair then force the corresponding spectator projections to commute on that vector. Transport products to the spectator cyclic space by reversing partner copies, so the spectator projections commute there. A sequential measurement of the partner copies gives the joint report. Its compression to the original partner algebra is allowed.
+
+Conversely suppose $i,j$ are never simultaneously perfect. Compactness gives
+\[
+ \Delta=\min_{b\in S}\max(1-b_i,1-b_j)>0 .
+\]
+Use a small public flag of mass $\alpha<\Delta$ with a maximally entangled qubit pair and spectator measurements $Z,X$ at $i,j$. Otherwise all answers are deterministic. All other settings are always deterministic. Each row can sacrifice its slack coordinate on this flag and perfectly predict the other. Joint perfection would require both bases to be predicted on the flag, impossible since the sum of two guessed rank-one projections has norm $1+1/\sqrt2<2$.
+
+\step{Mixed case.} A tight row suffices. Suppose no row is tight on $C$. Write $P=\{i\in C:r_i=1\}$ and $N=C\setminus P$, with $m=|N|\ge1$. Again
+\[
+ \Delta=\min_{b\in S}\max_{i\in C}(r_i-b_i)>0 .
+\]
+We build a single finite source in which any one deficit of at least $\Delta$ suffices, yet attaining all maxima is impossible.
+\entry{All constructions may use a public direct-sum flag. A report may depend on that flag. No original table is prescribed in the implication problem.}
+
+\page{A witness for every missing mixed maximum}
+Use one main sector of mass $\alpha$, one sector of mass $\alpha$ for each $j\in P$ and a background sector of mass $\beta=1-(1+|P|)\alpha$. Choose $\alpha>0$ sufficiently small, in particular $\alpha<\Delta$ and $\beta>0$. Settings outside $C$ are deterministic. All perfect coordinates are deterministic except where specified.
+
+\step{Main sector.} If $m\ge2$, let $s=(1+1/\sqrt{m-1})/2$. Share a maximally entangled state of finite dimension and measure $m$ traceless anticommuting Hermitian involutions $G_i$ on the noisy coordinates. For instance use $Z^{\otimes(i-1)}\otimes X\otimes I^{\otimes(m-i)}$. On any $m-1$ coordinates measure the transpose of their sum divided by $\sqrt{m-1}$ and report the measured sign for each. The normalized trace pairing gives success $s$ on each requested coordinate. However, for any joint report the mean success on $N$ is at most
+\[
+ s_*=(1+1/\sqrt m)/2<s .
+\]
+Indeed for any signs the signed sum squares to $mI$. Hence the mean of the guessed outcome projections has norm at most $s_*$. Apply this to each outcome of the partner POVM and sum. For $m=1$ instead use an independent fair bit, $s_*=1/2$ and $s=3/4$. The requirement on the empty subset is vacuous.
+
+\step{Sector $j$.} Measure $Z$ at $j$ and the same $X$ at every noisy setting on a maximally entangled qubit. Perfect prediction of $j$ forces all noisy successes to be at most $1/2$ there. Indeed the report effects grouped by the $Z$ guess are supported on the corresponding transposed eigenspaces, by zero error and positivity. Measuring $Z$ and guessing the noisy bits fairly attains $1/2$. If $j$ can be sacrificed, measuring $X$ predicts all noisy entries perfectly.
+
+\step{Background.} Give noisy coordinate $i$ a private finite answer with largest atom
+\[
+ u_i=\big(r_i-\alpha s-|P|\alpha/2\big)/\beta .
+\]
+Such atoms lie strictly between zero and one for small $\alpha$, since $0<r_i<1$. Split the remaining mass into finitely many atoms no larger than $u_i$. Pad all sectors to common alphabets.
+
+\step{Verification.} If a noisy entry is slack, meet the other $m-1$ in the main sector. The omitted entry loses at most $\alpha$. If $j\in P$ is slack, predict $X$ on its sector and guess fairly in the main sector. The gain $\alpha/2$ covers $\alpha(s-1/2)$ for every noisy entry. All rows pass. With all perfect entries required, the mean on $N$ falls short of the target mean by at least $\alpha(s-s_*)>0$. This proves Theorem 3.
+\entry{The background calibrates arbitrary unequal reliabilities. The same construction works when $P$ is empty and $m\ge2$. A singleton is always tight.}
+
+\page{Exactly when an ordinary graph is sufficient}
+Join $i,j\in V$ by an edge of $G$ when no row attains $r_i,r_j$ together. This uses simultaneous maxima. A row with merely positive entries in both slots need not remove an edge. Write
+\[
+ H_G=\operatorname{conv}\{r_C:C\text{ independent in }G\}.
+\]
+This is a downward closed scaled stable set polytope, with zeros outside $V$.
+
+\barbox{\textbf{Theorem 4.} The region of all forced demands equals a graph polytope of this form if and only if
+\begin{enumerate}
+\item every row belongs to $H_G$, and
+\item every maximal independent set containing a nonperfect vertex is tight.
+\end{enumerate}
+In that case $\gamma_S(w)=\max_{C\ {\rm independent}}\sum_{i\in C}w_i r_i$. Both vertex reliabilities and edges on $V$ are uniquely determined.}
+
+\step{Necessity.} The largest forced singleton equals $r_i$. To see the upper bound, use private answers with maximal atom $r_i$ on positive vertices and arbitrarily small maximal atoms on zero vertices. All rows pass. For an ordinary scaled graph the pair profile is forced exactly on nonedges, so Theorem 3 fixes the graph. Every original row is forced, and every independent profile of the purported graph is forced. Theorem 3 then gives both requirements.
+
+\step{Sufficiency.} Theorem 3 forces every maximal independent profile. Classical mixing of reports forces all of $H_G$. For the opposite inclusion take the entangled edge construction from the \pre{graph}{graph note}, section on simultaneous obstructions. Each independent set can be predicted perfectly in the ideal source. Privately replace vertex $i$'s answer by a uniform answer with probability $1-r_i$, padding alphabet sizes to at least $D$. Thus every independent profile is feasible, so all rows pass by condition 1. The edge bound from the \pre{prices}{price note}, p.~6, gives for any $w\in\W$
+\[
+ h_\sigma(w)\le\max_C\sum_{i\in C}w_i r_i+
+ D^{-1/2}\sum_{ij\in E(G)}\min(w_i r_i,w_j r_j)+D^{-1}.
+\]
+Sending $D$ to infinity proves the formula and by separation excludes every point outside $H_G$.
+
+\step{Why lower orders fail.} For each $n\ge3$ use the main sector of page 6 with $m=n$. Compare the menu containing $s\onev_C$ for all proper subsets with the menu also containing $s\onev_{[n]}$. All proper coordinate restrictions of these menus coincide. The first fails to imply the added row by at least $s-s_*$ in uniform slack. This gives a strict hierarchy at all orders using only binary answers in the witness.
+\entry{When the graph test fails, the priced constraints of Theorem 2 remain exact. The theorem classifies the scope of an ordinary graph, without discarding the higher-order data outside that scope.}
+
+\page{A comparison for optimal full-law error}
+Let $P_\sigma$ denote the complete original probability table. Its distance from $P'$ is the maximum over contexts of half the $\ell_1$ difference of their outcome laws. Fix a simulator set $\mathcal Q$ independently of the old test menu. It can describe a prescribed active partner, the union for a best fixed choice, or the convex hull for switching. Put
+\[
+ L(P)=\inf_{Q\in\mathcal Q}\operatorname{dist}_{\TV}(P,Q),\qquad
+ E(S)=\sup_{\sigma:S\subseteq K_\sigma}L(P_\sigma).
+\]
+Assume the class of sources is closed under flagging a perfectly predictable source of the same scenario. Old tests here are additional independently chosen reports. If an old measurement is prescribed by the original observed table, this convention must be checked separately. A predictive class used for bounds may include more sources than the physical scenario.
+
+\step{The least universal flag probability.} Let $W(w)=\sum_i w_i$ and put
+\[
+ p(S,T)=\sup_{t\in T,\, w\in\W}
+ \frac{(w\cdot t-\gamma_S(w))_+}{W(w)-\gamma_S(w)}
+ \quad\text{with }0/0=0 .
+\]
+Use the price for the predictive class under consideration. For a perfect flag of mass $p$, with direct sum partner algebra, the support is $(1-p)h_\sigma(w)+pW(w)$. A joint report achieving $t$ exists for every flagged passing source exactly when $w\cdot t\le(1-p)\gamma_S(w)+pW(w)$ for all $w$. This follows by separation of each downward compact success set, then taking the infimum. The zero denominator is harmless since $w\cdot t\le W(w)$. Thus the displayed probability is exact for this repair operation.
+
+\barbox{\textbf{Theorem 5.} With the above convention,
+\[
+ E(S)\le E(T)+p(S,T),\qquad
+ |E(S)-E(T)|\le\max\{p(S,T),p(T,S)\}.
+\]
+The bound is uniform over the original finite alphabets when unrestricted prediction prices are used.}
+
+Indeed the original table moves by at most $p$ under flagging. Distance to any nonempty simulator set is 1-Lipschitz, including a nonconvex union. Repair each source and take the supremum. The same comparison holds after a common stochastic noise channel, with a factor equal to its TV contraction coefficient. For $P\mapsto vP+(1-v)P_0$ the factor is $v$.
+
+\step{One finite submenu.} For compact $S$ take finitely many centers $T\subseteq S$ whose boxes $U_p$ cover $S$. Then $0\le E(T)-E(S)\le p$ simultaneously for all the above simulator sets and output sizes. For a nonclosed menu one may first adjoin limit rows for free. The finite centers can then belong to its closure.
+\entry{If all $t_i\le1-\eta$ with $\eta>0$ and $\gamma_T(w)-\gamma_S(w)\le\delta$ on normalized weights, then $p(S,T)\le\delta/(\eta+\delta)$. For a positive numerator $u$, one has $u\le\delta$ and the denominator is at least $\eta+u$. This converts ordinary price errors to full-law errors away from perfect requirements.}
+
+\page{Uniform approximation of the TV classification}
+Fix finite original inputs and outcomes with a commuting source model, fixed Clifford directions at Alice if required, and separate old report measurements at the partner. Take a compact semialgebraic simulator set $\mathcal Q$. For the one-active-partner model the relevant note is \pre{shared}{Shared}, pp.~2--4. Assume the deterministic spectator experiment is allowed. Let $\mathcal P_S$ be the set of original tables admitting a realization passing $S$.
+
+\step{Outer bodies.} For $k$ rows $b$, let $\mathcal P_k(b)$ be the projection to original probabilities of the level-$k$ joint moment relaxation for the original generators and the $k$ old reports. Start at a level containing every original event. Impose positivity, normalization, all relations within the truncation, and probability simplex constraints. Projective dilation uses separate local registers. Binary Clifford measurements can be represented by the generators of an orthonormal basis of the fixed finite span with their anticommutators imposed. Compact word bounds and GNS reconstruction give nested convergence for fixed finite lists as in the \pre{prices}{price note}, p.~11. Compactness with one generator family per old row gives $\mathcal P_S=\bigcap_{b\subseteq S\text{ finite}}\mathcal P_b$, by the same finite intersection argument, keeping the original table fixed.
+
+Define $E_k(b)=\max_{P\in\mathcal P_k(b)}L(P)$ and
+\[
+                    H_k(S)=\min_{b\in S^k} E_k(b).
+\]
+\barbox{\textbf{Theorem 6.} At fixed original scenario, $H_k(S)$ decreases to $E(S)$ uniformly over compact menus. In fact $\bigcap_{b\in S^k}\mathcal P_k(b)$ approaches $\mathcal P_S$ uniformly in Hausdorff TV distance.}
+
+\step{Proof.} Finite-level values are continuous in the rows by compactness and mixing with perfect moments, which moves the table by at most the mixing mass. Thus $H_k$ is continuous. A worst table for every finite list can be passed to a common limit at a fixed lower loss threshold by compactness, intersecting with the closed set $\{L\ge a\}$. This proves pointwise convergence, giving upper semicontinuity of $E$. The boxes of page 3 let any passing source be moved to one passing every nearby menu at TV cost at most $p$. This proves lower semicontinuity. Apply Dini. For the body statement repeat with $L(P)=f(P)$ over the compact dual unit ball on table differences, fixing an origin. All continuity arguments are joint in $f$. The support gaps bound the Hausdorff distance by separation since the source bodies are convex.
+
+\step{Computational boundary.} For finite algebraic data the finite maximization with distance to a semialgebraic set is a real quantifier problem, even for best fixed partner. This yields strict upper certificates as on page 3. The depth is existential. Uniformity over growing output sizes in Theorem 5 concerns replacing rows. Theorem 6 keeps the output sizes fixed.
+\entry{The body estimate simultaneously controls all 1-Lipschitz losses on the common ambient table space. A finite optimization can be nonconvex.}
+
+\page{A continuous spectral reduction and stopping rule}
+This section strengthens the formal coverage of the \pre{cutoff}{cutoff note}, pp.~3--7. For one weight and tagged guess let $T=\sum_{\ell}A_\ell$ sum the eligible weighted effects. Letters encode a question and an original answer. Assume $0\le T\le CI$. A safe set of letters has at most one letter per question. The majorant construction gives $\|\sum_{\ell\in s}A_\ell\|\le1$ for every safe set $s$. All partner effects commute with these letters.
+
+For $a=1+\delta>1$ use continuous functional calculus with
+\[
+ Q(t)=\sqrt{(t-a)_+},\qquad R(t)=1/\max(t,a).
+\]
+Write $Q,R$ for their values at $T$. Then $T\le aI+Q^*Q$, $QRT=Q$, $QR=RQ$, $\|R\|\le1/a$, and $\|Q\|\le\sqrt C$. Both commute with every partner effect. For a POVM with square roots $G_z$, each $T_z$ can be different and
+\[
+ \sum_z G_z^*T_zG_z\le a I+\sum_z (Q_zG_z)^*(Q_zG_z).
+\]
+The excess is now a continuous operator. Its norm bound contributes the same factor $C$ after squaring as in the earlier estimate.
+
+\step{Words in operator order.} Let $U_q$ be the sum of safe words of length $q$ with newest letter on the left, $U_0=I$. Let $V_{k+1}$ sum words obtained by prepending one unsafe extension to a safe word of length $k$. Since $TU_k=U_{k+1}+V_{k+1}$,
+\[
+ Q=R^q Q U_q+\sum_{k=0}^{q-1} R^{k+1}Q V_{k+1}.
+\]
+To see convergence, write $M_s(q)$ for the sum over words with exact letter set $s$. Then $\sum_{t\subseteq s}M_t(q)=(\sum_{\ell\in s}A_\ell)^q$. For safe $s$, multiplying by $R^q Q$ on the left gives a sum tending to zero in norm. Induction on proper subsets gives $R^q Q M_s(q)\to0$. There are finitely many safe sets, so the residual vanishes.
+
+\step{Grouping.} Partition $V_{k+1}$ by the new question and the first and last positions of every question in the preceding word, allowing a missing mark. With $n$ questions the total index count is $n(k+1)^{2n}$, including empty blocks. The \src{SharedStopping}{stopping module} proves the resulting limit in norm. In the estimate of the earlier note, move the partner effect past $R^{k+1}Q$ and pay $\sqrt C\, a^{-(k+1)}$ per block. The remaining register and collision estimates are unchanged.
+\entry{The first-conflict proof needs no simultaneous diagonalization and uses no discontinuous Borel functional calculus.}
+
+\page{Verification and limits}
+\step{Fixed Lean revision.}\par
+{\small\ttfamily\rev\par}
+\begin{itemize}
+\item \src{SharedSpectral}{CHSHSharedSpectral} verifies the two norm bounds, the operator upper bound, $QRT=Q$, commutation with other operators and the summed score inequality. The abstract \texttt{depth} lemma uses Dini's theorem given continuity, monotonicity and pointwise convergence on a compact domain.
+\item \src{SharedStopping}{CHSHSharedStopping} verifies the word expansion, splitting at the first conflict, the exact support power identity, decay by induction, grouping by marks and pattern cardinality. The theorem \texttt{high\_part} combines these with the continuous spectral functions in a nontrivial complex unital C*-algebra under the stated bounds.
+\item \src{SharedTransfer}{CHSHSharedTransfer} checks the price and ratio identities, scalar penalty cap, finite subcover of a compact menu including perfect coordinates, and the Lipschitz transfer inequality.
+\end{itemize}
+
+\step{How to reproduce.} Build the three targets, then inspect the \href{\base/scripts/chsh/stopping.txt}{type and axiom transcript}. The \href{\base/scripts/chsh/Stopping.lean}{audit script} prints definitions and 29 theorem types with their dependencies. The separate \src{SharedCutoff}{cutoff module} verifies the conditional collision moment given the prefix bounds.
+\begin{flushleft}\small\ttfamily
+lake build LeanSmallProblems.CHSHSharedStopping\\
+lake build LeanSmallProblems.CHSHSharedTransfer\\
+lake env lean scripts/chsh/Stopping.lean\\
+lake env leanchecker -v LeanSmallProblems.CHSHSharedSpectral\\
+lake env leanchecker -v LeanSmallProblems.CHSHSharedStopping\\
+lake env leanchecker -v LeanSmallProblems.CHSHSharedTransfer
+\end{flushleft}
+
+\step{Still analytic.} Deriving the letter operators from a physical source, factoring each marked block into live label registers, both prefix norm estimates as a single construction, and the final summation and net argument remain to be joined in Lean. Theorems 1--6 are mathematical arguments with only the specified components formalized. No moment hierarchy has been run.
+
+\step{Open issues.} The signed optimization of page 4 lacks a general two-sided algorithm here. No common word-depth rate across arbitrarily large original outputs, no universal TV-preserving answer relabeling, and no uniform bound on the size of a relative box cover are claimed. The complete graph criterion uses one spectator. Distinct spectator sites constrain the obstruction measurements.
+
+\entry{For commuting moment methods see \href{https://arxiv.org/abs/0803.4290}{Navascu\'es, Pironio and Ac\'in}. For state discrimination with postmeasurement information see \href{https://arxiv.org/abs/1804.09693}{Carmeli, Heinosaari and Toigo}. This note has not undergone independent peer review.}
+\label{last}
+\end{document}
