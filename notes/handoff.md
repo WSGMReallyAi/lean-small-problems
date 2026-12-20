@@ -168,6 +168,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [票长统一与两遗漏的双伙伴条件](top-k-fold.md)。TopKFold 用每种报告一个长度无损判定最坏攻击。TopKRestore 给出完整后缀表的最大解及全体解。TopKPartners 在 11/3 处证明受保护的票签赢家若失败须 B>3/13，并合计两个共同遗漏伙伴的份额。Lean 目标构建及 52 项公理检查、MCP 抽查通过。上轮两个标量障碍都有局部票签构造，第二个缺少整环所需的伙伴。后续应联合分配保护并处理承担额外损失者，统一上界仍为 3.69。
 
+[两遗漏的联合保护配额](top-k-quota.md)。Quota.region_iff 无损消去逐副本选择。六份分配保证 11/3 失效必须出现 19/37<t_w<7/13、h_aw≥f(t_w)>h_bw、q_bw≤h_ab<f(h_bw) 的三人组。联合安全配额可进一步删边，64 票样例说明仅靠 Safe 有损。Lean 目标构建、39 项公理检查、MCP 抽查 23 项及固定回归通过。下轮重点看满足严格跨越条件的极小环能否与共同遗漏分布相容。一般上界仍为 3.69。
+
 [同文 §6 第 1 问的否定答案](top-k-polar.md) 已完成。TopKPolar 对任意票型用两步首选率、两名挑战者总份额及漏选计数证明 26n≤30k+15、n≥5、1≤k<n 时 polar 最坏值≤869/250。TopKNonpolar 用 223、157、75、45 张四组票和最大值距离平面证明 k≥3、n≥k+3 时原始 W 至少为 963/277。Biased.polar_eq 核对二值半径，transfer 证明所需归约方向，Biased.bounds、separation_dense、counterexample19 给出严格分离和 k=16、n=19 反例。初稿和七页稿 PDF 均收到 AI 数学复核。按用户提供的七页稿复核新思路，TopKTwelve 以共同漏选计数证明 n≥12、k+3=n 时同样分离，见 Biased.bounds_three_omissions、separation_three_omissions、counterexample12。七页英文修订稿未改，三页补充稿另存，均在仓库外，未投稿。Nonpolar.quantitative 和 Biased.quantitative 均给出 963/277 下界。全仓构建通过（已有 Erdős #677 警告），七模块隔离重编与仓内导入的 [76 项类型及公理报告](../scripts/top-k/CheckTwelve.lean)相同，仅标准公理，Lean MCP 诊断与主定理抽查通过。未枚举。未证明反例最小性。[两问深入查重](top-k-priority.md)未定位最坏值分离或一般 k 精确阈值必要性的同结论先例。三种半径与 Sun–Zhu 脚注 2 同型，阈值充分性可由 Frank–Peters 推出。四组票还排除 Anagnostides 等 JAIR 命题 4.7 所预期的 4n/k−1 上界（3≤k≤n−3 且 277n<310k，包括 k=n−3 时 n≥29），已在 Nonpolar.afp_bound_fails 证明。猜想 4.6 在只用报告保证的边时另有 9 票纸笔反例，须注意定义 5.4 的完整排序语境。新证明及源码待独立复核，原文对应待人工核对，不主张首创。
 
 [强弱票随机化](random-voting.md) 回应 Abbaszadeh 等 §6 的研究方向。RandomVoting.sharp、optimal 已证两候选人强制报告单阈值最优期望失真及唯一最优 α≈0.424733，最坏情形在直线上已够。原确定性猜想已有报告 Lean 证明的先例。全仓构建通过（原 Erdős #677 警告保留），两模块 11+26 项仅标准三公理，Lean MCP 诊断和主定理验证通过。未枚举。查重未定位两项完整先例，待独立复核、人工核对与进一步文献查重。

@@ -558,6 +558,9 @@ public import LeanSmallProblems.TopKPackBarrier
 public import LeanSmallProblems.TopKFold
 public import LeanSmallProblems.TopKRestore
 public import LeanSmallProblems.TopKPartners
+public import LeanSmallProblems.TopKQuota
+public import LeanSmallProblems.TopKDonate
+public import LeanSmallProblems.TopKQuotaCut
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror

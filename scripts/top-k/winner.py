@@ -1,7 +1,7 @@
 """Choose a winner for ordered top-(n-2) reports using exact arithmetic.
 
 Run with a JSON array of ballots on standard input. Candidate labels are
-0,...,n-1. See notes/top-k-pack.md (n >= 5) and notes/top-k-all.md (n = 3,4).
+0,...,n-1. See notes/top-k-quota.md and notes/top-k-pack.md (n >= 5) and notes/top-k-all.md (n = 3,4).
 """
 
 from collections import Counter
@@ -9,6 +9,8 @@ from fractions import Fraction as Q
 from functools import cache
 import json
 import sys
+
+from quota import certify, six
 
 
 def _ticket(ballots, ranks, pool: set[int], level: dict[int, int] | None = None) -> int:
@@ -131,9 +133,16 @@ def select(ballots: list[list[int]]) -> tuple[int, str]:
                     w = _ticket(ballots, ranks, cycle)
                     # Only this particular ticket winner can use this test.
                     if (3 + L) * hits[w] < (9 - 5 * L) * size:
-                        if (L != Q(4, 3) or 2 * hits[w] <= size
-                                or 5 * comparisons(w, successor[w])[0] + 9 * hits[w] < 6 * size):
+                        if L != Q(4, 3) or any(2 * hits[x] <= size for x in cycle):
                             return None
+                        if 5 * comparisons(w, successor[w])[0] + 9 * hits[w] < 6 * size:
+                            current = {x: successor[x] for x in cycle}
+                            w = six(ballots, ranks, current)
+                            if w is None:
+                                allocation = certify(ballots, ranks, current)
+                                if "edge" not in allocation:
+                                    return None
+                                w = allocation["edge"][0]
                 del successor[w]
                 a = w
                 path.clear()
