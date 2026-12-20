@@ -19,7 +19,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 | 题目 | 文件 | 来源 | 形式化陈述出处 | 验证状态 | 使用模型 | 人工核对 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Erdős #677：`lcm(m+1..m+k) ≠ lcm(n+1..n+k)`（`m ≥ n+k`） | [`LeanSmallProblems/Erdos677.lean`](LeanSmallProblems/Erdos677.lean) | [erdosproblems.com/677](https://www.erdosproblems.com/677)（Erdős 1979） | 取自 [formal-conjectures `ErdosProblems/677.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean)（`lcmInterval` 定义与 `erdos_677` 陈述逐字照搬） | 主猜想：仅陈述（含 `sorry`，开放问题）；已证明 k ≤ 2、k = 4、边界情形 `m = n+k`（所有 k）、两种表述等价等部分结果（见下文） | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例阅读核对，该实例从零重新编译、对主要定理运行了 `#print axioms`（2026-11-30）；用户没有逐行审阅 Lean 代码 |
+| Erdős #677：`lcm(m+1..m+k) ≠ lcm(n+1..n+k)`（`m ≥ n+k`） | [`LeanSmallProblems/Erdos677.lean`](LeanSmallProblems/Erdos677.lean)、[Erdos677Sums](LeanSmallProblems/Erdos677Sums.lean) | [erdosproblems.com/677](https://www.erdosproblems.com/677)（Erdős 1979） | 取自 [formal-conjectures `ErdosProblems/677.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/677.lean)（`lcmInterval` 定义与 `erdos_677` 陈述逐字照搬） | 主猜想：仅陈述（含 `sorry`，开放问题）；已证明 k ≤ 2、k = 4、边界情形 `m = n+k`（所有 k）、两种表述等价、六频判据等部分结果（见下文） | Claude Opus 5.5（Claude Code 云端会话）、OpenAI Codex（六频判据及整除推广） | 旧模块的定义和定理陈述由另一个独立的 Claude 实例阅读核对，该实例从零重新编译、对主要定理运行了 `#print axioms`（2026-11-30）；用户没有逐行审阅 Lean 代码 |
 | Erdős #216：k ≥ 7 时 g(k) 不存在（空凸 k 边形，Horton 集） | [`LeanSmallProblems/Erdos216.lean`](LeanSmallProblems/Erdos216.lean) | [erdosproblems.com/216](https://www.erdosproblems.com/216)（状态 disproved；Horton 1983） | 定义照抄 formal-conjectures **未合并的** [PR #6775](https://github.com/google-deepmind/formal-conjectures/pull/6775)（`HasEmptyConvexNGon`、`cardSet`；`ConvexIndep`、`NonTrilinear` 按 `FormalConjecturesForMathlib` 的定义展开） | 已证明：`cardSet_eq_empty`（n ≥ 7 时 `cardSet n = ∅`，即 PR 中的 `erdos_216.variants.horton`）与 `erdos_216`（主问题的否定答案）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例阅读核对，该实例从零重新编译、对主要定理运行了 `#print axioms`（2026-12-01）；用户没有逐行审阅 Lean 代码 |
 | 分圆多项式系数的最大间隙（arXiv:2611.22795 Thm 1.1；Ambrosino–Hong–Lee 猜想、Zhang 猜想） | [`LeanSmallProblems/CyclotomicGap.lean`](LeanSmallProblems/CyclotomicGap.lean) | Qi-Yang Zheng, [arXiv:2611.22795](https://arxiv.org/abs/2611.22795)（2026-11-17） | 自己写的（`IsGap`、`maxGap`、`numMaxGaps` 按论文定义；论文未附 Lean 代码） | 已证明：Prop 2.1、Thm 1.1 (i)(ii)（含位置、端点系数、个数 `2⌊p/m⌋`）、两个猜想、Cor 1.2（`m` 奇但有平方因子）、Thm 4.1（`m` 为偶数）、§5 的式 (5.1) 与 Prop 5.1、5.2（零段）；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound`。论文全部编号结果均已形式化 | Claude Opus 5.5（Claude Code 云端会话） | 定义和定理陈述由另一个独立的 Claude 实例阅读核对，该实例从零重新编译、对主要定理运行了 `#print axioms`（2026-12-01）（据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
 | 消去半群的幂半群同构（arXiv:2611.40845 Thm 3.2、Cor 3.3；回答 García-Sánchez–Tringali 的问题） | [`LeanSmallProblems/PowerSemigroup.lean`](LeanSmallProblems/PowerSemigroup.lean) | Lingxi Li、Salvatore Tringali、Chen Wang，[arXiv:2611.40845](https://arxiv.org/abs/2611.40845)（v1 2026-11-30；v2 2026-12-14） | 自己写的（`large`、`finitary`、`IsHereditaryUnionClosed` 按论文定义；论文未附 Lean 代码） | 按 v2 已证明全部带编号的结果：Examples 1.5、1.6，Prop 2.2（式 (1)；末句只有一个方向成立，另一方向有反例，也已在 Lean 中验证），Prop 2.3（一般 `m ≤ n` 的 Fibonacci 计数），Prop 2.4，Lemma 3.1，Thm 3.2、Cor 3.3（只需一边可消去）；v1 的结果也保留；`lake build` 通过，无 `sorry`、无 `native_decide`，公理只有 `propext`、`Classical.choice`、`Quot.sound` | Claude Opus 5.5（Claude Code 云端会话） | v1 部分的定义和定理陈述由另一个独立的 Claude 实例复核，该实例认为没有问题（2026-12-08，据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；2026-12-15 按 v2 新增的定理名、陈述和说明由另一个 Claude 实例对照论文 v2 逐条核对，该实例在提交 `9f27cd8`（Zenodo v1.4）上重新编译并检查了公理，未发现问题（2026-12-15，据用户告知，在另一个会话中进行；本仓库没有该次复核的记录）；用户没有逐行审阅 Lean 代码 |
@@ -152,6 +152,12 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 记 `M(n,k) = lcm(n+1, …, n+k)`，`P(m) = (m+1)⋯(m+k)`，`d = m − n`。问题：两个区间不相交时，`M(m,k)` 能否等于 `M(n,k)`？整体仍是**开放问题**。工作笔记见 [`notes/erdos677.md`](notes/erdos677.md)。
 
+### 任意长度的六频判据（2026-12-20）
+
+[Erdos677Sums](LeanSmallProblems/Erdos677Sums.lean) 把两个起点的比较归约到素数窗口 $(2k,2.02k]$ 上六个一维余弦和。若每个和的绝对值至多为窗口素数个数的 $1/28$，至少 $1/32$ 的窗口素数只整除一边。专题构建通过，新增 10 项公开定理只用标准三公理。原猜想仍有 `sorry`。
+
+[纸笔推导](notes/erdos677-sums.md) 结合素数定理、Suzuki 引理 7 和 Erdős–Turán 不等式得到更大的排除范围。存在绝对常数 $c>0$，当 $k$ 充分大、$m\ge n+k$、$\ell\ge k$ 且 $\min(n,m-n)\le\exp(c(\log k)^{3/2}/\sqrt{\log\log k})$ 时，右段的 $M(m,\ell)$ 不整除左段的 $M(n,k)$。Lean 的 `exclude`、`exclude_dvd` 定理以所需的有限范围估计为显式假设。渐近估计尚未形式化，未求显式阈值。
+
 ### 陈述的忠实性
 
 - `lcmInterval` 的定义和 `erdos_677` 的陈述与 formal-conjectures 逐字相同，条件是 `m ≥ n + k`。
@@ -226,7 +232,9 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 有限验证的做法：由 L3，对固定的 `(k,n)` 只有有限多个 `m` 需要检查。检查函数 `checkFrom`/`checkRange` 的正确性在 Lean 中证明（`checkFrom_sound`, `erdos_677_of_checkRange`）。
 
-### 与已有工作的关系（检索结果，截至 2026-11-30）
+### 与已有工作的关系
+
+2026-12-20 补查了 [Danesh–Bianchetti 原文](https://doi.org/10.14445/22315373/IJMTT-V72I9P101)，定理 19 确实给出相邻区间结论。[Julsgaard 预印本](https://doi.org/10.6084/m9.figshare.35163202) 报告了长度 5、6 的证明，未复核其计算。以下是截至 2026-11-30 的历史检索记录。
 
 检索范围：
 - google-deepmind/formal-conjectures 的 main 分支及 [PR #8441](https://github.com/google-deepmind/formal-conjectures/pull/8441)（为 677 新增了 `variants.finite`、`variants.length_le`、`variants.prime_factors` 等陈述，全部是 `sorry`，条件都是 `n + k ≤ m`，未合并）；
@@ -251,7 +259,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 - 本项目的证明是在看到该先例之前独立写出的。
 
 **其他：**
-- open-math-agents 已有 k = 1、2、3、4 的完整 Lean 证明（见上表；我们未复核），k ≥ 5 仍开放。
+- open-math-agents 已有 k = 1、2、3、4 的完整 Lean 证明（见上表；我们未复核），当时未在该项目中找到 k ≥ 5 的完整 Lean 证明。
 - [hyun-J-O/erdos-problems](https://github.com/hyun-J-O/erdos-problems) 用 Sage 给出了 k = 4 的计算机辅助证明（非 Lean），还有一个以 Chan 定理为假设的 k = 3 Lean 证明（与本项目 `erdos_677_k_three_of_chan` 类似）。
 - [MaxwellLaw/erdos-677-research](https://github.com/MaxwellLaw/erdos-677-research)：**k = 6 已由他人解决（计算机辅助）。**
   - 更正：之前这里写的是"有 k = 6 的部分 Lean 归约，按其自述 k = 6 尚未完成"，是误读。仓库的 GitHub 简介写着"k=6 and the full conjecture remain unresolved"，但 README 和 `docs/K6_THEOREM.md` 写明：书面证明加精确证书已经确立 k = 6 无重合（2026-10-25）；"未解决"指的是没有完整的 Lean 终点定理，以及一般 k 的原问题。

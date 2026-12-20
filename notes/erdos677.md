@@ -1,5 +1,9 @@
 # Erdős 677 工作笔记
 
+## 2026-12-20 统一处理任意长度
+
+见[六个一维余弦和的比较](erdos677-sums.md)。包含外部进展复核、Lean 有限判据、纸笔超多项式排除范围和有限素数窗口的局限。下文按原研究历程保留。
+
 ## 题目与忠实性
 M(n,k) = lcm(n+1..n+k)。问：m 与 n 区间不相交时 M(m,k) 能否等于 M(n,k)。
 - 措辞（2026-11-30 更正）：erdosproblems.com 原文为 m ≥ n+k，与 formal-conjectures 相同；erdosproblemaday 称 Erdős 1979 年原文为 m > n+k。两者有出入，原始论文未核实。`statementStrict_iff_statementFC` 证明两种写法等价，所以这一出入不影响结论。（此前这里写的"原始表述为 m > n+k、formal-conjectures 更强"是把未核实的说法当成了事实。）

@@ -451,17 +451,21 @@ theorem lcmInterval_two_injective : Function.Injective fun n ↦ lcmInterval n 2
 
 /-! ## L1：素数幂引理 -/
 
-/-- 若素数幂 `q` 落在 `[m+1, m+k]` 且 `n + k < q`，则 `M(m,k) ≠ M(n,k)`。 -/
-theorem lcmInterval_ne_of_isPrimePow {m n k q : ℕ} (hq : IsPrimePow q)
-    (hqm : q ∈ Ioc m (m + k)) (hnq : n + k < q) : lcmInterval m k ≠ lcmInterval n k := by
+/-- 若素数幂 `q` 落在 `[m+1, m+k]` 且 `n + k < q`，则 `M(m,k) ∤ M(n,k)`。 -/
+theorem lcmInterval_not_dvd_of_isPrimePow {m n k q : ℕ} (hq : IsPrimePow q)
+    (hqm : q ∈ Ioc m (m + k)) (hnq : n + k < q) : ¬ lcmInterval m k ∣ lcmInterval n k := by
   intro h
   obtain ⟨p, a, hp, ha, rfl⟩ := (isPrimePow_nat_iff _).mp hq
   simp only [mem_Ioc] at hqm
-  have hdvd : p ^ a ∣ lcmInterval n k := h ▸ dvd_lcmInterval hqm.1 hqm.2
+  have hdvd : p ^ a ∣ lcmInterval n k := (dvd_lcmInterval hqm.1 hqm.2).trans h
   obtain ⟨x, hx, hx'⟩ := exists_pow_dvd_of_pow_dvd_lcmInterval hp ha hdvd
   simp only [mem_Ioc] at hx
   have := Nat.le_of_dvd (by lia) hx'
   lia
+
+theorem lcmInterval_ne_of_isPrimePow {m n k q : ℕ} (hq : IsPrimePow q)
+    (hqm : q ∈ Ioc m (m + k)) (hnq : n + k < q) : lcmInterval m k ≠ lcmInterval n k :=
+  fun h ↦ lcmInterval_not_dvd_of_isPrimePow hq hqm hnq h.dvd
 
 /-- **L1。** 若 `m ≥ n + k` 且 `[m+1, m+k]` 含素数幂，则 `M(m,k) ≠ M(n,k)`。 -/
 theorem erdos_677_L1 {m n k : ℕ} (hm : n + k ≤ m) (hq : ∃ q ∈ Ioc m (m + k), IsPrimePow q) :
@@ -529,23 +533,28 @@ theorem pow_le_of_lcmInterval_eq {m n k : ℕ} (hk : 0 < k)
 
 /-! ## L4：差整除 -/
 
-/-- **L4。** 若 `m ≥ n + k`、`k ≥ 1` 且 `M(m,k) = M(n,k)`，记 `d = m - n`，则
+/-- **L4。** 若 `m ≥ n + k`、`k ≥ 1` 且 `M(m,k) ∣ M(n,k)`，记 `d = m - n`，则
 `M(m,k) ∣ lcm(d-k+1, …, d+k-1)`（右边写作 `lcmInterval (d - k) (2k - 1)`）。 -/
-theorem lcmInterval_dvd_lcmInterval_diff {m n k : ℕ} (hk : 0 < k) (hm : n + k ≤ m)
-    (h : lcmInterval m k = lcmInterval n k) :
+theorem lcmInterval_dvd_lcmInterval_diff_of_dvd {m n k : ℕ} (hk : 0 < k) (hm : n + k ≤ m)
+    (h : lcmInterval m k ∣ lcmInterval n k) :
     lcmInterval m k ∣ lcmInterval (m - n - k) (2 * k - 1) := by
   rw [← Nat.factorization_prime_le_iff_dvd (lcmInterval_pos _ _).ne' (lcmInterval_pos _ _).ne']
   intro p hp
   rcases Nat.eq_zero_or_pos ((lcmInterval m k).factorization p) with ha | ha
   · rw [ha]; exact Nat.zero_le _
   have h1 : p ^ (lcmInterval m k).factorization p ∣ lcmInterval m k := Nat.ordProj_dvd _ _
-  have h2 : p ^ (lcmInterval m k).factorization p ∣ lcmInterval n k := h ▸ h1
+  have h2 : p ^ (lcmInterval m k).factorization p ∣ lcmInterval n k := h1.trans h
   obtain ⟨x, hx, hx'⟩ := exists_pow_dvd_of_pow_dvd_lcmInterval hp ha h1
   obtain ⟨y, hy, hy'⟩ := exists_pow_dvd_of_pow_dvd_lcmInterval hp ha h2
   simp only [mem_Ioc] at hx hy
   have h3 := (Nat.dvd_sub hx' hy').trans
     (dvd_lcmInterval (n := m - n - k) (k := 2 * k - 1) (i := x - y) (by lia) (by lia))
   exact (hp.pow_dvd_iff_le_factorization (lcmInterval_pos _ _).ne').1 h3
+
+theorem lcmInterval_dvd_lcmInterval_diff {m n k : ℕ} (hk : 0 < k) (hm : n + k ≤ m)
+    (h : lcmInterval m k = lcmInterval n k) :
+    lcmInterval m k ∣ lcmInterval (m - n - k) (2 * k - 1) :=
+  lcmInterval_dvd_lcmInterval_diff_of_dvd hk hm h.dvd
 
 /-- **L4 推论 1。** 固定 `d = m - n` 时 `m` 有上界：
 `(m+1)^k ≤ (k-1)!·lcm(d-k+1, …, d+k-1)`。 -/
