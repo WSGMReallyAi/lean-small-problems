@@ -1,0 +1,307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={How many shared values are necessary?},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{1b6b2a04698afbf5991f369795fbba68166a20d6}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}SEED SIZE}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\logb}{\log_2}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad BINARY MEASUREMENTS}\par
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+How many shared values are necessary?\par}
+\medskip
+{\large Local simulation with private randomness and quantum extensions\par}
+\medskip
+Two receivers $U,V$ have $m,n$ binary measurements respectively. Each run draws an input-independent seed. Given its value, the receivers use private randomness independently. Write $C(m,n)$ for the maximum over local behaviors of the minimum support size of this seed. We count all four probabilities at every pair of inputs.
+
+\barbox{\textbf{Theorem 1.} Along every sequence $m\ge n\to\infty$,
+\[
+ C(m,n)=(1+o(1))\min\{mn,2^n\}.
+\]
+If $s(n)$ is the first $m$ with $C(m,n)=2^n$, then
+\[
+ s(n)\sim 2^n/(n+1).
+\]
+The second conclusion requires exact saturation. A relative estimate for $C$ alone would leave it open.}
+
+\step{Two constructions.} For comparable input counts each side reports the address of the other side's single positive answer. When $m$ grows exponentially, the larger side asks about neighborhoods of binary words. We certify all answers by recovering the distribution of a much shorter binary string. Overlapping neighborhoods are allowed.
+
+\step{Quantum interpretation.} On both families the receiver data force a classical description even for extensions by a quantum observer Alice. For the second family we include binary tests of pairwise intersections in the budget. We also give a completion criterion for arbitrary finite measurements with a fixed quantum partner. A separate conversion transfers Theorem 1 to scalar parity tables.
+
+\step{Status.} Research draft prepared with OpenAI Codex. The proof is given independently of the Lean lemmas listed on the last page. No independent review or priority certification is claimed.
+\entry{Read pages 2--6 for the classical theorem, pages 7--9 for the quantum and parity statements and pages 10--11 for sources and verification.}
+
+\page{The cost and the two upper bounds}
+For a finite local behavior $P$, write $c(P)$ for the least $N$ in
+\[
+ P(b,c\mid x,y)=\sum_{\lambda=1}^N p_\lambda
+     U_\lambda(b\mid x)V_\lambda(c\mid y),\qquad p_\lambda\ge0,\quad\sum_\lambda p_\lambda=1.
+\]
+The kernels can be stochastic at every input. Any finite local table is a convex combination of deterministic tables, by sampling the entire answer lists. Grouping by the $n$-bit answer list of $V$ gives $C(m,n)\le 2^n$.
+
+A normalized nonsignalling table is specified by $m+n$ one-site probabilities and $mn$ joint probabilities of two positive answers. The product tables form a path-connected compact set, parametrized by a cube. Fenchel's connected-set version of Carathéodory's theorem therefore gives
+\[
+ C(m,n)\le mn+m+n,\qquad s(n)\ge (2^n-n)/(n+1).
+\]
+Ordinary Carathéodory with one extra term suffices for the asymptotics. Both arguments are standard. See page 10.
+
+\step{What a witness must force.} Fix a finite set $W$ of pairs of deterministic answer lists and a probability law $q$ on it. Let $P_q$ average those lists with weights $q$. We will arrange that every product decomposition of $P_q$ uses just these lists on positive seeds and assigns each list its prescribed total mass. Then
+\[
+ c(P_q)=|\supp q|.
+\]
+This also makes their convex hull a simplex face of the local polytope. Indeed every deterministic refinement of any decomposition stays in this set, and the weights are unique.
+
+\step{Why private randomness matters.} Even a unique law on deterministic pairs could mix two lists that differ on only one side. Such a pair can be implemented by a single product term. Our arguments force the answers on each positive seed before counting the distinct words.
+
+\barbox{\textbf{Joint range.} For every witness set below the questions are fixed independently of $q$. Any nonempty support and any positive masses summing to one on it are allowed. In particular every integer from one to the size of the set is attained.}
+\entry{All questions belong to a fixed menu. An additional unused question can duplicate a preceding one without changing the cost.}
+
+\page{Two sets of addresses}
+Take integers $r,s\ge1$ with
+\[
+ r+\ceil{\logb s}\le m,\qquad s+\ceil{\logb r}\le n.
+\]
+Choose distinct binary addresses for $i\in[r]$ and for $j\in[s]$ using the indicated lengths. Draw a pair $(i,j)$ with any law $q$.
+\begin{center}
+\begin{tabularx}{.96\linewidth}{@{}lXX@{}}
+\toprule
+& Test questions & Bit questions\\ \midrule
+$U$ & on $h$, answer $\Id_{h=i}$ & report a bit of $j$\\
+$V$ & on $k$, answer $\Id_{k=j}$ & report a bit of $i$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\step{Rigidity.} In any product representation, if test $i$ has positive chance of success on a positive seed, every bit answer on the opposite side must agree with $i$. Each wrong joint event has observed probability zero. Thus at most one test per side can be positive on that seed. The observed sum of success probabilities on each side is one. Equality forces exactly one success with probability one on each side. The joint probability of successes $i,j$ now recovers $q_{ij}$.
+
+In particular $C(m,n)\ge rs$. When $m\ge n$ and $\logb m\le\sqrt n$, take $r=m-\ceil{\logb n}$ and $s=n-\ceil{\logb m}$ for large $n$. This proves $C(m,n)\ge(1-o(1))mn$ uniformly in this range.
+
+\step{A noisy lower bound.} Suppose a model with $N$ seeds is within $\delta$ in total variation at every input pair. Round its bit probabilities to nearest bits, choosing either value at ties. A valid rounded address selects one test, and an invalid one selects none. For each $i$, the average success mass of its test on seeds failing to select $i$ is at most $2\ceil{\logb r}\delta$. Indeed one wrong bit has conditional error at least $1/2$, and each joint mismatch has mass at most $\delta$. The other side has the analogous bound.
+
+At most $N$ pairs are selected. For each unselected pair, the observed two-success probability is at most the sum of the two wrong-address masses. Thus the tail after the largest $N$ weights satisfies
+\[
+ \tau_N(q)\le rs\big(1+2\ceil{\logb r}+2\ceil{\logb s}\big)\delta.
+\]
+Truncating and renormalizing gives error at most $\tau_N(q)$ for $N\ge1$.
+\entry{With one address the empty string identifies it. The error constants are upper estimates on loss, with no claim of optimality.}
+
+\page{Forcing a batch of answers}
+Let $V$ report a bit of $w\in\{0,1\}^n$. The questions of $U$ are as follows. Every answer is binary. The law of $w$ can be arbitrary on the specified support.
+
+\step{Copies and intersections.} Ask for copies of the $n$ bits and the conjunctions of each pair. Perfect agreement of copies forces both sides to answer each bit deterministically on every positive seed. Call the resulting word $D$. The data fix all first and second moments of $D$, by testing copies against bits. Each conjunction can succeed only on two ones, and its marginal equals that pair's moment. Thus it too is forced. These $\binom n2$ conjunctions serve the quantum argument on page 8.
+
+\step{Threshold principle.} For each affine score $s_i(w)$ with no zero values prescribe $a_i(w)=\Id_{s_i(w)>0}$. The data fix $\av[A_i s_i(D)]$ for a competitor's success probabilities $A_i$ by one-site and two-site tests. If the competitor is known to match the target expectation of
+\[
+ F(D)=\sum_i \max(0,s_i(D)),
+\]
+then $A_i=a_i(D)$ on every positive seed, since each loss is nonnegative and the expected total loss vanishes. This also fixes all expectations of $a_i(D)$ times affine functions of $D$.
+
+\step{Recovering a syndrome.} Fix a linear map $H:\F_2^k\to\F_2^d$ and write $w=(x,z)$ with $k$ initial bits. For each nonzero $h\in\F_2^d$, let $S$ be the ordinary count of ones on the support of $H^\top h$ in $x$. Ask the $k$ questions with scores $2S-2i-1$, $0\le i<k$. Their summed positive parts equal $S^2$ by the sum of the first $S$ odd integers. Its expectation is fixed by the copies. Consequently all these answers are forced.
+
+Since $(-1)^S=1+2\sum_{j=1}^k(-1)^j\Id_{S\ge j}$, the data fix the expectation of every character $(-1)^{h\cdot Hx}$, also multiplied by any single tail bit. Character inversion gives
+\[
+ \av f(Hx),\qquad \av\big[|z| f(Hx)\big]
+\]
+for every function $f$, at cost $k(2^d-1)$ questions. Here $|z|$ is the number of tail ones. This step does not require the hidden word law to be known.
+\entry{The competitor's random word is denoted by $D$. All statements of moment equality compare its law with the prescribed law $q$.}
+
+\page{Reading a word from a neighborhood}
+Choose a set $C\subseteq\F_2^k$ which is a union of whole fibers of $H$. For each $c\in C$ ask one question with score
+\[
+ s_c(w)=\tfrac32-\dist(x,c)-|z|.
+\]
+The intended answer is membership in the radius-one Hamming ball about $(c,0)$. Let $W$ be the union of these balls. Prescribe any law $q$ supported on $W$.
+
+\step{The expectation needed on page 4.} Every target word has at most one tail one. The sum of all pairwise tail products therefore has expectation zero. The same holds in any competing model, so $|z|\le1$ almost surely. At either fixed tail weight $b=0,1$, the sum of positive parts is constant on fibers of $H$. Translation by a kernel element permutes the centers and preserves all the distances under simultaneous translation. Hence this sum is
+\[
+ f_0(Hx)+|z|\big[f_1(Hx)-f_0(Hx)\big].
+\]
+The preceding page fixes its expectation. The threshold principle now forces every ball answer.
+
+\step{Readout.} For each neighbor of a center, multiply its ball answer by the indicator that the corresponding bit differs from the center. This product is the singleton indicator of that neighbor. To recover the center itself, multiply the ball answer by one minus the full distance to the center. Both multipliers are affine functions of the word. Thus every mass on $W$ is recovered. They already sum to one, so a competing law has no mass elsewhere.
+
+\barbox{\textbf{Finite bound.} With $n$ questions at $V$ and
+\[
+ m_0=n+\tbinom n2+k(2^d-1)+|C|
+\]
+at $U$, any law $q$ on $W$ costs exactly $|\supp q|$. In particular
+\[
+ C(m_0,n)\ \ge\ |W|=|B_1(C)|+(n-k)|C|,
+\]
+where $B_1(C)$ is the union in the initial $k$ coordinates.}
+The count separates words with zero tail from those with one tail bit. Even for $k=n$ this proof uses only coverage. A word in several balls can be read from any one of them.
+\entry{The same observable data fix the seed law and all the answers, up to splitting equal seeds. For full coverage the witness is a simplex with $2^n$ vertices.}
+
+\page{Nearly optimal coverage at every length}
+Let $K(\ell)$ be the minimum size of a radius-one dominating set in the binary $\ell$-cube. We use the known limit $K(\ell)\sim 2^\ell/\ell$ (page 10). Directly learning the law on the whole cube would be too costly. The following lift keeps the number of syndrome bits small.
+
+\step{A quotient of the cube.} Set $\ell=\lfloor(k+1)/2\rfloor-1$ and $d=\ell+1$. Use as columns of $H$ all nonzero elements of
+\[
+ \{0,e_1,\ldots,e_\ell\}\times\F_2 .
+\]
+These use $2\ell+1\le k$ positions. Pad with zero columns. The map is onto, so every fiber has $L=2^{k-d}$ points. For a minimum dominating set $T$ in the $\ell$-cube, take $C_* = H^{-1}(T\times\{0\})$. Changing at most one bit reaches this set from any $x$, since the required syndrome change is either zero or a column. Thus
+\[
+ R_k=|C_*|=2^{k-d}K(\ell)\sim 2^k/(k+1)=:a_k.
+\]
+The total overcount $(k+1)R_k-2^k=o(2^k)$ bounds the overcount of every subfamily by monotonicity of the sum of excess multiplicities.
+
+\step{Exact saturation.} Take $k=n$ and all fibers in $C_*$. The overhead $B=n+\binom n2+k(2^d-1)$ is $o(a_n)$. Page 5 gives $C(B+R_n,n)=2^n$, proving the assertion about $s(n)$ with page 2. For any small $n$ existence also follows from page 5 using all centers and the zero map.
+
+\step{Budgets between the extremes.} Suppose $\logb m>\sqrt n$. Let $k$ be the first positive index with $a_k\ge m$, capped at $n$. Put $u=\min(m,a_n)$. Then $u\le a_k\le2u$, $k\to\infty$, $B=o(u)$ and $L=o(u)$. Retain the largest possible number of whole fibers of $C_*$ subject to $|C|\le m-B$. Since $R_k\ge a_k$, this gives $|C|\sim u$. Consequently
+\[
+ |W|\ge(n+1)|C|-o(2^k)\sim(n+1)u,
+\]
+as $2^k\le2(k+1)u$. Together with pages 2--3 this proves Theorem 1.
+\entry{The choice $k<n$ leaves a tail. Its one-bit changes contribute distinct words for every retained center without any further overcount.}
+
+\page{Quantum extensions of the address data}
+Let Alice and the two receivers act on a unit vector $\psi$ by effects on a Hilbert space. Effects of distinct parties commute. We allow arbitrary measurements at Alice. Real parts of inner products suffice, or one may realify. Any additional constraints on Alice's operators remain in force.
+
+\barbox{\textbf{Theorem 2.} For either witness family on pages 3 and 5 every commuting quantum extension by Alice has the form
+\[
+ \Pr(a,b,c\mid t,x,y)=
+ \sum_{w}q_w\,p_w(a\mid t)\Id_{b=U_x(w)}\Id_{c=V_y(w)}.
+\]
+Here the receiver answers are the prescribed lists. The $p_w$ are Alice's laws in conditional states. With at most one quantum partner for Alice and independent private randomness at the other receiver, the exact number of shared seed values is $|\supp q|$.}
+
+\step{Proof for addresses.} Write $X_i,Y_j$ for success effects of the two sets of tests. A wrong-bit event has probability zero. The product of the commuting effects is positive, so it annihilates $\psi$. Hence each opposite bit effect has $X_i\psi$ as an eigenvector with its prescribed bit value, allowing the zero vector. Distinct $i$ give orthogonal vectors. Thus for $v=\sum_i X_i\psi$,
+\[
+ \langle\psi,v\rangle=1,\qquad \|v\|^2\le\sum_i\langle\psi,X_i\psi\rangle=1.
+\]
+It follows that $v=\psi$ and every opposite bit effect acts on $\psi$ as the sum of $X_i\psi$ over indices with that bit one. The same argument applies to $Y_j$.
+
+For any Alice effect $E$, put $q_{ij}p_{ij}(E)=\langle\psi,E X_iY_j\psi\rangle$. This is positive and normalized conditionally, by using the state proportional to $\sqrt{X_iY_j}\psi$ when $q_{ij}>0$. Test--test probabilities are given by definition. A test and an opposite bit use the eigenvector equation. For two bit effects $B,D$, evaluate $\langle B\psi,E D\psi\rangle$ and substitute both sums, obtaining precisely the prescribed sums over $(i,j)$. Complements give all outcomes.
+
+\step{Cost.} Conditioned on the seed, tracing out Alice leaves a product receiver law in the one-partner model. The classical lower bound applies. Preparing the conditional Alice state and reporting the deterministic lists attains it for any nonempty choice of allowed partners.
+\entry{Alice may in particular measure Clifford directions. Finite-dimensional direction data then permit arbitrary conditional mean vectors of norm at most one, using the usual Clifford state construction.}
+
+\page{Copies and binary intersection tests}
+Write $P_i$ for the success effect of bit $i$ at $V$, $M_i$ for its copy at $U$, and $J_{ij}$ for a conjunction question at $U$. We need just perfect agreement of copies and
+\[
+ \langle J_{ij}(I-P_i)\rangle=\langle J_{ij}(I-P_j)\rangle=0,\qquad
+ \langle J_{ij}\rangle=\langle M_iP_j\rangle.
+\]
+Here brackets mean expectation in $\psi$. These equalities are observable and hold on the page 5 data.
+
+\step{Projections on a cyclic space.} Perfect agreement gives $P_i\psi=M_i\psi=P_iM_i\psi$ by the two zero mismatch events. Thus $P_i^2\psi=P_i\psi$ and similarly for $M_i$. For distinct bits put $P=P_i,Q=P_j,M=M_j,h=J_{ij}\psi$. The displayed identities give
+\[
+ Ph=Qh=h,\qquad \|h\|^2\le \langle\psi,h\rangle
+   =\langle P\psi,Q\psi\rangle.
+\]
+The vector $P Q\psi=M P\psi$ has squared norm
+\[
+ \langle P\psi,M^2P\psi\rangle
+ =\langle P\psi,P M\psi\rangle=\langle P\psi,Q\psi\rangle,
+\]
+and inner product $\langle\psi,h\rangle$ with $h$. Hence $PQ\psi=h$. Swapping the two indices gives $QP\psi=h$ as well.
+
+Any polynomial in the $P_i$ annihilating $\psi$ annihilates their whole cyclic space. In a word applied to $\psi$ replace the last letter by its copy and move the copy to the far left. Repeat. The restrictions of the $P_i$ are therefore commuting projections. Decompose $\psi=\sum_w\psi_w$ into orthogonal joint eigenvectors indexed by bit words, omitting zero terms.
+
+\step{Conditioning.} Every $U$ effect and every Alice effect commutes with each $P_i$. Products of these effects have zero matrix elements between distinct $\psi_w$, even if they leave the cyclic space. Thus all observations are a mixture with weights $\|\psi_w\|^2$, deterministic words at $V$ and conditional quantum strategies at Alice and $U$. Page 5 forces these weights and all $U$ responses. A deterministic effect acts as its scalar value on the conditional vector. This proves Theorem 2.
+\entry{No commutativity inside one receiver's algebra is assumed. Only the restriction to the indicated cyclic space has been proved commutative.}
+
+\page{Two transfers back to compression}
+\step{A completion criterion.} For finite receiver menus with finite outcomes, designate a fixed partner $U$ for Alice. A full behavior admits a shared-seed simulation with that partner if and only if it admits a commuting quantum extension by extra questions at $U$ as follows. For every spectator setting and outcome, add one binary copy of its indicator. For every pair of indicators of different settings at the same spectator add a binary intersection test. Impose exactly the equalities on page 8, with the copy of the first indicator on the right. Include all original observations.
+
+Necessity follows by refining the spectator outputs into full deterministic lists and answering the new questions from them. For sufficiency apply page 8 to all spectator indicators simultaneously. Indicators at different parties already commute. At the same setting, projections summing to identity on the cyclic space are orthogonal. Each surviving word consequently specifies exactly one outcome per setting. Conditioning on it leaves Alice and $U$ in an allowed quantum strategy. The number of seed values is at most the product of all spectator setting alphabet sizes. With a finite list of possible partners, taking the convex hull of the corresponding projected sets handles seed-dependent switching. This criterion still requires quantum feasibility of the extension.
+
+\step{The scalar parity problem.} Recode outputs as signs and add a constant $+1$ reference on both sides. Form the $(m+1)\times(n+1)$ matrix $X$ of expected products. It contains the two marginals and the reference corner $1$. In a convex mixture of rank-one contractions the corner forces the two reference values in every positive term to be the same unit sign. Normalize them to $+1$ by simultaneous reversal. The other entries of the factors are now means of private binary responses, giving the full local behavior by binary inversion.
+
+Thus the witnesses have exactly the same pre-symmetrization vector cost for the parity problem, even if either party may be active. The upper bound uses deterministic terms. For arbitrary feasible scalar tables of size $M\times N$, $M\ge N$, allowing the first receiver to be active gives worst cost at most $\min(MN+1,2^{N-1})$ by Carathéodory and grouping normalized column signs. The witnesses give the matching asymptotic
+\[
+ (1+o(1))\min\{MN,2^{N-1}\},\qquad M\ge N\to\infty .
+\]
+The first row count attaining $2^{N-1}$ is asymptotic to $2^{N-1}/N$.
+\entry{The parity count excludes the extra random output flips used to make proper marginals uniform. Theorem 2 counts actual seed values for a different, generally biased, full law.}
+
+\page{Comparison with earlier work}
+\step{Shared randomness.} J.~M. Donohue and E. Wolfe, \emph{Identifying nonconvexity in the sets of limited-dimension quantum correlations}, \arx{1506.01119}, Appendix B, Propositions 5--7. Their classical Carathéodory number counts the same resource. Propositions 5 and 6 supply the upper-bound arguments on page 2. For $m$ settings on each side and binary outputs their Proposition 7 gives $1+m+\binom m2$. The address argument gives $(m-\ceil{\logb m})^2$ for large $m$. These bounds concern seed cardinality, with private randomness allowed.
+
+\step{Settings and fibers.} E.~Z. Cruzeiro and N. Gisin, \emph{How many settings can a tight Bell inequality require?}, \arx{2611.37893}, Theorem 1 and Sections 6--7, determine the input lifting cutoff for facets. Their additive scores, minima and coordinate cells are closely related to our threshold argument. Their binary cutoff $2^n-n$ concerns supporting facets. Our $s(n)$ measures saturation of a simulation cost. A.~Steffinlongo and M.~J. Renner, \arx{2612.17107}, describe feasibility with a fixed one-sided distribution by polytopes. A fixed distribution on a deterministic refinement can overcount the seed cost of a stochastic model.
+
+\step{Codes and rank.} M.~A. Cueto, J. Morton and B. Sturmfels, \emph{Geometry of the restricted Boltzmann machine}, \arx{0908.4425}, Corollary 4.3, already use covering codes and the affine independence of Hamming neighborhoods for full tropical dimension. That rank argument motivates the readout. Here competing private responses must additionally be forced. The covering asymptotic is due to G.~A. Kabatyanskii and V.~I. Panchenko, as recorded in J.~R. Griggs, \arx{1905.13292}, Theorem 6.1, first part. We use that recorded result.
+
+\step{Synchrony.} K. Dykema and V. Paulsen, \arx{1503.07207}, Theorem 2.1, recall the tracial representation for synchronous correlations. Our proof uses the standard copy argument and checks pairwise compatibility by additional binary questions.
+
+\barbox{These comparisons separate familiar ingredients from the joint claims on pages 1 and 7. They do not establish priority. Further checks should include work on minimal product decompositions and on consistency tests in nonlocal games.}
+\entry{The accompanying Chinese note records search limits and some more distant comparisons. No claim is made that the covering theorem or the general upper bounds are new.}
+
+\page{What the formal verification covers}
+The proof above is self-contained apart from standard background and the quoted covering asymptotic. The following Lean 4 results are components of the proof.
+\medskip
+
+{\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Statement group & Verified implication \\ \midrule
+\src{SharedSyndrome}{Syndrome.separate} & Observed zero weighted mismatches and injective addresses imply exclusivity on a positive seed.\\[4pt]
+\texttt{point\_mass}, \texttt{crossed} & Exclusivity and normalized marginal sums force unique successes and bound the support of the joint success matrix.\\[4pt]
+\texttt{mirror}, \texttt{force}, \texttt{read} & Perfect agreement in a product term, and the threshold principle with a supplied expected maximum and observed scores.\\[4pt]
+\texttt{square}, \texttt{thresholds} & The sum of positive parts for an integer count and the resulting rigidity under second-moment equality.\\[4pt]
+\texttt{recover}, \texttt{support} & Supplied local interpolation identities and observations recover every positive target mass and give the support bound.\\[4pt]
+\src{SharedCopies}{Copies.intersection} & The state-vector identities and a norm bound imply $P Q\psi=h$.\\[4pt]
+\texttt{slide}, \texttt{cyclic} & Copy and commutation identities transfer annihilation to every finite word applied to the state.\\
+\bottomrule
+\end{tabularx}}
+
+\step{Remaining proof obligations.} The reduction of raw data to the supplied equalities, the error estimate, the character and code arguments, the asymptotics, the translation to parity, the quantum conditioning and the completion theorem are mathematical arguments in this note. No end-to-end Lean verification of either numbered theorem is claimed.
+
+\step{Reproduction.} The links refer to commit \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{1b6b2a0}}. From that checkout with the pinned Lean and Mathlib versions, run
+{\footnotesize\begin{verbatim}
+lake build LeanSmallProblems.CHSHSharedSyndrome LeanSmallProblems.CHSHSharedCopies
+lake env lean scripts/chsh/Syndrome.lean
+lake env leanchecker -v LeanSmallProblems.CHSHSharedSyndrome
+lake env leanchecker -v LeanSmallProblems.CHSHSharedCopies
+\end{verbatim}}
+The \href{\base/scripts/chsh/syndrome.txt}{statement and axiom log} lists 18 results. The only dependencies reported are propositional extensionality, classical choice and quotient soundness.
+\entry{Review priorities include the budget interpolation on page 6 and the transition from the cyclic subspace to joint probabilities on page 8.}
+\label{last}
+\end{document}
