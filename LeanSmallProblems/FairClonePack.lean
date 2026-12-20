@@ -29,7 +29,8 @@ lemma wins_le (F : Deck G H S k) (p : Feasible X) (b : I) : (winners F b X).ncar
       disjoint_left.mpr fun _ h l ↦ ne (Subtype.ext (p h.2 l.2))
     have n := ncard_le_ncard (union_subset (inter_subset_left (s := F.block (f j))
       (t := X i)) (inter_subset_left (t := X j)))
-    rw [ncard_union_eq d,F.size] at n
+    rw [ncard_union_eq d] at n
+    have lim := F.upper (f j)
     have := t j
     omega
   rw [← Nat.card_coe_set_eq]
@@ -85,8 +86,8 @@ theorem pack (F : Deck G H S k) {U : Set I} {R : I → Set G}
       unfold C; rw [at_a]
       exact Subset.antisymm sdiff_subset fun _ m ↦ ⟨m,disjoint_left.mp F.clear m⟩
     have e := eq_of_subset_of_ncard_le (sub ⟨i,h⟩)
-      (by rw [size,c,F.size]; simp [t])
-    exact ⟨_,c.symm.subset.trans (e.symm.subset.trans l)⟩
+      (by rw [size,c,F.large]; simp [t])
+    exact ⟨_,F.large,c.symm.subset.trans (e.symm.subset.trans l)⟩
   simp [A,h,u]
 
 end FairMany.Clone

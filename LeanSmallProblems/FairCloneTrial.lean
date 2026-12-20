@@ -41,11 +41,11 @@ lemma low (d : Trial P F b X) : ∃ a, Low F b X a := by
 
 lemma no_full (d : Trial P F b X) (j) : ¬ Full F (X j) := by
   obtain ⟨a,y,l⟩ := d.low
-  rintro ⟨s,t⟩
+  rintro ⟨s,z,t⟩
   obtain ⟨D,_,c,u⟩ := d.fair a j
   have w : Wins F (X j \ D) := by
     have h := ncard_le_ncard_sdiff_add_ncard (F.block s) D
-    rw [F.size] at h
+    rw [z] at h
     refine ⟨s,lt_of_lt_of_le (by omega : k < (F.block s \ D).ncard) (ncard_le_ncard ?_)⟩
     exact fun _ v ↦ ⟨v.1,t v.1,v.2⟩
   have z := (P.bound (side b a) (base (X a))).trans_le (level_win P F y w)

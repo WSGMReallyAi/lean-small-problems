@@ -1,6 +1,6 @@
 module
 
-public import LeanSmallProblems.FairCloneUpper
+public import LeanSmallProblems.FairCloneDirect
 
 /-! Two utility functions suffice, even after adding arbitrary surplus goods
 and imposing normalized diminishing returns. The exceptional participant can
@@ -9,17 +9,17 @@ be chosen after the two functions. -/
 namespace FairMany.Clone
 open Set Function Extension
 
-theorem two_types {I H : Type} [Finite I] [Finite H] {k : ℕ}
-    (hn : 2 ≤ Nat.card I) (hk : 1 ≤ k) (hm : cloneSupply (Nat.card I) k ≤ Nat.card H) :
+theorem Built.two_types {I H : Type} [Finite I] [Finite H] {k : ℕ}
+    {m : ℕ} (built : Built k (Nat.card I) m) (hm : m ≤ Nat.card H) :
     ∃ u : Bool → Set H → ℕ, (∀ c, StrictMono (u c)) ∧
       (∀ c, u c ∅ = 0) ∧ (∀ c, FairDivision.DR (u c)) ∧
       ∀ b : I, ¬ ∃ X, Partitioned X ∧ Efficient (fun i ↦ u (side b i)) X ∧
         EF k (fun i ↦ u (side b i)) X := by
   classical
-  obtain ⟨m,⟨G,t,size,⟨P⟩⟩,s⟩ := build_all hk hn
+  obtain ⟨G,t,size,⟨P⟩⟩ := built
   let := Fintype.ofFinite G
   let := Fintype.ofFinite H
-  have le : Nat.card G ≤ Nat.card H := size.trans_le (s.trans hm)
+  have le : Nat.card G ≤ Nat.card H := size.trans_le hm
   simp only [Nat.card_eq_fintype_card] at le
   obtain ⟨g⟩ := Embedding.nonempty_of_card_le le
   let r := Nat.card H + 1
@@ -39,5 +39,22 @@ theorem two_types {I H : Type} [Finite I] [Finite H] {k : ℕ}
     (fun _ j _ ↦ ⟨j,rfl⟩) (fun _ ↦ rfl) (fun _ ↦ Nat.lt_succ_of_le (ncard_le_card _))
   obtain ⟨Y,y,q,a⟩ := sub.grouped injective_id g.injective p efficient fair.observers
   exact P.fails b rfl Y y q (Observers.ef (by decide : 0 < 1) a)
+
+theorem two_types {I H : Type} [Finite I] [Finite H] {k : ℕ}
+    (hn : 2 ≤ Nat.card I) (hk : 1 ≤ k) (hm : cloneSupply (Nat.card I) k ≤ Nat.card H) :
+    ∃ u : Bool → Set H → ℕ, (∀ c, StrictMono (u c)) ∧
+      (∀ c, u c ∅ = 0) ∧ (∀ c, FairDivision.DR (u c)) ∧
+      ∀ b : I, ¬ ∃ X, Partitioned X ∧ Efficient (fun i ↦ u (side b i)) X ∧
+        EF k (fun i ↦ u (side b i)) X := by
+  obtain ⟨m,h,s⟩ := build_all hk hn
+  exact h.two_types (s.trans hm)
+
+theorem direct_two_types {I H : Type} [Finite I] [Finite H] {k : ℕ}
+    (hn : 2 ≤ Nat.card I) (hk : 1 ≤ k) (hm : directSupply (Nat.card I) k ≤ Nat.card H) :
+    ∃ u : Bool → Set H → ℕ, (∀ c, StrictMono (u c)) ∧
+      (∀ c, u c ∅ = 0) ∧ (∀ c, FairDivision.DR (u c)) ∧
+      ∀ b : I, ¬ ∃ X, Partitioned X ∧ Efficient (fun i ↦ u (side b i)) X ∧
+        EF k (fun i ↦ u (side b i)) X := by
+  exact (direct_build hn hk).two_types hm
 
 end FairMany.Clone

@@ -27,22 +27,23 @@ structure Seed (G : Type) (k n : ℕ) where
 structure Deck (G H S : Type) (k : ℕ) where
   block : S → Set (G ⊕ H)
   dis : Feasible block
-  size : ∀ s, (block s).ncard = 2*k+1
+  upper : ∀ s, (block s).ncard ≤ 2*k+1
   fresh : ∀ s, k+1 ≤ (block s \ range inl).ncard
   first : S
+  large : (block first).ncard = 2*k+1
   clear : Disjoint (block first) (range inl)
   covers : ∀ x : H, ∃ s, inr x ∈ block s
   count : Nat.card S * (2*k) ≤ Nat.card H
 
 def base (A : Set (G ⊕ H)) : Set G := inl ⁻¹' A
 def Wins (F : Deck G H S k) (A : Set (G ⊕ H)) := ∃ s, k < (F.block s ∩ A).ncard
-def Full (F : Deck G H S k) (A : Set (G ⊕ H)) := ∃ s, F.block s ⊆ A
+def Full (F : Deck G H S k) (A : Set (G ⊕ H)) := ∃ s, (F.block s).ncard = 2*k+1 ∧ F.block s ⊆ A
 
 variable {A B : Set (G ⊕ H)} {F : Deck G H S k} {b i : I}
 
 lemma Full.wins (h : Full F A) : Wins F A := by
-  obtain ⟨s,t⟩ := h
-  exact ⟨s,by rw [inter_eq_self_of_subset_left t,F.size]; omega⟩
+  obtain ⟨s,z,t⟩ := h
+  exact ⟨s,by rw [inter_eq_self_of_subset_left t,z]; omega⟩
 
 
 open Classical in
@@ -68,8 +69,8 @@ lemma level_mono [Finite G] [Finite H] (P : Seed G k n) (F : Deck G H S k) (b i 
     Monotone (level P F b i) := by
   intro A B u
   by_cases e : i ≠ b ∧ Full F A
-  · obtain ⟨s,t⟩ := e.2
-    rw [level_full P F e.1 e.2,level_full P F e.1 (show Full F B from ⟨s,t.trans u⟩)]
+  · obtain ⟨s,z,t⟩ := e.2
+    rw [level_full P F e.1 e.2,level_full P F e.1 (show Full F B from ⟨s,z,t.trans u⟩)]
   by_cases f : i ≠ b ∧ Wins F A
   · obtain ⟨s,t⟩ := f.2
     exact le_trans (le_of_eq (by rw [level,ite_eq_right e,ite_eq_left f]))
