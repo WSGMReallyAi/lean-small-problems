@@ -1,0 +1,241 @@
+structure CHSH.Quantum.Shared.Reverse.Projection.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H]
+  [InnerProductSpace.{0, u_1} ℝ H] (T : CHSH.Quantum.Op.{u_1} H) : Prop
+number of parameters: 4
+fields:
+  CHSH.Quantum.Shared.Reverse.Projection.sym.{u_1} : ∀ (x y : H),
+      Eq.{1} (inner.{0, u_1} ℝ (T x) y) (inner.{0, u_1} ℝ x (T y))
+  CHSH.Quantum.Shared.Reverse.Projection.idem.{u_1} : ∀ (x : H), Eq.{u_1 + 1} (T (T x)) (T x)
+constructor:
+  CHSH.Quantum.Shared.Reverse.Projection.mk.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H]
+    [InnerProductSpace.{0, u_1} ℝ H] {T : CHSH.Quantum.Op.{u_1} H}
+    (sym : ∀ (x y : H), Eq.{1} (inner.{0, u_1} ℝ (T x) y) (inner.{0, u_1} ℝ x (T y)))
+    (idem : ∀ (x : H), Eq.{u_1 + 1} (T (T x)) (T x)) : Projection.{u_1} T
+structure CHSH.Quantum.Shared.Reverse.Menu.{u_4, u_5, u_6} (H : Type u_4) (I : Type u_5) (B : Type u_6)
+  [NormedAddCommGroup.{u_4} H] [InnerProductSpace.{0, u_4} ℝ H] [Fintype.{u_6} B] : Type (max (max u_4 u_5) u_6)
+number of parameters: 6
+fields:
+  CHSH.Quantum.Shared.Reverse.Menu.P.{u_4, u_5, u_6} : I → B → CHSH.Quantum.Op.{u_4} H
+  CHSH.Quantum.Shared.Reverse.Menu.M.{u_4, u_5, u_6} : I → B → CHSH.Quantum.Op.{u_4} H
+  CHSH.Quantum.Shared.Reverse.Menu.left.{u_4, u_5,
+    u_6} : ∀ (i : I) (b : B), Projection.{u_4} (Menu.P.{u_4, u_5, u_6} self i b)
+  CHSH.Quantum.Shared.Reverse.Menu.right.{u_4, u_5,
+    u_6} : ∀ (i : I) (b : B), Projection.{u_4} (Menu.M.{u_4, u_5, u_6} self i b)
+  CHSH.Quantum.Shared.Reverse.Menu.cross.{u_4, u_5,
+    u_6} : ∀ (i : I) (b : B) (j : I) (c : B),
+      Function.Commute.{u_4} ⇑(Menu.P.{u_4, u_5, u_6} self i b) ⇑(Menu.M.{u_4, u_5, u_6} self j c)
+  CHSH.Quantum.Shared.Reverse.Menu.ortho.{u_4, u_5,
+    u_6} : ∀ (i : I) (b c : B),
+      Ne.{u_6 + 1} b c →
+        ∀ (v : H), Eq.{u_4 + 1} ((Menu.P.{u_4, u_5, u_6} self i b) ((Menu.P.{u_4, u_5, u_6} self i c) v)) 0
+  CHSH.Quantum.Shared.Reverse.Menu.sumP.{u_4, u_5,
+    u_6} : ∀ (i : I) (v : H), Eq.{u_4 + 1} (∑ b, (Menu.P.{u_4, u_5, u_6} self i b) v) v
+  CHSH.Quantum.Shared.Reverse.Menu.sumM.{u_4, u_5,
+    u_6} : ∀ (i : I) (v : H), Eq.{u_4 + 1} (∑ b, (Menu.M.{u_4, u_5, u_6} self i b) v) v
+constructor:
+  CHSH.Quantum.Shared.Reverse.Menu.mk.{u_4, u_5, u_6} {H : Type u_4} {I : Type u_5} {B : Type u_6}
+    [NormedAddCommGroup.{u_4} H] [InnerProductSpace.{0, u_4} ℝ H] [Fintype.{u_6} B]
+    (P M : I → B → CHSH.Quantum.Op.{u_4} H) (left : ∀ (i : I) (b : B), Projection.{u_4} (P i b))
+    (right : ∀ (i : I) (b : B), Projection.{u_4} (M i b))
+    (cross : ∀ (i : I) (b : B) (j : I) (c : B), Function.Commute.{u_4} ⇑(P i b) ⇑(M j c))
+    (ortho : ∀ (i : I) (b c : B), Ne.{u_6 + 1} b c → ∀ (v : H), Eq.{u_4 + 1} ((P i b) ((P i c) v)) 0)
+    (sumP : ∀ (i : I) (v : H), Eq.{u_4 + 1} (∑ b, (P i b) v) v)
+    (sumM : ∀ (i : I) (v : H), Eq.{u_4 + 1} (∑ b, (M i b) v) v) : Menu.{u_4, u_5, u_6} H I B
+def CHSH.Quantum.Shared.Reverse.Menu.agree.{u_1, u_2, u_3} : {H : Type u_1} →
+  {I : Type u_2} →
+    {B : Type u_3} →
+      [inst : NormedAddCommGroup.{u_1} H] →
+        [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+          [inst_2 : Fintype.{u_3} B] → Menu.{u_1, u_2, u_3} H I B → I → CHSH.Quantum.Op.{u_1} H :=
+fun {H} {I} {B} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_3} B] R i =>
+  ∑ b, Menu.M.{u_1, u_2, u_3} R i b ∘ₗ Menu.P.{u_1, u_2, u_3} R i b
+def CHSH.Quantum.Shared.Reverse.Menu.paths.{u_1, u_2, u_3} : {H : Type u_1} →
+  {I : Type u_2} →
+    {B : Type u_3} →
+      [inst : NormedAddCommGroup.{u_1} H] →
+        [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+          [inst_2 : Fintype.{u_3} B] →
+            Menu.{u_1, u_2, u_3} H I B → List.{u_2} I → (CHSH.Quantum.Op.{u_1} H → CHSH.Quantum.Op.{u_1} H → ℝ) → ℝ :=
+fun {H} {I} {B} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_3} B] R x x_1 =>
+  List.brecOn.{u_1 + 1, u_2} (motive := fun x => (CHSH.Quantum.Op.{u_1} H → CHSH.Quantum.Op.{u_1} H → ℝ) → ℝ) x
+    (Menu.paths._f.{u_1, u_2, u_3} R) x_1
+def CHSH.Quantum.Shared.Reverse.cascade.{u_1, u_2} : {H : Type u_1} →
+  {I : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+        (I → CHSH.Quantum.Op.{u_1} H) → List.{u_2} I → CHSH.Quantum.Op.{u_1} H :=
+fun {H} {I} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] T x =>
+  List.brecOn.{u_1 + 1, u_2} x (cascade._f.{u_1, u_2} T)
+def CHSH.Quantum.Shared.Reverse.loss.{u_1, u_2} : {H : Type u_1} →
+  {I : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] → (I → CHSH.Quantum.Op.{u_1} H) → H → List.{u_2} I → ℝ :=
+fun {H} {I} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] T v l =>
+  List.sum.{0}
+    (List.map.{u_2, 0} (fun i => HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} v ((T i) v))) 2) l)
+@step.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  {T : CHSH.Quantum.Op.{u_1} H},
+  Projection.{u_1} T →
+    ∀ (v x : H),
+      LE.le.{0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (inner.{0, u_1} ℝ v x)) (inner.{0, u_1} ℝ x x))
+        (HAdd.hAdd.{0, 0, 0}
+          (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (inner.{0, u_1} ℝ v (T x))) (inner.{0, u_1} ℝ (T x) (T x)))
+          (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} v (T v))) 2)))
+@overlap.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  {T : I → CHSH.Quantum.Op.{u_1} H},
+  (∀ (i : I), Projection.{u_1} (T i)) →
+    ∀ (v : H) (l : List.{u_2} I),
+      LE.le.{0}
+        (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (inner.{0, u_1} ℝ v v))
+          (HMul.hMul.{0, 0, 0} 2 (inner.{0, u_1} ℝ ((cascade.{u_1, u_2} T l) v) v)))
+        (HMul.hMul.{0, 0, 0} 4 (loss.{u_1, u_2} T v l))
+@Menu.proj.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_3} B] (R : Menu.{u_1, u_2, u_3} H I B) (i : I),
+  Projection.{u_1} (Menu.agree.{u_1, u_2, u_3} R i)
+@Menu.pairing.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_3} B] (R : Menu.{u_1, u_2, u_3} H I B)
+  (l : List.{u_2} I) (x y : H),
+  Eq.{1} (Menu.paths.{u_1, u_2, u_3} R l fun p m => inner.{0, u_1} ℝ (p x) (m y))
+    (inner.{0, u_1} ℝ ((cascade.{u_1, u_2} (Menu.agree.{u_1, u_2, u_3} R) l) x) y)
+@Menu.weightP.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_3} B] (R : Menu.{u_1, u_2, u_3} H I B)
+  (l : List.{u_2} I) (x : H),
+  Eq.{1} (Menu.paths.{u_1, u_2, u_3} R l fun p x_1 => inner.{0, u_1} ℝ (p x) (p x)) (inner.{0, u_1} ℝ x x)
+@Menu.weightM.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_3} B] (R : Menu.{u_1, u_2, u_3} H I B)
+  (l : List.{u_2} I) (x : H),
+  Eq.{1} (Menu.paths.{u_1, u_2, u_3} R l fun x_1 m => inner.{0, u_1} ℝ (m x) (m x)) (inner.{0, u_1} ℝ x x)
+@Menu.reverse_bound.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_3} B] (R : Menu.{u_1, u_2, u_3} H I B)
+  (l : List.{u_2} I) (v : H),
+  LE.le.{0}
+    (Menu.paths.{u_1, u_2, u_3} R l fun p m =>
+      HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (p v) (m v))) 2)
+    (HMul.hMul.{0, 0, 0} 4 (loss.{u_1, u_2} (Menu.agree.{u_1, u_2, u_3} R) v l))
+@Menu.prefix_bound.{u_1, u_2, u_3,
+    u_4} : ∀ {H : Type u_1} {I : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_3} B] (R : Menu.{u_1, u_2, u_3} H I B) {J : Type u_4}
+  [inst_3 : Fintype.{u_4} J] (l : List.{u_2} I) (v : H) (Q : J → CHSH.Quantum.Op.{u_1} H),
+  (∀ (a : J), Projection.{u_1} (Q a)) →
+    (∀ (x : H), Eq.{u_1 + 1} (∑ a, (Q a) x) x) →
+      (∀ (a : J) (i : I) (b : B), Function.Commute.{u_1} ⇑(Q a) ⇑(Menu.M.{u_1, u_2, u_3} R i b)) →
+        LE.le.{0}
+          (Menu.paths.{u_1, u_2, u_3} R l fun p x =>
+            ∑ a, HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (p ((Q a) v)) ((Q a) (p v)))) 2)
+          (HMul.hMul.{0, 0, 0} 8
+            (HAdd.hAdd.{0, 0, 0} (∑ a, loss.{u_1, u_2} (Menu.agree.{u_1, u_2, u_3} R) ((Q a) v) l)
+              (loss.{u_1, u_2} (Menu.agree.{u_1, u_2, u_3} R) v l)))
+@conditional.{u_1,
+    u_2} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {J : Type u_2}
+  [inst_2 : Fintype.{u_2} J] {T : CHSH.Quantum.Op.{u_1} H},
+  Projection.{u_1} T →
+    ∀ (Q Y : J → CHSH.Quantum.Op.{u_1} H),
+      (∀ (a : J), Projection.{u_1} (Y a)) →
+        (∀ (x : H), Eq.{u_1 + 1} (∑ a, (Y a) x) x) →
+          (∀ (a : J), Function.Commute.{u_1} ⇑T ⇑(Y a)) →
+            ∀ (v : H),
+              LE.le.{0} (∑ a, HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} ((Q a) v) (T ((Q a) v)))) 2)
+                (HAdd.hAdd.{0, 0, 0}
+                  (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} v (T v))) 2))
+                  (HMul.hMul.{0, 0, 0} 2
+                    (∑ a, HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} ((Q a) v) ((Y a) v))) 2)))
+@tv_bound.{u_1,
+    u_2} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] {J : Type u_2} [inst_1 : Fintype.{u_2} J] (x y : J → H),
+  Eq.{1} (∑ j, HPow.hPow.{0, 0, 0} (norm.{u_1} (x j)) 2) 1 →
+    Eq.{1} (∑ j, HPow.hPow.{0, 0, 0} (norm.{u_1} (y j)) 2) 1 →
+      LE.le.{0}
+        (HPow.hPow.{0, 0, 0}
+          (∑ j,
+            abs.{0}
+              (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (x j)) 2)
+                (HPow.hPow.{0, 0, 0} (norm.{u_1} (y j)) 2)))
+          2)
+        (HMul.hMul.{0, 0, 0} 4 (∑ j, HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (x j) (y j))) 2))
+@total.{u_1,
+    u_2} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] {J : Type u_2} [inst_1 : Fintype.{u_2} J] (x y : J → H),
+  Eq.{1} (∑ j, HPow.hPow.{0, 0, 0} (norm.{u_1} (x j)) 2) 1 →
+    Eq.{1} (∑ j, HPow.hPow.{0, 0, 0} (norm.{u_1} (y j)) 2) 1 →
+      ∀ {a b T : ℝ},
+        LE.le.{0} a T →
+          LE.le.{0} b (HMul.hMul.{0, 0, 0} 6 T) →
+            LE.le.{0} (∑ j, HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (x j) (y j))) 2)
+                (HMul.hMul.{0, 0, 0} 8 (HAdd.hAdd.{0, 0, 0} b a)) →
+              LE.le.{0}
+                (HPow.hPow.{0, 0, 0}
+                  (HDiv.hDiv.{0, 0, 0}
+                    (∑ j,
+                      abs.{0}
+                        (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (x j)) 2)
+                          (HPow.hPow.{0, 0, 0} (norm.{u_1} (y j)) 2)))
+                    2)
+                  2)
+                (HMul.hMul.{0, 0, 0} 56 T)
+@gap : ∀ {c t : ℝ},
+  LE.le.{0} 0 c →
+    LE.le.{0} 0 t →
+      LE.le.{0} t (1 / 2) →
+        Eq.{1} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 2) (HPow.hPow.{0, 0, 0} t 2)) 1 →
+          LE.le.{0} (HDiv.hDiv.{0, 0, 0} t 8) (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} c t) 1) 4)
+@absorb : ∀ {k r : ℝ},
+  LE.le.{0} 0 r →
+    LE.le.{0} (HPow.hPow.{0, 0, 0} k 2)
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 32 (HPow.hPow.{0, 0, 0} r 2))
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 10 r) k)) →
+      LE.le.{0} k (HMul.hMul.{0, 0, 0} 13 r)
+@observed.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {H : Type u_1} {I : Type u_2} {B : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_3} B] {J : Type u_4} {Z : Type u_5}
+  [inst_3 : Fintype.{u_4} J] [inst_4 : Fintype.{u_5} Z] (R : Menu.{u_1, u_2, u_3} H I B)
+  (Q : J → CHSH.Quantum.Op.{u_1} H) (Y : I → J → CHSH.Quantum.Op.{u_1} H) (v : H) (l : List.{u_2} I) (e : I → ℝ),
+  (∀ (a : J), Projection.{u_1} (Q a)) →
+    (∀ (x : H), Eq.{u_1 + 1} (∑ a, (Q a) x) x) →
+      (∀ (a : J) (i : I) (b : B), Function.Commute.{u_1} ⇑(Q a) ⇑(Menu.M.{u_1, u_2, u_3} R i b)) →
+        (∀ (i : I) (a : J), Projection.{u_1} (Y i a)) →
+          (∀ (i : I) (x : H), Eq.{u_1 + 1} (∑ a, (Y i a) x) x) →
+            (∀ (i : I) (a : J), Function.Commute.{u_1} ⇑(Menu.agree.{u_1, u_2, u_3} R i) ⇑(Y i a)) →
+              (∀ (i : I),
+                  LE.le.{0}
+                    (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} v ((Menu.agree.{u_1, u_2, u_3} R i) v)))
+                      2)
+                    (e i)) →
+                (∀ (i : I),
+                    LE.le.{0}
+                      (∑ a, HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} ((Q a) v) ((Y i a) v))) 2)
+                      (HMul.hMul.{0, 0, 0} 2 (e i))) →
+                  ∀ (x y : Z → H),
+                    Eq.{1} (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (x z)) 2) 1 →
+                      Eq.{1} (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (y z)) 2) 1 →
+                        LE.le.{0} (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (x z) (y z))) 2)
+                            (Menu.paths.{u_1, u_2, u_3} R l fun p x =>
+                              ∑ a,
+                                HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (p ((Q a) v)) ((Q a) (p v))))
+                                  2) →
+                          LE.le.{0}
+                            (HPow.hPow.{0, 0, 0}
+                              (HDiv.hDiv.{0, 0, 0}
+                                (∑ z,
+                                  abs.{0}
+                                    (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (x z)) 2)
+                                      (HPow.hPow.{0, 0, 0} (norm.{u_1} (y z)) 2)))
+                                2)
+                              2)
+                            (HMul.hMul.{0, 0, 0} 56 (List.sum.{0} (List.map.{u_2, 0} e l)))
+'CHSH.Quantum.Shared.Reverse.step' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.overlap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.Menu.proj' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.Menu.pairing' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.Menu.weightP' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.Menu.weightM' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.Menu.reverse_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.Menu.prefix_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.conditional' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.tv_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.total' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.absorb' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Reverse.observed' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
