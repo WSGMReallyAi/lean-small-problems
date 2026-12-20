@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Weighted cores and quantum pair tests},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{60ba4e71efa681a77955866cef6d23f8998eaabb}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}WEIGHTED PAIR TESTS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sg}{\sigma}
+\newcommand{\core}{\kappa}
+\newcommand{\one}{\mathbf{1}}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad ASYMMETRIC ERROR BUDGETS}\par
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Weighted cores and quantum pair tests\par}
+\medskip
+{\large When does local agreement guarantee a common simulation?\par}
+\medskip
+A partner of Alice is asked to predict any two settings of a spectator simultaneously. The two errors are tested separately. They can differ by setting, by pair and by spectator. We ask how far the entire original behavior can be from one in which only the partner shares quantum resources with Alice.
+
+At site $s$ let $a_{ij}$ bound the error on $i$ in the test for $i,j$. Use $e_{ij}=\max(a_{ij},a_{ji})$ off the diagonal and $e_{ii}=0$. Define
+\[
+ \core_s=\sup_{\varnothing\ne S\subseteq I_s,\ |S|<\infty}
+          \min_{i\in S}\sum_{j\in S}e_{ij},
+ \qquad D=\sum_s\core_s.
+\]
+This is a sum of weighted degeneracies. It discounts large degrees that disappear after removing a few settings.
+
+\barbox{\textbf{Theorem 1.} With the model on page 2, the worst optimal errors for a switching and a fixed partner satisfy
+\[
+ \frac{1}{64}\min\{1,\sqrt D\}\ \le\ E_{\rm switch}
+ \ \le\ E_{\rm fix}\ \le\ \min\{1,\sqrt{56D}\}.
+\]
+Consequently, along arbitrary sequences of test specifications, worst-case error tends to zero exactly when $D$ tends to zero.}
+
+\step{Proof idea.} An elimination order controls the disturbance of measuring spectator settings in advance. For the reverse inequality each setting in a weighted core chooses a neighbor. We preserve all selection probabilities while bounding the number of arrivals at every vertex. These bounds allow one fixed distribution of experimental inputs to detect a violation even when the selected edges change from run to run.
+
+\entry{Research draft prepared with OpenAI Codex. The constants are not claimed optimal. Output alphabets may vary in the lower bound. No priority or independent review is claimed.}
+
+\page{Experiments, simulations and examples}
+Alice, $U$, and spectators $V_s$ share a commuting quantum strategy. Measurements at distinct parties commute. Each has finitely many outcomes per question. The original settings of $V_s$ form $I_s$. The original menu is Cartesian. Alice may have prescribed Clifford operators. No uniformity or independence of the observed marginals is assumed.
+
+\step{Augmentation.} For each distinct pair $i,j$ at one site, $U$ has an additional measurement with two reports, in the respective outcome alphabets. On separate runs compare one report with the actual spectator answer at the corresponding input. The bounds $a_{ij},a_{ji}\in[0,1]$ are upper limits on those unconditional disagreement probabilities. Only the existence of an extension passing these tests is required. Other tests may use different measurements, with no compatibility required at $U$.
+
+\step{Error.} A shared seed independent of inputs specifies a quantum strategy for Alice and $U$. Other receivers use local responses, with independent private randomness allowed. The switching model lets the seed designate another receiver instead of $U$ and includes $U$ as an option. Take the infimum over simulations of the supremum over original contexts of TV, i.e.\ half the sum of absolute probability differences. Finally take the supremum over passing extensions, allowing arbitrary finite outcome alphabets and original questions of Alice and $U$. For infinite menus we use unrestricted shared randomness and finite observed contexts.
+
+\step{Examples.} Write $\epsilon$ for a common nonzero weight.
+\begin{center}
+\begin{tabularx}{.97\linewidth}{@{}Xl@{}}
+\toprule
+Nonzero edges at one site & $\core_s$\\\midrule
+Clique on $n$ vertices & $(n-1)\epsilon$\\
+Nonempty star, any number of leaves & $\epsilon$\\
+Complete bipartite graph on banks $k,\ell$ & $\min(k,\ell)\epsilon$\\
+Disjoint cliques of sizes $m_h$, weights $\epsilon_h$ & $\sup_h(m_h-1)\epsilon_h$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For example, outside its center every vertex of a star has degree at most $\epsilon$, and a single edge attains this value. In a complete bipartite graph take the part of larger cardinality for a minimum-degree vertex. The star and the clique can have identical maximum weighted degree while their costs have different orders.
+\entry{For uniform budgets the theorem specializes to the scale $\sum_s(n_s-1)\eps_s$. A single setting contributes zero. Asymmetry can affect constants.}
+
+\page{Upper bound from an order}
+For a finite menu, remove a minimum weighted degree vertex from the remaining set and put it last among those vertices. Continue until empty. In the resulting order each $j$ pays $\sum_{i\prec j}e_{ij}\le\core_s$. Conversely the last vertex of any subset pays at least the minimum degree in that subset. Thus the minimum possible worst payment is precisely $\core_s$.
+
+Use projective measurements for spectator inputs and partner tests. This loses no generality. Append local ancillas initialized in a fixed state. For a POVM $(E_b)$, the column $V=(\sqrt{E_b})_b$ is an isometry. Conjugate outcome projections on the second summand by the unitary with block rows $(0,V^*)$ and $(V,I-VV^*)$, assigning the first summand to any outcome. Compression to the first summand gives the original effects. Separate ancillas and entries in the local operator algebra preserve cross-party commutation.
+
+\step{Simulation.} Sequentially measure every spectator menu in its fixed order. Use the whole record $w$ as a seed of mass $\|K_w\psi\|^2$, with $K_w$ the ordered product, first projection on the right. Report stored answers and use the normalized conditional state for Alice and $U$ on positive seeds. The seed law is common to every input tuple. The Alice--$U$ marginal is preserved by commutation and completeness.
+
+\step{A comparison identity.} Fix the requested input $j_s$ at each site. Consider only the earlier measurements at each site, in an order respecting those prefixes. Renumber this list $1,\ldots,r$. For an earlier $i$, use the marginal $M_{i,b}$ from its test with the requested question at that site. Write $P_{i,b}$ for the spectator projections, $D_i=\sum_b M_{i,b}P_{i,b}$ and $L(v)=\sum_i\|(I-D_i)v\|^2$. Then
+\[
+ \sum_{w}\|P_{r,b_r}\cdots P_{1,b_1}v-M_{1,b_1}\cdots M_{r,b_r}v\|^2
+ \le 4L(v). \tag{1}
+\]
+Here $w$ ranges over prefix records. Both path families preserve total squared norm. Their summed real inner product is $\operatorname{Re}\langle D_r\cdots D_1v,v\rangle$, by moving the reverse path across. For the projection $D_i$, the drop of $4\operatorname{Re}\langle v,x\rangle-\|x\|^2$ under $x\mapsto D_ix$ is at most $4\|(I-D_i)v\|^2$ by completing the square. Telescope from $x=v$ to prove (1).
+\entry{The comparison copies may depend on the requested tuple. The simulator never uses those copies. Infinite menus are treated on page 8.}
+
+\page{Passing to the complete distribution}
+Let $Q_z$ be the joint projection for the requested spectator answers. Write $K_w,R_w$ for the prefix and reverse paths on page 3. Insert $R_w Q_z\psi=Q_z R_w\psi$ and apply (1) twice to get
+\[
+ \sum_{w,z}\|K_w Q_z\psi-Q_z K_w\psi\|^2
+ \le 8\left(\sum_z L(Q_z\psi)+L(\psi)\right).
+\]
+The square of the full-context TV is at most the left side. Indeed the first list measures the requested settings first, then the prefix. The second measures the prefix first, then the requested settings. Other sites commute, so unobserved suffixes can be summed out. Refine both lists by applying the square roots of the joint effects of Alice and $U$. This preserves total squared distance. For normalized lists $x,y$, Cauchy--Schwarz yields
+\[
+ \tfrac12\sum_h\big|\|x_h\|^2-\|y_h\|^2\big|
+ \le \Big(\sum_h\|x_h-y_h\|^2\Big)^{1/2}.
+\]
+Discarding the prefix record can only decrease TV.
+
+\step{Conditioning without rare-event denominators.} For earlier setting $i$ at the site of query $j$, replace the $j$ component of $Q_z$ by the other marginal of the pair test to obtain $Y_z$. Then $Y$ commutes with $D_i$ and
+\[
+ \sum_z\|Q_z\psi-Y_z\psi\|^2\le2a_{ji},\qquad
+ \|(I-D_i)\psi\|^2\le a_{ij}.
+\]
+Splitting at $Y_z\psi$ gives $\sum_z\|(I-D_i)Q_z\psi\|^2\le2a_{ij}+4a_{ji}$. Consequently
+\barbox{\[
+ \tv^2\le 8\sum_s\sum_{i\prec j_s}(3a_{ij_s}+4a_{j_si})
+       \le 56D .
+\]}
+Optimizing the directed expression uses the same elimination argument with incoming weights $w_{ij}=3a_{ij}+4a_{ji}$. The corresponding minimum worst incoming weight lies between $3\core_s$ and $7\core_s$. In particular the symmetric reduction preserves the vanishing criterion and the order of magnitude.
+\entry{The projection and vector estimates are also derived in the companion note \emph{Stability from pair tests}. These inequalities are one-sided for each individual behavior.}
+
+\page{Sampling a directed graph with bounded loads}
+Take finite menus and $D>0$. For each site with $d=\core_s>0$ choose a nonempty maximizing set $S$ with $n=|S|$. Every row of its symmetric weight matrix has sum at least $d$. We want one outgoing arrow per vertex without creating an uncontrolled number of arrivals at one vertex.
+
+\barbox{\textbf{Sampling lemma.} Put $p_{ij}=e_{ij}/\sum_{k\in S}e_{ik}$. There are integer capacities $c_j$ with $\sum_j c_j\le 2n$ and a random map $f:S\to S$ such that
+\[
+ \Prob(f(i)=j)=p_{ij}\le e_{ij}/d,\quad
+ f(i)\ne i,\quad |f^{-1}(j)|\le c_j
+\]
+simultaneously on every positive-mass realization, where the probability equality describes the overall law.}
+
+\step{Proof.} Put $\mu_j=\sum_i p_{ij}$ and $c_j=1+\lfloor\mu_j\rfloor$. Since $\sum_j\mu_j=n$, these capacities have the desired total. Split column $j$ into $c_j$ equal columns to obtain a matrix $A$ with row sums one and column sums $u_b\le1$. The square matrix
+\[
+ \begin{pmatrix}
+  0&A\\ A^\top&\diag(1-u_b)
+ \end{pmatrix}
+\]
+is doubly stochastic. By Birkhoff--von Neumann it is an average of permutation matrices. In any positively weighted permutation all original rows land in distinct split columns. Merge the split labels to obtain $f$. Its marginals are $p$ and no diagonal entry can be chosen. This proves the lemma.
+
+\step{A fixed input law.} Before the map is sampled choose sampling probabilities for an experimental comparison at this site by
+\[
+ B_s=\sum_{j\in S}(1+c_j)\le3n,\qquad
+ \pi_s(j)=(1+c_j)/B_s.
+\]
+Every vertex has at most $1+c_j$ incident arrows counting multiplicities, on every realization. Thus a sum of endpoint contributions, divided by $n$, can be estimated from one setting drawn from $\pi_s$ with range bounded independently of $n$. Page 7 uses exactly this property.
+\entry{Marginal preservation with degree bounds also follows from dependent rounding. Independence of the arrows is neither asserted nor needed.}
+
+\page{A quantum source for the prescribed matrix}
+Choose site $s$ with probability $d/D$, $d=\core_s>0$, and then its map $f$ by page 5. Call $(s,f)$ the flag. All receivers report the same flag as part of their original outputs. Alice can be independent. Write
+\[
+ t=\min(1/2,\sqrt D),\qquad c=\sqrt{1-t^2}.
+\]
+Use one independent maximally entangled real qubit pair between $U$ and the selected site for each arrow $i\to f(i)$. Label the pair by its tail $i$. Opposite arrows, if both present, use distinct systems.
+
+\step{Original measurements.} On setting $j$ in the selected core the spectator reports the signs from the following measurements.
+\begin{itemize}
+\item On the outgoing arrow measure $cZ+tX$.
+\item On every incoming arrow measure $Z$.
+\end{itemize}
+The partner has questions $X$ and $Z$, measuring that real Pauli observable on every partner qubit and reporting the sign list. Other outputs are padded deterministically. Thus, on each arrow, the partner's $X$ sign has correlation $t$ with the tail and zero with the head. On question $Z$ the two mismatch probabilities are $(1-c)/2$ and zero.
+
+\step{Extra measurements.} To predict settings $i,j$ the partner measures the transposed observables on its halves. The only conflict is an arrow directly between these two vertices. On each conflicting qubit copy the endpoint with the smaller error budget exactly and return its sign also for the other endpoint. Report the true flag in both answers. The tighter budget has error zero. For the looser budget, use the union bound over the two possible arrows. Its unconditional error is at most
+\[
+ \frac dD (p_{ij}+p_{ji})\,\frac{1-c}{2}
+ \le \frac dD\,\frac{2e_{ij}}d\,\frac{t^2}{2}
+ \le e_{ij}.
+\]
+Pairs outside the core or at an unselected site can be predicted perfectly. This establishes feasibility even if one of the two budgets on every edge is zero.
+\entry{All measurements in each setting act on distinct systems, except the explicitly resolved conflicts in the prediction question. The shared random flag can be implemented by a direct sum.}
+
+\page{A separation in worst-context TV}
+Independently draw one setting per positive site using $\pi_s$ on page 5. At other sites use a fixed input. Interpret the partner's flag as selecting the site and directed map. Restrict the flag alphabet to the support used in the construction and pad all sign lists to fixed lengths. Use spectator signs according to the partner's flag even on runs where flags disagree.
+
+\step{Two statistics.} For each arrow let $a,b$ be its tail and head signs and $x,z$ the corresponding partner signs on the two inputs. We wish to evaluate the averages over arrows of
+\[
+ X_e=x(a-b)/2,\qquad Z_e=\one_{z\ne a}+\one_{z\ne b}.
+\]
+Each statistic splits into two endpoint contributions. For the selected site and observed vertex $j$, sum only its contributions and divide by $n\pi_s(j)$. This uses a single observed tuple. Its expectation equals the arrow average in any deterministic local strategy for the given partner question. The same holds conditional on the true flag in the construction, by linearity of the separate endpoint expectations. The $X$ statistic lies in $[-3/2,3/2]$ and the $Z$ statistic in $[0,3]$ by the capacity bound.
+
+\step{Control of the flag.} Suppose a simulation has error at most $\delta$. Its receiver marginal is local after tracing out Alice, even if the partner switches. Refine it to deterministic strategies. Compare each of the partner's two flags to the flag of a single spectator at a fixed input. Observed mismatch is zero in the target, hence the probability of different partner flags across the two questions is at most $2\delta$ in this refinement.
+
+With equal partner flags the arrow averages obey $X_e\le Z_e$ termwise. With unequal flags the difference of the averages is at most one. Denote the simulated means by $X',Z'$. Since the expectation of a statistic of range length three changes by at most $3\delta$,
+\[
+ X'-Z'\le2\delta,\qquad t/2-X'\le3\delta,\qquad Z'-(1-c)/2\le3\delta.
+\]
+It follows that
+\[
+ 8\delta\ge(t+c-1)/2\ge t/4,\qquad
+ \delta\ge\tfrac1{64}\min(1,\sqrt D).
+\]
+Here $1-c\le t^2\le t/2$. This proves the lower bound. For $D=0$ it is immediate.
+\entry{The verification input law is independent of the flag. One fixed spectator suffices to compare the two partner flags, regardless of how many possible sites there are.}
+
+\page{Infinite menus and variants of the tests}
+\step{Finite restrictions.} For any finite collection of observed contexts, keep the spectator sites and settings appearing in them. Enlarge to a finite Cartesian menu. Its total weighted degeneracy is at most $D$. For the upper bound take the product of all discrete spectator answer sets with the weak-star compact state space of the unital operator algebra generated by Alice's and $U$'s original measurements (use the generated $C^*$-algebra). Conditional vector states restrict to that algebra. Event probabilities are integrals of continuous cylinder functions times state evaluations. Classical probability measures on the product form a compact space in the weak-star topology. Each finite set of closed TV constraints is feasible, padding unused answers arbitrarily. A common measure therefore exists. Conditional states have commuting representations by GNS. This argument allows unlimited shared randomness.
+
+\step{Embedding the lower bound.} Choose finitely many sites and finite subsets approaching the desired total from below, or arbitrarily large totals when it diverges. Use the finite lower construction there. Other settings can return a constant answer. A test involving one old and one new setting copies the old one exactly from the entangled partners and reports the constant. Any global simulation restricts to the finite observation game, with the receiver marginal still local. The supremum gives the asserted lower bound.
+
+\barbox{\textbf{Sequence criterion.} Along a sequence, uniform convergence of the worst simulation error to zero is equivalent to $D\to0$. Equivalently, it is possible to make the sum over sites of the worst earlier-neighbor payments tend to zero on all finite restrictions, with a common bound at each stage.}
+
+\step{Several tests on one pair.} If there are multiple alternative prediction tests with their own two budgets, use the infimum of the maxima for that pair. For the upper estimate pick a nearly minimizing test on each pair of a finite restriction and pass to the limit. For the lower estimate implement each required test separately, always copying its tighter endpoint first. An untested pair can be entered with weight one, since the bounds $(1,1)$ are vacuous. This prescription assumes independently available questions. It does not impose joint consistency across different prediction tests.
+\entry{An infinite supremum need not be attained on one finite core. Neither the compactness statement nor the lower bound gives optimal simulation error at a fixed seed budget.}
+
+\page{One sign at a tested spectator}
+There is a variant with binary answers on the tested spectators, if an additional one-setting spectator reports the flag. This extra site contributes zero to $D$. The original partner still reports multiple outcomes. The flag may equally be encoded by several extra one-setting binary sites.
+
+\step{Stars.} For each map retain at least $n/4$ arrows all going from a left set to a disjoint right set. Such a cut exists because an independent fair coloring retains each nonloop arrow with probability $1/4$. Fix a cut for each map. Each retained component is a star with arrows pointing to its center. For each center use a single entangled pair. All its leaves measure $cZ+tX$ on the same system and the center measures $Z$. The partner reports an $X$ or $Z$ sign per center. Two leaves of a star can be predicted together exactly since they use the same observable. Only a retained center--leaf edge causes a conflict, so the old prediction bounds still apply.
+
+Repeat page 7 on retained arrows, keeping the denominator $n$ and the same input probabilities. The sign of each leaf or center is used for all its retained incidences. The target gap is at least $t/16$ and the local comparison is unchanged, yielding $\delta\ge\min(1,\sqrt D)/256$.
+
+\step{Binary conjunctions in place of pair reports.} Suppose the individual copies are perfect, and a separate conjunction question is given per pair. For that question allow each of the two false-positive probabilities (conjunction yes but the specified bit no) and the positive deficit of its mass below the copy--bit joint success probability to be at most $e_{ij}$. For the star example use the true conjunction when compatible. On a conflict use the first copy as the conjunction. The deficit is nonpositive and each leakage is at most the previously bounded mismatch.
+
+For the converse let $A,B$ be the bit projections and $J$ the conjunction projection, with $h=J\psi$. Perfect copies give
+$\|AB\psi\|^2=\|BA\psi\|^2=\operatorname{Re}\langle A\psi,B\psi\rangle\le\|h\|^2+e_{ij}$.
+Indeed replace the rightmost projection by its commuting copy. Also $\|(I-A)h\|,\|(I-B)h\|\le\sqrt{e_{ij}}$, so expanding at $h$ gives $\operatorname{Re}\langle Ah,Bh\rangle\ge\|h\|^2-3e_{ij}$. Thus both product vectors lie within $\sqrt{7e_{ij}}$ of $h$. The commutator norm squared is at most $28e_{ij}$. In (2) of the companion note, the original loss is zero and the conditional loss per earlier bit is at most $56e_{ij}$, by summing over both outcomes. This gives $\tv^2\le448D$.
+\entry{For this last estimate the copy agreement projection is $AM+(I-A)(I-M)$ with $M$ the copy. Its commutator with $B$ is $(2M-I)[A,B]$.}
+
+\page{Earlier work and verification scope}
+\step{Graph and probability tools.} V. Batagelj and M. Zaver\v{s}nik, \emph{Generalized Cores}, \arx{cs/0202039}, study peeling for monotone vertex properties. R. Gandhi, S. Khuller, S. Parthasarathy and A. Srinivasan, \href{https://www.cs.umd.edu/~srin/PDF/2006/depround-jou.pdf}{\emph{Dependent Rounding and its Applications to Approximation Algorithms}}, properties P1--P2, already imply the sampling lemma with the sharper ceiling on degrees. We use a direct reduction to Birkhoff--von Neumann. No novelty is claimed for either tool.
+
+\step{Quantum background.} C. Heunen, T. Fritz and M. L. Reyes, \arx{1310.3698}, Theorem 1, realize arbitrary joint measurability graphs. D. McNulty, \arx{2511.15954}, studies graph bounds for incompatibility robustness. Our weights instead constrain the probability of opposite-party prediction errors on a shared state. For sequential estimates see X. Gao, \arx{1410.5688}, R. O'Donnell and R. Venkateswaran, \arx{2103.07827}, and the \href{\base/notes/chsh-reverse.pdf}{companion note}. Further comparison with consistency tests in nonlocal games is warranted.
+
+\step{Lean.} At \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{60ba4e7}}, \src{SharedLoad}{CHSHSharedLoad} proves the block completion, the simultaneous capacity lemma and the probability bounds for a core. \src{SharedPeel}{CHSHSharedPeel} verifies the order equivalence, extraction of a sampling law upon failure of an order threshold, incidence scaling, deterministic contrast, flag averaging, and scalar bounds on prediction and separation. The \href{\base/scripts/chsh/peel.txt}{log} lists 15 declarations and their dependencies.
+
+These results and the prior reverse-path lemmas do not amount to an end-to-end formal proof. The physical source, the Bell statistic as an observable, the passage from full TV to its expectation, the compactness step and the binary variant still rely on the paper argument.
+
+{\footnotesize\begin{verbatim}
+lake build LeanSmallProblems.CHSHSharedPeel
+lake env lean scripts/chsh/Peel.lean
+lake env leanchecker -v LeanSmallProblems.CHSHSharedLoad
+lake env leanchecker -v LeanSmallProblems.CHSHSharedPeel
+\end{verbatim}}
+\entry{The most useful checks are the pair conflict bound on page 6 and the treatment of a partner who changes flags on page 7. The review of earlier work is selective.}
+\label{last}
+\end{document}
