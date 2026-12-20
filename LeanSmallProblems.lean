@@ -129,6 +129,12 @@ public import LeanSmallProblems.Erdos677Affine
 public import LeanSmallProblems.Erdos677Coupled
 public import LeanSmallProblems.Erdos677Families
 public import LeanSmallProblems.Erdos677Profile
+public import LeanSmallProblems.Erdos677Margins
+public import LeanSmallProblems.Erdos677Gradient
+public import LeanSmallProblems.Erdos677Moving
+public import LeanSmallProblems.Erdos677Robust
+public import LeanSmallProblems.Erdos677Limits
+public import LeanSmallProblems.Erdos677Shadow
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
@@ -553,6 +559,11 @@ public import LeanSmallProblems.RotationDomainPeak
 public import LeanSmallProblems.RotationDomainLift
 public import LeanSmallProblems.RotationDomainRank
 public import LeanSmallProblems.RotationDomainDual
+public import LeanSmallProblems.RotationRangeMass
+public import LeanSmallProblems.RotationRangeHorizon
+public import LeanSmallProblems.RotationRangeSlice
+public import LeanSmallProblems.RotationRangeCharge
+public import LeanSmallProblems.RotationRangeMode
 public import LeanSmallProblems.RotationPole
 public import LeanSmallProblems.RotationLogKernel
 public import LeanSmallProblems.RotationAlgebraicSlice
@@ -683,6 +694,7 @@ public import LeanSmallProblems.TopKMixed
 public import LeanSmallProblems.TopKSecond
 public import LeanSmallProblems.TopKOptimum
 public import LeanSmallProblems.TopKClones
+public import LeanSmallProblems.TopKRatio
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror
