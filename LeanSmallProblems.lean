@@ -393,6 +393,10 @@ public import LeanSmallProblems.RotationJointObstruction
 public import LeanSmallProblems.RotationJointMix
 public import LeanSmallProblems.RotationJointSharp
 public import LeanSmallProblems.RotationJointRange
+public import LeanSmallProblems.RotationFaceProbe
+public import LeanSmallProblems.RotationFaceSlope
+public import LeanSmallProblems.RotationFaceCone
+public import LeanSmallProblems.RotationFacePool
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
