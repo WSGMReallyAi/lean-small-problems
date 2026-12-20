@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Keeping reliable entries in quantum reports},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{90156dc5c08d31fc22abbbbef47ceaf1830fb049}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}SHORT RANDOM TAGS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\om}{\omega}
+\newcommand{\ph}{\varphi}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\stitch}{\href{\base/notes/chsh-stitch.pdf}{block note}}
+\newcommand{\batch}{\href{\base/notes/chsh-batch.pdf}{allocation note}}
+\newcommand{\ls}{\lesssim}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad QUANTUM INFORMATION}\par
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Keeping reliable entries\\in quantum reports\par}
+\medskip
+A partner can predict any $k$ of a spectator's $n$ answers simultaneously. Each predicted entry can be wrong with probability $\eta$. Does the original joint law admit an accurate simulation in which the spectator keeps a classical record?
+
+\barbox{\textbf{The half-menu test.} When $k=\lfloor n/2\rfloor$ and $\eta=n^{-1/2}$, the worst optimal total variation error goes to zero, even with arbitrary finite outcome alphabets. We obtain $O(n^{-1/10}\sqrt{\log n})$. The lower bound is $\Omega(n^{-1/4})$.}
+
+The previous \stitch\ controlled the probability of losing a whole block by its length times $\eta$. At this scale that argument ceased to imply convergence. We use a first measurement with a small alphabet to validate individual entries of another report. A spectral estimate bounds how much information the retained entries can reveal about the choice of test.
+
+\step{Two ranges.} Write $r=n\eta/k$. For uniformly bounded spectator alphabets, $r\to0$ is necessary and sufficient for vanishing error for every growth rate of $k$. For unrestricted finite alphabets we prove sufficiency under
+\[
+ r\log n\to0,\qquad n\eta^{3/2}(\log n)/\sqrt k\to0.
+\]
+In particular, if $k$ is a fixed positive fraction of $n$, this includes $\eta=n^{-\alpha}$ for every $\alpha>1/3$. The second condition is not known to be necessary.
+
+\step{Status.} This is a paper proof with selected Lean estimates. The information-theoretic argument, the construction of quantum operations and the asymptotic conclusions have not been independently reviewed or fully formalized.
+\entry{Prepared with OpenAI Codex. Pages 2--6 give the model and common tools. Pages 7--11 handle variable alphabets. Source and verification notes follow.}
+
+\page{Model and results}
+Alice, a partner $U$ and one spectator have a commuting-operator strategy. The original menu is Cartesian, with finite outputs per input. For each $k$-subset of the $n$ spectator settings, $U$ has a supplementary question asking for one tuple of predicted answers. Each entry disagrees with its actual spectator output with unconditional probability at most $\eta$ when that setting is asked. Different questions at $U$ can be incompatible. Assume $2\le k\le n$.
+
+In a simulator an input-independent seed selects a quantum strategy for Alice and one receiver. The other receiver uses a local response. Allow unrestricted shared and private randomness. Minimize worst-input TV on the \emph{original full joint law}, then take the supremum over passing sources, including the original menus of Alice and $U$. Write $E_f$ for a fixed partner $U$ and $E_w$ for a seed-dependent choice from a list including $U$. A superscript $D$ restricts the spectator to at most $D$ answers per setting. Unmarked errors allow arbitrary finite alphabets. Constants in $\ls$ are absolute, and all logs are natural.
+
+\barbox{\textbf{Theorem A.} For $D\ge2$ and $0<r=n\eta/k\le1/2$,
+\[
+ \min(1,\sqrt r)\ls E_w^D\le E_f^D
+ \ls\sqrt{r(1+\log(D/r))}.
+\]
+\textbf{Theorem B.} Put $e=\eta+n^{-4}$. For integers $1\le m\le\lfloor k/2\rfloor$, $1\le T\le m$, we have
+\[
+ E_f\ls \frac{me}{T}+
+ \sqrt{\frac{ne\log n}{m}+\frac{neT\log n}{k}}.\tag{1}
+\]
+The lower bound in A also holds without an alphabet cap.}
+
+The upper bounds remain valid under extra tests. The lower bounds concern the specified family alone. In A the constant is uniform in $D$. For $\eta=0$ exact simulation follows already from the pair bound. All asymptotic statements take $n\to\infty$.
+\entry{The lower bound with a binary spectator needs a separate construction. The allocation note by itself allows the spectator to return a vector and a flag.}
+
+\page{Binary spectator lower bound}
+Take $N=2\lfloor n/2\rfloor$ active settings. Choose a uniform perfect matching on them, orient each matched pair deterministically, and give the matching flag to Alice and $U$. Alice has one original question and returns the flag. The spectator need not report it. On each edge use a separate maximally entangled real qubit pair between $U$ and the spectator. Set
+\[
+ t=\min(1/2,\sqrt{n\eta/k}),\qquad c=\sqrt{1-t^2}.
+\]
+The spectator returns a single sign, measuring $cZ+tX$ at a tail and $Z$ at a head. An unused setting returns a constant. The two original questions at $U$ ask for its flag and either all $X$ or all $Z$ signs.
+
+\step{Passing all tests.} Given a subset, copy the unique requested endpoint by transposition on an edge having just one requested vertex. If both are present, randomly copy one and use that sign for both. The probability of disagreement at any active vertex is at most
+\[
+ \frac{k-1}{N-1}\frac{1-c}{4}\le\eta ,
+\]
+since $N-1\ge n/3$ and $1-c\le t^2$. These operations are simultaneous on distinct qubits.
+
+\step{Separation.} In a simulation, at the one fixed Alice input, the three-party law is fully local. Indeed, even if the partner switches, sample Alice's outcome before the other inputs, and use the conditional response of her chosen partner. Refine to deterministic tables. Choose a spectator vertex uniformly, independently of those tables. Using Alice's matching, denote tail and head signs by $a,b$, and the corresponding partner signs by $u,v$ for the two questions. On a flag mismatch use fixed padded signs indexed by Alice's edges. Consider edge averages of
+\[
+ X_e=u(a-b)/2,\qquad Z_e=\mathbf1_{v\ne a}+\mathbf1_{v\ne b}.
+\]
+They are observed by paying twice the sampled endpoint term, in $[-1,1]$ and $[0,2]$. Every deterministic table has $X_e\le Z_e$. The source means are $t/2$ and $(1-c)/2$. Consequently worst TV $\epsilon$ satisfies $4\epsilon\ge(t+c-1)/2\ge t/4$. Thus even with a binary spectator the error is at least $\min(1,\sqrt r)/32$.
+\entry{Alice has a finite but growing outcome set here. This lower bound does not claim that all parties can simultaneously be restricted to binary outputs.}
+
+\page{Conditional lists and sequential records}
+Use a local dilation to make spectator measurements projective. Work in a standard form $(\cA,K,J,\mathcal P)$ of the spectator algebra, with local state $\om$ represented by $\xi\in\mathcal P$. A list of positive normal functionals $\sigma_z$ summing to $\om$ has cone vectors $v_z$. For setting $j$, suppress the index on its projections $P_b$. Define
+\[
+ D_j=I-\sum_b P_b JP_bJ,\quad
+ t_j(v)=\sum_z\|D_jv_z\|^2
+ =\tfrac12\sum_{z,b}\|(P_b-JP_bJ)v_z\|^2.
+\]
+We use these facts from pages 3--8 of the \stitch.
+\begin{enumerate}
+\item If each $\sigma_z$ splits according to a prediction of $j$ with total disagreement $\epsilon$, then $t_j(v)\le2\epsilon$. In particular $t_j(\xi)\le2\eta$ for every $j$. Conversely one can split each functional using the right projections $JP_bJ$, with error exactly $t_j(v)$.
+\item There are Kraus operators $C_z\in\cA$ with $C_z\xi=v_z$, $\sum C_z^*C_z=I$ and $\sum\om(C_z^*\,\cdot\,C_z)=\om$. There may be one extra zero-vector outcome, to which a fixed record is assigned. The unconditional wrong mass on retained answers at $i$ is $\sum_z\|(I-P_{i,z_i})v_z\|^2$, omitting erasures.
+\item A sequence of such operations records successive blocks. If each preceding block has $t_j(v)\le g_l$ for later question $j$, and its own block has wrong mass $a_j$ on retained answers and erasure probability $b_j$, full TV at $j$ is at most
+\[
+ b_j+10\sqrt\eta+2\sqrt{a_j}+2\sqrt{\sum_{l\ \mathrm{earlier}}g_l}.\tag{2}
+\]
+\end{enumerate}
+Indeed the prefix $K_p$ has root summed squared commutator on $\xi$ at most $4\sqrt\eta+2\sqrt{\sum g_l}$ by the positive-form product estimate. On successes insert $JP_bJ$ at the current block, costing $2\sqrt\eta+\sqrt{2a_j}$. The two failure masses differ by at most $2\sqrt\eta$ by comparing the left and right input projections before the prefix. Refine the success vectors by the original Alice--partner effects. The record and conditional states form a single simulator.
+\entry{For each distribution on later questions it suffices to bound weighted mean energy with the same coordinate error bounds. Mix the lists with a classical flag by finite-dimensional minimax, or take arbitrarily close approximants by separation. Flagging makes all the costs affine.}
+
+\page{Information about the sampled questions}
+All classical registers are finite. The side algebra $Q$ can be an arbitrary von Neumann algebra. We use the usual conditional entropy $H(X|Q)=H(X)-\sum_x p_x D(\rho_x\|\bar\rho)$, where $D$ denotes Araki relative entropy. The chain rule follows from Donald's identity applied to the conditional ensembles. Data processing gives strong subadditivity for these classical registers. In particular, $0\le H(X|Q)\le\log |X|$. No difference of infinite state entropies is needed.
+
+Fix a block $A$ of size at most $m$ and a distribution $p$ on later questions. Let $S=(J_1,\ldots,J_h)$ be independent draws from $p$, $h=k-m$. For every sample use one test covering $A$ and the distinct draws, chosen deterministically. At the last block use a fixed test covering it, with no sampling or later-question bounds. Let $ZQ$ denote a classical record and spectator state depending on $S$, with $Q$ alone always $\om$. Its averaged list is denoted by $v$. If $v^{a,j}$ represents the list conditioned on $J_a=j$, then
+\[
+ \EE_{j\sim p} t_j(v)\le
+ \frac2h\sum_a\EE_j t_j(v^{a,j})+\frac4h I(S:ZQ).\tag{3}
+\]
+Indeed for normal states the squared cone distance is at most twice relative entropy. Use the projective comparison on page 3 of the \stitch, classical squared Hellinger distance bounded by relative entropy, and data processing. Apply this to the direct sum over records and use $\|D_j x\|^2\le2\|D_j y\|^2+2\|x-y\|^2$. Independence gives $\sum_a I(J_a:ZQ)\le I(S:ZQ)$.
+
+\step{A continuity estimate.} If joint states have trace distance $d$ (half the predual norm difference), then conditional entropies with finite classical register $S$ differ by at most
+\[
+ d\log|S|+(1+d)H_2(d/(1+d)),
+\]
+where $H_2$ is binary entropy. Add the negative and positive parts of the difference to the respective states to form a common mixture. Forgetting its binary flag increases conditional entropy by at most the flag entropy. Apply this twice for conditional mutual information. The bound uses the size of $S$ alone, even when the conditioning registers are large.
+\entry{The record in (3) may include extra random seeds independent of $S$. Keep them as classical flags in the list. Only the sampled settings need a good conditional splitting.}
+
+\page{Finite alphabets and the first operation}
+\step{Noisy labels.} Suppose the spectator has at most $D$ outcomes. In the test for $S$, retain each block answer but replace it independently with a uniform label with probability $\gamma$. Pad to size $D$. Denote the resulting record by $Y$. Its wrong mass is at most $\eta+\gamma$. Every sampled later question still has a splitting with error at most $\eta$, even after averaging conditional on a single draw. Here $0<\gamma\le1/2$. Write $L_\gamma$ for the entropy of the replacement channel on a fixed input.
+\[
+ H(Y|SQ)\ge |A|L_\gamma,\qquad
+ H(Y|Q)\le |A|\,[L_\gamma+\eta\log(D/\gamma)] .
+\]
+For the first inequality condition also on the original report. For the second, use subadditivity and measure the actual setting to predict each label. Cross entropy with the replacement channel centered on that prediction bounds the entropy from above. A wrong center increases the log loss by at most $\log(D/\gamma)$. Thus (3) bounds the weighted mean energy by $4\eta+4m\eta\log(D/\gamma)/h$. Choose $m=\lfloor k/2\rfloor$ and $\gamma=r$, and apply (2) over at most $\lceil n/m\rceil$ blocks. This proves A.
+
+\step{Short tags for unrestricted alphabets.} For B assume $n\ge4$ and $\eta\le 1/40$. Outside this range (1) follows by increasing the absolute constant. Independently assign each label of each setting in $A$ a uniform tag in $[B]$, $B=n^{32}$. Denote the random functions by $F$. For fixed $F$, record only the tags from the sampled test. The single-coordinate conditional entropy is at most $H_2(\eta)+\eta\log B$ by comparison with the actual answer's tag. Apply (3) and construct the stationary operation $C_z$ from this averaged tag list, with record $z$. Put $u=(C_z\xi)_z$. Uniformly in $F$,
+\[
+ \EE_{j\sim p} t_j(u)\ls e\log n,\qquad
+ t_i(u)\le2\eta,\quad
+ \sum_z\|(I-P^{F}_{i,z_i})u_z\|^2\le\eta \quad(i\in A).\tag{4}
+\]
+Here $P^F$ is the tag coarse-graining. The original full labels provide the splitting for $i$. The construction depends on $p,F$, but is fixed before the fresh sample used next.
+\entry{In Theorem A the entropy of the added noise cancels between two conditional entropies. Without this cancellation a factor depending on $\log(1/\eta)$ could obstruct the claimed criterion.}
+
+\page{Validating a fresh report}
+Take a fresh sample $S$ and its \emph{full} block answer $a$. Let $\sigma_{S,a}$ be the resulting subnormalized spectator functionals, with vectors $v_{S,a}$. For fixed $S$, they sum as functionals to $\om$ and do not depend on $F$. Apply the tag operation to this ensemble, producing $z$ and vectors $C_zv_{S,a}$. Compare $z_i$ to $F_i(a_i)$. Record the mismatch mask $M$. Replace mismatches by an erasure symbol. If $|M|>T$, erase the whole block. Let $K$ be the resulting tuple. Take $Z=(F,z,M,K)$. Averages of these functional lists define the final record operation via page 4. The intermediate vectors $C_zv_{S,a}$ need not be cone vectors.
+
+\step{Erasure probability.} For $i\in A$, writing $P_d^F$ for its tag projections,
+\[
+ \sum_{a,z:\,F_i(a_i)\ne z_i}\|C_zv_{S,a}\|^2
+ \le 2\eta+2\sum_z\|C_z(I-P^F_{z_i})\xi\|^2\le20\eta.
+\]
+For the first inequality insert $P^F_{z_i}$ and group the wrong components by the value of $z_i$. For the second insert $JP^F_{z_i}J$; the root cost is bounded by $2\sqrt\eta+\sqrt\eta$, using the full setting to predict its tag and (4). Hence $b_i\le20\eta+20m\eta/T$ by Markov's inequality.
+
+\step{Agreement after the operation.} At any question $j$ predicted by the fresh test, before applying $C$ one can refine the list by its reported label $b$ with wrong mass at most $\eta$. In the transformed list the same label has wrong mass at most
+\[
+ 2\eta+2\sum_{z,b}\|[P_b,C_z]\xi\|^2
+ \le 2\eta+8(t_j(\xi)+t_j(u)).
+\]
+Commute $P_b$ through $C_z$, then sum over the refined functionals. To bound the commutator insert $JP_bJ$ and use $C_z\xi=u_z$. Thus $a_i\le34\eta$ for every retained coordinate (unconditional wrong mass). For a sampled $j$, the labels $b$ may be kept in a splitting even when the final record forgets them. Averaging and using (4) gives $\EE_j t_j(v^{a,j})\ls e\log n$ for each draw position $a$ in (3).
+\entry{A single sampled test supplies all labels on its subset. The fresh sample and tag functions are independent. We next control the information in a retained label, including rare false matches.}
+
+\page{A spectral estimate independent of alphabet}
+Fix a coordinate $i$ and denote its original labels by $x$. For a given realization of all functions $F$ write
+\[
+ R_b^F=\sum_{z:z_i=b}C_z^* C_z,\quad
+ L_x=\EE_F R^F_{F_i(x)},\qquad G_x=\mathbf1_{[\tau,1]}(L_x),\quad
+ \tau=n^{-24}.
+\]
+The operators $R_b^F$ may depend on the entire choice of $F$. Nevertheless
+\[
+ \sum_x(L_x-I/B)^2\preceq I,\qquad
+ \sum_x G_x\preceq4\tau^{-2}I .\tag{5}
+\]
+Indeed the scalar functions $k_x(F,b)=\mathbf1_{F_i(x)=b}-1/B$ are orthogonal for the product of the law of $F$ with counting measure on $b$. Their squared norms are $1-1/B$. Apply vector-valued Bessel to $(F,b)\mapsto R_b^F v$ and use $\sum_b (R_b^F)^2\preceq I$. The second inequality follows from $\tau\ge2/B$.
+
+\step{Transport to the output.} Let $R=2(2mB)^T$ and $\lambda=\tau/R$. For each record $z$ put
+\[
+ E_{F,z,x}=\mathbf1_{[\lambda,1]}(C_zG_x C_z^*),\qquad
+ \sum_x E_{F,z,x}\preceq L I,\quad L=4\tau^{-2}/\lambda .
+\]
+Here $\log L\ls T\log n$. The spectral cutoff implies
+$\|(I-E_{F,z,x})C_zG_x\|^2\le\lambda$ by multiplying the operator by its adjoint.
+
+Fix a full answer $a$, set $x=a_i$, and let $v=v_{S,a}$. For each $F$ there are at most $R$ tag records within $T$ mismatches of $F(a)$, including any extra zero-vector outcome. Split $v$ at $G_x$. On records retaining $x$ the high part costs at most $R\lambda\|v\|^2$ in summed squared norm. For the low part sum over all $z$ with $z_i=F_i(x)$ and average over $F$. This costs at most $\ip{(I-G_x)v}{L_x(I-G_x)v}\le\tau\|v\|^2$. Thus
+\[
+ \EE_F\sum_{z:\,i\ {\rm retained}}\|(I-E_{F,z,x})C_zv\|^2\le4\tau\|v\|^2.\tag{6}
+\]
+\entry{Counting possible records is done for a fixed input tuple of answers. It never requires counting all possible original answers.}
+
+\page{Information from one retained answer}
+We record a conditional entropy estimate. Suppose $X$ is classical, $Q$ is quantum, and a classical flag $W$ is available. For each flag let $P_x$ be a guessing measurement with average error $p$, and let projections $E_x$ satisfy $\sum_x E_x\le L I$, $L\ge1$. Suppose the conditional state at label $x$ is supported on $E_x$.
+
+For $0<\gamma<1$, use $A_x=(1-\gamma)P_x+(\gamma/L) E_x$. These effects sum to at most $I$. Then
+\[
+ H(X|QW)\le \EE[-\log Y],
+\]
+where $Y$ is the spectral value of $A_x$ in the true conditional state, averaged over $x,W$. To see this, fix the flag and apply relative entropy data processing separately for each label to the spectral measurement of $A_x$. If $\mu_x,\nu_x$ are its laws under the true conditional state and the mean state, the scalar relative entropy inequality gives
+$D(\mu_x\|\nu_x)\ge\int\log y\,d\mu_x-\log\int y\,d\nu_x$.
+The numbers $\int y\,d\nu_x$ sum to at most one. Average over labels, use classical cross entropy, then average over the flag. Spectral bins and truncation suffice.
+
+We have $\EE(1-Y)\le p+\gamma$. Moreover $\pr(Y\le s)\le sL/\gamma$. Indeed $A_x\ge(\gamma/L)E_x$ implies $\|\mathbf1_{[0,s]}(A_x)E_x\|^2\le sL/\gamma$. For $Y\ge1/2$ use $-\log Y\le2(1-Y)$. Below $1/2$ the probability is at most $2(p+\gamma)$. Integrate the remaining log tail beyond $\log(L/\gamma^2)$ to get, for $\gamma\le1/2$,
+\[
+ H(X|QW)\le 2(p+\gamma)(1+\log(L/\gamma^2))+\gamma .\tag{7}
+\]
+
+\step{Why smoothing is needed.} Equation (6) gives approximate support. Direct entropy continuity in $X$ would reintroduce the original alphabet size. Instead we smooth one conditional mutual information at a time, using the size of the sample register.
+\entry{On a flagged erasure take $P_\bot=E_\bot=I$ and all other effects zero. On a retained flag use the actual question and (5)--(6). Flags can be arbitrarily large finite registers.}
+
+\page{Bounding information about the sample}
+Use the state after validation, with $W=(F,z,M)$ and quantum side $Q$. Ignoring $M,K$, the marginal on $F,z,Q$ is independent of $S$, since each fresh test gives the same local functional $\om$ and the tag operation depends only on $F$ and the prescribed law. Consequently
+\[
+ I(S:ZQ)\le H(M)+\sum_i I(S:K_i\mid QW K_{<i}).\tag{8}
+\]
+Here $H(M)\le m H_2(20\eta)\ls me\log n$ for sufficiently small $\eta$. Whether the whole tuple is erased is a function of $M$.
+
+\step{One term.} Fix $i$. On retained branches project the output vector onto $E_{F,z,a_i}$; leave erased branches alone. Normalize the resulting state. By (6) the removed probability is at most $4\tau$. The distance of the normalized state from the original joint state is at most $2\sqrt\tau$ in half predual norm, by taking the overlap of purifications with all classical labels copied. Passing to any marginal preserves this bound. For this modified state the error in guessing $K_i$ from $Q,W$ is at most $34\eta+2\sqrt\tau$. Thus (7) with $\gamma=n^{-4}$ gives
+\[
+ I(S:K_i\mid QW K_{<i})_{\rm modified}
+ \le H(K_i|QW)_{\rm modified}\ls eT\log n .
+\]
+For the original state write this mutual information as a difference of two conditional entropies of $S$. Page 5 bounds the change by $O(n^{-12}(1+n\log n))$ because $|S|\le n^n$. This is absorbed by $eT\log n$. Each term may use a different modified state; the actual operation uses the original state throughout.
+
+\step{One block.} Combining (3), (4), (8) and page 7 gives the weighted energy bound
+\[
+ \EE_j t_j(v)\ls e\log n\,(1+mT/h).
+\]
+Every distribution on later questions admits this bound and the same coordinate guarantees. Mixing with flags as on page 4 makes the energy bound simultaneous for all later questions. The final operation is built from this averaged ensemble, including the erasures. Its completeness costs no additional reserve.
+\entry{Keeping the unmodified state for the simulator is important. The small projections used to estimate the individual information terms need not commute or even be simultaneously implementable.}
+
+\page{Optimizing the bounds}
+Partition into blocks of size $m$ with a possible shorter final block. Use $h=k-m\ge k/2$. The number of earlier blocks is at most $n/m$. In (2) substitute the one-block energy, $a_j\le34\eta$ and $b_j\le20\eta+20m\eta/T$. This proves (1).
+
+\step{Half-menu prediction.} For $k=\lfloor n/2\rfloor$, $\eta=n^{-1/2}$ choose $m=\lfloor n^{7/10}\rfloor$, $T=\lceil n^{3/10}\rceil$ for sufficiently large $n$. Then
+\[
+ me/T=O(n^{-1/10}),\quad
+ ne/m=O(n^{-1/5}),\quad neT/k=O(n^{-1/5}).
+\]
+This proves the first-page rate. The binary lower construction gives a constant times $n^{-1/4}$.
+
+\step{A vanishing region.} Put $a=ne\log n$, and assume $a/k\to0$ and $a^2e/k\to0$. One can choose $1\le m\le\lfloor k/2\rfloor$ with $a/m\to0$ and $ame/k\to0$. For instance take the minimum of $\lfloor k/2\rfloor$ and $\lceil\sqrt{k/e}\rceil$. Now take the minimum of $m$ and $\lceil\sqrt{m e k/a}\rceil$ for $T$. Then $me/T\to0$ and $aT/k\to0$, so (1) vanishes. The hypotheses are equivalent to those on page 1 because the $n^{-4}$ floor is negligible.
+
+\step{Power laws.} For $k\asymp n^\beta$ and $\eta\asymp n^{-\alpha}$, $0\le\beta\le1$, the sufficient range in B is
+$\alpha>\max\{1-\beta,(2-\beta)/3\}$. For $\beta\le1/2$ the binary construction excludes convergence on the complementary range. Theorem A requires only $\alpha>1-\beta$ for fixed $D$.
+
+\step{What remains.} For $k\asymp n$ and $\eta=n^{-1/3}$ these bounds leave a gap for unrestricted alphabets. The counting term $\log L=O(T\log n)$ is paid for every retained coordinate. A joint treatment of this cost may improve the exponent. Neither the necessity of the second growth condition nor the sufficiency of $r\to0$ for unrestricted alphabets has been established here.
+
+For several spectator sites, applying the construction site by site gives the sum of their upper bounds, with TV capped at one. All other local operations can be included in the commuting refinement at each step. This yields no matching lower estimate for growing numbers of sites.
+\entry{The arbitrary-alphabet upper bound is uniform in original outcome sizes. The binary lower bound uses one spectator and unrestricted finite alphabets at Alice and the partner.}
+
+\page{Sources and scope of verification}
+\step{Companion proofs.} The \stitch\ gives the standard-form comparisons, stationary operation and positive-form product argument. See also the \batch\ for the earlier vector-output separation and the \href{\base/notes/chsh-peel.pdf}{pair note} for the zero-error case. The construction on page 3 uses a different location for the matching flag.
+
+\step{Entropy background.} We use the usual data processing theorem for Araki relative entropy on von Neumann algebras. See H. Araki, \href{https://doi.org/10.2977/prims/1195190105}{\emph{Relative Entropy for States of von Neumann Algebras II}}, and the discussion of data processing in \href{https://ems.press/journals/prims/articles/13174041}{\emph{Trace- and Improved Data-Processing Inequalities for von Neumann Algebras}}. For the finite-ensemble identity used on page 5 see A. Jen\v cov\'a, \arx{math-ph/0511065}, equation (1). For broader context see \arx{1107.5460}. All states used for the entropy calculation are normal. Classical records are finite direct sums of the same side algebra.
+
+\step{Related work.} Simultaneous prediction using pretty good measurements appears in K\"onig and Terhal, \arx{quant-ph/0608101}. For other uses of rounding and sequential measurement see \arx{0810.0693} and \arx{2009.12982}. Pairwise independent functions, Bessel's inequality and entropy continuity are familiar tools. The literature check is selective. No priority claim is made.
+
+\step{Lean correspondence.} The fixed source is \src{SharedTag}{CHSHSharedTag} at revision \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{90156dc}}. The six declarations in the \href{\base/scripts/chsh/tag.txt}{audit} cover the centered tag kernel, its weighted vector frame bound, application to seed-dependent vector partitions, and two vector inequalities for cutoff and transfer. For complex Hilbert spaces use the underlying real inner product.
+{\small\begin{verbatim}
+lake build LeanSmallProblems.CHSHSharedTag
+lake env lean scripts/chsh/Tag.lean
+lake env leanchecker -v LeanSmallProblems.CHSHSharedTag
+\end{verbatim}}
+The operator realization, spectral cutoffs, entropy estimates, separation, optimization, and both complete theorems are paper arguments. The audit does not certify their correspondence or correctness.
+\entry{Supplementary files include the source, a Chinese summary, a declaration audit and the companion notes.}
+\label{last}
+\end{document}
