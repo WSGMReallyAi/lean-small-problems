@@ -331,6 +331,11 @@ public import LeanSmallProblems.RotationDirect
 public import LeanSmallProblems.RotationRodDecay
 public import LeanSmallProblems.RotationCoupledValue
 public import LeanSmallProblems.RotationScreening
+public import LeanSmallProblems.RotationAxisGap
+public import LeanSmallProblems.RotationAxisDecay
+public import LeanSmallProblems.RotationAxisPotential
+public import LeanSmallProblems.RotationAxisTest
+public import LeanSmallProblems.RotationExteriorEnd
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
