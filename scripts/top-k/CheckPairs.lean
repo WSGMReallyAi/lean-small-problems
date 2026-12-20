@@ -38,3 +38,7 @@ import LeanSmallProblems.TopKPairs
 #print axioms TopKVoting.Pairs.family
 #check TopKVoting.Pairs.ranked
 #print axioms TopKVoting.Pairs.ranked
+#check TopKVoting.Pairs.event_bound
+#print axioms TopKVoting.Pairs.event_bound
+#check TopKVoting.Pairs.Run.targets_on
+#print axioms TopKVoting.Pairs.Run.targets_on

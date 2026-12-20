@@ -365,3 +365,5 @@ public import LeanSmallProblems.TopKTriple
 public import LeanSmallProblems.TopKPairs
 public import LeanSmallProblems.TopKUnified
 public import LeanSmallProblems.TopKMany
+public import LeanSmallProblems.TopKBlock
+public import LeanSmallProblems.TopKWindow

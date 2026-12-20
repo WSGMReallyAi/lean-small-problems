@@ -26,13 +26,14 @@ variable [NeZero n]
 
 /-- Charge any event on which a listed winner precedes a zero, or an
 omitted winner shares the omission with a zero. -/
-lemma event_lt (hl : 1 ≤ L) (hw : High σ L w) {x : Fin n → ℝ} (hx : ∀ i, 0 ≤ x i)
-    (hf : ENNReal.ofReal (1 + 2 * L) < Biased.value σ x w)
+lemma event_bound (hl : 1 ≤ L) {q : ℝ} (hw : q ≤ (1 + L) * cov σ w)
+    {x : Fin n → ℝ} (hx : ∀ i, 0 ≤ x i)
     (P : σ.voters → Prop) [DecidablePred P]
     (hP : ∀ i, P i → ∃ c, x c = 0 ∧
       (w ∈ listed σ.report i → Above (σ.report i) w c) ∧
-      (w ∉ listed σ.report i → c ∉ listed σ.report i)) :
-    share σ (costAt σ w L P) < 1 := by
+      (w ∉ listed σ.report i → c ∉ listed σ.report i))
+    (hq : q ≤ share σ (costAt σ w L P)) :
+    Joint.margin σ L w x ≤ (1 - q) * x w := by
   let g (i : σ.voters) := if w ∈ listed σ.report i then suffix (σ.report i) x w else 0
   obtain ⟨j,_,hj⟩ := exists_max_image univ g univ_nonempty
   have hm : 0 ≤ g j := by
@@ -75,15 +76,24 @@ lemma event_lt (hl : 1 ≤ L) (hw : High σ L w) {x : Fin n → ℝ} (hx : ∀ i
           inversion (σ.report i) x by linarith only [he,hg]) (by linarith : 0 ≤ L)]
       rw [hit,ite_eq_right hwi]
       nlinarith
-  have hp := lt_of_not_ge (mt (Joint.test (σ := σ) (w := w)
-    (by linarith : (0 : ℝ) ≤ L) hx).mpr hf.not_ge)
   have he := TwoOmissions.mono σ hi
   rw [avg_add,avg_mul,avg_mul,avg_mul,avg_sub,avg_const] at he
-  unfold Joint.margin at hp
-  unfold High cov at hw
-  by_contra! hn
-  linarith only [he,hp,mul_le_mul_of_nonneg_left hw (sub_nonneg.mpr hl),
-    mul_le_mul_of_nonneg_left hn hm]
+  unfold Joint.margin
+  unfold cov at hw
+  linarith only [he,mul_le_mul_of_nonneg_left hw (sub_nonneg.mpr hl),
+    mul_le_mul_of_nonneg_left hq hm]
+
+lemma event_lt (hl : 1 ≤ L) (hw : High σ L w) {x : Fin n → ℝ} (hx : ∀ i, 0 ≤ x i)
+    (hf : ENNReal.ofReal (1 + 2 * L) < Biased.value σ x w)
+    (P : σ.voters → Prop) [DecidablePred P]
+    (hP : ∀ i, P i → ∃ c, x c = 0 ∧
+      (w ∈ listed σ.report i → Above (σ.report i) w c) ∧
+      (w ∉ listed σ.report i → c ∉ listed σ.report i)) :
+    share σ (costAt σ w L P) < 1 := by
+  by_contra! h
+  apply hf.not_ge
+  apply (Joint.test (by linarith) hx).mpr
+  simpa using event_bound hl (q := 1) hw hx P hP h
 
 lemma edge_ne (hl : 1 ≤ L) (e : Edge σ L w c) : w ≠ c := by
   obtain ⟨_,x,hx,hc,hf⟩ := e
@@ -214,7 +224,8 @@ theorem select (ha₀ : 1 ≤ A) (σ : Profile k n) (hs : S.Nonempty) :
     exact ⟨w,.stop hw h⟩
 
 /-- Subsets of targets of the final winner, including those with distinct witnesses. -/
-lemma Run.targets (run : Run σ A S w) (hd₀ : 0 ≤ d) (peel : Step σ A d) :
+lemma Run.targets_on (run : Run σ A S w) (hd₀ : 0 ≤ d)
+    (peel : ∀ U ⊆ S, Bad σ A U → ∃ a ∈ U, d < mass σ U - mass σ (U.erase a)) :
     ∀ T ⊆ S, (∀ c ∈ T, Edge σ A w c) →
       d * T.card ≤ touch σ S T ∧
       d * (T.card - 1) ≤ touch σ (S.erase w) T := by
@@ -225,8 +236,9 @@ lemma Run.targets (run : Run σ A S w) (hd₀ : 0 ≤ d) (peel : Step σ A d) :
     subst T
     simp [touch]; linarith
   | @peel S w a hb ha hmax hrun hh =>
-      obtain ⟨b,hb',hd⟩ := peel S hb
+      obtain ⟨b,hb',hd⟩ := peel S (Subset.refl _) hb
       have h₁ := hd.trans_le (hmax b hb')
+      have hh := hh (fun U hu => peel U (hu.trans (erase_subset a S)))
       have hw := hrun.mem
       intro T ht he
       by_cases hat : a ∈ T
@@ -250,6 +262,12 @@ lemma Run.targets (run : Run σ A S w) (hd₀ : 0 ≤ d) (peel : Step σ A d) :
           mem_erase.mpr ⟨(mem_erase.mp hc).1,(mem_erase.mp (mem_erase.mp hc).2).2⟩
         have h₁' := mono_touch σ (erase_subset a S) T
         exact ⟨h'.1.trans h₁',h'.2.trans (mono_touch σ sub T)⟩
+
+lemma Run.targets (run : Run σ A S w) (hd₀ : 0 ≤ d) (peel : Step σ A d) :
+    ∀ T ⊆ S, (∀ c ∈ T, Edge σ A w c) →
+      d * T.card ≤ touch σ S T ∧
+      d * (T.card - 1) ≤ touch σ (S.erase w) T := by
+  exact run.targets_on hd₀ fun U _ => peel U
 
 def fee (σ : Profile k n) (w : Fin n) (L : ℝ) (Z : Finset (Fin n)) :=
   costAt σ w L (fun i => (missing σ i ∩ Z).Nonempty)
