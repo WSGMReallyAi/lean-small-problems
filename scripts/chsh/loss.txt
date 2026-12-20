@@ -1,0 +1,87 @@
+def CHSH.Quantum.Shared.Loss.permWords : Finset.{0} (Q → Q) :=
+Finset.image.{0, 0} (fun e => ⇑e) Finset.univ.{0}
+def CHSH.Quantum.Shared.Loss.cap : (Q → Q) → ℝ :=
+fun w => HSub.hSub.{0, 0, 0} 3 (ite.{1} (Membership.mem.{0, 0} permWords w) 1 0)
+def CHSH.Quantum.Shared.Loss.score : {m : ℕ} →
+  (Word m → Fin m → Q → ℝ) → (Word m → Fin m → Q → ℝ) → Word m → Word m → ℝ :=
+fun {m} A B x y => ∏ i, ite.{1} (Eq.{1} (A x i (y i)) (B y i (x i))) 1 0
+def CHSH.Quantum.Shared.Loss.allowed : {m : ℕ} → (Word m → Fin m → Q → ℝ) → (Q → Word m) → Fin m → Q → ℝ :=
+fun {m} A x i j =>
+  ite.{1} (Membership.mem.{0, 0} permWords fun r => x r i) (ite.{1} (Eq.{1} (∏ r, A (x r) i j) (-1)) 1 0) 1
+def CHSH.Quantum.Shared.Loss.envelope.{u_1} : {I : Type u_1} → Set.{u_1} (I → ℝ) → Set.{u_1} (I → ℝ) :=
+fun {I} S => HAdd.hAdd.{u_1, u_1, u_1} ((convexHull.{0, u_1} ℝ) S) (Set.Ici.{u_1} 0)
+cap_sum : Eq.{1} (∑ w, cap w) 75
+@row_bound : ∀ {m : ℕ} (A : Word m → Fin m → Q → ℝ),
+  (∀ (x : Word m) (i : Fin m), Eq.{1} (∏ j, A x i j) 1) →
+    ∀ (x : Q → Word m) (i : Fin m), LE.le.{0} (∑ j, allowed A x i j) (cap fun r => x r i)
+@triple_point : ∀ {m : ℕ} (A B : Word m → Fin m → Q → ℝ),
+  (∀ (y : Word m) (i : Fin m), Eq.{1} (∏ j, B y i j) (-1)) →
+    ∀ (x : Q → Word m) (y : Word m), LE.le.{0} (∏ r, score A B (x r) y) (∏ i, allowed A x i (y i))
+@cube_sum : ∀ {m : ℕ} (A B : Word m → Fin m → Q → ℝ),
+  (∀ (x : Word m) (i : Fin m), Eq.{1} (∏ j, A x i j) 1) →
+    (∀ (y : Word m) (i : Fin m), Eq.{1} (∏ j, B y i j) (-1)) →
+      LE.le.{0} (∑ y, HPow.hPow.{0, 0, 0} (∑ x, score A B x y) 3) (HPow.hPow.{0, 0, 0} 75 m)
+@tangent.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (f : I → ℝ),
+  (∀ (i : I), LE.le.{0} 0 (f i)) →
+    ∀ {a : ℝ},
+      LT.lt.{0} 0 a →
+        LT.lt.{0} (∑ i, HPow.hPow.{0, 0, 0} (f i) 3)
+            (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_1} I)) (HPow.hPow.{0, 0, 0} a 3)) →
+          LT.lt.{0} (∑ i, f i) (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_1} I)) a)
+@classical_bound : ∀ {m : ℕ} (A B : Word m → Fin m → Q → ℝ),
+  (∀ (x : Word m) (i : Fin m), Eq.{1} (∏ j, A x i j) 1) →
+    (∀ (y : Word m) (i : Fin m), Eq.{1} (∏ j, B y i j) (-1)) →
+      LT.lt.{0} (HPow.hPow.{0, 0, 0} 75 m)
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 3 m)
+            (HPow.hPow.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} 3 m) 10) 3)) →
+        LT.lt.{0} (∑ y, ∑ x, score A B x y)
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 3 m) (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} 3 m) 10))
+CHSH.Quantum.Shared.Loss.ninety :
+  LT.lt.{0} (HPow.hPow.{0, 0, 0} 75 90)
+    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} 3 90)
+      (HPow.hPow.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} 3 90) 10) 3))
+@matched : ∀ {r n : ℝ},
+  LE.le.{0} 2 r →
+    Eq.{1} n (HMul.hMul.{0, 0, 0} 300 r) →
+      have b := HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} r 2) (9 / 10)) (HSub.hSub.{0, 0, 0} n 2);
+      LE.le.{0} 0 b ∧
+        LE.le.{0} b (1 / 300) ∧
+          Eq.{1}
+            (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (9 / 10)) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 2) b))
+            (HMul.hMul.{0, 0, 0} r (9 / 10))
+@gap : ∀ {b top low win : ℝ},
+  LE.le.{0} b (1 / 300) →
+    LE.le.{0} top (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 2 √(HMul.hMul.{0, 0, 0} 12 b)) 3) →
+      LT.lt.{0} win (1 / 10) →
+        LE.le.{0} (HSub.hSub.{0, 0, 0} (9 / 10) win) low → LE.le.{0} top (11 / 15) ∧ LT.lt.{0} (4 / 5) low
+@contains_raw.{u_1} : ∀ {I : Type u_1} (S : Set.{u_1} (I → ℝ)), S ⊆ envelope.{u_1} S
+@raised.{u_1} : ∀ {I : Type u_1} (S : Set.{u_1} (I → ℝ)), IsUpperSet.{u_1} (envelope.{u_1} S)
+@convex_env.{u_1} : ∀ {I : Type u_1} (S : Set.{u_1} (I → ℝ)), Convex.{0, u_1} ℝ (envelope.{u_1} S)
+@passes.{u_1} : ∀ {I : Type u_1} {S D : Set.{u_1} (I → ℝ)},
+  IsUpperSet.{u_1} D → Convex.{0, u_1} ℝ D → (S ⊆ D ↔ envelope.{u_1} S ⊆ D)
+@lossless.{u_1} : ∀ {I : Type u_1} (S T : Set.{u_1} (I → ℝ)),
+  Eq.{u_1 + 1} (envelope.{u_1} S) (envelope.{u_1} T) ↔
+    ∀ (D : Set.{u_1} (I → ℝ)), IsUpperSet.{u_1} D → Convex.{0, u_1} ℝ D → (S ⊆ D ↔ T ⊆ D)
+@price_test.{u_1} : ∀ {I : Type u_1} [Finite.{u_1 + 1} I] {S : Set.{u_1} (I → ℝ)},
+  Set.Finite.{u_1} S →
+    Set.Nonempty.{u_1} S →
+      ∀ (x : I → ℝ),
+        Membership.mem.{u_1, u_1} (envelope.{u_1} S) x ↔
+          ∀ (p : ContinuousLinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) (I → ℝ) ℝ),
+            Monotone.{u_1, 0} ⇑p →
+              ∀ (b : ℝ), (∀ (a : I → ℝ), Membership.mem.{u_1, u_1} S a → LE.le.{0} b (p a)) → LE.le.{0} b (p x)
+'CHSH.Quantum.Shared.Loss.cap_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.row_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.triple_point' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.cube_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.tangent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.classical_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.ninety' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.matched' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.contains_raw' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.raised' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.convex_env' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.passes' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.lossless' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Loss.price_test' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
