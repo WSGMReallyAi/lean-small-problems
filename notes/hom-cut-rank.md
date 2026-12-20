@@ -326,7 +326,7 @@ $$
 
 ## 22　核验范围与剩余障碍
 
-[HomCutRank](../LeanSmallProblems/HomCutRank.lean) 和[核验脚本](../scripts/check-hom-cut-rank.lean) 包含十八条声明。
+[HomCutRank](../LeanSmallProblems/HomPolynomials/CutRank.lean) 和[核验脚本](../LeanSmallProblems/HomPolynomials/Checks/CutRank.lean) 包含十八条声明。
 
 | 声明 | 已核验的内容 |
 | --- | --- |

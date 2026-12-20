@@ -139,4 +139,4 @@ $$
 
 例如取 $L=\lfloor n^{1-\kappa}\rfloor$，$0<\kappa<\min(\eta\delta,1/2)$。若同度数记录组内每个不合格项都含至少 $c n$ 点、扩展常数至少 $h$ 的子图，$c,h>0$ 统一，则充分大时取 $p=1$ 即可。此推论没有对这些项的真直方图种数或桥作要求。
 
-**核验范围。** [HomViews](../LeanSmallProblems/HomViews.lean) 与[脚本](../scripts/check-hom-views.lean)检查抽象配对、逐点真实、切片乘积、筛选、线性分离、联合赋值及直线根数七条。视图编码、图例、矩阵实现、分量归约与宽度结论仍为纸笔。未枚举图，未重编外部下界。一般线性体积问题仍开放。
+**核验范围。** [HomViews](../LeanSmallProblems/HomPolynomials/Views.lean) 与[脚本](../LeanSmallProblems/HomPolynomials/Checks/Views.lean)检查抽象配对、逐点真实、切片乘积、筛选、线性分离、联合赋值及直线根数七条。视图编码、图例、矩阵实现、分量归约与宽度结论仍为纸笔。未枚举图，未重编外部下界。一般线性体积问题仍开放。

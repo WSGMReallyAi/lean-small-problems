@@ -228,7 +228,7 @@ $$
 $$
 私有件数有幂次余量，故其费用也有。再乘记录投影的 $O(\log^4(2n))$ 仍有固定余量。至此任一含目标的非零关系都产生矛盾。统一常数不依赖系数、挂树种数、路径长度分布或自同构群阶。
 
-**核验。** [HomDictionary](../LeanSmallProblems/HomDictionary.lean) 和[脚本](../scripts/check-hom-dictionary.lean)核验固定大件、积覆盖、检验扩展、重新投影、最小性、整数预算、字典压缩及与短检验恢复的条件式合并。bridge 要求给定覆盖、稀疏检测、错误数上界和全星和式。图上可实现性、群论、概率、选参及结论仍为纸笔。未独立复核或确认优先权。
+**核验。** [HomDictionary](../LeanSmallProblems/HomPolynomials/Dictionary.lean) 和[脚本](../LeanSmallProblems/HomPolynomials/Checks/Dictionary.lean)核验固定大件、积覆盖、检验扩展、重新投影、最小性、整数预算、字典压缩及与短检验恢复的条件式合并。bridge 要求给定覆盖、稀疏检测、错误数上界和全星和式。图上可实现性、群论、概率、选参及结论仍为纸笔。未独立复核或确认优先权。
 
 ## 14　新范围及留下的问题
 

@@ -286,7 +286,7 @@ $$
 
 ## 21　形式核验边界
 
-[HomBands](../LeanSmallProblems/HomBands.lean) 和[核验脚本](../scripts/check-hom-bands.lean) 包含十七条声明。
+[HomBands](../LeanSmallProblems/HomPolynomials/Bands.lean) 和[核验脚本](../LeanSmallProblems/HomPolynomials/Checks/Bands.lean) 包含十七条声明。
 
 | 声明 | 核验内容 |
 | --- | --- |

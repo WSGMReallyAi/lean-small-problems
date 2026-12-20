@@ -286,11 +286,11 @@ $$
 
 ## 18　验证范围和未解的量词
 
-[核验脚本](../scripts/check-hom-pivots.lean) 共打印 16 条新定理。
+[核验脚本](../LeanSmallProblems/HomPolynomials/Checks/Pivots.lean) 共打印 16 条新定理。
 
-* [HomPivot](../LeanSmallProblems/HomPivot.lean) 核验多线性选代表、最小权单点和秩控制下的逐格恢复。
-* [HomRatio](../LeanSmallProblems/HomRatio.lean) 核验矩消失后的逐值分离及 $Q+1$ 比例不可能性。结式、图化及变换比较仍为纸笔。
-* [HomIncidence](../LeanSmallProblems/HomIncidence.lean) 从自然数重数矩阵、点着色、色对矩形和及实际出现次数出发，核验单射碰撞、核的不平衡性、任意支持下 $V-1$ 标签全列分离。saving 将有理秩压缩作为明确前提，条件性核验前篇的节省。第 4 节的实际幂和代入和方向压缩尚未完整接入。
+* [HomPivot](../LeanSmallProblems/HomPolynomials/Pivot.lean) 核验多线性选代表、最小权单点和秩控制下的逐格恢复。
+* [HomRatio](../LeanSmallProblems/HomPolynomials/Ratio.lean) 核验矩消失后的逐值分离及 $Q+1$ 比例不可能性。结式、图化及变换比较仍为纸笔。
+* [HomIncidence](../LeanSmallProblems/HomPolynomials/Incidence.lean) 从自然数重数矩阵、点着色、色对矩形和及实际出现次数出发，核验单射碰撞、核的不平衡性、任意支持下 $V-1$ 标签全列分离。saving 将有理秩压缩作为明确前提，条件性核验前篇的节省。第 4 节的实际幂和代入和方向压缩尚未完整接入。
 
 Lean 与 Lake 构建、三份文件的 Lean LSP MCP 诊断及 16 次 lean_verify 通过，至多标准三公理。MCP 成功退出有异步清理提示，全仓另有 Erdos677 既有占位警告。没有运行图族枚举。未完成独立复核或优先权查重。
 

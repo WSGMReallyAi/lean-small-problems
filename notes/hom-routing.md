@@ -188,9 +188,9 @@ $$
 
 ## 10　核验范围和剩余问题
 
-**已用 Lean 核对的部分。** [HomRouting](../LeanSmallProblems/HomRouting.lean) 证明非零词的短投影、重新合并、固定大矩阵和张成集上的检测、三个次数上界及其和与积。主声明 bridge 假设小分量测试足以区分投影后的词，且图的分组求值满足指定次数的系数公式。它只对一个词要求非零。
+**已用 Lean 核对的部分。** [HomRouting](../LeanSmallProblems/HomPolynomials/Routing.lean) 证明非零词的短投影、重新合并、固定大矩阵和张成集上的检测、三个次数上界及其和与积。主声明 bridge 假设小分量测试足以区分投影后的词，且图的分组求值满足指定次数的系数公式。它只对一个词要求非零。
 
-[HomSlots](../LeanSmallProblems/HomSlots.lean) 从每个位置的零总权和类型分离等式出发，证明空位置消去、满位置匹配、保类型双射计数，以及单个目标在某次实际求值下存活。各位置可选的矩阵数量不同时可以补零权。两文件共十九条声明，见[核验脚本](../scripts/check-hom-routing.lean)。
+[HomSlots](../LeanSmallProblems/HomPolynomials/Slots.lean) 从每个位置的零总权和类型分离等式出发，证明空位置消去、满位置匹配、保类型双射计数，以及单个目标在某次实际求值下存活。各位置可选的矩阵数量不同时可以补零权。两文件共十九条声明，见[核验脚本](../LeanSmallProblems/HomPolynomials/Checks/Routing.lean)。
 
 **仍为纸笔的部分。** 从原图得到上述假设、前置的复数短插值与稀疏加法、具体标签预算、图例和复杂度归约尚未整体形式化。未独立复核或确认首创性，未重编外部下界。
 

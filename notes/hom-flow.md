@@ -168,4 +168,4 @@ $$
 
 **边界。** 若某个非零形式系数在 $V_R$ 上恒零，不能径直删掉它。追加 $l+1$ 阶矩阵后，大分量向量可能离开 $V_R$。本引理没有证明任意一个合格的不连通目标就足够。
 
-**核验。** [HomFlow](../LeanSmallProblems/HomFlow.lean) 核验电荷、割预算、给定端口保持后的唯一性、单位根字符和及隔离费用。[HomPackets](../LeanSmallProblems/HomPackets.lean) 核验次数差分、周期与张成集检测。[脚本](../scripts/check-hom-flow.lean)列出十九条声明。图到前提的连接、矩阵实现、短插值、混合递归和下界归约仍为纸笔。未枚举图，未重编外部下界。一般线性体积问题仍开放。
+**核验。** [HomFlow](../LeanSmallProblems/HomPolynomials/Flow.lean) 核验电荷、割预算、给定端口保持后的唯一性、单位根字符和及隔离费用。[HomPackets](../LeanSmallProblems/HomPolynomials/Packets.lean) 核验次数差分、周期与张成集检测。[脚本](../LeanSmallProblems/HomPolynomials/Checks/Flow.lean)列出十九条声明。图到前提的连接、矩阵实现、短插值、混合递归和下界归约仍为纸笔。未枚举图，未重编外部下界。一般线性体积问题仍开放。

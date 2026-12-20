@@ -247,7 +247,7 @@ $$
 
 ## 16　核验范围与下一步
 
-[HomAnchors](../LeanSmallProblems/HomAnchors.lean) 与[核验脚本](../scripts/check-hom-anchors.lean) 共检查 26 条定理和一个交替和定义。
+[HomAnchors](../LeanSmallProblems/HomPolynomials/Anchors.lean) 与[核验脚本](../LeanSmallProblems/HomPolynomials/Checks/Anchors.lean) 共检查 26 条定理和一个交替和定义。
 
 | 声明组 | 形式化核验的内容 |
 | --- | --- |

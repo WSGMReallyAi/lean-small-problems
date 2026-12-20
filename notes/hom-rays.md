@@ -156,8 +156,8 @@ $$
 
 ## 7　验证和未覆盖的部分
 
-* [HomRays](../LeanSmallProblems/HomRays.lean) 的 `separate` 证明逐方向递归、公共因子恢复和行数预算。`bivariate` 在两参数行上实现它，包括非零参数特化，仍显式依赖 [HomSieve.Blocks](../LeanSmallProblems/HomSieve.lean)。复数上的短插值存在性见[前稿第 1 节](hom-pins.md#1短幂和插值)。
-* [HomAugment](../LeanSmallProblems/HomAugment.lean) 的 `noHidden` 证明长度三的增广路矛盾，`degreeTest` 证明用全度数判断遗漏邻点。
-* [HomNewton](../LeanSmallProblems/HomNewton.lean) 的 `newton`、`obstruct`、`star` 验证 Newton 递推、在 $n$ 行时拆分 $n+1$ 的恒等式及对全部右着色求和后的星图公式。`rest` 用递推表达按至少两部分拆出的项。把递推合并为分拆及其显式系数在纸笔中完成。
-* [脚本](../scripts/check-hom-rays.lean) 打印七条声明的公理依赖。七条只用标准公理，三个模块构建、Lean MCP 诊断及抽查通过。没有做图或分拆枚举。由指数向量选整数权重、具体图编码、记录数界、复杂度归约、外部小图下界和反例的线性无关性未整体形式化。
+* [HomRays](../LeanSmallProblems/HomPolynomials/Rays.lean) 的 `separate` 证明逐方向递归、公共因子恢复和行数预算。`bivariate` 在两参数行上实现它，包括非零参数特化，仍显式依赖 [HomSieve.Blocks](../LeanSmallProblems/HomPolynomials/Sieve.lean)。复数上的短插值存在性见[前稿第 1 节](hom-pins.md#1短幂和插值)。
+* [HomAugment](../LeanSmallProblems/HomPolynomials/Augment.lean) 的 `noHidden` 证明长度三的增广路矛盾，`degreeTest` 证明用全度数判断遗漏邻点。
+* [HomNewton](../LeanSmallProblems/HomPolynomials/Newton.lean) 的 `newton`、`obstruct`、`star` 验证 Newton 递推、在 $n$ 行时拆分 $n+1$ 的恒等式及对全部右着色求和后的星图公式。`rest` 用递推表达按至少两部分拆出的项。把递推合并为分拆及其显式系数在纸笔中完成。
+* [脚本](../LeanSmallProblems/HomPolynomials/Checks/Rays.lean) 打印七条声明的公理依赖。七条只用标准公理，三个模块构建、Lean MCP 诊断及抽查通过。没有做图或分拆枚举。由指数向量选整数权重、具体图编码、记录数界、复杂度归约、外部小图下界和反例的线性无关性未整体形式化。
 * 对 $V\le n+o(n/\log^2 n)$ 且匹配数接近线性的图，电路和分支程序仍可能只有跨越很长通道的见证。可用[连通装饰方法](hom-blocks.md)处理其中一部分。对于任意固定 $C>1$ 的 $V\le Cn$，即使公式也仍有缺口。第 6 节的反例不回答 DPS 关于多项式维数的最后一问。

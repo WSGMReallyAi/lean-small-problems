@@ -131,7 +131,7 @@ $$
 
 ## 9　同时选出互相相容的各条链
 
-第 7 节后解释集非空，目标分解本身在其中。任取链的次序。对当前尚存解释在第 $j$ 条链上的不同串用 [HomWords.isolate](../LeanSmallProblems/HomWords.lean)。总能选一个出现的串，只测至多
+第 7 节后解释集非空，目标分解本身在其中。任取链的次序。对当前尚存解释在第 $j$ 条链上的不同串用 [HomWords.isolate](../LeanSmallProblems/HomPolynomials/Words.lean)。总能选一个出现的串，只测至多
 $$
  \left\lfloor\log_2\big(T(2E)^{2b_j}N^2\big)\right\rfloor
  = O(b_j\lambda)
@@ -260,7 +260,7 @@ $$
 
 ## 18　核验边界与剩余问题
 
-[HomRing](../LeanSmallProblems/HomRing.lean) 和[核验脚本](../scripts/check-hom-ring.lean)共十二条。
+[HomRing](../LeanSmallProblems/HomPolynomials/Ring.lean) 和[核验脚本](../LeanSmallProblems/HomPolynomials/Checks/Ring.lean)共十二条。
 
 | 声明 | 已核验的内容 |
 | --- | --- |

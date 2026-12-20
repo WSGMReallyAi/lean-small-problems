@@ -240,7 +240,7 @@ $$
 
 ## 18　核验边界
 
-[HomOverlap](../LeanSmallProblems/HomOverlap.lean) 和[检查脚本](../scripts/check-hom-overlap.lean) 包含 27 条声明。
+[HomOverlap](../LeanSmallProblems/HomPolynomials/Overlap.lean) 和[检查脚本](../LeanSmallProblems/HomPolynomials/Checks/Overlap.lean) 包含 27 条声明。
 
 | 声明 | 核验内容 |
 | --- | --- |

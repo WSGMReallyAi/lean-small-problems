@@ -131,8 +131,8 @@
 
 ## 形式化范围和剩余问题
 
-* [HomIsolation](../LeanSmallProblems/HomIsolation.lean) 的 Pattern 使用边多重集和无孤立点证明。rigidity、marked_coeff、isolate、eval_marked、choose_witness 证明命题一中的多项式不消失步骤。eligible 是任意候选谓词，w 是满足支持限制和恒等项正性的自然数权重。图子式到这样的权重的构造仍由纸笔给出。
-* [HomChannels](../LeanSmallProblems/HomChannels.lean) 的 diagonal、cross、transfer 验证命题二的内部对角转移及两个端点角色之间的双线性公式。未形式化 Newton 插值、原图压缩、全部标记提取或者外部电路下界。命题二的带边长论证是另行给出的纸笔论证。
-* [HomLeaves](../LeanSmallProblems/HomLeaves.lean) 的 directions、mixed 验证用 Vandermonde 方程从单变量幂和得到双变量幂和。mixed 明列单变量幂和可指定这一假设。上文用 Newton 恒等式在复数域满足该假设，Lean 中尚未解除。
-* [核验脚本](../scripts/check-hom-isolation.lean) 检查十条定理。三个模块和全仓构建通过，公理检查仅见标准公理。Lean MCP 诊断及核心定理抽查通过。未做图实例枚举。自查了颜色开销、先取固定见证再增大 n 的顺序以及方向、重边、环、纯度二分量等例外，未独立复核。
+* [HomIsolation](../LeanSmallProblems/HomPolynomials/Isolation.lean) 的 Pattern 使用边多重集和无孤立点证明。rigidity、marked_coeff、isolate、eval_marked、choose_witness 证明命题一中的多项式不消失步骤。eligible 是任意候选谓词，w 是满足支持限制和恒等项正性的自然数权重。图子式到这样的权重的构造仍由纸笔给出。
+* [HomChannels](../LeanSmallProblems/HomPolynomials/Channels.lean) 的 diagonal、cross、transfer 验证命题二的内部对角转移及两个端点角色之间的双线性公式。未形式化 Newton 插值、原图压缩、全部标记提取或者外部电路下界。命题二的带边长论证是另行给出的纸笔论证。
+* [HomLeaves](../LeanSmallProblems/HomPolynomials/Leaves.lean) 的 directions、mixed 验证用 Vandermonde 方程从单变量幂和得到双变量幂和。mixed 明列单变量幂和可指定这一假设。上文用 Newton 恒等式在复数域满足该假设，Lean 中尚未解除。
+* [核验脚本](../LeanSmallProblems/HomPolynomials/Checks/Isolation.lean) 检查十条定理。三个模块和全仓构建通过，公理检查仅见标准公理。Lean MCP 诊断及核心定理抽查通过。未做图实例枚举。自查了颜色开销、先取固定见证再增大 n 的顺序以及方向、重边、环、纯度二分量等例外，未独立复核。
 * 一般线性体积仍未解决。比如把上面的挂叶方格改为沿每条长链周期性重复 0,0,1,1 片叶子。无论两侧分别选什么 H，都会留下线性多个端点，而任意足够大的固定方格子式仍须跨越长链。下一步可研究如何保留链上不同叶数的排列次序。另一处缺口是一侧几乎用满 n 个标签时的代入。

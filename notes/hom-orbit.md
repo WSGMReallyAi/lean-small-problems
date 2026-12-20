@@ -105,7 +105,7 @@ $$
 
 **带结构的树。** 沿用[第四份笔记第 3 至 5 节](hom-forest.md)。给定 $T$ 个不同的有根树，各有 $N$ 个点。取后代数严格过半的主链，在支持中先固定最大链长，再固定一个实际出现的末端后代数。根向下走这么多步且满足末端计数的路径若存在就是唯一主链。链上每个位置的符号包含局部结构、已标出的链方向以及其余孩子的全部有根子树，按保外部位置的同构取类。这串符号恢复整棵树。
 
-由 [HomWords.isolate](../LeanSmallProblems/HomWords.lean) 在至多 $\log T$ 个位置的投影上保留非零组合。固定这些位置的局部类型和孩子大小轨道，使仍有非零项。对位置之间的有序张量应用单记录检验。各位置参数 $t$ 满足 $\sum\log t\le\log T$。位置内只在 $t\ge2$ 时需要第 3、4 节的递归。所有位置的侧枝不交，故 $\sum\mu\le1$。合计子调用费用至多
+由 [HomWords.isolate](../LeanSmallProblems/HomPolynomials/Words.lean) 在至多 $\log T$ 个位置的投影上保留非零组合。固定这些位置的局部类型和孩子大小轨道，使仍有非零项。对位置之间的有序张量应用单记录检验。各位置参数 $t$ 满足 $\sum\log t\le\log T$。位置内只在 $t\ge2$ 时需要第 3、4 节的递归。所有位置的侧枝不交，故 $\sum\mu\le1$。合计子调用费用至多
 $$
  C N^\alpha\left(A+(1-q/2)\log T\right)
 $$
@@ -194,7 +194,7 @@ $$
 
 令 $s=2\lfloor n^{1/4}\rfloor$，$k=n$，忽略小 $n$。原图有 $4s^2+6k$ 个顶点，圈秩恰为顶点数的一半加一。选每组一个点就保留了原边的细分，方格子式仍在。启用同邻点合并并取 $b=1$。每个大小二的组会并为一个点。仅做这些合并时图是底图的细分，圈秩为 $O(\sqrt n)$。继续合并同邻点不会增加圈秩，因为每少一个点至少少一条边且保持连通。每条边独立成块，关联图只是再细分一次。故本篇适用，上一稿对原图的低圈秩要求失效。在同一套规则下取任意多项式多个竞争项，该例以非零系数留下就排除多项式规模电路。
 
-**核验范围。** [HomProjection](../LeanSmallProblems/HomProjection.lean) 的 average、pick、tensor、envelope 检查加权选行、张量检验及给定前缀界的总费用。[HomOrbit](../LeanSmallProblems/HomOrbit.lean) 的 partner、retained、faithful、endpoints 检查删除伙伴、完整位置集的下界、无误报及端点判等。[检查脚本](../scripts/check-hom-orbit.lean) 打印八条声明。图结构、递归实现、前缀阶乘估计、有限视图到矩阵的实现和复杂度归约仍为纸笔。没有做图实例枚举。一般线性体积仍开放，特别是无法用该规则压缩的有界度大图。
+**核验范围。** [HomProjection](../LeanSmallProblems/HomPolynomials/Projection.lean) 的 average、pick、tensor、envelope 检查加权选行、张量检验及给定前缀界的总费用。[HomOrbit](../LeanSmallProblems/HomPolynomials/Orbit.lean) 的 partner、retained、faithful、endpoints 检查删除伙伴、完整位置集的下界、无误报及端点判等。[检查脚本](../LeanSmallProblems/HomPolynomials/Checks/Orbit.lean) 打印八条声明。图结构、递归实现、前缀阶乘估计、有限视图到矩阵的实现和复杂度归约仍为纸笔。没有做图实例枚举。一般线性体积仍开放，特别是无法用该规则压缩的有界度大图。
 
 ## 11　补充推论：允许结构任意的竞争项
 

@@ -69,7 +69,7 @@ $$
 
 ## 5　两轮少量位置检验
 
-第一轮，在通过 $\Delta$ 的解释中，每个位置只记录普通块两端各自忽略编号后的同构类，端点块则保留已记下的顺序。整个串由基础记录决定。用 [HomWords.isolate](../LeanSmallProblems/HomWords.lean) 在最多 $\lfloor\log_2 N\rfloor$ 个位置上取完整块检验，即可使所有幸存解释具有同一个忽略编号的串。被测位置用指示函数，不能把不同排列按带符号的方式相加。
+第一轮，在通过 $\Delta$ 的解释中，每个位置只记录普通块两端各自忽略编号后的同构类，端点块则保留已记下的顺序。整个串由基础记录决定。用 [HomWords.isolate](../LeanSmallProblems/HomPolynomials/Words.lean) 在最多 $\lfloor\log_2 N\rfloor$ 个位置上取完整块检验，即可使所有幸存解释具有同一个忽略编号的串。被测位置用指示函数，不能把不同排列按带符号的方式相加。
 
 任取一个幸存解释。每个普通块位置现在只有至多 $(g!)^2$ 个可能的两色标量值。在该位置乘一个多项式，在所选值处非零，在其余值处为零。例如取 $\prod_{z\ne z_*}(b-z)$，其中 $z$ 遍历不同可能值。这个检验在**所有**位置都用，但仅需固定色数。于是固定基础记录后，首个普通块的入口顺序已知，所选值和 $\Delta\ne0$ 强制唯一出口顺序，经规则段传到下一个普通块。沿槽归纳得整条槽的顺序。端点块的次序已记，故此时不同的完整串数又至多为 $N$。
 
@@ -81,4 +81,4 @@ $$
 
 例如取边长 $\lfloor\log n\rfloor$ 的方格，每边替换为长约 $n/\log^2 n$ 的路径，调整奇偶使图二分。将细分图与任意固定连通二分简单图 $J$ 作笛卡尔积。每个骨架顶点上放一份 $J$ 作为端点块，层间沿同名点匹配。每隔约 $n^{1/3}$ 层留一段规定长度的规则段，其余成普通块。此时 $g=|V(J)|$，$L=O_J(n^{1/3})$，$M=O_J(n^{2/3}+\log^2 n)$。每个普通块的端到端距离矩阵为常数加 $J$ 的距离矩阵，各列不同，即使 $J$ 有大量自同构也适用。商图仍含骨架作子式。体积和匹配数可同时为 $\Theta(n)$，并可通过调整长度使体积接近任意固定的 $Cn$。允许把普通块换成更复杂的图，含跨层跳边也可以，只须保留规模和指纹条件。
 
-[HomStrip](../LeanSmallProblems/HomStrip.lean) 的 confined、straight、unique 验证边界高度限制、切边预算与轨道单调性、给定不可比条件下的唯一性。[HomOrient](../LeanSmallProblems/HomOrient.lean) 的 discriminant、propagate、select、twoPass 验证乘积判别、顺序传播、局部选择及两轮筛选。[脚本](../scripts/check-hom-strip.lean) 检查七条声明。实际图切口到这些输入条件的转化、两色距离公式、张量实现、从商图到复杂度下界仍为纸笔。缺口包括没有足够规则段的图、见证块的两色指纹无法传播顺序的图，以及见证只出现在不连通项中的一般情形。
+[HomStrip](../LeanSmallProblems/HomPolynomials/Strip.lean) 的 confined、straight、unique 验证边界高度限制、切边预算与轨道单调性、给定不可比条件下的唯一性。[HomOrient](../LeanSmallProblems/HomPolynomials/Orient.lean) 的 discriminant、propagate、select、twoPass 验证乘积判别、顺序传播、局部选择及两轮筛选。[脚本](../LeanSmallProblems/HomPolynomials/Checks/Strip.lean) 检查七条声明。实际图切口到这些输入条件的转化、两色距离公式、张量实现、从商图到复杂度下界仍为纸笔。缺口包括没有足够规则段的图、见证块的两色指纹无法传播顺序的图，以及见证只出现在不连通项中的一般情形。

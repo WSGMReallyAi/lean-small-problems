@@ -246,11 +246,11 @@ $$
 
 ## 16　实际核验的边界
 
-[核验脚本](../scripts/check-hom-global.lean) 打印 41 条定理的完整类型和公理。
+[核验脚本](../LeanSmallProblems/HomPolynomials/Checks/Global.lean) 打印 41 条定理的完整类型和公理。
 
-* [HomPowerChart](../LeanSmallProblems/HomPowerChart.lean) 验证实幂和映射的严格导数、显式范德蒙德点、邻域、沿直线延拓和逐色同时插值。第 8 节从着色到幂和的代入及跨域转移仍为纸笔。上一篇较省副本的复插值另有条件。
-* [HomCenter](../LeanSmallProblems/HomCenter.lean) 验证正则边际、聚合与反演、整数余量解码、对角标记、单点及互异行置换计数。第 6 节大权极值标记与全图着色间的双向归约仍为纸笔。
-* [HomParity](../LeanSmallProblems/HomParity.lean) 定义带符号状态与三元关联，验证置换提升保持关联、端点符号与匹配相容性、状态数、度数种数、对数换算。imbalance 在单射表三角性前提下证明第 2 节的不平衡结论，sparseGap、supportFloor 和 uniformBudget 验证第 4 节的数值推论。局部图计数、最大匹配压缩、整个构造的标签界与渐近定理尚未端到端形式化。
+* [HomPowerChart](../LeanSmallProblems/HomPolynomials/PowerChart.lean) 验证实幂和映射的严格导数、显式范德蒙德点、邻域、沿直线延拓和逐色同时插值。第 8 节从着色到幂和的代入及跨域转移仍为纸笔。上一篇较省副本的复插值另有条件。
+* [HomCenter](../LeanSmallProblems/HomPolynomials/Center.lean) 验证正则边际、聚合与反演、整数余量解码、对角标记、单点及互异行置换计数。第 6 节大权极值标记与全图着色间的双向归约仍为纸笔。
+* [HomParity](../LeanSmallProblems/HomPolynomials/Parity.lean) 定义带符号状态与三元关联，验证置换提升保持关联、端点符号与匹配相容性、状态数、度数种数、对数换算。imbalance 在单射表三角性前提下证明第 2 节的不平衡结论，sparseGap、supportFloor 和 uniformBudget 验证第 4 节的数值推论。局部图计数、最大匹配压缩、整个构造的标签界与渐近定理尚未端到端形式化。
 
 全仓构建与脚本通过。Lean LSP MCP 的三份文件诊断及 41 次 lean_verify 均通过，至多标准三公理。客户端返回 0，退出清理时提示 Event loop is closed。全仓另有 Erdos677 的既有占位警告。
 

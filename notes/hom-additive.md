@@ -116,6 +116,6 @@ $$
 
 ## 7　形式化和缺口
 
-[HomSieve](../LeanSmallProblems/HomSieve.lean) 中的 `additive` 在 `Family` 前提下形式化第 2.2 节，允许多个变量具有相同正权重，幂和版 `sparse` 由它推出且接口不变。[脚本](../scripts/check-hom-additive.lean) 打印所用前提与公理。第 2.1 节的复数短插值、图的编码、数值推论及外部下界仍为纸笔。未做实例枚举。
+[HomSieve](../LeanSmallProblems/HomPolynomials/Sieve.lean) 中的 `additive` 在 `Family` 前提下形式化第 2.2 节，允许多个变量具有相同正权重，幂和版 `sparse` 由它推出且接口不变。[脚本](../LeanSmallProblems/HomPolynomials/Checks/Additive.lean) 打印所用前提与公理。第 2.1 节的复数短插值、图的编码、数值推论及外部下界仍为纸笔。未做实例枚举。
 
 大匹配图若没有上述小块分解，仍需别的方法。尤其对有界度的线性大小连通图，删去 $s$ 个点通常只能产生 $O(1+s)$ 个分量，粗上界 $4a+c<1$ 很难满足。另见[多轨分隔](hom-strip.md)对长通道的独立处理。

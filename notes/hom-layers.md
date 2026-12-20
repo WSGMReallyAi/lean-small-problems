@@ -176,7 +176,7 @@ $$
 
 ## 14　有相消时怎样逐链减少检验
 
-固定第一条链，暂保留所有其他链的完整目标条件。对当前解释按第一条链的无序串合并权重。至少一个合并值非零。删去合并值为零的串，按[少数分支法](../LeanSmallProblems/HomWords.lean)，能看至多 $\log_2 M_1$ 个位置就选中一个幸存串，其中 $M_1$ 为该链的不同无序串总数。零和串即使也符合这些条件，整串加入仍贡献零。
+固定第一条链，暂保留所有其他链的完整目标条件。对当前解释按第一条链的无序串合并权重。至少一个合并值非零。删去合并值为零的串，按[少数分支法](../LeanSmallProblems/HomPolynomials/Words.lean)，能看至多 $\log_2 M_1$ 个位置就选中一个幸存串，其中 $M_1$ 为该链的不同无序串总数。零和串即使也符合这些条件，整串加入仍贡献零。
 
 于是可把第一条链的完整目标条件换成这些位置上的无序符号条件，总和仍非零。**回到原解释集**，只保留第一条链的新条件，下一条链重复此操作。前面一轮为选位置而暂时合并掉的解释都允许再次参加。由归纳，各链最终只需
 $$
@@ -258,7 +258,7 @@ $$
 
 ## 20　核验范围
 
-[HomLayers](../LeanSmallProblems/HomLayers.lean) 与[核验脚本](../scripts/check-hom-layers.lean)共有十一条声明。
+[HomLayers](../LeanSmallProblems/HomPolynomials/Layers.lean) 与[核验脚本](../LeanSmallProblems/HomPolynomials/Checks/Layers.lean)共有十一条声明。
 
 | 声明 | Lean 核验的有限结论 |
 | --- | --- |

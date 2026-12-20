@@ -131,7 +131,7 @@
 
 ## 三　覆盖范围和核验
 
-* [HomWords](../LeanSmallProblems/HomWords.lean) 的 isolate、survive 证明少量位置足以选出一个串，且同串多次编码的共同非零系数乘正整数之和不消失。不需要有限字母表。
-* [HomMoments](../LeanSmallProblems/HomMoments.lean) 的 rare、prune 证明双计数和有限集筛选。保留集恰由包含指定变量集 J 的单项式组成，且 4^|J|≤3^|J| T。它们不把稀疏幂和引理当作 Lean 公理。
-* [检查脚本](../scripts/check-hom-sparse.lean) 核验四项。全仓构建通过，两模块 Lean MCP 诊断及 survive、prune 抽查通过，四项仅使用标准公理。未枚举。模型到端口规则、表示数、极化实现、幂和求导及 Jacobian、下界转移仍为纸笔。尚待独立复核与人工核对。
+* [HomWords](../LeanSmallProblems/HomPolynomials/Words.lean) 的 isolate、survive 证明少量位置足以选出一个串，且同串多次编码的共同非零系数乘正整数之和不消失。不需要有限字母表。
+* [HomMoments](../LeanSmallProblems/HomPolynomials/Moments.lean) 的 rare、prune 证明双计数和有限集筛选。保留集恰由包含指定变量集 J 的单项式组成，且 4^|J|≤3^|J| T。它们不把稀疏幂和引理当作 Lean 公理。
+* [检查脚本](../LeanSmallProblems/HomPolynomials/Checks/Sparse.lean) 核验四项。全仓构建通过，两模块 Lean MCP 诊断及 survive、prune 抽查通过，四项仅使用标准公理。未枚举。模型到端口规则、表示数、极化实现、幂和求导及 Jacobian、下界转移仍为纸笔。尚待独立复核与人工核对。
 * 命题 3 对可压缩的树形装饰有效。比如把大的方格每条边换成长链，每个内部点再接一个四边形（共用该点）。若方格边长为 ⌊log n⌋、链长为 Θ(n/log² n)，选适当常数可保证体积不超过 n。任何树形删除都不能删掉这些环，按命题 3 必须留下线性多个端点。每个小环只有一个接点，足够大的固定方格子式也仍须经过长链，命题 4 的局部模型条件不满足。另一个缺口是极不均衡的多重图，大侧度数可因重边任意增大。超多项式项数也不在两个命题的一般保证中。

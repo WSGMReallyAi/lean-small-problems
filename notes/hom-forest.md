@@ -70,7 +70,7 @@ $$
 
 在整个支持上，先取这种链的最大边长 $p$，再固定一个在该深度出现的、严格超过 $N/2$ 的末端后代数 $b$。检验只要求从根向下走 $p$ 步并在终点有恰好 $b$ 个后代。每棵树至多通过一条路，且通过时这条路必为整条链。若存在更深的大子树，便违反 $p$ 的最大性。$p=0$ 时同样适用。
 
-对通过的树，在链的每个位置记录排除链上下一点以后的全部孩子子树，末端记录全部孩子。各子树大小不超过 $N/2$。这串无序森林可唯一粘回有根树，所以通过的项仍相互不同。用 [HomWords.isolate](../LeanSmallProblems/HomWords.lean)，可找到至多 $\lfloor\log T\rfloor$ 个位置，使向这些位置投影后的带权和非零。确有一项的投影只由它自己贡献。求和后合并重复符号并去零项。
+对通过的树，在链的每个位置记录排除链上下一点以后的全部孩子子树，末端记录全部孩子。各子树大小不超过 $N/2$。这串无序森林可唯一粘回有根树，所以通过的项仍相互不同。用 [HomWords.isolate](../LeanSmallProblems/HomPolynomials/Words.lean)，可找到至多 $\lfloor\log T\rfloor$ 个位置，使向这些位置投影后的带权和非零。确有一项的投影只由它自己贡献。求和后合并重复符号并去零项。
 
 固定任一仍有非零项的各测试位置孩子大小多重集。每个位置按大小分成若干等大孩子组，作为有序张量的不同坐标。不同组的全部孩子互不相交，大小总和至多 $N-1$。
 
@@ -194,4 +194,4 @@ $Q_{S,m}$ 是见证的独立边表多项式，$a_G$ 为非负整数，恰在 $G$
 
 **例二。** 取边长 $\lfloor n^{1/5}\rfloor$ 的方格，在一个角上用一条桥接入例一的树。圈秩为 $(\lfloor n^{1/5}\rfloor-1)^2$，度数有界，树可占总体积的绝大部分。该项足以排除多项式规模算术电路。挂树可改成任意有界度树，不需要对称、短或分支均衡。
 
-**范围。** [HomForest](../LeanSmallProblems/HomForest.lean) 的 tensor 证明有序张量预算，shadow 和 full 证明删除引理与偏导相消的支持下界。[HomBudget](../LeanSmallProblems/HomBudget.lean) 的 loss、symmetric、aggregate 核验单步幂次损失、对称组的计费及总预算，输入包括相应的数值不等式。[核验脚本](../scripts/check-hom-forest.lean) 打印完整声明和公理。树编码、端口实现、阶乘估计、递归整体、分量记录与复杂度推论仍为纸笔。未枚举。这里的 $D$ 必须统一固定。即使最大度三，圈秩为线性的一般连通图也没有由此解决。
+**范围。** [HomForest](../LeanSmallProblems/HomPolynomials/Forest.lean) 的 tensor 证明有序张量预算，shadow 和 full 证明删除引理与偏导相消的支持下界。[HomBudget](../LeanSmallProblems/HomPolynomials/Budget.lean) 的 loss、symmetric、aggregate 核验单步幂次损失、对称组的计费及总预算，输入包括相应的数值不等式。[核验脚本](../LeanSmallProblems/HomPolynomials/Checks/Forest.lean) 打印完整声明和公理。树编码、端口实现、阶乘估计、递归整体、分量记录与复杂度推论仍为纸笔。未枚举。这里的 $D$ 必须统一固定。即使最大度三，圈秩为线性的一般连通图也没有由此解决。

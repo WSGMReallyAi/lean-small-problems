@@ -107,6 +107,6 @@ F 为偶数边长的方格再接一个叶子，令边长为 2⌊√n/4⌋，只�
 
 ## 5　验证和后续
 
-[HomProfile.lean](../LeanSmallProblems/HomProfile.lean) 自写有限类型上的二分多重图求值。左、右端点函数允许重边。tag_eq、rank_one、tensor、profile、clone、recover 六个恒等式由 Lean 验证，适用于交换半环或交换环，因此可取系数环为多项式环。全仓构建通过，导入后六项仅用标准三公理。Lean MCP 诊断无报错，另核 profile、recover。补零、标签线性无关、图子式抽取和复杂度推论仍为纸笔。没有引入外部结论作为 Lean 公理。
+[HomProfile.lean](../LeanSmallProblems/HomPolynomials/Profile.lean) 自写有限类型上的二分多重图求值。左、右端点函数允许重边。tag_eq、rank_one、tensor、profile、clone、recover 六个恒等式由 Lean 验证，适用于交换半环或交换环，因此可取系数环为多项式环。全仓构建通过，导入后六项仅用标准三公理。Lean MCP 诊断无报错，另核 profile、recover。补零、标签线性无关、图子式抽取和复杂度推论仍为纸笔。没有引入外部结论作为 Lean 公理。
 
 检索 Exa、arXiv、Zenodo、Hexagon、两个发布仓库及本地参考库时，重点查了 linear combinations of linear volume、degree sequence、signed homomorphism polynomials、treewidth 和 positive characteristic。未定位同组同号这一具体条件的现成分类或 Lean 证明。已知结果很新，该推导也可能是已知方法的直接推论，未确认首创性。初估幂和独立性及有限插值 300–800 行，图子式抽取另需上千行，接入外部定量定理的成本待核。均无需实例枚举。

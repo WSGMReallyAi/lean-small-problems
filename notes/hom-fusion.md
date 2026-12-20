@@ -239,7 +239,7 @@ $$
 
 ## 18　核验边界及下一步
 
-[HomFusion](../LeanSmallProblems/HomFusion.lean) 及[脚本](../scripts/check-hom-fusion.lean) 包含 32 条定理和一份显式等价映射。
+[HomFusion](../LeanSmallProblems/HomPolynomials/Fusion.lean) 及[脚本](../LeanSmallProblems/HomPolynomials/Checks/Fusion.lean) 包含 32 条定理和一份显式等价映射。
 
 | 声明组 | 核验内容 |
 | --- | --- |

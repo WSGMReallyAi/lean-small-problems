@@ -111,7 +111,7 @@ $$
 
 ## 5　Lean 与边界
 
-[HomSieve](../LeanSmallProblems/HomSieve.lean) 中的 `sparse` 在 `Blocks K D d B` 前提下得到 $(d+1)B$ 行的结论。已证明最小变化指数的系数计算、零分支、正分支、恢复公因子和整体递归。第 1 节给复数上的输入 $B=2d+1$。这是一个显式前提，Lean 尚未证明其存在。[检查脚本](../scripts/check-hom-sieve.lean) 打印定义、定理类型与公理。多表特化、图的偏导编码、定量下界转移仍为纸笔，未重新编译外部下界库。未做实例枚举。
+[HomSieve](../LeanSmallProblems/HomPolynomials/Sieve.lean) 中的 `sparse` 在 `Blocks K D d B` 前提下得到 $(d+1)B$ 行的结论。已证明最小变化指数的系数计算、零分支、正分支、恢复公因子和整体递归。第 1 节给复数上的输入 $B=2d+1$。这是一个显式前提，Lean 尚未证明其存在。[检查脚本](../LeanSmallProblems/HomPolynomials/Checks/Sieve.lean) 打印定义、定理类型与公理。多表特化、图的偏导编码、定量下界转移仍为纸笔，未重新编译外部下界库。未做实例枚举。
 
 本轮证明不能把任意大的固定方格子式都缩到 $O_S(n^\beta)$ 个顶点，$\beta<1/2$。例如一条方格边细分为接近线性长的链，整体也有接近线性的匹配数。纯细分可走[另一条路线](hom-local.md)，一般装饰仍有障碍。体积 $2n$ 的情形没有自动得到本节定理 B。超多项式项数下，即使宽度小，也不能简单地把所有项相加来证明规模上界。
 

@@ -223,4 +223,4 @@ $$
 
 **局限。** 长圈每棵生成树只有两片叶子，$L_p\ge N-2p$。每个割点也必定漏掉。长圈已由[低圈秩方法](hom-forest.md)覆盖。新条件并非分离的必要条件。第 10 节进一步处理一些有线性多个割点的图。仍需处理大量不同的长挂树、一般细分和无界度。一般连通图和一般线性体积仍未解决。
 
-**核验。** [HomBuckets](../LeanSmallProblems/HomBuckets.lean) 与[脚本](../scripts/check-hom-buckets.lean)核验余数选取、下降、冲突打包、编码计数、并集界、乘积展开、短检验恢复和条件式合并共八条。bridge 假设解码、总预算、坏解释覆盖和全星检测成立。图到这些假设的推导、群阶估计、参数选择、共享矩阵实现、叶子覆盖等价及下界转移均为纸笔。未独立复核或确认首创性。
+**核验。** [HomBuckets](../LeanSmallProblems/HomPolynomials/Buckets.lean) 与[脚本](../LeanSmallProblems/HomPolynomials/Checks/Buckets.lean)核验余数选取、下降、冲突打包、编码计数、并集界、乘积展开、短检验恢复和条件式合并共八条。bridge 假设解码、总预算、坏解释覆盖和全星检测成立。图到这些假设的推导、群阶估计、参数选择、共享矩阵实现、叶子覆盖等价及下界转移均为纸笔。未独立复核或确认首创性。

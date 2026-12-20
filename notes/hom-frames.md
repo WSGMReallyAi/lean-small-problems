@@ -305,7 +305,7 @@ $$
 
 ## 22　核验范围
 
-[HomFrames](../LeanSmallProblems/HomFrames.lean) 与[核验脚本](../scripts/check-hom-frames.lean) 包含十九条声明。
+[HomFrames](../LeanSmallProblems/HomPolynomials/Frames.lean) 与[核验脚本](../LeanSmallProblems/HomPolynomials/Checks/Frames.lean) 包含十九条声明。
 
 | 声明 | Lean 中的结论 |
 | --- | --- |
