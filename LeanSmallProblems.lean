@@ -494,6 +494,11 @@ public import LeanSmallProblems.RotationGlobalInverse
 public import LeanSmallProblems.RotationExponentialFlow
 public import LeanSmallProblems.RotationRegularMass
 public import LeanSmallProblems.RotationFlowComparison
+public import LeanSmallProblems.RotationMassJacobi
+public import LeanSmallProblems.RotationMassRange
+public import LeanSmallProblems.RotationMassArea
+public import LeanSmallProblems.RotationMassOptical
+public import LeanSmallProblems.RotationConeAction
 public import LeanSmallProblems.RotationPole
 public import LeanSmallProblems.RotationLogKernel
 public import LeanSmallProblems.RotationAlgebraicSlice
