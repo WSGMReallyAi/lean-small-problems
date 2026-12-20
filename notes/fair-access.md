@@ -2,6 +2,8 @@
 
 [问题与定义](fair-source.md) · [首次失败件数与极限](fair-join.md) · [四人构造](fair-shared.md) · [全体认可模型](fair-pool.md) · [公理复验](../scripts/fair/CheckAccess.lean)
 
+**后续进展**　[任意多对共用一件](fair-reserve.md) 改变组内偏好后，将一般问题的首次失败上界降至 $g(4k+3)+1+(n\bmod 2)(3k+1)$，其中 $g=\lfloor n/2\rfloor$。人均极限上界为 $2k+3/2$。下文保留原构造的结果。
+
 ## 一般问题的上界
 
 固定正整数 $k$。对每个有限人数 $n\ge2$，记 $g=\lfloor n/2\rfloor$，$e=n\bmod 2$。令 $B_k(n)$ 为严格递增效用下，统一 EFk 与帕累托最优（PO）首次不能普遍保证的物品数。证明了
