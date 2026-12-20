@@ -118,16 +118,17 @@
 在[七人五票示例](top-k-flow.md)中，依次为 c w a d e、a c w f g、c w d e f、w a d e g、w a d f g。程序选出 c。其固定赢家失真恰为 5/2。可以直接给出预算 3/4 的流。
 
 - 目标 a 时，票 1、3 各由 c 送 7/4 到 a。票 2 从 c 送 3/2 到 w。票 4、5 各从 w 送 3/4 到 a。合计余额为 5e_a，每票负余额总量至多 3/4。
-- 目标 w,d,e,f,g 均在前三票的 c 之后或被遗漏，每票由 c 送 5/3 即可。目标 c 不必转移。
+- 目标 w,d,e,f,g 均在前三票的 c 之后或被遗漏，前三票各由 c 送 5/3 即可。仅令 c 的半径为 1，其余全为 0，对这五个目标都达到 7/3。目标 c 不必转移。
 - 取 a 为唯一零点，其余半径为 1。c 的后缀和为 3，降幅和为 4，失真为 5/2。
 
-若选 w，取 c 为唯一零点可达到 3。若选 a，取 w 为唯一零点可达到 11/3。若选 d,e,f,g 中任一人，取 w 为唯一零点可达到 13/3。因此此票型下 c 是唯一最优赢家，polar 与一般模型对这份票型的最优值均为 5/2。此前固定 w 得到的 3 仍成立。本节是纸笔应用，另用有理数程序核验了返回赢家的各目标界。
+若选 w，取 c 为唯一零点可达到 3。若选 a，取 w 为唯一零点可达到 11/3。若选 d,e,f,g 中任一人，取 w 为唯一零点可达到 13/3。因此此票型下 c 是唯一最优赢家，polar 与一般模型对这份票型的最优值均为 5/2。此前固定 w 得到的 3 仍成立。本节是纸笔应用，另用[标准库有理数检查器](../scripts/top-k/check-link.py)核验了各目标的手写流和其余赢家的下界。
 
 ## 7. 复核
 
+    python -B -S scripts/top-k/check-link.py
     lake build LeanSmallProblems.TopKLink
     lake env lean scripts/top-k/CheckLink.lean
     lake env lean scripts/top-k/CheckBlock.lean
     echo '[[1,0,2,3,4],[2,1,0,5,6],[1,0,3,4,5],[0,2,3,4,6],[0,2,3,5,6]]' | python scripts/top-k/winner.py
 
-[本轮定理与配对接口](../scripts/top-k/CheckLink.lean)和[原有配对声明](../scripts/top-k/CheckBlock.lean)共 38 项，仅依赖 propext、Classical.choice、Quot.sound。原 Block.account 接口保留。未改预印本，未进行专项查重或独立审稿。
+[本轮定理与配对接口](../scripts/top-k/CheckLink.lean)和[原有配对声明](../scripts/top-k/CheckBlock.lean)共 38 项，仅依赖 propext、Classical.choice、Quot.sound。原 Block.account 接口保留。Lean MCP 两份文件诊断均为空，18 项核验通过，客户端在结果全部返回后出现 asyncio 清理报错。独立编译和公理检查均通过。未改预印本，未进行专项查重或独立审稿。
