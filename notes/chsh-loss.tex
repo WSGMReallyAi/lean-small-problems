@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Which prediction data preserve simulation error?},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{23b0a80e2191388864b89d7b446d9931b7b899f9}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}PREDICTION BUDGETS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\pre}[2]{\href{\base/notes/chsh-#1.pdf}{#2}}
+\newcommand{\ls}{\lesssim}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pack}{L_{\rm pack}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\prof}{\varphi}
+\newcommand{\env}{\mathcal C}
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE\quad / \quad ONE ACTIVE QUANTUM RECEIVER\par}
+\vspace{10pt}
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Which prediction data preserve\\simulation error?\par}
+\vspace{6pt}
+A statistic is lossless for a question if equal statistics force equal answers at fixed external conditions. We separate three questions raised by the \pre{reduce}{parameter reduction note}. Which sources pass? What is the worst optimal simulation error? How large can a combinatorial packing be?
+
+\step{Experiment.} Alice, a partner $U$ and one spectator share a commuting quantum strategy. On the original Cartesian input menu we observe their full joint law. On a separate question $H$, one measurement by $U$ predicts all the spectator answers in $H$. The unconditional mismatch for each $i\in H$ is bounded by $a_{Hi}$. Different tests can use separate measurements. Settings, tests and output alphabets are finite, with no common size limit.
+
+\step{Cost.} For each passing source take the infimum over simulations of the worst original-input total variation distance. Take the supremum over passing sources, allowing all finite original menus for Alice and $U$ and finite output alphabets. Simulations use unrestricted input-independent shared and private randomness. Only one receiver shares quantum resources with Alice. Its identity is fixed to $U$ for $E_f$, and may vary with the seed within a list containing $U$ for $E_w$.
+
+\barbox{\textbf{Separation.} Two experiments with one full report each have the same setting count, the same two largest budgets, the same mean and the same packing density $\rho=9/10$. Yet
+\[
+ E_w(A)\le E_f(A)\le 11/15 < 4/5 < E_w(B)\le E_f(B).
+\]
+The setting counts are large but finite. The proof uses an analytic product estimate with no search over strategies.}
+
+\step{Replacement.} A finite family of tests can be replaced by the convex upper hull of its padded budgets, or equivalently by its minimum weighted cost at every nonnegative price. This preserves passage for each original strategy, hence all resulting optimization values. An approximate comparison of the price functions gives an additive error bound.
+\entry{The counterexample concerns exact error. It leaves open a universal constant-factor estimate in terms of the density. Pages 2--3 give the lossless reduction, pages 4--6 the separation and page 7 the best packing bound within an envelope.}
+
+\page{A lossless representation of the tests}
+Fix the original strategy including its state, measurement operators and available algebra for new partner measurements. Pad each budget by ones outside its tested subset. Write $S\subset[0,1]^n$ for the resulting nonempty finite set. Set
+\[
+ \env(S)=\co S+\R_+^n,\qquad
+ \prof_S(p)=\min_{a\in S}p\cdot a\quad (p\ge0).
+\]
+Padding is exact. One may output arbitrary extra answers and forget any unneeded ones. Keep the setting labels aligned across all questions.
+
+\step{Passage theorem.} Let $D$ consist of vectors bounding the mismatch probabilities of some single full report on this fixed strategy. Then $D$ is upward closed. It is convex since mixtures of POVMs are POVMs, with the coin independent of the settings. One may implement such measurements with local dilations if needed. The different test choices are independent in the sense that no commutation, common randomness budget or joint device constraint links the chosen POVMs. Accordingly
+\[
+ \text{all tests pass}\quad\Longleftrightarrow\quad
+ S\subseteq D\quad\Longleftrightarrow\quad \env(S)\subseteq D .
+\]
+The reverse inclusion test uses $S\subseteq\env(S)$. The forward direction mixes full reports and relaxes budgets. Thus equality of envelopes preserves each original strategy's extension status. This also holds after projecting to original probability laws. With several sites, apply the rule separately to independently selectable site tests. For a common joint report across sites retain all its entries in one vector.
+
+\step{Completeness at the convex level.} For every pair $S,T$, equal envelopes are equivalent to $S\subseteq D\iff T\subseteq D$ for every convex upper set $D$. To prove necessity, test with the two envelopes themselves. This assertion does not presume that every such $D$ has a quantum realization.
+
+\step{Prices.} The hull is closed by compactness of $\co S$. Strict separation of an exterior point gives a linear functional with a finite lower bound on this hull. Every coefficient is nonnegative since the hull contains the positive ray from any of its points in each coordinate. Therefore
+\[
+ x\in\env(S)\quad\Longleftrightarrow\quad
+        p\cdot x\ge\prof_S(p)\text{ for all }p\in\R_+^n.
+\]
+Equivalently keep just the vertices of the upper hull. Each is an original budget vector. An omitted test is recoverable by a convex combination bounded coordinatewise by its budget, using at most $n+1$ remaining vectors by Carathéodory's theorem.
+\entry{The original measurement names and multiplicities are discarded. Retain them separately if their identities, frequencies or required joint implementation are part of the question.}
+
+\page{Quantitative comparison of experiments}
+\step{A one-sided estimate.} Assume $\prof_T(p)\ge\lambda\prof_S(p)$ for all $p\ge0$, with $0\le\lambda\le1$. For each $b\in T$ there is a mixture of $S$ reports with expected budgets $a\in\co S$ and $\lambda a\le b$. This follows by separation on the previous page applied to $\lambda S$, including the case $\lambda=0$.
+
+Given an $S$-passing source, mix it with a fixed deterministic source that permits perfect prediction on the same alphabets. Use the original source with probability $\lambda$. For each $T$ question use the indicated mixture on that branch. The other branch incurs zero error. The combined source passes $T$ and changes the original law by at most $1-\lambda$ in worst-input TV. Distance to a fixed simulation set is 1-Lipschitz, even without convexity. Hence
+\barbox{\[
+ E_\bullet(S)\le E_\bullet(T)+1-\lambda,\qquad \bullet\in\{f,w\}.
+\]
+If the comparison holds in both directions the absolute difference is at most $1-\lambda$.}
+The simulation rules must be held fixed and the source class must allow the indicated direct sum. The same comparison uses one common coin across sites. It remains valid when a price has zero value, without division by that value.
+
+\step{A computable sufficient condition.} For one site put
+\[
+ \theta(S)=\min_{a\in\co S}\max_i a_i
+   =\max_{p\in\Delta_n}\prof_S(p)
+\]
+by finite minimax. The minimizing mixture gives a single full report with all errors at most $\theta(S)$. Thus for site-specific tests the \pre{batch}{joint reports estimate} gives
+$E_f^2\le\min(1,12\sum_s\theta(S_s))$.
+This bound is useful when a mixture of tests predicts all settings well. With separate perfect pair reports on $n>2$ settings, $\theta=1-2/n$ although the pair estimate gives zero simulation error. Keep the whole profile for exact questions.
+
+\step{Example of safe deletion.} Budgets $(0,1)$ and $(1,0)$ imply $(1/2,1/2)$ by a fair coin. Neither individual budget implies it by coordinatewise comparison. The mixture need only satisfy the prescribed unconditional error probabilities. A guarantee conditional on the hidden coin would give a different problem.
+\entry{For a single full report the prices at the coordinate vectors recover every allowance. The hull can compress redundant families, with no guaranteed reduction for arbitrary data.}
+
+\page{Matching the statistics exactly}
+Write $r=3^{90}$, $n=300r$ and $q=9/10$. Use one full report on $n$ settings. Compare two lists of allowances,
+\[
+ \begin{array}{c|l|l}
+      &\text{large entries}&\text{remaining entries}\\ \hline
+  A   & q\text{ twice}& b=q(r-2)/(n-2)\\
+  B   & q\text{ on }r\text{ settings}&0
+ \end{array}
+\]
+The totals are both $rq$, so both means are $q/300$. The largest and second largest entries are both $q$ in each list. Also $0\le b\le 1/300$.
+
+\step{Packing check.} The density is the maximum of $x(J)/|J|$ over nonempty subsets and feasible edge weights. For a full report, weights are in $[0,2]$ and the internal unordered edge sum $x(J)$ cannot exceed the sum of the allowances in $J$ for any $J$. Thus both densities are at most $q$, attained by putting $2q$ on the pair of largest entries. This calculation is independent of the general subset averaging theorem.
+
+\step{Upper bound for A.} Select one of three groups uniformly before receiving the inputs. The two exceptional settings form separate singletons. The third group consists of all others.
+\begin{itemize}
+\item For a selected singleton, measure that spectator setting before the inputs arrive. Share the result and use the conditional Alice--partner state. This realizes the original joint law on that setting for every original Alice and partner input.
+\item For the third group forget the exceptional entries of the full report. The single-site full-report theorem from the \pre{batch}{joint reports note}, pp.~6--7, gives one simulation on the entire group with worst TV at most $\sqrt{12b}$. Its construction uses the spectator-side reflected POVM and an advance measurement of its joint record.
+\end{itemize}
+In each branch extend unselected settings with arbitrary legal responses. The input-independent mixture bounds the error on every setting by
+\[
+ E_f(A)\le\frac{2+\sqrt{12b}}3\le \frac{11}{15}.
+\]
+This argument works for every passing source and every finite alphabet size. It requires no compatibility of the two exceptional measurements with each other or with the group measurement.
+\entry{The price functions distinguish the lists immediately. For a coordinate among the first $r$ but after the first two, the two unit prices give $b$ and $q$.}
+
+\page{A repeated square game with a direct bound}
+Use the Mermin--Peres square game. One player is asked a row and returns three signs of product $+1$. The other is asked a column and returns three signs of product $-1$. Winning requires equal signs at the intersection. Play $m$ coordinates in parallel, independently and uniformly, requiring all intersections to agree. The outputs at one coordinate may depend on the whole local input.
+
+\step{A deterministic strategy.} Let $X=Y=\{1,2,3\}^m$. For a column word $y$, write $d_y$ for the number of row words winning against it. Count ordered triples of winning row words, allowing repetitions. Fix such candidate words $x^1,x^2,x^3$. At coordinate $i$ their three row answers are fixed. If their requested rows are distinct, the three triples of signs form a square. The product of all nine signs is $+1$. At least one column therefore fails to have product $-1$.
+
+That column is impossible for a simultaneous win, even when the column player's response depends on other coordinates. If the three requests have a repetition, use the trivial upper bound three. The valid column words lie in the product of the resulting allowed coordinate sets. Each coordinate of a row-word triple has six distinct patterns with three different rows and 21 remaining patterns. Summing the product bound gives
+\[
+ \sum_y d_y^3\le (6\cdot 2+21\cdot 3)^m=75^m .
+\]
+With $N=3^m$ Jensen's inequality gives the classical win probability $\omega$ the bound
+\[
+ \omega^3=\left(\frac{\sum_y d_y}{N^2}\right)^3
+       \le \frac{75^m}{N^4}=(25/27)^m.
+\]
+Random local strategies obey the same bound by averaging deterministic strategies' win probabilities. In particular for $m=90$, $(25/27)^{30}<1/10$.
+
+\step{Perfect quantum play.} In terms of Pauli matrices use the array
+\[
+ \begin{pmatrix}
+ -X\otimes I&-I\otimes X&X\otimes X\\
+ I\otimes Z&Z\otimes I&Z\otimes Z\\
+ X\otimes Z&Z\otimes X&Y\otimes Y
+ \end{pmatrix}.
+\]
+Each row and column commutes internally. Their products are $+I$ for rows and $-I$ for columns by Pauli multiplication. Measure the rows and transposed columns on a maximally entangled pair of local dimension four. Each intersection agrees with certainty. Use independent copies across coordinates.
+\entry{For background on the game see \href{https://arxiv.org/abs/quant-ph/0404076}{Brassard, Broadbent and Tapp, Quantum Pseudo-Telepathy}. The displayed classical estimate is proved here without relying on a parallel repetition theorem.}
+
+\page{From a game to full-law distance}
+\step{Source for B.} Use Alice with a single input and constant output. Let $U$ play the row player on its original inputs. The first $r$ spectator settings are the column words for $m=90$. Use legal deterministic outputs on other settings. With probability $q$ play the perfect quantum strategy on the active game, and otherwise output fixed legal answers. The mixture is an allowed source. On its extra test $U$ reports the deterministic spectator answers at all settings. On each active setting the unconditional mismatch is at most $q$. It is zero on every remaining setting. This single report meets all of B's requirements.
+
+\step{Simulator obstruction.} Marginalize Alice. Given the shared seed only one receiver can hold a quantum resource with Alice. The other receiver is local. Consequently their joint law is a mixture of product response laws, even when the active receiver switches. Its average win probability on the indicated original inputs is at most $(25/27)^{30}$. The source wins with probability at least $q$. For each input pair, the difference in probability of the winning event is bounded by full-law TV. Averaging and taking the worst input yields the uniform bound
+\[
+ E_w(B)\ \ge\ q-(25/27)^{30}\ >\ 4/5 .
+\]
+No observed flag, postselection or agreement of counterfactual settings is required. Together with page 4 this proves the separation. It uses finite but growing answer alphabets. It gives no corresponding separation for binary answers.
+
+\step{Scope of the conclusion.} The earlier Gram test remains exact for prescribed vector feasibility at fixed resources, with row tolerances retained. Its signed-pattern simplification for unrestricted weights is applied only after legal menus are formed. General probability tables still require their full laws. The density remains useful for bounds. Even a theorem comparing squared error to truncated density up to universal factors would not recover exact error from it.
+
+\step{Formal verification.} At revision \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{23b0a80}}, \src{SharedLoss}{CHSHSharedLoss} and the \href{\base/scripts/chsh/loss.txt}{15-declaration audit} cover the square parity obstruction, the cubic counting bound for arbitrary deterministic responses, the exact numerical inequalities, the convex upper set equivalence and positive-price separation. In Lean the cubic argument uses a supporting tangent at $N/10$. The transition to quantum reports, the entangled strategy, the use of the prior full-report estimate, the TV comparisons and the quantitative experiment comparison are on paper.
+
+\entry{Research draft for review. The general small-density sufficiency problem and the logarithmic gap in the earlier bounds remain open. No claim of priority.}
+
+\page{Optimizing the packing certificate}
+The reverse discrepancy also occurs. Redundant tests can change the density while leaving every simulation cost unchanged. For a partial report $H$ the original packing imposes
+\[
+ x(J)\le\sum_{i\in J}a_{Hi}\quad(J\subseteq H)
+\]
+with $0\le x_{ij}\le 2$. It does not impose this inequality on sets meeting the omitted coordinates.
+
+\step{Three settings.} Take the test on $\{1,2\}$ with zero budgets and the two tests on $\{i,3\}$, $i=1,2$, with allowances zero for $i$ and $3/5$ for $3$. The feasible edges have $x_{12}=0$ and $x_{13},x_{23}\le3/5$. The density is $2/5$, attained by saturating both edges. Now add a full report of budget $(0,0,1)$. Extend the first report by any answer. Every passing strategy still passes. The added inequality $x_{13}+x_{23}\le1$ reduces the density to $1/3$, attained by two edges of weight $1/2$ each.
+
+\step{Extremal descriptions.} Fix a realizable finite-test envelope $\env$. Let $V$ be its vertices. Construct two equivalent descriptions for every $v\in V$.
+\begin{itemize}
+\item The full description tests all coordinates at prices $v_i$.
+\item The restricted description tests exactly the coordinates with $v_i<1$. Drop an empty test, or use a vacuous singleton if a question is required.
+\end{itemize}
+For every description $\mathcal T$ with this same envelope, the feasible edge sets satisfy
+\[
+ \mathcal X_{\rm full}\subseteq\mathcal X_{\mathcal T}
+                         \subseteq\mathcal X_{\rm restricted}.
+\]
+Indeed a full packing satisfies the subset inequalities for every vertex and hence for every convex mixture and upward relaxation. Conversely each vertex must occur among the padded tests of $\mathcal T$. Such a test contains every coordinate with $v_i<1$. These inclusions prove both extremal values are attained.
+
+\barbox{Use the restricted description to compute $\rho_{\max}(\env)$. This gives the strongest density lower certificate among all representations with the same envelope. The \pre{batch}{packing bound} and \pre{reduce}{density comparison} imply
+\[
+ E_w^2\ge \frac{1}{8192}\min\left(1,\sum_s\rho_{\max}(\env_s)\right).
+\]}
+\label{last}
+\entry{The envelope reduction preserves the error. The optimized density is used only as a bound. Its extremality here concerns equivalent descriptions under convex mixing and relaxation.}
+\end{document}
