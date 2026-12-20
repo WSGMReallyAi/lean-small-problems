@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两组三行的最优模拟</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#152f43;font:16px/1.65 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:4vw 20px}h1{font-size:clamp(24px,5vw,36px);margin:6px 0}h2{font-size:19px;margin:20px 0 6px}b,output{color:#006e69}p{margin:6px 0 12px}section{background:white;border:1px solid #d9e4df;border-radius:14px;padding:18px;margin:14px 0}input{width:100%;accent-color:#006e69}button{cursor:pointer;font:inherit;font-size:14px;border:1px solid #b5cac7;background:#eff8f6;color:#005d57;padding:6px 10px;margin:4px 2px;border-radius:7px}button:hover{background:#d9ebe7}output,.number{font-variant-numeric:tabular-nums;font-weight:650}header{display:flex;justify-content:space-between;align-items:center}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.stats div{background:#f0f5f6;padding:10px;border-radius:9px}.stats output{font-size:clamp(19px,4vw,27px);display:block}.track{display:flex;height:24px;overflow:hidden;border-radius:6px;margin:12px 0}.track div{background:#006e69}.track div+div{background:#658ca9;border-left:2px solid white;flex:1}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #dce5e5;padding:8px 3px}small{color:#4a6473}#phase{font-weight:600}summary{cursor:pointer} @media(max-width:520px){body{font-size:14px}section{padding:12px}table{font-size:12px}.stats{grid-template-columns:1fr}}
+</style>
+<main>
+<b>量子信息　/　共同符号分布</b>
+<h1>一位固定伙伴，两组三行</h1>
+<p>伙伴有两个设置，旁观者有三个设置。第一组目标沿三个正交轴，第二组都沿它们的单位角平分方向 w。六个向量长度相同，要求同一次抽签服务两组。</p>
+<section>
+<header><label for="vis">可见度 t</label><output id="value"></output></header>
+<input id="vis" type="range" min="0" max="1" step="any" aria-label="可见度">
+<div><button data-t="zero">零</button><button data-t="threshold">精确阈值</button><button data-t="turn">构造转折</button><button data-t="test">1/√3</button><button data-t="one">全可见</button></div>
+<div class="stats" aria-live="polite"><div>最优总变差误差<output id="tv"></output></div><div>最优检验参数 x<output id="arg"></output></div></div>
+<h2 id="phase"></h2><p id="why"></p>
+</section>
+<section><h2>一次抽签的四种结果</h2>
+<div class="track" aria-hidden="true"><div id="mass"></div><div></div><div></div><div></div></div>
+<table><thead><tr><th>符号</th><th>概率</th><th>设置一的响应</th><th>设置二</th></tr></thead>
+<tbody><tr><td>全同</td><td id="a"></td><td id="u"></td><td class="w"></td></tr>
+<tr><td>第 j 位负</td><td id="p"></td><td id="v"></td><td class="w"></td></tr></tbody></table>
+<small>第二行有三种结果，表中为每种的概率。vⱼ 是 eⱼ 在 w 的正交补上的单位投影。两种设置共用同一行抽签结果。</small>
+<h2>从响应反算误差</h2>
+<p>第一组 TV 为 <output id="first"></output>，第二组 TV 为 <output id="second"></output>。</p>
+<details><summary>计算依据与适用范围</summary>
+<p>完整二值奇偶联合律，Alice 测全部单位方向。最坏 TV 等于最大向量距离的一半。精确阈值为 3−√6。转折点为 1/(4/√3−3+√6)。过了转折点，按英文稿式 (7) 的导数二分求唯一内点最大值。界面用浮点数显示。六行推导为纸笔证明。</p></details>
+</section></main>
+<script>
+const el=id=>document.getElementById(id),s=Math.sqrt,c=1/s(3),b=s(2/3),t0=3-s(6),t1=1/(4*c-t0),fmt=x=>x.toFixed(8);
+function test(t,x){
+ let z=s(1-x*x),l=s(4-3*x*x),q=x*c+b*z,y=(l-3*x)/2,r=(t*(q+y)-x-y)/(1+y);
+ return {r,der:t*(c-b*x/z)-1+(t-1-r)*(-3*x/l-3)/2,z,l}
+}
+function render(t){
+ let x=0,scale=Math.min(1,t/t0),T=Math.max(t,t0),h=Math.max(0,((3+s(6))*T-3)/6),u,g=0,j=-1;
+ if(t>t1){
+   let lo=0,hi=c;
+   while(hi-lo>1e-14){let m=(lo+hi)/2;if(test(t,m).der>0)lo=m;else hi=m}
+   x=(lo+hi)/2;
+   const o=test(t,x); h=o.r;g=x/o.l;j=-2*o.z/o.l;
+ }
+ let a=(3*(T-h)-1)/2,p=(1-a)/3;u=t>t1?1:t*c/a;g*=scale;j*=scale;
+ el('value').value=fmt(t);el('tv').value=fmt(h/2);el('arg').value=t<t0?'精确可行':fmt(x);
+ el('phase').textContent=t<=t0?'可以精确模拟':t<=t1?'两组平分误差':'最优检验方向发生偏转';
+ el('why').textContent=t<=t0?'沿用阈值处的抽签概率，按比例缩短响应。':t<=t1?'全同模式下，第一组响应逐渐增长到单位长度。':'第一组在全同模式下已用满单位长度。其余三种模式的响应需要加入沿 w 的分量。';
+ el('mass').style.width=100*a+'%';el('a').textContent=fmt(a);el('p').textContent=fmt(p);
+ el('u').textContent=u.toFixed(5)+' w';el('v').textContent=g.toFixed(5)+' w − '+(-j).toFixed(5)+' vⱼ';
+ document.querySelectorAll('.w').forEach(n=>n.textContent=scale.toFixed(5)+' w');
+ el('first').value=fmt(Math.hypot(t*c-a*u-p*g,t*b+2*p*j)/2);
+ el('second').value=fmt(Math.abs(t-(a+p)*scale)/2);
+}
+const preset={zero:0,threshold:t0,turn:t1,test:c,one:1};
+function set(t){el('vis').value=t;render(t)}
+document.querySelectorAll('button').forEach(n=>n.onclick=()=>set(preset[n.dataset.t]));
+el('vis').oninput=e=>render(+e.target.value);set(c);
+</script></html>

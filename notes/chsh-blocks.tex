@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={One quantum partner across arbitrary blocks},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{ff1dcb813536876b0a3f864fece3563f3f54fbe9}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}BLOCK MARGINALS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad FULL BINARY OUTPUT LAWS}\par
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+One quantum partner across\\[3pt] arbitrary blocks of settings\par}
+\medskip
+{\large Common sign distributions, optimal error and infinite menus\par}
+\medskip
+
+A seed chooses one receiver to share a quantum state with Alice. The other receivers answer locally. When several observed rows use the same input at that partner, its response must serve all of them. Which collections of full output laws can a single strategy reproduce?
+
+\barbox{\textbf{The common distribution test.} For each possible partner, group rows with the same local input. Keep the probabilities of the relative signs inside each group. These probabilities must be the marginals of a common classical experiment. Once they are, one vector per local pattern suffices. Its norm is bounded by the probability of that pattern. This gives an exact test with individual error budgets and an inverse construction.}
+
+\step{Why each group cannot be tested alone.}
+In a two-by-three table, each group separately, every pair of columns and every scalar projection pass at visibility $1/\sqrt3$. The complete table fails. Its critical visibility is $3-\sqrt6$, and we compute the distance above threshold.
+
+\step{How much randomness is needed?}
+For an infinite menu of labels, let the target vector be $v$ on matching labels and zero elsewhere. Every finite test passes exactly. A general shared seed realizes the whole table, yet the optimal uniform total variation error with finite randomness is
+\[
+                 \boxed{\|v\|/4}.
+\]
+Even switching the quantum partner cannot reduce this value. We also characterize finite randomness by a common finite partition of the spectator settings.
+
+\step{Reading guide.}
+Pages 2--4 give the model and the construction. Pages 5--6 treat products of balls and dimension. Pages 7--10 solve the six-row example. Pages 11--13 treat infinite menus and seed size. Page 14 separates the Lean results from the further arguments.
+
+\entry{Scope limited to parity laws with uniform proper marginals. No claim of priority or independent review.}
+
+\page{From probabilities to vector tables}
+There are $m\ge1$ receivers, a finite set $J$. An observed row $i\in I$ specifies a profile $s_i\in Y^J$, with $Y$ nonempty. Unobserved profiles are free. Alice measures $\Gamma(x)$ for all unit $x\in E=\R^d$, $d\ge1$. The symmetric linear Clifford family obeys $\{\Gamma(x),\Gamma(y)\}=2\ip{x}{y}I$. The full target on signs $a,b_j$ is
+\[
+ P_{X_i}(a,b\mid x)=2^{-m-1}\big(1+a\textstyle\prod_j b_j\,\ip{x}{X_i}\big),
+ \qquad \|X_i\|\le1.
+\]
+All proper marginals are uniform. This specifies a distribution even when quantum preparation of the given table is unknown.
+
+Fix a nonempty list $D\subseteq J$. Before inputs arrive a finite seed selects $k\in D$, a quantum strategy for Alice and $k$, and local spectator signs $d_j(y)$. For the moment take finite $I$. Write
+\[
+ \chi_i(k,d)=\prod_{j\ne k}d_j(s_i(j)),\qquad
+ \cK_D=\co\{(\chi_i(k,d)u(s_i(k)))_{i\in I}: k\in D,\ \|u(y)\|\le1\}.
+\]
+The braces range over all spectator assignments and response maps.
+
+\step{Reduction.} A single simulator meets the TV budgets $\delta_i\ge0$ for every unit $x$ if and only if some $U\in\cK_D$ satisfies
+\[
+                      \|X_i-U_i\|\le 2\delta_i\qquad(i\in I). \tag{1}
+\]
+Indeed the signed product moment of a branch is $\chi_i\ip{x}{u(s_i(k))}$. The partner's binary observable is a contraction commuting with Alice. Cauchy--Schwarz and $\Gamma(x)^2=\|x\|^2I$ bound the representing vector by one. The change of a sign expectation is at most twice TV, irrespective of the other moments. Test the direction of $X_i-U_i$ when nonzero.
+
+Conversely use a maximally entangled pair and the partner observable $\Gamma(u(y))^\top$ with effects $(I\pm\Gamma(u(y))^\top)/2$. Normalized trace and the anticommutator give the desired inner product. Uniformly flip the receivers' outputs and flip Alice by the product of those flips. This averages uniformly within each parity class. The entire simulant is $P_{U_i}$ and its TV distance at $x$ is $|\ip{x}{X_i-U_i}|/2$. The flips cost at most $2^m$ seeds per vector atom.
+
+\entry{The reduction uses the finite-dimensional Clifford realization in \src{SharedParity}{Parity}. All errors below refer to the complete laws, uniformly over Alice's directions.}
+
+\page{Which local probabilities fit together?}
+For each $k\in D$, partition the rows by $s_i(k)=y$. Denote the nonempty blocks by $\cB_k$. In each block $B$ fix a reference row $i_B$. Define a pattern
+\[
+ \beta^{k,d}_{B,i}=\chi_{i_B}(k,d)\chi_i(k,d),\quad i\in B,
+ \qquad \beta^{k,d}_{B,i_B}=1.
+\]
+Write $B_k(i)$ for the block of $i$. For each possible choice $(k,d)$ form an array of zeros and ones with entries indexed by a candidate $l$, a block $B\in\cB_l$, and a relative pattern $\beta$ on that block. Set
+\[
+ F(k,d)_{lB\beta}=\Id_{\{l=k\}}\Id_{\{\beta=\beta^{l,d}_B\}},
+ \qquad \cQ_D=\co\{F(k,d):k\in D,\ d\text{ local}\}.
+\]
+Only entries with $l=k$ are evaluated. In particular $\sum_\beta q_{kB\beta}=\lambda_k$ is independent of $B$, and $\sum_k\lambda_k=1$ when rows exist. Consistency of these sums alone need not imply membership in $\cQ_D$.
+
+\barbox{\textbf{Theorem 1.} For arbitrary finite rows, coincidences, dependencies and lists, the required law exists exactly when there are $q\in\cQ_D$ and vectors $m_{kB\beta}$ such that
+\[
+ \|m_{kB\beta}\|\le q_{kB\beta},\qquad
+ \left\|X_i-\sum_{k\in D}\sum_{\beta}
+   \beta_i m_{k,B_k(i),\beta}\right\|\le 2\delta_i
+ \quad(i\in I). \tag{2}
+\]
+The second sum uses patterns of $B_k(i)$. Zero budgets give exact simulation.}
+
+\step{Necessity.} Draw the vector atom in (1). The expectations of the flags are in $\cQ_D$. On the event that $k$ is active and $B$ has pattern $\beta$, multiply its response by $\chi_{i_B}$. Integrate this signed vector over that event, without dividing by its mass. This gives $m_{kB\beta}$ with the asserted bound. The identity $\chi_i=\beta_i\chi_{i_B}$ gives the reconstruction in (2).
+
+\step{Size.} At most $\sum_{k,B}2^{|B|-1}$ vector slots are needed, even if many blocks are coupled. The classical convex hull may still have exponentially many vertices. No efficient membership algorithm for arbitrary $\cQ_D$ is assumed.
+
+\entry{The previous global formulation stored vectors for each complete sign assignment. Here only the scalar probabilities need a global decomposition.}
+
+\page{One strategy for the entire table}
+\step{Sufficiency of Theorem 1.}
+Choose a convex decomposition of $q$ into actual flags and draw $(k,d)$ once, independently of the inputs. For the input $y$ of $k$, use the corresponding block $B$ and its pattern $\beta=\beta_B^{k,d}$. Set
+\[
+ u_{k,d}(y)=\chi_{i_B}(k,d)
+ \begin{cases}
+ m_{kB\beta}/q_{kB\beta},& q_{kB\beta}>0,\\
+ 0,&q_{kB\beta}=0.
+ \end{cases} \tag{3}
+\]
+Use zero on unused inputs. The response is contractive and computable from the seed and $y$. In particular the reference profile and all spectator response functions are fixed before any input arrives. No spectator's actual input is read by the active receiver.
+
+The probability of seeing the specified triple $(k,B,\beta)$ at that local input is $q_{kB\beta}$. Its contribution on row $i\in B$ is $\beta_i m_{kB\beta}$, including when the mass vanishes. Summing proves (1), and the parity averaging on page 2 realizes the full law. Any decomposition of $q$ works with the same vectors.
+
+\step{Two checks.}
+For one fixed partner with a pair $B=\{i,j\}$ the patterns are $(1,1),(1,-1)$. With probabilities $(1\pm c_B)/2$ their vectors must be $(U_i\pm U_j)/2$. Thus the exact interval test is recovered,
+\[
+                \|U_i\pm U_j\|\le 1\pm c_B.
+\]
+The vector $c$ belongs to the convex hull of jointly attainable relative signs. A singleton block has one pattern and simply uses a vector of norm at most $\lambda_k$.
+
+\step{Solving for a target.}
+For a fixed list the constraints are second-order cones plus a polytope. Minimizing a common $\delta$ gives optimal TV. Replacing $X_i$ by $tX_i$ and maximizing $0\le t\le1$ gives the visibility threshold. For a budget of $b$ candidates take the best nonempty list of size at most $b$. If the same list must work for an entire class, it must be chosen before testing all its members. The seed distribution may depend on the whole target.
+
+\entry{Lean uses any finite tag alphabet with a sign factorization. The relative encoding pads off-block bits by zero. Impossible tags have zero mass and hence zero response.}
+
+\page{Simultaneous radii and error budgets}
+Let $I$ be finite and nonempty. For $G\succeq0$ indexed by the rows define
+\[
+ H_D(G)=\max_{k\in D,\ d\text{ local}}
+       \sum_{B\in\cB_k}\sqrt{(\beta^{k,d}_B)^\top G_{BB}\beta^{k,d}_B}.
+\]
+One assignment $d$ is used throughout the sum. Equivalently this is the maximum over $q\in\cQ_D$ of the linear functional with coefficients $\sqrt{\beta^\top G_{BB}\beta}$. A separate maximization in every block can overestimate the answer.
+
+\barbox{\textbf{Theorem 2.} Fix $0\le r_i\le1$, $\delta_i\ge0$ and $0\le t\le1$. Every table with $\|X_i\|\le t r_i$ can be simulated to the indicated tolerances using the list $D$ if and only if
+\[
+ \sum_i(t r_i-2\delta_i)\sqrt{G_{ii}}\ \le\ H_D(G)
+ \quad\text{for every }G\succeq0,\quad \rank G\le d. \tag{4}
+\]
+All residuals retain their signs. For at most $b$ candidates, the quantifier $\exists D$, $1\le|D|\le b$, precedes (4).}
+
+\step{Proof.} The feasible set of targets is $\cK_D+\prod_i 2\delta_i\overline B_E$, compact and convex. Test inclusion of the product of target balls by support functions. For testing vectors $f_i$ let $G_{ij}=\ip{f_i}{f_j}$. The product has support $\sum_i t r_i\|f_i\|$. In an atom the optimal response at each input aligns with $\sum_{i\in B}\chi_i f_i$, giving $H_D(G)$. The error balls add $2\sum_i\delta_i\|f_i\|$. Every allowed Gram matrix is realized in $E$. Separation gives both directions.
+
+\step{Quantitative form.} Put $p_i=\sqrt{G_{ii}}$ and normalize $\sum_i p_i=1$. The optimal common TV and the critical visibility for prescribed errors are
+\[
+ e_D(t)=\tfrac12\max_G (t r\cdot p-H_D(G))_+,\qquad
+ t_D^*=\min\!\left(1,\inf_{G:\ r\cdot p>0}
+ \frac{H_D(G)+2\delta\cdot p}{r\cdot p}\right).
+\]
+An empty infimum is $+\infty$. Minimize $e_D$ or maximize $t_D^*$ over allowed lists. The maximizing Gram test exists for the error formula by compactness.
+
+\entry{Equation (4) removes the target quantifier. For one given table use (2). The Gram optimization can be nonconvex and the sign maximization combinatorially expensive.}
+
+\page{A dimension bound from shared settings}
+Only a few entries of the testing Gram matrix may be visible. Form a graph on $I$ by joining two distinct rows whenever they have the same input for some $k\in D$. A block for any candidate is a clique. No additional edges are required by dependencies between signs.
+
+\step{Theorem 3.} Choose an ordering of the vertices. As each vertex is deleted, join all its remaining neighbors to each other. Let $w$ be the maximum number of remaining neighbors at deletion, counting the added edges. In all of (4), $e_D$ and $t_D^*$ one can replace
+\[
+                      d\quad\text{by}\quad \min(d,w+1). \tag{5}
+\]
+In particular the dimension dependence stops at one plus the treewidth of this graph. For a fixed partner it stops at the largest block size, regardless of how many blocks there are or how their signs are coupled.
+
+\step{Proof.}
+Start with any family of testing vectors. Rebuild it in reverse deletion order in $\R^{w+1}$, preserving squared norms and inner products on the filled graph. When inserting vertex $i$, the already inserted neighbors at the time of its deletion form a clique of size at most $w$. Their entire Gram matrix has been preserved.
+
+The linear correspondence sending each old neighbor to its replacement is an isometry on their span. Indeed the norm of any linear combination is read off from that same Gram matrix, which also proves well-definedness under dependencies. Transport the projection of $f_i$ onto this span. Add a perpendicular vector of the old residual length. Such a direction is available because the span has dimension at most $w$. The new vector has all required inner products and norm, even when the residual vanishes.
+
+This proves the claim since $H_D$ and every term involving $p$ use only the preserved entries. For $d\le w+1$ no replacement was needed. For $d>w+1$ the smaller test space also embeds into the larger one.
+
+\barbox{\textbf{What this controls.} The bound concerns universal coverage of products of balls. It does not project a prescribed table of target vectors into a smaller space. A large treewidth gives an upper bound only. Determining the least dimension of stabilization can require additional structure.}
+
+\entry{This is the usual Gram completion argument on a chordal extension. The application uses the precise dependence of the support function on the observed blocks.}
+
+\page{A six-row obstruction}
+Fix one partner with two inputs and one spectator with three inputs. All six combinations are observed. Write the two blocks as $X,Z$. Take orthonormal $e_1,e_2,e_3$ and set
+\[
+ w=(e_1+e_2+e_3)/\sqrt3,\qquad
+ v_i=(e_i-w/\sqrt3)/\sqrt{2/3},\qquad
+ X_i=t e_i,\quad Z_i=t w\quad(0\le t\le1).
+\]
+Then $\|v_i\|=1$ and $\sum v_i=0$. Both blocks have the same spectator signs. Up to simultaneous negation in a branch there are the all-plus pattern and the three patterns with just the $j$th sign negative. Let $a$ be the mass of the all-plus pattern.
+
+\step{A coupled witness.} For every feasible pair of vector blocks $U,V$,
+\[
+ \sum_i\ip{v_i}{U_i}\le 2(1-a),\qquad
+ \sum_i\ip{w}{V_i}\le 1+2a. \tag{6}
+\]
+Indeed the signed sum of the $v_i$ is zero or $-2v_j$. The corresponding scalar sign sum is three or one. The right sides therefore add to three. On the target the two scores add to $(\sqrt6+3)t$. A vector error at most $h$ per row can lower the total by at most $6h$.
+
+\barbox{\textbf{Theorem 4.} The critical visibility is $t_0=3-\sqrt6$. Put $t_1=(4/\sqrt3-3+\sqrt6)^{-1}$. For $0\le t\le t_1$ the optimal worst-row TV is
+\[
+             e(t)=\frac{((3+\sqrt6)t-3)_+}{12}.
+\]
+Page 8 gives the exact answer on the full interval $[0,1]$.}
+
+\step{Attainment near threshold.} The witness proves the lower bound. For $t_0\le t\le t_1$ set $h=((3+\sqrt6)t-3)/6$ and
+\[
+ a=(3(t-h)-1)/2=(1+(3-\sqrt6)t)/4,\qquad p=(1-a)/3.
+\]
+Then $0<a<1$, and $a\ge t/\sqrt3$ precisely up to $t_1$. Here $t_0<t_1$ follows from $2\sqrt3+\sqrt6<6$. Assign mass $a$ to all-plus with responses $(t w/(a\sqrt3),w)$, and mass $p$ to each remaining pattern with responses $(-v_j,w)$. The reconstructed rows are
+\[
+ U_i=t w/\sqrt3+2p v_i,\qquad V_i=(a+p)w.
+\]
+Since $2p=t\sqrt{2/3}-h$ and $a+p=t-h$, each vector error is $h$. Below threshold scale the exact threshold responses by $t/t_0$.
+
+\entry{The partner is fixed. The first response above would exceed unit norm for $t>t_1$. The witness alone gives only a lower bound there.}
+
+\page{Optimal error on the whole interval}
+For $0\le x\le1/\sqrt3$ put
+\[
+ Q(x)=x/\sqrt3+\sqrt{2/3}\sqrt{1-x^2},\qquad
+ y(x)=\tfrac12\big(\sqrt{4-3x^2}-3x\big).
+\]
+\barbox{\textbf{Theorem 5.} For every $0\le t\le1$, the optimal TV in the six-row example is
+\[
+ e(t)=\tfrac12\max_{0\le x\le1/\sqrt3}
+       \left(\frac{t(Q(x)+y(x))-x-y(x)}{1+y(x)}\right)_+. \tag{7}
+\]
+In particular the test $x=0$ gives (6). The other endpoint gives the isolated first-block bound.}
+
+\step{Proof.} A TV tolerance $e$ suffices precisely when every linear test $(f_i,g_i)$ scores at most its support on the feasible set plus $2e\sum_i(\|f_i\|+\|g_i\|)$. Orthogonally project all tests onto the span of the $e_i$ and average over simultaneous permutations of coordinates and columns. The target score is unchanged and the right side cannot increase by convexity and invariance. Consequently a violating test stays violating.
+
+The invariant tests have $f_i=A w+B v_i$, $g_i=C w+D v_i$, since each is invariant under exchange of the other two coordinates. Their support is
+\[
+ \max\{3|A|+3|C|,\ \sqrt{A^2+4B^2}+\sqrt{C^2+4D^2}\}.
+\]
+Setting $D=0$ and taking $A,B,C$ nonnegative can only help detect a violation. If $f=0$ there is none. Otherwise scale so $A^2+B^2=1$ and write $A=x$. The required vector tolerance $2e$ is the positive part of the supremum of
+\[
+ \frac{t(Q(x)+C)-\max\{x+C,\sqrt{4-3x^2}/3+C/3\}}{1+C}
+ \qquad(0\le x\le1,\ C\ge0).
+\]
+Here $Q$ uses the same expression up to $x=1$. For fixed $x$ the function is fractional linear on each side of the crossing. The limit at infinity is $t-1\le0$. At $C=0$ it is at most $t-1/\sqrt3$, attained at $x=1/\sqrt3$ since $Q\le1$ and the two support terms cross there. The nonnegative crossings are exactly $C=y(x)$ on the displayed interval, including that endpoint. This proves (7).
+
+\entry{The right derivative at zero of the fraction in (7) is $(t/t_1-1)/8$. Thus (6) is strictly suboptimal above $t_1$. Reconstruction at optimum follows from (2).}
+
+
+\page{Recovering the optimal responses}
+The maximization in (7) has a unique interior solution above $t_1$. It also determines the seed and all four pairs of response vectors explicitly.
+
+\step{Uniqueness.}
+Let $R_t(x)$ be the fraction in (7), and put $h=2e(t)$. For $t\ge t_0$ the exact table at $t_0$ gives $h\le t-t_0$. For any $c\le h$ define
+\[
+ F_c(x)=(1+y(x))(R_t(x)-c)=tQ(x)-x-(1-t+c)y(x)-c .
+\]
+Its second derivative is
+\[
+ -\frac{t\sqrt{2/3}}{(1-x^2)^{3/2}}+
+ \frac{6(1-t+c)}{(4-3x^2)^{3/2}} <0 .
+\]
+Indeed $4-3x^2\ge4(1-x^2)$ and $\tfrac34(1-t_0)< t_0\sqrt{2/3}$. At any stationary point of $R_t$, take $c$ to be its value there. Both $F_c$ and its derivative vanish at that point. Strict concavity makes it the unique global maximizer. For $t>t_1$ the derivative of $R_t$ is positive at zero and equals $1-2/\sqrt3<0$ at the right endpoint. Bisection on the derivative therefore locates the unique maximum.
+
+\step{Reconstruction at $t>t_1$.}
+Write $x$ for the maximizer, $B=\sqrt{1-x^2}$ and $L=\sqrt{4-3x^2}$. Use the following pattern masses and responses, with $a=(3(t-h)-1)/2$.
+\[
+\begin{array}{c|c|c|c}
+\text{pattern}&\text{mass}& \text{first input} & \text{second input}\\ \hline
+ +++ & a & w & w\\[3pt]
+ \text{minus at }j & (1-a)/3 & (xw-2Bv_j)/L & w
+\end{array}
+\]
+
+To see why these data are forced after symmetrization, take an optimal table, which exists by compactness, and average its realizing strategy over the same permutations as on page 8. For the maximizing test, both support inequalities must be equalities. All test vectors are nonzero since $x>0$ and $y(x)>0$. Thus each positive-mass atom must align its two responses with the corresponding signed test sums. These are precisely the displayed directions. Equality for the error balls forces the second block to equal $(t-h)w$. Its value from the patterns is $(1+2a)w/3$, fixing $a$. Symmetry gives equal masses to the three remaining patterns. This proves attainment and the validity of the masses without an extra root choice.
+
+\entry{Below $t_1$ use the construction on page 7, with scaling below $t_0$. Both constructions use only the fixed partner and four relative sign patterns.}
+\page{Checks that miss the obstruction}
+At $t=1/\sqrt3$ the joint witness gives a strict violation, since $\sqrt2+\sqrt3>3$. The following weaker tests all pass. In each test only the indicated data must be realized.
+
+\step{Each complete block.}
+Use independent uniform signs $\xi_i$ and the unit response $\sum_i\xi_i e_i/\sqrt3$ for the first block. For the second use all-plus with response $tw$. These recipes need different laws of the spectator signs.
+
+\step{Both blocks on any two columns.}
+For a pair of columns with common probabilities $(1\pm c)/2$, the largest required sum norm across blocks is $2t$, and the largest difference norm is $\sqrt2 t$. Thus the interval test of page 4 is feasible precisely when $(2+\sqrt2)t\le2$, which holds here. Restricting to fewer rows preserves feasibility.
+
+\step{Scalar projections of the complete table.}
+Project $X$ onto any unit vector $u$ and $Z$ onto any unit vector $z$, even allowing $u\ne z$. The desired scalar entries are $x_i=t\ip{u}{e_i}$ and $b=t\ip{z}{w}$. In dimension one the two parties have symmetric roles. Indeed a scalar contractive response on finitely many inputs is the mean of deterministic signs, obtained by coins with the prescribed biases. Both orientations therefore give the convex hull of sign outer products.
+
+Transpose the scalar table and use the pair interval test with three blocks of size two and a common sign ratio. Its condition is
+\[
+                  \max_i|x_i+b|+\max_j|x_j-b|\le 2.
+\]
+If the maximizing indices coincide, the sum is $2\max(|x_i|,|b|)\le2$. Otherwise it is at most $|x_i|+|x_j|+2|b|\le(\sqrt2+2)t\le2$ by orthogonality. The scalar strategy can be lifted onto the chosen line in each block.
+
+\barbox{\textbf{The missing constraint.} At this visibility (6) requires simultaneously $a\le1-1/\sqrt2$ and $a\ge(\sqrt3-1)/2$. These intervals are disjoint. The direction-sensitive witness spends the same classical probability in both blocks.}
+
+\entry{This concerns one prescribed table. The two-test theorem in \href{\base/notes/chsh-pairs.pdf}{the paired-row note} concerns products of balls for paired rows.}
+
+\page{One seed for infinitely many rows}
+Keep $m,d$ finite. The input set $Y$ and the family $I$ may now be uncountable. We require measurability in the seed for each fixed input. A general seed may use a Radon probability on a compact product. We impose no joint measurability in the input index. A finite seed has finite support. Fix a list $D$ and row budgets.
+
+\step{Theorem 6.} A general seed works if and only if each finite restriction passes (2) with the same list. There is a finite seed if and only if the restrictions admit mixtures of at most $N$ vector atoms for one common finite $N$.
+
+\step{Proof.}
+Let $S$ be the finite disjoint union over $k\in D$ of the compact spaces
+\[
+ \{-1,1\}^{(J\setminus\{k\})\times Y}\times (\overline B_E)^Y .
+\]
+For each fixed row the atom map $A_i:S\to E$, $(k,d,u)\mapsto\chi_i u(s_i(k))$, is continuous. On the space of Radon probability measures on $S$, the constraints
+\[
+             \left\|X_i-\int_S A_i\,d\mu\right\|\le2\delta_i
+\]
+are weak-star closed. The measure space is compact by the Riesz representation theorem and Banach--Alaoglu. Finite tests give the finite intersection property. Hence one measure works simultaneously. Sampling this seed, then applying the fixed quantum construction and finite parity averaging, gives one physical strategy. Conversely, on finitely many rows the moment vector of any randomized simulator belongs to the compact convex hull of the restricted atom set, so (1) applies.
+
+For the bounded-size assertion use the compact simplex of $N$ weights times $S^N$ instead. Pad unused weights by zero. A finite physical seed yields finitely many vector atoms by moment extraction. The converse can increase physical seed size by the finite factor $2^m$.
+
+\barbox{\textbf{Quantifiers.} For a general seed the minimum uniform TV equals the supremum of the finite-restriction minima, and is attained. The same holds with a fixed vector atom bound. For a product of target balls, apply this to each entire table. Every finite target extends by zero. A finite-seed bound may depend on the entire target, but must be uniform over its finite restrictions.}
+
+\entry{A Radon seed can require a nonmetrizable space. Merely asserting the existence of independent signs on a standard real random variable would be too strong for uncountable menus.}
+
+\page{Finite partitions and uniform approximation}
+A finite partition $\pi_j$ of each input set restricts receiver $j$'s spectator signs to be constant on cells. Responses when active still see the full setting. Write $e_\pi(F)$ for the minimum uniform TV in (2) on a finite row set $F$ with this restriction on the flags. Define $e_{\rm fin}$ as the infimum over finite seeds on the entire table.
+
+\barbox{\textbf{Theorem 7.} For arbitrary row families and a fixed candidate list,
+\[
+          e_{\rm fin}=\inf_{\pi}\ \sup_{F\subset I\ {\rm finite}} e_\pi(F).
+\]
+At specified row budgets a finite seed exists exactly when a single finite partition family makes every finite restriction feasible at those budgets. The outer infimum need not be invoked to decide attainment.}
+
+\step{Proof.} Given a finite seed, partition each receiver's inputs by the tuple of all its spectator responses across the branches where it is passive. This is a common finite partition. Conversely with fixed partitions only finitely many $(k,d)$ remain. In a finite solution merge all atoms with the same $(k,d)$ by averaging their response maps. This gives a uniform bound on the atom count independent of $F$. The compactness proof of Theorem 6 works inside the closed restricted atom set. Taking optimal errors gives the formula.
+
+\step{Intrinsic test for a fixed partner on the full Cartesian menu.} Assume all finite tests pass exactly without partitions and $D=\{k\}$. For spectator $j$, view each setting $y$ as a slice $X_{j,y}$, the vector function on all other settings obtained by fixing $s(j)=y$. Give slices the uniform norm.
+\begin{itemize}
+\item A finite seed realizes the full table exactly if and only if every spectator has finitely many distinct slices.
+\item Finite seeds approximate uniformly to arbitrary accuracy if and only if each spectator's slice family is totally bounded.
+\end{itemize}
+Indeed a finite sum of atoms has only finitely many slices per spectator. Uniform approximation then gives finite nets. Conversely replace each spectator input by a representative of its slice, or by a representative within $\eps$ in uniform norm. Changing one coordinate at a time costs at most $(m-1)\eps$ in vector norm. The representative menu has finitely many spectator settings. By the proof above it admits one finite seed, valid even over all partner inputs. Pull it back by the representative maps. Exact representatives give zero error.
+
+\entry{Any countably supported seed can be truncated and its tail replaced by a fixed branch at uniform TV cost at most the tail mass. Its infimal TV is therefore the same as for finite seeds.}
+
+\page{A sharp separation and its finite cost}
+Take two receivers with the same infinite setting set $Y$. For any $v\in\overline B_E$ set $X_{ij}=\Id_{i=j}v$. Allow either just the first partner or both.
+
+\step{Theorem 8.} Every finite restriction is exact, and a general seed realizes the entire family. Finite or countably supported seeds have optimal uniform TV
+\[
+                              \boxed{\|v\|/4}.
+\]
+\step{Proof.} Independent uniform signs $\xi_y$ give one vector atom per draw with response $\xi_i v$ at the partner and spectator output $\xi_j$. Their product has the required mean. Only finitely many bits are needed on any finite restriction. Theorem 6 supplies a general seed on the whole menu.
+
+For a finite mixture record at each label the spectator bit in each branch, using the passive receiver of that branch. Two distinct labels $i,j$ have identical records. In each branch the two columns or the two rows of the corresponding square agree. Hence the extracted table satisfies
+\[
+                  U_{ii}+U_{jj}=U_{ij}+U_{ji}.
+\]
+The target has rectangle difference $2v$. By (1), error $\delta$ implies $2\|v\|\le8\delta$. The constant table $v/2$ attains the bound. Truncation extends it to countable support. In Lean the finite construction halves the contribution of a sign and its flip at each chosen label, killing off-diagonal terms while preserving the diagonal.
+
+\step{Size on an $n\times n$ menu.} Let $\|v\|=t>0$ and count vector atoms. Exact cost lies between $n$ and $2^{\lceil\log_2 n\rceil}$. Project onto $v/t$. Each atom contributes a scalar matrix of rank at most one in either orientation, whereas the target has rank $n$. For the upper bound assign distinct binary vectors of length $\lceil\log_2 n\rceil$ to the labels and use their characters on a uniform binary vector of that length.
+
+For $0<\delta<t/4$ the record argument gives $N\ge\lceil\log_2 n\rceil$. For $n\ge2$, average $N$ independent sign tables as above. Each off-diagonal mean exceeds $2\delta/t$ in absolute value with probability at most $2\exp(-2N\delta^2/t^2)$ by Hoeffding's inequality. A union bound suffices when
+\[
+ N>\frac{t^2}{2\delta^2}\log(n(n-1)).
+\]
+Thus for fixed such $t,\delta$ the cost grows logarithmically. At $\delta\ge t/4$ one atom suffices.
+
+\entry{These counts precede the finite output flips. The degree of dependence on $n$ is unchanged by the factor of at most four for two receivers.}
+
+\page{Formal scope and reproduction}
+The formal development uses Lean 4.37.0-rc1 with the pinned Mathlib dependency in the repository. Source and declaration links refer to revision\\
+{\small\texttt{\rev}}.
+
+\step{Core correspondence.}
+\begin{itemize}
+\item \src{SharedParity}{Parity.Physical} models finite convex mixtures of physical binary branches. The full probability law, row TV and parity moment are explicit. The input profile is the argument of a table. A row map can repeat profiles.
+\item \src{SharedBlocks}{Blocks.Encoding} records a pattern and a sign gauge. \texttt{Marginals} is the convex hull of flags. \texttt{Certificate} bounds a vector by each flag mass and reads all rows. \texttt{necessary} and \texttt{lift\_marginals} prove the two constructions. \texttt{certificate\_iff} identifies the restriction of the vector hull.
+\item \texttt{fits\_iff} and \texttt{exact\_iff} connect this test to the physical joint law. They allow arbitrary row types with a finite tag alphabet. \texttt{relative\_iff} supplies the concrete relative signs for any finite row type, any reference profiles and any nonnegative row tolerances. The deciders on finite types can be chosen classically.
+\item \src{SharedDiagonal}{Diagonal.finite\_physical} realizes all profiles whose first input lies in a prescribed finite subset. \texttt{signature} proves the rectangle identity at matching signatures. \texttt{sharp} gives the finite-seed TV equivalence for any infinite input type, any vector in the closed unit ball, and either list containing the first receiver.
+\end{itemize}
+
+\step{Reproduction.}
+Run in the checkout with the pinned dependencies. See the \href{\base/scripts/chsh/Blocks.lean}{audit script} and \href{\base/scripts/chsh/blocks.txt}{declarations and axiom output}.
+\begin{verbatim}
+lake build LeanSmallProblems.CHSHSharedDiagonal
+lake env lean scripts/chsh/Blocks.lean
+lake env leanchecker -v LeanSmallProblems.CHSHSharedBlocks
+lake env leanchecker -v LeanSmallProblems.CHSHSharedDiagonal
+\end{verbatim}
+The two target modules passed kernel replay. The ten audited declarations depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\barbox{\textbf{Proof boundary.} The Gram and dimension results, six-row calculations, general compactness and partition criteria, countable seeds and finite cost estimates are mathematical arguments in this note. They have no Lean certification here. The model fixes a finite receiver set. Arbitrary output laws and the characterization of general quantum source tables remain separate problems.}
+\entry{Background in the same project includes the \href{\base/notes/chsh-slice.pdf}{vector completion note} and the \href{\base/notes/chsh-pairs.pdf}{paired-row classification}. No systematic literature search was performed for this extension.}
+\label{last}
+\end{document}
