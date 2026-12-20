@@ -60,6 +60,8 @@ public import LeanSmallProblems.CHSHSharedCopies
 public import LeanSmallProblems.CHSHSharedReverse
 public import LeanSmallProblems.CHSHSharedLoad
 public import LeanSmallProblems.CHSHSharedPeel
+public import LeanSmallProblems.CHSHSharedBatch
+public import LeanSmallProblems.CHSHSharedPacking
 public import LeanSmallProblems.CHSHSharedPolygon
 public import LeanSmallProblems.CHSHSharedProfile
 public import LeanSmallProblems.CHSHSharedGame

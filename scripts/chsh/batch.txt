@@ -1,0 +1,244 @@
+structure CHSH.Quantum.Shared.Batch.Test.{u_3, u_4} (H : Type u_3) (B : Type u_4) [NormedAddCommGroup.{u_3} H]
+  [InnerProductSpace.{0, u_3} ℝ H] [Fintype.{u_4} B] : Type (max u_3 u_4)
+number of parameters: 5
+fields:
+  CHSH.Quantum.Shared.Batch.Test.P.{u_3, u_4} : B → CHSH.Quantum.Op.{u_3} H
+  CHSH.Quantum.Shared.Batch.Test.R.{u_3, u_4} : B → CHSH.Quantum.Op.{u_3} H
+  CHSH.Quantum.Shared.Batch.Test.M.{u_3, u_4} : B → CHSH.Quantum.Op.{u_3} H
+  CHSH.Quantum.Shared.Batch.Test.p.{u_3, u_4} : ∀ (i : B), Reverse.Projection.{u_3} (Batch.Test.P.{u_3, u_4} self i)
+  CHSH.Quantum.Shared.Batch.Test.r.{u_3, u_4} : ∀ (i : B), Reverse.Projection.{u_3} (Batch.Test.R.{u_3, u_4} self i)
+  CHSH.Quantum.Shared.Batch.Test.m.{u_3, u_4} : ∀ (i : B), Reverse.Projection.{u_3} (Batch.Test.M.{u_3, u_4} self i)
+  CHSH.Quantum.Shared.Batch.Test.pm.{u_3,
+    u_4} : ∀ (i : B), Function.Commute.{u_3} ⇑(Batch.Test.P.{u_3, u_4} self i) ⇑(Batch.Test.M.{u_3, u_4} self i)
+  CHSH.Quantum.Shared.Batch.Test.mr.{u_3,
+    u_4} : ∀ (i : B), Function.Commute.{u_3} ⇑(Batch.Test.M.{u_3, u_4} self i) ⇑(Batch.Test.R.{u_3, u_4} self i)
+  CHSH.Quantum.Shared.Batch.Test.sumP.{u_3, u_4} : ∀ (v : H), Eq.{u_3 + 1} (∑ i, (Batch.Test.P.{u_3, u_4} self i) v) v
+  CHSH.Quantum.Shared.Batch.Test.sumR.{u_3, u_4} : ∀ (v : H), Eq.{u_3 + 1} (∑ i, (Batch.Test.R.{u_3, u_4} self i) v) v
+constructor:
+  CHSH.Quantum.Shared.Batch.Test.mk.{u_3, u_4} {H : Type u_3} {B : Type u_4} [NormedAddCommGroup.{u_3} H]
+    [InnerProductSpace.{0, u_3} ℝ H] [Fintype.{u_4} B] (P R M : B → CHSH.Quantum.Op.{u_3} H)
+    (p : ∀ (i : B), Reverse.Projection.{u_3} (P i)) (r : ∀ (i : B), Reverse.Projection.{u_3} (R i))
+    (m : ∀ (i : B), Reverse.Projection.{u_3} (M i)) (pm : ∀ (i : B), Function.Commute.{u_3} ⇑(P i) ⇑(M i))
+    (mr : ∀ (i : B), Function.Commute.{u_3} ⇑(M i) ⇑(R i)) (sumP : ∀ (v : H), Eq.{u_3 + 1} (∑ i, (P i) v) v)
+    (sumR : ∀ (v : H), Eq.{u_3 + 1} (∑ i, (R i) v) v) : Batch.Test.{u_3, u_4} H B
+def CHSH.Quantum.Shared.Batch.Test.err.{u_1, u_2} : {H : Type u_1} →
+  {B : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] → [inst_2 : Fintype.{u_2} B] → Batch.Test.{u_1, u_2} H B → H → ℝ :=
+fun {H} {B} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_2} B] T v =>
+  HDiv.hDiv.{0, 0, 0}
+    (∑ i,
+      HPow.hPow.{0, 0, 0}
+        (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} ((Batch.Test.P.{u_1, u_2} T i) v) ((Batch.Test.M.{u_1, u_2} T i) v))) 2)
+    2
+def CHSH.Quantum.Shared.Batch.Test.errR.{u_1, u_2} : {H : Type u_1} →
+  {B : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] → [inst_2 : Fintype.{u_2} B] → Batch.Test.{u_1, u_2} H B → H → ℝ :=
+fun {H} {B} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_2} B] T v =>
+  HDiv.hDiv.{0, 0, 0}
+    (∑ i,
+      HPow.hPow.{0, 0, 0}
+        (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} ((Batch.Test.M.{u_1, u_2} T i) v) ((Batch.Test.R.{u_1, u_2} T i) v))) 2)
+    2
+def CHSH.Quantum.Shared.Batch.Test.Compatible.{u_1, u_2} : {H : Type u_1} →
+  {B : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+        [inst_2 : Fintype.{u_2} B] → Batch.Test.{u_1, u_2} H B → CHSH.Quantum.Op.{u_1} H → Prop :=
+fun {H} {B} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_2} B] T W =>
+  ∀ (i : B),
+    Function.Commute.{u_1} ⇑W ⇑(Batch.Test.P.{u_1, u_2} T i) ∧
+      Function.Commute.{u_1} ⇑W ⇑(Batch.Test.M.{u_1, u_2} T i) ∧
+        Function.Commute.{u_1} ⇑W ⇑(Batch.Test.R.{u_1, u_2} T i)
+def CHSH.Quantum.Shared.Batch.Test.K.{u_1, u_2} : {H : Type u_1} →
+  {B : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+        [inst_2 : Fintype.{u_2} B] → Batch.Test.{u_1, u_2} H B → CHSH.Quantum.Op.{u_1} H :=
+fun {H} {B} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_2} B] T =>
+  ∑ i, Batch.Test.P.{u_1, u_2} T i ∘ₗ Batch.Test.R.{u_1, u_2} T i
+def CHSH.Quantum.Shared.Batch.Test.Across.{u_1, u_2} : {H : Type u_1} →
+  {B : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+        [inst_2 : Fintype.{u_2} B] → List.{max u_2 u_1} (Batch.Test.{u_1, u_2} H B) → Prop :=
+fun {H} {B} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_2} B] l =>
+  List.Pairwise.{max u_1 u_2} (fun S U => Batch.Test.Compatible.{u_1, u_2} S (Batch.Test.K.{u_1, u_2} U)) l
+def CHSH.Quantum.Shared.Batch.Test.product.{u_1, u_2} : {H : Type u_1} →
+  {B : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+        [inst_2 : Fintype.{u_2} B] → List.{max u_2 u_1} (Batch.Test.{u_1, u_2} H B) → CHSH.Quantum.Op.{u_1} H :=
+fun {H} {B} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_2} B] x =>
+  List.brecOn.{u_1 + 1, max u_2 u_1} x Batch.Test.product._f.{u_1, u_2}
+def CHSH.Quantum.Shared.Batch.Test.paired.{u_1, u_2} : {H : Type u_1} →
+  {B : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+        [inst_2 : Fintype.{u_2} B] → List.{max u_2 u_1} (Batch.Test.{u_1, u_2} H B) → H → H → ℝ :=
+fun {H} {B} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_2} B] x x_1 x_2 =>
+  List.brecOn.{u_1 + 1, max u_2 u_1} (motive := fun x => H → H → ℝ) x Batch.Test.paired._f.{u_1, u_2} x_1 x_2
+def CHSH.Quantum.Shared.Packing.Pays.{u_1} : {V : Type u_1} →
+  [DecidableEq.{u_1 + 1} V] → Finset.{u_1} V → (V → ℝ) → (V → V → ℝ) → (V → V → ℝ) → Prop :=
+fun {V} [DecidableEq.{u_1 + 1} V] H a x y =>
+  (∀ (i j : V), LE.le.{0} 0 (y i j)) ∧
+    (∀ (i : V),
+        Membership.mem.{u_1, u_1} H i →
+          ∀ (j : V),
+            Membership.mem.{u_1, u_1} H j → Ne.{u_1 + 1} i j → Eq.{1} (HAdd.hAdd.{0, 0, 0} (y i j) (y j i)) (x i j)) ∧
+      ∀ (i : V), Membership.mem.{u_1, u_1} H i → LE.le.{0} (∑ j ∈ Finset.erase.{u_1} H i, y i j) (a i)
+def CHSH.Quantum.Shared.Packing.debit.{u_1} : {V : Type u_1} → (V → ℝ) → (V → V → ℝ) → V → V → ℝ :=
+fun {V} a x i j =>
+  ite.{1} (LT.lt.{0} (a i) (a j)) 0 (ite.{1} (LT.lt.{0} (a j) (a i)) (x i j) (HDiv.hDiv.{0, 0, 0} (x i j) 2))
+@Batch.reflect.{u_1} : ∀ {B : Type u_1} [inst : Fintype.{u_1} B] {a b : ℝ} {xx xf ff : B → ℝ},
+  (∀ (i : B), LE.le.{0} 0 (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} (xx i) (HMul.hMul.{0, 0, 0} 2 (xf i))) (ff i))) →
+    LE.le.{0} (∑ i, xx i) 1 →
+      LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (∑ i, xf i)) a →
+        Eq.{1} b (HSub.hSub.{0, 0, 0} 1 (∑ i, ff i)) → LE.le.{0} b (HMul.hMul.{0, 0, 0} 2 a)
+@Batch.young.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  (x y : H),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (inner.{0, u_1} ℝ x y))
+    (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} y) 2))
+@Batch.site_term.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  {P M R W : CHSH.Quantum.Op.{u_1} H},
+  Reverse.Projection.{u_1} P →
+    Reverse.Projection.{u_1} M →
+      Reverse.Projection.{u_1} R →
+        Function.Commute.{u_1} ⇑P ⇑M →
+          Function.Commute.{u_1} ⇑M ⇑R →
+            Function.Commute.{u_1} ⇑W ⇑P →
+              Function.Commute.{u_1} ⇑W ⇑M →
+                Function.Commute.{u_1} ⇑W ⇑R →
+                  (∀ (z : H), LE.le.{0} (norm.{u_1} (W z)) (norm.{u_1} z)) →
+                    ∀ (v : H),
+                      LE.le.{0}
+                        (HSub.hSub.{0, 0, 0}
+                          (HDiv.hDiv.{0, 0, 0}
+                            (HAdd.hAdd.{0, 0, 0} (inner.{0, u_1} ℝ (P v) (W (P v))) (inner.{0, u_1} ℝ (R v) (W (R v))))
+                            2)
+                          (inner.{0, u_1} ℝ (P v) (W (R v))))
+                        (HAdd.hAdd.{0, 0, 0}
+                          (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (P v) (M v))) 2)
+                          (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (M v) (R v))) 2))
+@Batch.Test.ip_K.{u_1,
+    u_2} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] (T : Batch.Test.{u_1, u_2} H B) (x y : H),
+  Eq.{1} (inner.{0, u_1} ℝ x ((Batch.Test.K.{u_1, u_2} T) y))
+    (∑ i, inner.{0, u_1} ℝ ((Batch.Test.P.{u_1, u_2} T i) x) ((Batch.Test.R.{u_1, u_2} T i) y))
+@Batch.Test.contract.{u_1,
+    u_2} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] (T : Batch.Test.{u_1, u_2} H B) (x : H),
+  LE.le.{0} (norm.{u_1} ((Batch.Test.K.{u_1, u_2} T) x)) (norm.{u_1} x)
+@Batch.Test.one_site.{u_1,
+    u_2} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] (T : Batch.Test.{u_1, u_2} H B) {W : CHSH.Quantum.Op.{u_1} H},
+  Batch.Test.Compatible.{u_1, u_2} T W →
+    (∀ (z : H), LE.le.{0} (norm.{u_1} (W z)) (norm.{u_1} z)) →
+      ∀ (v : H),
+        LE.le.{0} (Batch.Test.errR.{u_1, u_2} T v) (HMul.hMul.{0, 0, 0} 2 (Batch.Test.err.{u_1, u_2} T v)) →
+          LE.le.{0}
+            (HSub.hSub.{0, 0, 0} (inner.{0, u_1} ℝ v (W v)) (inner.{0, u_1} ℝ v ((Batch.Test.K.{u_1, u_2} T) (W v))))
+            (HMul.hMul.{0, 0, 0} 6 (Batch.Test.err.{u_1, u_2} T v))
+@Batch.Test.product_contract.{u_1,
+    u_2} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] (l : List.{max u_2 u_1} (Batch.Test.{u_1, u_2} H B)) (v : H),
+  LE.le.{0} (norm.{u_1} ((Batch.Test.product.{u_1, u_2} l) v)) (norm.{u_1} v)
+@Batch.Test.product_commute.{u_1,
+    u_2} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] (T : Batch.Test.{u_1, u_2} H B) (l : List.{max u_2 u_1} (Batch.Test.{u_1, u_2} H B)),
+  (∀ (S : Batch.Test.{u_1, u_2} H B),
+      Membership.mem.{max u_1 u_2, max u_1 u_2} l S → Batch.Test.Compatible.{u_1, u_2} T (Batch.Test.K.{u_1, u_2} S)) →
+    Batch.Test.Compatible.{u_1, u_2} T (Batch.Test.product.{u_1, u_2} l)
+@Batch.Test.telescope.{u_1,
+    u_2} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] {l : List.{max u_2 u_1} (Batch.Test.{u_1, u_2} H B)},
+  Batch.Test.Across.{u_1, u_2} l →
+    ∀ (v : H),
+      (∀ (S : Batch.Test.{u_1, u_2} H B),
+          Membership.mem.{max u_1 u_2, max u_1 u_2} l S →
+            LE.le.{0} (Batch.Test.errR.{u_1, u_2} S v) (HMul.hMul.{0, 0, 0} 2 (Batch.Test.err.{u_1, u_2} S v))) →
+        LE.le.{0}
+          (HSub.hSub.{0, 0, 0} (inner.{0, u_1} ℝ v v) (inner.{0, u_1} ℝ v ((Batch.Test.product.{u_1, u_2} l) v)))
+          (HMul.hMul.{0, 0, 0} 6 (List.sum.{0} (List.map.{max u_1 u_2, 0} (fun S => Batch.Test.err.{u_1, u_2} S v) l)))
+@Batch.Test.pairing.{u_1,
+    u_2} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] {l : List.{max u_2 u_1} (Batch.Test.{u_1, u_2} H B)},
+  Batch.Test.Across.{u_1, u_2} l →
+    ∀ (x y : H), Eq.{1} (Batch.Test.paired.{u_1, u_2} l x y) (inner.{0, u_1} ℝ x ((Batch.Test.product.{u_1, u_2} l) y))
+@Batch.Test.observed.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] {l : List.{max u_2 u_1} (Batch.Test.{u_1, u_2} H B)},
+  Batch.Test.Across.{u_1, u_2} l →
+    ∀ (v : H),
+      (∀ (S : Batch.Test.{u_1, u_2} H B),
+          Membership.mem.{max u_1 u_2, max u_1 u_2} l S →
+            LE.le.{0} (Batch.Test.errR.{u_1, u_2} S v) (HMul.hMul.{0, 0, 0} 2 (Batch.Test.err.{u_1, u_2} S v))) →
+        ∀ {Z : Type u_3} [inst_3 : Fintype.{u_3} Z] (x y : Z → H),
+          Eq.{1} (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (x z)) 2) 1 →
+            Eq.{1} (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (y z)) 2) 1 →
+              LE.le.{0} (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (x z) (y z))) 2)
+                  (HMul.hMul.{0, 0, 0} 2
+                    (HSub.hSub.{0, 0, 0} (inner.{0, u_1} ℝ v v) (Batch.Test.paired.{u_1, u_2} l v v))) →
+                LE.le.{0}
+                  (HPow.hPow.{0, 0, 0}
+                    (HDiv.hDiv.{0, 0, 0}
+                      (∑ z,
+                        abs.{0}
+                          (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (x z)) 2)
+                            (HPow.hPow.{0, 0, 0} (norm.{u_1} (y z)) 2)))
+                      2)
+                    2)
+                  (HMul.hMul.{0, 0, 0} 12
+                    (List.sum.{0} (List.map.{max u_1 u_2, 0} (fun S => Batch.Test.err.{u_1, u_2} S v) l)))
+@Packing.split_edge.{u_1} : ∀ {V : Type u_1} {x : V → V → ℝ},
+  (∀ (i j : V), Eq.{1} (x i j) (x j i)) →
+    ∀ (a : V → ℝ) (i j : V),
+      Eq.{1} (HAdd.hAdd.{0, 0, 0} (Packing.debit.{u_1} a x i j) (Packing.debit.{u_1} a x j i)) (x i j)
+@Packing.bounded_rank.{u_1} : ∀ {V : Type u_1} [inst : DecidableEq.{u_1 + 1} V] {H : Finset.{u_1} V} {a : V → ℝ}
+  {e : V → V → ℝ} {k : ℕ},
+  LT.lt.{0} 0 k →
+    LE.le.{0} (Finset.card.{u_1} H) (HAdd.hAdd.{0, 0, 0} k 1) →
+      (∀ (i : V), LE.le.{0} 0 (a i)) →
+        (∀ (i j : V), LE.le.{0} 0 (e i j)) →
+          (∀ (i j : V), Eq.{1} (e i j) (e j i)) →
+            (∀ (i : V),
+                Membership.mem.{u_1, u_1} H i →
+                  ∀ (j : V),
+                    Membership.mem.{u_1, u_1} H j → Ne.{u_1 + 1} i j → LE.le.{0} (e i j) (max.{0} (a i) (a j))) →
+              have x := fun i j => HDiv.hDiv.{0, 0, 0} (e i j) ↑k;
+              Packing.Pays.{u_1} H a x (Packing.debit.{u_1} a x)
+@Packing.sum_edges.{u_1} : ∀ {V : Type u_1} [inst : DecidableEq.{u_1 + 1} V] {H S : Finset.{u_1} V} {a : V → ℝ}
+  {x y : V → V → ℝ},
+  Packing.Pays.{u_1} H a x y →
+    S ⊆ H → LE.le.{0} (∑ i ∈ S, ∑ j ∈ Finset.erase.{u_1} S i, x i j) (HMul.hMul.{0, 0, 0} 2 (∑ i ∈ S, a i))
+@Packing.paid_edge : ∀ {p q d D t x y : ℝ},
+  LE.le.{0} 0 p →
+    LE.le.{0} 0 q →
+      LT.lt.{0} 0 d →
+        LT.lt.{0} 0 D →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} p d) x →
+            LE.le.{0} (HMul.hMul.{0, 0, 0} q d) x →
+              LE.le.{0} (HPow.hPow.{0, 0, 0} t 2) D →
+                LE.le.{0} 0 y →
+                  LE.le.{0}
+                    (HMul.hMul.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} d D) (HAdd.hAdd.{0, 0, 0} p q))
+                        (HDiv.hDiv.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) 2))
+                      (HDiv.hDiv.{0, 0, 0} y x))
+                    y
+'CHSH.Quantum.Shared.Batch.reflect' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.young' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.site_term' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.ip_K' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.contract' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.one_site' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.product_contract' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.product_commute' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.telescope' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.pairing' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.observed' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Packing.split_edge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Packing.bounded_rank' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Packing.sum_edges' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Packing.paid_edge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
