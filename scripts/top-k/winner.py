@@ -1,7 +1,7 @@
 """Choose a winner for ordered top-(n-2) reports using exact arithmetic.
 
 Run with a JSON array of ballots on standard input. Candidate labels are
-0,...,n-1. See notes/top-k-quota.md and notes/top-k-pack.md (n >= 5) and notes/top-k-all.md (n = 3,4).
+0,...,n-1. See notes/top-k-uniform.md and notes/top-k-quota.md (n >= 5) and notes/top-k-all.md (n = 3,4).
 """
 
 from collections import Counter
@@ -10,7 +10,7 @@ from functools import cache
 import json
 import sys
 
-from quota import certify, six
+from quota import certify, six, veto
 
 
 def _ticket(ballots, ranks, pool: set[int], level: dict[int, int] | None = None) -> int:
@@ -39,6 +39,42 @@ def _weighted(ballots, ranks, successor, comparisons):
     targets = {successor[a] for a in cheap}
     level = {a: 0 if a in cheap else 1 if a in targets else 2 for a in pool}
     return _ticket(ballots, ranks, pool, level)
+
+
+def _transfers(ballots, ranks, successor, comparisons, hits):
+    """Simultaneous transfers at L=67/50. Extend the map by the identity."""
+    size, n = len(ballots), len(hits)
+    k = n - 2
+    pool = set(successor)
+    target = [successor.get(a, a) for a in range(n)]
+    donor = [3 * comparisons(a, target[a])[0] < size - hits[a] for a in range(n)]
+    cheap = {a for a in pool if 1000 * comparisons(a, target[a])[0] <= 156 * size}
+    pred = {target[a]: a for a in cheap}
+    if len(pred) != len(cheap):
+        raise ValueError("expected successors on a simple cycle")
+
+    def offer(b, w):
+        if donor[w]:
+            return 0
+        if donor[b]:
+            return 25
+        bw, q = comparisons(b, w)
+        if (b in pred and pred[b] != w and 1000*q > 99*size and
+                30*size < 100*bw < 38*size and 100*comparisons(w, b)[0] > 44*size):
+            return 11
+        return 6 if b in cheap and target[b] == w else 0
+
+    fees = []
+    for row in ranks:
+        a, b = (u for u in range(n) if row[u] == k)
+        transfer = offer(a, b) - offer(b, a)
+        fees.append({a: 100 + transfer, b: 100 - transfer})
+    return fees
+
+
+def _stride(ballots, ranks, successor, comparisons, hits):
+    fees = _transfers(ballots, ranks, successor, comparisons, hits)
+    return veto(ballots, ranks, set(successor), fees, 200)
 
 
 def select(ballots: list[list[int]]) -> tuple[int, str]:
@@ -84,7 +120,7 @@ def select(ballots: list[list[int]]) -> tuple[int, str]:
                 return False
         return True
 
-    uniform = Q(269, 200)
+    uniform = Q(67, 50)
 
     def cycle_rule(L: Q) -> int | None:
         # A necessary graph on the original profile. Every real internal
@@ -128,7 +164,7 @@ def select(ballots: list[list[int]]) -> tuple[int, str]:
                     raise AssertionError("The direct tests forbid short cycles.")
                 if L == uniform:
                     current = {x: successor[x] for x in cycle}
-                    w = _weighted(ballots, ranks, current, comparisons)
+                    w = _stride(ballots, ranks, current, comparisons, hits)
                 else:
                     w = _ticket(ballots, ranks, cycle)
                     # Only this particular ticket winner can use this test.

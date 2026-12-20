@@ -590,6 +590,11 @@ public import LeanSmallProblems.TopKPartners
 public import LeanSmallProblems.TopKQuota
 public import LeanSmallProblems.TopKDonate
 public import LeanSmallProblems.TopKQuotaCut
+public import LeanSmallProblems.TopKStride
+public import LeanSmallProblems.TopKSplit
+public import LeanSmallProblems.TopKContinuous
+public import LeanSmallProblems.TopKUniform
+public import LeanSmallProblems.TopKWeightedVote
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror
