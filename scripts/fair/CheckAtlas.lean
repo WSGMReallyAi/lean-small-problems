@@ -1,4 +1,4 @@
-import LeanSmallProblems.FairAtlasHall
+import LeanSmallProblems.FairAtlasBoth
 
 #print axioms FairMany.Atlas.Forced.mono
 #print axioms FairMany.Atlas.assigned
@@ -49,3 +49,8 @@ import LeanSmallProblems.FairAtlasHall
 #print axioms FairMany.Atlas.two
 #print axioms FairMany.Atlas.hall_gain
 #print axioms FairMany.Atlas.hall_gain_iff
+#print axioms FairMany.Atlas.coalesce
+#print axioms FairMany.Atlas.group_hall
+#print axioms FairMany.Atlas.pair_hall
+#print axioms FairMany.Atlas.pair
+#print axioms FairMany.Atlas.both

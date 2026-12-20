@@ -330,6 +330,9 @@ public import LeanSmallProblems.FairAtlasLocal
 public import LeanSmallProblems.FairAtlasExtreme
 public import LeanSmallProblems.FairAtlasProtect
 public import LeanSmallProblems.FairAtlasHall
+public import LeanSmallProblems.FairAtlasGroups
+public import LeanSmallProblems.FairAtlasPair
+public import LeanSmallProblems.FairAtlasBoth
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
