@@ -644,6 +644,8 @@ public import LeanSmallProblems.TopKContinuous
 public import LeanSmallProblems.TopKUniform
 public import LeanSmallProblems.TopKWeightedVote
 public import LeanSmallProblems.TopKArbitrary
+public import LeanSmallProblems.TopKBelow
+public import LeanSmallProblems.TopKCommittee
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror
