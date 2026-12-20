@@ -495,6 +495,10 @@ public import LeanSmallProblems.RotationAxisDamping
 public import LeanSmallProblems.RotationAxisOrbit
 public import LeanSmallProblems.RotationAxisWindow
 public import LeanSmallProblems.RotationAxisTrace
+public import LeanSmallProblems.RotationAxisPair
+public import LeanSmallProblems.RotationAxisLine
+public import LeanSmallProblems.RotationAxisEnds
+public import LeanSmallProblems.RotationAxisModes
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
