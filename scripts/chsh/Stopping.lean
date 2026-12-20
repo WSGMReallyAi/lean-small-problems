@@ -1,5 +1,5 @@
-import LeanSmallProblems.CHSHSharedStopping
-import LeanSmallProblems.CHSHSharedTransfer
+import LeanSmallProblems.CHSH.SharedStopping
+import LeanSmallProblems.CHSH.SharedTransfer
 set_option pp.universes true
 set_option format.width 110
 #print CHSH.Quantum.Shared.Spectral.excess

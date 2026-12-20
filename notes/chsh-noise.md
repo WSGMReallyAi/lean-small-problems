@@ -103,14 +103,14 @@ $$
 
 ## Lean 范围与复现
 
-[Noise](../LeanSmallProblems/CHSHSharedNoise.lean) 从有限菜单的物理模型证明完整联合 TV 与所有连续线性检验的等价，包括名额、零容差与凸插值。方向空间允许任意有限实维。有限混合按整张 Born 表进行，每个分支的策略空间为 Type 0。有限菜单上一般种子不扩大凸包的解释和无限菜单扩张属纸笔。
+[Noise](../LeanSmallProblems/CHSH/SharedNoise.lean) 从有限菜单的物理模型证明完整联合 TV 与所有连续线性检验的等价，包括名额、零容差与凸插值。方向空间允许任意有限实维。有限混合按整张 Born 表进行，每个分支的策略空间为 Type 0。有限菜单上一般种子不扩大凸包的解释和无限菜单扩张属纸笔。
 
-[Profile](../LeanSmallProblems/CHSHSharedProfile.lean) 核验两人标量优化和零点，以及三人四格问题给定多边形不等式后的判据。符号锥识别、定理 2、推论 3、定理 4 和命题 5 的整体证明在正文。全仓构建和两个新模块内核重放通过，9 条声明仅用标准公理。既有 Erdos677 的 sorry 不在这些证明的依赖中。本轮未完成独立复核、人工核对或针对新定理的查新，前期[文献比较](chsh-cube-audit.md)不涵盖新结果。
+[Profile](../LeanSmallProblems/CHSH/SharedProfile.lean) 核验两人标量优化和零点，以及三人四格问题给定多边形不等式后的判据。符号锥识别、定理 2、推论 3、定理 4 和命题 5 的整体证明在正文。全仓构建和两个新模块内核重放通过，9 条声明仅用标准公理。既有 Erdos677 的 sorry 不在这些证明的依赖中。本轮未完成独立复核、人工核对或针对新定理的查新，前期[文献比较](chsh-cube-audit.md)不涵盖新结果。
 
 在仓库根目录通过 Bash 执行。工具链和依赖以 lean-toolchain 及 lake-manifest.json 为准。
 
 ~~~sh
 lake build
 lake env lean scripts/chsh/Noise.lean | diff -u scripts/chsh/noise.txt -
-lake env leanchecker -v LeanSmallProblems.CHSHShared{Noise,Profile}
+lake env leanchecker -v LeanSmallProblems.CHSH.Shared{Noise,Profile}
 ~~~

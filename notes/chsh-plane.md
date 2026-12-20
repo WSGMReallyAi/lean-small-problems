@@ -153,5 +153,5 @@ Alice 的 Z,X 为反对易自伴对合。标签 e 指定实平面单位向量 n�
 ## 验证范围
 
 - [后续形式化和任意维推广](chsh-sector.md) 已证明两人公共矩阵充要性、三比特构造、四标签最优性、单一分支下的任意人数闭直角等价及新的取等引理。Lean 用逐坐标最大值拼接和算符取等刚性，和上文的部分纸笔证明不同。
-- [CHSHFrame](../LeanSmallProblems/CHSHFrame.lean) 的 disk 独立证明 M=N=I/2 时的上界，甚至允许 Z,X 为反对易自伴压缩。energy 用向量残差平方和得到两个分量的能量界，orth 和 crossed 处理异主交叉项。Trine.branch、axis、strict_gap 是 (4) 中降到标量后的上界、取等和严格差距。
+- [CHSHFrame](../LeanSmallProblems/CHSH/Frame.lean) 的 disk 独立证明 M=N=I/2 时的上界，甚至允许 Z,X 为反对易自伴压缩。energy 用向量残差平方和得到两个分量的能量界，orth 和 crossed 处理异主交叉项。Trine.branch、axis、strict_gap 是 (4) 中降到标量后的上界、取等和严格差距。
 - 第二节给定两组方向的 D 判据、共享随机混合版、一般二阶矩充要条件、三轴完整物理论证和 (5) 仍为纸笔。

@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSpinTwoRows
+import LeanSmallProblems.CHSH.SpinTwoRows
 
 open CHSH.Quantum
 set_option pp.universes true

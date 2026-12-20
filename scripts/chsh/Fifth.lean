@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSpinCluster
+import LeanSmallProblems.CHSH.SpinCluster
 
 open CHSH.Quantum
 set_option pp.universes true

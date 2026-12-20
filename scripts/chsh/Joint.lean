@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHJointParity
+import LeanSmallProblems.CHSH.JointParity
 
 open CHSH.Quantum
 set_option pp.universes true

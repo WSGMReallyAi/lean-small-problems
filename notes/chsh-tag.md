@@ -59,4 +59,4 @@
 
 本轮定向核对了 [Jenčová 式 (1)](https://arxiv.org/abs/math-ph/0511065) 中冯诺依曼代数上的 Donald 恒等式、[数据处理背景](https://ems.press/journals/prims/articles/13174041)及[一般算子代数的熵框架](https://arxiv.org/abs/1107.5460)。相关同时猜测、测量拼接和舍入工作见前稿。没有确认优先权。
 
-[CHSHSharedTag](../LeanSmallProblems/CHSHSharedTag.lean) 中 6 个声明通过目标构建、MCP 诊断与内核重放，仅依赖标准公理。已核验中心化标签核、向量 Bessel 界、允许依赖随机表的应用以及截断和能量转移的两个向量估计。算子谱截断、熵比较、模拟器实现、二元分离及整体速率仍为纸笔证明，尚未独立复核。
+[CHSHSharedTag](../LeanSmallProblems/CHSH/SharedTag.lean) 中 6 个声明通过目标构建、MCP 诊断与内核重放，仅依赖标准公理。已核验中心化标签核、向量 Bessel 界、允许依赖随机表的应用以及截断和能量转移的两个向量估计。算子谱截断、熵比较、模拟器实现、二元分离及整体速率仍为纸笔证明，尚未独立复核。

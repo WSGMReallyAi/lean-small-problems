@@ -22,7 +22,7 @@ $$
 
 只要每个坐标的切片族全有界，任意非负预算下都有 $e_{\rm fin}=e_{\rm loc}$。下确界能否达到要另外检验。单个分支中，旁观者只有两种切片，伙伴切片受有限维单位球控制。正向对有限混合共同细分再取一致极限。反向对每个坐标选有限代表元，逐个替换输入并控制误差，在代表元网格求解后拉回。
 
-[CHSHSharedSlices](../LeanSmallProblems/CHSHSharedSlices.lean) 的 uniform_iff 和 infimum_iff 已用 Lean 核验。代码用共同的任意输入类型，有限检验用同一个有限子集的全部输入组合。任意有限观察集都包含在这种网格中。不同输入类型可通过不交并和各自的回缩编码。
+[CHSHSharedSlices](../LeanSmallProblems/CHSH/SharedSlices.lean) 的 uniform_iff 和 infimum_iff 已用 Lean 核验。代码用共同的任意输入类型，有限检验用同一个有限子集的全部输入组合。任意有限观察集都包含在这种网格中。不同输入类型可通过不交并和各自的回缩编码。
 
 若 $\omega_j$ 是沿坐标 $j$ 所有有限划分的最大切片直径的下确界，则即使切片不全有界，也有纸笔估计
 
@@ -52,7 +52,7 @@ $$X(s)=B(c(s))+\sum_{k\in D}H_k(s_k,c_{-k}(s)),$$
 
 **乘法表** $X(x,y)=txy$，$x,y\in[-1,1]$。若允许 $N\ge1$ 个向量分支，最优 TV 恰为 $t/2^{N+1}$。每个分支只读一侧的旁观者符号，若两侧各有 $a,b$ 个被动分支，则每侧分别有至多 $2^a,2^b$ 种记录。在两轴上各找两个记录相同、间距至少 $2/2^a,2/2^b$ 的输入，模拟表的矩形差为零，目标矩形差至少 $4t/2^N$。上界用固定伙伴与二进制截断。无限级数给可数支撑精确策略。正可见度下，切片秩仅一却有无限多个等价类。
 
-[CHSHSharedProduct](../LeanSmallProblems/CHSHSharedProduct.lean) 已核验有限分支误差、全联合律版本和任意逼近与精确实现的分离。可数级数部分是纸笔说明。
+[CHSHSharedProduct](../LeanSmallProblems/CHSH/SharedProduct.lean) 已核验有限分支误差、全联合律版本和任意逼近与精确实现的分离。可数级数部分是纸笔说明。
 
 **正交表** $X(x,j)=t x e_j$，A 收连续数值 $x\in[-1,1]$，B 选择 $L\ge2$ 个正交单位向量之一。只限制 B 活动的向量分支至多 $r$ 个，A 可用任意有限个。纸笔得到
 
@@ -70,10 +70,10 @@ $$
 使用 Lean LSP MCP 的 lean_local_search 定位全有界覆盖引理。以下定向构建、审计和内核重放通过，15 项声明仅依赖 propext、Classical.choice、Quot.sound。未做全库重建。没有独立审稿、人工核对或本轮系统查新。
 
 ```bash
-lake build LeanSmallProblems.CHSHSharedProduct
+lake build LeanSmallProblems.CHSH.SharedProduct
 lake env lean scripts/chsh/Slices.lean
-lake env leanchecker -v LeanSmallProblems.CHSHSharedSlices
-lake env leanchecker -v LeanSmallProblems.CHSHSharedProduct
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedSlices
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedProduct
 ```
 
 下一步优先形式化正可见度判据和正交表的最优误差，研究精确上端点能否用目标切片直接判定。全笛卡尔输入是现有证明的实质条件，部分观测需要单独处理补全问题。

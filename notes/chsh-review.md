@@ -2,7 +2,7 @@
 
 **新版入口**　[第二版 PDF](chsh-review.pdf) · [逐项回复与追加检索](chsh-round2.md) · [声明原始输出](../scripts/chsh/statements.txt)。下文页码和验证项数针对第一版。
 
-[第一版 PDF](https://github.com/WSGMReallyAi/lean-small-problems/blob/11ce5111277d71d2bbe75037c69ff29abcf9a5ee/notes/chsh-review.pdf) · [第一版 LaTeX](https://github.com/WSGMReallyAi/lean-small-problems/blob/11ce5111277d71d2bbe75037c69ff29abcf9a5ee/notes/chsh-review.tex) · [分模块证明索引](chsh-closure.md) · [审查用 Lean 双向命题](../LeanSmallProblems/CHSHSpinReview.lean) · [公理检查脚本](../scripts/chsh/Review.lean)
+[第一版 PDF](https://github.com/WSGMReallyAi/lean-small-problems/blob/11ce5111277d71d2bbe75037c69ff29abcf9a5ee/notes/chsh-review.pdf) · [第一版 LaTeX](https://github.com/WSGMReallyAi/lean-small-problems/blob/11ce5111277d71d2bbe75037c69ff29abcf9a5ee/notes/chsh-review.tex) · [分模块证明索引](chsh-closure.md) · [审查用 Lean 双向命题](../LeanSmallProblems/CHSH/SpinReview.lean) · [公理检查脚本](../scripts/chsh/Review.lean)
 
 复核稿第 1 版。证明版本固定为 [4d24ee50e3b6605948602485855297d0587a5844](https://github.com/WSGMReallyAi/lean-small-problems/tree/4d24ee50e3b6605948602485855297d0587a5844)。截至本轮检索，尚未找到在相同量词下给出完整分类的先例。已知结果覆盖若干关键部分，尤其三维秩归约和正交三轴的猜测游戏分离。不能据此确认首创。这里的查重是数学结果与文献的比对，未用商业论文库计算文本相似度。
 

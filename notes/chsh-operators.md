@@ -18,11 +18,11 @@
 
 | 源码 | 核心声明 |
 | --- | --- |
-| [CHSHOperator](../LeanSmallProblems/CHSHOperator.lean) | Model、Hits、Allowed、gap_le、gap_cross、necessary |
-| [CHSHQubit](../LeanSmallProblems/CHSHQubit.lean) | alice、bob、coin、state、response、separate |
-| [CHSHRealization](../LeanSmallProblems/CHSHRealization.lean) | Small、realize、compress、attains_iff、quantum_scores、quantum_triples |
-| [CHSHFamilies](../LeanSmallProblems/CHSHFamilies.lean) | envelopes_iff、families_iff |
-| [CHSHBias](../LeanSmallProblems/CHSHBias.lean) | augment_hits、compress_means、flagged_iff、branch_hits、sign_weights |
+| [CHSHOperator](../LeanSmallProblems/CHSH/Operator.lean) | Model、Hits、Allowed、gap_le、gap_cross、necessary |
+| [CHSHQubit](../LeanSmallProblems/CHSH/Qubit.lean) | alice、bob、coin、state、response、separate |
+| [CHSHRealization](../LeanSmallProblems/CHSH/Realization.lean) | Small、realize、compress、attains_iff、quantum_scores、quantum_triples |
+| [CHSHFamilies](../LeanSmallProblems/CHSH/Families.lean) | envelopes_iff、families_iff |
+| [CHSHBias](../LeanSmallProblems/CHSH/Bias.lean) | augment_hits、compress_means、flagged_iff、branch_hits、sign_weights |
 
 ## 必要性直接允许一般压缩
 

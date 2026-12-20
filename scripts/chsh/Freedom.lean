@@ -1,6 +1,6 @@
-import LeanSmallProblems.CHSHSharedIncidence
-import LeanSmallProblems.CHSHSharedBox
-import LeanSmallProblems.CHSHSharedPolygon
+import LeanSmallProblems.CHSH.SharedIncidence
+import LeanSmallProblems.CHSH.SharedBox
+import LeanSmallProblems.CHSH.SharedPolygon
 open CHSH.Quantum.Shared
 set_option pp.universes true
 set_option format.width 106

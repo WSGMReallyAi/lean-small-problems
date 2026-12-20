@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedTree
+import LeanSmallProblems.CHSH.SharedTree
 set_option pp.universes true
 set_option format.width 110
 #print CHSH.Quantum.Shared.Tree.correct

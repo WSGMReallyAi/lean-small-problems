@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedBridge
+import LeanSmallProblems.CHSH.SharedBridge
 
 open CHSH.Quantum CHSH.Quantum.Shared
 set_option pp.universes true

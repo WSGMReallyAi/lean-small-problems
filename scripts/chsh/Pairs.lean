@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedPairGap
+import LeanSmallProblems.CHSH.SharedPairGap
 open CHSH.Quantum.Shared
 set_option pp.universes true
 set_option format.width 106

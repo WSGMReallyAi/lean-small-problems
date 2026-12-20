@@ -2,7 +2,7 @@
 
 Updated verification status. The [Lean development](chsh-closure.md) now covers Theorem 2, finite-dimensional physical realization by a recursive Clifford pair, the four-axis obstruction, the classification in arbitrary ambient dimension, and the local test on at most four axes. The construction below using Pauli matrices remains a separate proof.
 
-This note proves a weighted inequality in three direction dimensions and gives a geometric converse in a closed cap. The first result is [formalized in Lean](../LeanSmallProblems/CHSHSpinThree.lean). The converse below is a mathematical proof. See the [Chinese verification and literature notes](chsh-three.md) for scope and attribution.
+This note proves a weighted inequality in three direction dimensions and gives a geometric converse in a closed cap. The first result is [formalized in Lean](../LeanSmallProblems/CHSH/SpinThree.lean). The converse below is a mathematical proof. See the [Chinese verification and literature notes](chsh-three.md) for scope and attribution.
 
 ## 1. The operator bound
 

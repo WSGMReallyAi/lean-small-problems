@@ -6,7 +6,7 @@
 
 ## 四个条件写在同一个 Lean 定理中
 
-[CHSHSpinAudit](../LeanSmallProblems/CHSHSpinAudit.lean) 的 `CHSH.Quantum.Paper.classification` 同时给出 (a) ↔ (b)、(b) ↔ (c)、(c) ↔ (d)。证明复用原几何分类。第二套表述着重排除以下偏差。
+[CHSHSpinAudit](../LeanSmallProblems/CHSH/SpinAudit.lean) 的 `CHSH.Quantum.Paper.classification` 同时给出 (a) ↔ (b)、(b) ↔ (c)、(c) ↔ (d)。证明复用原几何分类。第二套表述着重排除以下偏差。
 
 * `Paper.Model` 在整个 E 上施加 Clifford 关系，用逐点方程和范数写收缩与对易。相关值是有符号的期望，不取绝对值或平方。对称性把它变回旧的内积。没有完备性、维数或张量分解假设。
 * `Paper.OnlyOne` 要求不同接收者的任意两项至少一项是标量。若有一项非标量，它的所有者就是整表唯一可能的例外。若全是标量，包括空标签、空接收者，原定义中的额外点足够。`single_iff` 在策略层证明等价。
@@ -16,7 +16,7 @@
 
 ## 全标量最坏误差与压力测试
 
-[CHSHSpinSharp](../LeanSmallProblems/CHSHSpinSharp.lean) 对非空、有限维张成的单位方向族给出 `Spin.scalar_threshold`。对 0≤δ≤1，任意所有权和策略都能在同一空间、同一 Alice 表示下用全标量回复逼近到逐项误差 δ，当且仅当存在单位中心使全部绝对投影 ≥1−δ。标签可以无限多。
+[CHSHSpinSharp](../LeanSmallProblems/CHSH/SpinSharp.lean) 对非空、有限维张成的单位方向族给出 `Spin.scalar_threshold`。对 0≤δ≤1，任意所有权和策略都能在同一空间、同一 Alice 表示下用全标量回复逼近到逐项误差 δ，当且仅当存在单位中心使全部绝对投影 ≥1−δ。标签可以无限多。
 
 下界来自同一接收者的全 1 表。它由零分支向量实现。将任意全标量近似复制给两个接收者后，至少有一份完全被动，给出共同中心。下界允许近似策略更换空间与表示。这张表本身能由一个活动接收者精确实现，故无法用它证明一个活动接收者的最优误差。上界来自第二版命题 7。
 
@@ -40,8 +40,8 @@ lake env lean scripts/chsh/Review.lean > /tmp/chsh-old.txt
 diff -u scripts/chsh/axioms.txt /tmp/chsh-old.txt
 lake env lean scripts/chsh/Audit.lean > /tmp/chsh-new.txt
 diff -u scripts/chsh/audit.txt /tmp/chsh-new.txt
-LEAN_NUM_THREADS=2 lake env leanchecker -v LeanSmallProblems.CHSHSpinGlobal \
-  LeanSmallProblems.CHSHSpinLocal LeanSmallProblems.CHSHSpinReview \
-  LeanSmallProblems.CHSHSpinApprox LeanSmallProblems.CHSHSpinAudit \
-  LeanSmallProblems.CHSHSpinSharp
+LEAN_NUM_THREADS=2 lake env leanchecker -v LeanSmallProblems.CHSH.SpinGlobal \
+  LeanSmallProblems.CHSH.SpinLocal LeanSmallProblems.CHSH.SpinReview \
+  LeanSmallProblems.CHSH.SpinApprox LeanSmallProblems.CHSH.SpinAudit \
+  LeanSmallProblems.CHSH.SpinSharp
 ```

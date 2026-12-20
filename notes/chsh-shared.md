@@ -19,13 +19,13 @@ Alice 测实 Clifford 方向，接收者可有任意多个设置，每个设置�
 
 ## 复核范围
 
-- [Shared](../LeanSmallProblems/CHSHShared.lean)、[Filter](../LeanSmallProblems/CHSHSharedFilter.lean)、[POVM](../LeanSmallProblems/CHSHSharedPOVM.lean)、[Model](../LeanSmallProblems/CHSHSharedModel.lean)、[Dual](../LeanSmallProblems/CHSHSharedDual.lean) 验证有限归并、零质量分支、测量反向重构（含边界）、矩的必要性、有限维提取及对偶上界。quantum_iff 的输入是指定的有限分支类型、公共有限输出字母、公共 Bell 表示及读出映射，实际使用时系数由 joint 指定。分支类型的选择、随机响应细化、有限锥强对偶和无限紧性是纸笔论证。
-- [Switch](../LeanSmallProblems/CHSHSharedSwitch.lean)、[Distance](../LeanSmallProblems/CHSHSharedDistance.lean)、[Fixed](../LeanSmallProblems/CHSHSharedFixed.lean) 证明第 7 页平面凸包判据和两个向量最短距离。[Game](../LeanSmallProblems/CHSHSharedGame.lean) 证明独立伯努利胜场数的单调支配、似然检验最优性和有限种子混合下的检验界。物理解释、联合 TV 转换、普适分类、多方角度公式和重复实验的操作等号仍为纸笔证明。未确认文献优先权。
+- [Shared](../LeanSmallProblems/CHSH/Shared.lean)、[Filter](../LeanSmallProblems/CHSH/SharedFilter.lean)、[POVM](../LeanSmallProblems/CHSH/SharedPOVM.lean)、[Model](../LeanSmallProblems/CHSH/SharedModel.lean)、[Dual](../LeanSmallProblems/CHSH/SharedDual.lean) 验证有限归并、零质量分支、测量反向重构（含边界）、矩的必要性、有限维提取及对偶上界。quantum_iff 的输入是指定的有限分支类型、公共有限输出字母、公共 Bell 表示及读出映射，实际使用时系数由 joint 指定。分支类型的选择、随机响应细化、有限锥强对偶和无限紧性是纸笔论证。
+- [Switch](../LeanSmallProblems/CHSH/SharedSwitch.lean)、[Distance](../LeanSmallProblems/CHSH/SharedDistance.lean)、[Fixed](../LeanSmallProblems/CHSH/SharedFixed.lean) 证明第 7 页平面凸包判据和两个向量最短距离。[Game](../LeanSmallProblems/CHSH/SharedGame.lean) 证明独立伯努利胜场数的单调支配、似然检验最优性和有限种子混合下的检验界。物理解释、联合 TV 转换、普适分类、多方角度公式和重复实验的操作等号仍为纸笔证明。未确认文献优先权。
 - 全仓构建通过，既有 Erdos677 的 sorry 与此证明无关。九个模块内核重放通过，38 项审计仅标准三公理。后续可先查重多方平面阈值和切换效应，再将全奇偶相关向量与联合分布的对应形式化。
 
 ```sh
-lake build LeanSmallProblems.CHSHSharedFixed LeanSmallProblems.CHSHSharedGame
+lake build LeanSmallProblems.CHSH.SharedFixed LeanSmallProblems.CHSH.SharedGame
 lake env lean scripts/chsh/Shared.lean > /tmp/shared.txt
 diff -u scripts/chsh/shared.txt /tmp/shared.txt
-lake env leanchecker -v LeanSmallProblems.CHSHShared{,Filter,POVM,Model,Dual,Game,Switch,Distance,Fixed}
+lake env leanchecker -v LeanSmallProblems.CHSH.Shared{,Filter,POVM,Model,Dual,Game,Switch,Distance,Fixed}
 ```

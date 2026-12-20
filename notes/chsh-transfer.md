@@ -91,8 +91,8 @@
 
 ## 五、Lean 覆盖与未闭合处
 
-- [Spectral](../LeanSmallProblems/CHSHSharedSpectral.lean) 改用连续函数 \(Q(t)=\sqrt{(t-a)_+},R(t)=1/\max(t,a)\)。已核验 \(QRT=Q\)、范数、交换、整份报告的得分算子上界及抽象 Dini 步骤。
-- [Stopping](../LeanSmallProblems/CHSHSharedStopping.lean) 核验首个冲突分裂、按支持集分解、按首末位置分组与模式计数、余项衰减及 C* 代数中的极限公式 high_part。
-- [Transfer](../LeanSmallProblems/CHSHSharedTransfer.lean) 核验相对开盒的有限覆盖、价格恒等式、截断与距离的标量估计。
+- [Spectral](../LeanSmallProblems/CHSH/SharedSpectral.lean) 改用连续函数 \(Q(t)=\sqrt{(t-a)_+},R(t)=1/\max(t,a)\)。已核验 \(QRT=Q\)、范数、交换、整份报告的得分算子上界及抽象 Dini 步骤。
+- [Stopping](../LeanSmallProblems/CHSH/SharedStopping.lean) 核验首个冲突分裂、按支持集分解、按首末位置分组与模式计数、余项衰减及 C* 代数中的极限公式 high_part。
+- [Transfer](../LeanSmallProblems/CHSH/SharedTransfer.lean) 核验相对开盒的有限覆盖、价格恒等式、截断与距离的标量估计。
 
 Lean MCP 使用 lean_local_search 与 lean_diagnostic_messages。三个模块最终诊断为空，定向构建及 leanchecker 重放通过，29 项类型和公理输出只有标准公理。MCP 退出清理有事件循环警告。尚未把每组算子词的寄存器实现、前缀两个范数界、碰撞求和与原物理源的翻译全部接成 Lean 总定理。六条定理仍含纸笔证明。未运行枚举或 SDP，未作本轮专项查重或独立复核。

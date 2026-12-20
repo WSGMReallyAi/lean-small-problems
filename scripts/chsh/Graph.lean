@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedGraph
+import LeanSmallProblems.CHSH.SharedGraph
 set_option pp.universes true
 set_option format.width 110
 #print CHSH.Quantum.Shared.Graph.Free

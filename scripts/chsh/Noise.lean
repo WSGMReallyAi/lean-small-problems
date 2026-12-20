@@ -1,5 +1,5 @@
-import LeanSmallProblems.CHSHSharedNoise
-import LeanSmallProblems.CHSHSharedProfile
+import LeanSmallProblems.CHSH.SharedNoise
+import LeanSmallProblems.CHSH.SharedProfile
 open CHSH.Quantum.Shared
 set_option pp.universes true
 set_option format.width 108

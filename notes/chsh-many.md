@@ -1,6 +1,6 @@
 # 任意接收者集合上的 CHSH 与联合信号预算
 
-[Lean 源码](../LeanSmallProblems/CHSHMany.lean) · [双接收者问题](chsh.md)
+[Lean 源码](../LeanSmallProblems/CHSH/Many.lean) · [双接收者问题](chsh.md)
 
 后续见[深入查重与一般路径定理先例](chsh-literature.md)及[量子投影](chsh-quantum.md)。
 

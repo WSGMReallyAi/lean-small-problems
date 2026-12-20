@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSpinApprox
+import LeanSmallProblems.CHSH.SpinApprox
 
 -- The definitions are unfolded once. The theorem headers retain all universe
 -- levels and implicit binders. Use #print in the final section for proof terms.

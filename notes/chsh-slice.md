@@ -69,6 +69,6 @@ $$
 
 ## 复核
 
-[Slice](../LeanSmallProblems/CHSHSharedSlice.lean) 证明单行范围、独立翻号下的联合模式和给定区分射线时的满球判据。[Energy](../LeanSmallProblems/CHSHSharedEnergy.lean) 从完整 Born 概率证明逐行 TV 预算、单一测试表等价及向量分裂构造。Lean 采用带符号标量组预算的凸包，按伙伴合并成上述非负变量的等价改写是纸笔推导。第 7–10 页的森林、平面几何、名额公式和一般依赖算法尚未形式化。没有对任意量子源做分类，未独立查新或认定优先权。
+[Slice](../LeanSmallProblems/CHSH/SharedSlice.lean) 证明单行范围、独立翻号下的联合模式和给定区分射线时的满球判据。[Energy](../LeanSmallProblems/CHSH/SharedEnergy.lean) 从完整 Born 概率证明逐行 TV 预算、单一测试表等价及向量分裂构造。Lean 采用带符号标量组预算的凸包，按伙伴合并成上述非负变量的等价改写是纸笔推导。第 7–10 页的森林、平面几何、名额公式和一般依赖算法尚未形式化。没有对任意量子源做分类，未独立查新或认定优先权。
 
 本轮使用 Lean MCP 的 lean_local_search，定向构建和内核重放通过，16 项仅标准公理，未运行组合枚举。复核命令见英文稿末页。

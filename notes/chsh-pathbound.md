@@ -90,4 +90,4 @@
 
 ## 核验
 
-[Edges](../LeanSmallProblems/CHSHSharedEdges.lean) 验证正极体紧性、极点恢复及修复等价，[PathBound](../LeanSmallProblems/CHSHSharedPathBound.lean) 验证几何衰减、望远镜、均方根和耦合标量式。两个模块定向构建、leanchecker 重放、Lean MCP 的 lean_diagnostic_messages 和 17 项公理审计通过。算子论、量子实现、图应用、TV 分类、计算性仍为纸笔推导。没有执行枚举或 SDP，未做独立复核和本轮专项查重。
+[Edges](../LeanSmallProblems/CHSH/SharedEdges.lean) 验证正极体紧性、极点恢复及修复等价，[PathBound](../LeanSmallProblems/CHSH/SharedPathBound.lean) 验证几何衰减、望远镜、均方根和耦合标量式。两个模块定向构建、leanchecker 重放、Lean MCP 的 lean_diagnostic_messages 和 17 项公理审计通过。算子论、量子实现、图应用、TV 分类、计算性仍为纸笔推导。没有执行枚举或 SDP，未做独立复核和本轮专项查重。

@@ -51,7 +51,7 @@ $$
 - [Heunen、Fritz、Reyes，定理 1](https://arxiv.org/abs/1310.3698) 实现任意联合可测性图。[McNulty](https://arxiv.org/abs/2511.15954) 研究测量不相容鲁棒性的图界。这里的边权是给定共享态上对方预测两个答案的错误率上限。
 - 量子并集界和序贯测量的来源见[上轮核查](chsh-reverse.md)。此次未找到直接给出该完整 TV 双侧界的命题。检索不穷尽，不能确认首创。
 
-[Load](../LeanSmallProblems/CHSHSharedLoad.lean) 核验拆列和双随机补全、容量和、精确概率抽样及加权核上的选边概率。[Peel](../LeanSmallProblems/CHSHSharedPeel.lean) 核验顺序阈值等价、顺序失败时提取抽样子问题、入射计数、标记比较和标量误差步骤。量子源及其物理观测翻译、由完整 TV 推出统计量误差、无限紧性、二元变体仍为纸笔。未经独立复核和人工核对。
+[Load](../LeanSmallProblems/CHSH/SharedLoad.lean) 核验拆列和双随机补全、容量和、精确概率抽样及加权核上的选边概率。[Peel](../LeanSmallProblems/CHSH/SharedPeel.lean) 核验顺序阈值等价、顺序失败时提取抽样子问题、入射计数、标记比较和标量误差步骤。量子源及其物理观测翻译、由完整 TV 推出统计量误差、无限紧性、二元变体仍为纸笔。未经独立复核和人工核对。
 
 两模块定向构建、内核重放通过，15 项声明仅见标准三公理。Lean MCP 的 lean_local_search 定位 Mathlib 双随机分解定理，lean_diagnostic_messages 两文件均通过，退出时 Python 异步清理警告。未重建全库，未枚举实例。
 

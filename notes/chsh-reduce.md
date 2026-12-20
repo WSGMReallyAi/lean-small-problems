@@ -68,4 +68,4 @@
 
 ## 验证边界
 
-[Reduce](../LeanSmallProblems/CHSHSharedReduce.lean) 验证公共收缩、列预算转移、单分组包含及单位行刚性。[Density](../LeanSmallProblems/CHSHSharedDensity.lean) 验证删除恒等式、子集平均、分散边权取等与可行、两两平均和联合上界。Lean 中每条无序边计两次。两个模块经定向 Lake 构建、leanchecker 重放，[14 项审计](../scripts/chsh/reduce.txt) 仅见标准公理。菜单极大细分分类、单边见证到最优值、量子实现及多站误差推论仍有纸笔步骤。本轮未做新查重，未经独立复核与人工核对。
+[Reduce](../LeanSmallProblems/CHSH/SharedReduce.lean) 验证公共收缩、列预算转移、单分组包含及单位行刚性。[Density](../LeanSmallProblems/CHSH/SharedDensity.lean) 验证删除恒等式、子集平均、分散边权取等与可行、两两平均和联合上界。Lean 中每条无序边计两次。两个模块经定向 Lake 构建、leanchecker 重放，[14 项审计](../scripts/chsh/reduce.txt) 仅见标准公理。菜单极大细分分类、单边见证到最优值、量子实现及多站误差推论仍有纸笔步骤。本轮未做新查重，未经独立复核与人工核对。
