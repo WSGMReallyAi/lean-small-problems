@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Visible flags and prediction},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{ee86fe72eb51859284ee0f30f5c1d3e2f99aa539}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH/#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}VISIBLE FLAGS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\pre}[2]{\href{\base/notes/chsh-#1.pdf}{#2}}
+\newcommand{\ls}{\lesssim}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pack}{L_{\rm pack}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ST}{\operatorname{STAB}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\Idop}{\mathbf I}
+\newcommand{\ch}{\chi_{\rm f}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\cb}{\mathfrak M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\prc}{\gamma}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\flag}{\mathcal F}
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE\quad / \quad QUANTUM SIDE INFORMATION\par}
+\vspace{12pt}
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Visible flags and prediction\par}
+{\sffamily\large\color{muted}Coupling intervals, sharp setting counts and signed tests\par}
+\medskip
+
+\step{Experiment.} Alice has one observed classical output $a$ (a flag). A spectator chooses one of $n$ settings $i$, with arbitrary finite answers $b$. A partner chooses $y$ with answer $v$. We allow arbitrary commuting quantum sources. An auxiliary test is a separate partner measurement that reports guesses for all spectator settings at once. Each row $s$ of the menu specifies unconditional lower bounds $b_{si}$ on success. Different rows can use different measurements. These reports are outside the observed table.
+
+\step{Distance.} Take the maximum total variation over observed input pairs and then minimize over simulators with shared randomness and at most one active receiver given the seed. The fixed, best fixed and switching rules all give ordinary locality here. Conditional on the seed, Alice and the active receiver have one joint law per receiver input with the same Alice marginal. Sampling Alice first gives a local realization. Conversely deterministic assignments are available in all three rules. For the original binary Alice model this covers one measured direction, including relabellings. Larger classical flags refer to the corresponding classical extension.
+\barbox{\textbf{Findings.} With two observed binary partner inputs the exact table distance is a convex minimization in one variable per flag. With $r$ flags at most $r+1$ spectator settings matter. A binary flag can strictly increase worst TV. For separate uniform pair tests we compute the new worst value.}
+\step{Other scopes.} We give obstructions when either the number of partner inputs or their answer counts grow, finite test criteria without attainment, an exact first-order prediction class for any number of binary settings, and a repair algorithm with explicit information assumptions. The scalar and operator components verified by Lean are listed on the last page.
+\entry{Earlier drafts\quad \pre{pathbound}{Two-setting coupling and prices}\quad
+\pre{prices}{Moment program}\quad \pre{bins}{Graphs and repair}\quad \pre{shared}{Simulation}.}
+
+\page{Exact distance with a visible flag}
+Let $y=1,2$ and $v=\pm1$. Write $p_a=P(a)$ and omit null flags. In the conditional table at $a$ set
+\[
+ m_{yb}^{ai}=\sum_v vP(b,v\mid i,y,a),\quad
+ l_{ai}=\tfrac12\sum_b|m_{1b}^{ai}+m_{2b}^{ai}|,\quad
+ u_{ai}=1-\tfrac12\sum_b|m_{1b}^{ai}-m_{2b}^{ai}|.
+\]
+Assume no signalling including at each conditional table.
+\barbox{\textbf{Theorem 1.} The minimum possible distance, even allowing simulators to change the flag probabilities, is
+\[
+ D=\tfrac12\min_{t\in[0,1]^r}\max_i
+      \sum_a p_a\dist(t_a,[l_{ai},u_{ai}]).
+\]
+An optimizer can keep the flag probabilities unchanged.}
+\step{Upper bound.} At fixed $a$, a hidden pair of partner signs with their given means $\mu_1,\mu_2$ is specified by its agreement probability $t_a$. Conditional coupling separately at each answer $b$ gives the feasible interval $[l_{ai},u_{ai}]$. All intervals are inside $[|\mu_1+\mu_2|/2,1-|\mu_1-\mu_2|/2]$. Clamp $t_a$ to this outer interval at no cost.
+
+If $t_a<l_{ai}$, shrink the positive and negative parts of $m_{1b}^{ai}+m_{2b}^{ai}$ each by total $l_{ai}-t_a$, keeping each difference fixed and leaving the spectator law unchanged. The clamp ensures enough mass. The inequality $|m_1+m_2|+|m_1-m_2|\le2P(b|i,a)$ persists. Each of the two contexts costs $(l_{ai}-t_a)/2$. If $t_a>u_{ai}$, shrink the difference instead. This preserves both means. Condition on the common hidden pair to combine all spectator settings, and mix with weights $p_a$.
+
+\step{Dual variables.} Let $q$ be a distribution on settings. At every $a,i$ choose $\alpha_{ai},\beta_{ai}\ge0$ with $\alpha_{ai}+\beta_{ai}\le q_i$ and $\sum_i\alpha_{ai}=\sum_i\beta_{ai}$ for each $a$. The right side of Theorem 1 equals
+\[
+ \tfrac12\max_{q,\alpha,\beta}\sum_{ai}p_a(\alpha_{ai}l_{ai}-\beta_{ai}u_{ai}).
+\]
+Indeed one may minimize over unrestricted $t_a$. Linearize each distance as the maximum of $0,l-t,t-u$ and dualize the resulting finite linear program. The free variables give precisely the balances.
+\entry{These intervals describe the full observed distribution. They need no assumption about access to the flag by a party making auxiliary guesses.}
+
+\page{A matching witness and a setting cutoff}
+\step{Lower bound for Theorem 1.} Draw $i$ with mass $q_i$ and $y$ uniformly. Score in $[0,1]$ by mixing three rules after reading the flag. Conditional on $i,a$, use probabilities $\alpha_{ai}/q_i,\beta_{ai}/q_i$ and the leftover mass, omitting $q_i=0$.
+\begin{itemize}
+\item Guess $v$ by the sign of the sum in $l_{ai}$.
+\item Guess it by the sign of the difference in $u_{ai}$, reversed at $y=2$.
+\item Give constant score $3/4$.
+\end{itemize}
+For a deterministic local strategy with fixed flag, the two hidden signs agree or disagree. In the former case the first rule scores at most one and the second exactly $1/2$ in expectation over $y$. In the latter case interchange the bounds. Balance gives a local ceiling $3/4$ at every flag. The observed excess is exactly the dual objective by the definitions of $l,u$. The maximum context TV dominates this excess for every local law, proving the theorem.
+
+\barbox{\textbf{Theorem 2.} At most $r+1$ spectator settings retain the exact distance. One may merge their answers to at most $2^r$ values each. For worst distance over passing sources the retained settings can use binary answers, assuming each originally has room for two.}
+
+Split $q_i$ into masses on role vectors $s\in\{-1,0,1\}^r$ with the given one-flag marginals (use a product conditional on $i$). The LP is now a probability on $(i,s)$ with $\av s=0$ and a linear payoff. A basic optimum has at most $r+1$ atoms by rank. Each role requires one sign function of $b$ per flag. If an input has multiple roles, at each flag cancel any overlapping positive and negative masses first. This cannot decrease the objective since $l\le u$. Merge by the resulting sign vector. The same witness survives, and local processing cannot increase distance.
+
+For a worst-case source one can instead make a flagged direct sum of the conditional states. Give both parties the flag internally, and use just the selected binary sign at the spectator. Apply the same conditional functions to all auxiliary guesses, which only improves success. Restore omitted settings with constants. This constructs a legal new source in the unrestricted model. Thus optimize over projected menus on at most $r+1$ settings. For a single binary Alice flag, three suffice.
+\entry{The change of source in the last paragraph is specific to worst-case optimization. The fixed-table merge uses only the local answer and input.}
+
+\page{Uniform pair tests with a binary flag}
+For every pair impose a separate test requiring success $(1+d)/2$ on both settings, $0\le d\le1$, with no other requirements. Define
+\[
+ F(x)=\frac{v+\sqrt{1-v^2}-1}{4},\quad
+ v=\max(x,1/\sqrt2),\quad
+ G(p)=pF\big((1-(1-d)/p)_+\big),\quad G(0)=0.
+\]
+Here $G$ uses the displayed expression only for $p>0$. With no flag the worst value is $F(d)$ by \pre{pathbound}{the pair theorem}, p.~14. Indeed the threshold cosine is $(2d^2-1)_+$.
+\barbox{\textbf{Theorem 3.} With two binary partner inputs, one binary Alice flag of freely chosen law, and $n\ge3$, all three worst errors equal
+\[
+ \boxed{\displaystyle\max_{0\le p\le1}\big[G(p)+\tfrac12G(1-p)\big].}
+\]}
+\step{Conditional constraint.} A flag of mass $p>0$ must pass the pair demands with bias at least $(1-(1-d)/p)_+$ after fair replacements, since success elsewhere is at most one. Thus its conditional distance is at most $G(p)/p$. A balanced part of the witness active on mass $h$ of the settings contributes at most $hG(p)$ by renormalizing the active part.
+
+\step{Small balanced supports.} Write $q=1-p$. At a basic optimum the role vectors in the plane are affinely independent with zero in their relative interior. A singleton gives zero. Two vectors must be antipodal with equal weights. The same pair of settings is involved at both flags. Its contribution is at most $F(d)$ by the two-setting bound with a flag. To see this also for large alphabets, encode the selected sign separately at each flag as on page 3, then use \pre{pathbound}{p.~8} with the spectator pair binary. A repeated input gives no positive pair violation.
+
+A triangle cannot contain zero or an antipodal pair. The nonzero vectors are four axial and four diagonal points. Three of either kind contain opposite points. With two axial points, reflect and swap axes to put them at $(1,0),(0,1)$. The third has to be $(-1,-1)$ with all masses $1/3$. This gives at most $2(G(p)+G(q))/3$, bounded by the larger of the two orders in the formula.
+\entry{The conditional bound uses the original unconditioned success budget and the maximum possible success outside the chosen flag.}
+
+\page{Attainment and the cost of ignoring Alice}
+With two diagonal points they must be adjacent. Take them to be $(-1,1),(-1,-1)$. The third is $(1,0)$ and the masses are $1/4,1/4,1/2$. The first flag is active everywhere, the second on half the mass. The upper bound is $G(p)+G(q)/2$ up to exchanging flags. This completes the upper bound, including the antipodal case by choosing $p=1$ in the maximum.
+
+\step{Inverse construction.} Use three spectator settings $A,B,C$. At the first flag, of mass $p$, use a maximally entangled qubit pair, with $A$ on one real axis and $B=C$ on the other. At the second flag use $B,C$ as the two axes and $A$ constant. For mass $s>0$ take half-angle cosine
+\[
+ v_s=\max(1/\sqrt2,\ 1-(1-d)/s).
+\]
+The partner's observed inputs are the normalized sum and difference of the two axes. The matching CHSH game wins with probability $3/4+F(v_s)$ by direct inner products. The signs in the two rules of page 3 can implement this game, with the first axis used in the sum rule and the other in the difference rule. When the difference vanishes use any perpendicular unit direction.
+
+The pairs $AB,AC$ have a simultaneous perfect guess at the second flag, and $BC$ at the first. At the other flag guess both by the bisector sign, achieving bias $v_s$ on each. Thus every pair passes. Additional settings are constant and each individual nonconstant axis has a perfect guess. The witness with input masses $1/2,1/4,1/4$ uses CHSH on $A$ versus the two copies $B,C$ in the first flag, and on $B,C$ in the second, giving idle reward $3/4$ at $A$ there. Its excess proves attainment.
+
+\barbox{\textbf{Strict separation.} Put $d=124/125$ and $p=4/5$. Then $v_p=99/100$, $v_q=24/25$ and
+\[
+ \tfrac45 F(99/100)+\tfrac1{10}F(24/25)>F(124/125).
+\]
+The radical comparison is checked by \texttt{Flags.flag\_gap}. Thus three settings can be necessary even for a binary flag.}
+\entry{This calculation concerns a single visible flag. Private shared randomness of the two receivers with an independent Alice is already allowed by the original pair theorem.}
+
+\page{Two independent failures of the pair formula}
+Here Alice is deterministic. For any bounded score in $[0,1]$ under a fixed input distribution its excess over the local value lower bounds maximum context TV. We use two standard Bell constructions to test the proposed extension.
+
+\step{One more input.} Take three real qubit axes at $0,60,120$ degrees with a maximally entangled pair. Give the partner three observed axes at $30,90,150$ degrees. Test the six consecutive edges around the half-circle, closing with the initial axis reversed. A deterministic local assignment loses at least one edge by sign parity. The quantum winning probability on each edge is $(2+\sqrt3)/4$. This is the three-link \href{https://doi.org/10.1103/PhysRevLett.64.22}{Braunstein--Caves chain}.
+
+All three separate pair tests of bias $d=\sqrt3/2$ pass by the sign-corrected bisector measurement. Yet
+\[
+ D\ \ge\ (2+\sqrt3)/4-5/6
+ = (3\sqrt3-4)/12 > F(\sqrt3/2).
+\]
+All answers are binary. Taking just two observed partner settings instead gives exactly $F(d)$ in the worst case for this menu.
+
+\step{One more answer.} Take two inputs per side with three answers, with no auxiliary demands. Use the \href{https://doi.org/10.1103/PhysRevLett.88.040404}{CGLMP} expression. For deterministic outcomes $A_i,B_j$ modulo three put
+\[
+ D_{11}=A_1-B_1,\quad D_{21}=B_1-A_2-1,\quad
+ D_{22}=A_2-B_2,\quad D_{12}=B_2-A_1.
+\]
+Add the four expectations of $\one_{D=0}-\one_{D=-1}$. The local ceiling is two since the four residues sum to $-1$ and three zeros force a minus one.
+
+On the maximally entangled qutrit pair take Fourier basis vectors with entries $3^{-1/2}e^{2\pi i k(a+\alpha_i)/3}$ and $3^{-1/2}e^{2\pi i k(-b+\beta_j)/3}$, $k=0,1,2$, $\alpha=(0,1/2)$, $\beta=(1/4,-1/4)$. Each positive event has probability $(1+\sqrt3)^2/9$, each negative one $1/9$, by summing three phases. The value is $4(3+2\sqrt3)/9>2\sqrt2$. Thus $D\ge(4(3+2\sqrt3)/9-2)/8>F(0)$ since each term has oscillation two.
+\entry{The Bell inequalities are established results. The comparisons concern this prediction-constrained TV question. Neither example needs incompatible Alice inputs.}
+
+\page{Arbitrary finite observed alphabets}
+There is still a finite exact reduction for the general visible-flag table. Let the partner have answer sizes $d_y$, put $Z=\prod_y d_y$, $L=\sum_y d_y$. The hidden variable is $(a,z)$ with $z$ an assignment of all partner answers. Write $Q_{az}$ for its law. For every spectator input $i$ choose nonnegative $R^i_{azb}$ with $\sum_b R^i_{azb}=Q_{az}$. Approximate the observed laws by the marginals $(a,z_y,b)$. Minimizing the maximum context TV is a linear program, by locality and conditional sampling.
+
+\step{Settings.} For a trial distance, each $i$ gives a convex compact feasible set in the $rZ-1$ dimensional simplex. Helly gives at most $rZ$ inputs retaining the exact distance, by taking the maximum of the finite sublist optima. This also applies to worst cases with projected old tests, since deleted spectator settings can be restored with constants.
+
+\step{Smallest merge for a fixed table.} For merges on the spectator side the dual is
+\[
+ \max_{\lambda,f}\left[
+ \sum_{iyabv}P(a,b,v|i,y) f_{iyabv}
+ -\max_{a,z}\sum_i\max_b\sum_y f_{iyab,z_y}\right],
+\]
+where $\lambda$ is a probability on contexts and $0\le f_{iyabv}\le\lambda_{iy}$. This follows by finite minimax with deterministic assignments. The smallest common answer cap equals the minimum, over optimal certificates, of the maximum over $i$ of the number of distinct columns $(f_{iyabv})_{yav}$ as $b$ varies. Indeed a certificate on the merged table pulls back to constant columns on each fiber. Conversely equal columns can be merged with the same certificate. The same reasoning for simultaneous two-sided merges requires constancy on both sets of fibers.
+
+Freeze the maximizing certificate's $\lambda$ and $h_{iaz}=\max_b\sum_y f_{iyab,z_y}$. Each column may maximize its reward at a vertex of a common box in $rL$ dimensions cut by $rZ$ inequalities. This gives a uniform cap $\binom{2rL+rZ}{rL}$. For fixed finite sizes, existence of a smaller cap for all no-signalling laws is a real closed field question by this formula. This does not decide the best universal quantum cap.
+
+\step{Two binary partner inputs.} For independent Alice two answers on both sides suffice after restriction by the interval argument, and are needed when TV is positive. With any finite flag the bound on settings improves to $r+1$ on page 3.
+\entry{No exhaustive search is needed for these deductions. The LP computes fixed-table distance. The worst-case quantum optimization outside the solved classes is a separate question.}
+
+\page{Old tests without attainment}
+Return to independent Alice and two observed binary partner inputs. There are $n\ge2$ spectator settings. Put $x_i=(2b_i-1)_+$ for a demand $b$, and
+\[
+ v_{ij}(b)=\left[x_i x_j-\sqrt{(1-x_i^2)(1-x_j^2)}\right]_+,
+ \qquad c_{ij}=\sup_{b\in S}v_{ij}(b).
+\]
+For nonempty $S$ let $m=\min_{i<j} c_{ij}$. The pair theorem gives worst distance
+\[
+ f(m)=\big(\sqrt{2+2m}+\sqrt{2-2m}-2\big)/8 .
+\]
+This follows by selecting the largest lower and smallest upper coupling endpoints, then applying the two-setting angular bound. The reverse construction takes the maximizing pair and makes all other settings constant. See \pre{pathbound}{the full proof}, pp.~7--8 and 14.
+\barbox{\textbf{Theorem 4.} A finite subfamily of the original menu preserves the value exactly if and only if every pair with $c_{ij}=m$ attains its supremum in the original menu. When possible, at most $\binom n2$ rows suffice.}
+Indeed $f$ is strictly decreasing on $[0,1]$, as can be seen by squaring the sum of the two radicals. Every retained pair threshold must therefore reach $m$. Each minimizing pair needs a maximizing row. For each remaining pair one row strictly above $m$ exists. Conversely collecting these choices suffices. The smallest exact count is the minimum cover of the pairs by sets $\{ij:v_{ij}(b)\ge m\}$, with the empty-menu convention if $m=0$.
+
+\step{Approximation.} For each pair take a row above $c_{ij}-\delta$, for $\delta>0$. This increases the worst value by at most $\sqrt{2\delta}/8$ by dropping the change of the increasing radical. Thus $\delta=32\eps^2$ suffices. The count stays $\binom n2$ regardless of how the suprema are approached. For two settings let equal biases increase strictly to one. No finite subfamily of these rows attains the zero worst error. Countably many always suffice exactly, by taking the union of the approximations with $\delta\downarrow0$.
+\entry{One can always choose finitely many rows in the closure. This page requires the retained rows to belong to the original menu.}
+
+\page{A first-order price for any number of settings}
+Use one spectator with $n$ binary settings. Keep the partner algebra fixed within each source. Let $w\ge0$, $W=\sum w_i\le1$. Write $h_\sigma(w)$ for the best success price of one joint report and $\gamma_S(w)$ for its infimum over passing sources. Let $R_i$ be the supremum of $x_i=(2b_i-1)_+$ among the old rows (zero for an empty menu).
+
+\barbox{\textbf{Theorem 5.} Always $2\gamma_S(w)-W\ge \|wR\|_2$ with coordinatewise product. If all rows satisfy
+$\sum_{i:R_i>0}(x_i/R_i)^2\le1$, equality holds for every price on the same source. For finite menus the first moment level already gives this exact value in this class.}
+
+\step{Signed square test.} In the \pre{prices}{moment program}, pp.~3--5, put $d_i=\phi_{i,+}-\phi_{i,-}$, $\rho=\phi_{i,+}+\phi_{i,-}$, $\tau=2\psi-W\rho$ and $m=\tau(1)$. For each sign vector $z$ put $\sigma_z=\sum_i z_i w_i d_i$. Both $\tau\pm\sigma_z$ are positive on squares of degree-one polynomials since they are twice the majorant slacks. For a finite menu choose sign marginals $U_i$ of old report projections with $d_i(U_i)\ge R_i$ for $R_i>0$. Use $U_i=I$ at zero. These are involutions in the degree-two relations.
+
+Take $X_z=\sum_i z_i w_iR_i U_i$, $s=\sum_i(w_iR_i)^2$. Add the tests on $(tI\mp X_z)^2$ with the respective signs and average over independent uniform $z_i$. Cross terms vanish, $\av\tau(X_z^2)=ms$, and $\av\sigma_z(X_z)\ge s$. Thus $2ts\le m(t^2+s)$ for $t\ge0$ (negative $t$ are automatic). Take $t=m$ if $m>0$, and $t=1$ otherwise. This gives $s\le m^2$. Restriction to finite rows and coordinatewise approximation handles infinite menus.
+
+\step{Realization.} On a maximally entangled pair use spectator observables $R_i G_i$ for real symmetric anticommuting reflections $G_i$ (Pauli strings $X^{\otimes(i-1)}Z I^{\otimes(n-i)}$). The partner can measure the contraction $\sum_i(x_i/R_i)G_i$ omitting zero radii, returning its sign for every coordinate. The signed weighted sums have norm $\|wR\|_2$, giving the matching upper bound on all reports.
+\entry{The first level proves the singleton bound. It need not capture all tradeoffs among multi-coordinate noisy rows.}
+
+\page{Signed rewards and squared convexity}
+\step{Signed problem.} For rows with no prescribed perfect entries let $J_\varnothing$ maximize $\sum_{si}\lambda_{si}c_{si}-h_\sigma(w)$, allowing each reward row a separate report. Suppose each reward is supported on one coordinate or is a nonnegative multiple $a_s w$. Denote singleton totals by $L_i$ and the sum of the multipliers by $A$. For any finite $n$ and $A\le1$,
+\[
+ J_\varnothing=\frac{\sum_{si}\lambda_{si}-W}2+
+ \frac12\max_{R\in[0,1]^n}\{L\cdot R-(1-A)\|wR\|_2\}.
+\]
+For a fixed source use its individual optimal biases for $R$. Theorem 5 bounds the cost and attains the optimum for every $R$. At $A\ge1$ the deterministic source maximizes all terms after grouping. The two-setting argument thus extends to arbitrary finite dimension. Other reward directions need additional information.
+
+\step{Exact criterion for one source.} Let $\mathcal B$ be its compact downward convex region of nonnegative guaranteed biases. Delete zero axes. The following are equivalent.
+\begin{enumerate}
+\item The coordinatewise squared region $P$ is convex.
+\item $\mathcal B$ is an intersection, in the nonnegative orthant, of diagonal ellipsoids $\sum_i q_i x_i^2\le1$, allowing $q_i=0$.
+\item For every strictly positive linear price $w$ there is a containing diagonal ellipsoid with the same support at $w$.
+\end{enumerate}
+Indeed separation of the downward square image gives the second condition from the first, and squaring gives the converse. For the third, maximize $\sum_i w_i\sqrt{z_i}$ over convex $P$. The maximizer has positive entries by mixing toward a positive point. The gradient divided by its pairing with $z$ gives a supporting normal $q$. Weighted Cauchy--Schwarz shows that its ellipsoid has the required support. Conversely the intersection of all these ellipsoids has no larger support at any positive weight. Extend by continuity and separate.
+
+For a full-dimensional polytope of biases the criterion reduces to a box. A non-coordinate upper facet admits two distinct positive points. Their coordinate RMS strictly improves the facet score over their arithmetic average if a positive-weight coordinate differs. Such points exist whenever the facet normal has at least two positive components. This contradicts the first property. Boxes satisfy it directly.
+\entry{The Pauli construction gives genuine non-box examples in every dimension. The trine example in \pre{pathbound}{the preceding draft}, p.~4, rules out unconditional squared convexity.}
+
+\page{Repair probabilities at perfect faces}
+Write $K$ for the compact downward intersection of passing success regions and $T$ for the compact target menu in the unit cube. The minimal repair probability is the least $p\in[0,1]$ such that every $t\in T$ lies below $(1-p)x+p\one$ for some $x\in K$. For $p<1$, membership is equivalently $(t-p\one)_+/(1-p)\in K$.
+
+\step{Finite targets.} Group rows by the exact set $F$ of coordinates equal to one. On each group one must use
+\[
+ K_F=\{x\in K:x_i=1\ \text{for }i\in F\}.
+\]
+An empty required face forces $p=1$. Otherwise project the face and targets to the remaining coordinates. The least repair probability is the maximum over the groups of the projected problems. The projected face is downward, and every finite group has positive distance from one on the remaining coordinates. The previous grid estimate $3(\delta+h)/\eta$ applies with the support of the projected face, oracle tolerance $\delta$, mesh $h$ and remaining gap $\eta$. A nonempty face with no remaining coordinates costs zero.
+
+\barbox{\textbf{Theorem 6.} Even with arbitrary accumulation at full success, the repair probability is computable given Hausdorff approximations to nonempty compact $T$ and to every nonempty $K_F$, including $F=\varnothing$, together with the emptiness bits.}
+For a rational $p<1$, failure is relatively open in $T$ and is detected by a strictly positive maximum distance of the trimmed profile from $K$. This is computable by the assumed names. To certify an upper bound $q<1$, use rational lower profiles obtained from finite face nets by subtracting their error, clipping at zero and restoring coordinates in $F$ to one. These profiles belong to $K$ by downward closure. Each yields a relatively open box of targets, unrestricted on $F$ and strictly below the boosted profile elsewhere. Finite open coverage is semidecidable by sufficiently fine target nets.
+
+If some $p<q$ works, each target has a witness $x$. Use $F=\{i:x_i=1\}$. Every other coordinate gains $(q-p)(1-x_i)>0$ slack, so sufficiently close lower approximants give an open box containing the target. Compactness supplies a finite cover. Dovetail the strict lower and upper tests with default endpoints zero and one until the interval is sufficiently narrow.
+\entry{Face information matters. With $K=[0,r]$ and target one, the answer jumps from one to zero at $r=1$. Ordinary Hausdorff names alone cannot suffice.}
+
+\page{Closed optimizer and a sharp flag count}
+\step{Eliminating the scalar optimization.} In Theorem 3 put $e=1-d$. One maximizing flag probability is
+\[
+ p_*=\min\left(1,\ \max\left(\frac{8-3e}{10},
+                       \frac{13+8\sqrt2}{2}\,e\right)\right).
+\]
+In particular a binary flag strictly improves the unflagged worst value exactly when $0<e<2/(13+8\sqrt2)$.
+
+For $e=0$ the value vanishes. Otherwise $G(s)=sF(0)$ up to $s=e/(1-1/\sqrt2)$ and equals $(\sqrt{2es-e^2}-e)/4$ above it. The derivatives match, and the latter derivative is $1/(4\sqrt{2s/e-1})$. Since $G$ is increasing, restrict to $p\ge1/2$. The objective is concave. Its derivative is positive while $p$ is in the linear part of $G$. In the curved part the derivative is nonpositive precisely when both
+\[
+ 2p/e-1\ge4(2(1-p)/e-1),\qquad
+ 2p/e-1\ge4/(\sqrt2-1)^2 .
+\]
+These follow by comparing $G'(p)$ to $G'(1-p)/2$ with the linear cap on $G'$. The two thresholds give $p_*$ and the strict improvement criterion by comparison to $p=1$.
+
+\step{The $r+1$ cutoff is sharp for individual tables.} For any $r\ge1$ take $r$ equiprobable classical flags and binary spectator settings $0,\ldots,r$. At flag $k=1,\ldots,r$, use a maximally entangled qubit. All settings below $k$ use one axis, setting $k$ uses an orthogonal axis, and later settings are constant. The partner measures normalized sum and difference. The coupling intervals are respectively $[1/\sqrt2,1]$, $[0,1-1/\sqrt2]$ and $[0,1]$, since the partner signs are unbiased.
+
+For a distribution $q$ on settings the best dual value from page 2 is
+\[
+ \frac{2F(0)}r\sum_{k=1}^r \min\left(\sum_{i<k}q_i,q_k\right).
+\]
+Indeed at each flag minimize the weighted interval distances by putting the coupling at the heavier endpoint of the gap. If $M_r$ maximizes the unscaled sum then $M_0=0$ and $M_r=\max_{s\in[0,1]}[s M_{r-1}+\min(s,1-s)]$, with $s$ the mass before the last setting. Since $M_{r-1}<1$, uniquely $s=1/2$ and $M_r=1-2^{-r}$. Recursion makes every optimizing mass positive. Deleting any setting strictly decreases the distance.
+\entry{Sharpness is for retaining the distance of a specified quantum table. It does not impose one universal old menu that forces all $r+1$ settings in a worst-case optimizer.}
+\page{Verification and scope}
+\step{What one statistic must preserve.} For two menus with forced regions $K,K'$, their repair probabilities agree against every target precisely when $K=K'$. Indeed singleton targets and the zero-repair predicate recover the entire region by compactness. Thus any proposed test density is sufficient on a class exactly when its fibers determine $K$. To rule out sufficiency it is enough to find equal densities and a separating demand. This observation supplies a criterion, without an algorithm for recognizing arbitrary fibers.
+
+\step{Lean sources.} After the directory migration, \src{All}{CHSH.All} is the aggregate import and the base file remains \href{\base/LeanSmallProblems/CHSH.lean}{CHSH.lean}. Older PDF references resolve at their own pinned revisions. The two new modules are
+\begin{itemize}
+\item \src{SharedFlags}{SharedFlags}, with strict monotonicity of $f$, selection of a worst pair, the exact finite threshold criterion and approximation, the balanced one-flag inequality and two numerical gap comparisons.
+\item \src{SharedBoundary}{SharedBoundary}, with two perfect-face estimates, a Cauchy estimate and scaling step for transversal tests, the scalar first-order implication, RMS closure under diagonal constraints, and the inverse construction of commuting effects from positive bounded forms resolving the inner product on a common Hilbert space.
+\end{itemize}
+The exponential fraction equality lemma assumes algebraic independence of the evaluated generators. It reduces equality to a polynomial cross product with nonzero denominators. The Lindemann--Weierstrass input and an effective real closure algorithm are external. The form construction assumes the common representation and balance identities. It does not construct the initial GNS space or verify the full source reduction.
+
+\step{Reproduction.} The \href{\base/scripts/chsh/flags.txt}{audit} lists 15 theorems with types and dependencies. Run
+\begin{flushleft}\small\ttfamily
+lake build LeanSmallProblems.CHSH.All\\
+lake env lean scripts/chsh/Flags.lean\\
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedFlags\\
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedBoundary
+\end{flushleft}
+The dual LP, sharp examples, quantum constructions, moment averaging and algorithmic conclusions remain paper proofs. Open questions include unrestricted signed rewards and effective moment convergence, a general graph criterion beyond transversal tests, and a worst-case formula for two unrestricted observed alphabets. No novelty or independent-review claim is made.
+\entry{Lean revision\quad\href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{\rev}}.}
+\label{last}\end{document}
