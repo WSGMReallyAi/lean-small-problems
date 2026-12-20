@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Reducing parameters in quantum simulation},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{60330ef9a8f5699519ba293b6eefb66319d1e888}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}PARAMETER REDUCTION}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\pre}[2]{\href{\base/notes/chsh-#1.pdf}{#2}}
+\newcommand{\ls}{\lesssim}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pack}{L_{\rm pack}}
+\newcommand{\cM}{\mathcal M}
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE\quad / \quad ONE ACTIVE QUANTUM RECEIVER\par}
+\vspace{10pt}
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Reducing parameters in quantum simulation\par}
+\vspace{8pt}
+Can different experimental specifications have the same simulation cost? We give two reductions. The first preserves feasibility exactly. The second compares the worst achievable errors of whole classes of sources.
+
+\step{Prescribed data.} In the binary parity model with finitely many observed rows, retain the Gram matrix of the targets, the error tolerances and the permitted sets of signed partitions of the rows. These suffice to decide every vector branch budget. In dimension at least two there is a unique irredundant description of the convex response body of each fixed set. Neither the names of the settings nor an ambient basis is needed.
+
+\step{Tested sources.} For a spectator with $n$ settings let a quantum partner predict all answers on any requested $k$-subset, $2\le k\le n$. Setting $i$ has its own mismatch allowance $a_i\in[0,1]$. Sort in decreasing order and write $\bar a$ for the mean. One quantity per site controls the bounds,
+\barbox{\[
+ \rho_s=\max\left\{\frac{a_{(1)}+a_{(2)}}2,\quad
+                       \frac{n-1}{k-1}\bar a\right\}.
+\]
+This is an exact evaluation of a packing density. For $\rho=\sum_s\rho_s$, the worst optimal full-law total variation errors satisfy
+\[
+ c\min(1,\rho)\ \le E_w^2\le E_f^2\le
+ C\min\left(1,\sum_{s:\rho_s>0}\rho_s\log(2+n_s/\rho_s)\right).
+\]}
+Here $w$ permits the active receiver to vary with the shared seed and $f$ fixes the partner. The lower bound permits growing finite answer alphabets. We also treat several report lengths with one common ordering of the budgets. A logarithmic gap remains.
+
+\step{Reading guide.} Pages 2--4 concern target tables. Pages 5--9 concern simultaneous prediction. The latter use the local information estimates of the \pre{tree}{overlapping reports note} and the construction of the \pre{batch}{joint reports note}. Constants are absolute unless specified. Page 10 records proof dependencies and limits.
+\entry{Research draft for review. Selected finite-dimensional and combinatorial steps have Lean proofs. The quantum estimates are mathematical arguments. No claim of priority.}
+
+\page{A common test for resource restrictions}
+Work first in a finite-dimensional space of tables. A type $p$ fixes every discrete or continuous choice needed to make its remaining attainable set $K_p$ compact and convex. A menu $M$ is a finite nonempty list of types. Let $\cM$ be the allowed menus. For arbitrary mixture weights the menu body and its support function are
+\[
+ C_M=\co\bigcup_{p\in M}K_p,\qquad
+ h_M(f)=\max_{p\in M}\sup_{Y\in K_p}\ip{f}{Y}.
+\]
+Indeed repeated terms of one type can be averaged. For prescribed probabilities $q_p$, use the Minkowski sum $\sum_p q_p K_p$ and the corresponding weighted sum of supports. Quotas, candidate sets and distinct-owner limits act on the original menus. One must retain a witness for any permitted substitution.
+
+\step{Row tolerances.} For normalized probability rows $P_i$ use the symmetric error body of zero-sum rows of half $\ell_1$ norm at most $\delta_i$. Its support is $\sum_i\delta_i\osc(f_i)$, where $\osc$ is the maximum minus the minimum. Move the allowed mass from a minimizing coordinate to a maximizing one. Separation gives the exact condition
+\[
+ \exists M\in\cM\quad\forall f\quad
+ \ip{f}{P}\le h_M(f)+\sum_i\delta_i\osc(f_i). \tag{1}
+\]
+Nonnegativity of $P$ and of the simulated law is imposed separately. For a physical seed value one can fix the partner and all spectator probability kernels. The remaining Alice--partner commuting behavior is convex by direct sums and compact for finite menus by state-space compactness in the universal measurement algebra. The union over seed values need not be convex. In a model with nonclosed quantum sets, applying (1) to closures tests approximation in the limit.
+
+\step{One further reduction.} For a compact convex source family $S$, any norm and dual unit ball $F$, the worst distance to this union equals
+\[
+ \sup_{(f_M)\in F^{\cM}}\ \inf_{\lambda}
+ \left[h_S\left(\sum_M\lambda_M f_M\right)
+                 -\sum_M\lambda_M h_M(f_M)\right].\tag{2}
+\]
+Here $\lambda$ ranges over finitely supported probability laws on menus. For each source $P$ choose a distance witness from $F$ separately for every menu by separation. Taking the two suprema in either order leaves $\sup_{P\in S}\inf_M(\ip{f_M}{P}-h_M(f_M))$. Convexify the infimum and apply affine minimax with compact side $S$. Equivalently, apply finite minimax to every finite menu subfamily and use closed-set compactness on $S$.
+\entry{The mixing in (2) is a dual certificate. It does not authorize mixing different resource menus in a single simulation. A shortlist chosen before the source stays outside the worst-source optimization.}
+
+\page{Targets up to contraction}
+Use the \pre{cover}{vector branch model}. There are $m\ge1$ receivers. On observed rows $i$ with receiver inputs $s_i$, binary outputs $a,b_1,\ldots,b_m$ and every Alice unit direction $z$ in a finite real Euclidean space, prescribe
+\[
+ P_X(a,b\mid z,i)=2^{-m-1}\left(1+a\prod_j b_j\ip{z}{X_i}\right),
+ \qquad \|X_i\|\le1.
+\]
+Alice uses linear Clifford observables. In a vector branch the partner $k$ supplies a ball vector indexed by $s_i(k)$, multiplied by the product $\chi_i$ of local deterministic spectator signs. Each block of equal partner input carries one independent vector. One may realize these moments by a maximally entangled pair and transposed Clifford responses. Independent fair receiver flips, with Alice flipped by their product, make all proper marginals uniform. Thus the vector tolerance is $2\delta_i$ by taking the supremum over $z$. This symmetrization can multiply the physical seed count by $2^m$.
+
+\step{Gram test.} For a finite row set put $G_{ij}=\ip{X_i}{X_j}$. For one menu form a matrix $A$ with a column for each slot and block, with entry $\chi_i$ inside the block and zero elsewhere. Append the identity for the errors. Give columns radii $r_j$ equal to their slot probability or $2\delta_i$ respectively. The criterion for this menu is
+\barbox{There are allowed weights $w\ge0$, $\sum w=1$, and a real symmetric matrix $W$ such that
+\[
+ W\succeq0,\qquad W_{jj}\le r_j^2,\qquad AWA^\top\succeq G.
+\]
+One may equivalently require equality in the last condition.}
+For necessity take the Gram matrix of the weighted vectors and residuals. Conversely realize $W$ by vectors $v_j$ and set $y_i=\sum_j A_{ij}v_j$. Domination gives $\|\sum c_i X_i\|\le\|\sum c_i y_i\|$ for all $c$. Hence $y_i\mapsto X_i$ extends linearly to a well-defined contraction on their span. Extend by zero on its orthogonal complement. Applying it to every $v_j$ preserves the bounds, giving equality. Divide by positive weights and use zero at zero weights.
+
+\step{Consequences.} Decreasing $G$ in positive semidefinite order preserves every feasible menu and its weights. Row visibilities $t_i$ replace $G$ by $\diag(t)G\diag(t)$. The fixed-coordinate formulation with weighted vectors is a second-order cone problem. The displayed Gram formulation has squared variable radii if weights are free.
+\entry{Equal Gram data give identical feasibility at every tolerance and budget. This reduction concerns simulation of prescribed parity tables. It does not test whether a general source prepares them.}
+
+\page{Which response types can be deleted?}
+Represent one signed partition $P$ by $P_{ij}=\chi_i\chi_j$ inside each block and zero between blocks. Its body $K_P$ consists of ball rows satisfying $v_i=P_{ij}v_j$ whenever $P_{ij}\ne0$. Reversing all signs in a block changes nothing. Say that $Q$ refines $P$ when $P_{ij}=Q_{ij}$ on every nonzero link of $Q$.
+
+\step{One slot.} In any positive dimension, $K_P\subseteq K_Q$ exactly when $Q$ refines $P$. Sufficiency follows by reading the links. For necessity choose a unit vector $e$ and, for each $j$, use the table $v_i=P_{ij}e$ in $K_P$. Each nonzero link $Q_{ij}$ then forces $P_{ij}=Q_{ij}$.
+
+\step{A whole menu.} In dimension at least two, for finite rows and unrestricted mixture weights,
+\[
+ K_P\subseteq C_M\quad\Longleftrightarrow\quad
+                  \text{some }Q\in M\text{ refines }P .\tag{3}
+\]
+Choose distinct unit directions modulo sign on a circle, one for each block of $P$. Multiply by the row signs. The resulting table $x$ satisfies exactly the signed equalities of $P$. If $x$ is a mixture, every positive term equals $x$ row by row. Indeed the inner product with each $x_i$ is at most one and its average is one. Every positive term's partition therefore refines $P$. The converse uses the one-slot criterion.
+
+\barbox{Remove duplicates and retain only the maximally refined partitions. Two finite menus have the same convex response body exactly when these remaining antichains coincide.}
+Apply (3) in both directions and use antisymmetry of refinement. Inclusion is also decidable by testing each retained type against the other menu. First form legal menus, then discard dominated bodies if the task is existence. This does not permit substitutions that change a prescribed weight, a quota or an external shortlist. We make no uniqueness assertion for a union of menu bodies.
+
+\step{Dimension one.} For two rows the two single-block types of equal and opposite sign together generate the full square. Neither refines the partition into singletons. Instead keep all compatible sign words across the menu. Each type is a linear image of a cube and therefore generated by its sign words. Each such word is extreme in the ambient cube, so equality of the sets of words is necessary and sufficient.
+\entry{On infinite row sets the finite tests in the cover note apply at a fixed branch budget with finitely many receivers and closed constraints. The circle proof here only needs finitely many rows.}
+
+\page{A density for simultaneous prediction}
+Now take a commuting source with Alice, a designated partner $U$ and spectator sites $s$. Original inputs are Cartesian. For each test $H$ at a site, one measurement of $U$ predicts every setting in $H$. The unconditional mismatch with setting $i\in H$ is at most $a_{Hi}\in[0,1]$. Tests need not commute. Use finite settings, tests and answers, with no common size bound. A single-setting site can be measured in advance.
+
+Allow unrestricted input-independent shared randomness, local randomness and only one quantum partner for Alice. Minimize worst-original-input TV of the full joint law, then maximize over passing sources and original menus of Alice and $U$, including answer sizes. Use infima and suprema throughout. Write $E_f$ for fixed partner $U$ and $E_w$ for switching within a list containing $U$.
+
+\step{Definition.} At each site allow symmetric, zero-diagonal weights $0\le x_{ij}\le 2$ subject to
+\[
+ x(A):=\sum_{\{i,j\}\subseteq A} x_{ij}\le\sum_{i\in A}a_{Hi}
+       \qquad(H\text{ a test},\ A\subseteq H).
+\]
+Edges are unordered and distinct. With setting set $I_s$ define
+\[
+ \rho_s=\max_{\varnothing\ne S\subseteq I_s}\ \max_x\frac{x(S)}{|S|},
+ \qquad \rho=\sum_s\rho_s.
+\]
+For a fixed $S$, ordinary linear programming duality gives the minimum cost to cover every internal pair fractionally to level one, divided by $|S|$. Each subtest $A\subseteq H\cap S$ costs $\sum_{i\in A}a_{Hi}$ and a standalone pair costs two. Weights outside $S$ can be set to zero.
+
+\step{A universal lower bound.} The \pre{batch}{joint reports note} uses cap one and maximizes weighted degeneracy $\kappa(x)=\max_{S\ne\varnothing}\min_{i\in S}\sum_{j\in S}x_{ij}$, then sums over sites to give $\pack$. For fixed $x$ its density is at most $\kappa(x)$ by deleting minimum-degree vertices, and at least $\kappa(x)/2$ by averaging degrees. Halving any cap-two packing gives a cap-one packing. Thus
+\[
+ \rho/2\le\pack\le 2\rho,\qquad
+ E_f\ge E_w\ge (64\sqrt2)^{-1}\min(1,\sqrt\rho).\tag{4}
+\]
+This invokes the quantum separation construction of that note. The cap two makes a saturated pair attain its exact sum of allowances without affecting the comparison.
+\entry{With report sizes bounded by $R$, the previous bounds $D/(R-1)\le\pack$ and $E_f^2\le56D$ imply $E_f^2\le112(R-1)\rho$. Here $D$ sums the old pairwise degeneracies.}
+
+\page{Why the two largest entries and the mean?}
+At one site take exactly all $k$-subsets of $n$ settings, $2\le k\le n$. Let $a_{Hi}=a_i$ be independent of the surrounding test. Every subset of size at most $k$ inherits its inequality by extension. Put $a_{(1)}\ge\cdots\ge a_{(n)}$.
+
+\barbox{\textbf{Exact density.} With $\bar a=n^{-1}\sum_i a_i$,
+\[
+ \rho_s=\max\left\{\frac{a_{(1)}+a_{(2)}}2,\quad\frac{n-1}{k-1}\bar a\right\}. \tag{5}
+\]}
+\step{Upper bound.} A singleton has density zero. For $2\le m=|S|\le k$ divide the inherited inequality by $m$. The average of the $a_i$ on $S$ is the mean of all its pair averages, each bounded by the first term. For $m\ge k$ sum over $k$-subsets of $S$. Every edge is counted $\binom{m-2}{k-2}$ times and every setting $\binom{m-1}{k-1}$ times, so
+\[
+ \frac{x(S)}{m}\le\frac{m-1}{m(k-1)}\sum_{i\in S}a_i
+       \le\frac{n-1}{n(k-1)}\sum_{i\in I_s}a_i .
+\]
+The last inequality uses nonnegativity. The Lean proof obtains the first inequality by deleting one vertex at a time.
+
+\step{Attainment.} Load only the largest pair with the sum of its two allowances to obtain the first term. To attain the second term simultaneously saturate the averaged bounds on all large sets by taking
+\[
+ x_{ij}=(a_i+a_j)/(k-1)\quad(i\ne j).
+\]
+Indeed $x(A)=(|A|-1)\sum_{i\in A}a_i/(k-1)$, at most the allowed sum for $|A|\le k$. Each weight is at most two.
+
+\step{Neither statistic suffices alone.} At $k=n$, constant $1/n$ allowances and a single one with all others zero have identical mean. The two densities are $1/n$ and $1/2$. At $k=2$ compare constant $1/n$ with a single $1/n$ and the rest zero. The maxima agree but the densities are $(n-1)/n$ and $(n-1)/n^2$, respectively. By (4) and the upper bounds below these examples change whether the errors vanish. In fact for full reports the earlier upper bound is $12\sum_s a_{s,(1)}\le24\rho$ in squared TV.
+\entry{The statistic determines the packing optimum exactly. Equality of this statistic alone is not claimed to give equal optimal quantum errors.}
+
+\page{What a local block must guarantee}
+Partition a site's $n\ge2$ settings into ordered nonempty blocks $A_l$ of sizes $b_l$. Require that for each block and each subset of at most $b_l$ later settings, some test covers the block and that subset with all requested allowances at most $u_l$. Ignore other entries of that test. Set
+\[
+ B=\sum_l u_l,\qquad J=\sum_{l:u_l>0}u_l\log(2n/u_l).
+\]
+These costs are per site. For any such schedules one has
+\[
+ \rho_s\le 2B,\qquad E_f^2\le C\min(1,\textstyle\sum_s J_s). \tag{6}
+\]
+
+\step{Counting.} For a fixed nonempty $S$ charge internal and cross edges to the earlier block. Put $p=|S\cap A_l|$ and let $q$ count later vertices of $S$. Skip $p=0$. Split the $q$ vertices into $\max(1,\lceil q/b_l\rceil)$ groups of size at most $b_l$, allowing one empty group. Apply the subtest inequality to the $p$ vertices with each group. The charge is at most $u_l(p+pq/b_l+q)\le 2u_l|S|$. Sum and maximize.
+
+\step{Local estimate.} We detail the use of the \pre{tree}{overlapping reports note}, pp.~3--12. If some $u_l>1/40$ the upper bound is trivial after adjusting $C$. Zero budgets follow by uniform relaxation and passage to the infimum. In the standard form of the spectator algebra with state vector $\xi$ and conjugation $J_0$, set
+\[
+ t_j(v)=\sum_a\left\|\left(I-\sum_c P_{jc}J_0 P_{jc}J_0\right)v_a\right\|^2 ,
+\]
+where $P_{jc}$ are the dilated projections and $v_a$ the cone vectors of a decomposition of the local state. Use the sample construction at block $l$ with sample size $h=b_l$, accuracy $u_l$ and $N=\lceil4n/u_l\rceil$. The independent draws from later settings can repeat. Both sampled tests exist by the block assumption. Only the requested entries enter the estimates.
+
+The validated list has error including erasure at most $54u_l$ per block entry. Its sample information is $O(b_l u_l\log N)$. The transfer estimate there divides this by $h$, and the conditional term is $O(u_l\log N)$. Separation gives a single list with $t_j(v)\le C u_l\log(2n/u_l)$ for every later $j$, to arbitrary slack. A final block needs only a covering report.
+\entry{The previous information proof uses $b_l\le h$, $b_l,h\le n$ and availability of the sampled reports. It does not require a common price or a common length across blocks.}
+
+\page{Combining unequal costs}
+\step{From lists to TV.} Realize each list by a stationary local instrument as on p.~3 of the \pre{tree}{overlapping reports note}. For setting $j$ in block $l$ use its own covering test, so $t_j(\xi)\le2u_l$. For prefix products $K_p$ the accumulation estimate gives
+\[
+ \left(\sum_{p,c}\|[P_{jc},K_p]\xi\|^2\right)^{1/2}
+ \le 4\sqrt{u_l}+2\sqrt{C\sum_{r<l}u_r\log(2n/u_r)}.
+\]
+The own-block comparison costs $O(u_l)$ in squared distance by stationarity, the decoding estimate and insertion of $J_0P_{jc}J_0$. Suffix operations are isometric when flagged. Dilating the whole record gives projective marginals $R_{jc}$ with $\sum_c\|(P_{jc}-R_{jc})\psi\|^2\le C J$ in the original enlarged strategy. This uses the same local state for every product of local operators.
+
+For each actual question take a partner predictor $M_c$ from its block test. The two half squared distances via $M$ sum to $O(J)$ by the triangle inequality and the mismatch bound. The product overlap estimate on p.~12 of that note bounds squared joint TV by four times the sum of these costs over sites. Only overlaps at different spectators are multiplied. Premeasure their records and condition the Alice--partner state on them. This proves (6).
+
+\step{One length.} Sort by decreasing allowance and take consecutive blocks of size $m=\lfloor k/2\rfloor$, except possibly the last. Use their largest allowances as $u_l$. These also bound every later setting and $2m\le k$. Each block maximum after the first is bounded by the preceding block's mean. By (5),
+\[
+ B\le a_{(1)}+\frac{\sum_i a_i}{m}\le 2\rho_s+3\rho_s=5\rho_s .
+\]
+Here $m\ge k/3$ and $\sum_i a_i/k\le\rho_s$. For any schedule with $L\le n$ blocks, concavity gives $J\le B\log(2nL/B)$ for $B>0$. If $\rho_s$ is small this is at most $C\rho_s\log(2+n/\rho_s)$ for the chosen schedule. Otherwise the global TV bound is trivial after enlarging $C$. Together with (4) this proves the front-page estimate.
+\entry{Minimizing the unlogged block sum gives a quantity between $\rho_s/2$ and $5\rho_s$ for one length. This comparison does not hold for arbitrary test families.}
+
+\page{Several lengths in the same experiment}
+Let each type $t$ supply every $k_t$-subset with item allowances $a_{ti}$, $2\le k_t\le n$. Take finitely many types. If all types have constant allowances $\eta_t$, then exactly
+\[
+ \rho_s=(n-1)\min_t\frac{\eta_t}{k_t-1}.
+\]
+Use (5) for the best single type and assign every edge twice the minimum ratio. A single type suffices for the previous upper bound. In particular the longest report need not be the most informative.
+
+\step{A common order.} Suppose all rows of the array $(a_{ti})$ decrease weakly in the same setting order. For every prefix length $2\le d\le n$,
+\[
+ (d-1)\min_t\frac{a_{td}}{\min(d,k_t)-1}\le\rho_s .\tag{7}
+\]
+Assign each prefix edge twice the minimum ratio, all others zero. Any subtest of type $t$ intersects the prefix in $r\le\min(d,k_t)$ settings. Their internal weight is at most $r a_{td}$, within the available allowance. Also $\min_t a_{t1}\le2\rho_s$ by loading only the first pair with that minimum.
+
+For setting one take a singleton block of cheapest type at that setting. For $d=2,4,8,\ldots$ up to $n$, choose a minimizing type in (7). Split the interval from $d$ to $\min(2d-1,n)$ into blocks of size at most $\lfloor k_t/2\rfloor$, filling all but possibly the last. Each has price $a_{td}$, valid on the entire suffix. There are at most $1+3d/k_t$ blocks. Since
+\[
+ (1+3d/k_t)\frac{\min(d,k_t)-1}{d-1}\le7,
+\]
+the segment costs at most $7\rho_s$. Thus $B\le C\rho_s\log(2n)$. Apply the concavity estimate of p.~8 (or trivial TV when this budget bound is large) to get
+\barbox{\[
+ E_f^2\le C\min\left(1,\sum_{s:\rho_s>0}
+       \rho_s\log(2n_s)\log(2+n_s/\rho_s)\right).
+\]}
+The lower bound (4) uses every test simultaneously. Upper schedules may ignore extra tests, but computing a lower bound after dropping tests can be invalid.
+\entry{Example with uniform prices: for $n=100$, lengths 5 and 50 at prices $0.001$ and $0.02$ respectively, the shorter test sets the density $99/4000$.}
+
+\page{Checks and limits}
+\step{Why a block upper bound needs care.} Take even $n$, only pair tests, with allowance $\eta>0$ at both endpoints of a perfect matching and zero at both endpoints of all other pairs. Then $\rho_s=\eta$. Any schedule on p.~7 consists of singletons except possibly a final pair. Each matching edge forces its earlier block to pay at least $\eta$, and these blocks are distinct. Thus $B\ge n\eta/2$. Yet the bounded-length estimate on p.~5 gives $E_f^2\le112\eta$. A tight general upper bound cannot be obtained simply by proving that all such schedules always have small total price.
+
+\step{Scale and open regimes.} With $n^\gamma$ sites up to constant factors, $k\asymp n^\beta$ and $a_i=\eta\asymp n^{-\alpha}$, the total density is of order $n^{-\Delta}$ with $\Delta=\alpha+\beta-1-\gamma$. Both errors vanish exactly for $\Delta>0$. This recovers the earlier power threshold. When $k=\lfloor n/2\rfloor$ and $\eta=1/\log n$ at one site, (4)--(6) still leave convergence open. Arbitrary tests have a common lower bound but no matching general upper theorem here. For arbitrarily many sites of finite local size and only finite observed contexts, upper bounds extend by the compactness argument on p.~12 of the \pre{tree}{overlapping reports note}. Lower constructions can be restricted to finitely many sites. No fixed bound on output sizes is asserted for those constructions.
+
+\step{Verification scope.} At revision \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{60330ef}}, the \href{\base/scripts/chsh/reduce.txt}{declarations and axiom audit} cover fourteen results.
+\begin{itemize}
+\item \src{SharedReduce}{CHSHSharedReduce} proves the common contraction criterion by quadratic forms, column transfer, single-pattern inclusion and rigidity of mixtures of unit rows. The construction of a separating circle table and the passage to complete menu invariants are on paper.
+\item \src{SharedDensity}{CHSHSharedDensity} proves deletion identities, the subset average, its attaining matrix and feasibility on small sets, the pair-mean estimate and the joint upper bound. It counts each unordered edge twice. The isolated-pair witness, optimization over packings and the passage to quantum error are on paper.
+\end{itemize}
+\step{Further dependencies.} The support and minimax arguments use standard finite-dimensional separation and affine minimax. The physical conclusions also rely on the \pre{cover}{cover}, \pre{batch}{joint reports}, \pre{stitch}{block}, \pre{tag}{tag} and \pre{tree}{overlapping reports} notes. Their full analytic arguments and the extensions here have not been checked end to end in Lean or independently refereed.
+\label{last}
+\entry{The three retained inputs serve distinct purposes: target geometry, admissible responses and the strength of simultaneous prediction. Only the packing density is a scalar per site.}
+\end{document}
