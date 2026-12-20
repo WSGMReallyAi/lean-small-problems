@@ -320,6 +320,10 @@ public import LeanSmallProblems.RotationMomentCompression
 public import LeanSmallProblems.RotationQuarticForest
 public import LeanSmallProblems.RotationForestProbe
 public import LeanSmallProblems.RotationStarMoment
+public import LeanSmallProblems.RotationDirect
+public import LeanSmallProblems.RotationRodDecay
+public import LeanSmallProblems.RotationCoupledValue
+public import LeanSmallProblems.RotationScreening
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
