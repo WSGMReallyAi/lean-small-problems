@@ -350,3 +350,6 @@ public import LeanSmallProblems.TopKMirror
 public import LeanSmallProblems.TopKCut
 public import LeanSmallProblems.TopKJoint
 public import LeanSmallProblems.TopKTriple
+public import LeanSmallProblems.TopKPairs
+public import LeanSmallProblems.TopKUnified
+public import LeanSmallProblems.TopKMany
