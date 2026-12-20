@@ -353,6 +353,9 @@ public import LeanSmallProblems.RotationAxisDecay
 public import LeanSmallProblems.RotationAxisPotential
 public import LeanSmallProblems.RotationAxisTest
 public import LeanSmallProblems.RotationExteriorEnd
+public import LeanSmallProblems.RotationRodComparison
+public import LeanSmallProblems.RotationRodBalance
+public import LeanSmallProblems.RotationRodScreen
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
