@@ -148,6 +148,13 @@ public import LeanSmallProblems.FairSafeCore
 public import LeanSmallProblems.FairOutside
 public import LeanSmallProblems.FairPackageOrder
 public import LeanSmallProblems.FairOneLayer
+public import LeanSmallProblems.FairJointBudget
+public import LeanSmallProblems.FairBudgetTests
+public import LeanSmallProblems.FairBudgetVector
+public import LeanSmallProblems.FairBudgetBalance
+public import LeanSmallProblems.FairRateRegion
+public import LeanSmallProblems.FairBudgetBox
+public import LeanSmallProblems.FairPopulation
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
