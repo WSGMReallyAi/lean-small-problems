@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Dependent signs and the choice of a quantum partner},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{e43a6e6068e90218c96146d359eaee8579083eda}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}DEPENDENT SIGNS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\capq}{q}
+\newcommand{\dist}{\operatorname{dist}}
+
+\newcommand{\sw}{\mathrm{sw}}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\U}{\mathbb D}
+\newcommand{\row}{\mathbf b}
+\newcommand{\spn}{\operatorname{span}_{\mathbb F_2}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\noise}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/a185e5e/notes/chsh-noise.pdf}{\emph{Visibility, error and the choice of a quantum receiver}}}
+\newcommand{\old}{\href{\base/notes/chsh-slice.pdf}{the vector completion note}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\calC}{\mathcal C}
+\begin{document}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad FULL BINARY OUTPUT LAWS}\par
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Dependent signs and the choice\\[4pt] of a quantum partner\par}
+\medskip
+{\large A two-test theorem, a switching gap and uniform radii in fixed dimension\par}
+\medskip
+
+A classical seed chooses one receiver to share quantum resources with Alice. How much of a table of full binary distributions can this model reproduce? We study simultaneous control of the lengths and directions of several correlation vectors.
+
+\step{Local tests and global signs.}
+When the active receiver uses each measured input twice, we allow arbitrary dependencies between spectator signs. One convex set of relative signs decides completion of any given table. For a product of vector balls with individual total variation tolerances, two kinds of tests suffice. The first uses perpendicular vectors within pairs. The second uses one common line for the entire table.
+
+\barbox{\textbf{A switching effect in eight rows.} We give three receivers with four inputs each. For the specified eight joint settings, the largest radius of a product of balls covered by the model satisfies
+\[
+\begin{array}{lcc}
+ \toprule
+ \text{Eligible partners} & d=2 & d\ge3\\
+ \midrule
+ \text{One or two} & 1/\sqrt2 & 1/\sqrt2\\
+ \text{All three} & \ge 1/\sqrt2+1/4096 & 1/\sqrt2\\
+ \bottomrule
+\end{array}
+\]
+Here $d$ is Alice's real direction dimension. The exact optimum in the lower left cell remains open in this analysis.}
+
+\step{Uniformity in the number of settings.}
+For a different family with a center and $L$ private leaves per site we compute the sharp radius valid for every finite $L$ in each dimension. For two eligible partners and $d=3$ it is approximately $0.720676$. For every $L$ we also bound the distance to this limiting threshold.
+\entry{Pages 2--5 treat dependent pairs. Pages 6--7 study switching. Pages 8--11 treat arbitrary block sizes in a specified family. Page 12 gives verification details. This draft makes no priority claim.}
+
+\page{Model and signed pairs}
+Receiver $j$ chooses a local input $s_j$. The tuple $s$ is a row. Alice chooses a unit vector $x$ in $E=\R^d$, $d\ge1$. All outputs $a,b_1,\ldots,b_m$ are signs. With $\|V_s\|\le1$ the target is
+\[
+ P_V(a,b\mid x,s)=2^{-m-1}
+               \left(1+a\prod_j b_j\,\ip{x}{V_s}\right).
+\]
+All proper marginals are uniform. There are finitely many sites and observed rows. Unobserved rows can be completed freely. No prior quantum realization of the targets is assumed.
+
+\step{Resources.}
+Before the inputs arrive a shared classical seed selects a receiver $k$ from a fixed, nonempty list $D$. Alice uses linear Clifford observables and $k$ has binary effects commuting with Alice on a common state. All other receivers use local signs. Strategies may depend on the requested table. The list works throughout the family. By the \href{\base/LeanSmallProblems/CHSHSharedParity.lean}{full-law reduction}, the feasible tables are the convex hull of
+\[
+      V_s=\chi_s u_{s_k},\qquad
+      \chi_s=\prod_{j\ne k}d_j(s_j),\qquad
+      d_j(y)\in\{\pm1\},\quad\|u_y\|\le1.                        \tag{1}
+\]
+The product moment gives the lower bound on TV. A Clifford pair and shared output flips of total product $+1$ realize the corresponding target law. Consequently vector error $\|V_s-W_s\|$ costs exactly half as much in worst-direction TV, even if the proposed simulator may have biased marginals.
+
+\step{One fixed partner.}
+Write the rows as pairs $(s_i,t_i)$ with $s_{i,k}=t_{i,k}$ and distinct inputs for distinct pairs. Define
+\[
+     \calC_k=\operatorname{conv}\{(\chi_{s_i}\chi_{t_i})_i:
+                         d_j \text{ are local signs}\}.
+\]
+A branch has values $(u_i,\sigma_i u_i)$, absorbing the first sign into the free response. The vector $\sigma$ must be an actual relative sign pattern. No assumption that individual signs can be changed independently is made. A singleton input can also be accommodated as a separate free ball, since it has its own response in every branch.
+\entry{The sign set before convexification is a binary linear code in additive notation. Its convex hull in sign coordinates retains all correlations among the pairs. This reduction does not enumerate the code.}
+
+\page{The complete interval test}
+\barbox{\textbf{Theorem 1.} A target $(X_i,Z_i)_i$ can be simulated exactly with fixed partner $k$ if and only if there is a \emph{single} $q\in\calC_k$ with
+\[
+                \|X_i+Z_i\|-1\le q_i\le1-\|X_i-Z_i\|
+                           \quad\text{for every }i.              \tag{2}
+\]}
+
+\step{Necessity.}
+In a branch $(u_i,\sigma_i u_i)$ the two norms are at most $1+\sigma_i$ and $1-\sigma_i$. Average and take $q_i=\av\sigma_i$. This step also works for arbitrary sign dependencies.
+
+\step{Inverse construction.}
+Decompose $q$ into actual patterns. When $\sigma_i=+1$ use the first response $u_i^+=(X_i+Z_i)/(1+q_i)$. When $\sigma_i=-1$ use $u_i^-=(X_i-Z_i)/(1-q_i)$. The second response equals $\sigma_i$ times the first. Condition (2) puts both responses in the unit ball. A zero denominator has zero numerator and the corresponding event has probability zero. The probabilities $(1\pm q_i)/2$ give exactly the desired two means. A common pattern is drawn for all rows and the first spectator sign is absorbed as in (1).
+
+\step{One variable with everything else fixed.}
+Constrain all pairs other than $i$ by (2) and project the resulting compact convex subset of $\calC_k$ onto coordinate $i$. If it is empty no completion is possible. Otherwise call this interval $[l,u]$. For fixed $X_i$ the exact range of the last vector $z$ is
+\[
+     \|X_i+z\|\le1+u,\qquad
+     \|X_i-z\|\le1-l,\qquad
+     \|X_i+z\|+\|X_i-z\|\le2.
+\]
+The last inequality guarantees that the new interval itself is nonempty. The first two guarantee overlap. Choosing any point of that overlap and lifting it to $\calC_k$ gives the inverse above.
+
+\step{Example.}
+On a full $2\times2$ square a fixed first partner sees two equal relative signs. For a given table define $P=\max_i\|X_i+Z_i\|$ and $Q=\max_i\|X_i-Z_i\|$. The interval test reduces exactly to $P+Q\le2$.
+\entry{\src{SharedPairs}{Pairs.full\_iff} verifies (2) from the full Born-law model. The test is valid also in dimension one.}
+
+\page{Arbitrary radii and arbitrary tolerances}
+Give the pair $i$ radii $r_i,s_i\in[0,1]$ and TV tolerances $\delta_i,\varepsilon_i\ge0$ respectively, reusing $s_i$ here for a radius. Put
+\[
+            A_i=r_i-2\delta_i,\qquad B_i=s_i-2\varepsilon_i.
+\]
+For every admissible target a single strategy must meet all row tolerances.
+
+\barbox{\textbf{Theorem 2.} In dimension $d\ge2$, the whole product of balls is covered exactly when both tests pass.
+\begin{align*}
+ &(A_i)_+^2+(B_i)_+^2\le1\qquad\text{for all }i,                  \tag{3}\\
+ &\forall\eta\in\{\pm1\}^I\quad\exists q\in\calC_k\quad
+              \eta_i q_i\ge A_i+B_i-1\qquad\text{for all }i.    \tag{4}
+\end{align*}
+In (4) the residuals retain their signs.}
+
+\step{Perpendicular test.}
+Use orthogonal unit vectors $v,w$ and request $(r_i v,s_i w)$. For any simulator extract its moment vectors $U_i,V_i$. The TV bounds imply $\ip{v}{U_i}\ge A_i$ and $\ip{w}{V_i}\ge B_i$. By (2) applied to the extracted table,
+\[
+  2\big(a\ip{v}{U_i}+b\ip{w}{V_i}\big)
+    \le \sqrt{a^2+b^2}\big(\|U_i+V_i\|+\|U_i-V_i\|\big)
+    \le 2\sqrt{a^2+b^2}.
+\]
+Take $a=(A_i)_+$ and $b=(B_i)_+$ to obtain (3).
+
+\step{Collinear test.}
+Request $(r_i v,\eta_i s_i v)$ with one common unit vector $v$. Then $\ip{v}{U_i+\eta_i V_i}\ge A_i+B_i$. The corresponding interval inequality gives (4). Every pattern $\eta$ is a possible target, including patterns outside the sign code.
+
+\step{Why a box can be tested this way.}
+A convex set meeting each outward orthant of a closed box meets the box itself. To impose one coordinate interval, hold every remaining one-sided choice fixed and interpolate the witnesses on the two opposite sides. Both witnesses obey the remaining choices, so interpolation preserves them. Iterate over the coordinates. Page 5 constructs the required intervals.
+\entry{\src{SharedPairBalls}{Pairs.box\_hit} proves this finite interpolation argument. No search over sign patterns was run for this note.}
+
+\page{Sufficiency and the role of slack}
+For each pair write $A,B$ for the two signed residuals. Construct a closed nonempty interval $[l,u]$ such that
+\[
+             l\le A+B-1,\qquad u\ge1-A-B
+\]
+and every $q\in[l,u]\cap[-1,1]$ permits a choice of approximating vectors obeying (2) and the error bounds. By (4) the code polytope meets each outward orthant of the product of these intervals. The interpolation on page 4 gives one common $q$ and Theorem 1 completes the construction.
+
+\step{Both residuals nonnegative.}
+Shorten the targets to lengths at most $A,B$ along their own rays, calling the results $U,V$. This costs at most the allowed errors. Use the interval (2). The endpoint bounds follow by the triangle inequality, and (3) ensures
+\[
+        \|U+V\|+\|U-V\|\le2\sqrt{\|U\|^2+\|V\|^2}\le2.
+\]
+
+\step{A nonpositive residual.}
+Suppose $A\le0$. Take $[l,u]=[A+B-1,1-A-B]$. If $B\le0$ use the two zero vectors. Otherwise write the second target as $s v$ with $\|v\|\le1$ and set $V=Bv$. The first target can be approximated by \emph{any} vector of norm at most $-A$. Put
+\[
+    U=cv,\qquad c=\sgn(q)\big(|q|+B-1\big)_+ .
+\]
+The interval ensures $|c|\le -A$. Since $|q|\le1$, we have $|c+B|\le1+q$ and $|c-B|\le1-q$. These are the required constraints. Interchanging the two rows gives the other case.
+
+\step{A check on signs.}
+Take a square with common $q$. Use residuals $(7/10,7/10)$ and $(1,-1/2)$. Both pass (3). Taking $q=\pm 2/5$ with the first pair's requested sign passes (4) regardless of the second sign. Clipping the second pair's negative residual to zero would incorrectly force $q=0$ for a conflicting sign request.
+
+\entry{\src{SharedPairSlack}{Pairs.robust\_iff} verifies the complete equivalence, including arbitrarily large nonnegative tolerances. In dimension one condition (4) alone suffices, by the scalar identity $|x+y|+|x-y|=2\max(|x|,|y|)$.}
+
+\page{When switching gives a strict gain}
+Assume every eligible partner partitions all observed rows into pairs, with distinct rows in each pair. Draw a graph on rows, one perfect matching per eligible partner. Let $R_d(D)$ be the greatest common ball radius covered exactly. The one-dimensional radius $\rho$ is independent of the list. In dimension one (1) gives the convex hull of the products of local signs for all sites, whichever partner is used.
+
+For any partner define $\omega=\min_{\eta}\max_{q\in\calC_k}\min_i\eta_i q_i$. The scalar version of (4) gives $\omega=2\rho-1$. Distinct rows allow unbiased relative signs using independent fair spectator signs. Thus $\rho\ge1/2$. Theorem 2 and projection onto a line give
+\[
+      R_d(\{k\})=\min(\rho,1/\sqrt2),\qquad R_d(D)\le\rho\qquad(d\ge2).
+\]
+
+\barbox{\textbf{Theorem 3.} Suppose $\rho>1/\sqrt2$ and $d\ge2$. Then $R_d(D)=1/\sqrt2$ exactly when some connected component admits unit vectors in $\R^d$ perpendicular across every edge. In all other cases $R_d(D)>1/\sqrt2$.}
+
+\step{Support proof.}
+Minimize the simulator support over tests $f$ with $\sum_i\|f_i\|=1$. This minimum equals $R_d(D)$ by separation. For a given owner and edge $ij$, put $x=\|f_i\|$, $y=\|f_j\|$ and let $P\ge Q$ order $\|f_i\pm f_j\|$. Choose the preferred relative sign on each edge. For this owner one pattern distribution, by the definition of $\omega$, gives on each edge a contribution at least
+\[
+ \frac{P+Q}2+\omega\frac{P-Q}2
+ \ \ge\ \frac{x+y}{\sqrt2}+\frac{(x-y)^2}{4}
+            +\frac{\omega-(\sqrt2-1)}2(P-Q).                      \tag{5}
+\]
+Indeed $\sqrt{x^2+y^2}=\|(P,Q)\|_2/\sqrt2\le Q+(P-Q)/\sqrt2$. Rationalizing its excess over $(x+y)/\sqrt2$ gives the second term since $x+y\le1$.
+
+The support is the maximum over owners. Equality forces equal lengths and perpendicularity on every edge, giving a representation on each positive component. Conversely assign equal lengths on one representable component and zero elsewhere. All signs give support $1/\sqrt2$. Compactness yields strictness in the remaining case.
+\entry{\src{SharedPairGap}{Pairs.edge\_gap} verifies the scalar estimate (5). For $\rho\le1/\sqrt2$ the scalar upper bound is attained by any single owner.}
+
+\page{Three matchings on eight rows}
+Take rows $0,\ldots,7$. Matchings $A,B$ alternate around the octagon. Matching $C$ joins opposite vertices. Each receiver's four settings are its four edges. On row $i$ the receiver uses the edge incident to $i$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.47,font=\small]
+\foreach \i in {0,...,7}{\coordinate (v\i) at ({90-45*\i}:1.05);}
+\foreach \i/\j in {0/1,2/3,4/5,6/7}{\draw[teal,line width=1.6pt](v\i)--(v\j);}
+\foreach \i/\j in {1/2,3/4,5/6,7/0}{\draw[ink,line width=1.5pt,dashed](v\i)--(v\j);}
+\foreach \i/\j in {0/4,1/5,2/6,3/7}{\draw[orange!85!black,thick](v\i)--(v\j);}
+\foreach \i in {0,...,7}{\node[circle,draw=ink,fill=white,inner sep=2.2pt] at (v\i) {\i};}
+\draw[teal,line width=1.6pt] (1.6,.55)--(2.14,.55) node[right,text=ink]{A \quad alternating edges};
+\draw[ink,line width=1.5pt,dashed] (1.6,0)--(2.14,0) node[right]{B \quad remaining edges};
+\draw[orange!85!black,thick] (1.6,-.55)--(2.14,-.55) node[right,text=ink]{C \quad opposite pairs};
+\end{tikzpicture}
+\end{center}
+
+The scalar products are exactly the even sign patterns. Each local sign flips the two endpoints of one edge. Paths therefore generate all even changes. For a scalar test of total absolute weight one the support is one or $1-2\min_i|f_i|$, since an odd preferred pattern needs one correction. Hence $\rho=3/4$ with equality for equal weights and odd signs.
+
+\step{Dimension and list size.}
+Any one or two matchings admit a bipartition, hence two orthogonal directions. All three include the odd cycle $0,1,2,3,4,0$. Perpendicularity in a plane would force alternating lines, which is impossible. Three dimensions suffice by coloring the vertices in order $1,2,1,2,3,1,2,3$. Theorem 3 gives the strict planar gain.
+
+\step{Quantitative gap.}
+Write $x_i=\|f_i\|$, $\sum x_i=1$. If some $x_i<1/16$, the largest is at least $1/8$. The graph has diameter two, so some edge differs by more than $1/32$. Its second term in (5) gives $1/4096$. Otherwise the five-cycle has an edge with absolute unit inner product at least $\sin(\pi/10)$. Indeed if each line turned by $\pi/2$ modulo $\pi$ with error less than $\pi/10$, the five turns could not sum to zero modulo $\pi$. On that edge
+\[
+ P-Q=\frac{4|\ip{f_i}{f_j}|}{P+Q}
+ \ge\frac{2x_i x_j}{x_i+x_j}\sin(\pi/10)\ge\frac{\sin(\pi/10)}{16}.
+\]
+Use $\omega=1/2$ in (5). Its last term exceeds $1/4096$. In both cases the matching containing the edge certifies the gap.
+\entry{For a compact convex simulator set with common inradius $R$, the worst optimal TV on a radius-$h$ product is $(h-R)_+/2$. This follows by adding the radius-$2\delta$ product to the simulator set and comparing supports.}
+
+\page{Arbitrary size in a fixed dimension}
+We now change the observation pattern. There are $m\ge2$ receivers, a central row and $L\ge1$ outer rows per receiver. Each outer row agrees with the center at its designated site only. Every other input of that row is private. Choose $b$ eligible receivers, $1\le b\le m$. Write $h_L$ for the exact common radius, and $h_\infty=\inf_{L\ge1} h_L$ for the largest radius guaranteed uniformly over finite sizes.
+
+\step{One-block reduction.}
+In a block of rows sharing the active input, let $K_*$ be the convex hull of $(\sigma_i u)_i$ with all signs independent and $\|u\|\le1$. Each outer row has a private spectator input or a private active response. Hence for a fixed partner the center and its own leaves use $K_*$, and every other leaf can take an arbitrary unit-ball value independently.
+
+The entire radius-$h$ product is covered exactly when $K_*$ covers one center of radius $h$ and $L$ leaves of radius
+\[
+                            y=(bh-b+1)_+.                          \tag{6}
+\]
+For sufficiency mix owners uniformly. Each owner supplies up to $y$ on its own leaves. The other $b-1$ owners supply up to one each. For necessity test the center with $f_0$ and repeat the same leaf tests $f_j$ in all $b$ eligible groups. The support inequality reduces to
+\[
+             h\|f_0\|+(bh-b+1)\sum_j\|f_j\|
+          \le\max_{\sigma}\left\|\sigma_0 f_0+\sum_j\sigma_j f_j\right\|.
+\]
+This is the one-block criterion when $y>0$. If $y=0$ it is automatic.
+
+\barbox{\textbf{Theorem 4.} Put $c_p=\Gamma(p/2)/(\sqrt\pi\,\Gamma((p+1)/2))$. The exact uniform radius $h_\infty$ is
+\[
+\begin{array}{ll}
+ 1 & d=1,\\
+ c_d & b=1,\\
+ \displaystyle\frac{b(b-1)+c_{d-1}\sqrt{2b-1+c_{d-1}^2}}
+                       {b^2+c_{d-1}^2} & b\ge2,\ d\ge3 .
+\end{array}
+\]
+For $b\ge2,d=2$ it is the unique root in $((b-1)/b,1)$ of
+$\sqrt{h^2-y^2}+y\arcsin(y/h)=1$ with (6).}
+\entry{This question permits a different strategy for each requested finite table. There is no countably infinite product of outputs and no requirement to use one common seed distribution across all targets.}
+
+\page{A common response distribution}
+A useful way to prove coverage is to choose a random unit vector $U$ and use it with a separate adjustable sign in each row. Its possible means after signing fill the centrally symmetric body with support
+\[
+                          f\longmapsto\av|\ip{f}{U}|.
+\]
+Indeed the measurable sign maximizing a test is the sign of its inner product. One can also prove simultaneous coverage by summing support inequalities for the desired rows. Since the finite block is a compact convex hull, expectations can always be replaced by a finite mixture on this block.
+
+\step{One eligible owner.}
+For uniform $U$ on the sphere, $\av|\ip{f}{U}|=c_d\|f\|$ by integrating a coordinate. In dimension one $c_1=1$. Thus a common radius $c_d$ is attainable. Conversely take increasingly fine weighted finite approximations to the uniform sphere as the test vectors. The maximum signed norm is $\max_{\|w\|=1}\sum_j|\ip{w}{f_j}|$. For test vectors obtained by replacing each spherical cell by a point with weight equal to the cell mass, this converges uniformly in $w$ to $c_d$ by the diameter bound. This proves the uniform threshold for $b=1$. In dimension one all signs are available so the answer is always one.
+
+\step{Upper bound with a distinguished center.}
+For $d\ge2$ fix a center direction $e$ and take a test $f_0=a e$, $a\ge0$. Use leaves in $e^\perp$ of total norm one, with maximum signed norm $M$. The support inequality yields
+\[
+                      ha+y\le\sqrt{a^2+M^2}.
+\]
+Taking the infimum over $a$ gives $y\le M\sqrt{1-h^2}$, also at $h=1$ by a limit. Approximating the uniform sphere in $e^\perp$ gives
+\[
+                            y\le c_{d-1}\sqrt{1-h^2}.                \tag{7}
+\]
+On the increasing branch of (6) equality has the larger quadratic root on page 8.
+
+\step{The missing direction.}
+For sufficiency in $d\ge3$ we need one response distribution that simultaneously attains center length $h$ and contains a ball of the radius in (7) among its signed means. A distribution on a latitude does this at the required root.
+\entry{The sphere average formula uses the beta integral. The perpendicular construction alone gives only an upper bound. In the plane that upper bound can be strictly too large.}
+
+\page{The latitude inequality}
+Let $p=d-1\ge2$ and take $V$ uniform on the unit sphere of $e^\perp$. Let $Z$ be any fixed unit coordinate of $V$. Its density on $(-1,1)$ is $C(1-z^2)^{(p-3)/2}$, with $2C=(p-1)c_p$. The response
+\[
+                  U=h e+\sqrt{1-h^2}\,V
+\]
+has norm one and mean $he$. We claim that for $h\ge1/\sqrt p$,
+\[
+               \av|\ip{f}{U}|\ge c_p\sqrt{1-h^2}\,\|f\|
+                             \qquad(f\in E).                        \tag{8}
+\]
+
+\step{A scalar bound.}
+Set $J(s)=\av|Z+s|$ for $s\ge0$. On $0\le s<1$ integration gives
+\[
+ J'(s)=2C\int_0^s(1-z^2)^{(p-3)/2}\,dz,\quad
+ J(s)=sJ'(s)+c_p(1-s^2)^{(p-1)/2}.
+\]
+For every $0\le z\le s$ the integrand is at least $(1-s^2)^{(p-1)/2}$, including when $p=2$. Thus
+\[
+ (1+(p-1)s^2)J'(s)-(p-1)sJ(s)\ge0 .
+\]
+The ratio $J(s)/\sqrt{1+(p-1)s^2}$ is increasing, also for $s\ge1$ where $J(s)=s$. It starts at $c_p$. Now decompose $f=a e+w$ with $w\perp e$. For $w\ne0,h<1$ use $s=h|a|/(\sqrt{1-h^2}\,\|w\|)$ to obtain
+\[
+ \av|\ip{f}{U}|\ge c_p\sqrt{(1-h^2)\|w\|^2+(p-1)h^2 a^2}.
+\]
+The endpoints follow by continuity. Since $(p-1)h^2\ge1-h^2$, this proves (8).
+
+\step{Checking the root.}
+At $h=1/\sqrt p$ the left side of (7) is largest for $b=2$. For $p\ge4$ it vanishes. For $p=3$ use $c_3=1/2$ and for $p=2$ use $c_2=2/\pi>2-\sqrt2$. Thus the root is at least $1/\sqrt p$. Choose $e$ along the center target, using an independent sign to shorten its mean as necessary. Equation (8) covers every leaf independently in the same block. This attains the uniform guarantee simultaneously in the sense of page 8. A fixed finite $L$ can allow more.
+\entry{The conclusion is exact for the infimum over all finite $L$. It does not assert equality for a fixed small $L$. The scalar inversion of (7) is \src{SharedPairGap}{Pairs.latitude\_root}.}
+
+\page{The plane and a finite-size bound}
+\step{A planar proof.}
+For a single block and a fixed list of planar targets, let $K$ be the convex hull of these vectors and their negatives. The exact condition is $\operatorname{per}(K)\le4$, counting a segment twice. For necessity each mixture of responses produces a Minkowski sum of segments $[-p_j u_j,p_j u_j]$ containing the targets. Its perimeter is $4\sum_j p_j\|u_j\|\le4$. Conversely a centrally symmetric polygon is the sum of segments generated by half of one edge from each opposite pair. The sum of generator lengths is its perimeter divided by four. Use these lengths as probabilities with unit responses, add a zero branch for spare mass, and choose each row sign to give the desired coefficient in each segment.
+
+For infinitely many possible leaf counts, take a center $he$ and the disk of radius $y$. The maximal required perimeter is the perimeter of their symmetric convex hull, approached by finite polygons. By integrating its support $\max(h|\cos\theta|,y)$, a quarter of that perimeter is
+\[
+                 \sqrt{h^2-y^2}+y\arcsin(y/h).
+\]
+This is continuous and strictly increasing along (6) for positive $h$, from a value below one at $(b-1)/b$ to $\pi/2$ at one. This proves the planar case.
+
+\step{Finite sizes in $d\ge3,b\ge2$.}
+For $p=d-1$ let $M_{L,p}$ be the smallest maximum signed norm of $L$ vectors of total length one in $\R^p$. One has
+\[
+       c_p\le M_{L,p}\le c_p+2/\sqrt L,\qquad
+       0\le h_L-h_\infty\le 2/(b\sqrt L).                         \tag{9}
+\]
+For the upper bound sample independent uniform unit vectors $V_j$ and use $V_j/L$. The expected supremum of the empirical mean of $|\ip{w}{V_j}|$ on the unit sphere exceeds $c_p$ by at most
+\[
+ \frac2L\,\av\sup_w\sum_j \epsilon_j|\ip{w}{V_j}|
+ \le \frac2L\,\av\left\|\sum_j\epsilon_j V_j\right\|\le2/\sqrt L .
+\]
+Here $\epsilon_j$ are independent fair signs. The first step introduces a ghost sample and swaps each pair randomly. The contraction step follows one coordinate at a time by $||a|-|b||\le|a-b|$ applied to the two maximizing choices of $w$. The last bound is Cauchy--Schwarz. Apply the perpendicular test on page 9 and subtract (7) at equality to obtain (9).
+\entry{For $b=1$ apply the same bound to $L+1$ vectors in dimension $d$. Formula (9) controls the limit with dimension fixed and has a dimension-free error constant.}
+
+\page{Verification and limitations}
+\step{Formal statements.}
+At \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{revision \texttt{e43a6e6}}, the five new Lean modules use finite receiver types, a common nonempty setting type, finite seed mixtures, and finite-dimensional real direction spaces. The pair menu records two rows per input and injectivity across pairs. The code hull is defined using actual spectator functions. The formal simulator comes from \href{\base/LeanSmallProblems/CHSHSharedParity.lean}{Parity.Physical}. The dimension-two assumption is supplied by two orthonormal vectors. Singleton extensions on page 2 are paper observations.
+
+\begin{itemize}
+\item \src{SharedPairs}{Pairs.full\_iff} verifies the full-law interval criterion. The finite-product step uses \src{SharedPairBalls}{Pairs.box\_hit} and \src{SharedPairBalls}{Pairs.balls\_iff}.
+\item \src{SharedPairTV}{Pairs.regular\_iff} treats nonnegative residuals and \src{SharedPairSlack}{Pairs.robust\_iff} proves Theorem 2 with arbitrary nonnegative tolerances. Exact targets in Theorem 2 have radii in $[0,1]$.
+\item \src{SharedPairGap}{Pairs.edge\_gap} proves the scalar inequality (5). The lemma \src{SharedPairGap}{Pairs.latitude\_root} inverts (7) on the stated branch.
+\end{itemize}
+
+\step{Reproduction.}
+See the \href{\base/scripts/chsh/pairs.txt}{definition, type and axiom transcript}. In Bash run
+{\small\begin{verbatim}
+mods=(LeanSmallProblems.CHSHShared{Pairs,PairBalls,PairTV,PairSlack,PairGap})
+lake build "${mods[@]}"
+lake env lean scripts/chsh/Pairs.lean | diff -u scripts/chsh/pairs.txt -
+lake env leanchecker -v "${mods[@]}"
+\end{verbatim}}
+All 20 audited declarations use only the standard Lean axioms. No search over instances or sign patterns was needed.
+
+\step{Scope.}
+The switching theorem, graph application, scalar specialization, uniform-size theorem, spherical analysis and finite-size estimates are paper proofs except for the two scalar lemmas above. No general formula for all intermediate finite block sizes and dimensions is claimed. The arguments use classical convex analysis, code polytopes, orthogonal representations, zonotopes and Rademacher contraction. No independent literature review or priority assessment has been completed.
+\label{last}
+\entry{This work continues \old. The physical question concerns binary parity laws with uniform proper marginals. The general quantum realizability of arbitrary tables remains a separate issue.}
+\end{document}

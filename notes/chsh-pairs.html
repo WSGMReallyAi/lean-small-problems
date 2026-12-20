@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>维数与统一半径</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7f6;color:#183448;max-width:920px;margin:auto;padding:24px 16px;font:16px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:6px 0 12px}h1{font-size:clamp(24px,4.4vw,38px)}h2{font-size:20px}small,footer{color:#4d6371}header{font-weight:bold;letter-spacing:.12em;color:#006962}
+.panel,article{padding:17px 20px;background:white;border:1px solid #d3dfde;border-radius:14px;margin:12px 0}section,.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+input,output{accent-color:#007971}output{float:right;font-weight:bold;color:#006962}input{width:100%;margin:12px 0 16px;cursor:pointer}button{font:inherit;padding:4px 10px;color:#16404a;background:white;border:1px solid #9db7b3;border-radius:8px;cursor:pointer;margin:2px 8px 5px 0}button:hover{background:#e0f2ef}article{margin:0;background:#17374a;color:white;border:none}article b{font-size:31px}article small{color:#cadee9}article strong{display:block;font-size:17px;color:#99ebd6}article strong.warn{color:#ffcc96}.track{background:#566b78;border-radius:3px;height:12px;position:relative;margin:16px 0}.track div{background:#79cebd;border-radius:3px;height:100%}.track i{position:absolute;top:-5px;height:22px;width:2px;background:white}svg{width:100%;max-width:410px;display:block;margin:auto}footer,small{font-size:14px}summary{cursor:pointer}details{margin-top:14px}
+@media(max-width:670px){section,.pair{grid-template-columns:1fr;gap:10px}.panel,article{padding:13px 16px}svg{max-width:310px}body{font-size:15px}}
+</style>
+<header>量子信息　 /　固定维数的统一保证</header>
+<h1>每组再加几行，哪些半径仍然可行？</h1>
+<p>选择候选人数 b、实方向维数 d 和每组外侧行数 L。共同半径指允许每行单独选择任意长度不超过该值的向量，所有组合均可由单伙伴模型精确模拟。每次实验只启用一位量子伙伴。</p>
+<section class="panel"><div>
+<button id="a">三维双候选</button><button id="b1">平面单候选</button>
+<p><label>候选人数 b<output id="bn"></output><input id="b" type="range" min="1" max="16" value="2"></label>
+<label>方向维数 d<output id="dn"></output><input id="d" type="range" min="1" max="128" value="3"></label>
+<label>每组外侧行数 L<output id="ln"></output><input id="l" type="range" min="1" max="100" value="2"></label></p>
+</div><div><h2>设置结构</h2>
+<svg viewBox="0 0 320 155" role="img" aria-label="两位伙伴的外侧行在中心行处相交">
+<g fill="none" stroke="#357673" stroke-width="2"><path d="M50 30L160 78L50 125M270 30L160 78L270 125M50 78H270"/></g>
+<circle cx="160" cy="78" r="32" fill="#17374a"/>
+<g text-anchor="middle" font-size="14" fill="#17374a"><text x="160" y="83" fill="white">中心行</text>
+<g fill="#cef1e8"><rect x="10" y="12" width="72" height="35" rx="7"/><rect x="10" y="107" width="72" height="35" rx="7"/><rect x="238" y="12" width="72" height="35" rx="7"/><rect x="238" y="107" width="72" height="35" rx="7"/></g>
+<text x="46" y="34">A 组 1</text><text x="46" y="83">…</text><text x="46" y="130">A 组 L</text>
+<text x="274" y="34">B 组 1</text><text x="274" y="83">…</text><text x="274" y="130">B 组 L</text></g></svg>
+<small>图示其中两组。每组的外侧行只在对应站与中心共用设置，其余站均用私有设置。至少两站，名单中可只有一人。</small>
+</div></section>
+<section aria-live="polite">
+<article>对所有有限 L 的精确统一半径<br><b id="inf"></b><div class="track"><div id="infbar"></div></div><small>固定 b 和 d，允许模拟策略随表和组大小调整。</small></article>
+<article><span id="status"></span><br><b style="font-size:24px" id="finite"></b><div class="track"><div id="fbar"></div></div><small id="legend"></small></article>
+</section>
+<div class="panel"><h2>读数说明</h2><p id="txt"></p>
+<p>假设所求半径为 t，同组外侧行在相应伙伴分支内的需求为 y = max(0, bt − b + 1)。在三维及以上且至少两位候选时，统一半径满足 y = c<sub>d−1</sub> √(1−t²)，其中 c<sub>p</sub> 是 p 维单位球面上首坐标绝对值的平均。</p>
+<details><summary>计算方法和边界</summary><p>单候选的统一半径为 c<sub>d</sub>。平面采用中心及叶片圆盘的凸包周长。有限大小的平面公式来自上一稿的多边形估计。中间维数仅显示保证区间，取高维保证与统一保证中较大者为下界，并用第 11 页的收敛界和 1 中较小者作上界。有限大小的阈值在维数增加时不会增大，因为可将高维模拟结果正交投影回低维。</p></details></div>
+<footer>仅适用于中心行与私有外侧行的设置族。连续求根用二分法，显示六位小数。离线可用。相关几何推导尚待独立复核。</footer>
+<script>
+const el=id=>document.getElementById(id),fmt=x=>x.toFixed(6)
+function mean(n){if(n===1)return 1;if(n===2)return 2/Math.PI;return mean(n-2)*(n-2)/(n-1)}
+function root(end,pred){let lo=0,hi=end;for(let i=0;i<56;i++){let mid=(lo+hi)/2;if(pred(mid))lo=mid;else hi=mid}return (hi+lo)/2}
+function exact(b,d){
+ if(d===1)return 1
+ if(b===1)return mean(d)
+ if(d===2)return root(1,h=>{let y=Math.max(0,b*h-b+1);return Math.sqrt(Math.max(0,h*h-y*y))+y*Math.asin(Math.min(1,y/h))<=1})
+ let c=mean(d-1);return (b*(b-1)+c*Math.sqrt(2*b-1+c*c))/(b*b+c*c)
+}
+function plane(b,l){
+ let u=Math.PI/2
+ return root(1,h=>{let y=Math.max(0,b*h-b+1),a=root(u,z=>h*Math.cos(z)>y*Math.cos((u-z)/l));return h*Math.sin(a)+y*l*Math.sin((u-a)/l)<=1})
+}
+function draw(){
+ let b=+el('b').value,l=+el('l').value,d=+el('d').value
+ el('bn').value=b;el('dn').value=d;el('ln').value=l
+ let h=exact(b,d),high=(l*b*(b-1)+Math.sqrt(1+l*(2*b-1)))/(1+l*b*b)
+ let known=d<=2||d>=l+1
+ let lower=d===1?1:d===2?plane(b,l):Math.max(h,high),upper=known?lower:Math.min(1,h+2/(b*Math.sqrt(l+(b===1?1:0))))
+ el('inf').textContent=fmt(h);el('infbar').style.width=100*h+'%'
+ el('status').textContent='L = '+l+(known?' 的精确半径':' 的阈值上下界')
+ el('finite').textContent=known?fmt(lower):fmt(lower)+' – '+fmt(upper)
+ el('fbar').style.width='100%';el('fbar').style.background='linear-gradient(to right,#79cebd '+100*lower+'%,#ffcd8d '+100*lower+'% '+100*upper+'%,transparent '+100*upper+'%)'
+ el('legend').textContent=known?'绿色是精确可行范围，标尺从 0 到 1。':'绿色可保证，橙色未判定。标尺从 0 到 1。'
+ el('txt').textContent=known?'当前组大小的临界半径比统一保证高 '+fmt(lower-h)+'。':'此时 2 < d < L+1，暂时无法用这里的公式求出精确有限阈值。'
+}
+function preset(b,d,l){el('b').value=b;el('d').value=d;el('l').value=l;draw()}
+el('a').onclick=()=>preset(2,3,2);el('b1').onclick=()=>preset(1,2,3);document.oninput=draw;draw()
+</script></html>

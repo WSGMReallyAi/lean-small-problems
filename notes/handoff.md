@@ -110,6 +110,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [量子算符与任意设置族](chsh-operators.md) 已在 CHSHOperator、CHSHQubit、CHSHRealization、CHSHFamilies、CHSHBias 证明任意维实内积空间自伴压缩的必要性、保留角参数的两比特实现、任意接收者两列设置族三人判据。Alice 均值另用共享符号，参数刻画、分支和符号权重已证。复空间转换、混合的概率空间组装及[任意平面方向无统一检查人数](chsh-directions.md)为纸笔。全仓构建通过（原 Erdős #677 警告仍在），新增 56 项仅标准三公理。MCP 已诊断并抽查公理，未枚举。待独立复核。查重进展见下。
 
+[相关符号下的配对行](chsh-pairs.md)（[12 页稿](chsh-pairs.pdf)、[统一半径图](chsh-pairs.html)，Lean e43a6e6）。固定伙伴每设置两行时，Pairs.full_iff 和 robust_iff 从联合概率证明区间判据及任意逐行 TV 的正交与共线检验，无需独立翻号。PairGap 验证标量间隙和求根。五模块定向构建与内核重放通过，20 项仅标准公理。纸笔证明匹配并图的严格切换判据、平面八行三候选提升和中心设置族固定维数任意有限 L 的统一阈值。下一步优先复核第 6–11 页、查新和求八行平面精确值。未枚举或独立查新。
+
 [非共线向量补全](chsh-slice.md)（[11 页稿](chsh-slice.pdf)、[候选图](chsh-slice.html)，Lean bf5f421）。Slice.one_iff、patterns_iff、balls_iff 给出固定单位行后的单行向量范围、独立翻号下的联合模式和给定区分射线的满球判据。Energy.covers_iff 和 one_test 从整表 Born 律证明逐行 TV 预算等价。充分性用独立翻号，必要性用局部正交测试，不能省略假设。两模块定向构建和内核重放通过，16 项仅标准公理，未做组合枚举。纸笔第 7–10 页给出森林拼合、平面反正弦式、中心与外侧行的名额阈值（三条边 4/5）、一般依赖的锥规划。下一步优先核查平面多边形证明及相关先例，补正式形式化。未查新或独立复核。
 
 [逐行可见度的独立调节](chsh-freedom.md)（[11 页稿](chsh-freedom.pdf)、[四格交互图](chsh-freedom.html)，Lean 76bb4cd）。按多变量方法把统一 t 改为逐行区间。Freedom.incidence_iff 从完整联合律证明满端点、有限可调行和零行的二元秩判据，固定满行可无限。Ranges.robust_budget_iff 给出有限菜单共同名单、TV 和仿射区间的对偶条件。Polygon 证抽象区间和距离。四模块定向构建、内核重放通过，14 项仅标准公理，未做组合枚举。共线四格非负区间阈值单伙伴 2/3、一般量子 √3/2，带符号区间 1/2、1/√2。偶环物理对应、极值和非共线方差界仍是纸笔，下一步优先复核第 6–10 页、补查新及形式化。逐行参数不自动来自同一 GHZ 态。
