@@ -3,6 +3,7 @@ module
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKVoting.All
 public import LeanSmallProblems.TopKVoting.Arbitrary
+public import LeanSmallProblems.TopKVoting.Atom
 public import LeanSmallProblems.TopKVoting.Atoms
 public import LeanSmallProblems.TopKVoting.Barrier
 public import LeanSmallProblems.TopKVoting.Below
