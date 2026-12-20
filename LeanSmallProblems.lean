@@ -500,6 +500,11 @@ public import LeanSmallProblems.RotationMassRange
 public import LeanSmallProblems.RotationMassArea
 public import LeanSmallProblems.RotationMassOptical
 public import LeanSmallProblems.RotationConeAction
+public import LeanSmallProblems.RotationSplitGrowth
+public import LeanSmallProblems.RotationSplitEnergy
+public import LeanSmallProblems.RotationSplitThreshold
+public import LeanSmallProblems.RotationSplitBalance
+public import LeanSmallProblems.RotationSplitShift
 public import LeanSmallProblems.RotationPole
 public import LeanSmallProblems.RotationLogKernel
 public import LeanSmallProblems.RotationAlgebraicSlice
