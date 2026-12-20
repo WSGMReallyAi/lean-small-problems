@@ -362,6 +362,12 @@ public import LeanSmallProblems.RotationExteriorEnd
 public import LeanSmallProblems.RotationRodComparison
 public import LeanSmallProblems.RotationRodBalance
 public import LeanSmallProblems.RotationRodScreen
+public import LeanSmallProblems.RotationAxisCurvature
+public import LeanSmallProblems.RotationAxisMinors
+public import LeanSmallProblems.RotationAxisBarrier
+public import LeanSmallProblems.RotationAxisComparison
+public import LeanSmallProblems.RotationAxisCausal
+public import LeanSmallProblems.RotationAxisLift
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
