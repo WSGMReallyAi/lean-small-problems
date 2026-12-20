@@ -22,6 +22,7 @@ public import LeanSmallProblems.TopKVoting.Donate
 public import LeanSmallProblems.TopKVoting.Flow
 public import LeanSmallProblems.TopKVoting.Fold
 public import LeanSmallProblems.TopKVoting.Golden
+public import LeanSmallProblems.TopKVoting.Heavy
 public import LeanSmallProblems.TopKVoting.Image
 public import LeanSmallProblems.TopKVoting.Joint
 public import LeanSmallProblems.TopKVoting.Jump
@@ -49,6 +50,7 @@ public import LeanSmallProblems.TopKVoting.PolarLimit
 public import LeanSmallProblems.TopKVoting.Price
 public import LeanSmallProblems.TopKVoting.Projection
 public import LeanSmallProblems.TopKVoting.Quota
+public import LeanSmallProblems.TopKVoting.Quartic
 public import LeanSmallProblems.TopKVoting.QuotaCut
 public import LeanSmallProblems.TopKVoting.Ratio
 public import LeanSmallProblems.TopKVoting.Realize
