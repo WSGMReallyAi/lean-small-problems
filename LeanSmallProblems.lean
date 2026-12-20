@@ -452,6 +452,9 @@ public import LeanSmallProblems.HomAnchors
 public import LeanSmallProblems.HomPowerChart
 public import LeanSmallProblems.HomCenter
 public import LeanSmallProblems.HomParity
+public import LeanSmallProblems.HomPivot
+public import LeanSmallProblems.HomRatio
+public import LeanSmallProblems.HomIncidence
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
