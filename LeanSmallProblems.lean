@@ -272,6 +272,7 @@ public import LeanSmallProblems.FairCloneBuild
 public import LeanSmallProblems.FairCloneRange
 public import LeanSmallProblems.FairCloneUpper
 public import LeanSmallProblems.FairCloneDensity
+public import LeanSmallProblems.FairCloneTypes
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap

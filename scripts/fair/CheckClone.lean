@@ -1,4 +1,5 @@
 import LeanSmallProblems.FairCloneDensity
+import LeanSmallProblems.FairCloneTypes
 
 #print axioms FairMany.Clone.Full.wins
 #print axioms FairMany.Clone.level_base
@@ -58,3 +59,4 @@ import LeanSmallProblems.FairCloneDensity
 #print axioms FairMany.Clone.Seed.extend
 #print axioms FairMany.Clone.Seed
 #print axioms FairMany.cloneSupply
+#print axioms FairMany.Clone.two_types
