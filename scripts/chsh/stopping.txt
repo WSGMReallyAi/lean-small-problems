@@ -1,0 +1,300 @@
+def CHSH.Quantum.Shared.Spectral.excess.{u_1} : {A : Type u_1} → [CStarAlgebra.{u_1} A] → ℝ → A → A :=
+fun {A} [CStarAlgebra.{u_1} A] a T => cfc.{0, u_1} (fun t => √(HSub.hSub.{0, 0, 0} t a)) T
+def CHSH.Quantum.Shared.Spectral.inverse.{u_1} : {A : Type u_1} → [CStarAlgebra.{u_1} A] → ℝ → A → A :=
+fun {A} [CStarAlgebra.{u_1} A] a T => cfc.{0, u_1} (fun t => Inv.inv.{0} (max.{0} t a)) T
+@CHSH.Quantum.Shared.Spectral.inv_cont : ∀ {a : ℝ}, LT.lt.{0} 0 a → Continuous.{0, 0} fun t => Inv.inv.{0} (max.{0} t a)
+'CHSH.Quantum.Shared.Spectral.inv_cont' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Spectral.inv_bound.{u_1} : ∀ {A : Type u_1} [inst : CStarAlgebra.{u_1} A] {a : ℝ},
+  LT.lt.{0} 0 a → ∀ (T : A), LE.le.{0} (norm.{u_1} (CHSH.Quantum.Shared.Spectral.inverse.{u_1} a T)) (Inv.inv.{0} a)
+'CHSH.Quantum.Shared.Spectral.inv_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Spectral.excess_bound.{u_1} : ∀ {A : Type u_1} [inst : CStarAlgebra.{u_1} A] {a C : ℝ} {T : A},
+  LT.lt.{0} 0 a → LE.le.{0} (norm.{u_1} T) C → LE.le.{0} (norm.{u_1} (CHSH.Quantum.Shared.Spectral.excess.{u_1} a T)) √C
+'CHSH.Quantum.Shared.Spectral.excess_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Spectral.score.{u_1} : ∀ {A : Type u_1} [inst : CStarAlgebra.{u_1} A]
+  [inst_1 : PartialOrder.{u_1} A] [StarOrderedRing.{u_1} A] {T : A} (a : ℝ),
+  IsSelfAdjoint.{u_1} T →
+    LE.le.{u_1} T
+      (HAdd.hAdd.{u_1, u_1, u_1} ((algebraMap.{0, u_1} ℝ A) a)
+        (HMul.hMul.{u_1, u_1, u_1} (star.{u_1} (CHSH.Quantum.Shared.Spectral.excess.{u_1} a T))
+          (CHSH.Quantum.Shared.Spectral.excess.{u_1} a T)))
+'CHSH.Quantum.Shared.Spectral.score' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Spectral.stop.{u_1} : ∀ {A : Type u_1} [inst : CStarAlgebra.{u_1} A] {a : ℝ} {T : A},
+  LT.lt.{0} 0 a →
+    IsSelfAdjoint.{u_1} T →
+      Eq.{u_1 + 1}
+        (HMul.hMul.{u_1, u_1, u_1}
+          (HMul.hMul.{u_1, u_1, u_1} (CHSH.Quantum.Shared.Spectral.excess.{u_1} a T)
+            (CHSH.Quantum.Shared.Spectral.inverse.{u_1} a T))
+          T)
+        (CHSH.Quantum.Shared.Spectral.excess.{u_1} a T)
+'CHSH.Quantum.Shared.Spectral.stop' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Spectral.compatible.{u_1} : ∀ {A : Type u_1} [inst : CStarAlgebra.{u_1} A] {T G : A},
+  Commute.{u_1} T G →
+    ∀ (a : ℝ),
+      Commute.{u_1} (CHSH.Quantum.Shared.Spectral.excess.{u_1} a T) G ∧
+        Commute.{u_1} (CHSH.Quantum.Shared.Spectral.inverse.{u_1} a T) G
+'CHSH.Quantum.Shared.Spectral.compatible' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Spectral.score_sum.{u_1,
+    u_2} : ∀ {A : Type u_1} [inst : CStarAlgebra.{u_1} A] [inst_1 : PartialOrder.{u_1} A] [StarOrderedRing.{u_1} A]
+  {Z : Type u_2} [inst_3 : Fintype.{u_2} Z] (T G : Z → A),
+  (∀ (z : Z), IsSelfAdjoint.{u_1} (T z)) →
+    Eq.{u_1 + 1} (∑ z, HMul.hMul.{u_1, u_1, u_1} (star.{u_1} (G z)) (G z)) 1 →
+      ∀ (a : ℝ),
+        LE.le.{u_1} (∑ z, HMul.hMul.{u_1, u_1, u_1} (HMul.hMul.{u_1, u_1, u_1} (star.{u_1} (G z)) (T z)) (G z))
+          (HAdd.hAdd.{u_1, u_1, u_1} ((algebraMap.{0, u_1} ℝ A) a)
+            (∑ z,
+              HMul.hMul.{u_1, u_1, u_1}
+                (star.{u_1} (HMul.hMul.{u_1, u_1, u_1} (CHSH.Quantum.Shared.Spectral.excess.{u_1} a (T z)) (G z)))
+                (HMul.hMul.{u_1, u_1, u_1} (CHSH.Quantum.Shared.Spectral.excess.{u_1} a (T z)) (G z))))
+'CHSH.Quantum.Shared.Spectral.score_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Spectral.depth.{u_1} : ∀ {X : Type u_1} [inst : TopologicalSpace.{u_1} X] [CompactSpace.{u_1} X]
+  (g : ℕ → X → ℝ) (v : X → ℝ),
+  (∀ (k : ℕ), Continuous.{u_1, 0} (g k)) →
+    Monotone.{0, u_1} g →
+      Continuous.{u_1, 0} v →
+        (∀ (x : X), Filter.Tendsto.{0, 0} (fun k => g k x) Filter.atTop.{0} (nhds.{0} (v x))) →
+          ∀ {ε : ℝ},
+            LT.lt.{0} 0 ε →
+              ∃ K, ∀ (k : ℕ), GE.ge.{0} k K → ∀ (x : X), LT.lt.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (v x) (g k x))) ε
+'CHSH.Quantum.Shared.Spectral.depth' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Stopping.letters.{u_1} : {L : Type u_1} →
+  [DecidableEq.{u_1 + 1} L] → {n : ℕ} → (Fin n → L) → Finset.{u_1} L :=
+fun {L} [DecidableEq.{u_1 + 1} L] {n} w => Finset.image.{0, u_1} w Finset.univ.{0}
+def CHSH.Quantum.Shared.Stopping.word.{u_1, u_2} : {L : Type u_1} →
+  {A : Type u_2} → [Ring.{u_2} A] → (L → A) → (n : ℕ) → (Fin n → L) → A :=
+fun {L} {A} [Ring.{u_2} A] B x x_1 =>
+  Nat.brecOn.{max (u_1 + 1) (u_2 + 1)} (motive := fun x => (Fin x → L) → A) x
+    (CHSH.Quantum.Shared.Stopping.word._f.{u_1, u_2} B) x_1
+def CHSH.Quantum.Shared.Stopping.words.{u_1, u_2} : {L : Type u_1} →
+  {A : Type u_2} →
+    [Fintype.{u_1} L] → [DecidableEq.{u_1 + 1} L] → [Ring.{u_2} A] → (L → A) → (Finset.{u_1} L → Prop) → ℕ → A :=
+fun {L} {A} [Fintype.{u_1} L] [DecidableEq.{u_1 + 1} L] [Ring.{u_2} A] B ok n =>
+  ∑ w,
+    ite.{u_2 + 1} (ok (CHSH.Quantum.Shared.Stopping.letters.{u_1} w))
+      (CHSH.Quantum.Shared.Stopping.word.{u_1, u_2} B n w) 0
+def CHSH.Quantum.Shared.Stopping.first.{u_1, u_2} : {L : Type u_1} →
+  {A : Type u_2} →
+    [Fintype.{u_1} L] → [DecidableEq.{u_1 + 1} L] → [Ring.{u_2} A] → (L → A) → (Finset.{u_1} L → Prop) → ℕ → A :=
+fun {L} {A} [Fintype.{u_1} L] [DecidableEq.{u_1 + 1} L] [Ring.{u_2} A] B ok n =>
+  ∑ x,
+    ∑ w,
+      ite.{u_2 + 1}
+        (ok (CHSH.Quantum.Shared.Stopping.letters.{u_1} w) ∧
+          ¬ok (insert.{u_1, u_1} x (CHSH.Quantum.Shared.Stopping.letters.{u_1} w)))
+        (HMul.hMul.{u_2, u_2, u_2} (B x) (CHSH.Quantum.Shared.Stopping.word.{u_1, u_2} B n w)) 0
+@CHSH.Quantum.Shared.Stopping.letters_cons.{u_1} : ∀ {L : Type u_1} [inst : DecidableEq.{u_1 + 1} L] {n : ℕ} (x : L)
+  (w : Fin n → L),
+  Eq.{u_1 + 1} (CHSH.Quantum.Shared.Stopping.letters.{u_1} (Fin.cons.{u_1 + 1} x w))
+    (insert.{u_1, u_1} x (CHSH.Quantum.Shared.Stopping.letters.{u_1} w))
+'CHSH.Quantum.Shared.Stopping.letters_cons' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Stopping.words_succ.{u_1,
+    u_2} : ∀ {L : Type u_1} {A : Type u_2} [inst : Fintype.{u_1} L] [inst_1 : DecidableEq.{u_1 + 1} L]
+  [inst_2 : Ring.{u_2} A] (B : L → A) (ok : Finset.{u_1} L → Prop) (n : ℕ),
+  Eq.{u_2 + 1} (CHSH.Quantum.Shared.Stopping.words.{u_1, u_2} B ok (HAdd.hAdd.{0, 0, 0} n 1))
+    (∑ x,
+      ∑ w,
+        ite.{u_2 + 1} (ok (insert.{u_1, u_1} x (CHSH.Quantum.Shared.Stopping.letters.{u_1} w)))
+          (HMul.hMul.{u_2, u_2, u_2} (B x) (CHSH.Quantum.Shared.Stopping.word.{u_1, u_2} B n w)) 0)
+'CHSH.Quantum.Shared.Stopping.words_succ' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Stopping.Lower.{u_1} : {L : Type u_1} → (Finset.{u_1} L → Prop) → Prop :=
+fun {L} ok => ∀ (s t : Finset.{u_1} L), s ⊆ t → ok t → ok s
+@CHSH.Quantum.Shared.Stopping.split.{u_1,
+    u_2} : ∀ {L : Type u_1} {A : Type u_2} [inst : Fintype.{u_1} L] [inst_1 : DecidableEq.{u_1 + 1} L]
+  [inst_2 : Ring.{u_2} A] (B : L → A) (ok : Finset.{u_1} L → Prop),
+  CHSH.Quantum.Shared.Stopping.Lower.{u_1} ok →
+    ∀ (n : ℕ),
+      Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (∑ x, B x) (CHSH.Quantum.Shared.Stopping.words.{u_1, u_2} B ok n))
+        (HAdd.hAdd.{u_2, u_2, u_2} (CHSH.Quantum.Shared.Stopping.words.{u_1, u_2} B ok (HAdd.hAdd.{0, 0, 0} n 1))
+          (CHSH.Quantum.Shared.Stopping.first.{u_1, u_2} B ok n))
+'CHSH.Quantum.Shared.Stopping.split' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Stopping.stop_sum.{u_1,
+    u_2} : ∀ {L : Type u_1} {A : Type u_2} [inst : Fintype.{u_1} L] [inst_1 : DecidableEq.{u_1 + 1} L]
+  [inst_2 : Ring.{u_2} A] (B : L → A) (ok : Finset.{u_1} L → Prop),
+  CHSH.Quantum.Shared.Stopping.Lower.{u_1} ok →
+    ok EmptyCollection.emptyCollection.{u_1} →
+      ∀ (Q R : A),
+        Commute.{u_2} Q R →
+          Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (HMul.hMul.{u_2, u_2, u_2} Q R) (∑ x, B x)) Q →
+            ∀ (n : ℕ),
+              Eq.{u_2 + 1} Q
+                (HAdd.hAdd.{u_2, u_2, u_2}
+                  (HMul.hMul.{u_2, u_2, u_2} (HMul.hMul.{u_2, u_2, u_2} (HPow.hPow.{u_2, 0, u_2} R n) Q)
+                    (CHSH.Quantum.Shared.Stopping.words.{u_1, u_2} B ok n))
+                  (∑ k ∈ Finset.range n,
+                    HMul.hMul.{u_2, u_2, u_2}
+                      (HMul.hMul.{u_2, u_2, u_2} (HPow.hPow.{u_2, 0, u_2} R (HAdd.hAdd.{0, 0, 0} k 1)) Q)
+                      (CHSH.Quantum.Shared.Stopping.first.{u_1, u_2} B ok k)))
+'CHSH.Quantum.Shared.Stopping.stop_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Stopping.subalphabet.{u_1,
+    u_2} : ∀ {L : Type u_1} {A : Type u_2} [inst : Fintype.{u_1} L] [inst_1 : DecidableEq.{u_1 + 1} L]
+  [inst_2 : Ring.{u_2} A] (B : L → A) (s : Finset.{u_1} L) (n : ℕ),
+  Eq.{u_2 + 1} (CHSH.Quantum.Shared.Stopping.words.{u_1, u_2} B (fun t => t ⊆ s) n)
+    (HPow.hPow.{u_2, 0, u_2} (∑ x ∈ s, B x) n)
+'CHSH.Quantum.Shared.Stopping.subalphabet' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Stopping.mass.{u_1, u_2} : {L : Type u_1} →
+  {A : Type u_2} → [Fintype.{u_1} L] → [DecidableEq.{u_1 + 1} L] → [Ring.{u_2} A] → (L → A) → Finset.{u_1} L → ℕ → A :=
+fun {L} {A} [Fintype.{u_1} L] [DecidableEq.{u_1 + 1} L] [Ring.{u_2} A] B s =>
+  CHSH.Quantum.Shared.Stopping.words.{u_1, u_2} B fun t => Eq.{u_1 + 1} t s
+@CHSH.Quantum.Shared.Stopping.powers.{u_1,
+    u_2} : ∀ {L : Type u_1} {A : Type u_2} [inst : Fintype.{u_1} L] [inst_1 : DecidableEq.{u_1 + 1} L]
+  [inst_2 : Ring.{u_2} A] (B : L → A) (s : Finset.{u_1} L) (n : ℕ),
+  Eq.{u_2 + 1} (∑ t ∈ Finset.powerset.{u_1} s, CHSH.Quantum.Shared.Stopping.mass.{u_1, u_2} B t n)
+    (HPow.hPow.{u_2, 0, u_2} (∑ x ∈ s, B x) n)
+'CHSH.Quantum.Shared.Stopping.powers' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Stopping.exact_split.{u_1,
+    u_2} : ∀ {L : Type u_1} {A : Type u_2} [inst : Fintype.{u_1} L] [inst_1 : DecidableEq.{u_1 + 1} L]
+  [inst_2 : Ring.{u_2} A] (B : L → A) (ok : Finset.{u_1} L → Prop) (n : ℕ),
+  Eq.{u_2 + 1} (∑ t with ok t, CHSH.Quantum.Shared.Stopping.mass.{u_1, u_2} B t n)
+    (CHSH.Quantum.Shared.Stopping.words.{u_1, u_2} B ok n)
+'CHSH.Quantum.Shared.Stopping.exact_split' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Stopping.safe.{u_1, u_3} : {L : Type u_1} → {I : Type u_3} → (L → I) → Finset.{u_1} L → Prop :=
+fun {L} {I} site s => Set.InjOn.{u_1, u_3} site ↑s
+@CHSH.Quantum.Shared.Stopping.safe_lower.{u_1,
+    u_2} : ∀ {L : Type u_1} {I : Type u_2} (site : L → I),
+  CHSH.Quantum.Shared.Stopping.Lower.{u_1} (CHSH.Quantum.Shared.Stopping.safe.{u_1, u_2} site)
+'CHSH.Quantum.Shared.Stopping.safe_lower' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@[reducible] def CHSH.Quantum.Shared.Stopping.Pattern.{u_4} : Type u_4 → ℕ → Type u_4 :=
+fun I n => Prod.{u_4, u_4} I (I → Prod.{0, 0} (Option.{0} (Fin n)) (Option.{0} (Fin n)))
+@CHSH.Quantum.Shared.Stopping.count.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (n : ℕ),
+  Eq.{1} (Fintype.card.{u_1} (CHSH.Quantum.Shared.Stopping.Pattern.{u_1} I n))
+    (HMul.hMul.{0, 0, 0} (Fintype.card.{u_1} I)
+      (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} n 1) (HMul.hMul.{0, 0, 0} 2 (Fintype.card.{u_1} I))))
+'CHSH.Quantum.Shared.Stopping.count' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Stopping.marks.{u_1, u_3} : {L : Type u_1} →
+  {I : Type u_3} →
+    [DecidableEq.{u_3 + 1} I] →
+      (L → I) → {n : ℕ} → Prod.{u_1, u_1} L (Fin n → L) → CHSH.Quantum.Shared.Stopping.Pattern.{u_3} I n :=
+fun {L} {I} [DecidableEq.{u_3 + 1} I] site {n} e =>
+  Prod.mk.{u_3, u_3} (site e.1) fun i =>
+    have s := {k | Eq.{u_3 + 1} (site (e.2 k)) i};
+    if h : Finset.Nonempty.{0} s then Prod.mk.{0, 0} (some.{0} (Finset.min'.{0} s h)) (some.{0} (Finset.max'.{0} s h))
+    else Prod.mk.{0, 0} none.{0} none.{0}
+def CHSH.Quantum.Shared.Stopping.block.{u_1, u_2, u_3} : {L : Type u_1} →
+  {A : Type u_2} →
+    {I : Type u_3} →
+      [Fintype.{u_1} L] →
+        [DecidableEq.{u_1 + 1} L] →
+          [Ring.{u_2} A] →
+            (L → A) →
+              [Fintype.{u_3} I] →
+                [DecidableEq.{u_3 + 1} I] → (L → I) → (n : ℕ) → CHSH.Quantum.Shared.Stopping.Pattern.{u_3} I n → A :=
+fun {L} {A} {I} [Fintype.{u_1} L] [DecidableEq.{u_1 + 1} L] [Ring.{u_2} A] B [Fintype.{u_3} I] [DecidableEq.{u_3 + 1} I]
+    site n P =>
+  ∑ e with Eq.{u_3 + 1} (CHSH.Quantum.Shared.Stopping.marks.{u_1, u_3} site e) P,
+    ite.{u_2 + 1}
+      (CHSH.Quantum.Shared.Stopping.safe.{u_1, u_3} site (CHSH.Quantum.Shared.Stopping.letters.{u_1} e.2) ∧
+        ¬CHSH.Quantum.Shared.Stopping.safe.{u_1, u_3} site
+            (insert.{u_1, u_1} e.1 (CHSH.Quantum.Shared.Stopping.letters.{u_1} e.2)))
+      (HMul.hMul.{u_2, u_2, u_2} (B e.1) (CHSH.Quantum.Shared.Stopping.word.{u_1, u_2} B n e.2)) 0
+@CHSH.Quantum.Shared.Stopping.group.{u_1, u_2,
+    u_3} : ∀ {L : Type u_1} {A : Type u_2} {I : Type u_3} [inst : Fintype.{u_1} L] [inst_1 : DecidableEq.{u_1 + 1} L]
+  [inst_2 : Ring.{u_2} A] (B : L → A) [inst_3 : Fintype.{u_3} I] [inst_4 : DecidableEq.{u_3 + 1} I] (site : L → I)
+  (n : ℕ),
+  Eq.{u_2 + 1} (CHSH.Quantum.Shared.Stopping.first.{u_1, u_2} B (CHSH.Quantum.Shared.Stopping.safe.{u_1, u_3} site) n)
+    (∑ P, CHSH.Quantum.Shared.Stopping.block.{u_1, u_2, u_3} B site n P)
+'CHSH.Quantum.Shared.Stopping.group' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Stopping.exact_decay.{u_1,
+    u_2} : ∀ {L : Type u_1} [inst : Fintype.{u_1} L] [inst_1 : DecidableEq.{u_1 + 1} L] (ok : Finset.{u_1} L → Prop)
+  {D : Type u_2} [inst_2 : NormedRing.{u_2} D] [NormOneClass.{u_2} D] (U : L → D),
+  CHSH.Quantum.Shared.Stopping.Lower.{u_1} ok →
+    (∀ (s : Finset.{u_1} L), ok s → LE.le.{0} (norm.{u_2} (∑ x ∈ s, U x)) 1) →
+      ∀ (Q R : D),
+        LT.lt.{0} (norm.{u_2} R) 1 →
+          ∀ (s : Finset.{u_1} L),
+            ok s →
+              Filter.Tendsto.{0, u_2}
+                (fun n =>
+                  HMul.hMul.{u_2, u_2, u_2} (HMul.hMul.{u_2, u_2, u_2} (HPow.hPow.{u_2, 0, u_2} R n) Q)
+                    (CHSH.Quantum.Shared.Stopping.mass.{u_1, u_2} U s n))
+                Filter.atTop.{0} (nhds.{u_2} 0)
+'CHSH.Quantum.Shared.Stopping.exact_decay' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Stopping.decay.{u_1,
+    u_2} : ∀ {L : Type u_1} [inst : Fintype.{u_1} L] [inst_1 : DecidableEq.{u_1 + 1} L] (ok : Finset.{u_1} L → Prop)
+  {D : Type u_2} [inst_2 : NormedRing.{u_2} D] [NormOneClass.{u_2} D] (U : L → D),
+  CHSH.Quantum.Shared.Stopping.Lower.{u_1} ok →
+    (∀ (s : Finset.{u_1} L), ok s → LE.le.{0} (norm.{u_2} (∑ x ∈ s, U x)) 1) →
+      ∀ (Q R : D),
+        LT.lt.{0} (norm.{u_2} R) 1 →
+          Filter.Tendsto.{0, u_2}
+            (fun n =>
+              HMul.hMul.{u_2, u_2, u_2} (HMul.hMul.{u_2, u_2, u_2} (HPow.hPow.{u_2, 0, u_2} R n) Q)
+                (CHSH.Quantum.Shared.Stopping.words.{u_1, u_2} U ok n))
+            Filter.atTop.{0} (nhds.{u_2} 0)
+'CHSH.Quantum.Shared.Stopping.decay' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Stopping.high_part.{u_1, u_2,
+    u_3} : ∀ {L : Type u_1} {I : Type u_2} [inst : Fintype.{u_1} L] [inst_1 : DecidableEq.{u_1 + 1} L]
+  [inst_2 : Fintype.{u_2} I] [inst_3 : DecidableEq.{u_2 + 1} I] {D : Type u_3} [inst_4 : CStarAlgebra.{u_3} D]
+  [Nontrivial.{u_3} D] (site : L → I) (U : L → D),
+  (∀ (s : Finset.{u_1} L),
+      CHSH.Quantum.Shared.Stopping.safe.{u_1, u_2} site s → LE.le.{0} (norm.{u_3} (∑ x ∈ s, U x)) 1) →
+    IsSelfAdjoint.{u_3} (∑ x, U x) →
+      ∀ {a : ℝ},
+        LT.lt.{0} 1 a →
+          have T := ∑ x, U x;
+          have Q := CHSH.Quantum.Shared.Spectral.excess.{u_3} a T;
+          have R := CHSH.Quantum.Shared.Spectral.inverse.{u_3} a T;
+          Filter.Tendsto.{0, u_3}
+            (fun n =>
+              ∑ k ∈ Finset.range n,
+                HMul.hMul.{u_3, u_3, u_3}
+                  (HMul.hMul.{u_3, u_3, u_3} (HPow.hPow.{u_3, 0, u_3} R (HAdd.hAdd.{0, 0, 0} k 1)) Q)
+                  (∑ P, CHSH.Quantum.Shared.Stopping.block.{u_1, u_3, u_2} U site k P))
+            Filter.atTop.{0} (nhds.{u_3} Q)
+'CHSH.Quantum.Shared.Stopping.high_part' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Transfer.boost : ℝ → ℝ → ℝ :=
+fun p x => HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p) x) p
+@CHSH.Quantum.Shared.Transfer.price.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (p : ℝ) (w b : I → ℝ),
+  Eq.{1} (∑ i, HMul.hMul.{0, 0, 0} (w i) (CHSH.Quantum.Shared.Transfer.boost p (b i)))
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p) (∑ i, HMul.hMul.{0, 0, 0} (w i) (b i)))
+      (HMul.hMul.{0, 0, 0} p (∑ i, w i)))
+'CHSH.Quantum.Shared.Transfer.price' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Transfer.threshold : ∀ {h m y p : ℝ},
+  LT.lt.{0} h m →
+    (LE.le.{0} y (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p) h) (HMul.hMul.{0, 0, 0} p m)) ↔
+      LE.le.{0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} y h) (HSub.hSub.{0, 0, 0} m h)) p)
+'CHSH.Quantum.Shared.Transfer.threshold' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Transfer.penalty_cap : ∀ {value trivial obj L η : ℝ},
+  LT.lt.{0} 0 η →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} trivial value) 1 →
+      LE.le.{0} obj (HSub.hSub.{0, 0, 0} trivial (HMul.hMul.{0, 0, 0} η L)) →
+        LE.le.{0} value obj → LE.le.{0} L (HDiv.hDiv.{0, 0, 0} 1 η)
+'CHSH.Quantum.Shared.Transfer.penalty_cap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@[reducible] def CHSH.Quantum.Shared.Transfer.Cube.{u_2} : Type u_2 → Type u_2 :=
+fun I => I → ↑(Set.Icc.{0} 0 1)
+def CHSH.Quantum.Shared.Transfer.box.{u_1} : {I : Type u_1} →
+  ℝ → CHSH.Quantum.Shared.Transfer.Cube.{u_1} I → Set.{u_1} (CHSH.Quantum.Shared.Transfer.Cube.{u_1} I) :=
+fun {I} p b =>
+  Set.ofPred.{u_1} fun x =>
+    ∀ (i : I), Eq.{1} (↑(b i)) 1 ∨ LT.lt.{0} (↑(x i)) (CHSH.Quantum.Shared.Transfer.boost p ↑(b i))
+@CHSH.Quantum.Shared.Transfer.box_open.{u_1} : ∀ {I : Type u_1} [Finite.{u_1 + 1} I] (p : ℝ)
+  (b : CHSH.Quantum.Shared.Transfer.Cube.{u_1} I), IsOpen.{u_1} (CHSH.Quantum.Shared.Transfer.box.{u_1} p b)
+'CHSH.Quantum.Shared.Transfer.box_open' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Transfer.covered.{u_1} : ∀ {I : Type u_1} {p : ℝ},
+  LT.lt.{0} 0 p →
+    ∀ (b : CHSH.Quantum.Shared.Transfer.Cube.{u_1} I),
+      Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.Transfer.box.{u_1} p b) b
+'CHSH.Quantum.Shared.Transfer.covered' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Transfer.dominates.{u_1} : ∀ {I : Type u_1} {p : ℝ}
+  {b x : CHSH.Quantum.Shared.Transfer.Cube.{u_1} I},
+  Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.Transfer.box.{u_1} p b) x →
+    ∀ (i : I), LE.le.{0} (↑(x i)) (CHSH.Quantum.Shared.Transfer.boost p ↑(b i))
+'CHSH.Quantum.Shared.Transfer.dominates' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Transfer.finite_menu.{u_1} : ∀ {I : Type u_1} [Finite.{u_1 + 1} I]
+  {S : Set.{u_1} (CHSH.Quantum.Shared.Transfer.Cube.{u_1} I)},
+  IsCompact.{u_1} S →
+    ∀ {p : ℝ},
+      LT.lt.{0} 0 p →
+        ∃ T,
+          ↑T ⊆ S ∧
+            ∀ (x : CHSH.Quantum.Shared.Transfer.Cube.{u_1} I),
+              Membership.mem.{u_1, u_1} S x →
+                ∃ b,
+                  Membership.mem.{u_1, u_1} T b ∧
+                    ∀ (i : I), LE.le.{0} (↑(x i)) (CHSH.Quantum.Shared.Transfer.boost p ↑(b i))
+'CHSH.Quantum.Shared.Transfer.finite_menu' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Transfer.mixed_distance.{u_1} : ∀ {X : Type u_1} [inst : PseudoMetricSpace.{u_1} X] (loss : X → ℝ),
+  (∀ (x y : X), LE.le.{0} (HSub.hSub.{0, 0, 0} (loss x) (loss y)) (dist.{u_1} x y)) →
+    ∀ (P P' : X) {p upper : ℝ},
+      LE.le.{0} (dist.{u_1} P P') p → LE.le.{0} (loss P') upper → LE.le.{0} (loss P) (HAdd.hAdd.{0, 0, 0} upper p)
+'CHSH.Quantum.Shared.Transfer.mixed_distance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
