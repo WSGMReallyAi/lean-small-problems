@@ -13,9 +13,9 @@ public import LeanSmallProblems.Erdos677Core
 namespace Erdos677.Overlap
 open Finset Packets Recurrence Diagonal
 
-private lemma support {m n k S b l : ℕ} (hs : S = m + n + 2 * b + l + 1)
-    (hb : b + l ≤ k) (hu : S ≤ m + n + k + 2) (hl : m + n + k ≤ S) :
-    common S (n+b) l ∣ Nat.lcmUpto k * mass m n k (anti k 1) := by
+theorem support {m n k S b l j : ℕ} (hs : S = m + n + 2 * b + l + 1)
+    (hb : b + l ≤ k) (hu : S ≤ m + n + k + 1 + j) (hl : m + n + k + 1 ≤ S + j) :
+    common S (n+b) l ∣ Nat.lcmUpto k * mass m n k (anti k j) := by
   rw [Nat.dvd_iff_prime_pow_dvd_dvd]
   intro p e hp hd
   by_cases he : e = 0
@@ -24,7 +24,7 @@ private lemma support {m n k S b l : ℕ} (hs : S = m + n + 2 * b + l + 1)
     (hd.trans (Nat.gcd_dvd_right S (lcmInterval (n+b) l)))
   obtain ⟨h₁,h₂⟩ := mem_Ioc.mp hy
   let z := (S-y-m,y-n)
-  have hz : z ∈ anti k 1 := by
+  have hz : z ∈ anti k j := by
     simp only [anti,mem_filter,grid,mem_product,mem_Ioc,z]
     omega
   have h : p^e ∣ cell m n z := by
@@ -99,7 +99,7 @@ theorem band_bounds {m n k r X : ℕ} (hx : X = m + n + k + 1) (hk : 2 ≤ k)
     exact (Nat.le_mul_of_pos_left _ (Nat.gcd_pos_of_pos_left _
       (Nat.gcd_pos_of_pos_left _ (by omega : 0 < X)))).trans hh
 
-private lemma apart {s t : Finset (ℕ × ℕ)} {m n k : ℕ} :
+lemma apart {s t : Finset (ℕ × ℕ)} {m n k : ℕ} :
     mass m n k (s \ t) * mass m n k (s ∩ t) = mass m n k s := by
   have h : s \ t = s \ (s ∩ t) := by ext; simp
   rw [h]

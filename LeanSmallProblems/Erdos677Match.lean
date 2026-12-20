@@ -16,22 +16,29 @@ open scoped Nat
 private abbrev Slot := ℕ × Bool
 private abbrev Edge := ℕ × ℕ
 
-private def options (n k H L : ℕ) (A : Finset ℕ) :
+/-- 允许在任意给定的二部图上配对。 -/
+def choices (n k : ℕ) (P : ℕ → ℕ → Bool) (x : ℕ) (T : Finset ℕ) :=
+  (Ioc n (n+k)).filter fun y ↦ y ∉ T ∧ P x y = true
+
+def edges (n k : ℕ) (P : ℕ → ℕ → Bool) (S T : Finset ℕ) :=
+  ∑ x ∈ S, #(choices n k P x T)
+
+private def options (n k L : ℕ) (P : ℕ → ℕ → Bool) (A : Finset ℕ) :
     (↥A × Bool) ⊕ Edge → Finset (Edge ⊕ Slot)
-  | .inl (x, _) => ({x.val} ×ˢ links n k H x.val ∅).disjSum
+  | .inl (x, _) => ({x.val} ×ˢ choices n k P x.val ∅).disjSum
       (Ioc (n + k) (n + k + L) ×ˢ univ)
   | .inr e => ({e} : Finset Edge).disjSum ({e.2} ×ˢ univ)
 
 /-- 行的两个副本各请求一个格，格本身也提出申请。若格被占用，
 它的申请必须转给其列的两个位置之一。另设 L 个备用列。 -/
-private theorem route {n k H L : ℕ} {A : Finset ℕ}
-    (hc : ∀ S ⊆ A, ∀ T ⊆ Ioc n (n + k), 2 * #S ≤ 2 * #T + count n k H S T + 2 * L) :
-    ∃ f, Function.Injective f ∧ ∀ i, f i ∈ options n k H L A i := by
+private theorem route {n k L : ℕ} {P : ℕ → ℕ → Bool} {A : Finset ℕ}
+    (hc : ∀ S ⊆ A, ∀ T ⊆ Ioc n (n + k), 2 * #S ≤ 2 * #T + edges n k P S T + 2 * L) :
+    ∃ f, Function.Injective f ∧ ∀ i, f i ∈ options n k L P A i := by
   apply (all_card_le_biUnion_card_iff_exists_injective _).mp
   intro W
   let S := W.toLeft.image fun z ↦ z.1.val
   let T := W.toRight.image Prod.snd ∩ Ioc n (n + k)
-  let N := W.biUnion (options n k H L A)
+  let N := W.biUnion (options n k L P A)
   have hs : S ⊆ A := by
     intro x hx
     obtain ⟨z,_,rfl⟩ := mem_image.mp hx
@@ -69,7 +76,7 @@ private theorem route {n k H L : ℕ} {A : Finset ℕ}
   rw [card_product,card_union_of_disjoint dc, show #C = L by simp [C],card_univ,
     Fintype.card_bool] at hcol
   rw [card_product,card_univ,Fintype.card_bool] at hr
-  let E := S.sigma fun x ↦ links n k H x T
+  let E := S.sigma fun x ↦ choices n k P x T
   have he : #E ≤ #(N.toLeft \ W.toRight) := by
     apply card_le_card_of_injOn (fun z ↦ (z.1,z.2))
     · rintro ⟨x,y⟩ hz
@@ -84,21 +91,21 @@ private theorem route {n k H L : ℕ} {A : Finset ℕ}
         exact hy₂ (mem_inter.mpr ⟨mem_image_of_mem Prod.snd h,hy₁⟩)
     · intro x _ y _ h
       exact Sigma.ext (congrArg Prod.fst h) (heq_of_eq (congrArg Prod.snd h))
-  rw [card_sdiff_of_subset hf, show #E = count n k H S T by exact card_sigma _ _] at he
+  rw [card_sdiff_of_subset hf, show #E = edges n k P S T by exact card_sigma _ _] at he
   have := hc S hs T inter_subset_right
   have := card_le_card hf
   omega
 
-private theorem slots {n k H L : ℕ} {A : Finset ℕ}
-    (hc : ∀ S ⊆ A, ∀ T ⊆ Ioc n (n + k), 2 * #S ≤ 2 * #T + count n k H S T + 2 * L) :
+private theorem slots {n k L : ℕ} {P : ℕ → ℕ → Bool} {A : Finset ℕ}
+    (hc : ∀ S ⊆ A, ∀ T ⊆ Ioc n (n + k), 2 * #S ≤ 2 * #T + edges n k P S T + 2 * L) :
     ∃ g : ↥A × Bool → Slot, Function.Injective g ∧
       (∀ i, (g i).1 ∈ Ioc n (n + k + L)) ∧
-      ∀ i, (g i).1 ≤ n + k → (g i).1 ∈ links n k H i.1.val ∅ ∧
+      ∀ i, (g i).1 ≤ n + k → (g i).1 ∈ choices n k P i.1.val ∅ ∧
         ∀ j, i.1 = j.1 → (g i).1 = (g j).1 → i = j := by
   obtain ⟨f,hf,hm⟩ := route hc
   have h (i : ↥A × Bool) : ∃ j s, f j = Sum.inr s ∧ s.1 ∈ Ioc n (n + k + L) ∧
       ((j = Sum.inl i ∧ n + k < s.1) ∨ (j = Sum.inr (i.1.val,s.1) ∧
-        f (.inl i) = Sum.inl (i.1.val,s.1) ∧ s.1 ∈ links n k H i.1.val ∅)) := by
+        f (.inl i) = Sum.inl (i.1.val,s.1) ∧ s.1 ∈ choices n k P i.1.val ∅)) := by
     have h₀ := hm (.inl i)
     cases h₁ : f (.inl i) with
     | inr s =>
@@ -230,13 +237,17 @@ def Matching (m r n k H : ℕ) (S : Finset ℕ) (f : ℕ → ℕ) : Prop :=
   S ⊆ Ioc m (m + r) ∧ Set.InjOn f S ∧ ∀ x ∈ S, f x ∈ Ioc n (n + k) ∧
     ∃ p e : ℕ, p.Prime ∧ H < p ^ e ∧ p ^ e ∣ x ∧ p ^ e ∣ f x
 
-private theorem pack {m n k r H D : ℕ} {A : Finset ℕ} (ha : A ⊆ Ioc m (m + r))
-    (hcut : ∀ S ⊆ A, ∀ T ⊆ Ioc n (n + k), 2 * #S ≤ 2 * #T + count n k H S T + D) :
-    ∃ S T : Finset ℕ, ∃ f g : ℕ → ℕ, Matching m r n k H S f ∧ Matching m r n k H T g ∧
+def Supported (m r n k : ℕ) (P : ℕ → ℕ → Bool) (S : Finset ℕ) (f : ℕ → ℕ) : Prop :=
+  S ⊆ Ioc m (m+r) ∧ Set.InjOn f S ∧ ∀ x ∈ S, f x ∈ Ioc n (n+k) ∧ P x (f x) = true
+
+/-- 任意二部图的割条件推出两组不共边的匹配。 -/
+theorem pack_graph {m n k r D : ℕ} {P : ℕ → ℕ → Bool} {A : Finset ℕ} (ha : A ⊆ Ioc m (m + r))
+    (hcut : ∀ S ⊆ A, ∀ T ⊆ Ioc n (n + k), 2 * #S ≤ 2 * #T + edges n k P S T + D) :
+    ∃ S T : Finset ℕ, ∃ f g : ℕ → ℕ, Supported m r n k P S f ∧ Supported m r n k P T g ∧
       (∀ x ∈ S, x ∈ T → f x ≠ g x) ∧
       #A ≤ #S + (D + 1) / 2 ∧ #A ≤ #T + (D + 1) / 2 := by
   let L := (D + 1) / 2
-  obtain ⟨v,hv,hu,hw⟩ := slots (n := n) (k := k) (H := H) (L := L) (A := A)
+  obtain ⟨v,hv,hu,hw⟩ := slots (n := n) (k := k) (P := P) (L := L) (A := A)
     (fun S hs T hT ↦ (hcut S hs T hT).trans (by unfold L; omega))
   let Y := Ioc n (n + k + L)
   let z (i : ↥A × Bool) : ↥Y × Bool := (⟨(v i).1, hu i⟩,(v i).2)
@@ -246,7 +257,7 @@ private theorem pack {m n k r H D : ℕ} {A : Finset ℕ} (ha : A ⊆ Ioc m (m +
       (congrArg (@Prod.snd (↥Y) Bool) h))
   obtain ⟨b,h₁,h₂⟩ := split_slots z hz
   have get (c : ↥A → Bool) (hi : Function.Injective (fun x ↦ (z (x,c x)).1)) :
-      ∃ S : Finset ℕ, ∃ f : ℕ → ℕ, Matching m r n k H S f ∧ #A ≤ #S + L ∧
+      ∃ S : Finset ℕ, ∃ f : ℕ → ℕ, Supported m r n k P S f ∧ #A ≤ #S + L ∧
         ∀ x ∈ S, ∃ h : x ∈ A, f x = (v (⟨x,h⟩,c ⟨x,h⟩)).1 := by
     obtain ⟨S,hs,hl,f,hf,hg⟩ := restrict_real (n := n) (k := k) (L := L)
       (fun x : ↥A ↦ (v (x,c x)).1) (fun _ _ h ↦ hi (Subtype.ext h))
@@ -256,7 +267,7 @@ private theorem pack {m n k r H D : ℕ} {A : Finset ℕ} (ha : A ⊆ Ioc m (m +
       obtain ⟨h,he,hle⟩ := hg x hx
       rw [he] at hle ⊢
       have hmem := (hw (⟨x,h⟩,c ⟨x,h⟩) hle).1
-      exact ⟨(mem_filter.mp hmem).1,witness (mem_filter.mp hmem).2.2⟩
+      exact ⟨(mem_filter.mp hmem).1,(mem_filter.mp hmem).2.2⟩
     · intro x hx
       obtain ⟨h,he,_⟩ := hg x hx
       exact ⟨h,he⟩
@@ -271,6 +282,21 @@ private theorem pack {m n k r H D : ℕ} {A : Finset ℕ} (ha : A ⊆ Ioc m (m +
   rw [h₂'] at he
   have heq := (hw (⟨x,h⟩,b ⟨x,h⟩) hle).2 (⟨x,h⟩,!(b ⟨x,h⟩)) rfl he
   simpa using (Prod.mk.inj heq).2
+
+private theorem pack {m n k r H D : ℕ} {A : Finset ℕ} (ha : A ⊆ Ioc m (m + r))
+    (hcut : ∀ S ⊆ A, ∀ T ⊆ Ioc n (n + k), 2 * #S ≤ 2 * #T + count n k H S T + D) :
+    ∃ S T : Finset ℕ, ∃ f g : ℕ → ℕ, Matching m r n k H S f ∧ Matching m r n k H T g ∧
+      (∀ x ∈ S, x ∈ T → f x ≠ g x) ∧
+      #A ≤ #S + (D + 1) / 2 ∧ #A ≤ #T + (D + 1) / 2 := by
+  let P (x y : ℕ) := decide (¬ Nat.gcd x y ∣ Nat.lcmUpto H)
+  have hc : ∀ S ⊆ A, ∀ T ⊆ Ioc n (n+k), 2 * #S ≤ 2 * #T + edges n k P S T + D := by
+    simpa only [edges,choices,P,decide_eq_true_eq,count,links] using hcut
+  obtain ⟨S,T,f,g,hs,ht,hne,hl,hu⟩ := pack_graph ha hc
+  have real {U : Finset ℕ} {v : ℕ → ℕ} (h : Supported m r n k P U v) :
+      Matching m r n k H U v := by
+    refine ⟨h.1,h.2.1,fun x hx ↦ ⟨(h.2.2 x hx).1,witness ?_⟩⟩
+    exact of_decide_eq_true (h.2.2 x hx).2
+  exact ⟨S,T,f,g,real hs,real ht,hne,hl,hu⟩
 
 /-- 在同一组参数下得到两组不共边的匹配。允许共用行或列。 -/
 theorem two_matchings {m n k r H t D : ℕ} (hr : 2 ≤ r) (hk : 0 < k) (hkr : k ≤ r)

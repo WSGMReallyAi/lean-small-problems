@@ -386,7 +386,7 @@ theorem pair_bound {m n k x y u v : ℕ} (hk : 2 ≤ k) (hm : n + k ≤ m)
     _ = 2 * (a * x.gcd y) * k := by ring
     _ ≤ _ := by unfold a; rw [hx']; gcongr; exact (mem_Ioc.mp hx).2
 
-private theorem single_loss {α : Type} (Z : Finset α) (g : α → ℕ) {C B : ℕ}
+theorem single_loss {α : Type} (Z : Finset α) (g : α → ℕ) {C B : ℕ}
     (hc : 0 < C) (hb : ∀ x ∈ Z, g x ^ 2 ≤ C * B)
     (hp : ∀ x ∈ Z, ∀ y ∈ Z, y ≠ x → g y * g x ≤ B) :
     (∏ x ∈ Z, g x) ^ 2 ≤ C * B ^ #Z := by

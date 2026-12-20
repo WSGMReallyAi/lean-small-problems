@@ -88,6 +88,10 @@ public import LeanSmallProblems.Erdos677Pivot
 public import LeanSmallProblems.Erdos677Overlap
 public import LeanSmallProblems.Erdos677Core
 public import LeanSmallProblems.Erdos677Bands
+public import LeanSmallProblems.Erdos677Radius
+public import LeanSmallProblems.Erdos677Crossing
+public import LeanSmallProblems.Erdos677Survival
+public import LeanSmallProblems.Erdos677BandMatch
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
