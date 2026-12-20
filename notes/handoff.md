@@ -138,6 +138,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [公平分配查重与弱 PO](fair-literature.md) 核对第三轮 C 的贪心 Lean 证明，属于加性 MMS 有序实例还原。统一删除 k=1 已称 sEF1，Teh 已有两人 k=1 精确界，两人一般正向 4k+3 可较短地从 Chandramouleeswaran–Nimbhorkar 的证明推出。未定位覆盖多人 n+6 与分段界的公开结果，仍不主张首创。受 Jung 的弱 PO 讨论启发，FairWeak 用字典序细化把任意删除族判据、两人不对称精确界和多人分段保证移植到单调估值加弱 PO。全仓构建通过，9 项仅标准公理，Lean MCP 抽查通过。未枚举，待独立复核与人工核对。普通 PO 主线仍是 k=4。
 
+[四人共用一件与普通 EFk 反例](fair-shared.md) 已排除两人达到人均下确界。FairFourBound 的四人 8k+7 件构造给出 ρₖ≤2k+7/4。FairOrdinaryBound 的 Ordinary.counterexample 对普通 EFk 与 PO 也适用，保留归一化整数值、严格递增和边际收益递减。任意 n≥2 的反例上界比原 badSupply 少 ⌊n/4⌋，two_step_gap 排除正预算下连续两次加两人都增加 4k+4 件。观察者人数参数见 FairObservers。全仓构建和 83 项公理检查通过。四人界能否再降、极限是否达到、无条件 n+10 和专项查重均待处理。
+
 [反例拼接、首次失败阈值与人均极限](fair-join.md) 新增 FairRestriction 到 FairPeriod 七个模块。对 n≥2，Bₖ(n) 为首次失败的物品数，已证关于人数次可加，新增一人至多增加 3k+1 件。任意正人口集合的物品、预算区间归约到有限多个人数的同一端点。Bₖ(n)/n 收敛到下确界，有限 a 达到下确界当且仅当充分大 n 满足 Bₖ(n+a)=Bₖ(n)+Bₖ(a)。全仓构建通过，64 项仅标准公理。下一步找更低的人均反例或证明下确界取到。正预算极限数值、无条件 n+10、独立查重与复核仍待处理。
 
 [人数、物品数和预算的联合范围](fair-budget.md) 按多变量方法新增 7 个模块，推广 FairReflow。FairBudgetBox.rim_box 把整段乘积检验压到一个可能在内部的人数，FairPopulation.allBudget_bounds 给出任意人口、物品有上限的真实最小预算上下界。first_diagonal 在 k=5 时把任意人数至多 13 件归约为三人十三件。FairJointBudget、FairBudgetVector 对同一批失败分配全体计数，FairRateRegion 给出补偿参数区间。FairBudgetBalance.pair_budgets 对任意有限 n、m 给出逐目标预算的两两条件，budget_box 允许任意子集独立变化。无条件 n+10 未解，下一步可用最大 Quiet 集限制实际冲突。全仓构建通过，58 项仅标准公理，Lean MCP 诊断和重点核查，专题无 sorry，未枚举，未存档，待独立 AI 复核、人工核对及查重。

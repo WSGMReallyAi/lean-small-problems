@@ -22,10 +22,10 @@ lemma outside_count (A : Set (G ⊕ H)) :
 
 /-- Any incumbent at the threshold would leave the newcomer too little
 even after that incumbent's k deletions. -/
-lemma below_threshold {Y : I ⊕ Unit → Set (G ⊕ H)}
+lemma below_threshold_ef {Y : I ⊕ Unit → Set (G ⊕ H)}
     {v : I ⊕ Unit → Set (G ⊕ H) → Value}
     (new : v (inr ()) = rank inr Set.ncard (Nat.card (G ⊕ H) + 1))
-    (p : Feasible Y) (fair : UniformEF k v Y)
+    (p : Feasible Y) (fair : EF k v Y)
     (cap : Nat.card H + k < 2 * t) (i : I) :
     (Y (inl i) \ range inl).ncard < t := by
   let := Fintype.ofFinite G
@@ -36,8 +36,7 @@ lemma below_threshold {Y : I ⊕ Unit → Set (G ⊕ H)}
   have dis : Disjoint B C := disjoint_left.mpr fun _ a b ↦ inl_ne_inr (p a b)
   have total := ncard_le_card (B ∪ C)
   rw [ncard_union_eq dis] at total
-  obtain ⟨D,_,d,w⟩ := fair (inl i)
-  have low := w (inr ())
+  obtain ⟨D,_,d,low⟩ := fair (inr ()) (inl i)
   rw [new] at low
   have le : (B \ inr ⁻¹' D).ncard ≤ C.ncard := le_of_not_gt fun z ↦
     (rank_gain (Nat.lt_succ_of_le (ncard_le_card _)) z).not_ge low
@@ -46,12 +45,20 @@ lemma below_threshold {Y : I ⊕ Unit → Set (G ⊕ H)}
   change B.ncard < t
   omega
 
+lemma below_threshold {Y : I ⊕ Unit → Set (G ⊕ H)}
+    {v : I ⊕ Unit → Set (G ⊕ H) → Value}
+    (new : v (inr ()) = rank inr Set.ncard (Nat.card (G ⊕ H) + 1))
+    (p : Feasible Y) (fair : UniformEF k v Y)
+    (cap : Nat.card H + k < 2 * t) (i : I) :
+    (Y (inl i) \ range inl).ncard < t :=
+  below_threshold_ef new p fair.ef cap i
+
 /-- If all the new goods were held by the newcomer, every permitted
 trim would still reach the threshold for an incumbent. -/
-lemma not_all_new [Nonempty I] {Y : I ⊕ Unit → Set (G ⊕ H)}
+lemma not_all_new_ef [Nonempty I] {Y : I ⊕ Unit → Set (G ⊕ H)}
     {v : I ⊕ Unit → Set (G ⊕ H) → Value} {u : I → Set G → ℕ}
     (old : ∀ i, v (inl i) = rank inl (u i) t)
-    (p : Partitioned Y) (fair : UniformEF k v Y)
+    (p : Partitioned Y) (fair : EF k v Y)
     (small : ∀ i, (Y (inl i) \ range inl).ncard < t) (size : t + k ≤ Nat.card H) :
     ¬ ∀ y l, inr y ∈ Y l → l ∈ range inr := by
   let := Fintype.ofFinite G
@@ -63,9 +70,8 @@ lemma not_all_new [Nonempty I] {Y : I ⊕ Unit → Set (G ⊕ H)}
     obtain ⟨j,b⟩ := p.2 (inr y)
     obtain ⟨a,rfl⟩ := all y j b
     exact b
-  obtain ⟨D,_,d,w⟩ := fair (inr ())
   obtain ⟨i⟩ := ‹Nonempty I›
-  have low := w (inl i)
+  obtain ⟨D,_,d,low⟩ := fair (inl i) (inr ())
   rw [old] at low
   apply (rank_jump (small i) (B := Y (inr ()) \ D) (w := u i) ?_).not_ge low
   rw [outside_count,preimage_sdiff,whole]
@@ -74,14 +80,22 @@ lemma not_all_new [Nonempty I] {Y : I ⊕ Unit → Set (G ⊕ H)}
   have := preimage_size inr_injective D
   omega
 
+lemma not_all_new [Nonempty I] {Y : I ⊕ Unit → Set (G ⊕ H)}
+    {v : I ⊕ Unit → Set (G ⊕ H) → Value} {u : I → Set G → ℕ}
+    (old : ∀ i, v (inl i) = rank inl (u i) t)
+    (p : Partitioned Y) (fair : UniformEF k v Y)
+    (small : ∀ i, (Y (inl i) \ range inl).ncard < t) (size : t + k ≤ Nat.card H) :
+    ¬ ∀ y l, inr y ∈ Y l → l ∈ range inr :=
+  not_all_new_ef old p fair.ef small size
+
 /-- Thresholds may be chosen anywhere in the indicated window. -/
-theorem entrant [Finite I] [Nonempty I]
+theorem entrant_grouped [Finite I] [Nonempty I] {b : ℕ} (pos : 0 < b)
     (cap : Nat.card H + k < 2 * t) (size : t + k ≤ Nat.card H)
-    (h : Guaranteed (I ⊕ Unit) (G ⊕ H) k) : Guaranteed I G k := by
+    (h : Grouped b (I ⊕ Unit) (G ⊕ H) k) : Grouped b I G k := by
   let := Fintype.ofFinite I
   let := Fintype.ofFinite G
   let := Fintype.ofFinite H
-  apply (uniform_cover_iff k).mpr
+  apply cover_iff.mpr
   intro u hu
   let r := Nat.card (G ⊕ H) + 1
   let v : I ⊕ Unit → Set (G ⊕ H) → Value :=
@@ -94,11 +108,20 @@ theorem entrant [Finite I] [Nonempty I]
     | inl i => exact rank_strict (hu i)
     | inr a => exact rank_strict (count a)
   obtain ⟨Y,p,po,fair⟩ := h.solve mono
-  have small := below_threshold (new ()) p.1 (k := k) fair cap
+  have ef := Observers.ef pos (u := v) (k := k) fair
+  have small := below_threshold_ef (new ()) p.1 (k := k) ef cap
   have side := no_cross hu count old new p.1 po small
     (fun _ ↦ Nat.lt_succ_of_le (ncard_le_card _))
-  have clean := side.resolve_right (not_all_new old p fair small size)
-  exact (restrict clean old small).project (k := k) inl_injective inl_injective p po fair
+  have clean := side.resolve_right (not_all_new_ef old p ef small size)
+  exact (restrict clean old small).grouped (b := b) (k := k) inl_injective inl_injective p po fair
+
+theorem entrant [Finite I] [Nonempty I]
+    (cap : Nat.card H + k < 2 * t) (size : t + k ≤ Nat.card H)
+    (h : Guaranteed (I ⊕ Unit) (G ⊕ H) k) : Guaranteed I G k := by
+  let := Fintype.ofFinite I
+  let b := Nat.card (I ⊕ Unit)
+  apply (all_observers (by simp [b] : Nat.card I ≤ b)).mp
+  exact entrant_grouped (by simp [b] : 0 < b) cap size ((all_observers le_rfl).mpr h)
 
 end Extension
 

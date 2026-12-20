@@ -1,6 +1,6 @@
 module
 
-public import LeanSmallProblems.FairRestriction
+public import LeanSmallProblems.FairObservers
 
 /-! Universal existence at a single size and its exact monotonicity
 in supply and deletion budget. No order in the population is assumed. -/
@@ -18,9 +18,9 @@ variable {I J G H : Type*} [Finite I] [Finite J] [Finite G] [Finite H]
 
 /-- A bijection on participants and an injection on goods suffice.
 In particular the larger market may have arbitrarily many extra goods. -/
-theorem restrict_guarantee (h : Guaranteed J H k)
+theorem restrict_grouped {b : ℕ} (h : Grouped b J H k)
     (people : Nat.card I = Nat.card J) (goods : Nat.card G ≤ Nat.card H) (budget : k ≤ l) :
-    Guaranteed I G l := by
+    Grouped b I G l := by
   classical
   let := Fintype.ofFinite I
   let := Fintype.ofFinite J
@@ -29,7 +29,7 @@ theorem restrict_guarantee (h : Guaranteed J H k)
   simp only [Nat.card_eq_fintype_card] at people goods
   let f := Fintype.equivOfCardEq people
   obtain ⟨g⟩ := Embedding.nonempty_of_card_le goods
-  apply (uniform_cover_iff l).mpr
+  apply cover_iff.mpr
   intro u hu
   let r := Nat.card H + 1
   let v j := rank g (u (f.symm j)) r
@@ -37,10 +37,16 @@ theorem restrict_guarantee (h : Guaranteed J H k)
   have sub : Restriction u v f g Y := restrict (r := r)
     (fun _ j _ ↦ f.surjective j) (by simp [v])
     (fun _ ↦ Nat.lt_succ_of_le (ncard_le_card _))
-  obtain ⟨X,a,b,c⟩ := sub.project (k := k) f.injective g.injective p po fair
-  refine ⟨X,a,b,fun j ↦ ?_⟩
-  obtain ⟨D,e,t,w⟩ := c j
+  obtain ⟨X,a,b,c⟩ := sub.grouped (b := b) (k := k) f.injective g.injective p po fair
+  refine ⟨X,a,b,fun j S size ↦ ?_⟩
+  obtain ⟨D,e,t,w⟩ := c j S size
   exact ⟨D,e,t.trans budget,w⟩
+
+theorem restrict_guarantee (h : Guaranteed J H k)
+    (people : Nat.card I = Nat.card J) (goods : Nat.card G ≤ Nat.card H) (budget : k ≤ l) :
+    Guaranteed I G l := by
+  apply (all_observers (b := Nat.card J) people.le).mp
+  exact restrict_grouped ((all_observers (le_refl (Nat.card J))).mpr h) people goods budget
 
 theorem Universal.at_size (h : Universal n m k)
     (people : Nat.card I = n) (goods : Nat.card G ≤ m) : Guaranteed I G k := by

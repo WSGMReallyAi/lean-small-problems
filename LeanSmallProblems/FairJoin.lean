@@ -92,14 +92,15 @@ variable {I J G H : Type*} [Finite I] [Finite J] [Finite G] [Finite H]
 
 /-- For any two instances the combined guarantee solves at least
 one of them. The construction is ordinal in the two primary scores. -/
-theorem sum_dichotomy (h : Guaranteed (I ⊕ J) (G ⊕ H) k) :
-    Guaranteed I G k ∨ Guaranteed J H k := by
+theorem sum_grouped {c : ℕ} (h : Grouped c (I ⊕ J) (G ⊕ H) k) :
+    Grouped c I G k ∨ Grouped c J H k := by
   let := Fintype.ofFinite I
   let := Fintype.ofFinite J
   let := Fintype.ofFinite G
   let := Fintype.ofFinite H
-  unfold Guaranteed
-  rw [uniform_cover_iff,uniform_cover_iff]
+  unfold Grouped
+  rw [cover_iff,cover_iff]
+  simp only [Solves]
   by_contra! bad
   obtain ⟨⟨u,hu,fail⟩,v,hv,fail'⟩ := bad
   let r := Nat.card (G ⊕ H) + 1
@@ -114,12 +115,22 @@ theorem sum_dichotomy (h : Guaranteed (I ⊕ J) (G ⊕ H) k) :
   have left (i) : w (inl i) = rank inl (u i) r := rfl
   have right (j) : w (inr j) = rank inr (v j) r := rfl
   rcases no_cross hu hv left right p.1 po (fun _ ↦ lt _) (fun _ ↦ lt _) with a|b
-  · obtain ⟨X,f,o,e⟩ := (restrict a left (fun _ ↦ lt _)).project (k := k)
+  · obtain ⟨X,f,o,e⟩ := (restrict a left (fun _ ↦ lt _)).grouped (b := c) (k := k)
       inl_injective inl_injective p po fair
     exact fail X f o e
-  obtain ⟨X,f,o,e⟩ := (restrict b right (fun _ ↦ lt _)).project (k := k)
+  obtain ⟨X,f,o,e⟩ := (restrict b right (fun _ ↦ lt _)).grouped (b := c) (k := k)
     inr_injective inr_injective p po fair
   exact fail' X f o e
+
+theorem sum_dichotomy (h : Guaranteed (I ⊕ J) (G ⊕ H) k) :
+    Guaranteed I G k ∨ Guaranteed J H k := by
+  let := Fintype.ofFinite I
+  let := Fintype.ofFinite J
+  let c := Nat.card (I ⊕ J)
+  have all := (all_observers (le_refl c)).mpr h
+  exact (sum_grouped all).imp
+    (all_observers (by simp [c] : Nat.card I ≤ c)).mp
+    (all_observers (by simp [c] : Nat.card J ≤ c)).mp
 
 theorem join_failures (pn : 0 < n) (pa : 0 < a) (x : ¬ Universal n m k)
     (y : ¬ Universal a b k) : ¬ Universal (n+a) (m+b) k := by
