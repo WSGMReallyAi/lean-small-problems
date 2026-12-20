@@ -74,6 +74,8 @@ public import LeanSmallProblems.CHSHSharedCutoff
 public import LeanSmallProblems.CHSHSharedSpectral
 public import LeanSmallProblems.CHSHSharedStopping
 public import LeanSmallProblems.CHSHSharedTransfer
+public import LeanSmallProblems.CHSHSharedInterval
+public import LeanSmallProblems.CHSHSharedBins
 public import LeanSmallProblems.CHSHSharedPolygon
 public import LeanSmallProblems.CHSHSharedProfile
 public import LeanSmallProblems.CHSHSharedGame

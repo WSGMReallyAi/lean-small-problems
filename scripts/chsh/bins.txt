@@ -1,0 +1,131 @@
+structure CHSH.Quantum.Shared.Interval.Name (x : ℝ) : Type
+number of parameters: 1
+fields:
+  CHSH.Quantum.Shared.Interval.Name.lo : ℕ → ℚ
+  CHSH.Quantum.Shared.Interval.Name.hi : ℕ → ℚ
+  CHSH.Quantum.Shared.Interval.Name.lower : ∀ (n : ℕ), LE.le.{0} (↑(self.lo n)) x
+  CHSH.Quantum.Shared.Interval.Name.upper : ∀ (n : ℕ), LE.le.{0} x ↑(self.hi n)
+  CHSH.Quantum.Shared.Interval.Name.narrow : Filter.Tendsto.{0, 0}
+      (fun n => HSub.hSub.{0, 0, 0} ↑(self.hi n) ↑(self.lo n)) Filter.atTop.{0} (nhds.{0} 0)
+constructor:
+  CHSH.Quantum.Shared.Interval.Name.mk {x : ℝ} (lo hi : ℕ → ℚ) (lower : ∀ (n : ℕ), LE.le.{0} (↑(lo n)) x)
+    (upper : ∀ (n : ℕ), LE.le.{0} x ↑(hi n))
+    (narrow : Filter.Tendsto.{0, 0} (fun n => HSub.hSub.{0, 0, 0} ↑(hi n) ↑(lo n)) Filter.atTop.{0} (nhds.{0} 0)) :
+    CHSH.Quantum.Shared.Interval.Name x
+@CHSH.Quantum.Shared.Interval.Name.left : ∀ {x : ℝ} (a : CHSH.Quantum.Shared.Interval.Name x),
+  Filter.Tendsto.{0, 0} (fun n => ↑(a.lo n)) Filter.atTop.{0} (nhds.{0} x)
+'CHSH.Quantum.Shared.Interval.Name.left' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Interval.Name.right : ∀ {x : ℝ} (a : CHSH.Quantum.Shared.Interval.Name x),
+  Filter.Tendsto.{0, 0} (fun n => ↑(a.hi n)) Filter.atTop.{0} (nhds.{0} x)
+'CHSH.Quantum.Shared.Interval.Name.right' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Interval.clip : ℚ → ℚ :=
+fun r => max.{0} 0 (min.{0} 1 r)
+CHSH.Quantum.Shared.Interval.cast_clip : ∀ (r : ℚ),
+  Eq.{1} (↑(CHSH.Quantum.Shared.Interval.clip r)) (max.{0} 0 (min.{0} 1 ↑r))
+'CHSH.Quantum.Shared.Interval.cast_clip' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Interval.clipped : ∀ {x : ℝ} {g : ℕ → ℚ},
+  Filter.Tendsto.{0, 0} (fun n => ↑(g n)) Filter.atTop.{0} (nhds.{0} x) →
+    Membership.mem.{0, 0} (Set.Icc.{0} 0 1) x →
+      Filter.Tendsto.{0, 0} (fun n => ↑(CHSH.Quantum.Shared.Interval.clip (g n))) Filter.atTop.{0} (nhds.{0} x)
+'CHSH.Quantum.Shared.Interval.clipped' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Interval.low.{u_1} : {I : Type u_1} →
+  {b : I → ℝ} → ((i : I) → CHSH.Quantum.Shared.Interval.Name (b i)) → ℕ → I → ℚ :=
+fun {I} {b} a n i => CHSH.Quantum.Shared.Interval.clip ((a i).lo n)
+def CHSH.Quantum.Shared.Interval.high.{u_2} : {J : Type u_2} →
+  {y : J → ℝ} → ((i : J) → CHSH.Quantum.Shared.Interval.Name (y i)) → ℕ → J → ℚ :=
+fun {J} {y} a n i => CHSH.Quantum.Shared.Interval.clip ((a i).hi n)
+@CHSH.Quantum.Shared.Interval.certify.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} {b : I → ℝ} {y : J → ℝ} {t : ℝ} (D : (I → ℝ) → (J → ℝ) → ℝ),
+  Continuous.{max u_2 u_1, 0} (Function.uncurry.{u_1, u_2, 1} D) →
+    (∀ (b' : I → ℝ) (y' : J → ℝ), LE.le.{u_1} b' b → LE.le.{u_2} y y' → LE.le.{0} (D b y) (D b' y')) →
+      (∀ (i : I), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (b i)) →
+        (∀ (i : J), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (y i)) →
+          ∀ (B : (i : I) → CHSH.Quantum.Shared.Interval.Name (b i))
+            (Y : (i : J) → CHSH.Quantum.Shared.Interval.Name (y i)) (T : CHSH.Quantum.Shared.Interval.Name t)
+            (check : (I → ℚ) → (J → ℚ) → ℚ → ℕ → Prop),
+            (∀ (u : I → ℚ) (v : J → ℚ) (r : ℚ),
+                (∀ (i : I), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (u i)) →
+                  (∀ (i : J), Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (v i)) →
+                    ((∃ k, check u v r k) ↔ LT.lt.{0} (D (fun i => ↑(u i)) fun i => ↑(v i)) ↑r)) →
+              (LT.lt.{0} (D b y) t ↔
+                ∃ n k,
+                  check (CHSH.Quantum.Shared.Interval.low.{u_1} B n) (CHSH.Quantum.Shared.Interval.high.{u_2} Y n)
+                    (T.lo n) k)
+'CHSH.Quantum.Shared.Interval.certify' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.Interval.ambiguous : ∀ (N : ℕ),
+  ∃ x,
+    LT.lt.{0} 0 x ∧
+      LE.le.{0} x 1 ∧
+        ∀ (n : ℕ),
+          LE.le.{0} n N → Membership.mem.{0, 0} (Set.Icc.{0} 0 (HDiv.hDiv.{0, 0, 0} 1 (HAdd.hAdd.{0, 0, 0} (↑n) 1))) x
+'CHSH.Quantum.Shared.Interval.ambiguous' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Bins.rad : ℝ → ℝ → ℝ → ℝ :=
+fun a b c =>
+  √(HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) (HPow.hPow.{0, 0, 0} b 2))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) b) c))
+@CHSH.Quantum.Shared.Bins.rad_sq : ∀ {a b c : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      LE.le.{0} 0 c →
+        Eq.{1} (HPow.hPow.{0, 0, 0} (CHSH.Quantum.Shared.Bins.rad a b c) 2)
+          (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) (HPow.hPow.{0, 0, 0} b 2))
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) b) c))
+'CHSH.Quantum.Shared.Bins.rad_sq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Bins.slope : ∀ {a b c d : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      LE.le.{0} 0 c →
+        LE.le.{0} c d →
+          LE.le.{0} (CHSH.Quantum.Shared.Bins.rad a b d)
+            (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.Bins.rad a b c)
+              (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a b) (HSub.hSub.{0, 0, 0} d c)))
+'CHSH.Quantum.Shared.Bins.slope' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Bins.squares : ∀ {t z p : ℝ},
+  LT.lt.{0} 0 t →
+    Eq.{1} (HPow.hPow.{0, 0, 0} z 2) (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) (HMul.hMul.{0, 0, 0} 2 p)) →
+      Eq.{1}
+          (HDiv.hDiv.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} z t)) 2)
+              (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} z t)) 2))
+            4)
+          (HAdd.hAdd.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} p (HPow.hPow.{0, 0, 0} t 2))) ∧
+        Eq.{1}
+          (HDiv.hDiv.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} z
+              (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} z t)) 2)
+                (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} z t)) 2)))
+            8)
+          (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} t 2) (HDiv.hDiv.{0, 0, 0} p t))
+'CHSH.Quantum.Shared.Bins.squares' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Bins.spread.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (m v : I → ℝ) {e : ℝ},
+  LE.le.{0} (∑ i, m i) 1 →
+    (∀ (i : I), LE.le.{0} 0 (m i)) →
+      LE.le.{0} (∑ i, v i) (HPow.hPow.{0, 0, 0} e 2) →
+        (∀ (i : I), LE.le.{0} 0 (v i)) → LE.le.{0} 0 e → LE.le.{0} (∑ i, √(HMul.hMul.{0, 0, 0} (m i) (v i))) e
+'CHSH.Quantum.Shared.Bins.spread' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Bins.error : ∀ {target value coarse x y e : ℝ},
+  LE.le.{0} target (HAdd.hAdd.{0, 0, 0} coarse (HDiv.hDiv.{0, 0, 0} x 2)) →
+    LE.le.{0} coarse
+        (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} value (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} x 3) 4))
+          (HDiv.hDiv.{0, 0, 0} y 2)) →
+      LE.le.{0} x e →
+        LE.le.{0} y e → LE.le.{0} 0 e → LE.le.{0} target (HAdd.hAdd.{0, 0, 0} value (HMul.hMul.{0, 0, 0} 2 e))
+'CHSH.Quantum.Shared.Bins.error' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Bins.depth : ∀ {ε : ℝ},
+  LT.lt.{0} 0 ε →
+    ∀ (m : ℕ),
+      LE.le.{0} (HDiv.hDiv.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} ε 2)) ↑m →
+        LE.le.{0} (HMul.hMul.{0, 0, 0} 2 √(HDiv.hDiv.{0, 0, 0} 1 ↑m)) ε
+'CHSH.Quantum.Shared.Bins.depth' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Bins.marginal.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] {A : Type u_2} [inst_1 : Ring.{u_2} A] (P : A) (Q : I → A),
+  Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} P P) P →
+    (∀ (i : I), Eq.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} (Q i) (Q i)) (Q i)) →
+      Eq.{u_2 + 1} (∑ i, Q i) 1 →
+        Eq.{u_2 + 1} (∑ i, HPow.hPow.{u_2, 0, u_2} (HAdd.hAdd.{u_2, u_2, u_2} P (Q i)) 2)
+          (HAdd.hAdd.{u_2, u_2, u_2} (HSMul.hSMul.{0, u_2, u_2} (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_1} I) 2) P) 1)
+'CHSH.Quantum.Shared.Bins.marginal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Bins.gain : ∀ {d : ℝ},
+  LT.lt.{0} 0 d →
+    LT.lt.{0} (1 / 2) (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d 2) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 d) 2))
+'CHSH.Quantum.Shared.Bins.gain' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
