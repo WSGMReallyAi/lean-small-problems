@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={From overlapping reports to one classical record},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{a98a89c3d3ad53d4767340c06e2d65703e5c2e57}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}OVERLAPPING REPORTS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\om}{\omega}
+\newcommand{\ph}{\varphi}
+\newcommand{\bb}{\beta}
+\newcommand{\err}{\mathcal E}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad QUANTUM INFORMATION}\par
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+From overlapping reports\\to one classical record\par}
+\medskip
+A partner can report predicted answers to any $k$ of a spectator's $n$ questions in a single measurement. The measurement can depend on the subset. On each run only one entry is checked. How close is the original joint behavior to a simulation that stores the spectator's entire answer table in advance?
+
+\barbox{\textbf{The half-menu case.} Take $k=\lfloor n/2\rfloor$ and per-entry disagreement at most $1/n$. The optimal worst-case error tends to zero. Our upper bound is $O(n^{-1/4})$. The known lower bound from the \href{\base/notes/chsh-batch.pdf}{previous note} is $\Omega(n^{-1/2})$. The optimal rate is open.}
+
+\step{A uniform bound.} With common error budget $\eta$ and $2\le k\le n$, put
+\[
+ d=\max\{(n\eta^2)^{1/4},(n\eta/k)^{1/3}\}.
+\]
+In the one-spectator model on the next page, we obtain
+\[
+ \tfrac1{64}\min\{1,\sqrt{n\eta/k}\}\le E_w\le E_f\le\min\{1,150d\}.
+\]
+Thus for $k=O(\sqrt n)$, vanishing error is equivalent to $n\eta/k\to0$. The same equivalence holds on any sequence with $n\eta^2\to0$.
+
+\step{How the construction works.} Choose a block of answers to record. Consider all compatible extensions of the block by a random sample of later questions. Average square roots of conditional states to control the disturbance of every later question. The lost probability is restored by a separate outcome. The resulting operations preserve the spectator state, and a positive form controls their cumulative disturbance.
+
+\entry{Research draft prepared with OpenAI Codex. This is a paper proof with selected Lean lemmas. See the last page for related work and the limits of verification.}
+
+\page{Experiment and block bound}
+Alice, a partner $U$ and one spectator share a commuting-operator strategy. The original menu is Cartesian. The spectator has $n$ settings with arbitrary finite output sets. A supplementary test asks $U$ to report a tuple on a set $H$. For each $i\in H$, the probability that its entry disagrees with the spectator at $i$ is bounded by a specified number. Questions at $U$ need not commute with each other. The original spectator measurements $P_{ib}$ can be taken projective by local dilation. We use a vector state $\psi$.
+
+A simulator uses input-independent shared randomness, unrestricted in support, and a quantum strategy for Alice and one receiver. The other receiver uses local responses. For each source minimize the supremum, over original input tuples, of total variation on \emph{all} outputs. Take the supremum over passing sources and finite output alphabets, allowing arbitrary original questions of Alice and $U$. Denote this by $E_f$ for a fixed partner $U$ and $E_w$ when the seed can choose a partner from a list including $U$. The upper construction works for each source.
+
+\step{Extension hypothesis.} Partition the spectator settings into ordered blocks $A_1,\dots,A_q$. For block $A_l$ write $m_l=|A_l|$. Assume that for any set of at most $h_l$ later settings ($h_l$ a positive integer) there is a test covering that set and $A_l$, with budgets at most $\eta_l$ on these entries. The last block needs only a test covering itself. Extra entries can be discarded. Put
+\[
+ c_l=4+128m_l/h_l,\qquad
+ g_l=(5c_l+8)\eta_l/\delta_l,\qquad 0<\delta_l\le1.
+\]
+
+\barbox{\textbf{Block theorem.} There is one simulator whose full TV error at every setting in block $A_l$ is at most
+\[
+ \delta_l+16m_l\eta_l+10\sqrt{\eta_l}
+       +2\sqrt{\sum_{r<l}g_r}.\tag{1}
+\]
+For a last block with no later settings one may use its whole test directly without averaging or reserving mass.}
+
+The theorem does not demand all subsets of a fixed size. In particular one can use different extension sizes and accuracies in different parts of the menu.
+\entry{For the two-sided result on page 1, the specification consists of exactly all $k$-subsets with common budget $\eta$. Additional tests preserve the upper bound but may invalidate the lower bound.}
+
+\page{Two standard-form comparisons}
+Work in a standard form $(\cA,K,J,\mathcal P)$ of the spectator von Neumann algebra. Write $\xi_\ph$ for the natural cone vector of a normal positive functional $\ph$. The spectator state is $\om$ with vector $\xi$. We use $Jv=v$ on the cone, $J\cA J=\cA'$ and $XJXJ\mathcal P\subseteq\mathcal P$ for $X\in\cA$ or $\cA'$. Inner products are linear in the second variable.
+
+\step{Purifications.} For two functionals of equal mass $M$, any two purifications $x,y$ in a common representation satisfy
+\[
+ \|\xi_\ph-\xi_\chi\|^2\le2\|x-y\|^2.\tag{2}
+\]
+Indeed the maps $A\xi_\ph\mapsto Ax$ and $A\xi_\chi\mapsto Ay$ extend to intertwining partial isometries by zero on the orthogonal complements. Their cross product gives a contraction $C\in\cA'$ with $\ip{x}{y}=\ip{\xi_\ph}{C\xi_\chi}$. The form
+$\ip{\xi_\ph}{XJYJ\xi_\chi}$ on the commutant is positive semidefinite by cone self-duality. Cauchy--Schwarz at $C,I$ gives
+$|\ip{x}{y}|^2\le M\ip{\xi_\ph}{\xi_\chi}$. This implies (2) by $(M-|\ip{x}{y}|)^2\ge0$ when $M>0$. Zero mass is trivial.
+
+\step{Measurement comparison.} If every finite projective measurement $(E_i)$ has
+$\sum_i(\sqrt{\ph(E_i)}-\sqrt{\chi(E_i)})^2\le e$, then
+\[
+ \|\xi_\ph-\xi_\chi\|^2\le2e.\tag{3}
+\]
+Here is a variational proof. Set $c=\max(0,M-e/2)$. For any positive invertible $a$, spectral step approximation and scalar AM--GM imply $\ph(a)+\chi(a^{-1})\ge2c$. On self-adjoint matrices over $\cA$ with off-diagonal entries $tI$ for real $t$, define the real functional
+\[
+ \begin{pmatrix}a&tI\\tI&b\end{pmatrix}
+ \longmapsto\ph(a)+\chi(b)+2tc .
+\]
+It is positive by the Schur complement, using $a+\epsilon I$ and passing to the limit. Extend positively to the full matrix algebra by the order-unit Hahn--Banach theorem. In its GNS representation with vector $\Omega$, take $x=e_{11}\Omega$, $y=e_{12}\Omega$ in the first corner. These purify the two functionals with $\operatorname{Re}\ip{x}{y}=c$, so (2) gives (3).
+\entry{Only spectral measurements are needed for (3). The comparisons also apply to a finite direct sum of algebras, which stores a classical label.}
+
+\page{Conditional vectors for one block}
+Fix a block $A$ of size $m$ and abbreviate $\eta_l,h_l$ by $\eta,h$. For a test covering $A$, group the partner outcomes by their record $a$ on $A$. Write $\om_a(X)=\ip{\psi}{X M_a\psi}$ for its conditional subnormalized functionals, with $M_a$ the partner effects. Let $v=(v_a)_a$ with $v_a=\xi_{\om_a}$. Then $\sum_a\om_a=\om$, $\|v\|=1$, and
+\[
+ \sum_a\|(I-P_{i,a_i})v_a\|^2\le\eta \qquad (i\in A).\tag{4}
+\]
+For a later setting $j$, suppress $j$ on $P_b$ and define
+\[
+ D_j=I-\sum_b P_b JP_bJ,\qquad
+ t_j(u)=\ip{u}{D_j u}=\tfrac12\sum_b\|(P_b-JP_bJ)u\|^2.
+\]
+$D_j$ is a projection. Use the same symbols for diagonal action and summed energy on lists.
+
+\step{A reported extra question.} If $j$ is in the test with budget $\eta$, then $t_j(v)\le2\eta$. Indeed the conditional functionals at fixed $a$ split further by the reported $b$. This gives a commutant POVM $N_b$ on $v_a$. To see this, map $Xv_a$ isometrically to the list $(X\xi_{\om_{ab}})_b$, extend by zero, compress the coordinate projections and assign the unused projection to one outcome. Put $F_b=JN_bJ$. In the positive form
+$\bb_u(X,Y)=\operatorname{Re}\ip{JXJ u}{Y u}$ on self-adjoint elements, expand $\sum_b\bb_{v_a}(P_b-F_b,P_b-F_b)\ge0$.
+The cross terms give twice the agreement. The $F$ diagonal terms sum to at most $\sum_b\|F_bv_a\|^2\le\|v_a\|^2$. Summing in $a$ proves the claim. Forgetting $a$ gives $t_j(\xi)\le2\eta$ as well. The latter estimate holds also for each $i\in A$.
+
+\step{Allowed vectors.} Keep one such list for every required extension, and take their real convex hull $C$. Condition (4) persists. For $w\in C$, the functional $\sum_a\om_{w_a}$ is dominated by $\om$, where $\om_u(X)=\ip{u}{Xu}$. This follows from convexity of $\|X^{1/2}w_a\|^2$ at each $X\ge0$.
+\entry{Different tests are used to supply points of one convex set. Their measurements never have to act together. The cone representation puts the points in common coordinates.}
+
+\page{Why a small sample suffices}
+\step{Diameter.} Let $R_a$ be the ordered product of the actual block projections with answers $a$. A reference list of functionals, independent of the test, is $\chi_a(X)=\om(R_a^* X R_a)$. In the direct sum algebra indexed by $a$, purifications of $(\om_a)$ and $(\chi_a)$ are the arrays
+\[
+ x_{ac}=\mathbf1_{a=c}v_c,\qquad y_{ac}=R_a v_c .
+\]
+Both have norm one. The projection union bound gives
+\[
+ \|x-y\|^2=2-2\sum_a\operatorname{Re}\ip{v_a}{R_a v_a}
+ \le4\sum_a\sum_{i\in A}\|(I-P_{i,a_i})v_a\|^2\le4m\eta ,
+\]
+as proved on page 7. By (2), every list lies within squared distance $8m\eta$ of the reference cone list. Thus
+\[
+ \operatorname{diam}(C)^2\le32m\eta,\qquad
+ 1-\|w\|^2\le16m\eta\quad(w\in C).\tag{5}
+\]
+The second inequality follows by averaging half the squared distance of two independent lists with mean $w$.
+
+\step{Uniform disturbance.} We claim there is $w\in C$ with
+$t_j(w)\le(4+128m/h)\eta$ for \emph{all} later $j$. By finite-dimensional convex minimax it suffices, for each distribution on later questions, to minimize $f=\ip{w}{Tw}$ over $C$, where $T=\EE_j D_j$. Sample $h$ questions independently with replacement, put $S=h^{-1}\sum D_j$ over the sample, and take a list $v$ covering the distinct samples and $A$. Then $\ip{v}{Sv}\le2\eta$. First-order optimality gives
+\[
+ \tfrac12\ip{w}{Sw}
+ \le\tfrac12\ip{v}{Sv}+
+       \tfrac h4\|(T-S)w\|^2+\|v-w\|^2/h .
+\]
+Indeed $\operatorname{Re}\ip{Tw}{v-w}\ge0$ and $S\ge0$. Independence and $D_j^2=D_j$ imply
+$h\EE\|(T-S)w\|^2=f-\|Tw\|^2\le f$. Hence $f/2\le\eta+f/4+32m\eta/h$, proving the claim.
+\entry{The competitor $v$ depends on the sample. The variance calculation is applied only to the fixed population minimizer $w$. With no later questions we can take any one list.}
+
+\page{Completing the measurement}
+Let $\delta=\delta_l>0$. Use the successful vectors $u_a=\sqrt{1-\delta}\,w_a$ and set
+\[
+ \sigma=\sum_a\om_{u_a},\qquad \tau=\om-\sigma\ge\delta\om,\qquad
+ u_*=\xi_\tau .
+\]
+The extra outcome has probability at most $\delta+16m\eta$ by (5). To bound its disturbance, for signs $\epsilon_b=\pm1$ put $U=\sum_b\epsilon_bP_b$ for a later setting $j$ and $\ph^U(X)=\ph(UXU)$. For each outcome $E$ of a projective measurement put $x=\sqrt{\tau(E)}$, $y=\sqrt{\tau^U(E)}$, $u,v$ for the analogous square roots for $\om$ and $s,t$ for $\sigma$. Then
+\[
+ \delta(x-y)^2\le2[(u-v)^2+(s-t)^2].
+\]
+Indeed $(x-y)(x+y)=(u-v)(u+v)-(s-t)(s+t)$ and $x+y\ge\sqrt\delta(u+v)\ge\sqrt\delta(s+t)$. Zero denominators are harmless.
+
+Sum over outcomes. For $\om$ the sum of squared root differences is bounded by $\|\xi-UJUJ\xi\|^2$, by the reverse triangle inequality on projected vectors. For $\sigma$ it is bounded by $\sum_a\|u_a-UJUJu_a\|^2$ using a direct sum purification. By (3) for $\tau,\tau^U$, uniqueness of cone vectors and uniform independent signs,
+\[
+ t_j(u_*)\le(4/\delta)\big[t_j(\xi)+\sum_a t_j(u_a)\big].
+\]
+Here $\EE_\epsilon\|z-UJUJz\|^2=2t_j(z)$. Thus the completed family satisfies
+\[
+ \sum_{a\ \mathrm{including}\ *} t_j(u_a)\le g_l
+ \qquad\text{for every later } j.\tag{6}
+\]
+
+\step{Physical operation.} Map $X\xi$ isometrically to $(Xu_a)_a$ and extend by zero. Its components $W_a$ lie in $\cA'$. Add the unused projection as another failed outcome with zero vector. The operators $C_a=JW_aJ\in\cA$ satisfy
+\[
+ \sum C_a^*C_a=I,\qquad C_a\xi=u_a,\qquad
+ \om\circ T=\om,\quad T(X)=\sum C_a^*XC_a.
+\]
+\entry{The extra projection matters for states without full support. All operations transport back to the original spectator algebra. No operation has to be performed on the partner's system.}
+
+\page{Accumulation in a positive form}
+For self-adjoint observables let $Q(X,Y)=\bb_\xi(X,Y)$. This is a real symmetric positive semidefinite form, possibly singular. Every completed block satisfies
+\[
+ Q(X,TY)=\sum_a\bb_{u_a}(X,Y).\tag{7}
+\]
+Indeed $JXJ$ commutes with $C_a$. Thus $T$ is symmetric in $Q$ and $Q(X,TX)\ge0$.
+
+\step{Contraction.} We have $Q(TX,TX)\le Q(X,TX)\le Q(X,X)$. First $b_n=Q(T^nX,T^nX)$ is bounded above by $\|X\|^2$ since $T$ is unital positive and $Q(Y,Y)\le\om(Y^2)$. Its second difference is $Q(Z,Z)\ge0$ for $Z=T^nX-T^{n+2}X$. Therefore $b_1\le b_0$. Expand $Q(X-TX,X-TX)\ge0$ for the upper inequality. Then expand $Q(X-TX,T(X-TX))\ge0$ and apply the upper inequality at $TX$ for the lower one.
+
+\step{Products.} For any ordered product $S$ of such steps $T_r$ we get
+\[
+ 2Q(X,X)-2Q(X,SX)
+ \le4\sum_r[Q(X,X)-Q(X,T_r X)].\tag{8}
+\]
+In fact, moving $Y$ to $TY$ decreases $4Q(X,Y)-Q(Y,Y)$ by at most $4[Q(X,X)-Q(X,TX)]$. Expand $(Q-Q(\cdot,T\cdot))(Y-2X,Y-2X)\ge0$ and use $Q(TY,TY)\le Q(Y,TY)$. Telescope starting at $X$ and use $Q(X-SX,X-SX)\ge0$. This proof also applies to ordinary orthogonal projections with the real Hilbert inner product.
+
+\step{Cost at one later setting.} Write $P_b=P_{jb}$. For an earlier block $r$, the sum in $b$ of the one-step costs in (8) is, by (7),
+\[
+ \sum_a t_j(u^{(r)}_a)-t_j(\xi)\le g_r .
+\]
+The order of the steps in the product is arbitrary. They need not commute.
+\entry{The positive form is used before quotienting by its kernel. Symmetry alone would not justify the one-step inequality. Bounded orbits and positivity of (7) provide the required bounds.}
+
+\page{A single simulation for all inputs}
+Perform the completed blocks in order on the spectator before the inputs arrive. Share the record and condition the original Alice--partner state on it. At a successful block report its assigned entry, and on failure return any legal answer. These choices produce one simulator, independent of the requested setting. Suffixes sum out by completeness.
+
+Fix a question $j$ in block $l$. Write $K_p$ for the prefix Kraus products up to but excluding this block and $S(X)=\sum_p K_p^* X K_p$. In standard form, (8) gives
+\[
+ \sum_{p,b}\|P_b K_p\xi-K_p JP_bJ\xi\|^2
+ =2-2\sum_b Q(P_b,S P_b)
+ \le4\eta_l+4\sum_{r<l}g_r .
+\]
+Completeness and stationarity give both norm sums. The mixed term uses $[K_p,JP_bJ]=0$. Also $\sum_b\|P_b\xi-JP_bJ\xi\|^2\le4\eta_l$. Hence the root summed square of $K_p P_b\xi-P_bK_p\xi$ is at most $4\sqrt{\eta_l}+2\sqrt{\sum_{r<l}g_r}$.
+
+On success compare the arrays
+\[
+ C_a K_p P_b\xi,\qquad \mathbf1_{a_j=b} C_a K_p\xi .
+\]
+Inserting $C_aP_bK_p\xi$ costs the preceding bound. For the remaining difference, stationarity of the prefix reduces the squared cost to $\sum_{a,b}\|(C_a P_b-\mathbf1_{a_j=b}C_a)\xi\|^2$ over successes. Insert $C_a JP_bJ\xi=JP_bJ u_a$. The root cost is at most $2\sqrt{\eta_l}+\sqrt{2\eta_l}$ by completeness, (4) and $Ju_a=u_a$.
+
+\step{All outputs.} Both endpoint arrays use only spectator operators on $\xi$. Their distance is unchanged on the original vector $\psi$. Refine by square roots of joint Alice--partner effects, preserving that distance by completeness. The first array, including failures, gives the original law after forgetting records. The second gives the simulated law. On successes the half-$\ell^1$ cost is bounded by the root cost, since both lists have norm at most one. The mass of the failure branches is controlled separately.
+\entry{The desired linear failure charge requires attention to subnormalized success lists. The mass calculation and the final constants are given on the next page.}
+
+\page{Rates and limits}
+\step{Failure charge.} For the sole purpose of computing the original failure mass, replace $C_aK_pP_b\xi$ by $C_aK_p JP_bJ\xi$ on the entire record. These unit lists differ by at most $2\sqrt{\eta_l}$ in norm. The second list has the simulated failure mass, by commutation and completeness of the right projections. Hence half the sum of both failure masses is at most $\delta_l+16m_l\eta_l+\sqrt{\eta_l}$. Adding this to the success half-$\ell^1$ cost proves (1), with rounding up. This comparison uses no right operator on the original experiment.
+
+\step{All $k$-subsets.} Partition into blocks of size at most $m\le\lfloor k/2\rfloor$, all but the last of size $m$. Take $h_l=k-m$, $\delta_l=\delta$, and $\eta_l=\eta$. We have $c_l\le132$ and $g_l\le668\eta/\delta$. Equation (1) yields
+\[
+ E_f\le\delta+16m\eta+10\sqrt\eta+
+         2\sqrt{668(n/m)\eta/\delta}.
+\]
+When $\eta=0$ pass to the limit $\delta\downarrow0$. For $0<d<1$ as on page 1, choose $\delta=d$ and $m=\min(\lfloor k/2\rfloor,\lfloor d/\eta\rfloor)$. Then $d\ge\sqrt\eta$, $m\ge1$, $m\eta\le d$, and
+\[
+ (n/m)\eta/d\le 3n\eta/(kd)+2n\eta^2/d^2\le5d^2 .
+\]
+Since $27+2\sqrt{3340}<150$, the claimed upper bound follows. For $d\ge1$ use TV at most one.
+
+\step{Lower bound.} In the allocation theorem of the \href{\base/notes/chsh-batch.pdf}{previous note}, take constant edge mass $\eta/(k-1)$ and split evenly inside each test. Every vertex pays $\eta/2$. The weighted degree $(n-1)\eta/(k-1)$ is at least $n\eta/k$. This proves the lower bound on page 1. In particular for $k\le C\sqrt n$, $n\eta^2\le C^2(n\eta/k)^2$.
+
+\step{Several sites.} Build each site's record locally. Replacing one site at a time costs at most the sum of the individual bounds, since all other sites' operations can be included in the commuting refinement. Consequently the construction applies with a summable error budget to arbitrarily many sites on finite observed contexts, by the compactness argument in the previous note.
+\entry{The estimates classify vanishing in a range of growth rates. They do not give matching powers throughout that range.}
+
+\page{A more general sampling condition}
+The block theorem also works if some sets of size $h_l$ cannot be included in any extension. We give a condition depending only on the test family. Fix a block $A_l$ and budgets as before. Call a set of later questions admissible if a single test covers it together with $A_l$ within the indicated budgets.
+
+\step{Random weights.} For every probability vector $p$ on the later settings, suppose there are random nonnegative weights $q$ with finite support in law, supported on an admissible set in each realization, such that
+\[
+ \EE q=p,\qquad
+ \EE\big[(q-p)(q-p)^\top\big]\preceq h_l^{-1}\operatorname{diag}(p).
+ \tag{9}
+\]
+The sum of the weights may vary. It has expectation one. Here $h_l$ can be any positive real. When there are no later questions, require only the block itself.
+
+\barbox{\textbf{Claim.} Equation (1) still holds with these $h_l$.}
+
+Indeed in the proof on page 5 use $T=\sum p_jD_j$, $S=\sum q_jD_j$. Test the matrix inequality against the real Gram matrix of the vectors $D_jw$. This yields
+\[
+ \EE\|(T-S)w\|^2\le h_l^{-1}\sum p_j\|D_jw\|^2=f/h_l .
+\]
+Now $\ip{v}{Sv}\le2\eta_l\sum q_j$ holds sample by sample. Its expectation has the same bound $2\eta_l$ as before. This is the only modification. Independent sampling with replacement gives (9) in the earlier setting.
+
+\step{One required omission in every group.} Suppose the later questions are partitioned into groups of size $2s$ with $s\ge2$. Suppose a test exists for every extension that omits exactly one question in each group. In each group mark its $s$ lightest coordinates under $p$, break ties arbitrarily, drop a uniformly random marked coordinate and multiply the remaining marked weights by $s/(s-1)$. Leave the other weights unchanged. Make these choices independently across groups.
+
+The mean is $p$. Within the marked part $L$ of a group, with $p_L$ the restricted vector, the covariance equals
+\[
+ \frac{s\,\operatorname{diag}(p_i^2:i\in L)-p_Lp_L^\top}{(s-1)^2}
+ \preceq \frac{\operatorname{diag}(p_L)}{(s-1)^2},
+\]
+since each marked coordinate has $p_i\le1/s$. Thus $h_l=(s-1)^2$ works, even if no extension can contain any whole group.
+\entry{Here $h_l$ controls a second moment. It can exceed the actual number of questions in a group. This extension is a paper proof.}
+\page{Scope, precedents and verification}
+\step{Remaining gaps.} At $k=\lfloor n/2\rfloor,\eta=1/n$ the upper bound is $O(n^{-1/4})$ and the lower bound is $\Omega(n^{-1/2})$. At the same $k$ with $\eta=n^{-1/2}$ the upper estimate no longer proves vanishing. The packing parameter from the previous note still tends to zero. A general upper bound in terms of that parameter alone remains unproved. Even (9) requires suitable extensions of a common block. Arbitrary overlapping tests need not have them.
+
+\step{Earlier work.} König and Terhal, \arx{quant-ph/0608101}, give a common pretty good measurement for predicting functions. For rounding of oracularized strategies see \arx{0810.0693}. For sequential pasting in quantum low-degree testing see \arx{2009.12982}, and for quantum testing of tensor codes see \arx{2111.08131}. Those pasting arguments use algebraic structure of the answers. Here an entry can take arbitrary finite values, and the common-block hypothesis concerns which lists can be reported. This comparison is selective and does not establish priority.
+
+For the standard form see \href{https://doi.org/10.7146/math.scand.a-11606}{Haagerup} and \arx{1403.3971}, Definition 2.1. The positive form, fidelity comparisons, dilation, convex minimax and union-bound methods have established precedents. We supply the comparison arguments to make the treatment of nonfaithful and infinite-dimensional states explicit.
+
+\step{Formal scope.} At \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{revision \texttt{a98a89c}}, \src{SharedStitch}{CHSHSharedStitch} checks the empirical estimate given first-order optimality and moment hypotheses, the centered and uncorrelated second-moment inequalities, the scalar residual comparison, and the positive-form product inequality from symmetry, positivity and bounded orbits. See the \href{\base/scripts/chsh/stitch.txt}{nine declarations with axiom reports}.
+{\small\begin{verbatim}
+lake build LeanSmallProblems.CHSHSharedStitch
+lake env lean scripts/chsh/Stitch.lean
+lake env leanchecker -v LeanSmallProblems.CHSHSharedStitch
+\end{verbatim}}
+The standard-form constructions, application of minimax, quantum realization, full distribution comparison and optimization of parameters are paper proofs. No complete Lean proof of (1) or independent review is claimed.
+\entry{Companions: \href{\base/notes/chsh-batch.pdf}{Complete lists and allocations} and \href{\base/notes/chsh-peel.pdf}{Weighted pair tests}.}
+\label{last}
+\end{document}
