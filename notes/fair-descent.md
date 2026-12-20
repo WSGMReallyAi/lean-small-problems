@@ -2,6 +2,8 @@
 
 [一般定理](../LeanSmallProblems/FairSurplus.lean) · [四件删除](../LeanSmallProblems/FairEightAll.lean) · [上一步的条件结论](fair-routes.md) · [Teh 的多人问题](https://arxiv.org/abs/2607.23367v1)
 
+**后续进展**　[同时改变人数、预算与观察组](fair-shield.md) 给出任意 n≥3 的统一 EFk 与全局 PO 新下界 n+k+⌊(2k−2)/(2n−3)⌋，可与乘积界取较好者。任意观察组的整族保证对每组 k、d 至多剩一个人数未判定。
+
 ## 结论与范围
 
 设 n≥1 人，m 件不可分物品，两者有限，删除预算 k 为正整数。每人的估值取值于线性序，随真包含严格递增。不可比的包允许同价，无加性要求。以下保证给出完整分配 Y，满足 [UniformEF 和 Efficient](../LeanSmallProblems/FairMany.lean)。即对每个包 Y(j) 能选定至多 k 件物品，删去后所有人都不再嫉妒它。同一个包对所有观察者使用同一删除集，不同包之间可以不同。仅在比较时删除。帕累托最优针对所有可行分配，包括不完整分配。
