@@ -367,6 +367,16 @@ public import LeanSmallProblems.FairShieldCount
 public import LeanSmallProblems.FairShieldRange
 public import LeanSmallProblems.FairShieldEdge
 public import LeanSmallProblems.FairShieldPhase
+public import LeanSmallProblems.FairAffineFamily
+public import LeanSmallProblems.FairAffinePlane
+public import LeanSmallProblems.FairAffineFinite
+public import LeanSmallProblems.FairAffineInfinite
+public import LeanSmallProblems.FairAffineDual
+public import LeanSmallProblems.FairAffineWindow
+public import LeanSmallProblems.FairAffineHull
+public import LeanSmallProblems.FairAffineSlope
+public import LeanSmallProblems.FairAffinePivot
+public import LeanSmallProblems.FairAffineArity
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap

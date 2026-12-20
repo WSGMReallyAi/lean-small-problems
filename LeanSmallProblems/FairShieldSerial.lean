@@ -75,19 +75,18 @@ lemma serial_stock (m : ∀ i, StrictMono (u i)) (S : Set I) (U : Set G)
       exact ⟨c,fun A y ↦ h A (y.trans sub),fun A y ↦ f A (y.trans sub)⟩
     simpa [show j ≠ i from fun eq ↦ hi (eq ▸ w)] using d j w
 
-/-- Every agent except the first strictly beats every smaller subset
-of the final stock. The last one receives that stock itself. -/
-theorem serial (m : ∀ i, StrictMono (u i)) {a b : I} (ne : a ≠ b)
-    (pos : 0 < L) (ht : 0 < t) (half : L + 1 ≤ 2 * t)
+/-- Reserve any designated first bundle. Every other agent protects the
+stock, and the penultimate pick protects against all but two agents. -/
+theorem reserve_first (m : ∀ i, StrictMono (u i)) {a b : I} (ne : a ≠ b)
+    (pos : 0 < L) (ht : 0 < t) {H : Set G} (s : H.ncard = t)
     (room : t + (Nat.card I - 2) * L + L + 1 ≤ Nat.card G) :
-    ∃ Z V, Feasible Z ∧ live Z = univ ∧ guards u Z V L ∧
-      V.ncard + (Nat.card I - 2) * L + t = Nat.card G ∧ Z b = V ∧
+    ∃ Z V, Feasible Z ∧ live Z = univ ∧ Z a = H ∧ Z b = V ∧ V ⊆ Hᶜ ∧
+      V.ncard + (Nat.card I - 2) * L + t = Nat.card G ∧
       (∀ i ≠ a, ∀ A ⊆ V, A.ncard < L → u i A < u i (Z i)) ∧
-      (∀ A : Set G, A.ncard < t → u a A < u a (Z a)) ∧
-      (3 ≤ Nat.card I → ∃ D ⊆ Vᶜ, D.ncard = L ∧ ∀ i ≠ b, ∀ A ⊆ D, ∀ B : Set G,
-        A.ncard + B.ncard ≤ L + 1 → u i (Z i) ≤ u i B → u i A ≤ u i B) := by
+      (∀ i ≠ a, ∀ A ⊆ V, A.ncard ≤ L → u i A ≤ u i (Z i)) ∧
+      (3 ≤ Nat.card I → ∃ D ⊆ Vᶜ, D ⊆ Hᶜ ∧ D.ncard = L ∧
+        ∀ i ≠ a, i ≠ b → u i D ≤ u i (Z i)) := by
   classical
-  obtain ⟨H,_,s,best,strict⟩ := choose_best m a univ (t := t) (by rw [ncard_univ]; omega)
   let S : Set I := ({a,b} : Set I)ᶜ
   have eq : S.ncard = Nat.card I - 2 := by unfold S; rw [ncard_compl,ncard_pair ne]
   obtain ⟨W,V,v,c,w,g,_,last,e⟩ := serial_stock m S Hᶜ (L := L)
@@ -103,13 +102,7 @@ theorem serial (m : ∀ i, StrictMono (u i)) {a b : I} (ne : a ≠ b)
     · subst i; rw [zb]
       exact m b ⟨p,fun r ↦ by have := ncard_le_ncard r; omega⟩
     simpa [Z,ia,ib] using (rest i ia ib).2.2 A p l
-  have first (A B : Set G) (d : A.ncard + B.ncard ≤ L + 1) (r : u a (Z a) ≤ u a B) :
-      u a A ≤ u a B := by
-    rw [za] at r
-    by_cases z : A.ncard ≤ t
-    · exact (best A (subset_univ _) z).trans r
-    exact False.elim ((strict B (subset_univ _) (by omega)).not_ge r)
-  refine ⟨Z,V,?_,?_,?_,by omega,zb,strong,fun A h ↦ za.symm ▸ strict A (subset_univ _) h,?_⟩
+  refine ⟨Z,V,?_,?_,za,zb,v,by omega,strong,?_,?_⟩
   · intro i j x p r
     unfold Z at p r
     have nv : x ∈ V → x ∉ H := fun f ↦ v f
@@ -124,19 +117,45 @@ theorem serial (m : ∀ i, StrictMono (u i)) {a b : I} (ne : a ≠ b)
     by_cases ib : i = b
     · rw [ib,zb]; omega
     simpa [Z,ia,ib,(rest i ia ib).1] using pos
-  · intro i A p l B d r
-    by_cases ia : i = a
-    · subst i; exact first A B d r
+  · intro i ia A p l
     by_cases ib : i = b
-    · subst i; rw [zb] at r; exact ((m _).monotone p).trans r
-    apply le_trans _ r
+    · subst i; rw [zb]; exact (m _).monotone p
     simpa [Z,ia,ib] using (rest i ia ib).2.1 A p l
   intro n
   obtain ⟨D,p,y,o⟩ := last ((ncard_pos (toFinite _)).mp (by omega))
-  refine ⟨D,fun _ r ↦ (p r).2,y,fun i ib A r B d uB ↦ ?_⟩
+  refine ⟨D,fun _ r ↦ (p r).2,fun _ r ↦ (p r).1,y,fun i ia ib ↦ ?_⟩
+  simpa [Z,ia,ib] using o i (by simp [S,ia,ib])
+
+/-- Every agent except the first strictly beats every smaller subset
+of the final stock. The last one receives that stock itself. -/
+theorem serial (m : ∀ i, StrictMono (u i)) {a b : I} (ne : a ≠ b)
+    (pos : 0 < L) (ht : 0 < t) (half : L + 1 ≤ 2 * t)
+    (room : t + (Nat.card I - 2) * L + L + 1 ≤ Nat.card G) :
+    ∃ Z V, Feasible Z ∧ live Z = univ ∧ guards u Z V L ∧
+      V.ncard + (Nat.card I - 2) * L + t = Nat.card G ∧ Z b = V ∧
+      (∀ i ≠ a, ∀ A ⊆ V, A.ncard < L → u i A < u i (Z i)) ∧
+      (∀ A : Set G, A.ncard < t → u a A < u a (Z a)) ∧
+      (3 ≤ Nat.card I → ∃ D ⊆ Vᶜ, D.ncard = L ∧ ∀ i ≠ b, ∀ A ⊆ D, ∀ B : Set G,
+        A.ncard + B.ncard ≤ L + 1 → u i (Z i) ≤ u i B → u i A ≤ u i B) := by
+  classical
+  obtain ⟨H,_,s,best,strict⟩ := choose_best m a univ (t := t) (by rw [ncard_univ]; omega)
+  obtain ⟨Z,V,z,l,za,zb,_,eq,strong,other,tail⟩ := reserve_first m ne pos ht s room
+  have first (A B : Set G) (d : A.ncard + B.ncard ≤ L + 1) (r : u a (Z a) ≤ u a B) :
+      u a A ≤ u a B := by
+    rw [za] at r
+    by_cases z : A.ncard ≤ t
+    · exact (best A (subset_univ _) z).trans r
+    exact False.elim ((strict B (subset_univ _) (by omega)).not_ge r)
+  refine ⟨Z,V,z,l,?_,eq,zb,strong,fun A h ↦ za.symm ▸ strict A (subset_univ _) h,?_⟩
+  · intro i A p r B d v
+    by_cases ia : i = a
+    · subst i; exact first A B d v
+    exact (other i ia A p r).trans v
+  intro n
+  obtain ⟨D,p,_,y,o⟩ := tail n
+  refine ⟨D,p,y,fun i ib A r B d uB ↦ ?_⟩
   by_cases ia : i = a
   · subst i; exact first A B d uB
-  have e := o i (by simp [S,ia,ib])
-  exact ((m i).monotone r).trans ((by simpa [Z,ia,ib] using e : u i D ≤ u i (Z i)).trans uB)
+  exact ((m i).monotone r).trans ((o i ia ib).trans uB)
 
 end FairMany.Atlas.Joint
