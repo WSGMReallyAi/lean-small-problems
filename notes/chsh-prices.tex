@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Implication of noisy quantum prediction tests},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{d5299ac4d9593c94765847233c2f1ce3894d20c5}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}NOISY PREDICTION}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\pre}[2]{\href{\base/notes/chsh-#1.pdf}{#2}}
+\newcommand{\ls}{\lesssim}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pack}{L_{\rm pack}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ST}{\operatorname{STAB}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\Idop}{\mathbf I}
+\newcommand{\ch}{\chi_{\rm f}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\cb}{\mathfrak M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\prc}{\gamma}
+\newcommand{\wt}{\langle w,y\rangle}
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE\quad / \quad QUANTUM SIDE INFORMATION\par}
+\vspace{12pt}
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Implication of noisy quantum prediction tests\par}
+\vspace{8pt}
+Which further joint reports are forced by a collection of imperfect predictions? We fix a source and the algebra available to the predicting party when testing an implication. We then ask for a guarantee valid for every such source. The premises can have arbitrary overlap and arbitrary entrywise error tolerances.
+
+\step{Use successes throughout.} There are $n\ge1$ spectator settings. A test $s$ asks the partner for a single list whose entry $i$ is correct with unconditional probability at least $b_{si}$. Missing entries have demand zero. Different tests can use different measurements. Let $S$ be the finite list of demand vectors and let $y\in[0,1]^n$ be a new demand. The error allowances of the \pre{graph}{graph note} are $a_i=1-y_i$.
+
+\barbox{\textbf{Theorem.} There is a function $\prc_S$ on $\W=\{w\ge0:\sum_i w_i\le1\}$ such that the least guaranteed common reduction of the new success demands is
+\[
+          d_S(y)=\max_{w\in\W}\bigl[\wt-\prc_S(w)\bigr].
+\]
+A test is implied exactly when this number is zero. Two premise families have exactly the same passing sources if and only if their functions agree. Pages 3--5 compute the function by a positive-functional program and a convergent sequence of semidefinite relaxations for fixed finite answer sizes.}
+
+\step{What becomes explicit?} The perfect case gives the weighted independent set number. For an overlapping class with positive error at every tested setting, the answer is the largest weighted success of a single premise. Both formulas allow unbounded finite answer sizes. For general noise even classical mixtures of these scaled graph models give an incorrect implication on just two binary settings.
+
+\step{Scope.} The classification concerns adding a report to a fixed strategy. Equality of passing classes preserves subsequent simulation costs under fixed rules. We do not identify the new-report error with the TV distance of a complete simulation. A closed expression or uniform finite stopping rule for all noisy instances is not obtained.
+\entry{Research draft for review. The analytic reduction and the Lean-checked parts are distinguished on page 12.}
+
+\page{The function and the quantifiers}
+A source has a state vector $\xi$, a partner von Neumann algebra $\cb$ and spectator POVMs $(P_{ia})_a$ commuting with $\cb$. Ancillas local to a measurement are allowed. The available algebra for new reports stays fixed. Spectator outcomes belong to finite alphabets $A_i$. Put $\Z=\prod_i A_i$. For a partner POVM $(F_z)_{z\in\Z}$ the success vector is
+\[
+           c_i(F)=\sum_{z\in\Z}\langle\xi,P_{i,z_i}F_z\xi\rangle .
+\]
+Only one actual spectator question is asked. Write $K_\sigma$ for all nonnegative vectors bounded coordinatewise by some $c(F)$ at source $\sigma$. It is compact by ultraweak compactness of effects and normality of the evaluation functionals. It is convex by randomization and downward closed. Passing means $S\subseteq K_\sigma$.
+
+\step{Worst support.} For fixed alphabets define
+\[
+ h_\sigma(w)=\max_F w\cdot c(F),\qquad
+ \prc_{S,A}(w)=\inf_{\sigma:S\subset K_\sigma}h_\sigma(w).
+\]
+Here and below subset signs allow equality. For arbitrary finite answer sizes take the infimum also over $A$ and write $\prc_S$. Each of these functions is 1-Lipschitz for the $\ell_1$ metric since successes lie in the unit cube. We need no convexity of the infimum in $w$.
+
+\step{Proof of the theorem on page 1.} For one source, minimize $\max(0,\max_i(y_i-c_i))$ over its attainable vectors. This maximum is $\max_{w\in\W} w\cdot(y-c)$. Compact convex minimax gives $\max_w(w\cdot y-h_\sigma(w))$. Taking the supremum over passing sources commutes with the supremum over $w$. Compactness of $\W$ and continuity give the claimed maximum. A zero value gives an actual report at each source by compactness. The report can depend on the source but must serve every setting.
+
+Equal functions imply that each list implies every test in the other list. Separate reports can be selected independently, so the passing classes coincide. Conversely identical classes give identical functions by definition. The argument applies either at fixed alphabets or throughout the class of all finite alphabets. It also gives a canonical closure $\{y:d_S(y)=0\}$. Its support need not be assumed equal to $\prc_S$.
+\entry{This is a lossless criterion for the stated question. To avoid circularity, the next pages eliminate optimization over the physical sources and added reports.}
+
+\page{One algebra generated by the old reports}
+Use the universal unital complex $C^*$-algebra $\A$ generated by projections $e_{sz}$ with $\sum_z e_{sz}=1$ and $e_{sz}e_{sz'}=0$ for $z\ne z'$. There is one family per old report, with no relations across reports. Set $e_{si,a}=\sum_{z:z_i=a}e_{sz}$. The empty list uses $\A=\mathbb C$.
+
+\step{Variables.} On this single algebra take positive linear functionals $\phi_{ia}$ such that
+\[
+ \sum_{a\in A_i}\phi_{ia}=\rho\quad\text{for every }i,\qquad
+ \rho(1)=1,\qquad
+ \sum_a\phi_{ia}(e_{si,a})\ge b_{si}.\tag{1}
+\]
+For $z\in\Z$ put $\ell_z=\sum_i w_i\phi_{i,z_i}$. The new report has disappeared from the variables in the following program:
+\barbox{\[
+ \boxed{\displaystyle
+ \prc_{S,A}(w)=
+ \min_{\phi,\psi}\ \psi(1)
+ \quad\text{subject to (1) and }\quad
+       \psi-\ell_z\ge0\quad(z\in\Z).}\tag{2}
+\]
+Inequalities of functionals mean positivity on every positive element. One can impose $\psi(1)\le\sum_i w_i$ since $(\sum_i w_i)\rho$ always dominates all the $\ell_z$. The minimum exists by weak-star compactness.}
+
+\step{From a source to (1).} Choose one witnessing measurement for each premise. Dilate these finite POVMs simultaneously on separate local registers with fixed initial vector. Equivalently extend each column of square roots to a unitary after adding spare dimensions. Compression to the initial registers sends any new POVM in the enlarged partner algebra to a POVM in $\cb$. Thus the dilation gives a representation $\pi$ of $\A$, with no extra power for a new report on that state. With spectator operators extended trivially, set
+\[
+               \phi_{ia}(x)=\langle\xi,P_{ia}\pi(x)\xi\rangle .
+\]
+These are positive by commutation and satisfy (1). Every POVM $(X_z)$ in $\A$ earns $\sum_z\ell_z(X_z)\le h_\sigma(w)$. The duality on page 4 supplies a feasible $\psi$ of mass $h_\sigma(w)$. This proves the program's minimum is at most the worst support.
+\entry{Padded entries of old tests can be filled arbitrarily. No extra same-party commutation or jointly measurable relation is inserted in the universal algebra.}
+
+\page{Why a common majorant suffices}
+\step{Order-unit lemma.} On the real self-adjoint space $E=\A_{\sa}$ put $u=1$. For finite nonempty $\Z$ and positive linear scores $\ell_z$, the following are equivalent for each real $B$:
+\begin{enumerate}
+\item $\sum_z\ell_z(x_z)\le B$ whenever $x_z\ge0$ and $\sum_z x_z=u$.
+\item One linear functional $\psi$ satisfies $\psi(u)=B$ and $\psi\ge\ell_z$ for every $z$.
+\end{enumerate}
+The second implies the first by summing. For the converse work on the subspace of tuples with sum $tu$ for some scalar $t$. The functional
+\[
+                x\longmapsto Bt-\sum_z\ell_z(x_z)
+\]
+is positive there. Indeed for positive tuples $t\ge0$, scaling proves the claim for $t>0$ and at $t=0$ every entry is zero. The subspace is cofinal in the product order, since one can add the same large multiple of the unit to every component. By the Riesz extension theorem there is a positive extension $G$ to all tuples. Add the payoff back. The resulting functional vanishes on the kernel of the sum map, so it factors through that map as $\psi$. Testing a tuple supported on one entry gives domination. The positive functional extends complex linearly. This proof requires no strict feasibility of (1).
+
+\step{From (2) back to a source.} Use the GNS representation $(\pi,K,\xi)$ of $\rho$. Each $\phi_{ia}\le\rho$ defines an effect $P_{ia}$ in $\pi(\A)'$ by the bounded form on the cyclic vectors with matrix entries $\phi_{ia}(x^*y)$. The domination gives a positive contraction, left multiplication gives commutation, and the common sum gives $\sum_aP_{ia}=I$. The partner can use the whole von Neumann algebra $\pi(\A)''$. Equation (1) gives the old reports there.
+
+To control every new measurement in this algebra, extend all functionals normally to $\A^{**}$. The normal extension of $\pi$ identifies $\pi(\A)''$ with a central summand of $\A^{**}$. Restrict the dominating functional to this summand. Its mass can only decrease, and the $\phi_{ia}$ factor through it because they are dominated by $\rho$. Domination now bounds every new POVM by $\psi(1)$. This proves the reverse inequality, and the fixed-alphabet worst support is attained.
+\entry{The algebra for new reports is part of the source. The argument does not optimize over different realizations of a prescribed observed table after the source has been fixed.}
+
+\page{Semidefinite tests and the order of limits}
+Fix $S,A,w$ and an integer $k\ge1$. Retain values of the functionals on words in the old report projections of length at most $2k$, including the empty word. Use Hermitian values. Impose all projection identities, orthogonality and completeness with left and right word factors whenever all words in the identity fit. Impose (1), the shared-sum equalities on the retained words and the mass cap from (2). For each $\theta=\phi_{ia},\psi,\psi-\ell_z$ impose
+\[
+               [\,\theta(u^*v)\,]_{|u|,|v|\le k}\succeq0 .\tag{3}
+\]
+For fixed prices this is a finite semidefinite program. Denote its minimum by $g_{A,k}(w)$, suppressing $S$. Prices are external parameters. Optimizing them jointly with the moments would introduce products of unknowns.
+
+\step{Convergence.} Restriction gives increasing lower bounds. Every feasible truncated moment of a positive functional is bounded in modulus by its mass. For diagonal terms remove the leading projection using idempotence and the other outcomes' nonnegative diagonal terms, then apply Cauchy--Schwarz. Every word of length at most $2k$ splits as $u^*v$ in range. Thus a diagonal subsequence of minimizing moments has limits on all words. The relations hold at all lengths, and every matrix (3) is positive. In each GNS construction the generators act as contractions by the same diagonal inequality for linear combinations of words. They extend as projections satisfying the defining relations of $\A$. This gives genuine positive functionals, with all the identities and bounds in (2). Hence $g_{A,k}(w)\uparrow\prc_{S,A}(w)$.
+
+\step{Uniformity at fixed alphabets.} To pass from $w$ to $w'$ add $\sum_i(w'_i-w_i)_+\rho$ to $\psi$. Positivity persists at every truncation since $\rho-\phi_{ia}$ is a sum of the other entries. If the cap is exceeded use $(\sum_iw'_i)\rho$. This proves a common 1-Lipschitz bound. Convergence on $\W$ is uniform by compactness. An $\ell_1$ net of mesh $\delta$ changes a maximum of $w\cdot y-g_{A,k}(w)$ by at most $2\delta$.
+
+\step{Growing alphabets.} Let $A(d)$ use $d$ letters at each setting. Zero-probability letters pad smaller alphabets, since guesses outside the old support can be relabeled without loss. Therefore
+\[
+       d_S(y)=\sup_{d\ge1}\ \inf_{k\ge1}\quad
+              \max_{w\in\W}\left[w\cdot y-g_{A(d),k}(w)\right].\tag{4}
+\]
+\entry{The two limits have opposite directions. No exchange of limits, effective rate for the hierarchy or finite stopping test at equality is claimed.}
+
+\page{An exact formula with positive error budgets}
+The following class allows arbitrary numbers of tests and different reliabilities at different settings. All statements on this page take the worst case over unrestricted finite answer sizes.
+
+\step{A direct check on the data.} Set $r_i=\max_s b_{si}$. Use only the vertices with $r_i>0$. Put a conflict edge between $i,j$ when no test has both $b_{si},b_{sj}>0$. Suppose every maximal independent set $C$ has a test attaining $b_{si}=r_i$ simultaneously on $C$. This includes all disjoint blocks. It also includes tests prescribing consistent per-setting reliabilities on a conformal hypergraph, meaning that every pairwise co-tested set is contained in a single test.
+
+\barbox{Under this condition, for nonempty $S$,
+\[
+    \prc_S(w)=\max_{C\in\ind(G)}\sum_{i\in C}w_i r_i
+             =\max_{s\in S}w\cdot b_s .\tag{5}
+\]
+Equivalently, $y$ is guaranteed if and only if $y_i=0$ whenever $r_i=0$ and $(y_i/r_i)_{r_i>0}\in\ST(G)$.}
+Each test already gives a lower bound on the worst support. All its positive entries lie on an independent set. The hypothesis therefore gives equality between the two right sides. It remains to realize the upper bound.
+
+\step{An obscured graph source.} Use the \pre{graph}{entangled edge construction} with local edge dimension $D$ and incident answer tuples. Add a private fixed dummy coordinate if needed so each alphabet has size $N_i\ge D$. Let $P_{ia}$ be the original projections, allowing zero projections. Replace them by the spectator POVM
+\[
+                  r_i P_{ia}+(1-r_i)I/N_i .
+\]
+Use uniform independent answers on zero-reliability vertices. The new randomness is private to the spectator. Every premise passes by perfectly predicting the ideal outcomes on its positive support. For any new report, its score is at most
+\[
+ \max_C\sum_{i\in C}w_i r_i+
+ \frac1{\sqrt D}\sum_{ij\in E(G)}\min(w_i r_i,w_j r_j)+\frac1D .
+\]
+Indeed apply the old projection bound with prices $w_i r_i$ and add the random guessing contribution. Padding cannot improve ideal guessing. Let $D$ grow. This proves (5). Separation of the downward hull gives the membership statement.
+\entry{Example: supports $\{1,2\}$ and $\{2,3\}$ at reliabilities $(0.8,0.9,0.6)$ give exactly $y_2\le0.9$ and $y_1/0.8+y_3/0.6\le1$ for nonnegative demands.}
+
+\page{What is irredundant in this class?}
+\step{A complete invariant.} Under the hypothesis of page 6 one can recover the data needed there from the passing class. The price at the $i$th coordinate vector is $r_i$. For positive $r_i,r_j$ the price at $(e_i+e_j)/2$ is
+\[
+   \begin{cases}
+    \max(r_i,r_j)/2 & ij\in E(G),\\
+    (r_i+r_j)/2 & ij\notin E(G).
+   \end{cases}
+\]
+These values are strictly different. Thus the reliability vector and graph on its positive coordinates are both sufficient and necessary for equality of passing classes across all finite alphabets. They need not recover names of redundant measurements.
+
+\step{The perfect case without the covering hypothesis of page 6.} If all positive entries are one, the \pre{graph}{perfect graph theorem} gives a joint perfect report for every independent set by reversed copies on the cyclic subspace. Adjoin these reports for free. Equation (5) then applies to the augmented list. Untested vertices can be made completely uninformative up to arbitrary precision by private uniform output. One should not use the maximum over the unaugmented rows in this case.
+
+\step{Beyond conformality.} For an arbitrary nonempty $S$ the two ends of
+\[
+ \max_s w\cdot b_s\ \le\ \prc_S(w)\
+       \le\ \max_{C\in\ind(G)}\sum_{i\in C} w_i r_i \tag{6}
+\]
+still hold. The graph construction proves the right side without requiring any maximal test. For example take the same success demand $1-\eta$ on each of the three pairs of three settings. For uniform weights and $\eta=10^{-4}$ the left bound is $2(1-\eta)/3$ and the right bound is $1-\eta$.
+
+Both bounds can miss. The earlier sequential construction gives a joint report with each error at most $300\eta$. For the other direction activate a uniformly random single conflicting pair with probability $6\eta$, otherwise use a deterministic source. Give the partner the flag. On that pair use an entangled computational/Fourier pair of dimension $D$. A requested pair coincides with the conflict with probability $2\eta$ and can split the loss fairly. Every old test passes. By the one-edge inequality every new full report incurs average mismatch at least $2\eta(1-D^{-1/2})$. Thus
+\[
+       1-300\eta\ \le\ \prc_S(\one/3)\ \le\ 1-2\eta .
+\]
+\entry{In this example positive pair constraints force reports beyond convex mixtures of the supplied tests, while complete pair coverage does not grant a simultaneous report at the original reliability.}
+
+\page{A two-setting obstruction to graph mixtures}
+Consider a possible generalization of page 6. Each value of a classical flag selects a graph and reliabilities. Conditional success regions are scaled independent set polytopes. A source can mix these regions with the flag probabilities, allowing a separate response in each flag sector. This class has more flexibility than a single graph.
+
+\step{Two full noisy tests.} Use demands
+\[
+       b_1=(0.99,0.50),\qquad b_2=(0.85,0.85),
+       \qquad y=(0.99,0.70).
+\]
+Every such graph mixture meeting both demands also meets $y$. Indeed in one sector let $r_1$ be the available first reliability, and let $c$ be the second reliability if the pair is conflict-free and zero otherwise. The vector $(r_1,c)$ is available. Every attainable pair $(u,v)$ satisfies $u+v\le1+c$ there. Averaging the second test gives $\EE c\ge0.70$ and the first test gives $\EE r_1\ge0.99$. Use the available vector in each sector. This reasoning allows any probability law on the flags.
+
+\step{A quantum counterexample.} Share a maximally entangled qubit pair. The spectator measures $Z$ or $X$. The first test can measure $Z$ and guess the other answer by a fair coin. For the second measure $(Z+X)/\sqrt2$ and report its sign twice. Each success probability is $(1+1/\sqrt2)/2>0.85$. These give actual reports for the two premises.
+
+For a guessed answer pair, let $P=(I\pm Z)/2$ and $Q=(I\pm X)/2$ be its correctness projections. Independently of the signs,
+\[
+       PQ+QP=P+Q-\tfrac12 I,\qquad
+       (8P+2Q-5I)^2=17I .
+\]
+Thus $4P+Q\preceq (5+\sqrt{17})I/2$. Apply this separately to each partner outcome, using its positive square root on the state, and sum. Every joint success vector satisfies
+\[
+          4u+v\le\frac{5+\sqrt{17}}2 < 4(0.99)+0.70 .
+\]
+The new demand fails. In fact $d_S(y)\ge[4.66-(5+\sqrt{17})/2]/5>0.019$.
+\entry{This excludes exactly the stated family of mixtures as a complete obstruction model. The two-basis discrimination inequality itself has established precedents.}
+
+\page{Reusing one rule across unknown sources}
+\step{A universal weighted rule.} In (1) the set of admissible $\phi$ is convex and weak-star compact. For fixed $w$ the expression
+\[
+      \sum_z\sum_i w_i\phi_{i,z_i}(X_z)
+\]
+is continuous affine separately in $\phi$ and the algebra-valued POVM $X$ with its norm topology. Pages 3--4 express $\prc_{S,A}(w)$ as its minimum over $\phi$ of the supremum over $X$. By compact-side affine minimax the order can be reversed. Consequently, for every $\epsilon>0$ there exists a \emph{single} POVM in the universal old-report algebra guaranteeing weighted success at least $\prc_{S,A}(w)-\epsilon$, uniformly for all passing sources and all choices of witnesses to the old tests. Represent that POVM in the local dilation and compress to the original partner algebra.
+
+This is an operator-level existence statement. Access to the old measurements only through classical input/output calls would not give the same implementation freedoms. The universal POVM can depend on the prices. The argument does not interchange the source and a simultaneous family of coordinate requirements.
+
+\step{Polynomial approximation.} This weighted rule can be approximated by a normalized polynomial measurement of finite word degree. Approximate the positive square roots $X_z^{1/2}$ in norm by word polynomials $p_z$. Then $T=\sum_z p_z^*p_z$ is arbitrarily close to the unit. If $\|T-1\|\le\delta$, divide the effects by $1+\delta$ and add $1-T/(1+\delta)$ to one outcome. This last term is positive and polynomial. The norm errors tend to zero, so do the score errors uniformly because the number of outcomes is fixed. No word degree estimate follows.
+
+\step{Comparing constraints.} For a finite new list $T$ the least simultaneous common relaxation is $\max_{y\in T}d_S(y)$ because different questions have independent witnesses. In particular $S$ and $T$ have the same passing class iff this number vanishes in both directions. In terms of support values this means
+\[
+ \max_{y\in T}w\cdot y\le\prc_S(w),\qquad
+ \max_{x\in S}w\cdot x\le\prc_T(w)\qquad(w\in\W).
+\]
+This formulation directly compares the given demands with the lower support of all admissible sources. It does not require a precomputed list of physically redundant tests.
+\entry{The profile is a function, potentially more expensive to store than the original rows. Only in a structural subclass such as page 6 is a direct compression in stored data established here.}
+
+\page{A report spanning multiple spectators}
+Take finitely many sites with finite settings and finite answer alphabets. Let $i$ now index a site and a setting at that site. A single partner question may demand predictions across several sites. One actual setting at each site can be measured, and mismatch constraints apply to individual entries. Old report measurements can be independently chosen. The available partner algebra is fixed per source.
+
+\step{Extra relations.} The equal-sum condition on $\phi_{ia}$ alone does not enforce cross-site commutation. Introduce spectator projection families $P_{ia}$ with one resolution of the identity at each $i$, commuting between different sites and with all old report generators $e_{sz}$. Keep the old partner algebra $\A$ of page 3. Let $\mathcal U$ be the universal algebra with both sets of generators and these relations. The copy of $\A$ embeds faithfully by using deterministic spectator answers.
+
+Replace the variables in (1) by a single state $\omega$ on $\mathcal U$. Put
+\[
+ \phi_{ia}(x)=\omega(P_{ia}x),\quad x\in\A,\qquad
+ \sum_a\omega(P_{ia}e_{si,a})\ge b_{si}.
+\]
+Use exactly (2) with $\psi$ still on $\A$ alone. The resulting value is the multi-site worst support. In particular the same weights and the same proposed answer tuple appear across all sites. Treating separate parts of a single report as independently callable could change the problem.
+
+\step{Proof.} From a physical strategy dilate spectator and old report measurements on separate local registers. Compression of a new POVM in the old partner generators stays in the original partner algebra. This gives a state and a majorant as before. Conversely represent $\omega$ on its cyclic space. The spectators already commute across sites. Take the von Neumann algebra generated by the old partner projections as the available algebra. The positive functionals $\phi_{ia}$ factor through its normal representation and the central-summand argument of page 4 again controls all new reports. No commutativity among different questions of one party is added.
+
+\step{Hierarchy.} Use a joint word matrix for $\omega$ including all the relations, and partner-only word matrices for $\psi$ and the differences. For partner moments of degree $2k$ in the differences use joint moments through degree $2k+2$, so the inserted spectator projection fits. The same compactness and GNS argument gives convergence at fixed alphabets. Uniformity in prices follows as before since inserting a commuting spectator projection gives positive truncated functionals. The graph formula on page 6 is only asserted in its single-site setting.
+\entry{The common-marginal reduction on page 3 saves the spectator word variables in the single-site model. For several sites, the joint state retains information about the way different local algebras coexist.}
+
+\page{If only the observed table is fixed}
+There is also a separate test for the quantifier order that permits a change of realization. Fix all finite original menus and alphabets, including Alice's, and keep the commuting model. Denote by $\mathcal P_S$ the set of original probability tables admitting at least one realization with witnesses for all old demands. Let $\mathcal P_{S;y,t}$ use the same original coordinates but also require a new report at success $y_i-t$, with $t\in[0,1]$.
+
+\step{Comparison.} Both sets are compact and convex. Use the state space on the universal algebra of all local measurement projections, with commuting relations between parties. Restrict by the finitely many success inequalities and evaluate original probabilities, which are linear in the state. Local dilation and cyclic representation give equality with the indicated operational sets. Deterministic sources ensure nonemptiness in this setting.
+
+\barbox{Every original table passing the old demands admits some realization also passing the new one with slack $t$ if and only if
+\[
+ \max_{P\in\mathcal P_S}\langle f,P\rangle
+ \ \le\ \max_{P\in\mathcal P_{S;y,t}}\langle f,P\rangle
+                  \quad\text{for every real table }f .
+\]
+The least such $t$ is attained.}
+This is compact convex separation for inclusion. The reverse inclusion of the sets holds automatically. To see attainment, take a decreasing sequence of admissible slacks and fix an original table. The corresponding nested compact sets of states realizing that table have nonempty intersection. A different state may be used for each table.
+
+\step{Computing each support.} Maximize its original-table score on increasing joint moment matrices with the relevant linear constraints. Each upper bound decreases to the true support by the argument on page 5, starting at a level that contains the original events. Compare the limits, since comparing two upper bounds at one level is not an inclusion test. Rational scores suffice by continuity. If original menus and alphabets are also allowed to vary, take the supremum of these least slacks over finite scenarios.
+
+\step{Comparison with fixed sources.} A successful guarantee at every fixed source implies the corresponding statement here. The converse is not used. When several new tests are to hold in one changed realization, put all of them in the same state problem. Separate existence claims about changed realizations would have the wrong quantifiers.
+\entry{This page uses ordinary commuting correlation moments on all parties. It provides a set comparison for changed realizations, distinct from the partner-only price program.}
+
+\page{Dependencies and review boundary}
+\step{Literature comparisons.} These are targeted checks, not a priority determination.
+\begin{itemize}
+\item Carmeli, Heinosaari and Toigo, \emph{State discrimination with post-measurement information and incompatibility of quantum measurements}, \arx{1804.09693}, Theorem 2 and section VI. The auxiliary ensemble indexed by answer tuples, and the two-basis discrimination mechanism, are established tools. Here the admissible ensembles themselves vary under old noisy test constraints with a common marginal.
+\item Navascués, Pironio and Acín, \emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations}, \arx{0803.4290}. Increasing positive word matrices, diagonal compactness and cyclic representation are standard. Our constraints (3) are imposed on the common-marginal functionals and the differences with a single dominating functional.
+\item D'Alessandro, Roch i Carceller and Tavakoli, \emph{Semidefinite block-matrix relaxations for computing quantum correlations}, \arx{2603.19388}. Related block-matrix relaxations cover several tasks. We give a direct convergence argument for the particular scalar functional hierarchy in this note.
+\end{itemize}
+The proof also uses standard GNS representation, the commutant Radon--Nikodym construction for dominated functionals, the normal representation of a bidual by a central summand, positive extension and convex minimax. For the graph construction and sequential estimates see the \pre{graph}{graph note} and \pre{reverse}{path note}.
+
+\step{Formal scope.} At revision \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{d5299ac}}, \src{SharedPrices}{CHSHSharedPrices} and the \href{\base/scripts/chsh/prices.txt}{seven-declaration audit} cover the following.
+\begin{itemize}
+\item Scaling and exact common-majorant duality in an ordered real vector space, assuming a positive normalized functional and the order-unit shift property. The proof uses the Riesz extension theorem in Mathlib.
+\item Price rescaling for positive reliabilities, weighted noise aggregation, the finite-flag scalar estimate, the projection inequality in the two-setting witness and its strict numerical gap.
+\end{itemize}
+The passage to quantum sources, the operator-algebraic realization, minimax, hierarchy convergence and the complete graph-class conclusions are paper proofs. They have not been independently reviewed. Pages 2--9 treat one spectator with a fixed available partner algebra per source. Pages 10--11 distinguish additional models. A closed formula for general full-law simulation error remains open.
+\label{last}
+\entry{No enumeration of quantum strategies was used. The hierarchy is specified mathematically. Finite levels have not been run, and no uniform alphabet cutoff is assumed.}
+\end{document}
