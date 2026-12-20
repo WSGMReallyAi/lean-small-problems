@@ -373,6 +373,11 @@ public import LeanSmallProblems.RotationAxisBarrier
 public import LeanSmallProblems.RotationAxisComparison
 public import LeanSmallProblems.RotationAxisCausal
 public import LeanSmallProblems.RotationAxisLift
+public import LeanSmallProblems.RotationTwistSquare
+public import LeanSmallProblems.RotationTwistBudget
+public import LeanSmallProblems.RotationTwistCritical
+public import LeanSmallProblems.RotationTwistPatch
+public import LeanSmallProblems.RotationTwistTest
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
