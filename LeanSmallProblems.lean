@@ -104,6 +104,12 @@ public import LeanSmallProblems.Erdos677Readout
 public import LeanSmallProblems.Erdos677Row
 public import LeanSmallProblems.Erdos677Minor
 public import LeanSmallProblems.Erdos677Directions
+public import LeanSmallProblems.Erdos677Signal
+public import LeanSmallProblems.Erdos677Threshold
+public import LeanSmallProblems.Erdos677Erase
+public import LeanSmallProblems.Erdos677Regions
+public import LeanSmallProblems.Erdos677Failure
+public import LeanSmallProblems.Erdos677OneRow
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
