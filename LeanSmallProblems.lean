@@ -305,6 +305,12 @@ public import LeanSmallProblems.RotationGramMass
 public import LeanSmallProblems.RotationMassBounds
 public import LeanSmallProblems.RotationChargeFeedback
 public import LeanSmallProblems.RotationFieldSplit
+public import LeanSmallProblems.RotationForest
+public import LeanSmallProblems.RotationForestSeries
+public import LeanSmallProblems.RotationMomentCompression
+public import LeanSmallProblems.RotationQuarticForest
+public import LeanSmallProblems.RotationForestProbe
+public import LeanSmallProblems.RotationStarMoment
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
