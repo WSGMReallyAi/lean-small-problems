@@ -33,9 +33,9 @@ theorem account (m n k : ℕ) (s t : Finset (ℕ × ℕ)) :
 theorem core_sub (k : ℕ) : core k ⊆ grid k :=
   fun _ hz ↦ (mem_filter.mp (mem_inter.mp hz).1).1
 
-private lemma linear {k a l g : ℕ} (hl : l < k) (hd : g ∣ a + l + 1) :
+lemma member_unit {k a l g : ℕ} (hl : l < k) (hd : g ∣ a + l + 1) :
     let u := g / g.gcd (Nat.lcmUpto k)
-    coeff k l * base a k ≡ (a : ℤ)+l+1 [ZMOD (u : ℤ)^2] := by
+    ∃ w : ℤ, coeff k l * base a k = (↑(a + l + 1) : ℤ) * w ∧ w ≡ 1 [ZMOD (u : ℤ)] := by
   let x := a+l+1
   let r := k-l-1
   let L := Nat.lcmUpto k
@@ -47,7 +47,6 @@ private lemma linear {k a l g : ℕ} (hl : l < k) (hd : g ∣ a + l + 1) :
     unfold coeff base Cross.signedRest
     linear_combination (-1 : ℤ)^l * eq
   obtain ⟨w,hw⟩ := (Cross.expansion hk (by unfold x; omega : l < x)).1
-  have hu : u ∣ x := (Nat.div_dvd_of_dvd (Nat.gcd_dvd_left g L)).trans hd
   have hv : (u : ℤ) ∣ Cross.signedRest x l r - 1 := by
     apply Int.natAbs_dvd_natAbs.mp
     rw [Int.natAbs_natCast]
@@ -57,14 +56,31 @@ private lemma linear {k a l g : ℕ} (hl : l < k) (hd : g ∣ a + l + 1) :
         add_sub_cancel_left]
       exact dvd_mul_of_dvd_left (by exact_mod_cast hd : (g : ℤ) ∣ (x : ℤ)) _
     simpa [L,Int.natAbs_mul] using Int.natAbs_dvd_natAbs.mpr h
-  have h : (u : ℤ)^2 ∣ (x : ℤ)*Cross.signedRest x l r - x := by
-    rw [sq,← mul_sub_one]
-    exact mul_dvd_mul (by exact_mod_cast hu) hv
+  exact ⟨_,he,(Int.modEq_iff_dvd.mpr hv).symm⟩
+
+lemma linear_full {k a l g : ℕ} (hl : l < k) (hd : g ∣ a + l + 1) :
+    let u := g / g.gcd (Nat.lcmUpto k)
+    coeff k l * base a k ≡ (a : ℤ)+l+1 [ZMOD (g : ℤ)*u] := by
+  let x := a+l+1
+  let u := g / g.gcd (Nat.lcmUpto k)
+  obtain ⟨w,he,hw⟩ := member_unit hl hd
+  have hv := Int.modEq_iff_dvd.mp hw.symm
+  have h : (g : ℤ)*u ∣ (x : ℤ)*w - x := by
+    rw [← mul_sub_one]
+    exact mul_dvd_mul (by exact_mod_cast hd) hv
   dsimp only
   rw [he,show (a : ℤ)+l+1 = x by unfold x; push_cast; ring]
   exact (Int.modEq_iff_dvd.mpr h).symm
 
-private lemma ratio {k m n A B : ℕ} (he : prodI m k * A = prodI n k * B) :
+private lemma linear {k a l g : ℕ} (hl : l < k) (hd : g ∣ a + l + 1) :
+    let u := g / g.gcd (Nat.lcmUpto k)
+    coeff k l * base a k ≡ (a : ℤ)+l+1 [ZMOD (u : ℤ)^2] := by
+  apply Int.ModEq.of_dvd _ (linear_full hl hd)
+  rw [sq]
+  have hu := Nat.div_dvd_of_dvd (Nat.gcd_dvd_left g (Nat.lcmUpto k))
+  exact mul_dvd_mul (by exact_mod_cast hu) dvd_rfl
+
+lemma ratio {k m n A B : ℕ} (he : prodI m k * A = prodI n k * B) :
     (A : ℤ)*base m k = B*base n k := by
   rw [prodI_eq_factorial_mul_choose,prodI_eq_factorial_mul_choose,mul_assoc,mul_assoc] at he
   have hh := Nat.eq_of_mul_eq_mul_left (Nat.factorial_pos _) he

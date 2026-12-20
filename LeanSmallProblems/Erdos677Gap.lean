@@ -31,7 +31,7 @@ lemma outside {m n k D p y l : ℕ} (hk : 2 ≤ k) (hm : n + k ≤ m)
     exact (hb.not_ge hh).elim
   · exact h
 
-private lemma small_product {m n k d : ℕ} (hm : m = n + d) (hk : 2 ≤ k) (hd : k ≤ d)
+lemma small_product {m n k d : ℕ} (hm : m = n + d) (hk : 2 ≤ k) (hd : k ≤ d)
     (he : lcmInterval m k = lcmInterval n k) :
     residual (d - 1) (n + 1) (k - 1) * residual (d + 1) n (k - 1) ≤
       (Nat.lcmUpto k) ^ 3 * (m + n + 2 * k) := by

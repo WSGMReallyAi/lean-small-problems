@@ -55,7 +55,7 @@ theorem at_member {m k l r x : ℕ} (hk : k = l + r + 1) (hx : x = m + l + 1) :
   apply Nat.eq_of_mul_eq_mul_left (Nat.mul_pos (Nat.factorial_pos l) (Nat.factorial_pos r))
   linear_combination h
 
-private lemma coeff_dvd {k l : ℕ} (hl : l ≤ k - 1) :
+lemma coeff_dvd {k l : ℕ} (hl : l ≤ k - 1) :
     (k - 1).choose l ∣ Nat.lcmUpto k := by
   rw [← Nat.factorization_prime_le_iff_dvd (Nat.choose_pos hl).ne' (Nat.lcmUpto_ne_zero k)]
   intro p hp

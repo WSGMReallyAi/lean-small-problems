@@ -92,6 +92,9 @@ public import LeanSmallProblems.Erdos677Radius
 public import LeanSmallProblems.Erdos677Crossing
 public import LeanSmallProblems.Erdos677Survival
 public import LeanSmallProblems.Erdos677BandMatch
+public import LeanSmallProblems.Erdos677Lift
+public import LeanSmallProblems.Erdos677Neighbors
+public import LeanSmallProblems.Erdos677Forms
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
