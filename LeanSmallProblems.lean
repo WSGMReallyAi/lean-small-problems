@@ -196,6 +196,8 @@ public import LeanSmallProblems.FairShareBoundary
 public import LeanSmallProblems.FairShareRange
 public import LeanSmallProblems.FairShareQuotas
 public import LeanSmallProblems.FairFlowMargins
+public import LeanSmallProblems.FairPoolMinimum
+public import LeanSmallProblems.FairPoolSharp
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
