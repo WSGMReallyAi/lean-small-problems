@@ -388,6 +388,7 @@ public import LeanSmallProblems.HomLayers
 public import LeanSmallProblems.HomBands
 public import LeanSmallProblems.HomFrames
 public import LeanSmallProblems.HomCutRank
+public import LeanSmallProblems.HomOverlap
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
