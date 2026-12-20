@@ -1,4 +1,5 @@
 import LeanSmallProblems.TopKClones
+import LeanSmallProblems.TopKRatio
 
 #check TopKVoting.Mixed.Attack
 #print axioms TopKVoting.Mixed.Attack
@@ -94,3 +95,21 @@ import LeanSmallProblems.TopKClones
 #print axioms TopKVoting.Clones.jump
 #check TopKVoting.Clones.scale_gap
 #print axioms TopKVoting.Clones.scale_gap
+#check TopKVoting.Mixed.Witness
+#print axioms TopKVoting.Mixed.Witness
+#check TopKVoting.Mixed.baseline
+#print axioms TopKVoting.Mixed.baseline
+#check TopKVoting.Mixed.excess
+#print axioms TopKVoting.Mixed.excess
+#check TopKVoting.Mixed.minimum
+#print axioms TopKVoting.Mixed.minimum
+#check TopKVoting.Mixed.quotient
+#print axioms TopKVoting.Mixed.quotient
+#check TopKVoting.Mixed.balance
+#print axioms TopKVoting.Mixed.balance
+#check TopKVoting.Mixed.affine
+#print axioms TopKVoting.Mixed.affine
+#check TopKVoting.Mixed.quotient_cut
+#print axioms TopKVoting.Mixed.quotient_cut
+#check TopKVoting.Mixed.value_formula
+#print axioms TopKVoting.Mixed.value_formula

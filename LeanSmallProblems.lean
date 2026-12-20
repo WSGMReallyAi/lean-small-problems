@@ -673,6 +673,7 @@ public import LeanSmallProblems.TopKMixed
 public import LeanSmallProblems.TopKSecond
 public import LeanSmallProblems.TopKOptimum
 public import LeanSmallProblems.TopKClones
+public import LeanSmallProblems.TopKRatio
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror
