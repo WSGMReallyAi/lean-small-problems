@@ -1,6 +1,6 @@
-import LeanSmallProblems.CHSHSharedWidth
-import LeanSmallProblems.CHSHSharedAsym
-import LeanSmallProblems.CHSHSharedCube
+import LeanSmallProblems.CHSH.SharedWidth
+import LeanSmallProblems.CHSH.SharedAsym
+import LeanSmallProblems.CHSH.SharedCube
 
 open CHSH.Quantum.Shared
 set_option pp.universes true

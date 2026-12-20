@@ -77,14 +77,14 @@ $$
 
 ## 复核边界
 
-- [Freedom](../LeanSmallProblems/CHSHSharedFreedom.lean) 与 [Incidence](../LeanSmallProblems/CHSHSharedIncidence.lean) 从指定行的完整 Born 概率证明端点定理。Lean 中 $F,Z$ 有限，$S$ 可无限，设置类型任意非空，种子混合有限，分支空间在 Type 0。允许一般种子测度时任意 $F,Z$ 的紧性推广见纸笔证明。
-- [Box](../LeanSmallProblems/CHSHSharedBox.lean) 证明有限整表的仿射区间、名额与直线判据。[Polygon](../LeanSmallProblems/CHSHSharedPolygon.lean) 证明抽象多边形锥的区间包含、相交和距离判据。
+- [Freedom](../LeanSmallProblems/CHSH/SharedFreedom.lean) 与 [Incidence](../LeanSmallProblems/CHSH/SharedIncidence.lean) 从指定行的完整 Born 概率证明端点定理。Lean 中 $F,Z$ 有限，$S$ 可无限，设置类型任意非空，种子混合有限，分支空间在 Type 0。允许一般种子测度时任意 $F,Z$ 的紧性推广见纸笔证明。
+- [Box](../LeanSmallProblems/CHSH/SharedBox.lean) 证明有限整表的仿射区间、名额与直线判据。[Polygon](../LeanSmallProblems/CHSH/SharedPolygon.lean) 证明抽象多边形锥的区间包含、相交和距离判据。
 - 纤维检验、最大可调行数、偶环的物理对应、带符号推广、极值和非共线稳定性为纸笔推导。奇偶多面体、球面距离与链式 Bell 界有经典先例。本轮没有对新结论做独立查新或优先权认定。
 
 四模块定向构建和内核重放通过。14 项公理输出仅含标准公理，复跑与存档一致。本轮用 Lean MCP 的 lean_local_search 检索本地引理。未做组合枚举。用 Bash 在仓库根目录复核。
 
 ```bash
-mods=(LeanSmallProblems.CHSHShared{Freedom,Incidence,Box,Polygon})
+mods=(LeanSmallProblems.CHSH.Shared{Freedom,Incidence,Box,Polygon})
 lake build "${mods[@]}"
 lake env lean scripts/chsh/Freedom.lean | diff -u scripts/chsh/freedom.txt -
 lake env leanchecker -v "${mods[@]}"

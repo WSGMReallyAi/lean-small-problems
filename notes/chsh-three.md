@@ -31,7 +31,7 @@ Alice 选单位向量 nⱼ，观测 Γ(nⱼ) 线性、自伴并满足 Clifford �
 
 - [Chiribella，定理 1、推论 1 式 (14)、推论 2 式 (21)](https://arxiv.org/pdf/2311.10929) 的实分块秩界**直接蕴含**本次用到的三块秩障碍。固定其余块，只让两个接收者块和松弛块变化，固定三块的和与前两块的迹，第三个迹自动固定。全局极点在此切片仍是极点。式 (21) 的右侧为 3×4+1×2+1×2=16，若三块秩都至少二，左侧至少 3×2×3=18。应明确引用这一先例。Lean 自行证明了所需特例。
 - [Oszmaniec、Guerini、Wittek、Acín，引理 7、式 (38)–(42)](https://arxiv.org/pdf/1609.06139) 对三个迹为一的复 qutrit 效应证明极点是秩一投影测量。(2,2,2) 的无迹支撑扰动使用 3+3+3>8 的维数比较。实对称版本用 2+2+2>5。这里有任意多块、各迹未必相同且松弛块可有大于一的迹。扰动思路已有明确先例。
-- [Reid，结果 (3)、(4)，式 (13)、(18)](https://arxiv.org/pdf/1310.2729) 已有多接收者推断方差及相关值单配关系。对三个接收者各测同一组三条正交 Pauli 轴，式 (13) 给三个归一化推断方差之和至少 3。用二值回复 Y 的估计量 tY，均方误差为 1−t²，最优推断方差至多此值，故九项 Σ t²≤3。二值回复可由效应 (I±B)/2 获得。由 Cauchy 推出 [CHSHTight.many](../LeanSmallProblems/CHSHTight.lean) 的该正交特例。此处九项若各取 μ=1/3，则总质量为 3，(1) 给右端 3/2，不能把这个特例当作 (1) 的直接重述。
+- [Reid，结果 (3)、(4)，式 (13)、(18)](https://arxiv.org/pdf/1310.2729) 已有多接收者推断方差及相关值单配关系。对三个接收者各测同一组三条正交 Pauli 轴，式 (13) 给三个归一化推断方差之和至少 3。用二值回复 Y 的估计量 tY，均方误差为 1−t²，最优推断方差至多此值，故九项 Σ t²≤3。二值回复可由效应 (I±B)/2 获得。由 Cauchy 推出 [CHSHTight.many](../LeanSmallProblems/CHSH/Tight.lean) 的该正交特例。此处九项若各取 μ=1/3，则总质量为 3，(1) 给右端 3/2，不能把这个特例当作 (1) 的直接重述。
 - [Schleppy–Soljanin，定义 5、定理 IV.1](https://arxiv.org/pdf/2608.17201) 的一人一次猜测游戏已有 Pauli 三轴 5/6 结果。其选人概率与设置概率相乘。本题的权重可逐标签独立取值，且测试对象为平方相关值。固定 Pauli 支持函数和两人各两设置的工作见[此前逐项比较](chsh-support.md)。
 - [Li 等](https://arxiv.org/abs/2406.13290) 研究三比特相关矩阵与 steering。[Bluhm、Jenčová、Nechita](https://arxiv.org/abs/2011.06497) 讨论一般概率理论的测量兼容、谱体包含和张量范数。[Kim–Kojima](https://doi.org/10.1023/A:1025794313696) 的精确松弛涉及二次型系数的符号条件。这里替换 Y 用的是轴之间的 Gram 矩阵逐项非负，不要求给定坐标系中每条轴分量非负。这些方向有方法上的联系，仍需检查等价表述。
 
@@ -43,12 +43,12 @@ Alice 选单位向量 nⱼ，观测 Γ(nⱼ) 线性、自伴并满足 Clifford �
 
 | 模块 | 主要内容 |
 | --- | --- |
-| [CHSHRankPlane](../LeanSmallProblems/CHSHRankPlane.lean) | 值域内的无迹扰动、正性控制和秩一表示 |
-| [CHSHRankThree](../LeanSmallProblems/CHSHRankThree.lean) | 五个坐标、线性相关、松弛块秩下界和极点限制 |
-| [CHSHRankReduction](../LeanSmallProblems/CHSHRankReduction.lean) | 紧切片、极点最大化、边界缩放与 reduce |
-| [CHSHTraceScore](../LeanSmallProblems/CHSHTraceScore.lean) | Gram 型、迹配对、秩一取值和正性 |
-| [CHSHProjectedSpin](../LeanSmallProblems/CHSHProjectedSpin.lean) | 跨空间恒等式、投影、剩余范数与主动块估计 |
-| [CHSHSpinReduction](../LeanSmallProblems/CHSHSpinReduction.lean) | low_rank、projection_bound |
-| [CHSHSpinThree](../LeanSmallProblems/CHSHSpinThree.lean) | 从算符假设到任意接收者、球冠、齐次界与任意标签和 |
+| [CHSHRankPlane](../LeanSmallProblems/CHSH/RankPlane.lean) | 值域内的无迹扰动、正性控制和秩一表示 |
+| [CHSHRankThree](../LeanSmallProblems/CHSH/RankThree.lean) | 五个坐标、线性相关、松弛块秩下界和极点限制 |
+| [CHSHRankReduction](../LeanSmallProblems/CHSH/RankReduction.lean) | 紧切片、极点最大化、边界缩放与 reduce |
+| [CHSHTraceScore](../LeanSmallProblems/CHSH/TraceScore.lean) | Gram 型、迹配对、秩一取值和正性 |
+| [CHSHProjectedSpin](../LeanSmallProblems/CHSH/ProjectedSpin.lean) | 跨空间恒等式、投影、剩余范数与主动块估计 |
+| [CHSHSpinReduction](../LeanSmallProblems/CHSH/SpinReduction.lean) | low_rank、projection_bound |
+| [CHSHSpinThree](../LeanSmallProblems/CHSH/SpinThree.lean) | 从算符假设到任意接收者、球冠、齐次界与任意标签和 |
 
 全仓 lake build 通过。新增七个文件无占位证明或 native_decide。58 个公开引理与定理的 #print axioms 均只有 propext、Classical.choice、Quot.sound。Lean MCP 的 lean_verify 抽查 reduce、three、cap、weighted_tsum 均为 standard。未枚举。全仓 Erdos677.lean 的原有 sorry 警告仍在。下一步优先形式化英文稿定理 2 的分离和矩阵替换，再接分支实现与四轴张量构造。

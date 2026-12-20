@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedPrices
+import LeanSmallProblems.CHSH.SharedPrices
 set_option pp.universes true
 set_option format.width 110
 #print CHSH.Quantum.Shared.Prices.balanced

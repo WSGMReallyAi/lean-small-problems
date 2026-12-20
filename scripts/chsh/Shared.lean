@@ -1,5 +1,5 @@
-import LeanSmallProblems.CHSHSharedFixed
-import LeanSmallProblems.CHSHSharedGame
+import LeanSmallProblems.CHSH.SharedFixed
+import LeanSmallProblems.CHSH.SharedGame
 
 open CHSH.Quantum
 set_option pp.universes true

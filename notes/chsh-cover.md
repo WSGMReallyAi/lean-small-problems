@@ -55,18 +55,18 @@ $$
 
 ## Lean 对应与复现
 
-- [Cover](../LeanSmallProblems/CHSHSharedCover.lean) 核验固定标签的凸包合并和线性检验判据。检验取积拓扑连续线性泛函，可逐个优化向量响应与误差。将其计算为上述显式范数和是纸笔步骤。
-- [Count](../LeanSmallProblems/CHSHSharedCount.lean) 核验任意允许的伙伴元组、整表与有限限制等价、有限检验和物理律构造。候选名单对整个目标族固定时，应先选名单再对各个目标分别套用判据。
-- [Face](../LeanSmallProblems/CHSHSharedFace.lean) 核验标量族参考列刚性、支撑大小下界和对应上界。下界允许任意名单，形式化上界假设名单含第一位。一般表的最坏上界、二元秩推广和误差界未在 Lean 核验。
+- [Cover](../LeanSmallProblems/CHSH/SharedCover.lean) 核验固定标签的凸包合并和线性检验判据。检验取积拓扑连续线性泛函，可逐个优化向量响应与误差。将其计算为上述显式范数和是纸笔步骤。
+- [Count](../LeanSmallProblems/CHSH/SharedCount.lean) 核验任意允许的伙伴元组、整表与有限限制等价、有限检验和物理律构造。候选名单对整个目标族固定时，应先选名单再对各个目标分别套用判据。
+- [Face](../LeanSmallProblems/CHSH/SharedFace.lean) 核验标量族参考列刚性、支撑大小下界和对应上界。下界允许任意名单，形式化上界假设名单含第一位。一般表的最坏上界、二元秩推广和误差界未在 Lean 核验。
 
 使用 Lean LSP MCP 的 lean_local_search 定位乘积紧性定理。三模块定向构建与内核重放通过，18 项声明仅见 propext、Classical.choice、Quot.sound。未重建全库，未做系统查新、独立复核或人工陈述核对。
 
 ```bash
-lake build LeanSmallProblems.CHSHSharedFace
+lake build LeanSmallProblems.CHSH.SharedFace
 lake env lean scripts/chsh/Cover.lean
-lake env leanchecker -v LeanSmallProblems.CHSHSharedCover
-lake env leanchecker -v LeanSmallProblems.CHSHSharedCount
-lake env leanchecker -v LeanSmallProblems.CHSHSharedFace
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedCover
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedCount
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedFace
 ```
 
 后续优先研究中间误差曲线，以及本例与二部相关多面体、经典共享随机性成本、凸包稀疏表示的已有工作是否重合。模型仍限完整奇偶联合律。

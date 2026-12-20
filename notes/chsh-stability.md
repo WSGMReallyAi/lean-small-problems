@@ -35,17 +35,17 @@
 
 ## 形式化范围与复现
 
-* [SpinModel](../LeanSmallProblems/CHSHSpinModel.lean) 提取不要求有限维的 Bell.realize。[SpinFullBell](../LeanSmallProblems/CHSHSpinFullBell.lean) 沿同一有限子空间超滤子构造左右作用，极限空间的层级只取决于方向空间。
-* [SpinError](../LeanSmallProblems/CHSHSpinError.lean) 证明截断、符号恢复、扰动转移和邻近精确族给出的上界。[SpinUniform](../LeanSmallProblems/CHSHSpinUniform.lean) 证明任意空间的判据、有限子表归约、带权版本、最小误差存在与零误差分类。[SpinTwoRows](../LeanSmallProblems/CHSHSpinTwoRows.lean) 证明每轴两项归约。
-* [SpinStability](../LeanSmallProblems/CHSHSpinStability.lean) 证明有限维方向空间的球冠下界和由给定参数界推出指数 18 的标量计算。[SpinModulus](../LeanSmallProblems/CHSHSpinModulus.lean) 已将不等权接触、体积混合项、三维宽度、近球冠拼接和舍入接通至定理 A，常数由 64 改进为 26。见[新增 14 个模块的证明对应、内核重放与定向检索](chsh-modulus.md)。矩层级未形式化，来源参见 [NPA 2008 定理 8](https://arxiv.org/pdf/0803.4290v1)。独立复核仍待进行。
+* [SpinModel](../LeanSmallProblems/CHSH/SpinModel.lean) 提取不要求有限维的 Bell.realize。[SpinFullBell](../LeanSmallProblems/CHSH/SpinFullBell.lean) 沿同一有限子空间超滤子构造左右作用，极限空间的层级只取决于方向空间。
+* [SpinError](../LeanSmallProblems/CHSH/SpinError.lean) 证明截断、符号恢复、扰动转移和邻近精确族给出的上界。[SpinUniform](../LeanSmallProblems/CHSH/SpinUniform.lean) 证明任意空间的判据、有限子表归约、带权版本、最小误差存在与零误差分类。[SpinTwoRows](../LeanSmallProblems/CHSH/SpinTwoRows.lean) 证明每轴两项归约。
+* [SpinStability](../LeanSmallProblems/CHSH/SpinStability.lean) 证明有限维方向空间的球冠下界和由给定参数界推出指数 18 的标量计算。[SpinModulus](../LeanSmallProblems/CHSH/SpinModulus.lean) 已将不等权接触、体积混合项、三维宽度、近球冠拼接和舍入接通至定理 A，常数由 64 改进为 26。见[新增 14 个模块的证明对应、内核重放与定向检索](chsh-modulus.md)。矩层级未形式化，来源参见 [NPA 2008 定理 8](https://arxiv.org/pdf/0803.4290v1)。独立复核仍待进行。
 * 初稿全仓构建通过，Erdos677 有无关既存 sorry。旧的 168 项与 19 项输出复跑一致，新增 28 项只依赖标准三公理。使用 Lean 自身内核从导入环境重放变更模块。归档包验证复用本地的编译缓存。
 
 ```sh
 lake build
 lake env lean scripts/chsh/Stability.lean > /tmp/chsh-stability.txt
 diff -u scripts/chsh/stability.txt /tmp/chsh-stability.txt
-LEAN_NUM_THREADS=2 lake env leanchecker -v LeanSmallProblems.CHSHSpinModel \
-  LeanSmallProblems.CHSHSpinError LeanSmallProblems.CHSHSpinFullBell \
-  LeanSmallProblems.CHSHSpinUniform LeanSmallProblems.CHSHSpinStability \
-  LeanSmallProblems.CHSHSpinTwoRows
+LEAN_NUM_THREADS=2 lake env leanchecker -v LeanSmallProblems.CHSH.SpinModel \
+  LeanSmallProblems.CHSH.SpinError LeanSmallProblems.CHSH.SpinFullBell \
+  LeanSmallProblems.CHSH.SpinUniform LeanSmallProblems.CHSH.SpinStability \
+  LeanSmallProblems.CHSH.SpinTwoRows
 ```

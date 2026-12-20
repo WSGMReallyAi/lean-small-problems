@@ -79,6 +79,6 @@ A、B 仍是秩二迹一正算子，范数严格小于 1。同样最大化 ⟨x,
 
 ## 形式化与优先级
 
-[CHSHSupport](../LeanSmallProblems/CHSHSupport.lean) 的 Expansion.square、symR、upper、exact 在显式给定展开式和可达分块条件下证明精确谱值，覆盖根号为零的情形。align_le、orthogonal_planes 证明正交平面标量最优点与边界严格差距。具体张量表示、中心元归约、从任意原始向量到展开式、独立四轴重新加权仍属纸笔。
+[CHSHSupport](../LeanSmallProblems/CHSH/Support.lean) 的 Expansion.square、symR、upper、exact 在显式给定展开式和可达分块条件下证明精确谱值，覆盖根号为零的情形。align_le、orthogonal_planes 证明正交平面标量最优点与边界严格差距。具体张量表示、中心元归约、从任意原始向量到展开式、独立四轴重新加权仍属纸笔。
 
 建议优先复核现有主定理的三维充分性及四维具体张量实现，再做端到端形式化。新公式可复用已有谱证明，且给出了检验四维证明的独立上界。允许多名主动接收者或一般有偏观测会改变模型，另立问题。

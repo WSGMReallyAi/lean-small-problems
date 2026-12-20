@@ -91,10 +91,10 @@ $$
 - [Werner 和 Wolf，式 (12)](https://arxiv.org/abs/quant-ph/0102024) 给出两设置标量全关联的 Walsh 一范数局域判据。由此已经能得到条件局域上界。统一模拟还需要跨全部 Alice 输入的共同分解。
 - [Obozinski、Jacob 和 Vert，§6.3 引理 18、§9](https://arxiv.org/abs/1110.0413) 给出 latent graph Lasso 范数和四边形闭式。四边形结果覆盖两接收者对称化以后的可行域。把它应用到量子联合律并求最坏输入 TV 仍需对应论证。
 - [Körner 和 Marton](https://doi.org/10.1137/0401008) 的二分图熵分解使用同一个加权邻域条件，参见[定理 2.7 的转述](https://arxiv.org/abs/1311.6561)。本稿层代价是欧氏范数。固定误差与 [Busch 和 Heinosaari，命题 10](https://arxiv.org/abs/0706.1415) 的对应见[上轮查重报告](chsh-shared-prior.md)。本轮进一步核对了 Kaniewski 的 MABK 公式和两条可推出图优化的已知结果。第 6 页改列为已有方法的应用，详见[逐项查重](chsh-cube-audit.md)。
-- [Cube](../LeanSmallProblems/CHSHSharedCube.lean) 在向量层面闭合全员切换的任意长度两设置乘积判据，含零角、非负非单位系数和三角函数版本。[Asym](../LeanSmallProblems/CHSHSharedAsym.lean) 证明不等夹角对应的矩形判据与最优向量距离。[Width](../LeanSmallProblems/CHSHSharedWidth.lean) 验证相位余项、方差上界、端点化和同步两组的标量下界。全仓构建及三模块内核重放通过，11 项仅标准三公理。仓库既有 Erdos677 的 sorry 与本证明无关。
-- [Parity](../LeanSmallProblems/CHSHSharedParity.lean) 的 `Physical` 对整张联合概率表取有限凸组合。每个分支显式给出活动者、旁观者符号表、翻转、实内积空间、单位态、Clifford 表示与二元正效应。对任意有限接收者、共同非空设置类型（可无限）、有限维实方向空间和给定名单，`physical_fits_iff` 证明完整 TV 阈值等价于向量一致误差阈值的二分之一，允许逼近表有非均匀边缘。所有分支的策略空间取 `Type 0`。
-- [Bridge](../LeanSmallProblems/CHSHSharedBridge.lean) 将有限输入与原来无限流的前若干位接通。`ghz_sphere_iff` 直接对所有单位 Alice 方向和所有二元设置要求同一份模拟，得到全员切换阈值。源端 GHZ 态的张量积制备、任意种子测度的紧性推广仍在纸面。有限设置时凸包已经紧，任意种子不扩大集合。
-- [Budget](../LeanSmallProblems/CHSHSharedBudget.lean) 验证首项的最优参数、闭式、圆盘支撑估计、带坐标约束和正弦界的下界以及上界最后的标量化简。定理 6 的分支分组、构造和选人推论仍是纸笔。受限名单的精确可见度、保序回归、层压缩、三设置例子及稳定性整体拼接也尚未全部形式化。
+- [Cube](../LeanSmallProblems/CHSH/SharedCube.lean) 在向量层面闭合全员切换的任意长度两设置乘积判据，含零角、非负非单位系数和三角函数版本。[Asym](../LeanSmallProblems/CHSH/SharedAsym.lean) 证明不等夹角对应的矩形判据与最优向量距离。[Width](../LeanSmallProblems/CHSH/SharedWidth.lean) 验证相位余项、方差上界、端点化和同步两组的标量下界。全仓构建及三模块内核重放通过，11 项仅标准三公理。仓库既有 Erdos677 的 sorry 与本证明无关。
+- [Parity](../LeanSmallProblems/CHSH/SharedParity.lean) 的 `Physical` 对整张联合概率表取有限凸组合。每个分支显式给出活动者、旁观者符号表、翻转、实内积空间、单位态、Clifford 表示与二元正效应。对任意有限接收者、共同非空设置类型（可无限）、有限维实方向空间和给定名单，`physical_fits_iff` 证明完整 TV 阈值等价于向量一致误差阈值的二分之一，允许逼近表有非均匀边缘。所有分支的策略空间取 `Type 0`。
+- [Bridge](../LeanSmallProblems/CHSH/SharedBridge.lean) 将有限输入与原来无限流的前若干位接通。`ghz_sphere_iff` 直接对所有单位 Alice 方向和所有二元设置要求同一份模拟，得到全员切换阈值。源端 GHZ 态的张量积制备、任意种子测度的紧性推广仍在纸面。有限设置时凸包已经紧，任意种子不扩大集合。
+- [Budget](../LeanSmallProblems/CHSH/SharedBudget.lean) 验证首项的最优参数、闭式、圆盘支撑估计、带坐标约束和正弦界的下界以及上界最后的标量化简。定理 6 的分支分组、构造和选人推论仍是纸笔。受限名单的精确可见度、保序回归、层压缩、三设置例子及稳定性整体拼接也尚未全部形式化。
 - 新增 [13 条概率及阈值声明](../scripts/chsh/parity.txt) 和 [6 条名单估计](../scripts/chsh/budget.txt)。三个日志共 30 项，全仓构建、六个模块的内核重放和公理审计通过。未对正文做独立复核或人工审定。任意不规则多设置菜单的精确距离仍需一般锥判据。
 
 在仓库根目录运行以下 Bash 命令。首次使用需要与 lean-toolchain 一致的 Lean 工具链和 lake-manifest.json 锁定的依赖，下载 Mathlib 缓存可用 `lake exe cache get`。
@@ -104,5 +104,5 @@ lake build
 for n in Cube Parity Budget; do
   lake env lean scripts/chsh/$n.lean | diff -u scripts/chsh/${n,,}.txt -
 done
-lake env leanchecker -v LeanSmallProblems.CHSHShared{Cube,Asym,Width,Parity,Bridge,Budget}
+lake env leanchecker -v LeanSmallProblems.CHSH.Shared{Cube,Asym,Width,Parity,Bridge,Budget}
 ~~~

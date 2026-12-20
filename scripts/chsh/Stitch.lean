@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedStitch
+import LeanSmallProblems.CHSH.SharedStitch
 open CHSH.Quantum.Shared.Stitch
 set_option pp.universes true
 set_option format.width 110

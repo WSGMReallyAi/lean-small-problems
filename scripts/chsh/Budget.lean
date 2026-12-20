@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedBudget
+import LeanSmallProblems.CHSH.SharedBudget
 open CHSH.Quantum.Shared
 set_option pp.universes true
 set_option format.width 108

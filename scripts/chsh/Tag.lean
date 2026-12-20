@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedTag
+import LeanSmallProblems.CHSH.SharedTag
 set_option pp.universes true
 set_option format.width 110
 #print CHSH.Quantum.Shared.Tag.entry

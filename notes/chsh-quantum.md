@@ -1,6 +1,6 @@
 # 量子态上逐输入 CHSH 贡献的投影
 
-[文献比对](chsh-literature.md) · [标量部分 Lean 源码](../LeanSmallProblems/CHSHQuantum.lean) · [概率表模型](chsh-many.md)
+[文献比对](chsh-literature.md) · [标量部分 Lean 源码](../LeanSmallProblems/CHSH/Quantum.lean) · [概率表模型](chsh-many.md)
 
 后续已在[算符与测量族推广](chsh-operators.md)中验证实内积空间算符桥接及四振幅构造。另见[任意平面方向](chsh-directions.md)。
 
@@ -88,4 +88,4 @@
 
 ## 形式化边界
 
-[CHSHQuantum.lean](../LeanSmallProblems/CHSHQuantum.lean) 自写标量定义 Cross、window、Feasible，验证闭区间、三人判据、有理反例、总分投影。该文件的 scores_iff 是标量定理。后续 CHSHRealization.quantum_scores 接入了实内积空间对易模型和四维显式见证。Lean MCP 诊断和 triple_iff 公理核验通过，全仓构建通过，专题无警告，导入后九个引理和定理仅标准三公理。无 sorry 或 native_decide，未运行枚举。
+[CHSHQuantum.lean](../LeanSmallProblems/CHSH/Quantum.lean) 自写标量定义 Cross、window、Feasible，验证闭区间、三人判据、有理反例、总分投影。该文件的 scores_iff 是标量定理。后续 CHSHRealization.quantum_scores 接入了实内积空间对易模型和四维显式见证。Lean MCP 诊断和 triple_iff 公理核验通过，全仓构建通过，专题无警告，导入后九个引理和定理仅标准三公理。无 sorry 或 native_decide，未运行枚举。

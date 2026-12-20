@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedCutoff
+import LeanSmallProblems.CHSH.SharedCutoff
 set_option pp.universes true
 set_option format.width 110
 open CHSH.Quantum.Shared.Cutoff

@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedPathBound
+import LeanSmallProblems.CHSH.SharedPathBound
 set_option pp.universes true
 set_option format.width 110
 #print CHSH.Quantum.Shared.Edges.val

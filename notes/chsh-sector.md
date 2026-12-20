@@ -16,14 +16,14 @@
 
 | 文件 | 可核对的结论 |
 | --- | --- |
-| [CHSHPlane](../LeanSmallProblems/CHSHPlane.lean) | necessary_full 给公共矩阵和两个投影向量，兼容保留 necessary |
-| [CHSHSector](../LeanSmallProblems/CHSHSector.lean) | pair_branch、common_arc、greatest、glue 处理任意指标集 |
-| [CHSHSectorModel](../LeanSmallProblems/CHSHSectorModel.lean) | Test、Works、pairs_matrix、purification、realize、compress |
-| [CHSHSectorRotate](../LeanSmallProblems/CHSHSectorRotate.lean) | fits_iff 等价于二倍角向量落在闭半平面，sector 处理转轴和翻号 |
-| [CHSHPlaneThree](../LeanSmallProblems/CHSHPlaneThree.lean) | diagonal、three_qubits、matrix_iff 给两名接收者的完整刻画 |
-| [CHSHPlaneFour](../LeanSmallProblems/CHSHPlaneFour.lean) | four_iff 与 Four.sharp，检查单位为单个标签，四个足够且最优 |
-| [CHSHSectorSharp](../LeanSmallProblems/CHSHSectorSharp.lean) | rigidity、clone、fits_of_single、fits_of_joint、clone_pairs、pairwise_iff、compression_iff |
-| [CHSHSpinBoundary](../LeanSmallProblems/CHSHSpinBoundary.lean) | CHSH.Quantum.Spin 下的 support、boundary、orthogonal、gram_gap |
+| [CHSHPlane](../LeanSmallProblems/CHSH/Plane.lean) | necessary_full 给公共矩阵和两个投影向量，兼容保留 necessary |
+| [CHSHSector](../LeanSmallProblems/CHSH/Sector.lean) | pair_branch、common_arc、greatest、glue 处理任意指标集 |
+| [CHSHSectorModel](../LeanSmallProblems/CHSH/SectorModel.lean) | Test、Works、pairs_matrix、purification、realize、compress |
+| [CHSHSectorRotate](../LeanSmallProblems/CHSH/SectorRotate.lean) | fits_iff 等价于二倍角向量落在闭半平面，sector 处理转轴和翻号 |
+| [CHSHPlaneThree](../LeanSmallProblems/CHSH/PlaneThree.lean) | diagonal、three_qubits、matrix_iff 给两名接收者的完整刻画 |
+| [CHSHPlaneFour](../LeanSmallProblems/CHSH/PlaneFour.lean) | four_iff 与 Four.sharp，检查单位为单个标签，四个足够且最优 |
+| [CHSHSectorSharp](../LeanSmallProblems/CHSH/SectorSharp.lean) | rigidity、clone、fits_of_single、fits_of_joint、clone_pairs、pairwise_iff、compression_iff |
+| [CHSHSpinBoundary](../LeanSmallProblems/CHSH/SpinBoundary.lean) | CHSH.Quantum.Spin 下的 support、boundary、orthogonal、gram_gap |
 
 新增 80 项 lemma/theorem 经导入后逐项检查公理，仅依赖 propext、Classical.choice、Quot.sound。Lean MCP 抽查两条分界、取等、矩阵、四标签和高维边界。全仓构建通过，保留旧 Erdos677 的 sorry 警告。无计算枚举。以下区分已形式化的平面论证和高维推论。
 

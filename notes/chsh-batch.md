@@ -65,4 +65,4 @@ Alice、伙伴 \(U\) 和旁观者 \(V_s\) 共享交换算子策略，原输入�
 
 [König 与 Terhal](https://arxiv.org/abs/quant-ph/0608101) 已用同一个 pretty good measurement 细化多个函数的猜测，另见 [Iten、Renes 与 Sutter](https://arxiv.org/abs/1608.08229)。标准形参见 [Haagerup](https://doi.org/10.7146/math.scand.a-11606) 和 [Okayasu 与 Tomatsu 定义 2.1](https://arxiv.org/abs/1403.3971)。本轮定向检索没有确认完整多站估计和两类测试分离的优先权。
 
-[Batch](../LeanSmallProblems/CHSHSharedBatch.lean) 验证了从正性导出的标量推论、单站估计、收缩、望远镜求和及给定投影与向量细化假设下的常数 12。[Packing](../LeanSmallProblems/CHSHSharedPacking.lean) 验证了有界长度分配、子集不等式的必要性及单边风险估计。两模块已构建并分别用 leanchecker 重放。[审计脚本](../scripts/chsh/Batch.lean) 的 15 个声明仅用标准公理。标准形构造、扩张与物理模型对应、流充分性、超图下界构造和分离、无限延拓仍为纸笔证明。两条定理均未完全形式化，待独立复核。
+[Batch](../LeanSmallProblems/CHSH/SharedBatch.lean) 验证了从正性导出的标量推论、单站估计、收缩、望远镜求和及给定投影与向量细化假设下的常数 12。[Packing](../LeanSmallProblems/CHSH/SharedPacking.lean) 验证了有界长度分配、子集不等式的必要性及单边风险估计。两模块已构建并分别用 leanchecker 重放。[审计脚本](../scripts/chsh/Batch.lean) 的 15 个声明仅用标准公理。标准形构造、扩张与物理模型对应、流充分性、超图下界构造和分离、无限延拓仍为纸笔证明。两条定理均未完全形式化，待独立复核。

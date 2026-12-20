@@ -47,6 +47,6 @@ $$
 
 对量子序贯测量、近似交换和非局域博弈一致性检验作了针对性检索。[Gao](https://arxiv.org/abs/1410.5688) 及 [O'Donnell 与 Venkateswaran，定理 1.1–1.3](https://arxiv.org/abs/2103.07827) 已有量子并集界及相近的重叠估计。[Kempe 等](https://arxiv.org/abs/0704.2903) 已用依次测量把近似交换变成经典策略，[Ito 等](https://arxiv.org/abs/0810.0693) 有额外提问的一致性检验。上述工具均有先例。本轮核读范围内未定位到同一组完整 TV 上下界，仍须深入查重，未确认优先权。
 
-[CHSHSharedReverse](../LeanSmallProblems/CHSHSharedReverse.lean) 验证成对路径、逆序重叠、前序测量与整组观测交换的误差、条件估计、向量到 TV 的上界及给定投影与路径细化条件下的 56 倍平方界。gap 和 absorb 仅验证下界及二元交集中的标量步骤。投影膨胀、由真实测量构造这些条件、下界博弈、二元交换子估计、无限菜单和顺序优化仍为纸笔。Lean 用实内积和同一有限输出类型，可实化并补零投影。
+[CHSHSharedReverse](../LeanSmallProblems/CHSH/SharedReverse.lean) 验证成对路径、逆序重叠、前序测量与整组观测交换的误差、条件估计、向量到 TV 的上界及给定投影与路径细化条件下的 56 倍平方界。gap 和 absorb 仅验证下界及二元交集中的标量步骤。投影膨胀、由真实测量构造这些条件、下界博弈、二元交换子估计、无限菜单和顺序优化仍为纸笔。Lean 用实内积和同一有限输出类型，可实化并补零投影。
 
 目标模块构建及独立内核重放通过，[14 项核验](../scripts/chsh/Reverse.lean) 仅标准三公理。Lean MCP 的 lean_diagnostic_messages 无诊断，退出时 Python 异步清理报错。未重建全库，未做实例枚举，未独立复核或人工核对。

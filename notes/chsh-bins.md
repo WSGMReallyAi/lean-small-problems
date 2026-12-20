@@ -111,6 +111,6 @@
 
 ## 6. 复核范围
 
-[Interval](../LeanSmallProblems/CHSHSharedInterval.lean) 从收缩的有理区间名出发，在连续性、单调性及内层有理证书正确的前提下验证严格不等式的外层证书。另证任意有限前缀可同时与零和正数相容。即使单项测试，旧要求 \(1/2\)、新要求 \(1/2+x/2\) 的误差就是 \(x/2\)，仅凭区间名不能普遍在等号为真时停机确认。
+[Interval](../LeanSmallProblems/CHSH/SharedInterval.lean) 从收缩的有理区间名出发，在连续性、单调性及内层有理证书正确的前提下验证严格不等式的外层证书。另证任意有限前缀可同时与零和正数相容。即使单项测试，旧要求 \(1/2\)、新要求 \(1/2+x/2\) 的误差就是 \(x/2\)，仅凭区间名不能普遍在等号为真时停机确认。
 
-[Bins](../LeanSmallProblems/CHSHSharedBins.lean) 核验根式界、平方展开、加权方差和词长换算、非交换投影边缘等。两模块定向构建、leanchecker 重放、14 项公理审计及 Lean MCP 的 lean_diagnostic_messages 通过。量子归约、有限矩舍入、图分类、TV 上下界和随机列表证明仍含纸笔，内层有理证书引擎没有形式化。本轮没有执行枚举或 SDP，未完成独立复核和专项查重。
+[Bins](../LeanSmallProblems/CHSH/SharedBins.lean) 核验根式界、平方展开、加权方差和词长换算、非交换投影边缘等。两模块定向构建、leanchecker 重放、14 项公理审计及 Lean MCP 的 lean_diagnostic_messages 通过。量子归约、有限矩舍入、图分类、TV 上下界和随机列表证明仍含纸笔，内层有理证书引擎没有形式化。本轮没有执行枚举或 SDP，未完成独立复核和专项查重。

@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedReverse
+import LeanSmallProblems.CHSH.SharedReverse
 open CHSH.Quantum.Shared.Reverse
 set_option pp.universes true
 set_option format.width 106

@@ -1,6 +1,6 @@
 # 从重叠预测到一份经典记录
 
-[11 页英文证明](chsh-stitch.pdf) · [TeX](chsh-stitch.tex) · [固定版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/a98a89c3d3ad53d4767340c06e2d65703e5c2e57) · [Lean](../LeanSmallProblems/CHSHSharedStitch.lean) · [公理审计](../scripts/chsh/stitch.txt) · [前一轮](chsh-batch.md)
+[11 页英文证明](chsh-stitch.pdf) · [TeX](chsh-stitch.tex) · [固定版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/a98a89c3d3ad53d4767340c06e2d65703e5c2e57) · [Lean](../LeanSmallProblems/CHSH/SharedStitch.lean) · [公理审计](../scripts/chsh/stitch.txt) · [前一轮](chsh-batch.md)
 
 ## 结论
 

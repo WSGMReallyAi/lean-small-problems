@@ -1,5 +1,5 @@
-import LeanSmallProblems.CHSHSharedReduce
-import LeanSmallProblems.CHSHSharedDensity
+import LeanSmallProblems.CHSH.SharedReduce
+import LeanSmallProblems.CHSH.SharedDensity
 set_option pp.universes true
 set_option format.width 110
 open CHSH.Quantum.Shared

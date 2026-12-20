@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSharedLoss
+import LeanSmallProblems.CHSH.SharedLoss
 set_option maxRecDepth 4096
 set_option pp.universes true
 set_option format.width 110

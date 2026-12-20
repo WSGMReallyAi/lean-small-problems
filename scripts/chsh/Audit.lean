@@ -1,4 +1,4 @@
-import LeanSmallProblems.CHSHSpinSharp
+import LeanSmallProblems.CHSH.SpinSharp
 
 set_option pp.universes true
 set_option format.width 96

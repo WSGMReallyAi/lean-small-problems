@@ -1,6 +1,6 @@
 # 单活动接收者压缩的五次方界
 
-[六页补充稿](chsh-fifth.pdf) · [LaTeX](chsh-fifth.tex) · [Lean 源码版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/97eb47751897a863641a0fac8523a754292aaf8f) · [稳定性第二版](chsh-stability.pdf) · [Lean 主定理](../LeanSmallProblems/CHSHSpinFifth.lean) · [退化四轴族](../LeanSmallProblems/CHSHSpinCluster.lean) · [类型和公理输出](../scripts/chsh/fifth.txt)
+[六页补充稿](chsh-fifth.pdf) · [LaTeX](chsh-fifth.tex) · [Lean 源码版本](https://github.com/WSGMReallyAi/lean-small-problems/tree/97eb47751897a863641a0fac8523a754292aaf8f) · [稳定性第二版](chsh-stability.pdf) · [Lean 主定理](../LeanSmallProblems/CHSH/SpinFifth.lean) · [退化四轴族](../LeanSmallProblems/CHSH/SpinCluster.lean) · [类型和公理输出](../scripts/chsh/fifth.txt)
 
 沿用[原误差模型](chsh-stability.md)和[第二版的量词约定](chsh-modulus.md)。只控制指定的单项相关值。记 δ=D₄，w=w₃，L 为任意两条轴夹角正弦的上确界，空族取零。D 为任意分配的最坏最优单端误差，d 为到精确可压缩族的一致弦距离。现已证明
 
@@ -11,12 +11,12 @@
 
 ## 主要证明环节
 
-1. [Skew](../LeanSmallProblems/CHSHSpinSkew.lean)、[Filter](../LeanSmallProblems/CHSHSpinFilter.lean)、[Branches](../LeanSmallProblems/CHSHSpinBranches.lean)。沿接触向量 e 取相反的两份 Bell 状态偏移，半径 4/5。第一名接收者的两项都保持在精确单端边界。第二名用带反对称非对角块的响应，同时读出分支偏移和两分支之间的矩阵元。两个平方增量各自非负。整个构造只要求跨接收者对易。
-2. [Area](../LeanSmallProblems/CHSHSpinArea.lean)、[SignalGap](../LeanSmallProblems/CHSHSpinSignalGap.lean)。用正交残量实现行列式比值，得到 β² det Gram(u,v,p,q) ≤ 8960δ。可以分别为 p 和 q 选择不同测试表，因为 δ 对所有可行表有效。每次只给其中一项的增量取下界，另一项保留非负性。失去体积时结论平凡，无须除以零。
-3. [Spread](../LeanSmallProblems/CHSHSpinSpread.lean)、[Product](../LeanSmallProblems/CHSHSpinProduct.lean)。以任意一对分离的轴起步，补两条正交残量至少为 r 的轴。若跨组内积都很小，可重排后使用组内大内积，用原来的跨组小内积保证第一组仍分离。所得不等式保留了 L⁶，刚好能对冲窄球冠时的损失。
-4. [Deficit](../LeanSmallProblems/CHSHSpinDeficit.lean)、[Narrow](../LeanSmallProblems/CHSHSpinNarrow.lean)。跟踪 1−t² 的变化。转移到邻近族并返回后，对压缩平方表与共同中心的标量平方表做凸组合，用球冠下的加权判据重建一个共同分支。未假设不同活动接收者的压缩表集合本身凸。
-5. [Fifth](../LeanSmallProblems/CHSHSpinFifth.lean)。用 (Lw)⁵≤L⁶w⁴ 以及上一版的球冠舍入界，得到五次方界。若 L 有严格正的统一下界，直接代入分项估计还得到 D=O(δ^(1/4))，常数依赖该下界。
-6. [Cluster](../LeanSmallProblems/CHSHSpinCluster.lean)。设中心 e₁，外侧三轴为 (e₁+ε eⱼ)/√(1+ε²)，0<ε<1。令 c=1/√(1+ε²)。由该族的 Gram 数据证明
+1. [Skew](../LeanSmallProblems/CHSH/SpinSkew.lean)、[Filter](../LeanSmallProblems/CHSH/SpinFilter.lean)、[Branches](../LeanSmallProblems/CHSH/SpinBranches.lean)。沿接触向量 e 取相反的两份 Bell 状态偏移，半径 4/5。第一名接收者的两项都保持在精确单端边界。第二名用带反对称非对角块的响应，同时读出分支偏移和两分支之间的矩阵元。两个平方增量各自非负。整个构造只要求跨接收者对易。
+2. [Area](../LeanSmallProblems/CHSH/SpinArea.lean)、[SignalGap](../LeanSmallProblems/CHSH/SpinSignalGap.lean)。用正交残量实现行列式比值，得到 β² det Gram(u,v,p,q) ≤ 8960δ。可以分别为 p 和 q 选择不同测试表，因为 δ 对所有可行表有效。每次只给其中一项的增量取下界，另一项保留非负性。失去体积时结论平凡，无须除以零。
+3. [Spread](../LeanSmallProblems/CHSH/SpinSpread.lean)、[Product](../LeanSmallProblems/CHSH/SpinProduct.lean)。以任意一对分离的轴起步，补两条正交残量至少为 r 的轴。若跨组内积都很小，可重排后使用组内大内积，用原来的跨组小内积保证第一组仍分离。所得不等式保留了 L⁶，刚好能对冲窄球冠时的损失。
+4. [Deficit](../LeanSmallProblems/CHSH/SpinDeficit.lean)、[Narrow](../LeanSmallProblems/CHSH/SpinNarrow.lean)。跟踪 1−t² 的变化。转移到邻近族并返回后，对压缩平方表与共同中心的标量平方表做凸组合，用球冠下的加权判据重建一个共同分支。未假设不同活动接收者的压缩表集合本身凸。
+5. [Fifth](../LeanSmallProblems/CHSH/SpinFifth.lean)。用 (Lw)⁵≤L⁶w⁴ 以及上一版的球冠舍入界，得到五次方界。若 L 有严格正的统一下界，直接代入分项估计还得到 D=O(δ^(1/4))，常数依赖该下界。
+6. [Cluster](../LeanSmallProblems/CHSH/SpinCluster.lean)。设中心 e₁，外侧三轴为 (e₁+ε eⱼ)/√(1+ε²)，0<ε<1。令 c=1/√(1+ε²)。由该族的 Gram 数据证明
 
        (1−c⁴)²(1−c²)³ / 36700160 ≤ δ ≤ D ≤ 1−c ≤ ε²/2。
 
@@ -27,7 +27,7 @@
 在仓库根目录使用 Bash。前一版的全局定理和检查脚本保持不变。
 
 ```sh
-lake build LeanSmallProblems.CHSHSpinCluster
+lake build LeanSmallProblems.CHSH.SpinCluster
 lake env lean scripts/chsh/Fifth.lean > /tmp/fifth.txt
 diff -u scripts/chsh/fifth.txt /tmp/fifth.txt
 LEAN_NUM_THREADS=2 lake env leanchecker -v LeanSmallProblems.CHSHSpin{Skew,Filter,Branches,Area,SignalGap,Spread,Deficit,Narrow,Product,Fifth,Cluster}

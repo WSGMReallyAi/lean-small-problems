@@ -23,7 +23,7 @@ $$
 
 必要性来自对每种局部模式将响应乘上参考符号后按概率求和。反向将 $q$ 分解为真实选择的混合。抽到该局部模式时，响应取 $m/q$ 再乘参考符号，零质量槽取零。该计算只需种子和本地设置。用固定 Clifford 对与输出翻转恢复完整概率。任意有限分组、任意由本地设置产生的符号依赖、名单内切换都成立。全局相容性保留在标量凸包里，每组最多需要 $2^{|B|-1}$ 个向量，标量判定的复杂度仍可能很高。
 
-[Blocks](../LeanSmallProblems/CHSHSharedBlocks.lean) 的 relative_iff、fits_iff、exact_iff 验证上述结论。抽象编码允许行类型无限，但要求有限标签字母表，具体相对符号编码对有限行自动成立。
+[Blocks](../LeanSmallProblems/CHSH/SharedBlocks.lean) 的 relative_iff、fits_iff、exact_iff 验证上述结论。抽象编码允许行类型无限，但要求有限标签字母表，具体相对符号编码对有限行自动成立。
 
 ## 半径、维数、名单和可见度
 
@@ -46,7 +46,7 @@ $$H_D(G)=\max_{k\in D,\,d'\text{ 为全局本地符号选择}}\ \sum_{B\in\mathc
 - 一般种子允许紧乘积空间上的 Radon 概率，只要求每个固定输入对种子可测。所有有限限制可行当且仅当整个族同时可行。证明用测度紧性。
 - 有限种子要求各有限限制的向量原子数有共同有限上界。等价地，可先为每个旁观者的设置选一个共同有限划分，限制旁观者符号在每个格内相同，然后所有有限检验通过。有限种子的误差下确界是先对固定划分取有限限制误差的上确界，再对划分取下确界。
 - 全笛卡尔输入、固定伙伴、所有有限限制精确可行时，有限种子精确实现等价于每个旁观者沿其输入得到的不同切片只有有限个。可任意精度一致逼近等价于各切片族在一致范数下全有界。
-- 两接收者共用任意无限编号集，目标 $X_{ij}=\mathbf1_{i=j}v$。每个有限限制精确可行，一般种子也可精确实现，但有限或可数支撑种子的最优 TV 等于 $\|v\|/4$。两个不同编号在所有有限分支的旁观者答案相同，逼出模拟表的矩形差为零。目标矩形差为 $2v$，常表 $v/2$ 取等。名单允许两人轮换仍成立。[Diagonal](../LeanSmallProblems/CHSHSharedDiagonal.lean) 核验有限限制与有限种子最优误差。可数支撑用截尾，其他无限结论为纸笔。
+- 两接收者共用任意无限编号集，目标 $X_{ij}=\mathbf1_{i=j}v$。每个有限限制精确可行，一般种子也可精确实现，但有限或可数支撑种子的最优 TV 等于 $\|v\|/4$。两个不同编号在所有有限分支的旁观者答案相同，逼出模拟表的矩形差为零。目标矩形差为 $2v$，常表 $v/2$ 取等。名单允许两人轮换仍成立。[Diagonal](../LeanSmallProblems/CHSH/SharedDiagonal.lean) 核验有限限制与有限种子最优误差。可数支撑用截尾，其他无限结论为纸笔。
 - $n$ 个编号、固定 $t=\|v\|>0$ 时，精确向量原子数为 $\Theta(n)$，固定 $0<\delta<t/4$ 时为 $\Theta(\log n)$，再往上一个原子即可。物理翻转至多多出四倍。这些规模估计为纸笔。
 
 ## 复核与后续
@@ -54,10 +54,10 @@ $$H_D(G)=\max_{k\in D,\,d'\text{ 为全局本地符号选择}}\ \sum_{B\in\mathc
 固定 Lean 版本 ff1dcb8。用 Lean LSP MCP 的 lean_local_search 核对 convexHull_min。以下两模块定向构建、内核重放成功，十项公理审计仅见 propext、Classical.choice、Quot.sound。没有全库重建。未做本扩展的系统查新、独立审稿或人工核对。
 
 ```bash
-lake build LeanSmallProblems.CHSHSharedBlocks LeanSmallProblems.CHSHSharedDiagonal
+lake build LeanSmallProblems.CHSH.SharedBlocks LeanSmallProblems.CHSH.SharedDiagonal
 lake env lean scripts/chsh/Blocks.lean
-lake env leanchecker -v LeanSmallProblems.CHSHSharedBlocks
-lake env leanchecker -v LeanSmallProblems.CHSHSharedDiagonal
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedBlocks
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedDiagonal
 ```
 
 下一步优先核验六行最优误差和有限划分定理，继续研究一般名单下能否消去划分量词、给出内在的切片判据。对于一般量子源及带非均匀真边缘的联合分布，现有奇偶矩抽取不能直接恢复全部数据。

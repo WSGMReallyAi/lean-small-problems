@@ -54,6 +54,6 @@ $$
 
 ## 验证边界
 
-[Pairs](../LeanSmallProblems/CHSHSharedPairs.lean)、[PairBalls](../LeanSmallProblems/CHSHSharedPairBalls.lean)、[PairTV](../LeanSmallProblems/CHSHSharedPairTV.lean)、[PairSlack](../LeanSmallProblems/CHSHSharedPairSlack.lean) 从完整联合概率证明配对行区间和两种检验。[PairGap](../LeanSmallProblems/CHSHSharedPairGap.lean) 验证逐边标量间隙和纬度方程求根。切换分类、八行构造、球面积分和有限大小误差界均仍为纸笔证明。当前结论保留配对或中心设置族假设，没有处理任意关联结构的全部情形。
+[Pairs](../LeanSmallProblems/CHSH/SharedPairs.lean)、[PairBalls](../LeanSmallProblems/CHSH/SharedPairBalls.lean)、[PairTV](../LeanSmallProblems/CHSH/SharedPairTV.lean)、[PairSlack](../LeanSmallProblems/CHSH/SharedPairSlack.lean) 从完整联合概率证明配对行区间和两种检验。[PairGap](../LeanSmallProblems/CHSH/SharedPairGap.lean) 验证逐边标量间隙和纬度方程求根。切换分类、八行构造、球面积分和有限大小误差界均仍为纸笔证明。当前结论保留配对或中心设置族假设，没有处理任意关联结构的全部情形。
 
 本轮通过 Lean MCP 的 lean_local_search 尝试检索凸包引理，未返回直接匹配，随后查阅本地源码。五模块定向构建及内核重放通过，20 项仅标准公理。未执行组合枚举，未做独立查新或优先权认定。英文稿第 12 页有复核命令。

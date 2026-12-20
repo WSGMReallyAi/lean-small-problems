@@ -43,15 +43,15 @@ $$
 
 ## 核验范围
 
-[CHSHSharedSyndrome](../LeanSmallProblems/CHSHSharedSyndrome.lean) 验证观测零错配到互斥、归一化到唯一成功、支撑下界、已知总最优期望时的强制回答、整数阈值和给定局部读出条件后的质量恢复。[CHSHSharedCopies](../LeanSmallProblems/CHSHSharedCopies.lean) 验证给定态向量等式和范数界时的交集恒等式、复制规则在任意有限算子词上传递。原始观测到全部假设的翻译、覆盖构造、渐近式、误差界、量子条件化、完整判据与奇偶转移仍是纸笔证明。
+[CHSHSharedSyndrome](../LeanSmallProblems/CHSH/SharedSyndrome.lean) 验证观测零错配到互斥、归一化到唯一成功、支撑下界、已知总最优期望时的强制回答、整数阈值和给定局部读出条件后的质量恢复。[CHSHSharedCopies](../LeanSmallProblems/CHSH/SharedCopies.lean) 验证给定态向量等式和范数界时的交集恒等式、复制规则在任意有限算子词上传递。原始观测到全部假设的翻译、覆盖构造、渐近式、误差界、量子条件化、完整判据与奇偶转移仍是纸笔证明。
 
 两模块定向构建、内核重放、[复现脚本](../scripts/chsh/Syndrome.lean) 通过，18 项仅见标准三公理。Lean LSP MCP 的 lean_local_search 本地索引不可用，改查源码。lean_diagnostic_messages 两文件均无诊断，退出时 Python 异步清理报错。未重建全库，未进行实例枚举、独立复核或人工核对。
 
 ```bash
-lake build LeanSmallProblems.CHSHSharedSyndrome LeanSmallProblems.CHSHSharedCopies
+lake build LeanSmallProblems.CHSH.SharedSyndrome LeanSmallProblems.CHSH.SharedCopies
 lake env lean scripts/chsh/Syndrome.lean
-lake env leanchecker -v LeanSmallProblems.CHSHSharedSyndrome
-lake env leanchecker -v LeanSmallProblems.CHSHSharedCopies
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedSyndrome
+lake env leanchecker -v LeanSmallProblems.CHSH.SharedCopies
 ```
 
 下一步可核查逼满成本的有限设置数下界、量子交集测试的近似稳定性，以及任意非均匀边缘上允许私有随机性的物理种子成本。
