@@ -379,6 +379,10 @@ public import LeanSmallProblems.TopKThreeVoters
 public import LeanSmallProblems.TopKPath
 public import LeanSmallProblems.TopKSquare
 public import LeanSmallProblems.TopKLongCycle
+public import LeanSmallProblems.TopKSubset
+public import LeanSmallProblems.TopKPrice
+public import LeanSmallProblems.TopKLocalPrice
+public import LeanSmallProblems.TopKSmallPolar
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror
