@@ -566,6 +566,12 @@ public import LeanSmallProblems.RotationRangeHorizon
 public import LeanSmallProblems.RotationRangeSlice
 public import LeanSmallProblems.RotationRangeCharge
 public import LeanSmallProblems.RotationRangeMode
+public import LeanSmallProblems.RotationFixedGap
+public import LeanSmallProblems.RotationFixedValue
+public import LeanSmallProblems.RotationFixedInterior
+public import LeanSmallProblems.RotationFixedWave
+public import LeanSmallProblems.RotationFixedMass
+public import LeanSmallProblems.RotationFixedOrders
 public import LeanSmallProblems.RotationPole
 public import LeanSmallProblems.RotationLogKernel
 public import LeanSmallProblems.RotationAlgebraicSlice
