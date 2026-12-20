@@ -382,6 +382,11 @@ public import LeanSmallProblems.RotationTwistBudget
 public import LeanSmallProblems.RotationTwistCritical
 public import LeanSmallProblems.RotationTwistPatch
 public import LeanSmallProblems.RotationTwistTest
+public import LeanSmallProblems.RotationJointLog
+public import LeanSmallProblems.RotationJointObstruction
+public import LeanSmallProblems.RotationJointMix
+public import LeanSmallProblems.RotationJointSharp
+public import LeanSmallProblems.RotationJointRange
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
