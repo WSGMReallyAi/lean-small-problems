@@ -424,6 +424,9 @@ public import LeanSmallProblems.RotationDropGram
 public import LeanSmallProblems.RotationDropMetric
 public import LeanSmallProblems.RotationDropPhase
 public import LeanSmallProblems.RotationDropLimit
+public import LeanSmallProblems.RotationLens
+public import LeanSmallProblems.RotationLensError
+public import LeanSmallProblems.RotationLensTest
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
