@@ -468,6 +468,10 @@ public import LeanSmallProblems.RotationScaleDual
 public import LeanSmallProblems.RotationScaleShell
 public import LeanSmallProblems.RotationScaleRate
 public import LeanSmallProblems.RotationScaleFlux
+public import LeanSmallProblems.RotationAxisDamping
+public import LeanSmallProblems.RotationAxisOrbit
+public import LeanSmallProblems.RotationAxisWindow
+public import LeanSmallProblems.RotationAxisTrace
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
