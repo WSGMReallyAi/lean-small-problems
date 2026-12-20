@@ -111,7 +111,7 @@ def signedRest (x l r : ℕ) : ℤ := (-1) ^ l * rest x l r
 
 def delta (L l r : ℕ) : ℤ := (harm L r : ℤ) - harm L l
 
-private lemma upto {i k : ℕ} (hi : 0 < i) (hk : i ≤ k) : i ∣ Nat.lcmUpto k := by
+lemma upto {i k : ℕ} (hi : 0 < i) (hk : i ≤ k) : i ∣ Nat.lcmUpto k := by
   rw [← lcmInterval_zero_eq_lcmUpto]
   exact dvd_lcmInterval hi (by omega)
 
@@ -166,11 +166,11 @@ private lemma factorial_order {l r a b : ℕ} (hs : l + r = a + b)
   apply Nat.le_of_mul_le_mul_left _ (Nat.choose_pos (show min a b ≤ a + b by omega))
   exact (Nat.mul_le_mul_right _ (choose_order h (show min l r ≤ (a + b)/2 by omega))).trans he.le
 
-private lemma closer {m n k x y l r a b : ℕ}
+lemma rest_lt {m n k x y l r a b : ℕ}
     (hk : 2 ≤ k) (hm : n + k ≤ m) (hl : k = l + r + 1) (ha : k = a + b + 1)
-    (hx : x = m + l + 1) (hy : y = n + a + 1) (he : rest x l r = rest y a b) :
-    min l r < min a b := by
-  by_contra! h
+    (hx : x = m + l + 1) (hy : y = n + a + 1) (h : min a b ≤ min l r) :
+    rest y a b < rest x l r := by
+  by_contra! he
   have h₁ : (m + 1) ^ (k - 1) ≤ prodI m l * prodI x r := by
     rw [show k - 1 = l + r by omega, pow_add]
     exact Nat.mul_le_mul (pow_le_prodI _ _)
@@ -179,13 +179,19 @@ private lemma closer {m n k x y l r a b : ℕ}
     rw [show k - 1 = a + b by omega, pow_add]
     exact Nat.mul_le_mul ((prodI_le_pow _ _).trans (Nat.pow_le_pow_left (by omega) _))
       ((prodI_le_pow _ _).trans (Nat.pow_le_pow_left (by omega) _))
-  rw [rest_prod hx, he] at h₁
+  rw [rest_prod hx] at h₁
   rw [rest_prod hy] at h₂
   have ht := h₁.trans
-    ((Nat.mul_le_mul_right _ (factorial_order (by omega : l + r = a + b) h)).trans h₂)
+    ((Nat.mul_le_mul (factorial_order (by omega : l + r = a + b) h) he).trans h₂)
   exact (Nat.pow_le_pow_iff_left (by omega : k - 1 ≠ 0) |>.mp ht).not_gt (by omega)
 
-private lemma harm_lt {L i j : ℕ} (h : i < j) (hj : j ≤ L) :
+private lemma closer {m n k x y l r a b : ℕ}
+    (hk : 2 ≤ k) (hm : n + k ≤ m) (hl : k = l + r + 1) (ha : k = a + b + 1)
+    (hx : x = m + l + 1) (hy : y = n + a + 1) (he : rest x l r = rest y a b) :
+    min l r < min a b :=
+  lt_of_not_ge fun h ↦ (rest_lt hk hm hl ha hx hy h).ne he.symm
+
+lemma harm_lt {L i j : ℕ} (h : i < j) (hj : j ≤ L) :
     harm L i < harm L j := by
   have step (t : ℕ) (ht : t < L) : harm L t < harm L (t + 1) := by
     rw [harm]
@@ -212,7 +218,7 @@ private lemma abs_delta {L l r : ℕ} (hl : l ≤ L) (hr : r ≤ L) :
     rw [max_eq_left h.le, min_eq_right h.le, abs_of_nonpos (by omega)]
     ring
 
-private lemma delta_bound {L l r : ℕ} (hl : l ≤ L) (hr : r ≤ L) :
+lemma delta_bound {L l r : ℕ} (hl : l ≤ L) (hr : r ≤ L) :
     |delta L l r| ≤ (L : ℤ) ^ 2 := by
   rw [abs_delta hl hr]
   have h := (harm_bound L (max l r)).trans (Nat.mul_le_mul_right L (max_le hl hr))
@@ -257,7 +263,7 @@ private lemma sq_dvd_bound {g L x y A B : ℤ} (hL : 0 ≤ L)
       exact add_le_add (mul_le_mul_of_nonneg_left ha hx) (mul_le_mul_of_nonneg_left hb hy)
     _ = _ := by ring
 
-private lemma first_dvd {L x y A B F G g : ℤ} (hx : g ∣ x) (hy : g ∣ y)
+lemma first_dvd {L x y A B F G g : ℤ} (hx : g ∣ x) (hy : g ∣ y)
     (hf : ∃ u, L * F = L + x * u) (hg : ∃ v, L * G = L + y * v)
     (he : x * A * F = y * B * G) : g ^ 2 ∣ L * (x * A - y * B) := by
   obtain ⟨u,hu⟩ := hf
@@ -297,7 +303,7 @@ private lemma weight_bound {t k i : ℕ} (l : ℕ) (hi : i ≤ k - 1) (ht : t �
   exact_mod_cast Nat.mul_le_mul (Nat.le_of_dvd (Nat.lcmUpto_pos _) ht)
     (Nat.le_of_dvd (Nat.lcmUpto_pos _) (coeff_dvd hi))
 
-private lemma rest_abs (x l r : ℕ) : |signedRest x l r| = rest x l r := by
+lemma rest_abs (x l r : ℕ) : |signedRest x l r| = rest x l r := by
   simp [signedRest, abs_mul, abs_pow]
 
 /-- 所有跨段公因数的平方界，包括首项为零的情形。 -/

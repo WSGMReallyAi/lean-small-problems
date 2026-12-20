@@ -112,6 +112,9 @@ public import LeanSmallProblems.Erdos677Erase
 public import LeanSmallProblems.Erdos677Regions
 public import LeanSmallProblems.Erdos677Failure
 public import LeanSmallProblems.Erdos677OneRow
+public import LeanSmallProblems.Erdos677Cell
+public import LeanSmallProblems.Erdos677Central
+public import LeanSmallProblems.Erdos677RowFailure
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
