@@ -714,6 +714,12 @@ public import LeanSmallProblems.TopKCommittee
 public import LeanSmallProblems.TopKMixed
 public import LeanSmallProblems.TopKSecond
 public import LeanSmallProblems.TopKOptimum
+public import LeanSmallProblems.TopKJump
+public import LeanSmallProblems.TopKPair
+public import LeanSmallProblems.TopKScale
+public import LeanSmallProblems.TopKKernel
+public import LeanSmallProblems.TopKSlots
+public import LeanSmallProblems.TopKBlocks
 public import LeanSmallProblems.TopKClones
 public import LeanSmallProblems.TopKRatio
 public import LeanSmallProblems.TopKProjection
