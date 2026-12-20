@@ -1,5 +1,5 @@
 import LeanSmallProblems.FairReserveDensity
-import LeanSmallProblems.FairReserveExact
+import LeanSmallProblems.FairReserveTests
 
 #print axioms FairMany.Reserve.Pair.rises
 #print axioms FairMany.Reserve.Pair.preserve
@@ -94,3 +94,7 @@ import LeanSmallProblems.FairReserveExact
 #print axioms FairMany.Ordinary.reserve_failure
 #print axioms FairMany.Ordinary.reserve_counterexample
 #print axioms FairMany.reserve_upper
+#print axioms FairMany.Reserve.Profile.test_iff
+#print axioms FairMany.Reserve.all_tests
+#print axioms FairMany.Reserve.directed_iff
+#print axioms FairMany.Reserve.all_matrices

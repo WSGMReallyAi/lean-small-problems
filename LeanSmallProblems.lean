@@ -229,6 +229,7 @@ public import LeanSmallProblems.FairReserveCycle
 public import LeanSmallProblems.FairReserveDensity
 public import LeanSmallProblems.FairReserveEfficient
 public import LeanSmallProblems.FairReserveExact
+public import LeanSmallProblems.FairReserveTests
 public import LeanSmallProblems.FairReserveFair
 public import LeanSmallProblems.FairReserveFixed
 public import LeanSmallProblems.FairReserveFrontier

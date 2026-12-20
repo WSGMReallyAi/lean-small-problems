@@ -11,7 +11,7 @@ variable {G I : Type*} [Finite G] {k : ℕ} {D : I → Pair G} {F : I → Bool �
 
 lemma Pile.accept (d : Profile D F k) (p : Pile D F k a h X)
     {b : I × Bool} {R : Set G} (sub : R ⊆ X b)
-    (cap : b = (a, h) → R.ncard ≤ 2 * k + 1) (i : I × Bool) :
+    (i : I × Bool) (cap : b = (a, h) → i = (a, !h) → R.ncard ≤ 2 * k + 1) :
     value (bonus D F) i R ≤ value (bonus D F) i (X i) := by
   by_cases eq : i = b
   · subst b
@@ -35,7 +35,8 @@ lemma Pile.accept (d : Profile D F k) (p : Pile D F k a h X)
     by_cases e : j = a
     · subst j
       by_cases u : b = (a,h)
-      · exact .inl (cap u)
+      · have n : c ≠ h := fun e ↦ eq (by rw [e,u])
+        exact .inl (cap u (by simp [Bool.eq_not_iff,n]))
       have r := (top_iff _ _ _ _).mp p.top.1
       exact .inr (disjoint_left.mpr fun _ x y ↦ u
         (p.full.1 (sub y) (r ((D a).central _ x))))
@@ -91,10 +92,10 @@ theorem Pile.fair (d : Profile D F k) (p : Pile D F k a h X) (hi : k < K (a, h))
       (show k+1 ≤ _ by rw [p.top.2]; omega)
     have := ncard_sdiff_add_ncard_of_subset t
     rw [p.top.2] at this
-    exact ⟨E,t,by omega,p.accept d sdiff_subset (fun _ ↦ by omega)⟩
+    exact ⟨E,t,by omega,fun i ↦ p.accept d sdiff_subset i (fun _ _ ↦ by omega)⟩
   refine ⟨∅,empty_subset _,by simp,?_⟩
   rw [sdiff_empty]
-  exact p.accept d Subset.rfl fun t ↦ False.elim (e t)
+  exact fun i ↦ p.accept d Subset.rfl i fun t ↦ False.elim (e t)
 
 variable [Finite I] [Nonempty I]
 
