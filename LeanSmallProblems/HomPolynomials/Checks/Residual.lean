@@ -1,5 +1,7 @@
 import LeanSmallProblems.HomPolynomials.Residual
 import LeanSmallProblems.HomPolynomials.Marked
+import LeanSmallProblems.HomPolynomials.Atoms
+import LeanSmallProblems.HomPolynomials.Local
 
 #check HomRegular.positive
 #print axioms HomRegular.positive
@@ -49,3 +51,21 @@ import LeanSmallProblems.HomPolynomials.Marked
 #print axioms HomMarked.fill
 #check HomMarked.sameOrder
 #print axioms HomMarked.sameOrder
+#check HomAtoms.seeds
+#print axioms HomAtoms.seeds
+#check HomAtoms.near
+#print axioms HomAtoms.near
+#check HomAtoms.transfer
+#print axioms HomAtoms.transfer
+#check HomLocal.flip
+#print axioms HomLocal.flip
+#check HomLocal.carries
+#print axioms HomLocal.carries
+#check HomLocal.kept
+#print axioms HomLocal.kept
+#check HomLocal.lower
+#print axioms HomLocal.lower
+#check HomLocal.forget
+#print axioms HomLocal.forget
+#check HomLocal.first
+#print axioms HomLocal.first

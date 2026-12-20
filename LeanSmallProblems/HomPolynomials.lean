@@ -43,6 +43,8 @@ public import LeanSmallProblems.HomPolynomials.Incidence
 public import LeanSmallProblems.HomPolynomials.Regular
 public import LeanSmallProblems.HomPolynomials.Residual
 public import LeanSmallProblems.HomPolynomials.Marked
+public import LeanSmallProblems.HomPolynomials.Atoms
+public import LeanSmallProblems.HomPolynomials.Local
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
