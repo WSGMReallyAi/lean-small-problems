@@ -1,7 +1,7 @@
 """Choose a winner for ordered top-(n-2) reports using exact arithmetic.
 
 Run with a JSON array of ballots on standard input. Candidate labels are
-0,...,n-1. See notes/top-k-ring.md (n >= 5) and notes/top-k-all.md (n = 3,4).
+0,...,n-1. See notes/top-k-pack.md (n >= 5) and notes/top-k-all.md (n = 3,4).
 """
 
 from collections import Counter
@@ -9,6 +9,33 @@ from fractions import Fraction as Q
 from functools import cache
 import json
 import sys
+
+
+def _ticket(ballots, ranks, pool: set[int], level: dict[int, int] | None = None) -> int:
+    # Nine ordinary pairs and one priority pair implement Pack.rate.
+    # Ranks tie only for the two omissions, so priority cannot change
+    # any reported comparison. Equal levels keep opposite tie breaks.
+    pairs = 1 if level is None else 10
+    tokens = Counter()
+    for vote in ballots:
+        tokens[next(a for a in vote if a in pool)] += 2 * pairs
+    for row in ranks:
+        for j in range(pairs):
+            for sign in (1, -1):
+                label = max(tokens, key=lambda a: (
+                    row[a], level[a] if level is not None and j == 9 else 0, sign * a))
+                tokens[label] -= 1
+                if not tokens[label]:
+                    del tokens[label]
+    return label
+
+def _weighted(ballots, ranks, successor, comparisons):
+    # Extend by the identity outside this set, as in Pack.level.
+    pool = set(successor)
+    cheap = {a for a in pool if 500 * comparisons(a, successor[a])[0] <= 71 * len(ballots)}
+    targets = {successor[a] for a in cheap}
+    level = {a: 0 if a in cheap else 1 if a in targets else 2 for a in pool}
+    return _ticket(ballots, ranks, pool, level)
 
 
 def select(ballots: list[list[int]]) -> tuple[int, str]:
@@ -54,19 +81,7 @@ def select(ballots: list[list[int]]) -> tuple[int, str]:
                 return False
         return True
 
-    def ticket(pool: set[int]) -> int:
-        # Each ballot lists at least one member of this pool. The two copies
-        # reverse the order of the omitted names. Only these ranks can tie.
-        tokens = Counter()
-        for vote in ballots:
-            tokens[next(a for a in vote if a in pool)] += 2
-        for row in ranks:
-            for sign in (1, -1):
-                label = max(tokens, key=lambda a: (row[a], sign * a))
-                tokens[label] -= 1
-                if not tokens[label]:
-                    del tokens[label]
-        return label
+    uniform = Q(269, 200)
 
     def cycle_rule(L: Q) -> int | None:
         # A necessary graph on the original profile. Every real internal
@@ -108,12 +123,16 @@ def select(ballots: list[list[int]]) -> tuple[int, str]:
                 cycle = set(path[pos[a]:])
                 if len(cycle) < 3:
                     raise AssertionError("The direct tests forbid short cycles.")
-                w = ticket(cycle)
-                # Only this particular ticket winner can use this test.
-                if (3 + L) * hits[w] < (9 - 5 * L) * size:
-                    if (L != Q(4, 3) or 2 * hits[w] <= size
-                            or 5 * comparisons(w, successor[w])[0] + 9 * hits[w] < 6 * size):
-                        return None
+                if L == uniform:
+                    current = {x: successor[x] for x in cycle}
+                    w = _weighted(ballots, ranks, current, comparisons)
+                else:
+                    w = _ticket(ballots, ranks, cycle)
+                    # Only this particular ticket winner can use this test.
+                    if (3 + L) * hits[w] < (9 - 5 * L) * size:
+                        if (L != Q(4, 3) or 2 * hits[w] <= size
+                                or 5 * comparisons(w, successor[w])[0] + 9 * hits[w] < 6 * size):
+                            return None
                 del successor[w]
                 a = w
                 path.clear()
@@ -135,11 +154,10 @@ def select(ballots: list[list[int]]) -> tuple[int, str]:
                 return w, str(1 + 2 * L)
             L = max(L, max(min(Q(2 * size, 2 * size - t), Q(9 * size - 3 * t, 5 * size + t))
                            for t in hits))
-            uniform = Q(134939, 100000)
             if L > uniform:
                 w = cycle_rule(uniform)
                 if w is None:
-                    raise AssertionError("The expansion bound forbids this cycle.")
+                    raise AssertionError("Weighted veto must eliminate a possible edge.")
                 return w, str(1 + 2 * uniform)
         bound = str(1 + 2 * L)
         low = {a for a in names if 7 * hits[a] < 3 * size}
@@ -184,7 +202,7 @@ def select(ballots: list[list[int]]) -> tuple[int, str]:
         a, b = sorted(pool)
         return (a if safe_score(a, b) else b), bound
 
-    return ticket(pool), bound
+    return _ticket(ballots, ranks, pool), bound
 
 
 def winner(ballots: list[list[int]]) -> int:

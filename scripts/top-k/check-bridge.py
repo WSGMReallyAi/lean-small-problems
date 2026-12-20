@@ -4,7 +4,7 @@ from collections import Counter
 from fractions import Fraction as Q
 
 from flow import attack, require
-from winner import select
+from winner import _weighted, select
 
 
 def expand(rows):
@@ -30,6 +30,12 @@ def path():
     f = 1 - L + L * t
     require(cmp(b, c) == Q(6, 17) < f <= Q(7, 17) == cmp(a, c), "no propagation")
     require(Q(15, 11) > L and Q(11, 8) > L, "strict failures")
+    # All three coverages exceed 0.5236. Only a -> b has share <= 0.142.
+    ranks = [[row.index(i) if i in row else 3 for i in range(5)] for row in votes]
+    def counts(x, y):
+        return sum(row[x] < row[y] for row in ranks), sum(row[x] == row[y] == 3 for row in ranks)
+    require((counts(a, b)[0], counts(b, c)[0], counts(c, a)[0]) == (2, 6, 9), "levels")
+    require(_weighted(votes, ranks, {a: b, b: c, c: a}, counts) == c, "weighted ticket")
     require(select(votes) == (c, "11/3"), "cycle bound")
     require(sum(row[0] == c for row in votes) == 9, "top share")
     require(attack(5, votes, c, [0, 0, 1, 0, 0]) == (8, 9), "exact cost 25/9")
