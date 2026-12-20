@@ -30,7 +30,9 @@ def path():
     f = 1 - L + L * t
     require(cmp(b, c) == Q(6, 17) < f <= Q(7, 17) == cmp(a, c), "no propagation")
     require(Q(15, 11) > L and Q(11, 8) > L, "strict failures")
-    require(select(votes)[1] == "11/3", "cycle bound")
+    require(select(votes) == (c, "11/3"), "cycle bound")
+    require(sum(row[0] == c for row in votes) == 9, "top share")
+    require(attack(5, votes, c, [0, 0, 1, 0, 0]) == (8, 9), "exact cost 25/9")
     print("17 ballots: a -> b -> c, backward comparison fails. Rule:", select(votes))
 
 
@@ -55,6 +57,13 @@ def ticket():
     require(min(sum(a in row for row in votes) for a in (w, c, u, v)) == 54, "minimum")
     require(attack(5, votes, w, [2, 0, 1, 1, 1]) == (126, 94), "ticket attack")
     require(Q(126, 94) == Q(63, 47) > Q(4, 3), "boundary")
+    require(select(votes) == (c, "11/3"), "ticket example winner")
+    def ahead(b):
+        return sum(c in row and (b not in row or row.index(c) < row.index(b))
+                   for row in votes)
+    require((ahead(w), ahead(u), ahead(v), ahead(z)) == (62, 71, 71, 86), "comparisons")
+    require(sum(c not in row and w not in row for row in votes) == 16, "joint omissions")
+    require(attack(5, votes, c, [0, 1, 1, 1, 1]) == (40, 78), "exact cost 79/39")
     print("102 ballots: matched w fails at 4/3. Rule:", select(votes))
 
 
