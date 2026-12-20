@@ -234,6 +234,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[可见标志与带噪预测文献核查](chsh-flags-prior.md)（[六页 PDF](chsh-flags-prior.pdf)，对照 6e188b1）。最坏情境距离见 Amaral–Terra Cunha 定义 12。Cruzeiro–Gisin 的局域检测截断已有 He、Nasser 等量子后续，已读 Nistal 及 riderdecade 的外部 Lean 主声明，未重编。Nasser 的 Zenodo 压缩包下载受限。独立 Alice、无额外旧题，固定 X 个 A 答案伙伴输入，K=A^X−X(A−1) 为保留逐表至少半数 TV 所需的最小统一旁观设置数，精确保留的范围是 K 到 A^X。二元欧氏界和 Clifford 固定编码价格须补引。另推导不同答案数的二次母测量价格下界。两项推导仍属纸笔，未确认首创。后续复核最优局域近似能否固定边缘，保留一般概率计分。
+
 [可见标志、非紧菜单与一阶预测](chsh-flags.md)（[13 页英文稿](chsh-flags.pdf)，Lean ee86fe7）。伙伴双二元输入下，r 个可见标志的逐表精确区间距离，r+1 个旁观设置足够且必要。二元标志等偏置成对旧题有闭式最坏值，标志、链式和 CGLMP 三条反例排除直接外推。独立 Alice 非紧菜单精确截断当且仅当所有最小对取到。任意有限二元设置的单项平方下界、同源 Clifford 取等类与一阶价格。满分面带判空信息时可计算修复概率。SharedFlags、SharedBoundary 构建、重放、MCP、15 项审计通过，包含共同空间正形式反演与有代数独立前提的指数分式归约。主 LP、量子和算法仍含纸笔。未做枚举及专项查重。后续优先复核平衡任务分解、闭式阈值和一阶平均，攻非均匀三设置标志模型及一般带噪 J_F。
 
 [无完美副本的预测与 TV](chsh-pathbound.md)（[14 页英文稿](chsh-pathbound.pdf)，Lean 8e42a81）。双二元源平方优势凸，三设置带噪三等分方向反例。交替路径给 k=ceil(1/ε²)+2 的平方凸包价格下界，椭圆可达时即误差界。旁观双二元时无完美要求的最坏 TV 为 f(c₀)，允许 Alice 单一随机标志。反向固定伙伴两个二元原始输入时，任意 n 个旁观设置、有限答案、独立 Alice 得最坏对公式，紧菜单 n 选 2 道旧题上下界匹配。任意有限设置固定一侧规模可精确保留逐表局域距离。跨站横截集必要条件、指数生成域上的等号与修复概率网格误差。Edges、PathBound 验证超边与标量 17 项，构建、重放、MCP 诊断通过，主算子与 TV 论证仍为纸笔。未枚举、未独立复核与专项查重。后续重点复核交替路径多项式与最坏对归约，攻一般 J_F、双侧多输入 TV 与重复设置跨站图。
