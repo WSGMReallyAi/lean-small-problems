@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Two binary copies and the limits of prediction compression},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{81464efb37760c2a9af53affe9d7d8af01045806}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}COPIES AND CONFLICTS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\pre}[2]{\href{\base/notes/chsh-#1.pdf}{#2}}
+\newcommand{\ls}{\lesssim}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pack}{L_{\rm pack}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ST}{\operatorname{STAB}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\Idop}{\mathbf I}
+\newcommand{\ch}{\chi_{\rm f}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\cb}{\mathfrak M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\prc}{\gamma}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\EEv}{\mathop{\mathbb E}}
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE\quad / \quad QUANTUM SIDE INFORMATION\par}
+\vspace{12pt}
+{\sffamily\bfseries\color{ink}\fontsize{25}{30}\selectfont
+Two binary copies and the limits\\ of prediction compression\par}
+\medskip
+A spectator chooses a setting. A partner submits one guess per setting using one joint measurement. Several noisy tests can use different measurements. We ask what a further report must achieve, how many operator moments suffice, and which conclusions survive when one compares full probability tables.
+
+\step{Model.} Work with commuting operators and arbitrary dimension. For each setting $i$ use a finite POVM $(P_{ia})$ commuting with the available partner von Neumann algebra. Different spectator sites commute. A partner report $(F_z)$ has tuple outcomes. On the fixed vector state $\xi$ its individual successes are $c_i=\sum_z\langle\xi,P_{i,z_i} F_z\xi\rangle$. Write $K_\sigma$ for their downward closure in the unit cube. A source passes a menu $S$ when $S\subseteq K_\sigma$. Close the menu for free by compactness of the report set. Put
+\[
+ h_\sigma(w)=\max_{c\in K_\sigma} w\cdot c,\quad
+ \gamma_S(w)=\inf_{\sigma\ {\rm passing}}h_\sigma(w),\quad
+ d_S(y)=\max_{w\in\W}\big(w\cdot y-\gamma_S(w)\big)
+\]
+with $\W=\{w\ge0:\sum w_i\le1\}$. The last number is the worst least uniform relaxation of $y$, by affine minimax. The alphabet convention is specified separately for each result.
+
+\barbox{\textbf{Main quantitative result.} For two binary settings at one site, each individually perfectly predictable, the signed optimization $J_F$ reduces to a maximum over one scalar. For all other noisy rows simultaneously, the fixed-alphabet moment lower bound at order $k=2m+8$ misses the true price by at most $2/\sqrt m$. The proof keeps all old demands exact, even at the boundary.}
+
+\step{Other results.} Pages 6--9 treat multiple sites and bounded alphabets. Pages 10--12 compare full-law losses and exhibit experiments where bounded local tags destroy a constant TV gap as the number of inputs grows. Pages 13--14 give a sharp TV formula for binary experiments. Page 15 gives the verification scope. The general signed optimization remains open beyond the classes treated here.
+\entry{Review draft. Builds on the \pre{prices}{price}, \pre{transfer}{transfer}, \pre{graph}{graph} and \pre{shared}{full-law} notes. The classical side information in a direct sum must be specified, since hiding a flag changes the partner algebra.}
+
+\page{A single angle for two perfectly copied bits}
+Take exactly two binary settings at one spectator site. Include the demands $(1,0),(0,1)$, possibly implicit in stronger rows. Write $W=w_1+w_2$ and
+\[
+ t_w(c)=\sqrt{w_1^2+w_2^2+2w_1w_2c},\qquad H_w(c)=(W+t_w(c))/2,\quad 0\le c\le1.
+\]
+Let $K(c)$ be the downward set with support $H_w(c)$ on nonnegative weights. It is attained by a maximally entangled qubit with reflections $Z$ and $cZ+\sqrt{1-c^2}X$. Indeed every signed weighted sum has norm at most $t_w(c)$. For each guess pair this bounds the sum of its weighted correctness projections. The transpose of the positive-sign weighted sum divided by $t_w(c)$, reporting its sign twice, attains the bound when $W>0$. If only the first coordinate must be perfect, the best second success is $(1+c)/2$ by the rank-one support of the first guess effects. Both can be perfect just at $c=1$.
+
+\barbox{\textbf{Theorem 1.} Every such source has $h_\sigma(w)=\int H_w(c)\,d\nu(c)$ simultaneously for all $w\ge0$, for some probability measure $\nu$ on $[0,1]$. Every such measure is realizable. Hence $\gamma_S(w)$ is the minimum of this integral under $\int H_u\,d\nu\ge u\cdot b$ for all $b\in S,u\in\W$.}
+
+\step{Proof.} Dilate the partner's perfect reports locally, with compression of every new report back to the original algebra. Write $A,B$ for the partner reflections. Perfect matching identifies their action on the state with that of the spectator reflections. Thus the partner vector functional $\rho$ centralizes $A,B$, meaning $\rho(AX)=\rho(XA)$ and likewise for $B$ for every partner operator $X$. The contraction $C=(AB+BA)/2$ commutes with both. Let $\nu$ be the law of $|C|$ under $\rho$.
+
+For an arbitrary joint report the positive functional $D_z(Y)=\rho(F_zY)$ on the algebra generated by $A,B$ is positive by centralization. For $X_z=w_1z_1A+w_2z_2B$ one has $X_z\le |X_z|\le t_w(|C|)$. The score is $W/2+\sum_zD_z(X_z)/2$, giving the upper bound. Choose the sign of $B$ according to the spectral sign of $C$, using $+1$ at zero. Measure the resulting weighted sum divided by $t_w(|C|)$, report its sign and correct the second sign in the negative sector. This attains equality. A direct integral of the qubit experiments with the angle visible to the partner realizes any $\nu$.
+\entry{Centralization follows by moving a perfect spectator copy across $X$. It holds against every partner operator even though $C$ may fail to commute with a particular noisy report.}
+
+\page{Solving the signed optimization and equality tests}
+Fix an array of old reports indexed by $s$. The mask $F$ lists entries required to equal one. Both columns must occur in $F$. Put nonnegative rewards $\lambda_{si}$ on free entries and zero elsewhere. As in the \pre{transfer}{transfer note}, define
+\[
+ J_F(\lambda,w)=\sup_{\sigma,c:\ c_F=1}\left\{\sum_{si}\lambda_{si}c_{si}-h_\sigma(w)\right\}.
+\]
+In this display $c_{si}$ denotes an actual success, while the scalar argument $c$ below denotes an angle cosine. Let $I_F=[0,1]$ unless a row requires both entries perfect, in which case $I_F=\{1\}$. For each row write
+\[
+ L_s(c)=
+ \begin{cases}
+ H_{\lambda_s}(c)&\text{no perfect slot},\\
+ \lambda_{sj}(1+c)/2&\text{only slot }j\text{ is free},\\
+ 0&\text{both slots perfect}.
+ \end{cases}
+\]
+\barbox{\textbf{Corollary 2.} In the two-copy binary model,
+\[
+ J_F(\lambda,w)=\max_{c\in I_F}\left[\sum_s L_s(c)-H_w(c)\right].
+\]}
+For the constrained row with first slot perfect, use the limit of $h_\sigma((R,1))-R$ as $R\to\infty$. Compactness gives the best second success on the perfect face. The integrand is bounded between zero and one and tends to $(1+c)/2$. The other case is symmetric. Thus all optimized rows and the subtracted score integrate against one measure. A single maximizing qubit angle suffices. If every row has a perfect slot, the scalar objective is convex, so just the endpoints suffice.
+
+\step{Finite decision and construction.} For $q$ rows of actual demands, the possible lower bounds together with the cost $h_\sigma(w)$ form the convex hull of
+\[
+ \{(b_1,\ldots,b_q,H_w(c)):0\le c\le1,\ b_s\in K(c)\}.
+\]
+The hull is compact. Its fiber at a fixed angle measure has the required row supports by independent report choice, or equivalently by separation using the sum of the row supports and a signed coefficient on $H_w$. Carath\'eodory gives at most $2q+2$ flagged angles. Projectors and POVMs for each qubit, the weights, the square roots, and the outer weight maximization are semialgebraic. Real quantifier elimination therefore decides comparisons including equality for finite algebraic inputs, and gives witnesses for the finite optimization.
+\entry{A single angle optimizes the signed game. A whole list of lower bounds can require mixing. If the only old demands are the two perfect singletons, the minimum support is $H_w(0)$ and $d_S(1,1)=(1-1/\sqrt2)/2$.}
+
+\page{Word depth without a margin assumption}
+Use the single-site moment program on pp.~3--5 of the \pre{prices}{price note}. At level $k$ all functional values through degree $2k$ are retained, with positivity on squares of degree at most $k$ in the square root. Let $g_k(w)$ denote the lower bound for the given finite binary menu.
+\barbox{\textbf{Theorem 3.} For $m\ge1$, $k\ge2m+8$, and $w\in\W$,
+\[
+       0\le\gamma_S(w)-g_k(w)\le 2/\sqrt m.
+\]
+Thus $k=2\lceil4/\eps^2\rceil+8$ suffices for prices and uniform relaxation, with any number of old rows.}
+
+\step{Truncated centralization.} Use a feasible moment point. The positive letter functionals $\phi_{i,\pm}$ sum to $\rho$ of mass one. The majorant $\psi$ dominates $\ell_z=\sum_i w_i\phi_{i,z_i}$ on all tested squares and has mass at most $W$. Take $A,B$ from the perfect old marginal projections. For each mismatching projection $P$, $\phi_{i,\pm}(P)=0$ follows by nonnegative deficits. Since $P^2=P$, Cauchy--Schwarz gives $\phi_{i,\pm}(PX)=\phi_{i,\pm}(XP)=0$ for $\deg X\le k$. Hence
+\[
+ \phi_{1,+}(X)-\phi_{1,-}(X)=\rho(AX)=\rho(XA)
+\]
+and similarly for $B$. These identities justify cyclically moving $A,B$ in all the $\rho$ expressions below. No such move is made for $\psi$.
+
+\step{Bins.} Put $C=(AB+BA)/2$, $v_l=2l/m-1$ and
+\[
+ p_l=\binom ml ((1+C)/2)^l ((1-C)/2)^{m-l},\quad 0\le l\le m.
+\]
+They sum to one and $\sum_l p_l(C-v_l)^2=(1-C^2)/m$ by the binomial identities. Each $p_l=g_l^*g_l=g_lg_l^*$ with $g_l$ the product of $l$ copies of $(A+B)/2$ and $m-l$ copies of $(A-B)/2$, times $\sqrt{\binom ml}$. Their squares are central in the two-reflection algebra. For $\theta=\rho,\psi$, set $M_l^\theta=\theta(p_l)$ and $V_l^\theta=\theta(p_l(C-v_l)^2)$. Both are nonnegative. Weighted Cauchy--Schwarz gives
+\[
+ \sum_l|\theta(p_l(C-v_l))|\le\sum_l\sqrt{M_l^\theta V_l^\theta}\le1/\sqrt m .
+\]
+\entry{The last bound uses $\sum V_l^\theta\le\theta(1)/m$ by positivity of $C^2$. Every calculation is in the truncated projection algebra. The displayed degree allowance is conservative.}
+
+\page{Rounding a moment point to physical qubits}
+Write $M_l=M_l^\rho$, $V_l=V_l^\rho$. Omit zero-mass bins when constructing the new source. For each old report with tuple projections $e_z$ let $D_{lz}(Y)=\rho(e_zp_lY)$ on short polynomials in $A,B$. For a square $Y=H^*H$ with $\deg H\le2$, cyclically moving the factors of $H g_l$ gives $\rho((e_z H g_l)^*(e_z H g_l))\ge0$. This uses $e_z^2=e_z$ and centrality of $p_l$ within the copy algebra. Thus Cauchy--Schwarz applies. The sum over $z$ is $\rho(p_lY)$.
+
+For any nonnegative price $u$ put $X_z=u_1z_1A+u_2z_2B$. By two applications of Cauchy--Schwarz,
+\[
+ \begin{aligned}
+ \Big|\sum_zD_{lz}(X_z)\Big|^2
+ &\le M_l\sum_zD_{lz}(X_z^2)\\
+ &\le M_l\big[(u_1^2+u_2^2)M_l+
+    2u_1u_2(|v_l|M_l+\sqrt{M_lV_l})\big].
+ \end{aligned}
+\]
+Here $\sum_z|D_{lz}(C-v_l)|\le\sqrt{M_lV_l}$. Also $|D_{lz}(C)|\le D_{lz}(1)$ since $1\pm C$ are squares up to scaling. Thus the bin contributes at most $M_lH_u(c_l)$ to the old report score, with $c_l=\min(1,|v_l|+\sqrt{V_l/M_l})$ for $M_l>0$. For zero mass the contribution vanishes. Summing and separating gives \emph{every} old row on one mixture of qubits with masses $M_l$ and angles $c_l$.
+
+\step{Charging the new cost.} Assume $W>0$. Set $s_l=\operatorname{sign}(v_l)$ with $+1$ at zero, $X=w_1A+s_lw_2B$, $t=t_w(|v_l|)$ and $b=s_lw_1w_2$. Test the two inequalities for guesses $\pm(1,s_l)$ on $E_\pm=p_l(1\pm X/t)^2/4$, which are squares. Write $D=C-v_l$. Then
+\[
+ E_++E_-=p_l(1+bD/t^2),\qquad
+ \psi(E_++E_-)\ge (W/2)\rho(E_++E_-)+\rho(p_l X^2)/(2t).
+\]
+Indeed the signed score difference uses $E_+-E_-=p_lX/t$. Since $X^2=t^2+2bD$, $|b|/t^2\le1/2$ and $|b|/t\le W/2$, summing gives $\sum M_lH_w(|v_l|)\le\psi(1)+(3/4+1/2)/\sqrt m$. Increasing the angles' cosines costs at most $1/(2\sqrt m)$ since $H_w$ is $W/2$-Lipschitz. This proves the claimed bound with room to spare. $W=0$ is immediate.
+\entry{The trial squares need not form a POVM. Their normalization defect is charged to the moments of both functionals. No relaxation of nearly perfect rows is used.}
+
+\page{Simultaneous maxima at any number of sites}
+Let $r_i$ be the maximum requirement in column $i$ of a compact menu. With a fixed alphabet size $d_i$, first raise each entry to at least $a_i=1/d_i$. This does not change passing since one can replace any weak guess by an independent uniform guess. For unrestricted finite answers set $a_i=0$. Omit columns with $r_i=a_i$ from the following test. A set is tight if a single row attains its maxima simultaneously. Write $r_C$ for the profile of maxima on $C$ and zero elsewhere. A demand is forced if every passing source can meet it.
+
+\barbox{\textbf{Theorem 4.} Split $C$ into perfect vertices $P$ and noisy vertices $N$. Let $P_0$ be those members of $P$ sharing a site with some member of $N$. Then $r_C$ is forced exactly when
+\begin{enumerate}
+\item each same-site pair of $P$ is tight, and
+\item $N\cup P_0$ is tight, with the empty condition automatic.
+\end{enumerate}
+This holds for either alphabet convention.}
+
+\step{Sufficiency.} Start with the report for $N\cup P_0$. At each remaining site the perfect pair argument in the \pre{graph}{graph note} gives a simultaneous copy of its requested perfect entries. Prepend the measurement of this perfect copy. For any spectator effect $E$ at another site and any subsequent partner effect $F$, its nonselective action preserves $\langle EF\rangle$. Indeed, after dilation, replace the copy projections on both sides of the state by the corresponding spectator projections. These commute with $E,F$ and sum to one. Repeating this argument preserves the later reports including earlier guarantees on other sites. A local dilation on separate ancillas compresses back to the original algebra.
+
+\step{Necessity of pairs.} If a same-site perfect pair is never tight, compactness gives a positive minimum of the larger of its two deficits. Use a public flag of smaller mass to measure $Z,X$ on a maximally entangled pair. Keep all other entries deterministic. Each row can sacrifice a slack entry on that flag. Perfect joint prediction is impossible.
+
+\step{If the second test fails.} Assume $N$ is nonempty. Compactness gives $\Delta>0$ such that every row leaves at least $\Delta$ slack at some vertex of $N\cup P_0$. We need a physical witness allowing the noisy settings to be at distinct sites. The next page constructs it using a classical string and a quantum encoding.
+\entry{The floor convention excludes a spurious conflict caused by requiring only the blind guessing rate. With unrestricted answers, use sufficiently large finite alphabets in the witness.}
+
+\page{A distributed witness for a missing maximum}
+Let $m=|N|\ge2$. Draw uniform independent signs $x_i$ and distribute classical copies to the respective spectators. Give the partner the state
+\[
+ \rho_x=\frac{1}{D}\left(I+m^{-1/2}\sum_{i\in N}x_iG_i\right)
+\]
+for $m$ traceless anticommuting involutions in dimension $D$. The signed sum squares to $mI$, so these are states. The partner has access only to the encoded system. On any $k$ selected coordinates the largest common success is
+\[
+                       s_k=(1+1/\sqrt{mk})/2 .
+\]
+Indeed $\EEv x_i\rho_x=G_i/(D\sqrt m)$. For each guessed string the signed sum over the $k$ coordinates has norm $\sqrt k$, giving the upper bound even on average success. Measuring the signed-sum direction with all signs positive and repeating the measured sign gives equality.
+
+\step{Flagged sectors.} Give this main experiment mass $\alpha>0$ and use the target $s=s_{m-1}>s_m$. For $m=1$ use a hidden fair bit and set $s=3/4$, $s_1=1/2$. Each $j\in P_0$ has a separate sector of mass $\alpha$. Choose one noisy neighbor $i(j)$ at its site. In that sector use $Z$ at $j$ and $X$ at $i(j)$ on a maximally entangled qubit. All other noisy entries are private fair bits. Perfect prediction of $j$ limits every noisy success to $1/2$ there. Sacrificing $j$ raises $i(j)$ to one. All unspecified perfect coordinates are deterministic.
+
+Use a background of mass $\beta=1-(1+|P_0|)\alpha$ with private answer distributions of largest atom
+\[
+ u_i=(r_i-\alpha s-|P_0|\alpha/2)/\beta,\qquad i\in N.
+\]
+For sufficiently small $0<\alpha<\Delta$, these are strictly between $a_i$ and one. Split the remaining probability into atoms bounded by $u_i$. Outside the requested profile use deterministic outputs. All binary sectors can be padded with zeros.
+
+\step{Checking every row.} If a noisy coordinate is slack, cover the other $m-1$ coordinates in the main sector. If $j\in P_0$ is slack, omit $i(j)$ in the main sector, guessing it fairly, and recover it by measuring $X$ in sector $j$. The gain $\alpha/2$ covers $\alpha(s-1/2)$. The slack coordinate loses at most $\alpha$. For the full profile all perfect entries must succeed in every sector, leaving an average deficit at least $\alpha(s-s_m)>0$ on $N$. This proves Theorem 4.
+\entry{For unrestricted alphabets choose each private alphabet large enough to realize the indicated largest atom. The encoding is compatible with commuting spectator sites because their registers are classical.}
+
+\page{When does a graph suffice across sites?}
+First allow arbitrary finite answers. Keep positive vertices and join $i,j$ when the pair profile is not forced according to Theorem 4. Put $H=\operatorname{conv}\{r_C:C\text{ independent}\}$ and write $G_\times$ for the subgraph of cross-site edges. Two necessary checks are
+\begin{enumerate}
+\item $S\subseteq H$,
+\item every maximal independent profile passes Theorem 4.
+\end{enumerate}
+Indeed singleton maxima are exact by private answers, and edges are determined by the forced pairs for any scaled graph. Check 2 ensures $H$ is forced by report mixing.
+
+\barbox{\textbf{Theorem 5.} Under these checks, $r\in\operatorname{STAB}(G_\times)$ suffices for exactness. Every cross-site edge must satisfy $r_i+r_j\le1$ for exactness. In particular the two checks and these edge inequalities are necessary and sufficient at two sites.}
+
+\step{Necessary edge inequality.} Dilate individual partner guesses and spectator measurements to projections. Write $D_i=\sum_a P_{ia}M_{ia}$ for the agreement projection. First report $i$, then $j$. Since the spectators commute, the probability of both being correct is $\|D_jD_i\xi\|^2$ (expand over the orthogonal spectator outcomes). Its square root is at least $\sqrt{r_j}-\sqrt{1-r_i}$. If the sum exceeds one this forces a strictly positive second success while retaining $r_i$, outside $H$.
+
+\step{Realizing the upper bound.} Sample a hidden independent set of $G_\times$ with vertex marginals $r_i$. Use the maximally entangled computational/Fourier edge construction at each within-site edge. For every cross edge prepare a partner qudit. If one endpoint is active, choose its uniform classical answer and encode it on that qudit in the corresponding basis. At most one endpoint is active. With neither active prepare the maximally mixed state. The entire partner marginal is independent of the hidden set. Give spectators the flags and their classical letters, keeping the flag inaccessible to the partner.
+
+An active vertex returns its tuple of edge answers. An inactive vertex gives a private uniform tuple. Pad all alphabets to at least $D$, the edge dimension. Every independent profile is feasible by measuring the requested bases. Conditional on activity, each guessed tuple has exactly the ideal product score functional on the partner registers, with transposed bases on the entangled edges. Thus the \pre{graph}{edge bound} gives $h_\sigma(w)\le h_H(w)+|E|/\sqrt D+1/D$ for $w\in\W$. Let $D$ increase. For two sites one uniform random number activates left vertices below $r_i$ and right vertices above $1-r_j$, ignoring null ties.
+\entry{At three or more sites the stated sufficient condition may be stronger than the edge check. The next page gives an exact criterion involving finitely many price evaluations.}
+
+\page{All orders, finite alphabets and repair probabilities}
+\step{A weighted hypergraph.} Let $K=\bigcap_{\sigma\ {\rm passing}} K_\sigma$. By separation it equals the intersection of $w\cdot x\le\gamma_S(w)$ over nonnegative normalized $w$, in the nonnegative orthant. An exact irredundant-in-the-limit description uses the extreme points of the antiblocker
+\[
+ K^\circ_+=\{u\ge0:\sup_{x\in K}u\cdot x\le1\}.
+\]
+Remove coordinates forced to zero before forming it. This body is compact since $K$ contains a positive segment on each retained axis. Each extreme point supplies a weighted constraint on its support. The closed convex hull theorem recovers the whole body, hence $K$. Equivalently take the closed downward convex hull of the normals $w/\gamma_S(w)$ on the retained coordinates. This follows from separation with nonnegative normals. This description can require infinitely many weights. The \pre{transfer}{proper-subset example} shows no fixed maximum arity works.
+
+\step{Finite candidate test.} Given a full-dimensional downward candidate polytope $H\subseteq K$, equality holds exactly if $\gamma_S(w)=h_H(w)$ at each normalized nonnegative upper facet normal. Sufficiency follows by intersection. For necessity choose a strictly positive relative interior point of that facet. If the corresponding price were strictly larger, all normalized nonnegative constraints would be strict there, by uniqueness of the normal. Continuity and compactness give uniform slack, contradicting the boundary. This completes the general-site graph test, though these prices need not be easy to compute.
+
+\step{Fixed finite alphabets.} Use floors $a_i$ and maxima $r_i$ from page 6. Even a graph translated by the blind guessing vector, with independent profiles $a+(r-a)\mathbf1_C$ and downward closure, is exact only for a box. Indeed for any two individual partner PVMs $P_i,Q_j$, padding to a common size $d$,
+\[
+                 F_{ij}=(P_i+Q_j)^2/(2d+2)
+\]
+is a joint POVM. Its first marginal is $[(d+2)P_i+I]/(2d+2)$ and similarly for the second. Map padded guesses uniformly to the true alphabets. Both gains over the floor are multiplied by $(d+2)/(2d+2)>1/2$, excluding every edge between positive-gain vertices. The box is exact precisely when Theorem 4 forces the entire positive-gain profile.
+
+\step{Computing repair.} If $K=H$ is a polytope, close its upper facet normals under zeroing coordinates. Over this enlarged list the minimum perfect flag probability of the \pre{transfer}{transfer note} is
+\[
+ p(S,T)=\max_u\frac{(\sup_{b\in T}u\cdot b-h_H(u))_+}{\sum_i u_i-h_H(u)} .
+\]
+Use $0/0=0$ and include zero-coordinate bounds. Indeed repair is equivalent to $((b-p\one)_+/(1-p))\in K$ for $p<1$.
+\entry{For the displayed ratio one must include every coordinate restriction of each upper normal, using its own support value. Equivalently close the list under zeroing coordinates. The positive part is then tested exactly.}
+
+\page{Effective menu bounds and equality}
+\step{A relative cover.} In the model of the \pre{transfer}{transfer note} fix $n$ and $0<p<1$. Assume every nonzero deficit $1-b_i$ is at least $\eta>0$. Treat zero as its own class. Partition the positive deficits into intervals with ratio $1/(1-p)$ starting at $\eta$, with the final endpoint included. Keep one row per occupied product cell. The resulting $T\subseteq S$ satisfies
+\[
+ |T|\le\left(2+\left\lceil\frac{\log(1/\eta)}{-\log(1-p)}\right\rceil\right)^n,
+ \qquad 0\le E(T)-E(S)\le p .
+\]
+Indeed each omitted row is below $(1-p)b+p\one$ for its representative $b$. Mixing the corresponding source with a perfect flag moves the entire probability table by at most $p$. Here $E$ is the worst distance of a passing source's table from a fixed simulator set, measured in maximum context TV. This works for prescribed, best fixed and switching partner, including any finite original output sizes. The assumption allows perfect entries.
+
+There is no bound depending only on $p,n$ for this particular representative cover. Take two deficit coordinates $(q^j,q^{M-j})$ for $0\le j\le M$ and $0<q<1-p$. No point covers another. This does not preclude better procedures for TV. A tight graph permits the finite price calculation on page 9. In general the graph alone fails by comparing the proper-subset menu of the previous note with its full-row enlargement and taking that full row as target. The pair-density statistic alone already fails for a single setting with varying required reliability $r$, where the density is zero and a higher demand $t$ costs $(t-r)/(1-r)$ with unrestricted answers.
+
+\step{Interval verification.} Suppose old lower endpoints, new upper endpoints, and a threshold lower endpoint come from shrinking rational intervals. Clip the first two to the cube. For a continuous slack functional decreasing in old demands and increasing in new ones, strict comparison holds precisely when it holds at some outward stage. The \src{SharedInterval}{Lean theorem} \texttt{certify} proves this equivalence assuming a correct rational inner predicate. The proof composes convergence with continuity for completeness, and uses order for soundness.
+
+\step{Equality obstruction.} Even for a single unrestricted setting with old requirement $1/2$, the slack of $y=1/2+x/2$ is $x/2$ for $x\in[0,1]$. A procedure affirming zero on interval replies $[0,1/(n+1)]$ must do so after finitely many replies. The same replies through the largest queried index fit a positive $x$ and can be continued by shrinking around it. Thus even a positive certificate of equality from arbitrary interval names cannot always terminate. Exact algebraic presentations on page 3 avoid this obstruction.
+\entry{For a two-copy binary example take only the two perfect singleton rows and move a uniform demand upward from $H_{(1/2,1/2)}(0)$. The same indistinguishability argument applies.}
+
+\page{A limitation of tagging the actual outcomes}
+The prediction cutoff applies to guess success. We now consider local postprocessing of the original answer of one receiver. Take two receivers sharing a maximally entangled state, with Alice independent and deterministic on one setting. Under any of the three single-active-partner conventions the simulated receiver marginal is local. Conversely every local receiver law with this Alice is simulable.
+
+\barbox{\textbf{Theorem 6.} There are finite quantum tables of increasing input and output sizes at distance at least $1/30$ from each of the three simulator sets. For any fixed $d$, after any setting-dependent local relabeling of the first receiver to at most $d$ answers, the distance tends uniformly to zero.}
+
+\step{Walsh experiments.} Let $G=\mathbb F_2^k$, $D=|G|$. Choose two lists of $N=D^6$ sign vectors $x,y\in\{\pm1\}^G$. An input selects a vector from its side's list. With componentwise multiplication, $v_a=x\chi_a$ and $u_b=y\chi_b$ are sign vectors indexed by Walsh characters. Use the real bases $v_a/\sqrt D$ and $u_b/\sqrt D$ on a maximally entangled pair. For $t_{ab}=\langle v_a,u_b\rangle^2/D$, the answer probability is $t_{ab}/D^2$, with uniform marginals.
+
+\step{Small correlation for every input pair.} Use independent uniform lists. Conditional on $x,y$, the normalized transition matrix $t_{ab}/D$ is convolution on $G$. By Walsh orthogonality its nonconstant eigenvalues are
+\[
+             D^{-1}\sum_{j\in G} z_j z_{j+h},\quad z=xy,\quad h\ne0 .
+\]
+Each is the mean of $D/2$ independent signs since the pairs repeat twice. Hoeffding and a union bound over $N^2(D-1)$ choices give maximum absolute eigenvalue $\delta_D=O(\sqrt{\log D/D})$ with probability tending to one. Here the randomness is in the choice of lists.
+
+Let $A$ be a fiber of the first answer map, of uniform mass $p_A$. The conditional probability of $A$ given the second answer differs from $p_A$ in uniform $L^2$ by at most $\delta_D\sqrt{p_A}$. Sum the $L^1$ errors over the fibers and divide by two. The tagged table is within
+\[
+                         \tfrac12\delta_D\sqrt d
+\]
+of the product of its marginals in every context. This is a single local table. Mixtures of relabelings preserve the bound by convexity, and further local processing cannot increase it.
+\entry{The maps may know the full lists and can differ across the receiver's own inputs. The result rules out a dimension-free bound uniform in the number of inputs for this form of relabeling.}
+
+\page{Why the original experiment is far from local}
+Take inputs uniformly and pay $\min(t_{ab},30)/30$ on answers $a,b$. A gap in expected payoff lower bounds maximum context TV. We show that the lists of page 11 can simultaneously give a constant gap.
+
+\step{Quantum payoff.} For any fixed answers and uniform random input vectors, $t$ has the law of $(\sum_{j=1}^D\epsilon_j)^2/D$ for independent signs. Hence $\EEv t^2=3-2/D$ and $\EEv t^3\le15$ by pairing the indices in the sixth moment. The mean quantum payoff over the random lists is
+\[
+ \EEv[t\min(t,30)]/30\ge (3-2/D-15/30)/30 .
+\]
+The empirical payoff concentrates around this mean. It averages $N^2$ numbers in $[0,1]$ with independent entries whenever the two pairs of list indices are disjoint on both sides, so its variance is at most $2/N$.
+
+\step{Uniform classical bound.} For any deterministic local strategy let $M$ be the average of $v_{a(x)}v_{a(x)}^\top$ over the first list and $M'$ its counterpart on the second list. The payoff is at most $\tr(MM')/(30D)$. We claim that with high probability $\|M-I\|_{\HS}=O(D^{1/4})$ for every selection of answers, and likewise for $M'$.
+
+Fix a real symmetric matrix $B$ of Hilbert--Schmidt norm one. For any $a$, the centered quadratic $q_a(x)=v_a^\top B v_a-\tr B$ has second moment at most two by independence of signs. The degree-two Bonami inequality $\|q\|_4\le3\|q\|_2$ gives
+\[
+ \EEv\max_a |q_a(x)|\le\left(\sum_a\EEv|q_a(x)|^4\right)^{1/4}
+                   \le 3\sqrt2 D^{1/4}.
+\]
+The maximum is bounded by $2D$. Hoeffding gives failure probability at most $\exp(-N/(2D^2))$ for exceeding this mean bound by one on a list. A $1/2$-net of the symmetric unit sphere has size at most $5^{D(D+1)/2}$. A union bound and the factor-two net estimate prove the claim for all choices, since the bound on the maximum precedes the choice of a local strategy.
+
+Both matrices have trace $D$, so $\tr(MM')\le D+O(\sqrt D)$. Local mixtures obey the same score bound. With probability tending to one all estimates hold together. The asymptotic payoff gap is at least $1.5/30$, hence exceeds $1/30$ for all sufficiently large $D$. This proves Theorem 6.
+\entry{This is a per-table loss separation. It does not exclude a different bounded-output experiment attaining a worst-case supremum, or a cutoff that depends on a fixed number of inputs.}
+
+\page{An exact TV classification from the same angle}
+Take a deterministic Alice with one input, a spectator with two binary settings, and a partner with any finite binary menu including two freely chosen original inputs. Impose arbitrary additional prediction rows $S$, including both perfect singletons. Extra reports are independent of the observed inputs. In each of the three simulator conventions the receiver marginal must be local, and every local law is feasible. Define
+\[
+ c_0=\sup_{b\in S}\left[x_b y_b-\sqrt{(1-x_b^2)(1-y_b^2)}\right]_+,\quad
+ x_b=(2b_1-1)_+,\qquad y_b=(2b_2-1)_+ .
+\]
+\barbox{\textbf{Theorem 7.} The worst optimal maximum-context TV error among passing experiments satisfies
+\[
+ E_{\rm fixed}=E_{\rm best}=E_{\rm switch}
+ = f(c_0),\qquad f(c)=\frac{\sqrt{2+2c}+\sqrt{2-2c}-2}{8}.
+\]}
+The region $K(c)$ consists of lower bounds on $(1+v_i\cdot r)/2$ with $\|r\|\le1$ and unit vectors of inner product $c$, by equality of nonnegative supports. Spherical caps of angular radii $\arccos x_b,\arccos y_b$ intersect just when the center angle is at most their sum. Negative requested biases can be raised to zero since $c\ge0$. Thus $c_0$ is the least feasible single angle cosine. For any passing mixture the mean $\bar c$ is feasible by concavity of $H_u(c)$ for every $u\ge0$.
+
+\step{Conditional binary laws.} Use the signed spectral law of $C$ from page 2. On $-1<s<1$, the conditional means of $A,B$ vanish. Indeed centralization gives $\rho(A)=\rho(BAB)$ locally on every spectral subset. Since $BAB=2CB-A$, the conditional means satisfy $m_A=s m_B$ and similarly $m_B=s m_A$. For each observed partner input use $D_\pm(Y)=\rho(F_\pm Y)$ on the von Neumann algebra of the copies. Restrict to spectral sets of $C$ and take Radon--Nikodym densities relative to its law. The densities of $D_+(1),D_+(A),D_+(B)$ have the form $p,z_1,z_2$. For a.e. $s$,
+\[
+ |u\cdot z|\le \min(p,1-p)\sqrt{u_1^2+u_2^2+2su_1u_2}\qquad(u\in\R^2).
+\]
+Apply the operator bound to both positive functionals, first on rational $u$. Positivity extends to the von Neumann algebra by normality. Thus each input mixes a centered binary law with correlations in the ellipse of inner product $s$, of weight $2\min(p,1-p)$, and a constant partner answer with the spectator uniform. At $s=\pm1$ the copies agree up to sign and the law is local.
+\entry{The densities concern the observed joint law with a spectator answer, so the copy can replace that spectator operator in the expectation. No simultaneous measurement of $C$ and the original partner input is required.}
+
+\page{A matching local approximation and a witness}
+For a centered binary receiver law let $e_{iy}$ be its correlations. It is local exactly when there is $t\in[0,1]$ with
+\[
+        |e_{1y}+e_{2y}|\le 2t,\qquad |e_{1y}-e_{2y}|\le 2(1-t)
+                    \quad\text{for all }y .
+\]
+Take $t$ to be the probability that the two hidden spectator answers agree. Conversely choose a fair first sign, repeat it with probability $t$, otherwise negate it. In the two sectors use partner responses correlated with the first sign by $(e_{1y}+e_{2y})/(2t)$ and $(e_{1y}-e_{2y})/(2(1-t))$, respectively. An empty sector can be omitted.
+
+\step{Upper bound.} At signed cosine $s$ put $a=\sqrt{2+2s}$ and $b=\sqrt{2-2s}$. Each centered conditional correlation pair has absolute sum at most $a$ and absolute difference at most $b$. Take $t=(2+a-b)/4$. Clip the sum and difference to the corresponding local intervals. At most one needs clipping, since their absolute values sum to at most two. Either change is at most $(a+b-2)/2$, hence each correlation moves at most $(a+b-2)/4$. Centered binary TV is half the correlation change.
+
+Use this same local spectator seed for all inputs, with each partner input independently applying its original mixture with a constant answer. This covers biased binary outputs as well. The conditional TV cost is at most $f(|s|)$. These formulas are measurable, so integrating gives a local law within
+\[
+                     \int f(c)\,d\nu(c)\le f(\bar c)\le f(c_0),
+\]
+using concavity and monotone decrease on $[0,1]$.
+
+\step{Lower bound.} Use the maximally entangled qubit with cosine $c_0$, which passes every row. Choose the two partner measurements along the normalized sum and difference directions, transposed. Their CHSH score is $\sqrt{2+2c_0}+\sqrt{2-2c_0}$. Every local score is at most two. Each of the four correlations changes by at most twice the maximum-context TV error. This gives the matching lower bound, with the zero case at $c_0=1$ immediate.
+
+\step{Rate.} If two menus in this class have cosine thresholds within $h$, the difference of their worst optimal errors is at most $\sqrt{2h}/8$, since the two square-root increments have opposite signs and the decreasing term dominates. One row attaining the maximal cosine threshold, together with the perfect copies, already fixes the exact worst TV for a compact menu.
+More directly, let $\delta=\sup_{b\in T}d_S(b)$. The source at $c_0(S)$ meets every row of $T$ within $\delta$. Each cap radius changes by at most $\arccos(1-\min(2\delta,1))$ on lowering a demand by $\delta$, by monotonicity of the absolute derivative of $\arccos$ on $[0,1)$. Hence $\arccos c_0(S)-\arccos c_0(T)$ is at most twice that amount. Since $f(\cos\theta)=(\cos(\theta/2)+\sin(\theta/2)-1)/4$ has derivative in $[0,1/8]$, one gets $E(S)-E(T)\le\arccos(1-\min(2\delta,1))/4$.
+
+\entry{This equality concerns the worst table under the given tests. An individual table with the same predictions can have a smaller distance. The deterministic Alice assumption is essential to the local reduction used here.}
+
+\page{Audit scope and further cases}
+\step{A second exact class for the signed game.} At one site with unrestricted finite answers, put $C_s=F_s\cup\{i:\lambda_{si}>0\}$. An upper bound for $J_F$ is the following linear program with variables $x_{si}\in[0,1]$ and $h\ge0$,
+\[
+ \max\Big(\sum_{si}\lambda_{si}x_{si}-h\Big),\quad
+ x_{si}=1\ (i\in F_s),\qquad h\ge\sum_{i\in C_s}w_i x_{si}\quad(\forall s).
+\]
+Indeed any optimized old report is an available new report. Suppose the $C_s$ are pairwise disjoint. At an optimum give vertex $i$ reliability $x_{si}$ in its unique block and zero elsewhere. The graph with all cross-block edges and no internal edges realizes the required block profiles with optimal support approaching the largest block price by the private-noise construction. Thus the linear program is exact. More generally this proof works if an optimizer uses consistent reliabilities on overlaps and every pairwise co-covered set is contained in some block. Untested vertices may be assigned zero reliability. The optimization takes a supremum over finite alphabet sizes.
+
+\step{Lean audit.} The fixed code revision is
+\par{\small\ttfamily\rev\par}
+The \src{SharedInterval}{interval module} checks endpoints, clipping, transfer of a strict predicate and finite-prefix ambiguity. The \src{SharedBins}{bin module} checks scalar radical estimates, the trial-square identities at a scalar point, weighted variance summation, error bookkeeping, the depth conversion, and a noncommutative projection marginal identity. The \href{\base/scripts/chsh/Bins.lean}{script} and \href{\base/scripts/chsh/bins.txt}{transcript} contain fourteen theorem types and their axiom dependencies.
+\begin{flushleft}\small\ttfamily
+lake build LeanSmallProblems.CHSHSharedBins\\
+lake env lean scripts/chsh/Bins.lean\\
+lake env leanchecker -v LeanSmallProblems.CHSHSharedInterval\\
+lake env leanchecker -v LeanSmallProblems.CHSHSharedBins
+\end{flushleft}
+
+\step{Limits.} The operator and moment proofs, reconstruction, graph theorems, TV formula and random-list separation are analytic. The rational certificate engine is a hypothesis of the interval theorem. A general effective depth, an elementary graph criterion for every number of sites, and a fixed-input TV cutoff remain unresolved here. No finite strategies were enumerated.
+
+\step{Background.} The two-projection algebra, anticommuting encodings, Walsh bases, Bernstein polynomials, and concentration tools are classical ingredients. For the Boolean hypercontractive inequality see R. O'Donnell, \emph{Analysis of Boolean Functions}, Ch.~9. The earlier notes contain further references on prediction with postmeasurement information and commuting moment hierarchies.
+\entry{This draft has not been independently refereed. Priority of the specific results has not been established.}
+\label{last}
+\end{document}
