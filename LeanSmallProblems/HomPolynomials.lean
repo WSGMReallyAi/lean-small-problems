@@ -40,6 +40,9 @@ public import LeanSmallProblems.HomPolynomials.Parity
 public import LeanSmallProblems.HomPolynomials.Pivot
 public import LeanSmallProblems.HomPolynomials.Ratio
 public import LeanSmallProblems.HomPolynomials.Incidence
+public import LeanSmallProblems.HomPolynomials.Regular
+public import LeanSmallProblems.HomPolynomials.Residual
+public import LeanSmallProblems.HomPolynomials.Marked
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
