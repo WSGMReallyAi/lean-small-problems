@@ -1,7 +1,7 @@
 """Choose a winner for ordered top-(n-2) reports using integer comparisons.
 
 Run with a JSON array of ballots on standard input. Candidate labels are
-0,...,n-1. See notes/top-k-all.md for the proof and the formalization scope.
+0,...,n-1. See notes/top-k-link.md (n >= 5) and notes/top-k-all.md (n = 3,4).
 """
 
 from collections import Counter
@@ -35,22 +35,31 @@ def winner(ballots: list[list[int]]) -> int:
             return x + 2 * y >= size
         if n == 4:
             return 2 * y * y >= (size - x) ** 2
-        return 500 * x + 703 * y >= 500 * size
+        return 20 * x + 27 * y >= 20 * size
 
     def safe_score(a: int, b: int) -> bool:
         ahead = sum(row[a] < row[b] for row in ranks)
         omitted = sum(row[a] == row[b] == k for row in ranks)
         return passes(ahead, ahead + omitted)
 
+    def keep_against(a: int, b: int) -> bool:
+        if n < 5:
+            return safe_score(a, b)
+        # h_ab >= 1 - L + L*t_b, with L = 27/20.
+        ahead = sum(row[a] < row[b] for row in ranks)
+        return 20 * ahead + 7 * size >= 27 * hits[b]
+
     low = {a for a in names if not passes(hits[a], hits[a])}
-    pool = {a for a in names if a not in low and all(safe_score(a, b) for b in low)}
+    pool = {a for a in names if a not in low and all(keep_against(a, b) for b in low)}
     if not pool:
         raise AssertionError("The matching bound rules out an empty initial pool.")
     while True:
         c = min(pool, key=lambda a: (hits[a], a))
-        if 2000 * hits[c] > 993 * size:
+        if n >= 5 and 500 * hits[c] > 259 * size:
             break
-        keep = {a for a in pool if a != c and safe_score(a, c)}
+        if n < 5 and 2000 * hits[c] > 993 * size:
+            break
+        keep = {a for a in pool if a != c and keep_against(a, c)}
         if not keep:
             return c
         pool = keep

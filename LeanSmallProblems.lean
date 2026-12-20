@@ -428,6 +428,7 @@ public import LeanSmallProblems.TopKAll
 public import LeanSmallProblems.TopKColumn
 public import LeanSmallProblems.TopKRoute
 public import LeanSmallProblems.TopKFlow
+public import LeanSmallProblems.TopKLink
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror

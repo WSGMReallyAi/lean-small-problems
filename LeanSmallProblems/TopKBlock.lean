@@ -98,19 +98,22 @@ lemma pair_cert : Cert (9 / 7) 0.28 0.44 := by
   have ha : X ≤ 2 * A := by linarith
   linarith [h ha]
 
-/-- Keep the realized coverage and internal omission mass together
-before applying any uniform cutoffs. -/
-lemma account (hk : k + 2 = n) (hl : 1 ≤ L) (h : Bad σ L S) :
-    ∃ w ∈ S, ∃ X A U D Z : ℝ, ∃ c ∈ S,
+/-- Keep the same ticket, winner and attack available for additional bounds. -/
+lemma account_for (hk : k + 2 = n) (hw : w ∈ S) (ht : Mirror.Ticket σ S w)
+    (hc : c ∈ S) (hne : w ≠ c) (v : Witness σ L w c) :
+    let X := v.x w
+    let A := X - v.M
+    let D i := inversion (σ.report i) v.x
+    let Z i := suffix (σ.report i) v.x w
+    let U i := (1 - hit (listed σ.report) w i) * D i
     let m := mass σ S - mass σ (S.erase w)
-    0 ≤ X ∧ 0 ≤ A ∧ A ≤ X ∧ 0 ≤ U ∧ L * D < Z ∧ X + U ≤ D + Z ∧
-    2 * (Z - D) ≤ m * X ∧ 2 * (Z - D) ≤ m * A + U ∧
-    A * cov σ w + (X - A) * Paths.h σ w c ≤ X - Z ∧
+    0 ≤ X ∧ 0 ≤ A ∧ A ≤ X ∧ 0 ≤ share σ U ∧
+    L * share σ D < share σ Z ∧ X + share σ U ≤ share σ D + share σ Z ∧
+    2 * (share σ Z - share σ D) ≤ m * X ∧
+    2 * (share σ Z - share σ D) ≤ m * A + share σ U ∧
+    A * cov σ w + (X - A) * Paths.h σ w c ≤ X - share σ Z ∧
     2 * (1 - cov σ w - Paths.h σ w c) ≤ m := by
   classical
-  obtain ⟨w,hw,ht⟩ := Mirror.ticket σ hk (size_one hl h)
-  obtain ⟨c,hc,e⟩ := h.2 w hw
-  obtain ⟨v⟩ := witness_nonneg (by linarith) e
   let X := v.x w
   let A := X - v.M
   let D (i) := inversion (σ.report i) v.x
@@ -182,11 +185,26 @@ lemma account (hk : k + 2 = n) (hl : 1 ≤ L) (h : Bad σ L S) :
       split
       next hi => linarith [show Z i ≤ v.M from v.cap i hi]
       linarith [hz i]
-  have hm' := support hk hw ht hc (edge_ne hl e)
-  refine ⟨w,hw,X,A,share σ U,share σ D,share σ Z,c,hc,hx,ha,
+  have hm' := support hk hw ht hc hne
+  refine ⟨hx,ha,
     sub_le_self _ v.nonneg,div_nonneg (sum_nonneg fun i _ => hu i) (by positivity),
     hf,hg,by linarith only [h₁],by linarith only [h₂],?_,hm'⟩
   rwa [show X - A = v.M by unfold A; ring]
+
+/-- Keep the realized coverage and internal omission mass together
+before applying any uniform cutoffs. -/
+lemma account (hk : k + 2 = n) (hl : 1 ≤ L) (h : Bad σ L S) :
+    ∃ w ∈ S, ∃ X A U D Z : ℝ, ∃ c ∈ S,
+    let m := mass σ S - mass σ (S.erase w)
+    0 ≤ X ∧ 0 ≤ A ∧ A ≤ X ∧ 0 ≤ U ∧ L * D < Z ∧ X + U ≤ D + Z ∧
+    2 * (Z - D) ≤ m * X ∧ 2 * (Z - D) ≤ m * A + U ∧
+    A * cov σ w + (X - A) * Paths.h σ w c ≤ X - Z ∧
+    2 * (1 - cov σ w - Paths.h σ w c) ≤ m := by
+  classical
+  obtain ⟨w,hw,ht⟩ := Mirror.ticket σ hk (size_one hl h)
+  obtain ⟨c,hc,e⟩ := h.2 w hw
+  obtain ⟨v⟩ := witness_nonneg (by linarith) e
+  exact ⟨w,hw,v.x w,v.x w - v.M,_,_,_,c,hc,account_for hk hw ht hc (edge_ne hl e) v⟩
 
 lemma peel (hk : k + 2 = n) (hl : 1 ≤ L) {d t₀ : ℝ} (cert : Cert L d t₀)
     (hs : ∀ a ∈ S, t₀ ≤ cov σ a) (h : Bad σ L S) :
