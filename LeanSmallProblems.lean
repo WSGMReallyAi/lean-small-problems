@@ -329,3 +329,5 @@ public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror
 public import LeanSmallProblems.TopKCut
+public import LeanSmallProblems.TopKJoint
+public import LeanSmallProblems.TopKTriple
