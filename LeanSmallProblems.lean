@@ -532,6 +532,11 @@ public import LeanSmallProblems.RotationAxisPair
 public import LeanSmallProblems.RotationAxisCalibrate
 public import LeanSmallProblems.RotationAxisIndex
 public import LeanSmallProblems.RotationAxisSpread
+public import LeanSmallProblems.RotationAxisNetwork
+public import LeanSmallProblems.RotationAxisDual
+public import LeanSmallProblems.RotationAxisEliminate
+public import LeanSmallProblems.RotationAxisResponse
+public import LeanSmallProblems.RotationAxisWitness
 public import LeanSmallProblems.RotationAxisLine
 public import LeanSmallProblems.RotationAxisEnds
 public import LeanSmallProblems.RotationAxisModes
