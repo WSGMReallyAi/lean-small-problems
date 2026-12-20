@@ -75,6 +75,11 @@ public import LeanSmallProblems.Erdos677Cuts
 public import LeanSmallProblems.Erdos677Match
 public import LeanSmallProblems.Erdos677Packets
 public import LeanSmallProblems.Erdos677Interpolate
+public import LeanSmallProblems.Erdos677Diagonal
+public import LeanSmallProblems.Erdos677Recurrence
+public import LeanSmallProblems.Erdos677Joint
+public import LeanSmallProblems.Erdos677Strip
+public import LeanSmallProblems.Erdos677Gap
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
