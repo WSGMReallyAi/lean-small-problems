@@ -1,0 +1,173 @@
+def CHSH.Quantum.Shared.Tree.correct.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} H] →
+    [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+      CHSH.Quantum.Op.{u_1} H → (truth hit : Prop) → [Decidable truth] → [Decidable hit] → CHSH.Quantum.Op.{u_1} H :=
+fun {H} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] P truth hit [Decidable truth] [Decidable hit] =>
+  ite.{u_1 + 1} truth P (ite.{u_1 + 1} hit (HSub.hSub.{u_1, u_1, u_1} LinearMap.id.{0, u_1} P) LinearMap.id.{0, u_1})
+def CHSH.Quantum.Shared.Tree.path.{u_1, u_2, u_3} : {H : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} H] →
+    [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+      {I : Type u_2} →
+        {S : Type u_3} →
+          (I → CHSH.Quantum.Op.{u_1} H) →
+            (truth : I → Prop) →
+              (hit : S → I → Prop) →
+                [DecidablePred.{u_2 + 1} truth] →
+                  [(s : S) → DecidablePred.{u_2 + 1} (hit s)] → S → I → CHSH.Quantum.Op.{u_1} H :=
+fun {H} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] {I} {S} P truth hit
+    [DecidablePred.{u_2 + 1} truth] [(s : S) → DecidablePred.{u_2 + 1} (hit s)] s i =>
+  CHSH.Quantum.Shared.Tree.correct.{u_1} (P i) (truth i) (hit s i)
+def CHSH.Quantum.Shared.Tree.charge.{u_1, u_2} : {H : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} H] →
+    [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+      {I : Type u_2} →
+        (I → CHSH.Quantum.Op.{u_1} H) → (truth : I → Prop) → [DecidablePred.{u_2 + 1} truth] → H → ℝ → I → ℝ :=
+fun {H} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] {I} P truth [DecidablePred.{u_2 + 1} truth] v b
+    i =>
+  ite.{1} (truth i) (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} v ((P i) v))) 2)
+    (HMul.hMul.{0, 0, 0} b (HPow.hPow.{0, 0, 0} (norm.{u_1} ((P i) v)) 2))
+inductive CHSH.Quantum.Shared.Tree.Split.{u_2} : {I : Type u_2} → [DecidableEq.{u_2 + 1} I] → ℕ → Finset.{u_2} I → Prop
+number of parameters: 2
+constructors:
+CHSH.Quantum.Shared.Tree.Split.leaf : ∀ {I : Type u_2} [inst : DecidableEq.{u_2 + 1} I] (d : ℕ) (i : I),
+  CHSH.Quantum.Shared.Tree.Split.{u_2} d (singleton.{u_2, u_2} i)
+CHSH.Quantum.Shared.Tree.Split.node : ∀ {I : Type u_2} [inst : DecidableEq.{u_2 + 1} I] {d : ℕ} {s t : Finset.{u_2} I},
+  Disjoint.{u_2} s t →
+    CHSH.Quantum.Shared.Tree.Split.{u_2} d s →
+      CHSH.Quantum.Shared.Tree.Split.{u_2} d t → CHSH.Quantum.Shared.Tree.Split.{u_2} (HAdd.hAdd.{0, 0, 0} d 1) (s ∪ t)
+@CHSH.Quantum.Shared.Tree.proj_no.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {P : CHSH.Quantum.Op.{u_1} H},
+  CHSH.Quantum.Shared.Reverse.Projection.{u_1} P →
+    CHSH.Quantum.Shared.Reverse.Projection.{u_1} (HSub.hSub.{u_1, u_1, u_1} LinearMap.id.{0, u_1} P)
+@CHSH.Quantum.Shared.Tree.proj_id.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H], CHSH.Quantum.Shared.Reverse.Projection.{u_1} LinearMap.id.{0, u_1}
+@CHSH.Quantum.Shared.Tree.correct_proj.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {P : CHSH.Quantum.Op.{u_1} H},
+  CHSH.Quantum.Shared.Reverse.Projection.{u_1} P →
+    ∀ (truth hit : Prop) [inst_2 : Decidable truth] [inst_3 : Decidable hit],
+      CHSH.Quantum.Shared.Reverse.Projection.{u_1} (CHSH.Quantum.Shared.Tree.correct.{u_1} P truth hit)
+@CHSH.Quantum.Shared.Tree.single.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {I : Type u_2}
+  {S : Type u_3} [inst_2 : Fintype.{u_3} S] (p : S → ℝ) (P : I → CHSH.Quantum.Op.{u_1} H) (truth : I → Prop)
+  (hit : S → I → Prop) [inst_3 : DecidablePred.{u_2 + 1} truth] [inst_4 : (s : S) → DecidablePred.{u_2 + 1} (hit s)]
+  (v : H) {b : ℝ},
+  Eq.{1} (∑ s, p s) 1 →
+    ∀ (i : I),
+      (¬truth i → LE.le.{0} (∑ s, ite.{1} (hit s i) (p s) 0) b) →
+        LE.le.{0}
+          (∑ s,
+            HMul.hMul.{0, 0, 0} (p s)
+              (HPow.hPow.{0, 0, 0}
+                (norm.{u_1}
+                  (HSub.hSub.{u_1, u_1, u_1} v ((CHSH.Quantum.Shared.Tree.path.{u_1, u_2, u_3} P truth hit s i) v)))
+                2))
+          (CHSH.Quantum.Shared.Tree.charge.{u_1, u_2} P truth v b i)
+@CHSH.Quantum.Shared.Tree.decode.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {I : Type u_2}
+  {S : Type u_3} [inst_2 : Fintype.{u_3} S] (p : S → ℝ) (P : I → CHSH.Quantum.Op.{u_1} H) (truth : I → Prop)
+  (hit : S → I → Prop) [inst_3 : DecidablePred.{u_2 + 1} truth] [inst_4 : (s : S) → DecidablePred.{u_2 + 1} (hit s)]
+  (v : H) {b : ℝ},
+  Eq.{1} (∑ s, p s) 1 →
+    (∀ (s : S), LE.le.{0} 0 (p s)) →
+      (∀ (i : I), CHSH.Quantum.Shared.Reverse.Projection.{u_1} (P i)) →
+        (∀ (i : I), ¬truth i → LE.le.{0} (∑ s, ite.{1} (hit s i) (p s) 0) b) →
+          ∀ (l : List.{u_2} I),
+            LE.le.{0}
+              (∑ s,
+                HMul.hMul.{0, 0, 0} (p s)
+                  (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (inner.{0, u_1} ℝ v v))
+                    (HMul.hMul.{0, 0, 0} 2
+                      (inner.{0, u_1} ℝ
+                        ((CHSH.Quantum.Shared.Reverse.cascade.{u_1, u_2}
+                            (CHSH.Quantum.Shared.Tree.path.{u_1, u_2, u_3} P truth hit s) l)
+                          v)
+                        v))))
+              (HMul.hMul.{0, 0, 0} 4
+                (List.sum.{0} (List.map.{u_2, 0} (CHSH.Quantum.Shared.Tree.charge.{u_1, u_2} P truth v b) l)))
+@CHSH.Quantum.Shared.Tree.aggregate.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I]
+  (cost : Finset.{u_1} I → ℝ) (leaf fee : I → ℝ),
+  (∀ (i : I), LE.le.{0} 0 (fee i)) →
+    (∀ (i : I), LE.le.{0} (cost (singleton.{u_1, u_1} i)) (leaf i)) →
+      (∀ (s t : Finset.{u_1} I),
+          Disjoint.{u_1} s t →
+            LE.le.{0} (cost (s ∪ t))
+              (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (cost s) (cost t)) (∑ i ∈ s ∪ t, fee i))) →
+        ∀ {s : Finset.{u_1} I} {d : ℕ},
+          CHSH.Quantum.Shared.Tree.Split.{u_1} d s →
+            LE.le.{0} (cost s) (HAdd.hAdd.{0, 0, 0} (∑ i ∈ s, leaf i) (HMul.hMul.{0, 0, 0} (↑d) (∑ i ∈ s, fee i)))
+@CHSH.Quantum.Shared.Tree.thin.{u_1,
+    u_2} : ∀ {I : Type u_1} {S : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : Fintype.{u_2} S] (p : S → ℝ)
+  (keep : S → I → ℝ) (term : I → ℝ) (cost : S → ℝ),
+  (∀ (s : S), LE.le.{0} 0 (p s)) →
+    (∀ (i : I), Eq.{1} (∑ s, HMul.hMul.{0, 0, 0} (p s) (keep s i)) (1 / 2)) →
+      (∀ (s : S), LE.le.{0} (∑ i, HMul.hMul.{0, 0, 0} (keep s i) (term i)) (cost s)) →
+        LE.le.{0} (∑ i, term i) (HMul.hMul.{0, 0, 0} 2 (∑ s, HMul.hMul.{0, 0, 0} (p s) (cost s)))
+CHSH.Quantum.Shared.Tree.coin : ∀ (before after fine mean p fee : ℝ),
+  Eq.{1} (HSub.hSub.{0, 0, 0} before after) (HSub.hSub.{0, 0, 0} fine mean) →
+    LE.le.{0} fine fee →
+      LE.le.{0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p) fee) mean →
+        LE.le.{0} (HSub.hSub.{0, 0, 0} before after) (HMul.hMul.{0, 0, 0} p fee)
+@CHSH.Quantum.Shared.Batch.Test.two_costs.{u_1,
+    u_2} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] (T : CHSH.Quantum.Shared.Batch.Test.{u_1, u_2} H B) {W : CHSH.Quantum.Op.{u_1} H},
+  CHSH.Quantum.Shared.Batch.Test.Compatible.{u_1, u_2} T W →
+    (∀ (z : H), LE.le.{0} (norm.{u_1} (W z)) (norm.{u_1} z)) →
+      ∀ (v : H),
+        LE.le.{0}
+          (HSub.hSub.{0, 0, 0} (inner.{0, u_1} ℝ v (W v))
+            (inner.{0, u_1} ℝ v ((CHSH.Quantum.Shared.Batch.Test.K.{u_1, u_2} T) (W v))))
+          (HMul.hMul.{0, 0, 0} 2
+            (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.Batch.Test.err.{u_1, u_2} T v)
+              (CHSH.Quantum.Shared.Batch.Test.errR.{u_1, u_2} T v)))
+@CHSH.Quantum.Shared.Batch.Test.pool.{u_1,
+    u_2} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] {l : List.{max u_2 u_1} (CHSH.Quantum.Shared.Batch.Test.{u_1, u_2} H B)},
+  CHSH.Quantum.Shared.Batch.Test.Across.{u_1, u_2} l →
+    ∀ (v : H),
+      LE.le.{0}
+        (HSub.hSub.{0, 0, 0} (inner.{0, u_1} ℝ v v)
+          (inner.{0, u_1} ℝ v ((CHSH.Quantum.Shared.Batch.Test.product.{u_1, u_2} l) v)))
+        (HMul.hMul.{0, 0, 0} 2
+          (List.sum.{0}
+            (List.map.{max u_1 u_2, 0}
+              (fun S =>
+                HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.Batch.Test.err.{u_1, u_2} S v)
+                  (CHSH.Quantum.Shared.Batch.Test.errR.{u_1, u_2} S v))
+              l)))
+@CHSH.Quantum.Shared.Batch.Test.pooled_tv.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {B : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} B] {l : List.{max u_2 u_1} (CHSH.Quantum.Shared.Batch.Test.{u_1, u_2} H B)},
+  CHSH.Quantum.Shared.Batch.Test.Across.{u_1, u_2} l →
+    ∀ (v : H) {Z : Type u_3} [inst_3 : Fintype.{u_3} Z] (x y : Z → H),
+      Eq.{1} (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (x z)) 2) 1 →
+        Eq.{1} (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (y z)) 2) 1 →
+          LE.le.{0} (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} (x z) (y z))) 2)
+              (HMul.hMul.{0, 0, 0} 2
+                (HSub.hSub.{0, 0, 0} (inner.{0, u_1} ℝ v v) (CHSH.Quantum.Shared.Batch.Test.paired.{u_1, u_2} l v v))) →
+            LE.le.{0}
+              (HPow.hPow.{0, 0, 0}
+                (HDiv.hDiv.{0, 0, 0}
+                  (∑ z,
+                    abs.{0}
+                      (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (x z)) 2)
+                        (HPow.hPow.{0, 0, 0} (norm.{u_1} (y z)) 2)))
+                  2)
+                2)
+              (HMul.hMul.{0, 0, 0} 4
+                (List.sum.{0}
+                  (List.map.{max u_1 u_2, 0}
+                    (fun S =>
+                      HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.Batch.Test.err.{u_1, u_2} S v)
+                        (CHSH.Quantum.Shared.Batch.Test.errR.{u_1, u_2} S v))
+                    l)))
+'CHSH.Quantum.Shared.Tree.proj_no' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tree.proj_id' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tree.correct_proj' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tree.single' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tree.decode' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tree.aggregate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tree.thin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tree.coin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.two_costs' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.pool' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Batch.Test.pooled_tv' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

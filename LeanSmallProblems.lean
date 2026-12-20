@@ -64,6 +64,7 @@ public import LeanSmallProblems.CHSHSharedBatch
 public import LeanSmallProblems.CHSHSharedPacking
 public import LeanSmallProblems.CHSHSharedStitch
 public import LeanSmallProblems.CHSHSharedTag
+public import LeanSmallProblems.CHSHSharedTree
 public import LeanSmallProblems.CHSHSharedPolygon
 public import LeanSmallProblems.CHSHSharedProfile
 public import LeanSmallProblems.CHSHSharedGame
