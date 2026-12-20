@@ -69,6 +69,7 @@ public import LeanSmallProblems.CHSHSharedReduce
 public import LeanSmallProblems.CHSHSharedDensity
 public import LeanSmallProblems.CHSHSharedLoss
 public import LeanSmallProblems.CHSHSharedGraph
+public import LeanSmallProblems.CHSHSharedPrices
 public import LeanSmallProblems.CHSHSharedPolygon
 public import LeanSmallProblems.CHSHSharedProfile
 public import LeanSmallProblems.CHSHSharedGame

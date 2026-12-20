@@ -1,0 +1,91 @@
+def CHSH.Quantum.Shared.Prices.balanced.{u_1, u_3} : {E : Type u_1} →
+  [inst : AddCommGroup.{u_1} E] →
+    [inst_1 : Module.{0, u_1} ℝ E] → E → (I : Type u_3) → [Fintype.{u_3} I] → Submodule.{0, max u_1 u_3} ℝ (I → E) :=
+fun {E} [AddCommGroup.{u_1} E] [Module.{0, u_1} ℝ E] u I [Fintype.{u_3} I] =>
+  Submodule.mk.{0, max u_1 u_3}
+    (AddSubmonoid.mk.{max u_1 u_3}
+      (AddSubsemigroup.mk.{max u_1 u_3}
+        (Set.ofPred.{max u_1 u_3} fun x => ∃ t, Eq.{u_1 + 1} (∑ i, x i) (HSMul.hSMul.{0, u_1, u_1} t u)) ⋯)
+      ⋯)
+    ⋯
+def CHSH.Quantum.Shared.Prices.payoff.{u_1, u_2} : {E : Type u_1} →
+  {I : Type u_2} →
+    [inst : AddCommGroup.{u_1} E] →
+      [inst_1 : Module.{0, u_1} ℝ E] →
+        [Fintype.{u_2} I] →
+          (I → LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) E ℝ) →
+            LinearMap.{0, 0, max u_1 u_2, 0} (RingHom.id.{0} ℝ) (I → E) ℝ :=
+fun {E} {I} [AddCommGroup.{u_1} E] [Module.{0, u_1} ℝ E] [Fintype.{u_2} I] f =>
+  LinearMap.mk.{0, 0, max u_1 u_2, 0} (AddHom.mk.{max u_1 u_2, 0} (fun x => ∑ i, (f i) (x i)) ⋯) ⋯
+@CHSH.Quantum.Shared.Prices.scaled.{u_1,
+    u_2} : ∀ {E : Type u_1} {I : Type u_2} [inst : AddCommGroup.{u_1} E] [inst_1 : Module.{0, u_1} ℝ E]
+  [inst_2 : Fintype.{u_2} I] [inst_3 : PartialOrder.{u_1} E] [IsOrderedAddMonoid.{u_1} E] [PosSMulMono.{0, u_1} ℝ E]
+  (u : E) (ρ : LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) E ℝ),
+  Eq.{1} (ρ u) 1 →
+    (∀ (v : E), LE.le.{u_1} 0 v → LE.le.{0} 0 (ρ v)) →
+      ∀ (f : I → LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) E ℝ) (b : ℝ),
+        (∀ (x : I → E),
+            LE.le.{max u_1 u_2} 0 x →
+              Eq.{u_1 + 1} (∑ i, x i) u → LE.le.{0} ((CHSH.Quantum.Shared.Prices.payoff.{u_1, u_2} f) x) b) →
+          ∀ (x : I → E),
+            LE.le.{max u_1 u_2} 0 x →
+              ∀ (t : ℝ),
+                Eq.{u_1 + 1} (∑ i, x i) (HSMul.hSMul.{0, u_1, u_1} t u) →
+                  LE.le.{0} ((CHSH.Quantum.Shared.Prices.payoff.{u_1, u_2} f) x) (HMul.hMul.{0, 0, 0} t b)
+@CHSH.Quantum.Shared.Prices.majorant.{u_1,
+    u_2} : ∀ {E : Type u_1} {I : Type u_2} [inst : AddCommGroup.{u_1} E] [inst_1 : Module.{0, u_1} ℝ E]
+  [inst_2 : Fintype.{u_2} I] [inst_3 : PartialOrder.{u_1} E] [IsOrderedAddMonoid.{u_1} E] [PosSMulMono.{0, u_1} ℝ E]
+  [Nonempty.{u_2 + 1} I] (u : E) (ρ : LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) E ℝ),
+  Eq.{1} (ρ u) 1 →
+    (∀ (v : E), LE.le.{u_1} 0 v → LE.le.{0} 0 (ρ v)) →
+      (∀ (y : I → E), ∃ t, ∀ (i : I), LE.le.{u_1} 0 (HAdd.hAdd.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} t u) (y i))) →
+        ∀ (f : I → LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) E ℝ) (b : ℝ),
+          (∀ (x : I → E),
+              LE.le.{max u_1 u_2} 0 x →
+                Eq.{u_1 + 1} (∑ i, x i) u → LE.le.{0} ((CHSH.Quantum.Shared.Prices.payoff.{u_1, u_2} f) x) b) ↔
+            ∃ g, Eq.{1} (g u) b ∧ ∀ (i : I) (v : E), LE.le.{u_1} 0 v → LE.le.{0} ((f i) v) (g v)
+@CHSH.Quantum.Shared.Prices.rescale.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (edge : I → I → Prop)
+  (r y : I → ℝ),
+  (∀ (i : I), LT.lt.{0} 0 (r i)) →
+    ((Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.Loss.envelope.{u_1} (CHSH.Quantum.Shared.Graph.menu.{u_1} edge))
+        fun i => HSub.hSub.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} (y i) (r i))) ↔
+      ∀ (w : I → ℝ),
+        (∀ (i : I), LE.le.{0} 0 (w i)) →
+          ∀ (L : ℝ),
+            (∀ (S : Finset.{u_1} I),
+                CHSH.Quantum.Shared.Graph.Free.{u_1} edge S → LE.le.{0} (∑ i ∈ S, HMul.hMul.{0, 0, 0} (w i) (r i)) L) →
+              LE.le.{0} (∑ i, HMul.hMul.{0, 0, 0} (w i) (y i)) L)
+@CHSH.Quantum.Shared.Prices.weighted_noise.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (r w actual ideal : I → ℝ),
+  (∀ (i : I), LE.le.{0} 0 (w i)) →
+    ∀ (L δ ε : ℝ),
+      LE.le.{0} (∑ i, w i) 1 →
+        LE.le.{0} 0 δ →
+          (∀ (i : I), LE.le.{0} (actual i) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (r i) (ideal i)) δ)) →
+            LE.le.{0} (∑ i, HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (w i) (r i)) (ideal i)) (HAdd.hAdd.{0, 0, 0} L ε) →
+              LE.le.{0} (∑ i, HMul.hMul.{0, 0, 0} (w i) (actual i)) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} L ε) δ)
+@CHSH.Quantum.Shared.Prices.flags.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (p first second reserve : I → ℝ),
+  (∀ (i : I), LE.le.{0} 0 (p i)) →
+    Eq.{1} (∑ i, p i) 1 →
+      (∀ (i : I), LE.le.{0} (HAdd.hAdd.{0, 0, 0} (first i) (second i)) (HAdd.hAdd.{0, 0, 0} 1 (reserve i))) →
+        LE.le.{0} (85 / 100) (∑ i, HMul.hMul.{0, 0, 0} (p i) (first i)) →
+          LE.le.{0} (85 / 100) (∑ i, HMul.hMul.{0, 0, 0} (p i) (second i)) →
+            LE.le.{0} (70 / 100) (∑ i, HMul.hMul.{0, 0, 0} (p i) (reserve i))
+CHSH.Quantum.Shared.Prices.gap : LT.lt.{0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 5 √17) 2)
+  (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (99 / 100)) (70 / 100))
+@CHSH.Quantum.Shared.Prices.qubit.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (P Q : CHSH.Quantum.Op.{u_1} H),
+  CHSH.Quantum.Shared.Reverse.Projection.{u_1} P →
+    CHSH.Quantum.Shared.Reverse.Projection.{u_1} Q →
+      (∀ (v : H),
+          Eq.{u_1 + 1} (HAdd.hAdd.{u_1, u_1, u_1} (P (Q v)) (Q (P v)))
+            (HSub.hSub.{u_1, u_1, u_1} (HAdd.hAdd.{u_1, u_1, u_1} (P v) (Q v)) (HSMul.hSMul.{0, u_1, u_1} (1 / 2) v))) →
+        ∀ (v : H),
+          LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (inner.{0, u_1} ℝ v (P v))) (inner.{0, u_1} ℝ v (Q v)))
+            (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 5 √17) 2) (inner.{0, u_1} ℝ v v))
+'CHSH.Quantum.Shared.Prices.scaled' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Prices.majorant' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Prices.rescale' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Prices.weighted_noise' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Prices.flags' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Prices.gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Prices.qubit' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
