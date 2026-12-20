@@ -24,23 +24,22 @@ def costAt (σ : Profile k n) (w : Fin n) (L : ℝ) (P : σ.voters → Prop)
 
 variable [NeZero n]
 
-/-- Charge any event on which a listed winner precedes a zero, or an
-omitted winner shares the omission with a zero. -/
-lemma event_bound (hl : 1 ≤ L) {q : ℝ} (hw : q ≤ (1 + L) * cov σ w)
+lemma event_rows (hl : 0 ≤ L)
     {x : Fin n → ℝ} (hx : ∀ i, 0 ≤ x i)
     (P : σ.voters → Prop) [DecidablePred P]
     (hP : ∀ i, P i → ∃ c, x c = 0 ∧
       (w ∈ listed σ.report i → Above (σ.report i) w c) ∧
-      (w ∉ listed σ.report i → c ∉ listed σ.report i))
-    (hq : q ≤ share σ (costAt σ w L P)) :
-    Joint.margin σ L w x ≤ (1 - q) * x w := by
+      (w ∉ listed σ.report i → c ∉ listed σ.report i)) :
+    ∃ M, 0 ≤ M ∧ M ≤ x w ∧ ∀ i,
+      (x w - M) * ((1 + L) * hit (listed σ.report) w i) + M * costAt σ w L P i ≤
+      x w - (suffix (σ.report i) x w - L * inversion (σ.report i) x) := by
   let g (i : σ.voters) := if w ∈ listed σ.report i then suffix (σ.report i) x w else 0
   obtain ⟨j,_,hj⟩ := exists_max_image univ g univ_nonempty
   have hm : 0 ≤ g j := by
     unfold g; split
     · exact le_inf' _ _ fun a _ => hx a
     exact le_rfl
-  have hl : g j ≤ x w := by
+  have hle : g j ≤ x w := by
     unfold g; split
     · exact suffix_le (Or.inl rfl)
     exact hx _
@@ -60,22 +59,35 @@ lemma event_bound (hl : 1 ≤ L) {q : ℝ} (hw : q ≤ (1 + L) * cov σ w)
         have h₁ := (suffix_le (x := x) (Or.inr ha)).trans_eq hc₀
         have h₂ := inversion_ge (x := x) ha
         rw [hc₀,sub_zero] at h₂
-        linarith only [h₁,mul_le_mul_of_nonneg_left h₂ (by linarith : 0 ≤ L)]
+        linarith only [h₁,mul_le_mul_of_nonneg_left h₂ hl]
       rw [hit,ite_eq_right hwi]
       have hm' : g j ≤ inversion (σ.report i) x := by
         unfold g; split
         next hwj => exact pay σ hwj (hci hwi) hc₀
         next => exact hd
-      linarith only [hs,mul_le_mul_of_nonneg_left hm' (by linarith : 0 ≤ L)]
+      linarith only [hs,mul_le_mul_of_nonneg_left hm' hl]
     next =>
       by_cases hwi : w ∈ listed σ.report i
       · rw [hit,ite_eq_left hwi]
         have he := hj i (mem_univ _)
         rw [show g i = suffix (σ.report i) x w from ite_eq_left hwi] at he
         nlinarith only [he,mul_le_mul_of_nonneg_left (show x w - g j ≤
-          inversion (σ.report i) x by linarith only [he,hg]) (by linarith : 0 ≤ L)]
+          inversion (σ.report i) x by linarith only [he,hg]) hl]
       rw [hit,ite_eq_right hwi]
       nlinarith
+  exact ⟨g j,hm,hle,hi⟩
+
+/-- Charge any event on which a listed winner precedes a zero, or an
+omitted winner shares the omission with a zero. -/
+lemma event_bound (hl : 1 ≤ L) {q : ℝ} (hw : q ≤ (1 + L) * cov σ w)
+    {x : Fin n → ℝ} (hx : ∀ i, 0 ≤ x i)
+    (P : σ.voters → Prop) [DecidablePred P]
+    (hP : ∀ i, P i → ∃ c, x c = 0 ∧
+      (w ∈ listed σ.report i → Above (σ.report i) w c) ∧
+      (w ∉ listed σ.report i → c ∉ listed σ.report i))
+    (hq : q ≤ share σ (costAt σ w L P)) :
+    Joint.margin σ L w x ≤ (1 - q) * x w := by
+  obtain ⟨M,hm,hl,hi⟩ := event_rows (by linarith : 0 ≤ L) hx P hP
   have he := TwoOmissions.mono σ hi
   rw [avg_add,avg_mul,avg_mul,avg_mul,avg_sub,avg_const] at he
   unfold Joint.margin

@@ -405,6 +405,8 @@ public import LeanSmallProblems.TopKLocalPrice
 public import LeanSmallProblems.TopKSmallPolar
 public import LeanSmallProblems.TopKRealize
 public import LeanSmallProblems.TopKAll
+public import LeanSmallProblems.TopKColumn
+public import LeanSmallProblems.TopKRoute
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror
