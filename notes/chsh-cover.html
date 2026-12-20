@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>精确模拟和近似模拟的分支成本</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:32px 18px;background:#f6f7f3;color:#162f46;font:16px/1.65 system-ui,sans-serif}h1{font-size:clamp(23px,4vw,34px);line-height:1.35;margin:.25em auto}p{margin:.55em auto}h2{font-size:20px;margin:0}strong,output{color:#006e69}b{font-weight:600}small{color:#485e72}section{border:1px solid #dae3e4;background:white;border-radius:14px;padding:18px;margin:14px auto}label{display:flex;justify-content:space-between}input{width:100%;accent-color:#006e69;margin:10px auto 16px}button{color:#005950;background:#eff8f6;border:1px solid #a5cdc8;padding:5px 12px;margin:4px 2px;border-radius:6px;cursor:pointer;font:inherit}button:hover{background:#d2efec}output{font-weight:680;font-variant-numeric:tabular-nums}.metric{font-size:1.45em;display:block}.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}.grid div{background:#edf5f3;border-radius:8px;padding:10px 14px}svg{display:block;width:100%;max-width:690px;margin:auto;font:15px system-ui;overflow:visible}#law{display:block;margin:.8em 0;font-size:.95em;color:#364e63} @media(max-width:500px){body{font-size:14px;padding:22px 12px}section{padding:14px}.grid{grid-template-columns:1fr}svg{font-size:18px}}
+</style>
+<main>
+<strong>量子信息　/　分支数与误差</strong>
+<h1>精确模拟需要多少次选择？</h1>
+<p>这里使用两位接收者和均匀权重的标量例子，允许两人轮换。行输入为 n 个符号组成的字符串，列输入为 n 个位置或一个参考位置。可见度固定为 1。</p>
+<section>
+<label for="n">符号数 n <output id="nv"></output></label>
+<input id="n" type="range" min="2" max="20" value="6">
+<div class="grid"><div>观测表尺寸<output id="size" class="metric"></output></div><div>精确模拟最少分支<output id="exact" class="metric"></output></div></div>
+<p id="entry"></p>
+<small>精确分支数等于 2ⁿ。行数也按这个速度增长。分支按翻转输出前的向量混合项计数。</small>
+</section>
+<section>
+<h2>如果可以容忍一点误差</h2>
+<label for="num">分支预算 N（对数滑杆）<output id="numv"></output></label>
+<input id="num" type="range" min="0" max="6" step="any" value="0">
+<button id="one">一个分支</button><button id="flat">平台末端</button><button id="half">一半预算</button><button id="all">精确预算</button>
+<svg viewBox="0 0 560 236" role="img" aria-label="最优 TV 在平台区间固定，之后仅标示误差范围，最终为零">
+<path fill="none" stroke="#9aaeb8" d="M55 26V181H520"/>
+<rect id="unknown" y="48" height="133" fill="#f7edd8"/>
+<path id="cap" fill="none" stroke="#a97131" stroke-dasharray="5 5"/>
+<path id="plateau" stroke="#006e69" stroke-width="4"/>
+<path id="guide" stroke="#435f74" stroke-width="2" stroke-dasharray="3 3"/>
+<path id="band" stroke="#c7501c" stroke-width="5"/>
+<circle id="mark" fill="#bd4419" r="5"/>
+<circle cx="520" cy="181" r="4" fill="#006e69"/>
+<g fill="#162f46">
+<text x="55" y="25">TV</text><text x="46" y="53" text-anchor="end">1/M</text><text x="46" y="187" text-anchor="end">0</text>
+<text x="55" y="206" text-anchor="middle">1</text><text id="end" y="206" text-anchor="middle">n</text><text x="520" y="206" text-anchor="middle">M</text>
+<text x="286" y="230" text-anchor="middle">分支数 N　/　对数轴</text>
+<text id="key" y="112" text-anchor="middle">中间段待解</text></g>
+</svg>
+<small>绿色标出已证明的精确值。浅黄色只标示待解区间，橙色竖线给当前预算下的误差界。M 为总行数。</small>
+<div aria-live="polite"><b id="state"></b><output id="val" class="metric"></output><p id="why"></p></div>
+</section>
+<section><h2>差距从哪里来？</h2>
+<p>精确时，每个满分分支的参考列都只有一个负号。要实现均匀权重，负号必须覆盖全部 M 个位置。允许 TV 为 1/M 时，一位伙伴只需保留参考列，普通列统一输出零相关。</p>
+<p>低于 1/M 的误差会强制保留普通列的全部行符号，从而要求矩阵的秩至少为 n+1。这解释了最初 n 个分支为何都不能改善误差。</p>
+<small>英文稿第 6 至 10 页。精确分支数已由 Lean 核验。近似平台和中间区间的界为纸笔证明。界面按公式计算，未搜索符号模式。</small>
+</section></main>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x===0?'0':Number(x.toPrecision(7)).toString(),set=(id,a,v)=>$(id).setAttribute(a,v);
+function show(N){
+ let n=+$('n').value,M=2**n,x=55+465*Math.log2(N)/n,xn=55+465*Math.log2(n)/n;
+ $('nv').value=n;$('numv').value=N;$('num').max=n;$('num').value=Math.log2(N);
+ $('size').value=M+' × '+(n+1);$('exact').value=M;
+ $('entry').textContent='参考列为 '+fmt(1-2/M)+'，其余各列的绝对值为 '+fmt(2/M)+'。';
+ set('end','x',xn);set('key','x',(xn+520)/2);set('unknown','x',xn);set('unknown','width',520-xn);
+ set('plateau','d','M55 48H'+xn);set('cap','d','M'+xn+' 48H520');
+ set('guide','d','M'+x+' 36V181');
+ let lo=N<=n?1/M:(1-N/M)/((3*n-1)*M),hi=Math.min(1/M,(1-N/M)/2);
+ let ly=181-133*lo*M,hy=181-133*hi*M;
+ set('mark','cx',x);set('mark','cy',ly);set('mark','visibility',hi===lo?'visible':'hidden');
+ set('band','d','M'+x+' '+ly+'V'+hy);
+ $('state').textContent=lo===hi?'最优 TV':'最优 TV 的已证范围';
+ $('val').value=lo===hi?fmt(lo):fmt(lo)+' 至 '+fmt(hi);
+ $('why').textContent=N<=n?'处在秩下界决定的平台内。增加到第 n 个分支仍然无法改善。':N===M?'已经达到精确预算，每个符号模式分配一个分支。':'下界来自被省略的概率质量，上界取保留参考列或删去小权重分支两种办法中较好的结果。';
+}
+$('n').oninput=()=>show(1);
+$('num').oninput=()=>show(Math.round(2**(+$('num').value)));
+$('one').onclick=()=>show(1);$('flat').onclick=()=>show(+$('n').value);
+$('half').onclick=()=>show(2**(+$('n').value-1));$('all').onclick=()=>show(2**(+$('n').value));
+show(1)
+</script></html>

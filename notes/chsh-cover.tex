@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Counting branches by linear tests},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{5a5a9616693b3e1a91fbc41e3f3e3509cd4d8578}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}BRANCH COUNTS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\supp}{\operatorname{supp}}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad FULL BINARY OUTPUT LAWS}\par
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Counting branches by linear tests\par}
+\medskip
+{\large A common choice of signs, finite obstructions and a sharp exponential example\par}
+\medskip
+
+A shared random seed chooses a quantum partner for Alice. How many terms does one need in a mixture when that partner can change? We count vector atoms before output symmetrization. The inputs and the observed part of the menu can be arbitrary.
+
+\barbox{\textbf{A covering criterion.} Each linear test accepts a set of choices of partner and spectator sign functions. The minimum number of vector atoms equals the least number of choices meeting all those sets. The response and error may vary from test to test. A successful cover guarantees common probabilities and responses for the entire target.}
+
+\step{Finite witnesses.} For a fixed budget $N$, failure always has a finite witness, even with uncountably many observed rows. This applies to partial menus, individual errors, visibilities and restrictions on the owner of each term. No uniform bound on the number of witness rows is asserted.
+
+\step{A family forcing every sign pattern.} For two receivers with $M=2^n$ and $n+1$ inputs respectively, $n\ge2$, we construct scalar tables indexed by a probability vector $q$ of length $M$. The exact cost is
+\[
+                       |\supp q|.
+\]
+In particular $M$ branches can be necessary even with switching. Every feasible scalar table on this menu admits $M$ terms when the first receiver is eligible. We extend the sharp bound to multiple spectator alphabets via a binary incidence rank.
+
+\step{Sensitivity.} For uniform $q$ and both receivers allowed, a single atom attains TV $1/M$. No budget $1\le N\le n$ can do better. For smaller error we give bounds from the tail of $q$. This example distinguishes exact cost from approximation at fixed accuracy.
+
+\entry{Pages 2--5 establish the general criterion. Pages 6--10 construct and analyze the examples. Page 11 gives the verification boundary. No claim of priority.}
+
+\page{What a branch costs}
+There are finitely many receivers $J$, with $m=|J|\ge1$. The observed rows $i\in I$ specify profiles $s_i\in\prod_j Y_j$. The input sets are nonempty. They and $I$ may be infinite. For unit directions $z$ in a finite-dimensional real Euclidean space $E$ we prescribe full binary parity laws on signs $a,b_j$ by
+\[
+ P_X(a,b\mid z,i)=2^{-m-1}(1+a\textstyle\prod_j b_j\ip{z}{X_i}),
+ \qquad \|X_i\|\le1.
+\]
+The list $D\subseteq J$ is nonempty. A \emph{label} $p=(k,d)$ consists of an active partner $k\in D$ and spectator functions $d_j:Y_j\to\{-1,1\}$ for $j\ne k$. Write
+\[
+ \chi_i(p)=\prod_{j\ne k}d_j(s_i(j)),\quad
+ A_p(u)_i=\chi_i(p)u(s_i(k)),\quad \|u(y)\|\le1 .
+\]
+A vector atom consists of $p$ and $u$. A budget of $N\ge1$ means one label and one response per slot, with weights $w_l\ge0$, $\sum_{l=1}^N w_l=1$. The reconstructed table is $W=\sum_l w_l A_{p_l}(u_l)$. Labels may repeat and slots may have zero weight. A specified set $\cL\subseteq J^N$ can restrict the tuple of active partners. For example a list budget $b$ requires at most $b$ distinct entries. Per-owner upper bounds with unused slots can equivalently be imposed by choosing a suitable shorter tuple.
+
+\step{The metric.} We ask for $\|X_i-W_i\|\le2\delta_i$ for nonnegative TV budgets. The product moment in each physical branch is linear in Alice's direction. Boundedness on the unit sphere gives the contractive response vector. A change in the expectation of a sign costs at most twice TV, so every strategy with $N$ physical seed values gives this necessary vector bound.
+
+Conversely a maximally entangled pair, Alice's linear Clifford observables and the transposed observable for $u(y)$ give the required two-party correlations by normalized trace. Flip the receivers by independent fair signs and Alice by their product. This averages uniformly over each parity class, giving $P_W$ and worst-direction TV $\|X_i-W_i\|/2$ exactly. It uses at most $2^mN$ physical branches. We do not equate these two counting conventions.
+
+\entry{For the underlying physical model see \href{\base/notes/chsh-blocks.pdf}{the block marginal note}. All cost statements below are in vector atoms. For visibility $t$ replace $X$ by $tX$.}
+
+\page{The hitting sets}
+Take any finitely supported vector test $f=(f_i)_{i\in I}$. Its score against $X$, discounted by the allowed errors, is
+\[
+         b_X(f)=\sum_i\ip{f_i}{X_i}-2\sum_i\delta_i\|f_i\|.
+\]
+A label $p=(k,d)$ achieves the support value
+\[
+    h_p(f)=\sum_{y\in s_{\supp f}(k)}
+         \left\|\sum_{i:s_i(k)=y}\chi_i(p) f_i\right\|.
+\]
+Indeed, collect the coefficients of each unknown $u(y)$ and align it with their sum, taking zero for a zero sum. The outer sum runs over distinct active inputs among the tested rows. Set $H_f=\{p:h_p(f)\ge b_X(f)\}$.
+
+\barbox{\textbf{Theorem 1.} There is a mixture meeting all row budgets with $N$ slots and admissible owner tuple in $\cL$ exactly when
+\[
+   \exists(p_1,\ldots,p_N)\quad (k_1,\ldots,k_N)\in\cL,\qquad
+   \forall f\quad \exists l\le N\quad p_l\in H_f. \tag{1}
+\]
+For an unrestricted tuple from a fixed list the minimum cost is the transversal number of the family $(H_f)_f$, with value $+\infty$ if no finite set works.}
+
+\step{Quantifiers.} One common tuple must hit every test. A different witnessing slot may be used each time. Choosing all labels after the test would recover only the unrestricted convex hull and would discard the cost.
+
+\step{Finite rows.} For fixed labels the realizable set is
+\[
+                  C=\co\bigcup_{l=1}^N\{A_{p_l}(u):\|u\|_\infty\le1\}.
+\]
+Each set in the union is convex. Merge repeated uses of the same slot by averaging its responses with the conditional weights, so every point of $C$ has an $N$-slot realization. The set is compact, as is its sum with the product of the error balls of radii $2\delta_i$. Membership of $X$ is equivalent by separation to every linear score being at most the support of that sum. Its support is $\max_l h_{p_l}(f)+2\sum_i\delta_i\|f_i\|$. This proves (1) on finite sets.
+
+\entry{The support optimization over the vector responses has disappeared from (1). The remaining choice of a common collection of labels is a discrete problem.}
+
+\page{One tuple on arbitrary observed rows}
+\step{Theorem 2.} Fix $N$ and $\cL$. A strategy works simultaneously on $I$ if and only if every finite restriction admits a strategy with this budget. The owner tuple, all spectator functions, probabilities and responses may depend on the finite restriction in the premise.
+
+\step{Proof.} With a fixed owner tuple, the parameter space is the probability simplex times a product of discrete two-point spaces for all spectator bits and closed Euclidean unit balls for all response vectors. These factors are compact. The product is compact even for uncountable input sets. Take the finite disjoint union over admissible owner tuples. Every row uses only finitely many evaluations, giving a continuous vector function of the parameters. Its closed error constraint therefore defines a closed subset of this compact space. Apply the finite intersection property. The converse is immediate.
+
+This also proves Theorem 1 for infinite $I$. Given a common tuple satisfying (1), apply the finite result with that same tuple on each finite restriction. In the compactness argument keep all these labels fixed. Conversely every finite test on a feasible mixture satisfies (1).
+
+\barbox{For a fixed list $D$ and minimum cost $N_D$ at prescribed errors, including value $+\infty$,
+\[
+           N_D(X,\delta)=\sup_{F\subseteq I\ {\rm finite}} N_D(X|_F,\delta|_F).
+\]
+For each fixed budget the optimal uniform error is a minimum whenever an admissible tuple exists. The minimum over an unbounded number of slots may fail to exist.}
+
+\step{Finite rejection certificates.} If $N$ slots fail, first take a finite row obstruction. On these rows there are only finitely many distinct restricted label tuples. For each failing tuple take a strict separating test. These finitely many tests already exclude every possible choice of $N$ slots. They need not be few. For a finite tuple of tests there is also a direct covering interpretation. A label covers those tests whose inequalities it passes. With a fixed list, any collection of tests with pairwise disjoint nonempty acceptance sets gives a lower bound on the number of labels.
+
+\step{Scope.} There is no need for a full Cartesian menu, consistency between different finite strategies or measurability in the input index. Finite $N$ is essential. In the \href{\base/notes/chsh-slices.pdf}{multiplication example} every finite restriction is exact but no common finite cost suffices at positive visibility.
+
+\entry{The Lean theorem \texttt{finite\_hits\_iff} allows the entire label tuple to vary with the finite row set. The argument also proves that one can then choose a global tuple.}
+
+\page{Recovering the mixture and optimizing visibility}
+Fix accepted labels on finitely many rows. With $m_{l,y}$ the response vector multiplied by its mass, use the following second-order cone constraints.
+\[
+ \sum_l w_l=1,\qquad \|m_{l,y}\|\le w_l,\qquad w_l\ge0,\qquad
+ \left\|X_i-\sum_l\chi_i(p_l)m_{l,s_i(k_l)}\right\|\le2\delta_i .
+\]
+Theorem 1 guarantees feasibility. Divide by each positive weight and use a zero response when it vanishes. These maps read only the seed and the partner's own input. For arbitrary row sets the compactness proof supplies existence, with no general finite algorithm claimed.
+
+For a fixed admissible tuple $P=(p_l)_l$, put $h_P=\max_l h_{p_l}$ and $F_X(f)=\sum_i\ip{f_i}{X_i}$. For $0\le t\le1$ the optimal common TV with $N$ slots is
+\[
+  e_N(t)=\tfrac12\min_P\sup_{\sum_i\|f_i\|\le1}
+                     \big[tF_X(f)-h_P(f)\big].
+\]
+The zero test keeps this nonnegative. With nonuniform budgets the largest feasible visibility is
+\[
+  T_N=\max_P\min\left(1,\inf_{F_X(f)>0}
+     \frac{h_P(f)+2\sum_i\delta_i\|f_i\|}{F_X(f)}\right).
+\]
+Use $+\infty$ for the empty infimum. Both outer extrema are attained for nonempty admissible tuple sets by compactness and closed feasibility. All tests have finite support. A list intended for an entire class of targets must be fixed before the target is chosen. The chosen slots may then depend on the whole target.
+
+\step{Checks on previous examples.}
+For $txy$ on $[-1,1]^2$, a mixed rectangle difference annihilates any $N$ selected labels on a suitable rectangle. Split the $N$ spectator bits across the two coordinates and apply the pigeonhole principle on each equally spaced grid. The product of the side lengths is at least $4/2^N$. The normalized rectangle test has score at least $t/2^N$ and $h_P=0$. Dyadic truncation attains TV $t/2^{N+1}$.
+
+For $tx e_j$ from the same note, $r$ atoms active at the discrete input give at most $2^r$ spectator records on $x$. The corresponding interval covering bound and orthogonal response construction give the previously derived $T_r=(1+(\sqrt L-1)2^{-r})^{-1}$ when the other count is unrestricted.
+
+\entry{This gives exact variational formulas. It does not give a polynomial-time algorithm for finding the optimal labels.}
+
+\page{A scalar family with a prescribed cost}
+Take $n\ge2$, $\Omega=\{-1,1\}^n$, $M=2^n$. Two receivers have input sets $\Omega$ and $\{1,\ldots,n,*\}$. Use scalar targets. For $d\in\Omega$ define a column pattern $v_d=(d,1)$ and a row pattern
+\[
+ c_d(a)=1-2\Id_{a=d},\qquad Z_d(a,j)=c_d(a)v_d(j).
+\]
+Every $Z_d$ is a single atom, whichever receiver is active. For a probability vector $q$ on $\Omega$ define
+\[
+ X_q=\sum_d q_d Z_d,\qquad
+ X_q(a,*)=1-2q_a,\quad
+ X_q(a,j)=\sum_d q_d d_j-2q_a a_j\quad (j\le n).
+\]
+Only one reference column is needed to read off all the probabilities. The other columns enforce rigidity of the decomposition.
+
+\barbox{\textbf{Theorem 3.} The exact vector cost of $X_q$ is $|\supp q|$, even if the active partner may switch. The lower bound also holds for sums of arbitrary contractive scalar outer products with probability weights. For full support this gives $2^n$ terms with only $n+1$ inputs at the second receiver.}
+
+\step{An exposing functional.} Write $w=n-1/2$ and put
+\[
+ S(X)=\sum_{a\in\Omega}\left[wX(a,*)-\sum_{j=1}^n a_j X(a,j)\right].
+\]
+For a deterministic sign product, absorb the reference column sign into the first factor so the product is $u(a)v_d(j)$. Its score is
+\[
+           \sum_a u(a)\big(2\,\operatorname{Ham}(a,d)-1/2\big).
+\]
+The coefficient is negative exactly at $a=d$. The unique best response is $u=c_d$. The sum of the coefficients is $Mw$ by cancellation on each signed coordinate. Correcting the one negative sign adds one, so the common maximum is $Mw+1$. This proves $S(X_q)=Mw+1$.
+
+\step{Why switching matters.} In a general branch either of the two factors may be contractive. Merely expanding it into sign patterns may increase the number of terms. The lower bound requires controlling what a single branch can do at equality.
+
+\entry{The growth is exponential in the smaller input alphabet size, with the total number of entries equal to $2^n(n+1)$.}
+
+\page{Why one term cannot hide several patterns}
+Any contractive scalar outer product is the mean of deterministic sign products by independent rounding on the two sides. Each bit has the prescribed scalar expectation. Thus its score is at most $Mw+1$. Equality forces every positive-probability deterministic product in this expansion to attain equality as well.
+
+\step{Rigidity.} For every fixed realized column sign vector $v$, its last sign and its normalized pattern determine the entire optimal row response. Since the rounding on the two sides is independent, there can be only one realized row sign vector. Similarly, two distinct column sign vectors could be optimal for that same row vector only if they induce the same signed version of $c_d$. The $2M$ vectors $\pm c_d$ are all different because $M>2$. Thus there is only one column sign vector too. Every maximizing product equals a single $Z_d$.
+
+In any convex decomposition of $X_q$ each positive term maximizes the score. Group equal patterns and call their total masses $p_d$. The last column now gives $1-2p_a=1-2q_a$ for each $a$, so $p=q$. This proves Theorem 3. In the Lean proof one first maximizes over the second factor after orienting the sum of the first factor to be nonnegative. Equality forces its reference column to be $c_d$. That weaker statement already proves the same cost.
+
+\step{Sharp worst case.} If the first receiver can be active, every feasible scalar table with $n+1$ columns can be realized with at most $2^n$ terms. Indeed, given any scalar two-party branch, round its column response to a sign vector, keeping the first factor contractive. Normalize the column at $*$ and merge equal normalized patterns. Their number is at most $2^n$. This argument also works for infinitely many rows since the column rounding uses only finitely many bits.
+
+\barbox{\textbf{Consequence.} With at least $2^n$ rows, $n+1$ columns, $n\ge2$ and the first partner eligible, the maximum exact cost over feasible scalar tables is precisely $2^n$. Extra rows can repeat a row of $X_q$. Ordinary matrix rank is at most $n+1$ throughout.}
+
+\step{Embedding.} The lower bound also applies to collinear targets in higher dimension by projecting any realizing vector table onto their common unit direction. The scalar worst-case upper bound here concerns scalar or collinear targets.
+
+\entry{The witness is an exposed simplex of scalar correlations. Its $M$ vertices are affinely independent because the reference column reads off all barycentric coordinates.}
+
+\page{Several spectators and a binary rank}
+Designate an eligible receiver $A$ and fix a finite set $S$ of joint input profiles of the other receivers. For each $s\in S$, form an incidence vector $b_s$ over $\mathbb F_2$ with a one at the input used by each spectator. Fix $s_0\in S$ and put
+\[
+                 r=\dim_{\mathbb F_2}\operatorname{span}\{b_s+b_{s_0}:s\in S\}.
+\]
+The relative sign at $s$ is $(-1)^{\ip{b_s+b_{s_0}}{z}}$ for a bit assignment $z$ on the spectator settings. The image has exactly $2^r$ values as a vector of relative signs on $S$.
+
+\barbox{\textbf{Theorem 4.} Suppose the observed menu is $Y_A\times S$ with $r\ge2$ and $|Y_A|\ge2^r$. The worst exact cost among feasible scalar tables is $2^r$, even with switching. The upper bound persists on submenus. The lower bound needs only a common rectangle consisting of $2^r$ rows, the reference profile and $r$ independent difference profiles.}
+
+\step{Upper bound.} If a different receiver is active, round its scalar response on all settings occurring in $S$ to signs. For that rounded component let $A$ use its previous local sign response. This makes $A$ the active partner without changing the mixture. Absorb the reference sign into its response and merge components with identical relative patterns. This gives the claimed count.
+
+\step{Lower bound.} Choose $r$ profiles whose differences with the reference form a basis. Every sign prescription on the basis extends by a linear functional on the incidence space. Use these assignments for the $2^r$ patterns of Theorem 3, with the corresponding row responses on $2^r$ inputs of $A$. Use their mixture also to define the remaining rows and columns. Restricted to the distinguished rectangle, any single branch is a contractive scalar outer product between $A$ and the group of remaining receivers. Theorem 3 applies directly.
+
+\step{Full spectator grid.} For finite spectator alphabet sizes $L_j$ the rank is $\sum_{j\ne A}(L_j-1)$. Single-setting changes from the reference supply a basis, because every difference is the sum of its coordinate changes. Thus a star of tested profiles can already force the same worst cost as the full grid.
+
+\entry{This extension is a paper application of the two-party theorem. On arbitrary partial observations the existence of a large common rectangle is only a sufficient lower-bound condition.}
+
+\page{A sharp plateau for positive error}
+Specialize to uniform $q$. The columns simplify to
+\[
+                 X(a,*)=1-2/M,\qquad X(a,j)=-2a_j/M.
+\]
+For visibility $t$ and both receivers available, denote the optimal TV by $e_N(t)$. Theorem 3 implies $e_M(1)=0$ and $e_N(1)>0$ for $N<M$.
+
+\barbox{\textbf{Theorem 5.} For $0\le t\le1$ and $1\le N\le n$,
+\[
+                              e_N(t)=t/M.
+\]
+At full visibility, a tolerance of $1/M$ can therefore reduce the required budget from $M$ to one.}
+
+\step{Upper bound.} Activate the column receiver, use the constant sign at the row receiver, and set the column response to $t(1-2/M)$ at the reference and zero elsewhere. The maximal scalar error is $2t/M$. With only the row receiver eligible the same upper bound follows with two atoms by opposite signs on the ordinary columns and matching reference signs.
+
+\step{Lower bound.} Assume $t>0$ and maximal scalar error strictly less than $2t/M$. Every reference entry of the approximant is positive since $M\ge4$. Every other entry retains the strict sign of the target. The rows thus meet all $2^n$ open orthants with positive reference component.
+
+A linear subspace meeting all these orthants has dimension $n+1$. Otherwise choose a nonzero vector orthogonal to it, flipping its overall sign so the reference coefficient is nonnegative. Choose an orthant matching the signs of all its nonzero ordinary coefficients. A row there has strictly positive dot product with that vector, a contradiction. Thus the approximant has matrix rank at least $n+1$. A sum of $N\le n$ scalar outer products has rank at most $n$. The case $t=0$ is immediate.
+
+\step{Interpretation.} Rank controls the first interval of the error curve. At $t=1$ the count needed for zero error can be exponentially larger than this rank. The exact curve for $n<N<M$ is not derived here.
+
+\entry{This is an approximation statement for the uniform family. An arbitrary distribution $q$ can produce a very different error profile.}
+
+\page{A quantitative certificate for general weights}
+For a probability vector $q$ write $\tau_N(q)$ for its mass outside the $N$ largest entries, zero when $N\ge M$. For $t=1$ let $e_N(q)$ be the optimal TV of $X_q$.
+
+\barbox{\textbf{Theorem 6.} For $n\ge2$ and $N\ge1$,
+\[
+       \frac{\tau_N(q)}{(3n-1)M}\ \le\ e_N(q)\ \le\ \frac{\tau_N(q)}{2}.
+\]
+For the upper bound keep the $N$ heaviest terms, assigning omitted mass to a retained slot and shrinking its response to keep its weighted contribution unchanged. The omitted terms change any entry by at most $\tau_N(q)$.}
+
+\step{Lower bound.} In this proof use coefficient $w=n-1$ in $S$. The deterministic margins $2\operatorname{Ham}(a,d)-1$ now have absolute value at least one. The maximizers are unchanged, with maximum $Mw+2$. Let $W$ use $N$ terms and let $h$ bound the scalar error. The total score deficit $G$ satisfies $G\le M(2n-1)h$ by summing the absolute test coefficients.
+
+Round each atom to independent row and column signs as on page 7. Let $U$ be the resulting row sign vector, $B$ the last column sign and $d$ the normalized column pattern. The score loss on this deterministic draw is at least $\|U-Bc_d\|_1$. Let $p$ be the pooled distribution of $d$. Averaging the last column and comparing with $X_q$ gives
+\[
+                        2\|p-q\|_1\le G+Mh .
+\]
+
+For each original atom separately, let $g$ be its expected score deficit. Conditional on this atom, take two independent column draws sharing one independent row draw $U$. By the triangle inequality their two signed codewords have expected distance at most $2g$. Distinct signed codewords have distance at least four. Hence the two column patterns disagree with probability at most $g/2$. For a probability vector $r$ the mass outside its largest entry is at most $1-\sum r_j^2$, the disagreement probability. Retain a most likely pattern per atom. Their union has size at most $N$ and misses at most $G/2$ of $p$. It misses at most
+\[
+                 G/2+\tfrac12\|p-q\|_1\le(3G+Mh)/4
+\]
+of $q$. Substituting $h=2e_N(q)$ proves the claim.
+
+\entry{The bound controls the loss when replacing randomized patterns by one representative per original atom. Its dependence on $n$ and $M$ has not been optimized.}
+
+\page{Formal scope and reproducibility}
+Lean 4.37.0-rc1 with the pinned Mathlib dependency. The links use revision\\
+{\small\texttt{\rev}}.
+
+\step{General tests.}
+\src{SharedCover}{Cover.hull\_eq} proves compression to one response per selected label. \texttt{hull\_compact} allows arbitrary observation rows. \texttt{fits\_iff\_hits} uses continuous linear tests in the product topology and permits a fresh response and error per test. The explicit support sum on page 3 is the paper evaluation of that optimization.
+
+\src{SharedCount}{Cover.dual} allows an arbitrary set of owner assignments. \texttt{menu\_compact}, \texttt{finite\_iff} and \texttt{finite\_hits\_iff} prove compactness and the finite restriction criteria. The last theorem uses finite-dimensional tests, with labels allowed to depend on the finite restriction. \texttt{MinCostLE} uses $N$ slots indexed by \texttt{Fin N}. \texttt{physical} constructs a physical full-law simulation at the designated error from a vector budget certificate. The common label type for local inputs can encode different alphabets by disjoint union.
+
+\step{Exponential example.}
+\src{SharedFace}{Face.rigid} proves the score bound and reference-column rigidity for contractive outer products. \texttt{support\_lower} turns equality into a count. \texttt{branch\_rankOne} handles both partners. \texttt{count\_lower} holds for any list. \texttt{count\_upper} and \texttt{full\_support} use a list containing the first receiver. Theorem 3's direct deterministic construction also works for a singleton second receiver. The formal target comprises the specified rectangle only.
+
+\step{Reproduction.}
+\begin{verbatim}
+lake build LeanSmallProblems.CHSHSharedFace
+lake env lean scripts/chsh/Cover.lean
+lake env leanchecker -v LeanSmallProblems.CHSHSharedCover
+lake env leanchecker -v LeanSmallProblems.CHSHSharedCount
+lake env leanchecker -v LeanSmallProblems.CHSHSharedFace
+\end{verbatim}
+All three modules passed kernel replay. The \href{\base/scripts/chsh/Cover.lean}{audit script} and \href{\base/scripts/chsh/cover.txt}{printed types and axioms} cover 18 declarations with only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\barbox{\textbf{Proof boundary.} The scalar worst-case upper bound for arbitrary tables, binary incidence extension, approximation plateau and tail bounds are paper arguments. No exhaustive search was used. No independent review or systematic literature search is reported for this extension.}
+
+\entry{The classification concerns full parity laws with uniform proper marginals. General distributions, quantum source realizability and optimal raw physical seed counts are separate questions.}
+\label{last}
+\end{document}
