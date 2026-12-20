@@ -98,13 +98,17 @@ lemma pair_cert : Cert (9 / 7) 0.28 0.44 := by
   have ha : X ≤ 2 * A := by linarith
   linarith [h ha]
 
-lemma peel (hk : k + 2 = n) (hl : 1 ≤ L) {d t₀ : ℝ} (cert : Cert L d t₀)
-    (hs : ∀ a ∈ S, t₀ ≤ cov σ a) (h : Bad σ L S) :
-    ∃ a ∈ S, d < mass σ S - mass σ (S.erase a) := by
+/-- Keep the realized coverage and internal omission mass together
+before applying any uniform cutoffs. -/
+lemma account (hk : k + 2 = n) (hl : 1 ≤ L) (h : Bad σ L S) :
+    ∃ w ∈ S, ∃ X A U D Z : ℝ, ∃ c ∈ S,
+    let m := mass σ S - mass σ (S.erase w)
+    0 ≤ X ∧ 0 ≤ A ∧ A ≤ X ∧ 0 ≤ U ∧ L * D < Z ∧ X + U ≤ D + Z ∧
+    2 * (Z - D) ≤ m * X ∧ 2 * (Z - D) ≤ m * A + U ∧
+    A * cov σ w + (X - A) * Paths.h σ w c ≤ X - Z ∧
+    2 * (1 - cov σ w - Paths.h σ w c) ≤ m := by
   classical
   obtain ⟨w,hw,ht⟩ := Mirror.ticket σ hk (size_one hl h)
-  refine ⟨w,hw,?_⟩
-  by_contra! hm
   obtain ⟨c,hc,e⟩ := h.2 w hw
   obtain ⟨v⟩ := witness_nonneg (by linarith) e
   let X := v.x w
@@ -179,8 +183,18 @@ lemma peel (hk : k + 2 = n) (hl : 1 ≤ L) {d t₀ : ℝ} (cert : Cert L d t₀)
       next hi => linarith [show Z i ≤ v.M from v.cap i hi]
       linarith [hz i]
   have hm' := support hk hw ht hc (edge_ne hl e)
-  refine cert X A (share σ U) (share σ D) (share σ Z) hx ha
-    (sub_le_self _ v.nonneg) (div_nonneg (sum_nonneg fun i _ => hu i) (by positivity))
+  refine ⟨w,hw,X,A,share σ U,share σ D,share σ Z,c,hc,hx,ha,
+    sub_le_self _ v.nonneg,div_nonneg (sum_nonneg fun i _ => hu i) (by positivity),
+    hf,hg,by linarith only [h₁],by linarith only [h₂],?_,hm'⟩
+  rwa [show X - A = v.M by unfold A; ring]
+
+lemma peel (hk : k + 2 = n) (hl : 1 ≤ L) {d t₀ : ℝ} (cert : Cert L d t₀)
+    (hs : ∀ a ∈ S, t₀ ≤ cov σ a) (h : Bad σ L S) :
+    ∃ a ∈ S, d < mass σ S - mass σ (S.erase a) := by
+  obtain ⟨w,hw,X,A,U,D,Z,c,_,hx,ha,hax,hu,hf,hg,h₁,h₂,hh,hm'⟩ := account hk hl h
+  refine ⟨w,hw,?_⟩
+  by_contra! hm
+  refine cert X A U D Z hx ha hax hu
     hf hg (h₁.trans (by nlinarith only [mul_le_mul_of_nonneg_left hm hx]))
     (h₂.trans (by linarith only [mul_le_mul_of_nonneg_left hm ha])) ?_ ?_
   · have hp : 0 ≤ Paths.h σ w c := by
@@ -188,13 +202,11 @@ lemma peel (hk : k + 2 = n) (hl : 1 ≤ L) {d t₀ : ℝ} (cert : Cert L d t₀)
       apply sum_nonneg
       intro i _
       unfold Paths.cmp; split <;> norm_num
-    linarith only [hh,mul_nonneg v.nonneg hp,mul_le_mul_of_nonneg_left (hs w hw) ha]
+    linarith only [hh,mul_nonneg (sub_nonneg.mpr hax) hp,mul_le_mul_of_nonneg_left (hs w hw) ha]
   intro he
-  have he' : v.M ≤ A := by unfold A at *; linarith
+  have he' : X - A ≤ A := by linarith
   have hq : 1 - cov σ w - d / 2 ≤ Paths.h σ w c := by linarith only [hm,hm']
-  have eq : X - A = v.M := by unfold A; ring
-  rw [eq]
-  linarith only [hh,mul_le_mul_of_nonneg_left hq v.nonneg,
+  linarith only [hh,mul_le_mul_of_nonneg_left hq (sub_nonneg.mpr hax),
     mul_le_mul_of_nonneg_left (hs w hw) (sub_nonneg.mpr he')]
 
 /-- For an interval of parameters the degree can equal the full increment d. -/
