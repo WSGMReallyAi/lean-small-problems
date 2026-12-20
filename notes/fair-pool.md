@@ -2,6 +2,8 @@
 
 [单件与多来源转移](fair-flow.md) · [一般阈值问题](fair-join.md) · [预算主定理](../LeanSmallProblems/FairPoolMinimum.lean) · [Lean 复验](../scripts/fair/CheckPool.lean)
 
+**后续进展**　[个人认可集合](fair-access.md) 给出两人组模型对任意认可集合的正预算判据，并将一般问题的人均首次失败上界降至 $2k+3/2+k/(4k+1)$，适用于所有正整数 $k$。
+
 ## 结论与量词
 
 取任意有限正整数 $g,k,s$。每组两人，每组有 $N=4k+3$ 件专属物品，另有 $s$ 件全体共用的物品。因此 $n=2g$、$m=gN+s$。物品不可分，每件最终只归一人。这里的“共用”指能触发相同的偏好条件。
