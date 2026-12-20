@@ -110,7 +110,7 @@ private theorem init_bound {m n k A B : ℕ} (hm : n + k ≤ m) (hab : A < B)
   simp only [E,err,f,center] at h₁ ⊢
   linear_combination h₁
 
-private theorem one_step {m n k A B j : ℕ} (hm : n + k ≤ m) (hab : A < B)
+theorem one_step {m n k A B j : ℕ} (hm : n + k ≤ m) (hab : A < B)
     (he : prodI m k * A = prodI n k * B) (hj : j + 1 < k) :
     (2*j+3) * (m+n+k+1) * (E m n k A B (j+1)).natAbs ≤
       (k^2-(j+1)^2) * ((m-n)^2-(j+1)^2) * (E m n k A B j).natAbs := by

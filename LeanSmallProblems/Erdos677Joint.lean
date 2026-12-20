@@ -34,7 +34,7 @@ theorem last_zero {m n k A B : ℕ} (h : prodI m k * A = prodI n k * B) :
   apply mul_left_cancel₀ (show (2 : ℤ) ^ k * prodI n k ≠ 0 by positivity)
   linear_combination (A : ℤ) * hh - 2^k * f (k : ℤ) ((m : ℤ) - n) (center m n k) k * he
 
-private theorem f_mod {d d' q : ℤ} (h : d ≡ d' [ZMOD q]) (k x : ℤ) (j : ℕ) :
+theorem f_mod {d d' q : ℤ} (h : d ≡ d' [ZMOD q]) (k x : ℤ) (j : ℕ) :
     f k d x j ≡ f k d' x j [ZMOD q] := by
   induction j using Nat.twoStepInduction with
   | zero => exact Int.ModEq.refl _
@@ -43,7 +43,7 @@ private theorem f_mod {d d' q : ℤ} (h : d ≡ d' [ZMOD q]) (k x : ℤ) (j : �
     simp only [f]
     exact ((((h.pow 2).sub (Int.ModEq.refl _)).mul_left _).mul h₁).sub (h₂.mul_left _)
 
-private theorem block_mod (t a : ℕ) {x d q : ℤ}
+theorem block_mod (t a : ℕ) {x d q : ℤ}
     (h : x + d ≡ 2 * a + t + 1 [ZMOD q]) :
     block t x d ≡ 2 ^ t * (prodI a t : ℤ) [ZMOD q] := by
   rw [← at_start t a (2*a+t+1) 0 (by ring)]
@@ -52,7 +52,7 @@ private theorem block_mod (t a : ℕ) {x d q : ℤ}
   rw [add_zero]
   exact ((h.sub (Int.ModEq.refl _)).add (Int.ModEq.refl _)).add (Int.ModEq.refl _)
 
-private theorem propagate {q k d x A B : ℤ} {t j : ℕ}
+theorem propagate {q k d x A B : ℤ} {t j : ℕ}
     (h : q ∣ err k d x A B t) (hd : q ∣ d ^ 2 - (t : ℤ) ^ 2)
     (hz : t = 0 → q ∣ d) (ht : t ≤ j) : q ∣ err k d x A B j := by
   have hn : q ∣ err k d x A B (t+1) := by
@@ -169,47 +169,57 @@ theorem balance (m n k A B j : ℕ) :
   rw [step]
   ring
 
-private lemma weights {m n k : ℕ} (hm : n + k ≤ m) (j : ℕ) (hj : j + 1 < k) :
-    0 < ((k : ℤ)^2 - ((j : ℤ)+1)^2) * (((m : ℤ)-n)^2 - ((j : ℤ)+1)^2) ∧
-    0 < (2*(j : ℤ)+3) * center m n k := by
-  have hx : 0 < center m n k := by unfold center; omega
-  rw [sq_sub_sq,sq_sub_sq]
-  exact ⟨mul_pos (mul_pos (by omega) (by omega)) (mul_pos (by omega) (by omega)),
-    mul_pos (by omega) hx⟩
-
-/-- 终点之前的每个余项都严格为正。 -/
-theorem positive {m n k A B : ℕ} (hm : n + k ≤ m) (hab : A < B)
-    (he : prodI m k * A = prodI n k * B) {j : ℕ} (hj : j < k) :
-    0 < E m n k A B j := by
-  have impossible (t : ℕ) (ht : t < k) (h₁ : E m n k A B t ≤ 0)
-      (h₂ : E m n k A B (t+1) ≤ 0) : False := by
+/-- 只用初值和终值反推内部符号，允许交换间距与中心。 -/
+theorem err_positive {k : ℕ} {d x A B : ℤ} (hd : (k : ℤ) ≤ d) (hx : 0 < x)
+    (h₀ : 0 < err (k : ℤ) d x A B 0) (hk : err (k : ℤ) d x A B k = 0)
+    {j : ℕ} (hj : j < k) : 0 < err (k : ℤ) d x A B j := by
+  have weights (t : ℕ) (ht : t+1 < k) :
+      0 < ((k : ℤ)^2 - ((t : ℤ)+1)^2) * (d^2 - ((t : ℤ)+1)^2) ∧
+      0 < (2*(t : ℤ)+3) * x := by
+    rw [sq_sub_sq,sq_sub_sq]
+    exact ⟨mul_pos (mul_pos (by omega) (by omega)) (mul_pos (by omega) (by omega)),
+      mul_pos (by omega) hx⟩
+  have rel (t : ℕ) :
+      ((k : ℤ)^2 - ((t : ℤ)+1)^2) * (d^2 - ((t : ℤ)+1)^2) * err (k : ℤ) d x A B t =
+      (2*(t : ℤ)+3) * x * err (k : ℤ) d x A B (t+1) + err (k : ℤ) d x A B (t+2) := by
+    rw [step]; ring
+  have impossible (t : ℕ) (ht : t < k) (h₁ : err (k : ℤ) d x A B t ≤ 0)
+      (h₂ : err (k : ℤ) d x A B (t+1) ≤ 0) : False := by
     induction t with
     | zero =>
-      simp only [E,err,f,mul_one] at h₁
-      omega
+      exact h₀.not_ge h₁
     | succ t ih =>
-      obtain ⟨ha,hb⟩ := weights hm t ht
+      obtain ⟨ha,hb⟩ := weights t ht
       apply ih (by omega) _ h₁
       apply nonpos_of_mul_nonpos_right _ ha
-      rw [balance]
+      rw [rel]
       exact add_nonpos (mul_nonpos_of_nonneg_of_nonpos hb.le h₁) h₂
-  have back (t : ℕ) (ht : t < k) (h₁ : 0 < E m n k A B t)
-      (h₂ : 0 ≤ E m n k A B (t+1)) (hj' : j ≤ t) : 0 < E m n k A B j := by
+  have back (t : ℕ) (ht : t < k) (h₁ : 0 < err (k : ℤ) d x A B t)
+      (h₂ : 0 ≤ err (k : ℤ) d x A B (t+1)) (hj' : j ≤ t) : 0 < err (k : ℤ) d x A B j := by
     induction t with
     | zero => rwa [show j = 0 by omega]
     | succ t ih =>
       rcases hj'.eq_or_lt with h | h
       · rwa [h]
-      obtain ⟨ha,hb⟩ := weights hm t ht
+      obtain ⟨ha,hb⟩ := weights t ht
       apply ih (by omega) _ h₁.le (by omega)
       apply pos_of_mul_pos_right _ ha.le
-      rw [balance]
+      rw [rel]
       exact add_pos_of_pos_of_nonneg (mul_pos hb h₁) h₂
-  have hz : E m n k A B (k-1+1) = 0 := by
+  have hz : err (k : ℤ) d x A B (k-1+1) = 0 := by
     rw [Nat.sub_add_cancel (by omega : 1 ≤ k)]
-    exact last_zero he
+    exact hk
   exact back (k-1) (by omega) (lt_of_not_ge (fun h ↦
     impossible (k-1) (by omega) h hz.le)) hz.ge (by omega)
+
+/-- 终点之前的每个余项都严格为正。 -/
+theorem positive {m n k A B : ℕ} (hm : n + k ≤ m) (hab : A < B)
+    (he : prodI m k * A = prodI n k * B) {j : ℕ} (hj : j < k) :
+    0 < E m n k A B j := by
+  refine err_positive (d := (m : ℤ)-n) (x := center m n k) (A := A) (B := B)
+    (by omega) (by unfold center; omega) ?_ (last_zero he) hj
+  simp only [err,f,mul_one]
+  omega
 
 theorem ratio_bound {m n k A B j : ℕ} (hm : n + k ≤ m) (hab : A < B)
     (he : prodI m k * A = prodI n k * B) (hj : j + 1 < k) :

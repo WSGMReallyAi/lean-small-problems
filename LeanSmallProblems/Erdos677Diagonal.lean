@@ -112,7 +112,7 @@ theorem compare {x y D l A B : ℕ} (h : x = y + D)
   cancel_block h (lcmInterval_pos y l) l
     (fun i hi hu ↦ dvd_lcmInterval (by omega) (by omega)) he
 
-private lemma split (m t l : ℕ) : prodI m (t+l) = prodI m t * prodI (m+t) l := by
+lemma split (m t l : ℕ) : prodI m (t+l) = prodI m t * prodI (m+t) l := by
   induction l with
   | zero => simp [prodI]
   | succ l ih =>

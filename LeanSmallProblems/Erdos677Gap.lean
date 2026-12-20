@@ -12,7 +12,7 @@ public import LeanSmallProblems.Erdos677Strip
 namespace Erdos677.Recurrence
 open Diagonal
 
-private lemma outside {m n k D p y l : ℕ} (hk : 2 ≤ k) (hm : n + k ≤ m)
+lemma outside {m n k D p y l : ℕ} (hk : 2 ≤ k) (hm : n + k ≤ m)
     (he : lcmInterval m k = lcmInterval n k)
     (hy : n ≤ y) (hl : y + l ≤ n + k) (hp : p.Prime) (hd : p ∣ D)
     (hb : (Nat.lcmUpto k) ^ 3 * (m + n + 2 * k) < p ^ 2) : p ∣ residual D y l := by
