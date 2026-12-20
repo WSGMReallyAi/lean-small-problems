@@ -541,6 +541,12 @@ public import LeanSmallProblems.RotationAxisDual
 public import LeanSmallProblems.RotationAxisEliminate
 public import LeanSmallProblems.RotationAxisResponse
 public import LeanSmallProblems.RotationAxisWitness
+public import LeanSmallProblems.RotationAxisMomentum
+public import LeanSmallProblems.RotationAxisCenter
+public import LeanSmallProblems.RotationAxisJacobi
+public import LeanSmallProblems.RotationAxisArea
+public import LeanSmallProblems.RotationAxisShortcut
+public import LeanSmallProblems.RotationAxisScattering
 public import LeanSmallProblems.RotationAxisLine
 public import LeanSmallProblems.RotationAxisEnds
 public import LeanSmallProblems.RotationAxisModes
