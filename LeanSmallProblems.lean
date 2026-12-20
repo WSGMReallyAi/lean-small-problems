@@ -116,6 +116,10 @@ public import LeanSmallProblems.Erdos677OneRow
 public import LeanSmallProblems.Erdos677Cell
 public import LeanSmallProblems.Erdos677Central
 public import LeanSmallProblems.Erdos677RowFailure
+public import LeanSmallProblems.Erdos677Factors
+public import LeanSmallProblems.Erdos677Capacity
+public import LeanSmallProblems.Erdos677Grid
+public import LeanSmallProblems.Erdos677Boxes
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
