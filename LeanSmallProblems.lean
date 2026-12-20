@@ -120,6 +120,12 @@ public import LeanSmallProblems.Erdos677Factors
 public import LeanSmallProblems.Erdos677Capacity
 public import LeanSmallProblems.Erdos677Grid
 public import LeanSmallProblems.Erdos677Boxes
+public import LeanSmallProblems.Erdos677Distribution
+public import LeanSmallProblems.Erdos677Matrix
+public import LeanSmallProblems.Erdos677Affine
+public import LeanSmallProblems.Erdos677Coupled
+public import LeanSmallProblems.Erdos677Families
+public import LeanSmallProblems.Erdos677Profile
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
@@ -526,6 +532,13 @@ public import LeanSmallProblems.RotationSplitEnergy
 public import LeanSmallProblems.RotationSplitThreshold
 public import LeanSmallProblems.RotationSplitBalance
 public import LeanSmallProblems.RotationSplitShift
+public import LeanSmallProblems.RotationDomainCone
+public import LeanSmallProblems.RotationDomainTime
+public import LeanSmallProblems.RotationDomainMass
+public import LeanSmallProblems.RotationDomainPeak
+public import LeanSmallProblems.RotationDomainLift
+public import LeanSmallProblems.RotationDomainRank
+public import LeanSmallProblems.RotationDomainDual
 public import LeanSmallProblems.RotationPole
 public import LeanSmallProblems.RotationLogKernel
 public import LeanSmallProblems.RotationAlgebraicSlice
@@ -650,6 +663,8 @@ public import LeanSmallProblems.TopKContinuous
 public import LeanSmallProblems.TopKUniform
 public import LeanSmallProblems.TopKWeightedVote
 public import LeanSmallProblems.TopKArbitrary
+public import LeanSmallProblems.TopKBelow
+public import LeanSmallProblems.TopKCommittee
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror
