@@ -48,6 +48,8 @@ public import LeanSmallProblems.CHSHSharedPairBalls
 public import LeanSmallProblems.CHSHSharedPairTV
 public import LeanSmallProblems.CHSHSharedPairSlack
 public import LeanSmallProblems.CHSHSharedPairGap
+public import LeanSmallProblems.CHSHSharedBlocks
+public import LeanSmallProblems.CHSHSharedDiagonal
 public import LeanSmallProblems.CHSHSharedPolygon
 public import LeanSmallProblems.CHSHSharedProfile
 public import LeanSmallProblems.CHSHSharedGame

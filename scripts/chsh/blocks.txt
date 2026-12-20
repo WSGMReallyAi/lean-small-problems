@@ -1,0 +1,302 @@
+def CHSH.Quantum.Shared.Parity.Physical.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J → Set.{max (max u_3 u_2) u_1} (Parity.Law.{u_1, u_2, u_3} J Y E) :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D =>
+  (convexHull.{0, max (max u_1 u_2) u_3} ℝ)
+    (Set.ofPred.{max (max u_1 u_2) u_3} fun P =>
+      ∃ k,
+        Membership.mem.{u_1, u_1} D k ∧
+          ∃ d g V x x_1 A w M,
+            CHSH.Quantum.Rank.Clifford.{u_3, 0} A ∧
+              Eq.{1} (inner.{0, 0} ℝ w w) 1 ∧
+                (∀ (y : Y) (c : Bool) (v z : V), Eq.{1} (inner.{0, 0} ℝ v ((M y c) z)) (inner.{0, 0} ℝ ((M y c) v) z)) ∧
+                  (∀ (y : Y) (c : Bool) (v : V), LE.le.{0} 0 (inner.{0, 0} ℝ v ((M y c) v))) ∧
+                    (∀ (y : Y) (v : V), Eq.{1} (∑ c, (M y c) v) v) ∧
+                      (∀ (y : Y) (c : Bool) (x_2 : E), Function.Commute.{0} ⇑(A x_2) ⇑(M y c)) ∧
+                        Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} P (Parity.born.{u_1, u_2, u_3, 0} k d g A w M))
+def CHSH.Quantum.Shared.Parity.target.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] → Parity.Table.{u_1, u_2, u_3} J Y E → Parity.Law.{u_1, u_2, u_3} J Y E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] Z s x a b =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0} 1
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Parity.sign a) (Parity.chi.{u_1} b)) (inner.{0, u_3} ℝ x (Z s))))
+    (HMul.hMul.{0, 0, 0} 2 ↑(Fintype.card.{u_1} (Parity.Out.{u_1} J)))
+def CHSH.Quantum.Shared.Parity.atom.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] → J → (J → Y → Bool) → (Y → E) → Parity.Table.{u_1, u_2, u_3} J Y E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] k d u s =>
+  HSMul.hSMul.{0, u_3, u_3} (Parity.chi.{u_1} (Parity.base.{u_1, u_2} k d s)) (u (s k))
+def CHSH.Quantum.Shared.Parity.K.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J → Set.{max (max u_3 u_2) u_1} (Parity.Table.{u_1, u_2, u_3} J Y E) :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D =>
+  (convexHull.{0, max (max u_1 u_2) u_3} ℝ)
+    (Set.ofPred.{max (max u_1 u_2) u_3} fun Z =>
+      ∃ k,
+        Membership.mem.{u_1, u_1} D k ∧
+          ∃ d u,
+            (∀ (y : Y), LE.le.{0} (norm.{u_3} (u y)) 1) ∧
+              Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} Z (Parity.atom.{u_1, u_2, u_3} k d u))
+structure CHSH.Quantum.Shared.Blocks.Encoding.{u_1, u_2, u_3, u_6} {I : Type u_1} {J : Type u_2} {Y : Type u_3}
+  (s : I → J → Y) (A : Type u_6) [Fintype.{u_2} J] [DecidableEq.{u_2 + 1} J] : Type (max (max (max u_1 u_2) u_3) u_6)
+number of parameters: 7
+fields:
+  CHSH.Quantum.Shared.Blocks.Encoding.tag.{u_1, u_2, u_3, u_6} : J → (J → Y → Bool) → Y → A
+  CHSH.Quantum.Shared.Blocks.Encoding.gauge.{u_1, u_2, u_3, u_6} : J → (J → Y → Bool) → Y → ℝ
+  CHSH.Quantum.Shared.Blocks.Encoding.coeff.{u_1, u_2, u_3, u_6} : J → I → A → ℝ
+  CHSH.Quantum.Shared.Blocks.Encoding.unit.{u_1, u_2, u_3,
+    u_6} : ∀ (k : J) (d : J → Y → Bool) (y : Y),
+      Eq.{1} (abs.{0} (Blocks.Encoding.gauge.{u_1, u_2, u_3, u_6} self k d y)) 1
+  CHSH.Quantum.Shared.Blocks.Encoding.factor.{u_1, u_2, u_3,
+    u_6} : ∀ (k : J) (d : J → Y → Bool) (i : I),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0}
+          (Blocks.Encoding.coeff.{u_1, u_2, u_3, u_6} self k i
+            (Blocks.Encoding.tag.{u_1, u_2, u_3, u_6} self k d (s i k)))
+          (Blocks.Encoding.gauge.{u_1, u_2, u_3, u_6} self k d (s i k)))
+        (Parity.chi.{u_2} (Parity.base.{u_2, u_3} k d (s i)))
+constructor:
+  CHSH.Quantum.Shared.Blocks.Encoding.mk.{u_1, u_2, u_3, u_6} {I : Type u_1} {J : Type u_2} {Y : Type u_3}
+    {s : I → J → Y} {A : Type u_6} [Fintype.{u_2} J] [DecidableEq.{u_2 + 1} J] (tag : J → (J → Y → Bool) → Y → A)
+    (gauge : J → (J → Y → Bool) → Y → ℝ) (coeff : J → I → A → ℝ)
+    (unit : ∀ (k : J) (d : J → Y → Bool) (y : Y), Eq.{1} (abs.{0} (gauge k d y)) 1)
+    (factor :
+      ∀ (k : J) (d : J → Y → Bool) (i : I),
+        Eq.{1} (HMul.hMul.{0, 0, 0} (coeff k i (tag k d (s i k))) (gauge k d (s i k)))
+          (Parity.chi.{u_2} (Parity.base.{u_2, u_3} k d (s i)))) :
+    Blocks.Encoding.{u_1, u_2, u_3, u_6} s A
+def CHSH.Quantum.Shared.Blocks.relative.{u_1, u_2, u_3} : {I : Type u_1} →
+  {J : Type u_2} →
+    {Y : Type u_3} →
+      [inst : Fintype.{u_2} J] →
+        [inst_1 : DecidableEq.{u_2 + 1} J] →
+          (s : I → J → Y) → (J → Y → J → Y) → Blocks.Encoding.{u_1, u_2, u_3, u_1} s (I → Bool) :=
+fun {I} {J} {Y} [Fintype.{u_2} J] [DecidableEq.{u_2 + 1} J] s ref =>
+  Blocks.Encoding.mk.{u_1, u_2, u_3, u_1}
+    (fun k d y i =>
+      decide
+        (Eq.{u_3 + 1} (s i k) y ∧
+          Ne.{1} (Parity.chi.{u_2} (Parity.base.{u_2, u_3} k d (s i)))
+            (Parity.chi.{u_2} (Parity.base.{u_2, u_3} k d (ref k y)))))
+    (fun k d y => Parity.chi.{u_2} (Parity.base.{u_2, u_3} k d (ref k y))) (fun x i a => Parity.sign (a i)) ⋯ ⋯
+def CHSH.Quantum.Shared.Blocks.flags.{u_1, u_2, u_3, u_4} : {I : Type u_1} →
+  {J : Type u_2} →
+    {Y : Type u_3} →
+      {A : Type u_4} →
+        [inst : Fintype.{u_2} J] →
+          [inst_1 : DecidableEq.{u_2 + 1} J] →
+            {s : I → J → Y} →
+              Blocks.Encoding.{u_1, u_2, u_3, u_4} s A →
+                [DecidableEq.{u_4 + 1} A] → J → (J → Y → Bool) → Blocks.Slots.{u_2, u_3, u_4, 0} J Y A ℝ :=
+fun {I} {J} {Y} {A} [Fintype.{u_2} J] [DecidableEq.{u_2 + 1} J] {s} M [DecidableEq.{u_4 + 1} A] k d j y a =>
+  ite.{1} (Eq.{u_2 + 1} j k) (ite.{1} (Eq.{u_4 + 1} a (Blocks.Encoding.tag.{u_1, u_2, u_3, u_4} M k d y)) 1 0) 0
+def CHSH.Quantum.Shared.Blocks.Marginals.{u_1, u_2, u_3, u_4} : {I : Type u_1} →
+  {J : Type u_2} →
+    {Y : Type u_3} →
+      {A : Type u_4} →
+        [inst : Fintype.{u_2} J] →
+          [inst_1 : DecidableEq.{u_2 + 1} J] →
+            {s : I → J → Y} →
+              Blocks.Encoding.{u_1, u_2, u_3, u_4} s A →
+                [DecidableEq.{u_4 + 1} A] →
+                  Set.{u_2} J → Set.{max (max u_4 u_3) u_2} (Blocks.Slots.{u_2, u_3, u_4, 0} J Y A ℝ) :=
+fun {I} {J} {Y} {A} [Fintype.{u_2} J] [DecidableEq.{u_2 + 1} J] {s} M [DecidableEq.{u_4 + 1} A] D =>
+  (convexHull.{0, max (max u_2 u_3) u_4} ℝ)
+    (Set.ofPred.{max (max u_2 u_3) u_4} fun q =>
+      ∃ k,
+        Membership.mem.{u_2, u_2} D k ∧
+          ∃ d, Eq.{max (max (u_2 + 1) (u_3 + 1)) (u_4 + 1)} q (Blocks.flags.{u_1, u_2, u_3, u_4} M k d))
+def CHSH.Quantum.Shared.Blocks.readRows.{u_1, u_2, u_3, u_4, u_5} : {I : Type u_1} →
+  {J : Type u_2} →
+    {Y : Type u_3} →
+      {A : Type u_4} →
+        {E : Type u_5} →
+          [inst : Fintype.{u_2} J] →
+            [inst_1 : DecidableEq.{u_2 + 1} J] →
+              [inst_2 : NormedAddCommGroup.{u_5} E] →
+                [InnerProductSpace.{0, u_5} ℝ E] →
+                  {s : I → J → Y} →
+                    Blocks.Encoding.{u_1, u_2, u_3, u_4} s A →
+                      [Fintype.{u_4} A] → Blocks.Slots.{u_2, u_3, u_4, u_5} J Y A E → I → E :=
+fun {I} {J} {Y} {A} {E} [Fintype.{u_2} J] [DecidableEq.{u_2 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] {s} M [Fintype.{u_4} A] m i =>
+  ∑ k, ∑ a, HSMul.hSMul.{0, u_5, u_5} (Blocks.Encoding.coeff.{u_1, u_2, u_3, u_4} M k i a) (m k (s i k) a)
+def CHSH.Quantum.Shared.Blocks.Certificate.{u_1, u_2, u_3, u_4, u_5} : {I : Type u_1} →
+  {J : Type u_2} →
+    {Y : Type u_3} →
+      {A : Type u_4} →
+        {E : Type u_5} →
+          [inst : Fintype.{u_2} J] →
+            [inst_1 : DecidableEq.{u_2 + 1} J] →
+              [inst_2 : NormedAddCommGroup.{u_5} E] →
+                [InnerProductSpace.{0, u_5} ℝ E] →
+                  {s : I → J → Y} →
+                    Blocks.Encoding.{u_1, u_2, u_3, u_4} s A →
+                      [Fintype.{u_4} A] → [DecidableEq.{u_4 + 1} A] → Set.{u_2} J → (I → E) → Prop :=
+fun {I} {J} {Y} {A} {E} [Fintype.{u_2} J] [DecidableEq.{u_2 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] {s} M [Fintype.{u_4} A] [DecidableEq.{u_4 + 1} A] D X =>
+  ∃ q,
+    Membership.mem.{max (max u_2 u_3) u_4, max (max u_4 u_3) u_2} (Blocks.Marginals.{u_1, u_2, u_3, u_4} M D) q ∧
+      ∃ m,
+        (∀ (k : J) (y : Y) (a : A), LE.le.{0} (norm.{u_5} (m k y a)) (q k y a)) ∧
+          Eq.{max (u_1 + 1) (u_5 + 1)} (Blocks.readRows.{u_1, u_2, u_3, u_4, u_5} M m) X
+def CHSH.Quantum.Shared.Blocks.FitsRows.{u_1, u_2, u_3, u_5} : {I : Type u_1} →
+  {J : Type u_2} →
+    {Y : Type u_3} →
+      {E : Type u_5} →
+        [Fintype.{u_2} J] →
+          [DecidableEq.{u_2 + 1} J] →
+            [inst : NormedAddCommGroup.{u_5} E] →
+              [InnerProductSpace.{0, u_5} ℝ E] → Set.{u_2} J → (I → J → Y) → (I → E) → (I → ℝ) → Prop :=
+fun {I} {J} {Y} {E} [Fintype.{u_2} J] [DecidableEq.{u_2 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] D s X δ =>
+  ∃ P,
+    Membership.mem.{max (max u_2 u_3) u_5, max (max u_3 u_5) u_2} (Parity.Physical.{u_2, u_3, u_5} D) P ∧
+      ∀ (i : I) (x : E),
+        Eq.{1} (norm.{u_5} x) 1 →
+          LE.le.{0} (Parity.dist.{u_2} (Parity.target.{u_2, u_3, u_5} (fun x => X i) (s i) x) (P (s i) x)) (δ i)
+def CHSH.Quantum.Shared.Diagonal.diag.{u_1, u_2} : {Y : Type u_1} →
+  {E : Type u_2} → [NormedAddCommGroup.{u_2} E] → [DecidableEq.{u_1 + 1} Y] → E → Parity.Table.{0, u_1, u_2} Bool Y E :=
+fun {Y} {E} [NormedAddCommGroup.{u_2} E] [DecidableEq.{u_1 + 1} Y] v s =>
+  ite.{u_2 + 1} (Eq.{u_1 + 1} (s false) (s true)) v 0
+def CHSH.Quantum.Shared.Diagonal.rectangle.{u_1, u_2} : {Y : Type u_1} →
+  {E : Type u_2} → [NormedAddCommGroup.{u_2} E] → Parity.Table.{0, u_1, u_2} Bool Y E → Y → Y → Prop :=
+fun {Y} {E} [NormedAddCommGroup.{u_2} E] W i j =>
+  Eq.{u_2 + 1} (HAdd.hAdd.{u_2, u_2, u_2} (W (Diagonal.row.{u_1} i i)) (W (Diagonal.row.{u_1} j j)))
+    (HAdd.hAdd.{u_2, u_2, u_2} (W (Diagonal.row.{u_1} i j)) (W (Diagonal.row.{u_1} j i)))
+@Blocks.necessary.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {I : Type u_1} {J : Type u_2} {Y : Type u_3} {A : Type u_4} {E : Type u_5} [inst : Fintype.{u_2} J]
+  [inst_1 : DecidableEq.{u_2 + 1} J] [inst_2 : NormedAddCommGroup.{u_5} E] [inst_3 : InnerProductSpace.{0, u_5} ℝ E]
+  {s : I → J → Y} (M : Blocks.Encoding.{u_1, u_2, u_3, u_4} s A) [inst_4 : Fintype.{u_4} A]
+  [inst_5 : DecidableEq.{u_4 + 1} A] {D : Set.{u_2} J} {W : Parity.Table.{u_2, u_3, u_5} J Y E},
+  Membership.mem.{max (max u_2 u_3) u_5, max (max u_5 u_3) u_2} (Parity.K.{u_2, u_3, u_5} D) W →
+    Blocks.Certificate.{u_1, u_2, u_3, u_4, u_5} M D (Function.comp.{u_1 + 1, max (u_2 + 1) (u_3 + 1), u_5 + 1} W s)
+@Blocks.lift_marginals.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {I : Type u_1} {J : Type u_2} {Y : Type u_3} {A : Type u_4} {E : Type u_5} [inst : Fintype.{u_2} J]
+  [inst_1 : DecidableEq.{u_2 + 1} J] [inst_2 : NormedAddCommGroup.{u_5} E] [inst_3 : InnerProductSpace.{0, u_5} ℝ E]
+  {s : I → J → Y} (M : Blocks.Encoding.{u_1, u_2, u_3, u_4} s A) [inst_4 : Fintype.{u_4} A]
+  [inst_5 : DecidableEq.{u_4 + 1} A] {D : Set.{u_2} J} {q : Blocks.Slots.{u_2, u_3, u_4, 0} J Y A ℝ},
+  Membership.mem.{max (max u_2 u_3) u_4, max (max u_4 u_3) u_2} (Blocks.Marginals.{u_1, u_2, u_3, u_4} M D) q →
+    ∀ (v : Blocks.Slots.{u_2, u_3, u_4, u_5} J Y A E),
+      (∀ (k : J) (y : Y) (a : A), LE.le.{0} (norm.{u_5} (v k y a)) 1) →
+        ∃ W,
+          Membership.mem.{max (max u_2 u_5) u_3, max (max u_5 u_3) u_2} (Parity.K.{u_2, u_3, u_5} D) W ∧
+            Eq.{max (u_1 + 1) (u_5 + 1)} (Function.comp.{u_1 + 1, max (u_2 + 1) (u_3 + 1), u_5 + 1} W s)
+              (Blocks.readRows.{u_1, u_2, u_3, u_4, u_5} M (Blocks.weighted.{u_2, u_3, u_4, u_5} q v))
+@Blocks.certificate_iff.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {I : Type u_1} {J : Type u_2} {Y : Type u_3} {A : Type u_4} {E : Type u_5} [inst : Fintype.{u_2} J]
+  [inst_1 : DecidableEq.{u_2 + 1} J] [inst_2 : NormedAddCommGroup.{u_5} E] [inst_3 : InnerProductSpace.{0, u_5} ℝ E]
+  {s : I → J → Y} (M : Blocks.Encoding.{u_1, u_2, u_3, u_4} s A) [inst_4 : Fintype.{u_4} A]
+  [inst_5 : DecidableEq.{u_4 + 1} A] {D : Set.{u_2} J} {X : I → E},
+  Blocks.Certificate.{u_1, u_2, u_3, u_4, u_5} M D X ↔
+    ∃ W,
+      Membership.mem.{max (max u_2 u_5) u_3, max (max u_5 u_3) u_2} (Parity.K.{u_2, u_3, u_5} D) W ∧
+        Eq.{max (u_1 + 1) (u_5 + 1)} (Function.comp.{u_1 + 1, max (u_2 + 1) (u_3 + 1), u_5 + 1} W s) X
+@Blocks.fits_iff.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {I : Type u_1} {J : Type u_2} {Y : Type u_3} {A : Type u_4} {E : Type u_5} [inst : Fintype.{u_2} J]
+  [inst_1 : DecidableEq.{u_2 + 1} J] [inst_2 : NormedAddCommGroup.{u_5} E] [inst_3 : InnerProductSpace.{0, u_5} ℝ E]
+  {s : I → J → Y} (M : Blocks.Encoding.{u_1, u_2, u_3, u_4} s A) [inst_4 : Fintype.{u_4} A]
+  [inst_5 : DecidableEq.{u_4 + 1} A] {D : Set.{u_2} J} {X : I → E} [Nonempty.{u_3 + 1} Y]
+  [FiniteDimensional.{0, u_5} ℝ E] {δ : I → ℝ},
+  (∀ (i : I), LE.le.{0} 0 (δ i)) →
+    (Blocks.FitsRows.{u_1, u_2, u_3, u_5} D s X δ ↔
+      ∃ U,
+        Blocks.Certificate.{u_1, u_2, u_3, u_4, u_5} M D U ∧
+          ∀ (i : I), LE.le.{0} (norm.{u_5} (HSub.hSub.{u_5, u_5, u_5} (X i) (U i))) (HMul.hMul.{0, 0, 0} 2 (δ i)))
+@Blocks.exact_iff.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {I : Type u_1} {J : Type u_2} {Y : Type u_3} {A : Type u_4} {E : Type u_5} [inst : Fintype.{u_2} J]
+  [inst_1 : DecidableEq.{u_2 + 1} J] [inst_2 : NormedAddCommGroup.{u_5} E] [inst_3 : InnerProductSpace.{0, u_5} ℝ E]
+  {s : I → J → Y} (M : Blocks.Encoding.{u_1, u_2, u_3, u_4} s A) [inst_4 : Fintype.{u_4} A]
+  [inst_5 : DecidableEq.{u_4 + 1} A] {D : Set.{u_2} J} {X : I → E} [Nonempty.{u_3 + 1} Y]
+  [FiniteDimensional.{0, u_5} ℝ E],
+  (∃ P,
+      Membership.mem.{max (max u_2 u_3) u_5, max (max u_3 u_5) u_2} (Parity.Physical.{u_2, u_3, u_5} D) P ∧
+        ∀ (i : I) (x : E),
+          Eq.{1} (norm.{u_5} x) 1 → Eq.{u_2 + 1} (P (s i) x) (Parity.target.{u_2, u_3, u_5} (fun x => X i) (s i) x)) ↔
+    Blocks.Certificate.{u_1, u_2, u_3, u_4, u_5} M D X
+@Blocks.relative_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {J : Type u_2} {Y : Type u_3} {E : Type u_4} [inst : Fintype.{u_2} J]
+  [inst_1 : DecidableEq.{u_2 + 1} J] [inst_2 : NormedAddCommGroup.{u_4} E] [inst_3 : InnerProductSpace.{0, u_4} ℝ E]
+  {s : I → J → Y} {D : Set.{u_2} J} {X : I → E} [Nonempty.{u_3 + 1} Y] [FiniteDimensional.{0, u_4} ℝ E]
+  [inst_6 : Fintype.{u_1} I] [inst_7 : DecidableEq.{u_1 + 1} I] (ref : J → Y → J → Y) {δ : I → ℝ},
+  (∀ (i : I), LE.le.{0} 0 (δ i)) →
+    (Blocks.FitsRows.{u_1, u_2, u_3, u_4} D s X δ ↔
+      ∃ U,
+        Blocks.Certificate.{u_1, u_2, u_3, u_1, u_4} (Blocks.relative.{u_1, u_2, u_3} s ref) D U ∧
+          ∀ (i : I), LE.le.{0} (norm.{u_4} (HSub.hSub.{u_4, u_4, u_4} (X i) (U i))) (HMul.hMul.{0, 0, 0} 2 (δ i)))
+@Diagonal.signature.{u_1,
+    u_2} : ∀ {Y : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E]
+  {W : Parity.Table.{0, u_1, u_2} Bool Y E} {D : Set.{0} Bool},
+  Membership.mem.{max u_1 u_2, max u_2 u_1} (Parity.K.{0, u_1, u_2} D) W →
+    ∃ F,
+      ∀ (i j : Y),
+        (∀ (f : Y → Bool), Membership.mem.{u_1, u_1} F f → Eq.{1} (f i) (f j)) → Diagonal.rectangle.{u_1, u_2} W i j
+@Diagonal.finite_match.{u_1,
+    u_2} : ∀ {Y : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E]
+  [inst_2 : DecidableEq.{u_1 + 1} Y] {v : E},
+  LE.le.{0} (norm.{u_2} v) 1 →
+    ∀ (F : Finset.{u_1} Y),
+      ∃ W,
+        Membership.mem.{max u_2 u_1, max u_2 u_1} (Parity.K.{0, u_1, u_2} (singleton.{0, 0} false)) W ∧
+          ∀ (s : Bool → Y),
+            Membership.mem.{u_1, u_1} F (s false) ∨ Eq.{u_1 + 1} (s false) (s true) →
+              Eq.{u_2 + 1} (W s) (Diagonal.diag.{u_1, u_2} v s)
+@Diagonal.finite_physical.{u_1,
+    u_2} : ∀ {Y : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E]
+  [inst_2 : DecidableEq.{u_1 + 1} Y] [FiniteDimensional.{0, u_2} ℝ E] [Nonempty.{u_1 + 1} Y] {v : E},
+  LE.le.{0} (norm.{u_2} v) 1 →
+    ∀ (F : Finset.{u_1} Y),
+      ∃ P,
+        Membership.mem.{max u_1 u_2, max u_1 u_2} (Parity.Physical.{0, u_1, u_2} (singleton.{0, 0} false)) P ∧
+          ∀ (s : Bool → Y),
+            Membership.mem.{u_1, u_1} F (s false) →
+              ∀ (x : E), Eq.{1} (P s x) (Parity.target.{0, u_1, u_2} (Diagonal.diag.{u_1, u_2} v) s x)
+@Diagonal.sharp.{u_1,
+    u_2} : ∀ {Y : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup.{u_2} E] [inst_1 : InnerProductSpace.{0, u_2} ℝ E]
+  [inst_2 : DecidableEq.{u_1 + 1} Y] [FiniteDimensional.{0, u_2} ℝ E] [Nonempty.{u_1 + 1} Y] [Infinite.{u_1 + 1} Y]
+  {v : E},
+  LE.le.{0} (norm.{u_2} v) 1 →
+    ∀ {δ : ℝ},
+      LE.le.{0} 0 δ →
+        ∀ {D : Set.{0} Bool},
+          Membership.mem.{0, 0} D false →
+            ((∃ P,
+                Membership.mem.{max u_2 u_1, max u_2 u_1} (Parity.Physical.{0, u_1, u_2} D) P ∧
+                  ∀ (s : Bool → Y) (x : E),
+                    Eq.{1} (norm.{u_2} x) 1 →
+                      LE.le.{0} (Parity.dist.{0} (Parity.target.{0, u_1, u_2} (Diagonal.diag.{u_1, u_2} v) s x) (P s x))
+                        δ) ↔
+              LE.le.{0} (HDiv.hDiv.{0, 0, 0} (norm.{u_2} v) 4) δ)
+'CHSH.Quantum.Shared.Blocks.necessary' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Blocks.lift_marginals' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Blocks.certificate_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Blocks.fits_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Blocks.exact_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Blocks.relative_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Diagonal.signature' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Diagonal.finite_match' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Diagonal.finite_physical' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Diagonal.sharp' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
