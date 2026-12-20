@@ -42,16 +42,17 @@ theorem population_upper (h : populationBudget M ≤ k) : AllSizes M k := by
     exact at_most_two hu n hk (by omega)
   exact (test _ _ _ (by omega : 3 ≤ Nat.card I) size le_rfl).solve hu hk
 
-/-- Two-agent obstructions also obstruct a single budget for all populations. -/
-theorem AllSizes.lower (h : AllSizes M k) : M ≤ if k = 0 then 0 else 4 * k + 3 := by
-  let G := Fin M
-  have card : Nat.card G = M := Nat.card_fin _
+/-- Necessary bound for a single two-person market size. -/
+theorem bool_bound {G : Type*} [Finite G]
+    (h : Passes (I := Bool) (G := G) (Common fun _ D ↦ D.ncard ≤ k)) :
+    Nat.card G ≤ if k = 0 then 0 else 4 * k + 3 := by
   have pair : Nat.card G ≤ if k + k = 0 then 0 else 2 * k + 2 * k + 3 := by
     apply (FairDivision.sharp_dr (G := G) (a := k) (b := k)).mp
     intro u v hu hv _ _ _ _
     let w (i : Bool) := if i = true then u else v
     have strict (i) : StrictMono (w i) := by unfold w; split <;> assumption
-    obtain ⟨Y,⟨f,full⟩,po,fair⟩ := h.solve card.le strict
+    obtain ⟨Y,⟨f,full⟩,po,fair⟩ := h.solve strict
+    change UniformEF k w Y at fair
     have eq : Y false = (Y true)ᶜ := by
       ext x
       refine ⟨fun a b ↦ Bool.false_ne_true (f a b),fun a ↦ ?_⟩
@@ -82,10 +83,14 @@ theorem AllSizes.lower (h : AllSizes M k) : M ≤ if k = 0 then 0 else 4 * k + 3
       simpa [w,X,this,eq] using b
     exact ⟨by simpa [w,X] using po X dis pay true,by simpa [w,X,eq] using po X dis pay false⟩
   by_cases hk : k = 0
-  · rw [card] at pair; simpa [hk] using pair
+  · simpa [hk] using pair
   rw [ite_eq_right hk]
   rw [ite_eq_right (show k + k ≠ 0 by omega)] at pair
   omega
+
+/-- Two-agent obstructions also obstruct a single budget for all populations. -/
+theorem AllSizes.lower (h : AllSizes M k) : M ≤ if k = 0 then 0 else 4 * k + 3 := by
+  simpa using bool_bound (h Bool (Fin M) (Nat.card_fin M).le)
 
 /-- Only these sizes can witness failure inside the rectangle. -/
 def UnresolvedSize (M k n m : ℕ) : Prop :=

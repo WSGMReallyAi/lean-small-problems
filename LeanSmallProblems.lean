@@ -157,6 +157,13 @@ public import LeanSmallProblems.FairBudgetBalance
 public import LeanSmallProblems.FairRateRegion
 public import LeanSmallProblems.FairBudgetBox
 public import LeanSmallProblems.FairPopulation
+public import LeanSmallProblems.FairRestriction
+public import LeanSmallProblems.FairMonotone
+public import LeanSmallProblems.FairJoin
+public import LeanSmallProblems.FairEntrant
+public import LeanSmallProblems.FairThreshold
+public import LeanSmallProblems.FairDensity
+public import LeanSmallProblems.FairPeriod
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
