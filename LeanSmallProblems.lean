@@ -228,6 +228,7 @@ public import LeanSmallProblems.HomFlow
 public import LeanSmallProblems.HomPackets
 public import LeanSmallProblems.HomRouting
 public import LeanSmallProblems.HomSlots
+public import LeanSmallProblems.HomBuckets
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
