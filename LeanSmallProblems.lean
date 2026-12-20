@@ -202,6 +202,8 @@ public import LeanSmallProblems.HomBudget
 public import LeanSmallProblems.HomProjection
 public import LeanSmallProblems.HomOrbit
 public import LeanSmallProblems.HomViews
+public import LeanSmallProblems.HomFlow
+public import LeanSmallProblems.HomPackets
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
