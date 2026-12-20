@@ -1,0 +1,83 @@
+def CHSH.Quantum.Shared.Tag.entry.{u_3} : {B : Type u_3} → [DecidableEq.{u_3 + 1} B] → ℝ → B → B → ℝ :=
+fun {B} [DecidableEq.{u_3 + 1} B] c b z => HSub.hSub.{0, 0, 0} (ite.{1} (Eq.{u_3 + 1} z b) 1 0) c
+@CHSH.Quantum.Shared.Tag.row.{u_1} : ∀ {B : Type u_1} [inst : Fintype.{u_1} B] [inst_1 : DecidableEq.{u_1 + 1} B]
+  {c : ℝ},
+  Eq.{1} (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_1} B)) c) 1 →
+    ∀ (b d : B),
+      Eq.{1}
+        (∑ z,
+          HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.Tag.entry.{u_1} c b z) (CHSH.Quantum.Shared.Tag.entry.{u_1} c d z))
+        (HSub.hSub.{0, 0, 0} (ite.{1} (Eq.{u_1 + 1} b d) 1 0) c)
+@CHSH.Quantum.Shared.Tag.gram.{u_1, u_2,
+    u_3} : ∀ {A : Type u_1} {B : Type u_2} {S : Type u_3} [inst : Fintype.{u_2} B] [inst_1 : Fintype.{u_3} S]
+  [inst_2 : DecidableEq.{u_2 + 1} B] [inst_3 : DecidableEq.{u_1 + 1} A] {c : ℝ},
+  Eq.{1} (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} B)) c) 1 →
+    ∀ (p : S → ℝ) (f : S → A → B),
+      Eq.{1} (∑ s, p s) 1 →
+        (∀ (i j : A),
+            Ne.{u_1 + 1} i j → Eq.{1} (∑ s, HMul.hMul.{0, 0, 0} (p s) (ite.{1} (Eq.{u_2 + 1} (f s i) (f s j)) 1 0)) c) →
+          ∀ (i j : A),
+            Eq.{1}
+              (∑ s,
+                HMul.hMul.{0, 0, 0} (p s)
+                  (∑ z,
+                    HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.Tag.entry.{u_2} c (f s i) z)
+                      (CHSH.Quantum.Shared.Tag.entry.{u_2} c (f s j) z)))
+              (ite.{1} (Eq.{u_1 + 1} i j) (HSub.hSub.{0, 0, 0} 1 c) 0)
+@CHSH.Quantum.Shared.Tag.frame.{u_1, u_2, u_3,
+    u_4} : ∀ {H : Type u_1} {A : Type u_2} {B : Type u_3} {S : Type u_4} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} A] [inst_3 : Fintype.{u_3} B]
+  [inst_4 : Fintype.{u_4} S] [inst_5 : DecidableEq.{u_2 + 1} A] (p : S → ℝ) (k : S → B → A → ℝ) (u : S → B → H) {c : ℝ},
+  LE.le.{0} 0 c →
+    (∀ (s : S), LE.le.{0} 0 (p s)) →
+      (∀ (i j : A),
+          Eq.{1} (∑ s, HMul.hMul.{0, 0, 0} (p s) (∑ b, HMul.hMul.{0, 0, 0} (k s b i) (k s b j)))
+            (ite.{1} (Eq.{u_2 + 1} i j) (HSub.hSub.{0, 0, 0} 1 c) 0)) →
+        LE.le.{0}
+          (∑ i,
+            HPow.hPow.{0, 0, 0}
+              (norm.{u_1} (∑ s, HSMul.hSMul.{0, u_1, u_1} (p s) (∑ b, HSMul.hSMul.{0, u_1, u_1} (k s b i) (u s b)))) 2)
+          (∑ s, HMul.hMul.{0, 0, 0} (p s) (∑ b, HPow.hPow.{0, 0, 0} (norm.{u_1} (u s b)) 2))
+@CHSH.Quantum.Shared.Tag.tag_bound.{u_1, u_2, u_3,
+    u_4} : ∀ {H : Type u_1} {A : Type u_2} {B : Type u_3} {S : Type u_4} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} A] [inst_3 : Fintype.{u_3} B]
+  [inst_4 : Fintype.{u_4} S] [inst_5 : DecidableEq.{u_3 + 1} B] (p : S → ℝ) (f : S → A → B) (u : S → B → H) (x : H)
+  {c : ℝ},
+  Eq.{1} (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_3} B)) c) 1 →
+    LE.le.{0} 0 c →
+      Eq.{1} (∑ s, p s) 1 →
+        (∀ (s : S), LE.le.{0} 0 (p s)) →
+          (∀ (i j : A),
+              Ne.{u_2 + 1} i j →
+                Eq.{1} (∑ s, HMul.hMul.{0, 0, 0} (p s) (ite.{1} (Eq.{u_3 + 1} (f s i) (f s j)) 1 0)) c) →
+            (∀ (s : S), Eq.{u_1 + 1} (∑ b, u s b) x) →
+              (∀ (s : S),
+                  LE.le.{0} (∑ b, HPow.hPow.{0, 0, 0} (norm.{u_1} (u s b)) 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2)) →
+                LE.le.{0}
+                  (∑ i,
+                    HPow.hPow.{0, 0, 0}
+                      (norm.{u_1}
+                        (HSub.hSub.{u_1, u_1, u_1} (∑ s, HSMul.hSMul.{0, u_1, u_1} (p s) (u s (f s i)))
+                          (HSMul.hSMul.{0, u_1, u_1} c x)))
+                      2)
+                  (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2)
+@CHSH.Quantum.Shared.Tag.lifted_tail.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [InnerProductSpace.{0, u_1} ℝ H] (bad low high : H),
+  Eq.{u_1 + 1} bad (HAdd.hAdd.{u_1, u_1, u_1} low high) →
+    LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} bad) 2)
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} (norm.{u_1} low) 2))
+        (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} (norm.{u_1} high) 2)))
+@CHSH.Quantum.Shared.Tag.transfer.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (D : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H) (v w : H),
+  (∀ (x : H), LE.le.{0} (norm.{u_1} (D x)) (norm.{u_1} x)) →
+    ∀ {r : ℝ},
+      LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} w v)) 2) (HMul.hMul.{0, 0, 0} 2 r) →
+        LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (D w)) 2)
+          (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} (norm.{u_1} (D v)) 2))
+            (HMul.hMul.{0, 0, 0} 4 r))
+'CHSH.Quantum.Shared.Tag.row' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tag.gram' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tag.frame' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tag.tag_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tag.lifted_tail' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Tag.transfer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
