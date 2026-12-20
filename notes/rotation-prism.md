@@ -213,8 +213,8 @@ $$
 
 **Lean 范围。** 本稿新增三个模块，共 24 项自写定理。
 
-- [RotationAxisCalibrate](../LeanSmallProblems/RotationAxisCalibrate.lean) 六项，核验上半平面函数的导数、单位向量、圆上取值的梯度、加权不等式和方差恒等式。
-- [RotationAxisSpread](../LeanSmallProblems/RotationAxisSpread.lean) 四项，在实内积空间证明任意有限行的二阶矩分解、平衡条件下的界等价及对称两行的化简。
-- [RotationAxisIndex](../LeanSmallProblems/RotationAxisIndex.lean) 十四项，核验二次项、试函数代数、原函数端值、标量判据变换和三行例子的阈值换算等。
+- [RotationAxisCalibrate](../LeanSmallProblems/BlackHoles/RotationAxisCalibrate.lean) 六项，核验上半平面函数的导数、单位向量、圆上取值的梯度、加权不等式和方差恒等式。
+- [RotationAxisSpread](../LeanSmallProblems/BlackHoles/RotationAxisSpread.lean) 四项，在实内积空间证明任意有限行的二阶矩分解、平衡条件下的界等价及对称两行的化简。
+- [RotationAxisIndex](../LeanSmallProblems/BlackHoles/RotationAxisIndex.lean) 十四项，核验二次项、试函数代数、原函数端值、标量判据变换和三行例子的阈值换算等。
 
 全仓构建和 Lean MCP 逐项检查通过，仅标准三公理。极限传递、测地线分类、能量积分、变分与谱分解、严格间隙和四维场解释仍含纸笔论证，待独立复核及人工核对。尚未解决一般普通轴正则性或通用闭式解，也不主张文献优先权。

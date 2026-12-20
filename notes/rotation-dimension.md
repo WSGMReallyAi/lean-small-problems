@@ -372,11 +372,11 @@ $$
 
 | 模块 | 项数 | 已形式化的内容 |
 | --- | ---: | --- |
-| [MassJacobi](../LeanSmallProblems/RotationMassJacobi.lean) | 6 | 比较量求导、配方、余项恒等式、单调性和端点推论 |
-| [MassRange](../LeanSmallProblems/RotationMassRange.lean) | 6 | 差平方单调、质量间隙、唯一实现的充要条件、Wronskian 导数及端点代数 |
-| [MassArea](../LeanSmallProblems/RotationMassArea.lean) | 7 | 面积变量微分、比较函数、夹逼及质量面积导数 |
-| [MassOptical](../LeanSmallProblems/RotationMassOptical.lean) | 13 | 维数换算、长度与作用量配方、截断误差代数、凸组合下界、径向通量代数和二次式 |
-| [ConeAction](../LeanSmallProblems/RotationConeAction.lean) | 5 | 抽象回路充要判据、速度界和阈值比较 |
+| [MassJacobi](../LeanSmallProblems/BlackHoles/RotationMassJacobi.lean) | 6 | 比较量求导、配方、余项恒等式、单调性和端点推论 |
+| [MassRange](../LeanSmallProblems/BlackHoles/RotationMassRange.lean) | 6 | 差平方单调、质量间隙、唯一实现的充要条件、Wronskian 导数及端点代数 |
+| [MassArea](../LeanSmallProblems/BlackHoles/RotationMassArea.lean) | 7 | 面积变量微分、比较函数、夹逼及质量面积导数 |
+| [MassOptical](../LeanSmallProblems/BlackHoles/RotationMassOptical.lean) | 13 | 维数换算、长度与作用量配方、截断误差代数、凸组合下界、径向通量代数和二次式 |
+| [ConeAction](../LeanSmallProblems/BlackHoles/RotationConeAction.lean) | 5 | 抽象回路充要判据、速度界和阈值比较 |
 
 **证明依赖。** 从场方程到径向系统、正则背景的存在及解析依赖、无穷端估计、作用量最小化、凸包分类、时空恢复与因果论证、连续路径空间及平移论证、§§14–15 的最小作用量和一阶方程均保留纸笔步骤。Lean 的实变量定理在传入相应轨道、导数和端点假设后使用。没有把这些物理及分析前提当作已形式化的结论。本文没有做优先权判断，尚待独立复核和人工核对。
 

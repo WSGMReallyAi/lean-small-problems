@@ -80,7 +80,7 @@ $$
 $$
  2H((dw)^2+(dt)^2+w\Delta w+t\Delta t)-4(w\,dw+t\,dt)^2 .
 $$
-[有限和引理](../LeanSmallProblems/RotationDropGram.lean)给 $R^2+C^2\le DP$。因此
+[有限和引理](../LeanSmallProblems/BlackHoles/RotationDropGram.lean)给 $R^2+C^2\le DP$。因此
 $$
  (wR+tC)^2\le HDP,\qquad
  b_0^2\le4(t^2+HD)E=(H^2-a_0^2)E .
@@ -235,8 +235,8 @@ $$
 
 **Lean 核验界面。** 以下共 15 个定理。源码在仓库根模块中导入。
 
-- [RotationLens](../LeanSmallProblems/RotationLens.lean) 的五个定理验证 (1)、(3) 的多项式恒等式、交叉项估计、退化情形及 (2) 对应的分子余量。
-- [RotationLensError](../LeanSmallProblems/RotationLensError.lean) 的四个定理给出任意有限指标的 $M$ 界、系数估计、分母估计和产生 520 的最后配方。
-- [RotationLensTest](../LeanSmallProblems/RotationLensTest.lean) 的六个定理核验切片与远部的初等界、给定积分不等式后的吸收、源项小量推论、抽象有界性等价和坏点的相对下界。
+- [RotationLens](../LeanSmallProblems/BlackHoles/RotationLens.lean) 的五个定理验证 (1)、(3) 的多项式恒等式、交叉项估计、退化情形及 (2) 对应的分子余量。
+- [RotationLensError](../LeanSmallProblems/BlackHoles/RotationLensError.lean) 的四个定理给出任意有限指标的 $M$ 界、系数估计、分母估计和产生 520 的最后配方。
+- [RotationLensTest](../LeanSmallProblems/BlackHoles/RotationLensTest.lean) 的六个定理核验切片与远部的初等界、给定积分不等式后的吸收、源项小量推论、抽象有界性等价和坏点的相对下界。
 
 微分方程到代数式的翻译、跨轴分布论证、Newton 核与极大函数估计、求和、凸截断、前稿正则性链及四维应用仍为纸笔推导。无完整偏微分方程形式化，尚待独立复核和人工核对，没有核定文献优先权。

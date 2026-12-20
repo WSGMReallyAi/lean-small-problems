@@ -63,7 +63,7 @@ $$
  &\iff \exists L,\quad E\le L\le CE,\qquad L(Tx)\le rL(x).
  \end{aligned}}
 $$
-正向取 $L(x)=\sup_{k\ge0}r^{-k}E(T^kx)$，反向迭代。这一结论已由 [DomainTime](../LeanSmallProblems/RotationDomainTime.lean) 对任意状态集合证明。对连续时间还需 $0\le t\le1$ 的统一局部界，或直接把上确界换成全部实时间。非线性情形不能跳过全时存在，也可在前向不变小邻域内使用。
+正向取 $L(x)=\sup_{k\ge0}r^{-k}E(T^kx)$，反向迭代。这一结论已由 [DomainTime](../LeanSmallProblems/BlackHoles/RotationDomainTime.lean) 对任意状态集合证明。对连续时间还需 $0\le t\le1$ 的统一局部界，或直接把上确界换成全部实时间。非线性情形不能跳过全时存在，也可在前向不变小邻域内使用。
 
 **与两个阈值的关系。** 若约束能量差或正则二阶能量对 $E$ 有正的双侧比较且未来通量只使它下降，则经常数缩放就是 $r=1$ 的证书。若只有二次型而无余项控制，通常只适用于线性化。在[横向稿 §§5–6](rotation-split.md)的正动能分离条件下，负方向给 $E$ 的指数下界。一般情形仍以演化检验为准。$r$ 的可行下确界为一也不保证一可取，线性漂移即为反例。
 
@@ -404,13 +404,13 @@ $$
 
 | 模块 | 项数 | Lean 实际检验内容 |
 | --- | ---: | --- |
-| [DomainCone](../LeanSmallProblems/RotationDomainCone.lean) | 8 | 共同试验集的区间、临界等号、零分母、近极值和凸性 |
-| [DomainTime](../LeanSmallProblems/RotationDomainTime.lean) | 8 | 任意离散演化增长证书、有限模求和、旋转振子与能层代数 |
-| [DomainMass](../LeanSmallProblems/RotationDomainMass.lean) | 11 | 共形权、线性势、精确质量差、积分因子和加权配方 |
-| [DomainPeak](../LeanSmallProblems/RotationDomainPeak.lean) | 5 | 赤道比较、径向多项式、导数严格下降、频率平移代数 |
-| [DomainLift](../LeanSmallProblems/RotationDomainLift.lean) | 7 | 复制源、非阿贝尔缩放余项、尾能量微分不等式及衰减 |
-| [DomainDual](../LeanSmallProblems/RotationDomainDual.lean) | 6 | 倒数权应力和源代数、正交约束、带符号 Gram 配平 |
-| [DomainRank](../LeanSmallProblems/RotationDomainRank.lean) | 7 | 多通道双荷反求、Gram 恒等式、正交条件及六行二维矛盾 |
+| [DomainCone](../LeanSmallProblems/BlackHoles/RotationDomainCone.lean) | 8 | 共同试验集的区间、临界等号、零分母、近极值和凸性 |
+| [DomainTime](../LeanSmallProblems/BlackHoles/RotationDomainTime.lean) | 8 | 任意离散演化增长证书、有限模求和、旋转振子与能层代数 |
+| [DomainMass](../LeanSmallProblems/BlackHoles/RotationDomainMass.lean) | 11 | 共形权、线性势、精确质量差、积分因子和加权配方 |
+| [DomainPeak](../LeanSmallProblems/BlackHoles/RotationDomainPeak.lean) | 5 | 赤道比较、径向多项式、导数严格下降、频率平移代数 |
+| [DomainLift](../LeanSmallProblems/BlackHoles/RotationDomainLift.lean) | 7 | 复制源、非阿贝尔缩放余项、尾能量微分不等式及衰减 |
+| [DomainDual](../LeanSmallProblems/BlackHoles/RotationDomainDual.lean) | 6 | 倒数权应力和源代数、正交约束、带符号 Gram 配平 |
+| [DomainRank](../LeanSmallProblems/BlackHoles/RotationDomainRank.lean) | 7 | 多通道双荷反求、Gram 恒等式、正交条件及六行二维矛盾 |
 
 **依赖。** 以上 52 项均为源码中的命题。分析部分使用椭圆 Dirichlet 理论、隐函数定理、谱极小极大原理、Rellich 紧性、谐振子谱和 Rouché 定理。几何场方程、算子定义域、约束提升、势井谱极限、极端端点、半正定极点降秩、直接法和 §20 非线性演化仍有纸笔步骤。未做独立复核、数值枚举或优先权查重。
 

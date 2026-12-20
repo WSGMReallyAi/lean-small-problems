@@ -256,10 +256,10 @@ $$
 
 **Lean 4。** 四个新模块共 34 项定理，全仓构建通过，公理报告逐项仅含标准三公理。Lean MCP 用于诊断和抽查。
 
-- [RotationDirect](../LeanSmallProblems/RotationDirect.lean) 的 8 项涵盖积分迹不等式、有限行求和、端值传递、指数尾项、扭转混合项、弱范数下界、抽象紧性下取极小值及试探上界的代数。
-- [RotationRodDecay](../LeanSmallProblems/RotationRodDecay.lean) 的 6 项核对双曲余弦估计、球内比较的因子和能量衰减代数。球面换元、积分与绝对连续性步骤为纸笔。
-- [RotationCoupledValue](../LeanSmallProblems/RotationCoupledValue.lean) 的 9 项包括任意有限行的 Gram 序与共同线性收缩的等价性、最短提升、支撑不等式、凹性、系数单调性及缩放恒等式。
-- [RotationScreening](../LeanSmallProblems/RotationScreening.lean) 的 11 项核对矩形跳跃、截断函数、径向能量界、电荷估计的两种情形、夹逼极限、临界解分离阈值及 §12 的抽象序列判据。
+- [RotationDirect](../LeanSmallProblems/BlackHoles/RotationDirect.lean) 的 8 项涵盖积分迹不等式、有限行求和、端值传递、指数尾项、扭转混合项、弱范数下界、抽象紧性下取极小值及试探上界的代数。
+- [RotationRodDecay](../LeanSmallProblems/BlackHoles/RotationRodDecay.lean) 的 6 项核对双曲余弦估计、球内比较的因子和能量衰减代数。球面换元、积分与绝对连续性步骤为纸笔。
+- [RotationCoupledValue](../LeanSmallProblems/BlackHoles/RotationCoupledValue.lean) 的 9 项包括任意有限行的 Gram 序与共同线性收缩的等价性、最短提升、支撑不等式、凹性、系数单调性及缩放恒等式。
+- [RotationScreening](../LeanSmallProblems/BlackHoles/RotationScreening.lean) 的 11 项核对矩形跳跃、截断函数、径向能量界、电荷估计的两种情形、夹逼极限、临界解分离阈值及 §12 的抽象序列判据。
 
 **需要独立审查的部分。** 函数空间的紧性与迹、调和映射极小化与正则性、具体场的代换、强耦合试探场积分、物理量识别均为纸笔推导。Lean 的抽象极小值定理将紧性写成前提，不能单独证明黑洞存在。全仓原有 Erdos677 警告与本题无关。未做参数枚举或优先权查重。
 

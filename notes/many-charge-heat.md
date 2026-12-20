@@ -47,7 +47,7 @@ $$c=\sqrt{1-J^2/D^2},\qquad x=2(R+cD),\qquad 4\pi T=2mc/x.$$
 
 ### 1. 固定守恒荷的求导
 
-[ChargeThermodynamics](../LeanSmallProblems/ChargeThermodynamics.lean) 的 `Data.reduction`、`Data.physical`。在参考态，$M'=g$，$P'=gA$，$N'=-gB$，$x'=2gx/c>0$。同时验证 $4M'/x'=4\pi T$。由 $\theta=4\pi T$，
+[ChargeThermodynamics](../LeanSmallProblems/BlackHoles/ChargeThermodynamics.lean) 的 `Data.reduction`、`Data.physical`。在参考态，$M'=g$，$P'=gA$，$N'=-gB$，$x'=2gx/c>0$。同时验证 $4M'/x'=4\pi T$。由 $\theta=4\pi T$，
 
 $$y=x\sqrt{x}\,\theta'/x'+3z/2
 =\frac{c+c^2/g+2(1-c^2)R/D}{\sqrt{x}},\qquad z=\frac{2c}{\sqrt{x}}.$$
@@ -56,19 +56,19 @@ $$y=x\sqrt{x}\,\theta'/x'+3z/2
 
 ### 2. 任意正权重的上界
 
-[ManyChargeHeat](../LeanSmallProblems/ManyChargeHeat.lean) 的 `Data.main`、`Data.static`。对 $1/X_i$ 和 $1-1/X_i$ 分别用加权 AM–GM，得 $A-B\ge1$。用 $2t/(1+t)$ 在 g 处的切线控制 $1/X_i$，再用 AM–GM，得 $1/g\le2A-1$。
+[ManyChargeHeat](../LeanSmallProblems/BlackHoles/ManyChargeHeat.lean) 的 `Data.main`、`Data.static`。对 $1/X_i$ 和 $1-1/X_i$ 分别用加权 AM–GM，得 $A-B\ge1$。用 $2t/(1+t)$ 在 g 处的切线控制 $1/X_i$，再用 AM–GM，得 $1/g\le2A-1$。
 
 设 $a=1/(A-B)$，$v=(A+B)/(A-B)$，$W^2=v^2+2cv+1$，则 $a\le1$、$v\ge1$。构造可用前一模块判据的等电荷比较态，$Z=2c/W$，$Y=(c+v+(1-c^2)/v)/W$。原态与比较态的 s 完全相同，且 $z=aZ$，$y\le aY+(1-a)(1-s)$。由 `compare_k`、`transfer` 同时得到上界和自旋修正。
 
 ### 3. 等权精确下界与旋转区间
 
-[ChargeEnvelope](../LeanSmallProblems/ChargeEnvelope.lean) 的 `Data.concentration`、`Data.lower_bound`、`region`。函数 $f(t)=1-1/(2t-1)$ 在 $t\ge1$ 上满足 $f(uv)\le f(u)+f(v)$。因此 $n(1-g)\ge f(A^n)$。再用 $z\ge c/A$、$1-c^n\le n(1-c)$ 和 $R/D\ge1$，得到 $y\ge L_n(z)$。
+[ChargeEnvelope](../LeanSmallProblems/BlackHoles/ChargeEnvelope.lean) 的 `Data.concentration`、`Data.lower_bound`、`region`。函数 $f(t)=1-1/(2t-1)$ 在 $t\ge1$ 上满足 $f(uv)\le f(u)+f(v)$。因此 $n(1-g)\ge f(A^n)$。再用 $z\ge c/A$、$1-c^n\le n(1-c)$ 和 $R/D\ge1$，得到 $y\ge L_n(z)$。
 
 反向固定 z，令 c 在 $[z/k,1]$ 上变化。取 $A=\sqrt{2c^2/((1+c)z^2)}$，一个 $X_i=A^n$，其余为 1，故 $B=0$。令 $J=D\sqrt{1-c^2}$。沿这条路径温度 z 不变，两端分别是无电荷 Kerr 与单个非零电荷的静态解。用介值定理实现整个区间，未假设路径单调。
 
 ### 4. 静态区间及电荷数效应
 
-[ChargeStatic](../LeanSmallProblems/ChargeStatic.lean) 的 `static_region`、`static_equality`、`lower_step`、`lower_rate`、`zero_region`。取 $u=1/z$，令 $1\le t\le u$，一个 $X_i=t(u/t)^n$，其余取 t。几何平均恒为 u，沿路径从下界连续走到等电荷上界。下界严格递减由 $nz^n(1-z)\le1-z^n$ 得出。
+[ChargeStatic](../LeanSmallProblems/BlackHoles/ChargeStatic.lean) 的 `static_region`、`static_equality`、`lower_step`、`lower_rate`、`zero_region`。取 $u=1/z$，令 $1\le t\le u$，一个 $X_i=t(u/t)^n$，其余取 t。几何平均恒为 u，沿路径从下界连续走到等电荷上界。下界严格递减由 $nz^n(1-z)\le1-z^n$ 得出。
 
 ## 验证与查重范围
 

@@ -192,7 +192,7 @@ $$
 $$
 \boxed{\rho\le5\cdot10^{-16},\qquad N(e)\le4\cdot10^{-12}.}
 $$
-前两步对应 [RotationCubic](../LeanSmallProblems/RotationCubic.lean) 的 coercive 和 refine_mode。整数表的 $s_0$ 与 $6.26538086496284918$ 相差小于 $10^{-18}$。特别有 $|s_*-s_0|<4\cdot10^{-15}$。
+前两步对应 [RotationCubic](../LeanSmallProblems/BlackHoles/RotationCubic.lean) 的 coercive 和 refine_mode。整数表的 $s_0$ 与 $6.26538086496284918$ 相差小于 $10^{-18}$。特别有 $|s_*-s_0|<4\cdot10^{-15}$。
 
 ### 7.1 误差场本身的方程
 
@@ -313,4 +313,4 @@ OPENBLAS_NUM_THREADS=1 python scripts/rotation_cubic.py
 lake build
 ~~~
 
-依赖 python-flint 0.9.0、NumPy 和 SciPy。[RotationCubic](../LeanSmallProblems/RotationCubic.lean) 处理给定估计后的误差改善、二阶余量与区间传递。[RotationCusp](../LeanSmallProblems/RotationCusp.lean) 证明抽象端点覆盖、反射三根以及连续右逆的障碍。Lean MCP 和全仓构建已检查这两个模块，9 项定理仅依赖标准三公理。背景与微分算子、解析约化、乘积界、次数核算、Arb 程序及四维重建仍在 Lean 之外。本文未作独立审稿或优先权判断。
+依赖 python-flint 0.9.0、NumPy 和 SciPy。[RotationCubic](../LeanSmallProblems/BlackHoles/RotationCubic.lean) 处理给定估计后的误差改善、二阶余量与区间传递。[RotationCusp](../LeanSmallProblems/BlackHoles/RotationCusp.lean) 证明抽象端点覆盖、反射三根以及连续右逆的障碍。Lean MCP 和全仓构建已检查这两个模块，9 项定理仅依赖标准三公理。背景与微分算子、解析约化、乘积界、次数核算、Arb 程序及四维重建仍在 Lean 之外。本文未作独立审稿或优先权判断。

@@ -237,8 +237,8 @@ $$
 
 **Lean 范围。** 六个模块共 34 项。矩阵是实际行 Gram 矩阵这一输入、几何和 PDE 部分仍需纸笔证明。
 
-- [标架](../LeanSmallProblems/RotationAxisCurvature.lean)、[子式](../LeanSmallProblems/RotationAxisMinors.lean)、[合并](../LeanSmallProblems/RotationAxisComparison.lean)核验分块展开、任意有限指标下的余项界、完整代数式非负和若干极限步骤。
-- [静态比较](../LeanSmallProblems/RotationAxisBarrier.lean)核验对数导数、平方恒等式与加权合并。[因果估计](../LeanSmallProblems/RotationAxisCausal.lean)核验速度界、逃逸不等式与坐标代数。[电荷恢复](../LeanSmallProblems/RotationAxisLift.lean)核验 §12 的归一化、二次收缩、标量源和投影检验。
+- [标架](../LeanSmallProblems/BlackHoles/RotationAxisCurvature.lean)、[子式](../LeanSmallProblems/BlackHoles/RotationAxisMinors.lean)、[合并](../LeanSmallProblems/BlackHoles/RotationAxisComparison.lean)核验分块展开、任意有限指标下的余项界、完整代数式非负和若干极限步骤。
+- [静态比较](../LeanSmallProblems/BlackHoles/RotationAxisBarrier.lean)核验对数导数、平方恒等式与加权合并。[因果估计](../LeanSmallProblems/BlackHoles/RotationAxisCausal.lean)核验速度界、逃逸不等式与坐标代数。[电荷恢复](../LeanSmallProblems/BlackHoles/RotationAxisLift.lean)核验 §12 的归一化、二次收缩、标量源和投影检验。
 - 尚需独立复核前稿的存在性、边界小能量判据和重建，本文的几何识别、截断、紧性和共形延拓。没有作文献优先权判断。一般矩阵与大旋转同时指定仍未解决。
 
 ## 12. 用更少的场求解，再恢复全部电荷

@@ -83,7 +83,7 @@ Cauchy 不等式给 $g(l+xm-Un)^2\le W(g l^2+m^2+n^2)$。因此 $\Delta\log W\ge
 $$
  L=2xp+2rUZ,\qquad M=p-2X'-2rUq,\qquad N=-Z+2xq+2T .
 $$
-[配方恒等式](../LeanSmallProblems/RotationJointLog.lean)为
+[配方恒等式](../LeanSmallProblems/BlackHoles/RotationJointLog.lean)为
 $$
  \begin{aligned}
  dW&=2(L+2xM-2rUN),\\
@@ -153,7 +153,7 @@ $$
 $$
  a^2,\quad 16 b^2s^2,\quad a^2r^2,\quad b^2s^2 .
 $$
-分子在零点的值依次为 $2a^2(2+2r-g),64b^2s^2,4a^2r^2,4b^2s^2(1-s)$。完整有理式和取极限见[四个测试引理](../LeanSmallProblems/RotationJointSharp.lean)。
+分子在零点的值依次为 $2a^2(2+2r-g),64b^2s^2,4a^2r^2,4b^2s^2(1-s)$。完整有理式和取极限见[四个测试引理](../LeanSmallProblems/BlackHoles/RotationJointSharp.lean)。
 
 由两组测试以及对偶测试，
 $$
@@ -267,15 +267,15 @@ $$
 
 ## 10. 核验范围与复现
 
-单行的核心 Lean 定理为 [RotationJointRange.range_iff](../LeanSmallProblems/RotationJointRange.lean)。对任意实数 $g>0$，命题 admits g 逐一量化两个权重、四个内部系数及 §2 的全部实一阶数据。定理证明它等价于 $g\le8$。物理应用取 $g=1+|\alpha|^2$。这里是一组代数表达式的定理，未将四维场方程本身编码进 Lean。
+单行的核心 Lean 定理为 [RotationJointRange.range_iff](../LeanSmallProblems/BlackHoles/RotationJointRange.lean)。对任意实数 $g>0$，命题 admits g 逐一量化两个权重、四个内部系数及 §2 的全部实一阶数据。定理证明它等价于 $g\le8$。物理应用取 $g=1+|\alpha|^2$。这里是一组代数表达式的定理，未将四维场方程本身编码进 Lean。
 
 | 模块 | 已形式化部分 |
 | --- | --- |
-| [JointLog](../LeanSmallProblems/RotationJointLog.lean) | 强耦合恒等式、Cauchy 估计、对偶抵消与临界非负性 |
-| [JointMix](../LeanSmallProblems/RotationJointMix.lean) | 严格余量、中心微分平移的误差恒等式、给定误差界后的吸收 |
-| [JointSharp](../LeanSmallProblems/RotationJointSharp.lean) | 四个有理式、极限、六参数族必要条件及等号限制 |
-| [JointRange](../LeanSmallProblems/RotationJointRange.lean) | 弱耦合恒等式、两段构造与六参数族充要条件 |
-| [JointObstruction](../LeanSmallProblems/RotationJointObstruction.lean) | 横向测试、增益导数、区间估计和给定条带界后的矛盾 |
+| [JointLog](../LeanSmallProblems/BlackHoles/RotationJointLog.lean) | 强耦合恒等式、Cauchy 估计、对偶抵消与临界非负性 |
+| [JointMix](../LeanSmallProblems/BlackHoles/RotationJointMix.lean) | 严格余量、中心微分平移的误差恒等式、给定误差界后的吸收 |
+| [JointSharp](../LeanSmallProblems/BlackHoles/RotationJointSharp.lean) | 四个有理式、极限、六参数族必要条件及等号限制 |
+| [JointRange](../LeanSmallProblems/BlackHoles/RotationJointRange.lean) | 弱耦合恒等式、两段构造与六参数族充要条件 |
+| [JointObstruction](../LeanSmallProblems/BlackHoles/RotationJointObstruction.lean) | 横向测试、增益导数、区间估计和给定条带界后的矛盾 |
 
 共 25 项定理。在仓库根目录按固定工具链运行
 

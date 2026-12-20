@@ -41,7 +41,7 @@ $$
 $$
 B_j=e_j^2-\sum_i p_i e_i^2 .
 $$
-所以旧族中常标量平衡恰好要求所有 $|e_i|$ 相等，包括全零情形。上述加权恒等式已在 [RotationBalance](../LeanSmallProblems/RotationBalance.lean) 证明。
+所以旧族中常标量平衡恰好要求所有 $|e_i|$ 相等，包括全零情形。上述加权恒等式已在 [RotationBalance](../LeanSmallProblems/BlackHoles/RotationBalance.lean) 证明。
 
 ## 3. 任意固定耦合矩阵的局部分支
 
@@ -107,7 +107,7 @@ d &\mathcal L_6-4-4\tau\partial_s .
 $$
 其余线性块为零。电荷随参数一起在零点线性化，故 $E_i$ 的常数项为零。$6J$ 在扭转散度中被角导数消去，其余出现位置均乘一个零点消失的量。这解释了耦合矩阵为何从一阶导数中消失。
 
-[RotationCoupling](../LeanSmallProblems/RotationCoupling.lean) 中 `Data` 的 `lap` 是表中对应算子作用到物理场后再除 W，`val, rad, ang` 分别给出 $f/W,f_s/(\tau W),f_y/W$，`U, V` 为 $r^{-2}/W,r^{-4}/W$。`logJet` 对 $-x\pm\boldsymbol\alpha_i\cdot\boldsymbol\sigma$ 作同样的取值或求导。展开扭转行时要把 $c_i$ 的漂移项加回，并保留 $\partial_s\log(r^{-4})=-4\tau$ 乘 H 中乘积项产生的系数 16。这两项均出现在 `dEq` 中。
+[RotationCoupling](../LeanSmallProblems/BlackHoles/RotationCoupling.lean) 中 `Data` 的 `lap` 是表中对应算子作用到物理场后再除 W，`val, rad, ang` 分别给出 $f/W,f_s/(\tau W),f_y/W$，`U, V` 为 $r^{-2}/W,r^{-4}/W$。`logJet` 对 $-x\pm\boldsymbol\alpha_i\cdot\boldsymbol\sigma$ 作同样的取值或求导。展开扭转行时要把 $c_i$ 的漂移项加回，并保留 $\partial_s\log(r^{-4})=-4\tau$ 乘 H 中乘积项产生的系数 16。这两项均出现在 `dEq` 中。
 
 由前文的端点除法估计，这些都是有界的取值和导数算子。剩余系数属于 A。各对角块取前文 $(j,w,V)$ 分别为 $(2,1,0),(4,r^{-2},2),(6,r^{-4},4)$，有相同的屏障 $\mathcal P W/W\le-1/10$。前文有限域弱解、内部 Schauder 估计和穷竭证明直接给出有界逆。因此参数恒等块及这些有限个对角块的直积 T 是同构。本次不需要额外的紧性或耦合模式零核假设。
 
@@ -185,7 +185,7 @@ A_{0i,y}-\omega\psi_{i,y}&=\Delta c_{i,R}/L,\\
 \omega_R&=-N/L^2,&\omega_y&=\Delta H/L^2 .
 \end{aligned}
 $$
-每行取混合偏导的差，即得到 §3.1 的两个 Maxwell 方程和扭转方程。为便于对照 [RotationKerr](../LeanSmallProblems/RotationKerr.lean)，其中 `Q` 表示 $q^2$，`F` 表示 $\Delta$，`Z` 表示 $\Sigma$。定义分子
+每行取混合偏导的差，即得到 §3.1 的两个 Maxwell 方程和扭转方程。为便于对照 [RotationKerr](../LeanSmallProblems/BlackHoles/RotationKerr.lean)，其中 `Q` 表示 $q^2$，`F` 表示 $\Delta$，`Z` 表示 $\Sigma$。定义分子
 $$
 \begin{aligned}
 U&=R^2-a^2 y^2,& E_*&=K U,& B_*&=-2a R y K,\\
@@ -209,7 +209,7 @@ $$
 
 ## 6. 验证范围
 
-- [RotationCoupling](../LeanSmallProblems/RotationCoupling.lean) 证明抽象有界导数算子下的非线性残差、解析性、静态值、对角线性化、条件联合逆和统一收敛估计。具体 Hölder 空间与对角同构用前文纸笔估计。
-- [RotationBalance](../LeanSmallProblems/RotationBalance.lean) 证明平衡代数、加权族约束、二阶径向公式及其消失条件。[RotationKerr](../LeanSmallProblems/RotationKerr.lean) 验证通分后的代数恒等式。坐标变换、取导并化简到这些恒等式、四维方程约化、渐近必要性及应用局部唯一性是纸笔推导。
+- [RotationCoupling](../LeanSmallProblems/BlackHoles/RotationCoupling.lean) 证明抽象有界导数算子下的非线性残差、解析性、静态值、对角线性化、条件联合逆和统一收敛估计。具体 Hölder 空间与对角同构用前文纸笔估计。
+- [RotationBalance](../LeanSmallProblems/BlackHoles/RotationBalance.lean) 证明平衡代数、加权族约束、二阶径向公式及其消失条件。[RotationKerr](../LeanSmallProblems/BlackHoles/RotationKerr.lean) 验证通分后的代数恒等式。坐标变换、取导并化简到这些恒等式、四维方程约化、渐近必要性及应用局部唯一性是纸笔推导。
 - Lean MCP 检查主要定理，全仓构建通过。三模块分别有 5、10、7 条公开定理，公理检查只出现 propext、Classical.choice、Quot.sound。未枚举。未进行独立复核或首创性认定。
 - 尚待解决的是不平衡电荷下变标量时空的完整重建、向更大旋转的延拓和通用闭式表达。Kerr–Newman 路线在此提供了可精确比对的特例。

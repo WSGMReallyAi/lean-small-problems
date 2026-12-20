@@ -88,7 +88,7 @@ $$
 $$
 沿这条线走任意有限距离 $L_0>0$，均分为 $\lceil 2L_0/v\rceil$ 段，每段至多使用当地半径的一半，逐次重新展开即可。这给出显式分支上所需展开次数的上界，不涉及穿越不平衡方向的奇异线性化。若有两个平衡电荷向量，即使它们的连线不平衡，也可以分别沿各自的比例直线通过零电荷点连接。
 
-本例 $H=11/100$，$c=1/2$，$J=4/5$。代入得 $\rho\simeq0.99476115$。[RotationRadius](../LeanSmallProblems/RotationRadius.lean) 核对了割线距离、根函数在任一较小圆盘的幂级数、简单零点障碍、右半平面与分母非零判据，以及开头的有理数夹界。将这些结果用于整组场、视界反推和方向优化是纸笔论证。
+本例 $H=11/100$，$c=1/2$，$J=4/5$。代入得 $\rho\simeq0.99476115$。[RotationRadius](../LeanSmallProblems/BlackHoles/RotationRadius.lean) 核对了割线距离、根函数在任一较小圆盘的幂级数、简单零点障碍、右半平面与分母非零判据，以及开头的有理数夹界。将这些结果用于整组场、视界反推和方向优化是纸笔论证。
 
 ## 2. 打破平衡时，标量场最初变化多快？
 
@@ -136,7 +136,7 @@ G(x)=\frac{2C}{Pk}\log\frac{h+kx}{h},\qquad
 $$
 故 $\mathcal L(u_\epsilon-G)\ge0$。由含退化端点的比较原理，$u_\epsilon\le G$。令 $\epsilon$ 趋零，得到 $|\partial_t\sigma|\le\sqrt m\le G$。在双电荷算例只变 $Q_1$ 时，$C=1/\sqrt2$，$Pk=0.89$，$G(1)\simeq1.10741$。
 
-[RotationResponse](../LeanSmallProblems/RotationResponse.lean) 证明了两块移位不等式、长度估计的代数步骤、源项界、比较函数及其通量导数、比较与极限，以及 $G(x)<1.11$ 的严格数值界。具体方程到差场、链式法则和端点正则性仍按本节纸笔论证。
+[RotationResponse](../LeanSmallProblems/BlackHoles/RotationResponse.lean) 证明了两块移位不等式、长度估计的代数步骤、源项界、比较函数及其通量导数、比较与极限，以及 $G(x)<1.11$ 的严格数值界。具体方程到差场、链式法则和端点正则性仍按本节纸笔论证。
 
 ## 3. 一般独立扰动的收敛半径下界
 
@@ -174,11 +174,11 @@ $$
 r_*\|A^{-1}f\|+\sum_{j=2}^N\|A^{-1}P_j\|b^j
 \le(r_* E+Ub^2)/\nu=b .
 $$
-这正是此前有限 Cauchy 乘积递推的充分条件。取级数极限并代回 $F$ 即得结论。最大化凹二次函数 $\nu b-Ub^2$ 得所写的 $b$。从上述输入到真解、绝对收敛与逐阶误差均由 [RotationCertificate](../LeanSmallProblems/RotationCertificate.lean) 的 `certified` 等定理验证。
+这正是此前有限 Cauchy 乘积递推的充分条件。取级数极限并代回 $F$ 即得结论。最大化凹二次函数 $\nu b-Ub^2$ 得所写的 $b$。从上述输入到真解、绝对收敛与逐阶误差均由 [RotationCertificate](../LeanSmallProblems/BlackHoles/RotationCertificate.lean) 的 `certified` 等定理验证。
 
 ### 3.3 怎样估计非线性项
 
-在[多场残差](../LeanSmallProblems/RotationCoupling.lean) 的 Banach 代数实现中，用次乘范数，或把乘法常数显式计入。取解空间的基点 $z_0$。将每个线性取值或导数 $D(z_0+z)$ 替换成 $\|Dz_0\|+\|D\|s$，常系数换成范数，加减都用加法，乘积用乘法，指数用实指数的非负级数。代数单位范数若大于一，需另计指数的常数项。各残差行的界相加覆盖最大积范数，得到非负系数的整函数 $H_*(s)$。
+在[多场残差](../LeanSmallProblems/BlackHoles/RotationCoupling.lean) 的 Banach 代数实现中，用次乘范数，或把乘法常数显式计入。取解空间的基点 $z_0$。将每个线性取值或导数 $D(z_0+z)$ 替换成 $\|Dz_0\|+\|D\|s$，常系数换成范数，加减都用加法，乘积用乘法，指数用实指数的非负级数。代数单位范数若大于一，需另计指数的常数项。各残差行的界相加覆盖最大积范数，得到非负系数的整函数 $H_*(s)$。
 
 逐项使用有界多线性映射的乘积范数估计，乘法对应系数卷积，指数对应各次乘积除以阶乘。在每个次数按固定顺序分配输入即可，不需极化放大。由此对该展开可取
 $$

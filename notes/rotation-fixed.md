@@ -432,12 +432,12 @@ $$
 
 **Lean 共 34 条。** 均为本项目中的精确定义和局部推理，文件列出完整量词与假设。
 
-- [作用量](../LeanSmallProblems/RotationFixedGap.lean) 7 条。指数支撑界、Riccati 等式、内积配方、边界导数、比较、尖锐常数的数值间隙、质量导数的代数结论。
-- [值函数](../LeanSmallProblems/RotationFixedValue.lean) 6 条。能量归一、程函方程的代数、斜率凸组合的严格缺口、内积平方、极端端点界。
-- [深内部](../LeanSmallProblems/RotationFixedInterior.lean) 6 条。判别式、约束换元、排除两端零通量的单调定理、内段长度、曲率界和共振正性。
-- [波包](../LeanSmallProblems/RotationFixedWave.lean) 6 条。能量权、主项与剪切估计、振幅可微性及抵消、误差传递。
-- [质量](../LeanSmallProblems/RotationFixedMass.lean) 5 条。光学速度、质量与面积不等式、时间缩放和混合界。
-- [任意阶](../LeanSmallProblems/RotationFixedOrders.lean) 4 条。正份额反求视界标量、任意有限指标同时选取份额与各阶、固定电荷对的双曲余弦化简、任意场数的势重组。
+- [作用量](../LeanSmallProblems/BlackHoles/RotationFixedGap.lean) 7 条。指数支撑界、Riccati 等式、内积配方、边界导数、比较、尖锐常数的数值间隙、质量导数的代数结论。
+- [值函数](../LeanSmallProblems/BlackHoles/RotationFixedValue.lean) 6 条。能量归一、程函方程的代数、斜率凸组合的严格缺口、内积平方、极端端点界。
+- [深内部](../LeanSmallProblems/BlackHoles/RotationFixedInterior.lean) 6 条。判别式、约束换元、排除两端零通量的单调定理、内段长度、曲率界和共振正性。
+- [波包](../LeanSmallProblems/BlackHoles/RotationFixedWave.lean) 6 条。能量权、主项与剪切估计、振幅可微性及抵消、误差传递。
+- [质量](../LeanSmallProblems/BlackHoles/RotationFixedMass.lean) 5 条。光学速度、质量与面积不等式、时间缩放和混合界。
+- [任意阶](../LeanSmallProblems/BlackHoles/RotationFixedOrders.lean) 4 条。正份额反求视界标量、任意有限指标同时选取份额与各阶、固定电荷对的双曲余弦化简、任意场数的势重组。
 
 **纸笔依赖。** 直接法及半凹性、静态约化、Jacobi 积分恒等式的应用、度论、极端奇异 ODE 正则性、波包及真实解估计、时空几何和规范群论证未作完整机器验证。未检索首创性。核对重点是 §5 的临界配方、§8 的两端一致性、§11 的光滑归纳、§14 的参数极限和 §17 的算子域。
 

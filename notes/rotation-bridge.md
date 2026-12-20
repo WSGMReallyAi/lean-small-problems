@@ -41,7 +41,7 @@ $$
 \mathcal L=\partial_r(\Delta\partial_r)+\partial_y(S\partial_y),\qquad
 \nabla=(\sqrt\Delta\,\partial_r,\sqrt S\,\partial_y).
 $$
-为与 [RotationSplit](../LeanSmallProblems/RotationSplit.lean) 对应，下文在一个加权导数方向中把背景梯度的分量记为
+为与 [RotationSplit](../LeanSmallProblems/BlackHoles/RotationSplit.lean) 对应，下文在一个加权导数方向中把背景梯度的分量记为
 $$
 p=\partial u,\quad q=e^{-u}(\partial Y_0-4\psi\partial\chi),\quad
 X_1=e^{-u/2}\partial\chi,\quad Y_1=e^{-u/2}\partial\psi .
@@ -133,7 +133,7 @@ $$
 
 ### 3.1 带电时必须保留的三角项
 
-沿用[收敛证明](rotation-convergence.md)的加权偶函数空间，固定有限 $m\ge10,\ 0<\eta<1$，$W=r^{-8/15}$，取 $r=h(1+\cosh \xi)/2$。F 为 [RotationCoupling.eqs](../LeanSmallProblems/RotationCoupling.lean) 的具体实现，参数块输出 $(J,Q)$，各场用 $(x,\sigma,c,b,d)/W$。$L=r^2e^x$，$X=SL$。选比较算子保留[中性点的对角块](rotation-kerr-branch.md) §2.1，另把如下项完整保留。表内写除权前的物理变量，系数均在出发点取值。
+沿用[收敛证明](rotation-convergence.md)的加权偶函数空间，固定有限 $m\ge10,\ 0<\eta<1$，$W=r^{-8/15}$，取 $r=h(1+\cosh \xi)/2$。F 为 [RotationCoupling.eqs](../LeanSmallProblems/BlackHoles/RotationCoupling.lean) 的具体实现，参数块输出 $(J,Q)$，各场用 $(x,\sigma,c,b,d)/W$。$L=r^2e^x$，$X=SL$。选比较算子保留[中性点的对角块](rotation-kerr-branch.md) §2.1，另把如下项完整保留。表内写除权前的物理变量，系数均在出发点取值。
 $$
 \begin{array}{c|l}
 \text{行}&\text{非对角项}\\ \hline
@@ -144,7 +144,7 @@ d & -2N\partial_y\delta x-4\sum_i[E_i\partial_y\delta b_i+b_i(\mathcal L_4-2)\de
 $$
 这里恢复[上轮方程的记号](rotation-coupling.md)，$E_i=\partial_y\chi_i,\ B_i=\partial_y\psi_i$，$\mathcal L_4=\mathcal L-2y\partial_y$。尤其最后一行含二阶导数，不能直接当作紧项。
 
-端点除法保证 $\partial_y$ 在所需两层空间之间有界。各对角块有界可逆，依次解 $(x,\sigma)$、$(c,b)$ 和 d 即得比较同构。剩余的参数列为有限秩。其余项只含零阶、$\partial_\xi$ 或 $S\partial_y$，各系数及所需导数在尾部衰减。具体而言，电磁能与扭转能乘 $L^{-1}, L^{-2}$，电磁两行的额外交叉系数乘 $L^{-1}$ 或衰减场导数。扭转行的剩余项均含至少一个衰减场或其导数。由截断和紧嵌入，差为紧算子。整个导数为指标零的 Fredholm 算子。结合 §2.4 得有界逆。[RotationBridge.charged](../LeanSmallProblems/RotationBridge.lean) 在这些输入下证明正则性和逐方向的收敛结论。
+端点除法保证 $\partial_y$ 在所需两层空间之间有界。各对角块有界可逆，依次解 $(x,\sigma)$、$(c,b)$ 和 d 即得比较同构。剩余的参数列为有限秩。其余项只含零阶、$\partial_\xi$ 或 $S\partial_y$，各系数及所需导数在尾部衰减。具体而言，电磁能与扭转能乘 $L^{-1}, L^{-2}$，电磁两行的额外交叉系数乘 $L^{-1}$ 或衰减场导数。扭转行的剩余项均含至少一个衰减场或其导数。由截断和紧嵌入，差为紧算子。整个导数为指标零的 Fredholm 算子。结合 §2.4 得有界逆。[RotationBridge.charged](../LeanSmallProblems/BlackHoles/RotationBridge.lean) 在这些输入下证明正则性和逐方向的收敛结论。
 
 ### 3.2 旧加权模型恰好达到等号
 
@@ -178,7 +178,7 @@ $$
 
 加入耦合矩阵时用扩展映射 $(\alpha,z)\mapsto(\alpha,F_\alpha(z))$。其导数为分块下三角算子。固定耦合时导数可逆，即可逐块求逆。
 
-[RotationParameters](../LeanSmallProblems/RotationParameters.lean) 还验证了实际残差表达式对整个耦合矩阵联合解析。特别地，$\alpha=0$ 时一切 Q 都平衡，T 恒零。任意预先选定的 $|Q|\le q_*, |J|\le J_*$ 对应一个紧的正则出发点族，因而存在统一的 $\epsilon>0$，使 $\|\alpha\|<\epsilon$ 时整块范围都有解。这里固定场数与 h。扩大范围或减小 h 后 $\epsilon$ 可能缩小。
+[RotationParameters](../LeanSmallProblems/BlackHoles/RotationParameters.lean) 还验证了实际残差表达式对整个耦合矩阵联合解析。特别地，$\alpha=0$ 时一切 Q 都平衡，T 恒零。任意预先选定的 $|Q|\le q_*, |J|\le J_*$ 对应一个紧的正则出发点族，因而存在统一的 $\epsilon>0$，使 $\|\alpha\|<\epsilon$ 时整块范围都有解。这里固定场数与 h。扩大范围或减小 h 后 $\epsilon$ 可能缩小。
 
 ## 4. 耦合超过判据时的例外集合
 
@@ -195,7 +195,7 @@ $$
 $$
 反向的对应是 $c\in\ker D(t)$ 时取 $(x,0)=\mathcal A(t)^{-1}(0,c)$。$d=0$ 时行列式为一。
 
-令 S 为正则参数集合。若 $t_0\in\overline S$，局部行列式不可能在某邻域恒零，故去心小邻域内处处正则。这说明 $\overline S$ 既开又闭，且包含零，因而是实轴。所有奇异点均孤立且没有有限聚点。由紧性得定理 C。[RotationExceptions](../LeanSmallProblems/RotationExceptions.lean) 证明了分块等价、行列式解析性、孤立及紧集有限性。局部增广算子的构造为本节纸笔输入。这个论证只适用于已知的解析出发点族，不能直接套到尚未构造的不平衡大电荷曲线上。
+令 S 为正则参数集合。若 $t_0\in\overline S$，局部行列式不可能在某邻域恒零，故去心小邻域内处处正则。这说明 $\overline S$ 既开又闭，且包含零，因而是实轴。所有奇异点均孤立且没有有限聚点。由紧性得定理 C。[RotationExceptions](../LeanSmallProblems/BlackHoles/RotationExceptions.lean) 证明了分块等价、行列式解析性、孤立及紧集有限性。局部增广算子的构造为本节纸笔输入。这个论证只适用于已知的解析出发点族，不能直接套到尚未构造的不平衡大电荷曲线上。
 
 ## 5. 定量判断标量是否被激发
 

@@ -316,9 +316,9 @@ $$
 
 ### 9.3 形式化范围
 
-- [RotationLift](../LeanSmallProblems/RotationLift.lean) 与 [RotationEnds](../LeanSmallProblems/RotationEnds.lean) 核对模式共轭、角微分、屏障、含极点的尾部比较、能量迭代和维数计数。
-- [RotationWeyl](../LeanSmallProblems/RotationWeyl.lean) 与 [RotationCorner](../LeanSmallProblems/RotationCorner.lean) 核对积分相容性、Maxwell 通量、应力、曲率分块后的代数及角点梯度界。
-- [RotationHorizon](../LeanSmallProblems/RotationHorizon.lean) 核对一元解析除法、双零坐标和轴坐标下的二次型、规范项和面积关系。
+- [RotationLift](../LeanSmallProblems/BlackHoles/RotationLift.lean) 与 [RotationEnds](../LeanSmallProblems/BlackHoles/RotationEnds.lean) 核对模式共轭、角微分、屏障、含极点的尾部比较、能量迭代和维数计数。
+- [RotationWeyl](../LeanSmallProblems/BlackHoles/RotationWeyl.lean) 与 [RotationCorner](../LeanSmallProblems/BlackHoles/RotationCorner.lean) 核对积分相容性、Maxwell 通量、应力、曲率分块后的代数及角点梯度界。
+- [RotationHorizon](../LeanSmallProblems/BlackHoles/RotationHorizon.lean) 核对一元解析除法、双零坐标和轴坐标下的二次型、规范项和面积关系。
 
 共 38 条公开定理，Lean MCP 核查主定理，逐项公理检查仅用 propext、Classical.choice、Quot.sound。全仓构建通过，原 Erdős #677 警告保留。未作数值枚举。具体 PDE 到模式系统的推导、弱解延拓、椭圆正则性、联合解析性、张量求导、全局积分和几何解释仍为纸笔证明。本文不声称已有独立复核、全局事件视界判定、一般闭式解或首创性。
 

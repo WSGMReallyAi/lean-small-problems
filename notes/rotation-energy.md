@@ -59,7 +59,7 @@ $$
 $$
 0\le G\le Kx,\qquad -\mathcal L G\ge F .
 $$
-函数在压紧方形上连续，无穷远为零，正 $x$ 处满足 [RotationBarrier.Field](../LeanSmallProblems/RotationBarrier.lean) 的导数及通量条件。由 $x>0$ 的开区域延到轴和视界时取连续极限。以下用三类界。
+函数在压紧方形上连续，无穷远为零，正 $x$ 处满足 [RotationBarrier.Field](../LeanSmallProblems/BlackHoles/RotationBarrier.lean) 的导数及通量条件。由 $x>0$ 的开区域延到轴和视界时取连续极限。以下用三类界。
 
 - 场值用普通上确界，必要时显式保留衰减 $x$。
 - 一阶量 $D$ 的界为 $b$，指 $|D|^2\preceq b^2$。
@@ -85,7 +85,7 @@ $$
 H=KG-m/2,\qquad 0\le H\le K^2x,\qquad
 -\mathcal L H\ge KF+\mathcal E-\sqrt m F\ge\mathcal E .
 $$
-因此 **$\sqrt{\mathcal E}$ 的一阶量界同样是 $K$**。这使得下一阶的梯度乘积仍有同类的源项界。上述比较和乘积规则见 [RotationPotential](../LeanSmallProblems/RotationPotential.lean)。
+因此 **$\sqrt{\mathcal E}$ 的一阶量界同样是 $K$**。这使得下一阶的梯度乘积仍有同类的源项界。上述比较和乘积规则见 [RotationPotential](../LeanSmallProblems/BlackHoles/RotationPotential.lean)。
 
 ## 3. 固定背景与非线性方程
 
@@ -150,7 +150,7 @@ $$
  &-2\sum_i m_i[D_-e_i\cdot Y-D_-b_i\cdot X-\omega\cdot(e_i X+b_i Y)] .
 \end{aligned}
 $$
-这里 $\mathcal L u_0$ 是乘法系数。各行中关于 $Z$ 的一次项移到左边，给出[上一稿的 Jacobi 方程](rotation-bridge.md)。例如扭转行最后一项展开后恰给出平行模式的 $pY+2\omega X$ 和 $-pX+2\omega Y$ 项。有关乘积、漂移和背景界见 [RotationEnergyFrame](../LeanSmallProblems/RotationEnergyFrame.lean)。
+这里 $\mathcal L u_0$ 是乘法系数。各行中关于 $Z$ 的一次项移到左边，给出[上一稿的 Jacobi 方程](rotation-bridge.md)。例如扭转行最后一项展开后恰给出平行模式的 $pY+2\omega X$ 和 $-pX+2\omega Y$ 项。有关乘积、漂移和背景界见 [RotationEnergyFrame](../LeanSmallProblems/BlackHoles/RotationEnergyFrame.lean)。
 
 ### 4.1 从平方和控制一阶量
 
@@ -201,7 +201,7 @@ P_{\ge2}(s)&=P_*(s)-5-108s
 \qquad (0\le s\le1/100).
 \end{aligned}
 $$
-最后一个不等式是实数值估计。逐系数使用的是前面的非负展开。恒等式和实数值界见 [RotationEnergyRadius](../LeanSmallProblems/RotationEnergyRadius.lean)。
+最后一个不等式是实数值估计。逐系数使用的是前面的非负展开。恒等式和实数值界见 [RotationEnergyRadius](../LeanSmallProblems/BlackHoles/RotationEnergyRadius.lean)。
 
 ## 6. 有限阶归纳、求和和方程
 
@@ -220,7 +220,7 @@ $$
 S_{N+1}\le (1+30B)d\rho/q+B P_{\ge2}(S_N)
 \le b_*/2+410B b_*^2=b_* .
 $$
-其中 $B\ge4$ 保证 $b_*<1/100$。由非负性可取极限。这给出 §1 的结论，余项只要从第 $N+1$ 阶起提出共同因子 $(|t|/\rho)^{N+1}$ 即得。[RotationEnergyOrders](../LeanSmallProblems/RotationEnergyOrders.lean) 从逐阶有序乘积界推出该归纳和绝对收敛，不需事先假定无穷和存在。Lean 中 $c(n)$ 表示 $\rho^{n+1}[\tau^{n+1}]s$。
+其中 $B\ge4$ 保证 $b_*<1/100$。由非负性可取极限。这给出 §1 的结论，余项只要从第 $N+1$ 阶起提出共同因子 $(|t|/\rho)^{N+1}$ 即得。[RotationEnergyOrders](../LeanSmallProblems/BlackHoles/RotationEnergyOrders.lean) 从逐阶有序乘积界推出该归纳和绝对收敛，不需事先假定无穷和存在。Lean 中 $c(n)$ 表示 $\rho^{n+1}[\tau^{n+1}]s$。
 
 ### 6.2 求和后在外部满足方程
 
@@ -242,7 +242,7 @@ $\Phi(\lambda l)\le 2\lambda^2\Phi(l)+C_K\operatorname{osc}_{B_l}Z(l^2+\Phi(l))$
 
 ## 7. 验证边界
 
-[RotationEnergyExample](../LeanSmallProblems/RotationEnergyExample.lean) 把源项比较和逐阶乘积假设接到双电荷算例。其 `eighth` 给出 $|t|\le10^{-7}$ 时的八阶误差界。五个新增模块共 34 条公开定理，Lean MCP 核查主要结论，逐项公理检查仅有 propext、Classical.choice、Quot.sound。全仓构建通过，另有原 Erdős #677 警告。未作数值枚举。
+[RotationEnergyExample](../LeanSmallProblems/BlackHoles/RotationEnergyExample.lean) 把源项比较和逐阶乘积假设接到双电荷算例。其 `eighth` 给出 $|t|\le10^{-7}$ 时的八阶误差界。五个新增模块共 34 条公开定理，Lean MCP 核查主要结论，逐项公理检查仅有 propext、Classical.choice、Quot.sound。全仓构建通过，另有原 Erdős #677 警告。未作数值枚举。
 
 Lean 核对了抽象比较、若干代数恒等式、背景常数、标量级数与条件误差界。把具体方程及几何边界条件接到这些定理，特别是 §3–5 的完整投影和逐项范数估计以及 §6.2 的极限与正则性，仍是纸笔论证。本稿不主张优先权。
 

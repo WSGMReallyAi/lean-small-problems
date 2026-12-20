@@ -376,9 +376,9 @@ $$
 
 **形式化边界。** 三个 Lean 文件的陈述均为本项目自写。
 
-- [RotationBlowup](../LeanSmallProblems/RotationBlowup.lean) 核验二次定位不等式、从方向邻域到统一常数、转回电荷球、曲线残差到否定证书，以及在这些输入下的覆盖等价与旧判据停止逻辑。
-- [RotationFibers](../LeanSmallProblems/RotationFibers.lean) 核验齐次化恒等式、四指标混合差、奇圈、部分四次项、局部度计算、奇权块与扰动界的代数。
-- [RotationHinge](../LeanSmallProblems/RotationHinge.lean) 核验截断不等式、最小权替换、严格跨越及端点等标量步骤。
+- [RotationBlowup](../LeanSmallProblems/BlackHoles/RotationBlowup.lean) 核验二次定位不等式、从方向邻域到统一常数、转回电荷球、曲线残差到否定证书，以及在这些输入下的覆盖等价与旧判据停止逻辑。
+- [RotationFibers](../LeanSmallProblems/BlackHoles/RotationFibers.lean) 核验齐次化恒等式、四指标混合差、奇圈、部分四次项、局部度计算、奇权块与扰动界的代数。
+- [RotationHinge](../LeanSmallProblems/BlackHoles/RotationHinge.lean) 核验截断不等式、最小权替换、严格跨越及端点等标量步骤。
 
 全仓构建通过，三个文件的 30 条定理经公理检查只用标准三公理。Lean MCP 对其中的代表定理另作核验。局部奇点分类、七点引理整体、一般性、拓扑同调及物理约化仍是纸面论证。物理应用依赖此前的谱与解析输入，未在此重新认证数值常数。
 

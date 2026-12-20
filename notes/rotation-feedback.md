@@ -223,10 +223,10 @@ $$
 
 **Lean 4 证明。** 四个模块共 22 项，全仓构建通过，逐项只用标准三公理。用 Lean MCP 做诊断与主定理抽核。
 
-- [RotationGramMass](../LeanSmallProblems/RotationGramMass.lean) 的 6 项定理验证 Gram 变分分解、质量导数非正、严格性判据、整体缩放及区间单调性。输入是有限维投影后的弱式和变分定律。若各点的试验空间维数不同，单调性只需标量分量数个坐标，缺少的坐标补零。
-- [RotationFieldSplit](../LeanSmallProblems/RotationFieldSplit.lean) 的 4 项定理核对权重之和、正交抵消和两套抽象线性方程合并。没有在 Lean 中求解这两套微分方程。
-- [RotationMassBounds](../LeanSmallProblems/RotationMassBounds.lean) 的 7 项定理直接求导验证角向与径向原函数、斜率估计、余项代价及 Hilbert 空间能量比较。
-- [RotationChargeFeedback](../LeanSmallProblems/RotationChargeFeedback.lean) 的 5 项定理从缩放恒等式及导数提取质量二阶系数，核对电势求导、作差、范围和横向标量荷代数。
+- [RotationGramMass](../LeanSmallProblems/BlackHoles/RotationGramMass.lean) 的 6 项定理验证 Gram 变分分解、质量导数非正、严格性判据、整体缩放及区间单调性。输入是有限维投影后的弱式和变分定律。若各点的试验空间维数不同，单调性只需标量分量数个坐标，缺少的坐标补零。
+- [RotationFieldSplit](../LeanSmallProblems/BlackHoles/RotationFieldSplit.lean) 的 4 项定理核对权重之和、正交抵消和两套抽象线性方程合并。没有在 Lean 中求解这两套微分方程。
+- [RotationMassBounds](../LeanSmallProblems/BlackHoles/RotationMassBounds.lean) 的 7 项定理直接求导验证角向与径向原函数、斜率估计、余项代价及 Hilbert 空间能量比较。
+- [RotationChargeFeedback](../LeanSmallProblems/BlackHoles/RotationChargeFeedback.lean) 的 5 项定理从缩放恒等式及导数提取质量二阶系数，核对电势求导、作差、范围和横向标量荷代数。
 
 **计算检查。** [SymPy 与 mpmath 脚本](../scripts/rotation_feedback.py)对部分分式、原函数、角积分及静态精确解等做六项符号检查，并直接计算 §8 的解析端点。没有参数扫描。近退化数据下浮点相减可能损失有效位数。
 

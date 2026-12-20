@@ -127,7 +127,7 @@ $$
 $$
  \boxed{4K(p(t))\ge r^2 Y(T)\exp(r(t-T)).}\tag{4}
 $$
-这也可由 $e^{-r(t-T)}Y(t)$ 单调直接得到。Lean 模块 [SplitGrowth](../LeanSmallProblems/RotationSplitGrowth.lean) 从实内积空间的可微性、初值和上述配对等式证明 (4)。
+这也可由 $e^{-r(t-T)}Y(t)$ 单调直接得到。Lean 模块 [SplitGrowth](../LeanSmallProblems/BlackHoles/RotationSplitGrowth.lean) 从实内积空间的可微性、初值和上述配对等式证明 (4)。
 
 **结论边界。** 两种理论即使有完全相同的定常解，也可在横向扰动上给出不同动力学。反对称 $G$ 对电磁规范不变，背景的反对称场和新增标量为零，所以共同微分同胚的一阶作用也不能产生这项增长。结论不要求存在可分离的单个指数特征模。线性动能增长本身并未证明非线性解从小扰动发展成奇点。
 
@@ -331,11 +331,11 @@ $$
 
 | 模块 | 项数 | 机器核验内容 |
 | --- | ---: | --- |
-| [SplitGrowth](../LeanSmallProblems/RotationSplitGrowth.lean) | 8 | 从 Hilbert 空间导数与能量配对恒等式推出指数增长下界 |
-| [SplitEnergy](../LeanSmallProblems/RotationSplitEnergy.lean) | 12 | 双份场代数、有限幅度配方、振荡投影代价、四维非零型方向及强耦合检验 |
-| [SplitThreshold](../LeanSmallProblems/RotationSplitThreshold.lean) | 7 | 任意测试集上的比值判据、单调性、从有限幅度到二次检验和条件能量界 |
-| [SplitShift](../LeanSmallProblems/RotationSplitShift.lean) | 8 | 旋转矩阵恒等式的积分代数、间隙推论、速度与四维统一常数 |
-| [SplitBalance](../LeanSmallProblems/RotationSplitBalance.lean) | 7 | 双荷源、两点独立性、逐行平方根、任意多行反求及 Gram 恒等式 |
+| [SplitGrowth](../LeanSmallProblems/BlackHoles/RotationSplitGrowth.lean) | 8 | 从 Hilbert 空间导数与能量配对恒等式推出指数增长下界 |
+| [SplitEnergy](../LeanSmallProblems/BlackHoles/RotationSplitEnergy.lean) | 12 | 双份场代数、有限幅度配方、振荡投影代价、四维非零型方向及强耦合检验 |
+| [SplitThreshold](../LeanSmallProblems/BlackHoles/RotationSplitThreshold.lean) | 7 | 任意测试集上的比值判据、单调性、从有限幅度到二次检验和条件能量界 |
+| [SplitShift](../LeanSmallProblems/BlackHoles/RotationSplitShift.lean) | 8 | 旋转矩阵恒等式的积分代数、间隙推论、速度与四维统一常数 |
+| [SplitBalance](../LeanSmallProblems/BlackHoles/RotationSplitBalance.lean) | 7 | 双荷源、两点独立性、逐行平方根、任意多行反求及 Gram 恒等式 |
 
 **形式化范围。** 42 项定理均指上述数学步骤。Lean 没有形式化 Lorentz 几何、完整场方程、约束传播、Riesz 表示在该场空间的应用、振荡积分、Kerr–Newman 恢复、矩阵的谱分解或非线性 Cauchy 理论。§§2–9 依赖标准线性正常双曲系统的全局 Cauchy 定理，可参阅 Bär、Ginoux、Pfäffle 的 [Wave Equations on Lorentzian Manifolds and Quantization](https://arxiv.org/abs/0806.1036)。§9 的高维例子使用[显式族前稿](rotation-unified.md)所列背景。
 

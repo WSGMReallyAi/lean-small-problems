@@ -124,7 +124,7 @@ $$
 $$
 辅助参数坐标 $\tau$ 在这里仅记录阶数，赋一次权。$u$ 属于一次层，$P_k$ 把各正阶输入送到阶数之和，因为乘 $\tau$ 的那一项恰伴随一次接边。若需要额外解析读数，可把它减去常数并附加一个末端方程，保持导数可逆。
 
-**统一半径。** 由解析性，增大 $L>0$ 可使 $\|P_k\|\le L^{k-1}$ 且 $1/(4L)$ 落在收敛球内。取 $r_*>0$ 使 $r_*\|u\|\le1/(6L)$。[递推主控定理](../LeanSmallProblems/RotationSeries.lean)的 all_orders 给出绝对收敛、代回方程及几何尾界。选择 $L,r_*$ 时整个构造尚未用到具体场数或矩阵。
+**统一半径。** 由解析性，增大 $L>0$ 可使 $\|P_k\|\le L^{k-1}$ 且 $1/(4L)$ 落在收敛球内。取 $r_*>0$ 使 $r_*\|u\|\le1/(6L)$。[递推主控定理](../LeanSmallProblems/BlackHoles/RotationSeries.lean)的 all_orders 给出绝对收敛、代回方程及几何尾界。选择 $L,r_*$ 时整个构造尚未用到具体场数或矩阵。
 
 ## 6. 代入、误差与多个独立参数
 
@@ -246,12 +246,12 @@ $$
 
 **Lean 4 及 Mathlib。** 六个新模块共 33 项定理。全仓构建通过，逐项公理报告只含标准三公理。Lean MCP 用于诊断和主定理核验。
 
-- [RotationForest](../LeanSmallProblems/RotationForest.lean) 的 7 项定理验证根多项式次数、匹配矩下的逐行与平均一致性，以及表达式绝对值界。
-- [RotationForestSeries](../LeanSmallProblems/RotationForestSeries.lean) 的 5 项定理将满足分层条件的多线性递推接入[收敛主控](../LeanSmallProblems/RotationSeries.lean)。由递推归纳证明各系数的边数、截断一致性、绝对收敛及两个平均读数的差界。
-- [RotationMomentCompression](../LeanSmallProblems/RotationMomentCompression.lean) 的 4 项定理从覆盖所需多项式的仿射特征表，用 Mathlib 的凸包定理给出原行子集、正权重和指定阶数内的读数一致性。单项式表的组合计数在纸笔中完成。
-- [RotationStarMoment](../LeanSmallProblems/RotationStarMoment.lean) 的 6 项定理证明最高次矩只需一项，给出整体量差值公式和追加一项特征的正权重压缩。
-- [RotationQuarticForest](../LeanSmallProblems/RotationQuarticForest.lean) 的 6 项定理验证一边与两边表达式的分类，并对具有指定矩值的两个基准模型证明四阶重建公式。
-- [RotationForestProbe](../LeanSmallProblems/RotationForestProbe.lean) 的 5 项定理证明缺边抵消、全命中双射以及单个标签赋值的差分提取。顶点数三角系统和同构计数为纸笔论证。
+- [RotationForest](../LeanSmallProblems/BlackHoles/RotationForest.lean) 的 7 项定理验证根多项式次数、匹配矩下的逐行与平均一致性，以及表达式绝对值界。
+- [RotationForestSeries](../LeanSmallProblems/BlackHoles/RotationForestSeries.lean) 的 5 项定理将满足分层条件的多线性递推接入[收敛主控](../LeanSmallProblems/BlackHoles/RotationSeries.lean)。由递推归纳证明各系数的边数、截断一致性、绝对收敛及两个平均读数的差界。
+- [RotationMomentCompression](../LeanSmallProblems/BlackHoles/RotationMomentCompression.lean) 的 4 项定理从覆盖所需多项式的仿射特征表，用 Mathlib 的凸包定理给出原行子集、正权重和指定阶数内的读数一致性。单项式表的组合计数在纸笔中完成。
+- [RotationStarMoment](../LeanSmallProblems/BlackHoles/RotationStarMoment.lean) 的 6 项定理证明最高次矩只需一项，给出整体量差值公式和追加一项特征的正权重压缩。
+- [RotationQuarticForest](../LeanSmallProblems/BlackHoles/RotationQuarticForest.lean) 的 6 项定理验证一边与两边表达式的分类，并对具有指定矩值的两个基准模型证明四阶重建公式。
+- [RotationForestProbe](../LeanSmallProblems/BlackHoles/RotationForestProbe.lean) 的 5 项定理证明缺边抵消、全命中双射以及单个标签赋值的差分提取。顶点数三角系统和同构计数为纸笔论证。
 
 **尚未形式化的连接。** §2 的时空约化与有界逆，§5 具体 $\ell^1$ 空间的解析提升、分层与读出算子的构造，§6 多旋钮估计，§8 树的线性压缩界、§9 六阶基准表，以及 §10 完整图论论证仍需独立复核。Lean 的 Graded、Reads 及主控系数界是明列的输入。此前仓库的 Erdos677 警告与上述定理无关。未完成文献查重，不主张首创性。
 

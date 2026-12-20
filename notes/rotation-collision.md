@@ -338,6 +338,6 @@ $$
 $$
 故该例的上支在抵消点失去覆盖。另附 §12 正号例子的区间核对。计算仅针对指定输入，不作参数扫描。$\tau_c$ 的区间引用[上稿的谱证书](rotation-fifth.md)。
 
-**Lean 范围。** [RotationCollision](../LeanSmallProblems/RotationCollision.lean)证明同号排除、根界、割线及斜率、唯一性不等式、倒数界、带移动约束的有限和微分恒等式和间距代数。[RotationPuncture](../LeanSmallProblems/RotationPuncture.lean)证明抵消比值、符号传递、精确矩乘积、阈值化简和负号分支的上界、取等及缺解。合计 20 条。解析消元、Morse 理论、数值区间、谱估计与物理约化不在这 20 条中。
+**Lean 范围。** [RotationCollision](../LeanSmallProblems/BlackHoles/RotationCollision.lean)证明同号排除、根界、割线及斜率、唯一性不等式、倒数界、带移动约束的有限和微分恒等式和间距代数。[RotationPuncture](../LeanSmallProblems/BlackHoles/RotationPuncture.lean)证明抵消比值、符号传递、精确矩乘积、阈值化简和负号分支的上界、取等及缺解。合计 20 条。解析消元、Morse 理论、数值区间、谱估计与物理约化不在这 20 条中。
 
 **边界。** 当尾部条件失效，第二、三项可能同号。前三项相同而尾部一般时也没有完整判据。$e=b=0$ 的高退化情形不由定理 B 处理。一般五次恰零还需要更高阶系数，§8 未提供统一的有限截断阶。应优先独立复核物理五次项、横向消元与多节点负集的拓扑论证。

@@ -313,8 +313,8 @@ print(classify(sum(v**3 for v in X) - d*sum(X)**3))
 
 **核验边界。** 三个新增 Lean 模块共 22 条定理。使用 Lean MCP 检查关键定理，另作全仓构建及公理检查。
 
-- [RotationCircuit](../LeanSmallProblems/RotationCircuit.lean) 核验混合符号、复平方根、权差阻碍和下降盘的代数。
-- [RotationLightSets](../LeanSmallProblems/RotationLightSets.lean) 核验轻集的向下封闭性、包含矩阵的核与单射条件、截断矩不等式。
-- [RotationPenta](../LeanSmallProblems/RotationPenta.lean) 核验四权最小差比较、实部公式、根分离逻辑与一般位置的导数代数。
+- [RotationCircuit](../LeanSmallProblems/BlackHoles/RotationCircuit.lean) 核验混合符号、复平方根、权差阻碍和下降盘的代数。
+- [RotationLightSets](../LeanSmallProblems/BlackHoles/RotationLightSets.lean) 核验轻集的向下封闭性、包含矩阵的核与单射条件、截断矩不等式。
+- [RotationPenta](../LeanSmallProblems/BlackHoles/RotationPenta.lean) 核验四权最小差比较、实部公式、根分离逻辑与一般位置的导数代数。
 
 这里没有在 Lean 中证明拓扑等价或完整物理定理。优先独立复核 §§6–7 的开覆盖映射、§§9–11 的 Morse 贴附球和 §§13–15 的代数恢复与程序对应。[固定算例](../scripts/rotation_penta_check.py)覆盖三种实项数、平分、缺口、换图和不适用分支。没有进行参数扫描。几何与前述区间常数沿用上稿。

@@ -228,10 +228,10 @@ $$
 
 **Lean 4 与 Mathlib。** 四个新模块共 20 项定理。全仓构建通过，逐项检查只依赖标准三公理。Lean MCP 用于文件诊断与主定理抽核。
 
-- [RotationGlobalInverse](../LeanSmallProblems/RotationGlobalInverse.lean) 的 5 项定理从距离不缩小、处处解析及导数与恒等之差紧，得到全局解析逆和逆的距离估计。
-- [RotationExponentialFlow](../LeanSmallProblems/RotationExponentialFlow.lean) 的 7 项定理对抽象积分弱式证明强单调性、残差界、能量界，在解析性和紧性前提下证明存在唯一性。线性泛函行不要求正交、独立或小范数。
-- [RotationRegularMass](../LeanSmallProblems/RotationRegularMass.lean) 的 5 项定理含指数势自治方程的守恒量、两端代数、质量穿越、截断及条件延拓。末项调用[局部增广判据](../LeanSmallProblems/RotationExceptions.lean)，输入两个算子的解析增广、基点无核，以及场映射的解析性和导数紧扰动表示。
-- [RotationFlowComparison](../LeanSmallProblems/RotationFlowComparison.lean) 的 3 项定理从 $Z(0)=0,\ Z\cdot Z''\ge0$ 推出比值单调和两端斜率估计，并验证质量严格比较的代数步骤。
+- [RotationGlobalInverse](../LeanSmallProblems/BlackHoles/RotationGlobalInverse.lean) 的 5 项定理从距离不缩小、处处解析及导数与恒等之差紧，得到全局解析逆和逆的距离估计。
+- [RotationExponentialFlow](../LeanSmallProblems/BlackHoles/RotationExponentialFlow.lean) 的 7 项定理对抽象积分弱式证明强单调性、残差界、能量界，在解析性和紧性前提下证明存在唯一性。线性泛函行不要求正交、独立或小范数。
+- [RotationRegularMass](../LeanSmallProblems/BlackHoles/RotationRegularMass.lean) 的 5 项定理含指数势自治方程的守恒量、两端代数、质量穿越、截断及条件延拓。末项调用[局部增广判据](../LeanSmallProblems/BlackHoles/RotationExceptions.lean)，输入两个算子的解析增广、基点无核，以及场映射的解析性和导数紧扰动表示。
+- [RotationFlowComparison](../LeanSmallProblems/BlackHoles/RotationFlowComparison.lean) 的 3 项定理从 $Z(0)=0,\ Z\cdot Z''\ge0$ 推出比值单调和两端斜率估计，并验证质量严格比较的代数步骤。
 
 **纸笔部分。** §2 的张量约化、§3 具体积分算子的构造与解析紧性、§4 的正则性和约束、§5 的物理端点识别、§6 的临界分类及 §§7–9 的几何实例均未完整形式化。特别地，圆盘 Dirichlet 线性化无核只涉及球对称静态约化，无法据此排除完整定常张量方程的零模。
 

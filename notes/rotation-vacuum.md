@@ -207,7 +207,7 @@ $w$ 减去该势是次线性增长的整调和函数，由内点梯度估计为�
 
 **可复用部分。** 选定真空背景以后，增加电荷数量、标量个数或改变耦合矩阵，都不会在这一步产生新的径向逆问题。各维可用同一个屏障、同一个紧扰动论证和同一个径向能量引理。固定周期、排除平移及其他低阶例外，要根据具体几何和边界条件判断。
 
-**Lean 已检验的命题。** 下表列出本稿全部九个新定理。它们只使用标准公理。可从 [屏障与逆](../LeanSmallProblems/RotationVacuumInverse.lean) 及 [能量与低阶代数](../LeanSmallProblems/RotationVacuumGauge.lean) 查看准确量词。
+**Lean 已检验的命题。** 下表列出本稿全部九个新定理。它们只使用标准公理。可从 [屏障与逆](../LeanSmallProblems/BlackHoles/RotationVacuumInverse.lean) 及 [能量与低阶代数](../LeanSmallProblems/BlackHoles/RotationVacuumGauge.lean) 查看准确量词。
 
 - `geometric_flux`、`flux_derivative`、`barrier` 和 `common_weight` 检验 §2 中的实幂通量计算、导数与系数下界。
 - `inverse` 从有界同构、紧扰动和无核推出新算子的有界同构。

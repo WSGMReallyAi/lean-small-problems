@@ -62,7 +62,7 @@ $$
 (Lb)_i=-(K_i b_i')'+2A_i b_i+4w e_i\langle e,b\rangle,\qquad f_i=6w e_i .
 $$
 
-[RotationSystem.lean](../LeanSmallProblems/RotationSystem.lean) 的 `Forced.unique` 允许任意指定源项和满足符号条件的系数。两解相减得齐次解 u，通量差为 v。此时
+[RotationSystem.lean](../LeanSmallProblems/BlackHoles/RotationSystem.lean) 的 `Forced.unique` 允许任意指定源项和满足符号条件的系数。两解相减得齐次解 u，通量差为 v。此时
 
 $$
 \langle u,v\rangle'=\mathcal E(u)=
@@ -104,7 +104,7 @@ $$
 \lambda_{\rm th}=\frac{2}{h^3 A^2(A^2-B^2)} .
 $$
 
-[SlowRotation.lean](../LeanSmallProblems/SlowRotation.lean) 的 `thermal_slope` 从原模型的导数验证 $h=2$ 的式子，换尺度乘 $(2/h)^3$。只要至少一个电荷为零，$B=0$，故预测值简化为 $2T_*^3/C(T_*)$。所有电荷均非零时必须保留 B。
+[SlowRotation.lean](../LeanSmallProblems/BlackHoles/SlowRotation.lean) 的 `thermal_slope` 从原模型的导数验证 $h=2$ 的式子，换尺度乘 $(2/h)^3$。只要至少一个电荷为零，$B=0$，故预测值简化为 $2T_*^3/C(T_*)$。所有电荷均非零时必须保留 B。
 
 ### 等大非零电荷
 
@@ -151,7 +151,7 @@ $$
 \langle u,y-v\rangle-\mathscr D\right)'=\mathcal E(u)-\langle\beta,R\rangle.
 $$
 
-[RotationSystem.lean](../LeanSmallProblems/RotationSystem.lean) 的 `Forced.compare` 用这个导数的符号直接比较端点。设 $x_i=q_i/(h+q_i)$、$z_i=q_i/D_i$，则
+[RotationSystem.lean](../LeanSmallProblems/BlackHoles/RotationSystem.lean) 的 `Forced.compare` 用这个导数的符号直接比较端点。设 $x_i=q_i/(h+q_i)$、$z_i=q_i/D_i$，则
 
 $$
 \langle\beta,R\rangle=4wt
@@ -168,7 +168,7 @@ $$
 
 只要 $P<1/4$，或 $P=1/4$ 且至少两个非零电荷绝对值不同，残差配对在开区间就严格为负。于是 $\omega(T_*)<\omega_0(T_*)$。结合等大电荷解，$0<P\le1/4$ 范围内的唯一吻合条件是 $P=1/4$ 且所有非零电荷等大。
 
-[SparseRotation.lean](../LeanSmallProblems/SparseRotation.lean) 的 `trial_solution` 检验试探函数及残差，`sparse_bound` 和 `residual_neg` 证明严格性，`below` 从任一正则约化解和拖曳方程推出视界不等式。代码把 $1/C$ 定义为对数和的指数，采用的比较函数为 $\omega_0$。它与热力学模型的对应使用上一节的 $B=0$ 化简。
+[SparseRotation.lean](../LeanSmallProblems/BlackHoles/SparseRotation.lean) 的 `trial_solution` 检验试探函数及残差，`sparse_bound` 和 `residual_neg` 证明严格性，`below` 从任一正则约化解和拖曳方程推出视界不等式。代码把 $1/C$ 定义为对数和的指数，采用的比较函数为 $\omega_0$。它与热力学模型的对应使用上一节的 $B=0$ 化简。
 
 ### 所有电荷都不同且非零
 
@@ -178,7 +178,7 @@ $$
 Q_i(\xi)=(1-\xi)(Q_1)_i+\xi(Q_{n-1})_i+\xi(1-\xi)(i+1),\qquad 0\le\xi\le1 .
 $$
 
-内部每一点的各分量严格递增且为正，$e_i=\sqrt{q_i(h+q_i)}$ 也如此。介值定理保证两端之间的每个差值都能在内部实现。[SlowRotation.lean](../LeanSmallProblems/SlowRotation.lean) 的 `interior_gap`、`crossing` 明列连续性及边界输入。取零差值只说明一阶一致，不能据此推断高阶也一致。
+内部每一点的各分量严格递增且为正，$e_i=\sqrt{q_i(h+q_i)}$ 也如此。介值定理保证两端之间的每个差值都能在内部实现。[SlowRotation.lean](../LeanSmallProblems/BlackHoles/SlowRotation.lean) 的 `interior_gap`、`crossing` 明列连续性及边界输入。取零差值只说明一阶一致，不能据此推断高阶也一致。
 
 ## 5. 独立结果，任意正实权重的静态区间
 
@@ -191,7 +191,7 @@ $$
 
 这里 $\nu$ 可以不是整数，单场 $\nu=1$ 时两端都是 1。例如权重 $(2/5,3/5)$ 时 $\nu=5/2$。这一结论使用静态方程，独立于旋转模型能否实现。
 
-[WeightedStatic.lean](../LeanSmallProblems/WeightedStatic.lean) 的 `cost_rpow`、`concentration` 和 `region`。对 $x\ge1$ 令 $f(x)=1-1/(2x-1)$，由实指数 Bernoulli 不等式得 $f(x^b)\le b f(x)$（$b\ge1$）。结合已有 $f(xy)\le f(x)+f(y)$，
+[WeightedStatic.lean](../LeanSmallProblems/BlackHoles/WeightedStatic.lean) 的 `cost_rpow`、`concentration` 和 `region`。对 $x\ge1$ 令 $f(x)=1-1/(2x-1)$，由实指数 Bernoulli 不等式得 $f(x^b)\le b f(x)$（$b\ge1$）。结合已有 $f(xy)\le f(x)+f(y)$，
 
 $$
 a f(A^{1/a})\le a\sum_i f(X_i^{p_i/a})\le \sum_i p_i f(X_i)=1-g .

@@ -200,7 +200,7 @@ $$
 
 **保留的几何前提。** 使用[真空线性稿](rotation-vacuum.md) 的加权同构、椭圆正则性、对称规范和[统一构造稿](rotation-unified.md) §18 的实时间延拓。尤其仍需独立复核几何逆、复化实结构、收缩端到局部分叉视界的过渡以及上述渐近论证。本稿讨论定义在整个外区的近真空定常分支，不判定完整因果延拓，不覆盖任意固定质量下的强场数据。
 
-**Lean 边界。** [统一半径](../LeanSmallProblems/RotationUniformResponse.lean) 从解析性推出任意有限行系统的统一存在唯一性。[质量反馈](../LeanSmallProblems/RotationMassControl.lean) 对解析且基点消失的乘子证明局部解析反馈，并验证尺度幂次。[指定数据](../LeanSmallProblems/RotationPrescribedData.lean) 的 `prescribed` 接收解析的质量函数和单场响应，给出含未知质量因子的唯一小不动点及同时恢复三类数据的尺度。九个定理仅使用标准公理。张量方程、通量守恒、ADM 识别和几何响应的解析性均未形式化。尚未独立复核或核查首创性。
+**Lean 边界。** [统一半径](../LeanSmallProblems/BlackHoles/RotationUniformResponse.lean) 从解析性推出任意有限行系统的统一存在唯一性。[质量反馈](../LeanSmallProblems/BlackHoles/RotationMassControl.lean) 对解析且基点消失的乘子证明局部解析反馈，并验证尺度幂次。[指定数据](../LeanSmallProblems/BlackHoles/RotationPrescribedData.lean) 的 `prescribed` 接收解析的质量函数和单场响应，给出含未知质量因子的唯一小不动点及同时恢复三类数据的尺度。九个定理仅使用标准公理。张量方程、通量守恒、ADM 识别和几何响应的解析性均未形式化。尚未独立复核或核查首创性。
 
 ## 9. 从光滑收缩端到外区的因果结构
 

@@ -55,7 +55,7 @@ $$
 $$
 立得上测试时 $w^2+4|g|^2\le4\phi$，等号迫使 $p=g$。下测试时任取 $p\in P_x$，以 $v=g-p$ 得 $g\cdot v\le p\cdot v$，所以 $g=p$。由此得到下测试的等式，特别得到完整的黏性解不等式。每个真实斜率也是上接触集的暴露点；$p\ne0$ 时用线性泛函 $g\mapsto p\cdot g$，半径零时集合只有一点。
 
-**Lean 的入口。** [JetEnvelope](../LeanSmallProblems/RotationJetEnvelope.lean) 的 Data 只要求连续性、集合非空紧与上半连续、球面等式、局部二次支撑。由此证明右方向导数存在，再在[JetViscosity](../LeanSmallProblems/RotationJetViscosity.lean)的局部极大和极小测试定义下推出 Solves，并证明 exact_slopes。测试函数只需在接触点 Fréchet 可微。尚未将从原始场方程到 Data 的过程全部形式化。
+**Lean 的入口。** [JetEnvelope](../LeanSmallProblems/BlackHoles/RotationJetEnvelope.lean) 的 Data 只要求连续性、集合非空紧与上半连续、球面等式、局部二次支撑。由此证明右方向导数存在，再在[JetViscosity](../LeanSmallProblems/BlackHoles/RotationJetViscosity.lean)的局部极大和极小测试定义下推出 Solves，并证明 exact_slopes。测试函数只需在接触点 Fréchet 可微。尚未将从原始场方程到 Data 的过程全部形式化。
 
 ## 4. 多分支的形状与沿轨道唯一性
 
@@ -104,7 +104,7 @@ $$
 
 **紧性是换量词的理由。** 通过第 $N$ 个检验时全段 $h\le t\le M$，$0\le X\le jN$，$\int_0^N |T'|^2\le2j$，故 $|T|\le\sqrt{2jN}$。守恒式再给速度一致界。由紧区域上的 ODE 连续依赖，$K_{j,N}$ 闭且紧。实际上可预先在上述界外把向量场光滑截断，要求整段不离开加一的盒子且末端通过，得到相同集合。因为更大 $N$ 的集合更小，在任一固定投影纤维上，若每个有限阶段非空，则嵌套紧性给同一个三元组通过全部阶段，§5 即可应用。
 
-**可排除与不可排除。** 每个固定 $j$ 的最终读数集紧，整个质量像是可数个紧集之并。任何与固定 $j$ 最终像不交的闭区间在某有限阶段即被排除。若指定 $M>C$，还可由 $h^2\ge M^2-C^2$ 给正下界。若 $M\le C$，不能默认一个统一 $j$。这是确切的集合判据，不是对任意光滑函数都在有限步停机的判定算法，也没有声称一般多谷势的像必为单一区间。[JetSurvival](../LeanSmallProblems/RotationJetSurvival.lean) 核验了紧投影、同时实现和有限排除步骤。
+**可排除与不可排除。** 每个固定 $j$ 的最终读数集紧，整个质量像是可数个紧集之并。任何与固定 $j$ 最终像不交的闭区间在某有限阶段即被排除。若指定 $M>C$，还可由 $h^2\ge M^2-C^2$ 给正下界。若 $M\le C$，不能默认一个统一 $j$。这是确切的集合判据，不是对任意光滑函数都在有限步停机的判定算法，也没有声称一般多谷势的像必为单一区间。[JetSurvival](../LeanSmallProblems/BlackHoles/RotationJetSurvival.lean) 核验了紧投影、同时实现和有限排除步骤。
 
 ## 7. 面积读数与低质量聚点
 
@@ -182,7 +182,7 @@ $$
 $$
 在纯电双列表示下，第二列也是电荷。符号任取。$H>0$ 可整体缩放，质量由实际解给出，不在这一判据的自由目标中。
 
-**全阶结论。** 固定这些函数，所有正整数阶元组可实现，当且仅当全一阶元组可实现，且每个 $A_i$ 在正半轴无上界。不需要导数单调。该等价的选参部分已由 [JetOrders](../LeanSmallProblems/RotationJetOrders.lean) 证明。
+**全阶结论。** 固定这些函数，所有正整数阶元组可实现，当且仅当全一阶元组可实现，且每个 $A_i$ 在正半轴无上界。不需要导数单调。该等价的选参部分已由 [JetOrders](../LeanSmallProblems/BlackHoles/RotationJetOrders.lean) 证明。
 
 ## 11. 为什么只需一次基础可行性检验
 
@@ -432,12 +432,12 @@ $$
 
 **本轮 Lean 共 35 条。** 以下使用仓库工具链和 Mathlib。核心黏性解结果由两个模块相接。
 
-- [JetViscosity](../LeanSmallProblems/RotationJetViscosity.lean) 8 条。用局部极值、Fréchet 导数和单侧斜率极限定义测试。证明上测试有球面见证、下测试迫使所有斜率相等、黏性方程和等号斜率恢复。
-- [JetEnvelope](../LeanSmallProblems/RotationJetEnvelope.lean) 4 条。由统一二次支撑构造可微上测试，由上半连续性及紧性导出右方向导数，得到 solve、exact_slopes。没有把方向导数公式作为这两个最终定理的外部假设。
-- [JetSurvival](../LeanSmallProblems/RotationJetSurvival.lean) 6 条。嵌套紧集、连续投影、有限排除与径向微分不等式的代数部分。
-- [JetOrders](../LeanSmallProblems/RotationJetOrders.lean) 4 条。有限任意指标的全阶提升、无界性必要、universal_iff 和正双荷代入。
-- [JetTwist](../LeanSmallProblems/RotationJetTwist.lean) 7 条。扭转对偶、最优速度和上下接触不等式的配方。
-- [JetGeometry](../LeanSmallProblems/RotationJetGeometry.lean) 6 条。非圆叶代数、接触比较、通量商界及增长余项比较。
+- [JetViscosity](../LeanSmallProblems/BlackHoles/RotationJetViscosity.lean) 8 条。用局部极值、Fréchet 导数和单侧斜率极限定义测试。证明上测试有球面见证、下测试迫使所有斜率相等、黏性方程和等号斜率恢复。
+- [JetEnvelope](../LeanSmallProblems/BlackHoles/RotationJetEnvelope.lean) 4 条。由统一二次支撑构造可微上测试，由上半连续性及紧性导出右方向导数，得到 solve、exact_slopes。没有把方向导数公式作为这两个最终定理的外部假设。
+- [JetSurvival](../LeanSmallProblems/BlackHoles/RotationJetSurvival.lean) 6 条。嵌套紧集、连续投影、有限排除与径向微分不等式的代数部分。
+- [JetOrders](../LeanSmallProblems/BlackHoles/RotationJetOrders.lean) 4 条。有限任意指标的全阶提升、无界性必要、universal_iff 和正双荷代入。
+- [JetTwist](../LeanSmallProblems/BlackHoles/RotationJetTwist.lean) 7 条。扭转对偶、最优速度和上下接触不等式的配方。
+- [JetGeometry](../LeanSmallProblems/BlackHoles/RotationJetGeometry.lean) 6 条。非圆叶代数、接触比较、通量商界及增长余项比较。
 
 **形式化以外。** 原问题的极小轨道存在与紧性、Data 的场方程来源、奇异 ODE 及几何恢复、圆盘隐函数论、任意阶的时空实现、旋转 Hamilton–Jacobi 动态规划、Gauss 约束推导、波包残差及 Cauchy 几何均有纸笔步骤。未作数值枚举或文献优先权检索。建议独立核对 §8 反例、§13 光滑穿越、§18 长时窗和 §20 曲率公式。
 

@@ -249,9 +249,9 @@ $$
 
 **形式化范围。** 本次四个模块合计 23 项定理，均为自写陈述。
 
-- [RotationScaleShell](../LeanSmallProblems/RotationScaleShell.lean) 六项，反演核边值和距离、势的共同截断、扭转误差及替换后的代数。
-- [RotationScaleRate](../LeanSmallProblems/RotationScaleRate.lean) 五项，给定球面估计的上界、有限求和及增长率转移。
-- [RotationScaleDual](../LeanSmallProblems/RotationScaleDual.lean) 六项，对偶比值、三维常数、给定平台估计的最优常数下界、扰动与源项比较。
-- [RotationScaleFlux](../LeanSmallProblems/RotationScaleFlux.lean) 六项，已知通量恒等式后的子式、共线性、极化、能量和速度必要条件。
+- [RotationScaleShell](../LeanSmallProblems/BlackHoles/RotationScaleShell.lean) 六项，反演核边值和距离、势的共同截断、扭转误差及替换后的代数。
+- [RotationScaleRate](../LeanSmallProblems/BlackHoles/RotationScaleRate.lean) 五项，给定球面估计的上界、有限求和及增长率转移。
+- [RotationScaleDual](../LeanSmallProblems/BlackHoles/RotationScaleDual.lean) 六项，对偶比值、三维常数、给定平台估计的最优常数下界、扰动与源项比较。
+- [RotationScaleFlux](../LeanSmallProblems/BlackHoles/RotationScaleFlux.lean) 六项，已知通量恒等式后的子式、共线性、极化、能量和速度必要条件。
 
 球面选择、核估计、替换容许性、驻定恒等式、加权函数空间与球谐分析、时空通量积分及前稿正则性均含纸笔步骤。未作独立复核、人工核对或优先权确认。尚缺高维普通轴附近的几何约化和正则性提升，不能由 §6 的任意维估计直接推出。

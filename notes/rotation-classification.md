@@ -336,9 +336,9 @@ $$
 
 **Lean 形式化。** 使用 Lean MCP 检查关键定理，并用仓库工具链构建下列三个模块。共 22 条定理，公理检查仅有标准三项。
 
-- [RotationDecision](../LeanSmallProblems/RotationDecision.lean) 证明给定正、反两种幂界和逼近精度后，检验最终等价于局部覆盖。核心定理为 classification。
-- [RotationPivot](../LeanSmallProblems/RotationPivot.lean) 证明权重换位、开方路径、端点符号、介值提升、缺口障碍与半径估计的代数步骤。lift 要求连续性和端点条件，blocked 要求正缺口和小平移估计。
-- [RotationDetuning](../LeanSmallProblems/RotationDetuning.lean) 证明两列的矩、消元、缩放、极限过零和负号所需的代数及单侧阻碍。它不负责产生解析曲线。
+- [RotationDecision](../LeanSmallProblems/BlackHoles/RotationDecision.lean) 证明给定正、反两种幂界和逼近精度后，检验最终等价于局部覆盖。核心定理为 classification。
+- [RotationPivot](../LeanSmallProblems/BlackHoles/RotationPivot.lean) 证明权重换位、开方路径、端点符号、介值提升、缺口障碍与半径估计的代数步骤。lift 要求连续性和端点条件，blocked 要求正缺口和小平移估计。
+- [RotationDetuning](../LeanSmallProblems/BlackHoles/RotationDetuning.lean) 证明两列的矩、消元、缩放、极限过零和负号所需的代数及单侧阻碍。它不负责产生解析曲线。
 
 **计算输入。** 复算了下列三套固定数据的区间检验。没有作参数扫描。使用的是各稿证明中计入误差后的严格界。
 

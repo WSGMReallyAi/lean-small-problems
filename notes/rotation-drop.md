@@ -261,10 +261,10 @@ $$
 
 | 模块 | 已核验部分 |
 | --- | --- |
-| [DropGram](../LeanSmallProblems/RotationDropGram.lean) | 任意有限指标的两线性形式联合平方界和标量方向估计 |
-| [DropMetric](../LeanSmallProblems/RotationDropMetric.lean) | 加权投影的严格余量及常数权投影的能量间隙 |
-| [DropPhase](../LeanSmallProblems/RotationDropPhase.lean) | 抽象仿射族的临界上确界、两侧判定、斜率排序与折点不等式 |
-| [DropLimit](../LeanSmallProblems/RotationDropLimit.lean) | 电磁平衡、补偿项、边界和回路估计的代数、给定紧性与间隙前提的共存结论 |
+| [DropGram](../LeanSmallProblems/BlackHoles/RotationDropGram.lean) | 任意有限指标的两线性形式联合平方界和标量方向估计 |
+| [DropMetric](../LeanSmallProblems/BlackHoles/RotationDropMetric.lean) | 加权投影的严格余量及常数权投影的能量间隙 |
+| [DropPhase](../LeanSmallProblems/BlackHoles/RotationDropPhase.lean) | 抽象仿射族的临界上确界、两侧判定、斜率排序与折点不等式 |
+| [DropLimit](../LeanSmallProblems/BlackHoles/RotationDropLimit.lean) | 电磁平衡、补偿项、边界和回路估计的代数、给定紧性与间隙前提的共存结论 |
 
 场方程到密度、投影容许性、极限识别、非零回路、开放性和时空应用含纸笔步骤。随附包含 Lean MCP 诊断、核心定理抽核和逐条公理报告。可在包根目录运行
 

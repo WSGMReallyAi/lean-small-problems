@@ -181,8 +181,8 @@ $$
 
 **形式化范围。** 本稿三个新模块共 22 项定理。
 
-- [SpinDomain](../LeanSmallProblems/RotationSpinDomain.lean) 证明下确界与严格负值等价、缩放、逐分量单调性，以及负值之外存在更大的正根。
-- [FreeSpin](../LeanSmallProblems/RotationFreeSpin.lean) 证明零分量分解、无界射线与任意指标子集同时自由的充要条件。
-- [FixedBoost](../LeanSmallProblems/RotationFixedBoost.lean) 证明电荷范围、辅助参数唯一性与重建、合并判据、自由分量和整个区间的单点判据。`seed` 表达的是满足质量、电荷公式并在某个正半径处视界函数严格为负。
+- [SpinDomain](../LeanSmallProblems/BlackHoles/RotationSpinDomain.lean) 证明下确界与严格负值等价、缩放、逐分量单调性，以及负值之外存在更大的正根。
+- [FreeSpin](../LeanSmallProblems/BlackHoles/RotationFreeSpin.lean) 证明零分量分解、无界射线与任意指标子集同时自由的充要条件。
+- [FixedBoost](../LeanSmallProblems/BlackHoles/RotationFixedBoost.lean) 证明电荷范围、辅助参数唯一性与重建、合并判据、自由分量和整个区间的单点判据。`seed` 表达的是满足质量、电荷公式并在某个正半径处视界函数严格为负。
 
 **纸笔与外部输入。** 原始时空解、物理量归一化和视界解释来自 Kunz 等 [hep-th/0606005](https://arxiv.org/abs/hep-th/0606005) §§3–5。简单根分类、仿射推广、欧氏球极值及多场的物理代入未在本轮 Lean 中复证。结果待独立复核，未作优先权判定。

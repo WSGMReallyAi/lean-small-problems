@@ -353,8 +353,8 @@ python scripts/rotation_window.py
 
 **Lean 核验。** 新增 19 条定理，使用 Lean MCP 检查关键定理，公理输出只含标准三项。
 
-- [RotationCutoff](../LeanSmallProblems/RotationCutoff.lean) 给定覆盖幂界或残差缺口，证明 $B_4$ 与三阶容差判据的正确性。
-- [RotationTernary](../LeanSmallProblems/RotationTernary.lean) 验证标准式的负轴条件、根与判别式、尖点及定号因子的代数。
-- [RotationMixedBound](../LeanSmallProblems/RotationMixedBound.lean) 检查误差预算、斜率夹逼、极端配重及四阶矩上界。
+- [RotationCutoff](../LeanSmallProblems/BlackHoles/RotationCutoff.lean) 给定覆盖幂界或残差缺口，证明 $B_4$ 与三阶容差判据的正确性。
+- [RotationTernary](../LeanSmallProblems/BlackHoles/RotationTernary.lean) 验证标准式的负轴条件、根与判别式、尖点及定号因子的代数。
+- [RotationMixedBound](../LeanSmallProblems/BlackHoles/RotationMixedBound.lean) 检查误差预算、斜率夹逼、极端配重及四阶矩上界。
 
 球面同调与变形、三次式几何分类、变分约化、无穷维误差传递和脚本与公式的对应仍待独立复核。一般高维不可分三次式、四次项消失或变号、更高谱临界以及远离平衡背景的全局延拓都未由本文解决。本文不作首创性判断。

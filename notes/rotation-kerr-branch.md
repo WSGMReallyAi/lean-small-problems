@@ -49,7 +49,7 @@ $$
 \chi_i=Q_i y+S c_i,\qquad\psi_i=S b_i,\qquad
 Y=2J(3y-y^3)+S^2 d .
 $$
-令 $s\ge0$ 满足 $r=h(1+\cosh s)/2$，衰减权 $W=r^{-8/15}$。沿用[加权空间和对角同构证明](rotation-convergence.md) §2、§4.1。对 $s,\theta$ 分别取偶函数，角度周期延拓。在 $Z$ 中把 $(J,Q)$ 和 $(x,\boldsymbol\sigma,c,b,d)/W$ 一并作为未知量。残差 F 首块返回参数，其余为除权后的方程。它是 [RotationCoupling.eqs](../LeanSmallProblems/RotationCoupling.lean) 的具体实例，对整个空间实解析。
+令 $s\ge0$ 满足 $r=h(1+\cosh s)/2$，衰减权 $W=r^{-8/15}$。沿用[加权空间和对角同构证明](rotation-convergence.md) §2、§4.1。对 $s,\theta$ 分别取偶函数，角度周期延拓。在 $Z$ 中把 $(J,Q)$ 和 $(x,\boldsymbol\sigma,c,b,d)/W$ 一并作为未知量。残差 F 首块返回参数，其余为除权后的方程。它是 [RotationCoupling.eqs](../LeanSmallProblems/BlackHoles/RotationCoupling.lean) 的具体实例，对整个空间实解析。
 
 设 k 是 [Kerr–Newman 公式](rotation-coupling.md) §5 在 $Q=0$ 的值。此时 $x_0,d_0$ 一般不为零，$c_0,b_0,\boldsymbol\sigma_0$ 为零。$x_0=O(r^{-1}),d_0=O(r^{-2})$，各阶圆柱导数有相同的界。平移到 $F(k+z)-F(k)$，记其在零点的导数为 A。用如下比较算子 T。参数块为恒等，四类场的对角块在除权前为
 $$
@@ -113,7 +113,7 @@ m(r)=\int_{-1}^1 D_0\,dy,\qquad F_0=\Delta m'(r).
 $$
 则 $F_0'=\int_{-1}^1\mathcal L D_0\,dy\ge0$。$F_0(h)=0$ 给出 $m'\ge0$，同时 $m\ge0$ 且 $m(\infty)=0$。故 m 恒零。由连续性各点的 $D_0$ 为零，开区域所有归一化因子严格正，再用连续性恢复所有原场均为零。
 
-这验证了 [RotationJacobi.branch](../LeanSmallProblems/RotationJacobi.lean) 的 `flux`、`faithful` 和上述 `hc` 输入。Fredholm 择一定理给出 A 的有界逆。解析逆函数定理作用于平移残差即得定理一，沿方向的收敛和几何截断误差由 [RotationConvergence](../LeanSmallProblems/RotationConvergence.lean) 给出。
+这验证了 [RotationJacobi.branch](../LeanSmallProblems/BlackHoles/RotationJacobi.lean) 的 `flux`、`faithful` 和上述 `hc` 输入。Fredholm 择一定理给出 A 的有界逆。解析逆函数定理作用于平移残差即得定理一，沿方向的收敛和几何截断误差由 [RotationConvergence](../LeanSmallProblems/BlackHoles/RotationConvergence.lean) 给出。
 
 ## 3. 在自旋上不截断的二阶项
 
@@ -129,7 +129,7 @@ $$
 \mathcal L\boldsymbol\sigma_2=2\mathbf B(Q)T_0,\qquad
 \boxed{\boldsymbol\sigma_2=-\frac{R}{M\Sigma}\mathbf B(Q).}
 $$
-[RotationScalar.equation](../LeanSmallProblems/RotationScalar.lean) 用实际的两次求导验证该式。此解在视界正则并在无穷远衰减，差满足标量齐次方程，故唯一。$a=0$ 时 $h=2M,\ R=r$，恢复上轮的 $-2\mathbf B/(hr)$。
+[RotationScalar.equation](../LeanSmallProblems/BlackHoles/RotationScalar.lean) 用实际的两次求导验证该式。此解在视界正则并在无穷远衰减，差满足标量齐次方程，故唯一。$a=0$ 时 $h=2M,\ R=r$，恢复上轮的 $-2\mathbf B/(hr)$。
 
 **两个可检验的后果。** 若 $\mathbf B\ne0$，视界两极相对赤道的二阶幅度比是
 $$
@@ -158,7 +158,7 @@ $$
 $$
 \|H(Q,\beta)-H(Q,0)\|\le C_1\|Q\|^2|\beta|.
 $$
-[RotationRemainder.uniform](../LeanSmallProblems/RotationRemainder.lean) 证明该 Banach 空间估计。取 $\beta=\mathbf B(Q)$，利用 $H(Q,\mathbf B)=2r^2\mathbf B T_Q$ 和 $\|r^2(T_Q-T_0)\|\le C_2\|Q\|^2$，可得
+[RotationRemainder.uniform](../LeanSmallProblems/BlackHoles/RotationRemainder.lean) 证明该 Banach 空间估计。取 $\beta=\mathbf B(Q)$，利用 $H(Q,\mathbf B)=2r^2\mathbf B T_Q$ 和 $\|r^2(T_Q-T_0)\|\le C_2\|Q\|^2$，可得
 $$
 \mathcal R=\boldsymbol\sigma+\frac{R}{M\Sigma}\mathbf B,\qquad
 |\mathcal L\mathcal R|\le C_3\|Q\|^2|\mathbf B|/r^2 .
@@ -183,7 +183,7 @@ $$
 \mathbf B\cdot\boldsymbol\sigma
 \le-\left(\frac{1}{2M^2}-C\|Q\|^2\right)|\mathbf B|^2\frac h r.
 $$
-这证明所称严格符号。[RotationBarrier](../LeanSmallProblems/RotationBarrier.lean) 中 `flux`、`comparison`、`bound`、`kerr_lower` 与 `alignment` 对应以上各步。特别地，符号结论作用于完整的局部非线性约化解。它不依赖把级数截断到二阶。
+这证明所称严格符号。[RotationBarrier](../LeanSmallProblems/BlackHoles/RotationBarrier.lean) 中 `flux`、`comparison`、`bound`、`kerr_lower` 与 `alignment` 对应以上各步。特别地，符号结论作用于完整的局部非线性约化解。它不依赖把级数截断到二阶。
 
 ## 5. 与四维时空及文献的关系
 

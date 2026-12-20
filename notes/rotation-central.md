@@ -269,12 +269,12 @@ $$
 
 **核验。** 新增六个模块，共 37 项自写定理。
 
-- [RotationAxisMomentum](../LeanSmallProblems/RotationAxisMomentum.lean) 七项。中心量导数、交换项、能量和慢分量抵消、端值与纯中心速度代数。
-- [RotationAxisCenter](../LeanSmallProblems/RotationAxisCenter.lean) 七项。中心能量差、扩区间单调性、二阶配方和有向面积项。
-- [RotationAxisJacobi](../LeanSmallProblems/RotationAxisJacobi.lean) 七项。给定下确界的两种阈值等价、切向截断的数值推论、径向和尾部估计代数。
-- [RotationAxisArea](../LeanSmallProblems/RotationAxisArea.lean) 五项。任意有限行的有向面积集中及缩放因子的存在。
-- [RotationAxisShortcut](../LeanSmallProblems/RotationAxisShortcut.lean) 五项。严格缩短、参数选择及与有效向量条件相容的实例。
-- [RotationAxisScattering](../LeanSmallProblems/RotationAxisScattering.lean) 六项。端点守恒、衰减指数改善、单行范围和四段位移恢复。
+- [RotationAxisMomentum](../LeanSmallProblems/BlackHoles/RotationAxisMomentum.lean) 七项。中心量导数、交换项、能量和慢分量抵消、端值与纯中心速度代数。
+- [RotationAxisCenter](../LeanSmallProblems/BlackHoles/RotationAxisCenter.lean) 七项。中心能量差、扩区间单调性、二阶配方和有向面积项。
+- [RotationAxisJacobi](../LeanSmallProblems/BlackHoles/RotationAxisJacobi.lean) 七项。给定下确界的两种阈值等价、切向截断的数值推论、径向和尾部估计代数。
+- [RotationAxisArea](../LeanSmallProblems/BlackHoles/RotationAxisArea.lean) 五项。任意有限行的有向面积集中及缩放因子的存在。
+- [RotationAxisShortcut](../LeanSmallProblems/BlackHoles/RotationAxisShortcut.lean) 五项。严格缩短、参数选择及与有效向量条件相容的实例。
+- [RotationAxisScattering](../LeanSmallProblems/BlackHoles/RotationAxisScattering.lean) 六项。端点守恒、衰减指数改善、单行范围和四段位移恢复。
 
 全仓构建、Lean MCP 诊断和逐项核验通过，新增定理仅使用标准三公理。客户端在输出结果后有事件循环清理警告。全仓另有无关旧模块的占位证明警告。
 

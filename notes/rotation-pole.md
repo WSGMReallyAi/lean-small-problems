@@ -207,9 +207,9 @@ $$
 
 **Lean 4。** 三个新模块共 22 项定理，使用 Lean MCP 做诊断与主定理抽核，全仓构建通过。逐项公理检查只用标准三公理。
 
-- [RotationPole](../LeanSmallProblems/RotationPole.lean) 的 8 项定理验证复变量求导、二维算子、沿路径的全导数、积分端点、参数求导和源项匹配。积分定理显式接收路径导数、分母非零和可积性。
-- [RotationLogKernel](../LeanSmallProblems/RotationLogKernel.lean) 的 10 项定理验证复对数原函数及重根、参数求导、实区间分母分离、换元代数、判别式、视界与远场化简、源项升阶及对数系数的径向导数。
-- [RotationAlgebraicSlice](../LeanSmallProblems/RotationAlgebraicSlice.lean) 的 4 项定理验证代数关系使取值矩阵奇异、重标、固定次数的有限例外和可数并。输入包括归一化响应的解析性及各阶存在可逆取值矩阵。
+- [RotationPole](../LeanSmallProblems/BlackHoles/RotationPole.lean) 的 8 项定理验证复变量求导、二维算子、沿路径的全导数、积分端点、参数求导和源项匹配。积分定理显式接收路径导数、分母非零和可积性。
+- [RotationLogKernel](../LeanSmallProblems/BlackHoles/RotationLogKernel.lean) 的 10 项定理验证复对数原函数及重根、参数求导、实区间分母分离、换元代数、判别式、视界与远场化简、源项升阶及对数系数的径向导数。
+- [RotationAlgebraicSlice](../LeanSmallProblems/BlackHoles/RotationAlgebraicSlice.lean) 的 4 项定理验证代数关系使取值矩阵奇异、重标、固定次数的有限例外和可数并。输入包括归一化响应的解析性及各阶存在可逆取值矩阵。
 
 **独立计算路径。** [SymPy 脚本](../scripts/rotation_pole.py) 将 §2 的 $\mathcal I$ 作为满足 $\mathcal I_H=-4/(H^2-D)$ 和 $\mathcal I_D=(4H/(H^2-D)-\mathcal I)/(2D)$ 的符号量，直接代入二维算子，核对恒等式及各端点化简。这里下标表示偏导。六项检查均为符号运算，没有扫描参数。
 

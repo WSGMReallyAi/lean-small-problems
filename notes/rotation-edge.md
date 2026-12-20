@@ -241,9 +241,9 @@ $$
 
 **Lean MCP 与独立构建。** 五个模块共 29 项定理，仅标准三公理。全仓构建通过，原有 Erdos677 警告与本文无关。
 
-- [AxisGap](../LeanSmallProblems/RotationAxisGap.lean) 验证漂移导数、区间分部积分、无穷区间谱隙与通量估计。
-- [AxisDecay](../LeanSmallProblems/RotationAxisDecay.lean) 验证绝对连续商的比较、给定极限测试的单步改善、迭代及壳层误差极限。
-- [AxisPotential](../LeanSmallProblems/RotationAxisPotential.lean) 和 [AxisTest](../LeanSmallProblems/RotationAxisTest.lean) 验证修正恒等式代数、密度极限、给定拼接前提的序列等价判据、覆盖求和、区间和尺度代数。
-- [ExteriorEnd](../LeanSmallProblems/RotationExteriorEnd.lean) 验证极点换元、远端小量、屏障、质量代数和极限转移。
+- [AxisGap](../LeanSmallProblems/BlackHoles/RotationAxisGap.lean) 验证漂移导数、区间分部积分、无穷区间谱隙与通量估计。
+- [AxisDecay](../LeanSmallProblems/BlackHoles/RotationAxisDecay.lean) 验证绝对连续商的比较、给定极限测试的单步改善、迭代及壳层误差极限。
+- [AxisPotential](../LeanSmallProblems/BlackHoles/RotationAxisPotential.lean) 和 [AxisTest](../LeanSmallProblems/BlackHoles/RotationAxisTest.lean) 验证修正恒等式代数、密度极限、给定拼接前提的序列等价判据、覆盖求和、区间和尺度代数。
+- [ExteriorEnd](../LeanSmallProblems/BlackHoles/RotationExteriorEnd.lean) 验证极点换元、远端小量、屏障、质量代数和极限转移。
 
 最需独立核查的是 §§5–7 的紧性及拼接、§9 的一致性、真实几何与测度的对应。Lean 中的 LimitTest、fill、尺度恒等式及通量是明列前提。完整椭圆分析和重建仍属纸笔。未枚举或查重。

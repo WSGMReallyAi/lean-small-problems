@@ -130,7 +130,7 @@ $$
 $$
 H(x)+1000\ell_8(x)^2\ge\mathcal D(x-W_0k+R_0k)+M[k].
 $$
-若 $M$ 正定，令 $x=0$ 知 $N_-(W_0-R_0)$ 单射，因同维而满射。选 $k$ 抵消 $x$ 的负坐标，右侧对 $x\ne0$ 严格正。无罚项时取 $\ell_8=\tau=0$。这是 [RotationCompression](../LeanSmallProblems/RotationCompression.lean) 的核心论证。
+若 $M$ 正定，令 $x=0$ 知 $N_-(W_0-R_0)$ 单射，因同维而满射。选 $k$ 抵消 $x$ 的负坐标，右侧对 $x\ne0$ 严格正。无罚项时取 $\ell_8=\tau=0$。这是 [RotationCompression](../LeanSmallProblems/BlackHoles/RotationCompression.lean) 的核心论证。
 
 ## 5. 精确生成有限列
 
@@ -261,9 +261,9 @@ lake build
 
 ### 9.2 哪些部分已经交给 Lean
 
-- [RotationCompression](../LeanSmallProblems/RotationCompression.lean) 证明给定对称性、比较界、像和有限正定性时的配方、负坐标匹配、全空间正性，以及罚项误差转移。
-- [RotationParity](../LeanSmallProblems/RotationParity.lean) 从抽象谱及符号假设推出夹界、泛函不消失、核简单、反射不变和非齐次方程的障碍。
-- [RotationMotion](../LeanSmallProblems/RotationMotion.lean) 证明恒等映射加两个原点消失的解析因子之积有局部解析右逆，以及乘回原方程的恒等式。应用时在 $(\epsilon,a,w)$ 上只改变最后一个分量。`selection` 进一步证明给定重标度解族时，每个小电荷增量均能取到，所选解在原点连续。
+- [RotationCompression](../LeanSmallProblems/BlackHoles/RotationCompression.lean) 证明给定对称性、比较界、像和有限正定性时的配方、负坐标匹配、全空间正性，以及罚项误差转移。
+- [RotationParity](../LeanSmallProblems/BlackHoles/RotationParity.lean) 从抽象谱及符号假设推出夹界、泛函不消失、核简单、反射不变和非齐次方程的障碍。
+- [RotationMotion](../LeanSmallProblems/BlackHoles/RotationMotion.lean) 证明恒等映射加两个原点消失的解析因子之积有局部解析右逆，以及乘回原方程的恒等式。应用时在 $(\epsilon,a,w)$ 上只改变最后一个分量。`selection` 进一步证明给定重标度解族时，每个小电荷增量均能取到，所选解在原点连续。
 
 Lean MCP 已检查新模块。全仓构建通过，新增 13 个定理的公理检查只列出标准三项。具体微分算子、Jacobi 比较、区间矩阵、几何参数族的解析 Fredholm 性与重建条件仍须结合纸笔证明及外部程序复核。没有把整套物理结论形式化，也未主张文献首创。
 

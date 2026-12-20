@@ -248,8 +248,8 @@ $$
 
 **核验清单。** 新增五个 Lean 模块，共 26 项定理。
 
-- [电磁与中心配方](../LeanSmallProblems/RotationTwistSquare.lean) 核验 §3 的因子二、§5 的两个中心恒等式及零方向代换。
-- [交叉估计](../LeanSmallProblems/RotationTwistBudget.lean) 与[矩阵检验](../LeanSmallProblems/RotationTwistTest.lean) 核验单项吸收、有限有序求和、系数余量和 §10 的负例。
-- [临界行](../LeanSmallProblems/RotationTwistCritical.lean) 核验平移与补充平方，含独立斜率版本。[修正](../LeanSmallProblems/RotationTwistPatch.lean) 核验隔离、正性以及从零集到紧集的一般组合引理。
+- [电磁与中心配方](../LeanSmallProblems/BlackHoles/RotationTwistSquare.lean) 核验 §3 的因子二、§5 的两个中心恒等式及零方向代换。
+- [交叉估计](../LeanSmallProblems/BlackHoles/RotationTwistBudget.lean) 与[矩阵检验](../LeanSmallProblems/BlackHoles/RotationTwistTest.lean) 核验单项吸收、有限有序求和、系数余量和 §10 的负例。
+- [临界行](../LeanSmallProblems/BlackHoles/RotationTwistCritical.lean) 核验平移与补充平方，含独立斜率版本。[修正](../LeanSmallProblems/BlackHoles/RotationTwistPatch.lean) 核验隔离、正性以及从零集到紧集的一般组合引理。
 
 靶空间方程与系数的对应、跨轴截断、切换函数构造、完整 PDE 正则性与时空解释仍属纸笔证明。尤其需独立复核[边界稿 §§5–10](rotation-edge.md)的紧性与提升，以及本文 §§6–8 对扩大斜率空间的使用。未判断文献优先权。

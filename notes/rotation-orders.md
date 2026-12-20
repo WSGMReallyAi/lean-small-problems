@@ -10,8 +10,8 @@
 
 | 内容 | 状态 |
 |---|---|
-| 约化后各角向模式的零核，含单极、偶极；统一幂权屏障；Kerr 二阶源项检验 | [RotationModes.lean](../LeanSmallProblems/RotationModes.lean) 已证 |
-| 从解析性、单位减紧算子型导数及零核推出局部解析解和唯一性 | [RotationBranch.lean](../LeanSmallProblems/RotationBranch.lean) 已证抽象条件定理 |
+| 约化后各角向模式的零核，含单极、偶极；统一幂权屏障；Kerr 二阶源项检验 | [RotationModes.lean](../LeanSmallProblems/BlackHoles/RotationModes.lean) 已证 |
+| 从解析性、单位减紧算子型导数及零核推出局部解析解和唯一性 | [RotationBranch.lean](../LeanSmallProblems/BlackHoles/RotationBranch.lean) 已证抽象条件定理 |
 | 多场非线性约化，具体函数空间的映射性质、椭圆估计、投影和重建 | 本文纸笔推导，尚未形式化或独立复核 |
 
 ## 1. 为什么有研究价值

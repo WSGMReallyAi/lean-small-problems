@@ -359,8 +359,8 @@ $$
 
 **代数与不等式。** 两个 Lean 模块共 27 条定理，陈述按本文推导自写。
 
-- [RotationTailPolar](../LeanSmallProblems/RotationTailPolar.lean)验证三次式展开、Euler 关系、两个驻值之差、倾斜方向平方恒等式、缺口及端点排除、异号尾部二次界和中间节点的负配对。主排除引理为 obstruction。
-- [RotationTwoWindows](../LeanSmallProblems/RotationTwoWindows.lean)验证无量纲根区间的端点符号、缩放、首分量界、倒数矩和乘积界、方向符号、驻值间隔下界、系数恒等式、任意有限尾部的立方和消元、消去二次项及极限判别式。尾部引理为 tail。
+- [RotationTailPolar](../LeanSmallProblems/BlackHoles/RotationTailPolar.lean)验证三次式展开、Euler 关系、两个驻值之差、倾斜方向平方恒等式、缺口及端点排除、异号尾部二次界和中间节点的负配对。主排除引理为 obstruction。
+- [RotationTwoWindows](../LeanSmallProblems/BlackHoles/RotationTwoWindows.lean)验证无量纲根区间的端点符号、缩放、首分量界、倒数矩和乘积界、方向符号、驻值间隔下界、系数恒等式、任意有限尾部的立方和消元、消去二次项及极限判别式。尾部引理为 tail。
 
 **仍为纸笔或外部计算的部分。** 从场方程到有限维势的约化、谱常数、Morse 柄和同调的使用、从临界值恢复电荷球、把各不等式串成全参数结论，以及 Arb 的计算结果，均未被这 27 条定理端到端验证。此前的物理输入与本轮纸面论证均需独立复核。本稿没有主张文献优先权。
 

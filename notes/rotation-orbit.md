@@ -251,9 +251,9 @@ $$
 
 **形式化范围。** 四个新模块共 22 项定理。
 
-- [RotationAxisDamping](../LeanSmallProblems/RotationAxisDamping.lean) 八项。给定应力与球面积分恒等式后的消元、阻尼分拆、屏障公式、代数上界和单位区间预算。
-- [RotationAxisOrbit](../LeanSmallProblems/RotationAxisOrbit.lean) 六项。单调修正与角能量公式、速度界、势伸缩的扭转项、通量平方界、正下界和指数配方。
-- [RotationAxisWindow](../LeanSmallProblems/RotationAxisWindow.lean) 五项。中间壳代价、由一次检验导出的下界、固定球壳、轴向积分及射线估计中的代数。
-- [RotationAxisTrace](../LeanSmallProblems/RotationAxisTrace.lean) 三项。给定离散递减预算时的趋零、假定正反两侧估计的序列等价，以及指数比较。
+- [RotationAxisDamping](../LeanSmallProblems/BlackHoles/RotationAxisDamping.lean) 八项。给定应力与球面积分恒等式后的消元、阻尼分拆、屏障公式、代数上界和单位区间预算。
+- [RotationAxisOrbit](../LeanSmallProblems/BlackHoles/RotationAxisOrbit.lean) 六项。单调修正与角能量公式、速度界、势伸缩的扭转项、通量平方界、正下界和指数配方。
+- [RotationAxisWindow](../LeanSmallProblems/BlackHoles/RotationAxisWindow.lean) 五项。中间壳代价、由一次检验导出的下界、固定球壳、轴向积分及射线估计中的代数。
+- [RotationAxisTrace](../LeanSmallProblems/BlackHoles/RotationAxisTrace.lean) 三项。给定离散递减预算时的趋零、假定正反两侧估计的序列等价，以及指数比较。
 
 这些模块没有形式化完整微分几何或偏微分方程。跨轴、球面迹、竞争映射、内点一致估计、测地线极限和前稿依赖为纸笔证明，待独立复核及人工核对。没有认定文献优先权。

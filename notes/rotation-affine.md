@@ -185,9 +185,9 @@ $$
 
 **Lean 4 验证范围。** 以下四个新模块共 23 条定理，全部仅依赖标准三公理。
 
-- [CouplingSimplex](../LeanSmallProblems/RotationCouplingSimplex.lean) 证明平均向量刚性、从单纯形延拓、不同权重的中心检查、缺项恢复及跨行投影。
-- [CouplingSigns](../LeanSmallProblems/RotationCouplingSigns.lean) 证明固定权重下，至多 $k+1$ 次逐点检查可漏掉反例，假定 $k\ge1$ 且目标向量非零。
-- [CouplingLower](../LeanSmallProblems/RotationCouplingLower.lean) 证明乘积维数下界。Lean 显式要求权重矩阵有右逆，并给定一个非零正交向量。
-- [CouplingProfiles](../LeanSmallProblems/RotationCouplingProfiles.lean) 证明完整分组等式的同步检查、固定平均向量、正交余项和独立延拓。组大小可以不同。
+- [CouplingSimplex](../LeanSmallProblems/BlackHoles/RotationCouplingSimplex.lean) 证明平均向量刚性、从单纯形延拓、不同权重的中心检查、缺项恢复及跨行投影。
+- [CouplingSigns](../LeanSmallProblems/BlackHoles/RotationCouplingSigns.lean) 证明固定权重下，至多 $k+1$ 次逐点检查可漏掉反例，假定 $k\ge1$ 且目标向量非零。
+- [CouplingLower](../LeanSmallProblems/BlackHoles/RotationCouplingLower.lean) 证明乘积维数下界。Lean 显式要求权重矩阵有右逆，并给定一个非零正交向量。
+- [CouplingProfiles](../LeanSmallProblems/BlackHoles/RotationCouplingProfiles.lean) 证明完整分组等式的同步检查、固定平均向量、正交余项和独立延拓。组大小可以不同。
 
 Lean 使用仿射组合系数，不内置物理电荷及其归一化。把仿射维数转为基点数、右逆存在、参数计数、误差界和八维时空解释为纸笔推导。物理来源及归一化见前两稿。本稿尚未独立复核，未作首创性判定。

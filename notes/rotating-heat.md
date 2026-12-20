@@ -2,7 +2,7 @@
 
 ## A　固定无量纲温度，旋转黑洞的热响应能取哪些值？
 
-[Lean 源码](../LeanSmallProblems/RotatingHeat.lean)。从质量公式出发，已给出 Kerr–Newman 和 Kerr–Sen 两族完整的二维取值区域，以及成对等电荷 STU 黑洞的符号判据和带自旋的尖锐上界。
+[Lean 源码](../LeanSmallProblems/BlackHoles/RotatingHeat.lean)。从质量公式出发，已给出 Kerr–Newman 和 Kerr–Sen 两族完整的二维取值区域，以及成对等电荷 STU 黑洞的符号判据和带自旋的尖锐上界。
 
 ### 题目出处与已知先例
 

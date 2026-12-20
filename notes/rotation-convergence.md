@@ -106,7 +106,7 @@ $$
 \quad N=6J+W\left(Su_{d,y}-4yu_d-4\sum p_i u_{b_i} E_i\right).
 $$
 
-故 $c_{i,s}H=W^2\tau^2\mathrm{rad}_{c_i}\mathrm{radialTwist}$，$\partial_y\log(g e^{-2\bar v})/W=-2\sum p_i u_{v_i,y}$。两个电磁行的非线性比值分别为 `ga` 乘 $\exp(v_i-2\bar v)$ 和 `gm` 乘 $\exp(-v_i)$。全部代入即得 [RotationResidual](../LeanSmallProblems/RotationResidual.lean) 的 `vRow, cRow, bRow, dRow`。常数 $6J$ 总有衰减系数或导数因子相伴。因各行只含有界线性算子、有限和、代数乘法及代数指数，$\mathcal B$ 实解析，$\mathcal B(0)=0$。代码 `analytic`、`static` 和 `linearization` 证明上述代数映射的性质。目标为 $\mathcal B(z)=Jf_*$，$f_*=(1,0,0,0,0)$。
+故 $c_{i,s}H=W^2\tau^2\mathrm{rad}_{c_i}\mathrm{radialTwist}$，$\partial_y\log(g e^{-2\bar v})/W=-2\sum p_i u_{v_i,y}$。两个电磁行的非线性比值分别为 `ga` 乘 $\exp(v_i-2\bar v)$ 和 `gm` 乘 $\exp(-v_i)$。全部代入即得 [RotationResidual](../LeanSmallProblems/BlackHoles/RotationResidual.lean) 的 `vRow, cRow, bRow, dRow`。常数 $6J$ 总有衰减系数或导数因子相伴。因各行只含有界线性算子、有限和、代数乘法及代数指数，$\mathcal B$ 实解析，$\mathcal B(0)=0$。代码 `analytic`、`static` 和 `linearization` 证明上述代数映射的性质。目标为 $\mathcal B(z)=Jf_*$，$f_*=(1,0,0,0,0)$。
 
 ## 4. 可逆的三角算子与紧余项
 
@@ -124,7 +124,7 @@ $$
 \frac{\mathcal P W}{W}
 =\delta(\delta-1)-\delta^2 h/r-\delta(1-h/r)r\beta-V\le-1/10 .
 $$
-首行 $\beta=0,V\ge0$。其余行由 $r\partial_r\log g=-4\sum p_i r/(r+q_i)$ 得 $r\beta\ge-4$，且 $V\ge2$。这些标量估计见 [RotationModes](../LeanSmallProblems/RotationModes.lean) 的 `drift_bound`、`barrier_bound`。
+首行 $\beta=0,V\ge0$。其余行由 $r\partial_r\log g=-4\sum p_i r/(r+q_i)$ 得 $r\beta\ge-4$，且 $V\ge2$。这些标量估计见 [RotationModes](../LeanSmallProblems/BlackHoles/RotationModes.lean) 的 `drift_bound`、`barrier_bound`。
 
 给定 $F\in A$，要解 $\mathcal P f=WF$。在 $\mathbb H^2$ 的半径 R 球乘整个 $\mathbb S^j$ 上施加外球面零 Dirichlet 条件。可直接用散度型
 $$
@@ -217,7 +217,7 @@ $n=1$ 时设 $D=0$ 并去掉独立的 D 方程。以上推导只用有限个矩�
 $$
 (k-2a_i e_i^2)u_i^2+4a_i(kC_i+e_i u_i)^2,
 $$
-其中 $a_i e_i^2\le q_i/(h+q_i)<1$。奇模式的势能项为 $4\sum p_i k m_i B_i^2+gT_n^2$。通量恒等式、单极及偶极的退化情形由 [RotationModes](../LeanSmallProblems/RotationModes.lean) 处理。`Projected.zero_at` 按 n 强归纳，推出全部矩为零。
+其中 $a_i e_i^2\le q_i/(h+q_i)<1$。奇模式的势能项为 $4\sum p_i k m_i B_i^2+gT_n^2$。通量恒等式、单极及偶极的退化情形由 [RotationModes](../LeanSmallProblems/BlackHoles/RotationModes.lean) 处理。`Projected.zero_at` 按 n 强归纳，推出全部矩为零。
 
 若连续实函数 f 的所有幂矩为零，由 Weierstrass 逼近，选多项式 p 满足 $\|p-f\|_\infty<\epsilon$，则
 $$
@@ -251,7 +251,7 @@ R\|e\|+\sum_{k\ge2}\|P_k\|b^k
 =\frac1{4L}=b .
 $$
 
-[RotationConvergence](../LeanSmallProblems/RotationConvergence.lean) 的 `remainder`、`geometric`、`converge` 以及 [RotationSeries](../LeanSmallProblems/RotationSeries.lean) 的 `geometric_budget` 证明这一选取可行。无需把未知解的解析性作为输入。
+[RotationConvergence](../LeanSmallProblems/BlackHoles/RotationConvergence.lean) 的 `remainder`、`geometric`、`converge` 以及 [RotationSeries](../LeanSmallProblems/BlackHoles/RotationSeries.lean) 的 `geometric_budget` 证明这一选取可行。无需把未知解的解析性作为输入。
 
 ### 6.2 有限和估计
 
@@ -293,10 +293,10 @@ $$
 $$
 \sum_{k\ge2} k L^{k-1} b^{k-1}=\frac1{(1-1/4)^2}-1=\frac79<1 .
 $$
-故此球内解唯一。这一显式常数为纸笔补充，原有 [RotationBranch](../LeanSmallProblems/RotationBranch.lean) 另证局部唯一性的抽象版本。
+故此球内解唯一。这一显式常数为纸笔补充，原有 [RotationBranch](../LeanSmallProblems/BlackHoles/RotationBranch.lean) 另证局部唯一性的抽象版本。
 
 ## 7. 可复核范围
 
-- [RotationMoments](../LeanSmallProblems/RotationMoments.lean) 的 `convergence` 调用 `RotationResidual.convergence`，再调用 `RotationConvergence.converge`，最终使用 `RotationSeries.all_orders`。形式结论 `Converges` 同时给出逆导数、系数来源、正半径、绝对可和、和满足方程及每一阶的误差界。
+- [RotationMoments](../LeanSmallProblems/BlackHoles/RotationMoments.lean) 的 `convergence` 调用 `RotationResidual.convergence`，再调用 `RotationConvergence.converge`，最终使用 `RotationSeries.all_orders`。形式结论 `Converges` 同时给出逆导数、系数来源、正半径、绝对可和、和满足方程及每一阶的误差界。
 - Lean 假设是给定 Banach 空间和有界取值算子、一份比较同构 T、紧余项证明、取值忠实性以及线性化齐次解满足 `Projected`。圆柱 Hölder 空间的实例、Lax–Milgram 与 Schauder 估计、截断紧性、场的投影分部积分及端点估计在上文以数学论证完成，尚未在 Lean 内构造。尤其不能把 §4 的椭圆理论称为已由内核验证。
 - 本次用 Lean MCP 检查诊断、证明目标和主要定理。四个新增模块 28、4、8、5 条公开定理逐条检查公理，仅使用 propext、Classical.choice、Quot.sound。全仓构建通过，保留原 Erdős #677 既有警告。没有新增公理、sorry 或 native_decide，未运行数值枚举。

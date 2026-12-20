@@ -398,10 +398,10 @@ $$
 
 **Lean 检查。** 四个新模块共 26 条定理。全仓构建通过，逐条检查只用标准三公理。Lean MCP 另核验代表性定理。
 
-- [RotationNodeInverse](../LeanSmallProblems/RotationNodeInverse.lean) 证明横向逆候选的有限和正交关系与五次矩修正。
-- [RotationFifthSign](../LeanSmallProblems/RotationFifthSign.lean) 证明消元代数、四次比值、反矩乘积与五次符号传递。
-- [RotationFifthBounds](../LeanSmallProblems/RotationFifthBounds.lean) 证明方差估计、迭代一步、残差和误差传递的部分数值不等式。
-- [RotationFourthFold](../LeanSmallProblems/RotationFourthFold.lean) 证明分支方程的平移恒等式、极小值、零点与尺度上界。
+- [RotationNodeInverse](../LeanSmallProblems/BlackHoles/RotationNodeInverse.lean) 证明横向逆候选的有限和正交关系与五次矩修正。
+- [RotationFifthSign](../LeanSmallProblems/BlackHoles/RotationFifthSign.lean) 证明消元代数、四次比值、反矩乘积与五次符号传递。
+- [RotationFifthBounds](../LeanSmallProblems/BlackHoles/RotationFifthBounds.lean) 证明方差估计、迭代一步、残差和误差传递的部分数值不等式。
+- [RotationFourthFold](../LeanSmallProblems/BlackHoles/RotationFourthFold.lean) 证明分支方程的平移恒等式、极小值、零点与尺度上界。
 
 **复核边界。** 以上检查没有形式化整个作用量展开、几何拓扑、泛函估计、区间算法正确性或时空解。建议先审 §§5–7 的因子与角向消元，再审 §§10–14 的次数、范数与误差，最后单独检查 §§3–4、15–16 的边界论证。本文的严格性依赖这些纸面推导与外部证书，不作已同行评议或首创性判断。
 

@@ -172,7 +172,7 @@ $$
  \Delta[\log(1+\|x\|_a^2)+\log(1+\|y\|_a^2)]
  \ge\mathcal R+\mathcal R^*\ge0 .\quad}\tag{2}
 $$
-这个逐方向代数不等式的任意有限求和形式见 [RotationFacePool.paired](../LeanSmallProblems/RotationFacePool.lean)。
+这个逐方向代数不等式的任意有限求和形式见 [RotationFacePool.paired](../LeanSmallProblems/BlackHoles/RotationFacePool.lean)。
 
 **回收弱行估计。** 对所有组把括号内的函数求和，记 $F$，逐方向记 $f=\Delta F$。由[上轮 §4](rotation-joint.md)的切片与截断论证，$F$ 跨轴弱次调和，在较小圆柱有界。各 $x_i,y_i$ 均局部有界。令 $E=\sum (p_i^2+q_i^2)$、$S^2=\sum(x_i^2+y_i^2)$，求和限于这些组。由 (2)，
 $$
@@ -243,10 +243,10 @@ $$
 
 | 模块 | 已核验的部分 |
 | --- | --- |
-| [FaceProbe](../LeanSmallProblems/RotationFaceProbe.lean) | 变换函数的导数、单方向测试、上下界和两条射线给出的斜率限制 |
-| [FaceSlope](../LeanSmallProblems/RotationFaceSlope.lean) | 给定射线条件后任意有限列估计、非负权重、负块矛盾和对数构造 |
-| [FaceCone](../LeanSmallProblems/RotationFaceCone.lean) | 一维支撑、换元代数、对偶矛盾、符号合并及等内积二次型估计 |
-| [FacePool](../LeanSmallProblems/RotationFacePool.lean) | 任意有限组加权平方、组内参数、单侧余量与电磁配对 |
+| [FaceProbe](../LeanSmallProblems/BlackHoles/RotationFaceProbe.lean) | 变换函数的导数、单方向测试、上下界和两条射线给出的斜率限制 |
+| [FaceSlope](../LeanSmallProblems/BlackHoles/RotationFaceSlope.lean) | 给定射线条件后任意有限列估计、非负权重、负块矛盾和对数构造 |
+| [FaceCone](../LeanSmallProblems/BlackHoles/RotationFaceCone.lean) | 一维支撑、换元代数、对偶矛盾、符号合并及等内积二次型估计 |
+| [FacePool](../LeanSmallProblems/BlackHoles/RotationFacePool.lean) | 任意有限组加权平方、组内参数、单侧余量与电磁配对 |
 
 从 $C^2$ 假设推导支撑射线、单纯形极小化、正定与半正定分类的线性代数、具体例子和全部物理应用仍含纸笔步骤。Lean 中的 Near 是有明确前提的斜率条件。为与 §3 对齐，可取 $s^0-t_0 e_j$ 为两条射线的共同起点，支撑平面仍在 $s^0$ 取。此时 $R$ 的自变量正好是 $-T$ 和 $T$，常数项由起点平移吸收。能量表达式也从消去二阶导数后的形式开始。
 

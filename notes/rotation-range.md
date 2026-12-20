@@ -406,11 +406,11 @@ $U_j/v^{j-1}\to(-1)^{j-1}j!J/(2A_H)^j$。这些衰减假设需另证。机制可
 
 **Lean 核验的 30 条命题。** 以下模块各自给出精确假设。未使用新增公理或占位证明。
 
-- [质量比较](../LeanSmallProblems/RotationRangeMass.lean) 8 条。半径替换、导数、内积配方、下界、视界严格性、尾部微分不等式和指数比较、作用量差。
-- [视界](../LeanSmallProblems/RotationRangeHorizon.lean) 8 条。射击缩放、读数界、紧性所需代数、倒置半径、守恒式导数消去、整数共振及间隙。
-- [切片](../LeanSmallProblems/RotationRangeSlice.lean) 5 条。动量消去、任意内积空间配方、角扩散换元、接触点符号、开下区间的临界。
-- [电磁荷](../LeanSmallProblems/RotationRangeCharge.lean) 3 条。两方向的平方差恒等式、闭圆盘的双向实现、任意有限块与任意行族的联合实现。
-- [方位模](../LeanSmallProblems/RotationRangeMode.lean) 6 条。复频率缩放、Gaussian 代入、局部化下界、近核和逆界矛盾、高模障碍及范数估计。
+- [质量比较](../LeanSmallProblems/BlackHoles/RotationRangeMass.lean) 8 条。半径替换、导数、内积配方、下界、视界严格性、尾部微分不等式和指数比较、作用量差。
+- [视界](../LeanSmallProblems/BlackHoles/RotationRangeHorizon.lean) 8 条。射击缩放、读数界、紧性所需代数、倒置半径、守恒式导数消去、整数共振及间隙。
+- [切片](../LeanSmallProblems/BlackHoles/RotationRangeSlice.lean) 5 条。动量消去、任意内积空间配方、角扩散换元、接触点符号、开下区间的临界。
+- [电磁荷](../LeanSmallProblems/BlackHoles/RotationRangeCharge.lean) 3 条。两方向的平方差恒等式、闭圆盘的双向实现、任意有限块与任意行族的联合实现。
+- [方位模](../LeanSmallProblems/BlackHoles/RotationRangeMode.lean) 6 条。复频率缩放、Gaussian 代入、局部化下界、近核和逆界矛盾、高模障碍及范数估计。
 
 **纸笔依赖。** 约束及场方程约化、积分与弱紧性、圆盘度论、极端奇异初值、非紧椭圆与抛物估计、非自伴谱极限、光滑跨视界推导均需独立复核。本文使用标准椭圆和抛物正则性、Leray–Schauder 度和自伴谱定理。Lean 检验不替代这些论证。
 

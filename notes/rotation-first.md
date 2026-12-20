@@ -187,6 +187,6 @@ E_0\simeq315.85507975,\quad B_0\simeq-32.17991394,\quad
 $$
 最后的严格不等式使用未舍入的两个积分值。结合 §1 和 §4 即得结论。
 
-**核查范围。** [First](../LeanSmallProblems/RotationFirst.lean) 从紧自伴算子的谱得到首临界值及其达到性。[RadialGap](../LeanSmallProblems/RotationRadialGap.lean) 和 [AngularGap](../LeanSmallProblems/RotationAngularGap.lean) 核对径向有理恒等式、角向平方与合并不等式。[Window](../LeanSmallProblems/RotationWindow.lean) 核对分母消去代数、两个精确数的符号组合和带输入的首值夹界。Lean MCP 核查主定理，21 条定理的公理检查只含标准三公理，全仓构建通过。
+**核查范围。** [First](../LeanSmallProblems/BlackHoles/RotationFirst.lean) 从紧自伴算子的谱得到首临界值及其达到性。[RadialGap](../LeanSmallProblems/BlackHoles/RotationRadialGap.lean) 和 [AngularGap](../LeanSmallProblems/BlackHoles/RotationAngularGap.lean) 核对径向有理恒等式、角向平方与合并不等式。[Window](../LeanSmallProblems/BlackHoles/RotationWindow.lean) 核对分母消去代数、两个精确数的符号组合和带输入的首值夹界。Lean MCP 核查主定理，21 条定理的公理检查只含标准三公理，全仓构建通过。
 
 脚本负责从多项式算出两个数，Lean 从写入源码的数值接续。具体几何变换、分部积分、能量空间、原边值问题与抽象谱的对应仍为纸笔论证，整体待独立复核。这里只讨论定常线性化的退化，未判定动力学稳定性、首模重数、分叉方向或首创性。

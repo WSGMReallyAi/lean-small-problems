@@ -250,11 +250,11 @@ $$
 
 本次新增 35 个自写 Lean 定理。各模块及证明范围如下。
 
-- [RotationAxisNetwork](../LeanSmallProblems/RotationAxisNetwork.lean) 六项。实内积空间中的任意有限行相互作用恒等式、非负性、两行与切分公式及符号界。
-- [RotationAxisDual](../LeanSmallProblems/RotationAxisDual.lean) 五项。给定配对关系时的正反向对偶不等式，均值投影和有限秩修正的代数。
-- [RotationAxisEliminate](../LeanSmallProblems/RotationAxisEliminate.lean) 七项。固定端点代价、均值消去、扩区间差值、分部积分中的代数及单平方修正保留负方向。
-- [RotationAxisResponse](../LeanSmallProblems/RotationAxisResponse.lean) 六项。给定 Riesz 代表的优化、消失权的极限、比值和两行变比例示例。
-- [RotationAxisWitness](../LeanSmallProblems/RotationAxisWitness.lean) 十一项。一次模式的两行配方、端点最优分配、内积空间秩一判据、Gram 化简及阈值区分。
+- [RotationAxisNetwork](../LeanSmallProblems/BlackHoles/RotationAxisNetwork.lean) 六项。实内积空间中的任意有限行相互作用恒等式、非负性、两行与切分公式及符号界。
+- [RotationAxisDual](../LeanSmallProblems/BlackHoles/RotationAxisDual.lean) 五项。给定配对关系时的正反向对偶不等式，均值投影和有限秩修正的代数。
+- [RotationAxisEliminate](../LeanSmallProblems/BlackHoles/RotationAxisEliminate.lean) 七项。固定端点代价、均值消去、扩区间差值、分部积分中的代数及单平方修正保留负方向。
+- [RotationAxisResponse](../LeanSmallProblems/BlackHoles/RotationAxisResponse.lean) 六项。给定 Riesz 代表的优化、消失权的极限、比值和两行变比例示例。
+- [RotationAxisWitness](../LeanSmallProblems/BlackHoles/RotationAxisWitness.lean) 十一项。一次模式的两行配方、端点最优分配、内积空间秩一判据、Gram 化简及阈值区分。
 
 Lean MCP 诊断和逐项核验、全仓构建、逐项公理检查通过。新定理只使用标准三公理。客户端在结果返回后有事件循环清理警告。全仓另有无关旧模块的占位证明警告。
 

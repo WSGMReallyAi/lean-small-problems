@@ -224,7 +224,7 @@ $$
 $$
 x_j=\sigma_j\sqrt{\mu/(1-a\sum_i w_i\sigma_i^2)} .
 $$
-若 $v$ 在导数核内，令 $z=\sum w_jx_jv_j$。逐坐标得到 $L v_j=a x_j z$，再加权求和给 $\mu z=0$，故 $v=0$。这一计数及非退化性已在 [RotationPairs](../LeanSmallProblems/RotationPairs.lean) 对任意有限指标集证明。
+若 $v$ 在导数核内，令 $z=\sum w_jx_jv_j$。逐坐标得到 $L v_j=a x_j z$，再加权求和给 $\mu z=0$，故 $v=0$。这一计数及非退化性已在 [RotationPairs](../LeanSmallProblems/BlackHoles/RotationPairs.lean) 对任意有限指标集证明。
 
 隐函数定理使每个根延拓成唯一分支。缩放后所有小解有统一界，若另有解序列，取收敛子列必落入某个极限根的唯一性邻域，矛盾。故对充分小的正 $m$ **恰有 $3^r$ 个近邻解**。每个都正则，在这样的固定 $m$ 上再独立微调全部电荷，至少这些解仍存在。允许的扰动半径可依赖 $r,w,m$。
 
@@ -365,9 +365,9 @@ OPENBLAS_NUM_THREADS=1 python scripts/rotation_moments.py
 lake build
 ~~~
 
-- [RotationCriticalMoments](../LeanSmallProblems/RotationCriticalMoments.lean) 核对中心化、正交、方差、四次正性、偏斜反例及四场配重。
-- [RotationKernelLift](../LeanSmallProblems/RotationKernelLift.lean) 从球面严格间隔与局部提升假设推出参数扰动下的临界点存在。
-- [RotationPairs](../LeanSmallProblems/RotationPairs.lean) 证明任意有限维主导方程的全部根、$3^r$ 计数和导数零核。
-- [RotationSimplex](../LeanSmallProblems/RotationSimplex.lean) 核对二值结构、径向符号、平衡方向消去、交错和及重权障碍。
+- [RotationCriticalMoments](../LeanSmallProblems/BlackHoles/RotationCriticalMoments.lean) 核对中心化、正交、方差、四次正性、偏斜反例及四场配重。
+- [RotationKernelLift](../LeanSmallProblems/BlackHoles/RotationKernelLift.lean) 从球面严格间隔与局部提升假设推出参数扰动下的临界点存在。
+- [RotationPairs](../LeanSmallProblems/BlackHoles/RotationPairs.lean) 证明任意有限维主导方程的全部根、$3^r$ 计数和导数零核。
+- [RotationSimplex](../LeanSmallProblems/BlackHoles/RotationSimplex.lean) 核对二值结构、径向符号、平衡方向消去、交错和及重权障碍。
 
 Lean MCP 已用于诊断和主定理公理核查。新增 27 项定理均仅用标准三公理。几何约化、多场展开、系数误差与区间程序、拓扑度应用、尺度分析及从主导根到原方程的延拓仍属纸笔或外部计算部分。这些连接需要独立复核，本文不主张首创。

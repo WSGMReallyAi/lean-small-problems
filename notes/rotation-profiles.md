@@ -205,9 +205,9 @@ $$
 
 **形式化边界。** 本次新增四个 Lean 模块，共 22 个自写定理。
 
-- [RotationAxisPair](../LeanSmallProblems/RotationAxisPair.lean) 五项，包括给定尺度恒等式与八个重建公式的等价、累计关系和信息损失例子。
-- [RotationAxisLine](../LeanSmallProblems/RotationAxisLine.lean) 四项，包括中心转移差值界、序列发散传递、容量估计的数值极限和线密度下界的代数。
-- [RotationAxisModes](../LeanSmallProblems/RotationAxisModes.lean) 七项，核验两种窗口估计、速度与端值关系中的代数。
-- [RotationAxisEnds](../LeanSmallProblems/RotationAxisEnds.lean) 六项，核验单位速条件与线密度公式的等价、矩阵半径下界、两极乘积、严格余量、等号和柱形质量估计。
+- [RotationAxisPair](../LeanSmallProblems/BlackHoles/RotationAxisPair.lean) 五项，包括给定尺度恒等式与八个重建公式的等价、累计关系和信息损失例子。
+- [RotationAxisLine](../LeanSmallProblems/BlackHoles/RotationAxisLine.lean) 四项，包括中心转移差值界、序列发散传递、容量估计的数值极限和线密度下界的代数。
+- [RotationAxisModes](../LeanSmallProblems/BlackHoles/RotationAxisModes.lean) 七项，核验两种窗口估计、速度与端值关系中的代数。
+- [RotationAxisEnds](../LeanSmallProblems/BlackHoles/RotationAxisEnds.lean) 六项，核验单位速条件与线密度公式的等价、矩阵半径下界、两极乘积、严格余量、等号和柱形质量估计。
 
 场方程与这些等式的对应、局部紧性、测度极限、容量与覆盖、解析延拓、靶测地线和旧稿的分析依赖均未整体形式化，仍待独立复核和人工核对。本文不主张已证明每个普通轴点正则、任意维通用闭式解或文献优先权。

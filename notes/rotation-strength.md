@@ -242,7 +242,7 @@ $$
 
 ### 8.2 证明边界
 
-- [Strength](../LeanSmallProblems/RotationStrength.lean)、[Absorb](../LeanSmallProblems/RotationAbsorb.lean)、[StrongExample](../LeanSmallProblems/RotationStrongExample.lean) 核对移位平方、背景界、平方根比较、零核及给定递推输入后的算例。
-- [Spectrum](../LeanSmallProblems/RotationSpectrum.lean)、[Schur](../LeanSmallProblems/RotationSchur.lean)、[Crossing](../LeanSmallProblems/RotationCrossing.lean) 核对抽象谱定理应用、消元、试探代数、穿越符号和方向极值。Lean MCP 抽查，全仓构建通过，32 条定理仅标准三公理。
+- [Strength](../LeanSmallProblems/BlackHoles/RotationStrength.lean)、[Absorb](../LeanSmallProblems/BlackHoles/RotationAbsorb.lean)、[StrongExample](../LeanSmallProblems/BlackHoles/RotationStrongExample.lean) 核对移位平方、背景界、平方根比较、零核及给定递推输入后的算例。
+- [Spectrum](../LeanSmallProblems/BlackHoles/RotationSpectrum.lean)、[Schur](../LeanSmallProblems/BlackHoles/RotationSchur.lean)、[Crossing](../LeanSmallProblems/BlackHoles/RotationCrossing.lean) 核对抽象谱定理应用、消元、试探代数、穿越符号和方向极值。Lean MCP 抽查，全仓构建通过，32 条定理仅标准三公理。
 - 具体 PDE 与 Hilbert 空间的对应、局部试探函数积分、弱核正则性、指标零、逐阶源界、变分约化和四维解释仍是纸笔论证。特别应独立核对 §4、§6、§7。不能由定常零模式推出动力学不稳定或全局事件视界。
 - 文献对照包括 [Yazadjiev 的单场唯一性](https://arxiv.org/abs/1009.2442)、[一般单场耦合的旋转研究](https://arxiv.org/abs/2506.15798)及[定常黑洞综述](https://arxiv.org/abs/1205.6112)。单场非零电荷、非零耦合本身不满足本文平衡条件。本稿没有确立首创性。

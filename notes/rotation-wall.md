@@ -354,9 +354,9 @@ $$
 
 **Lean 核验。** 使用 Lean MCP 抽查核心定理，三个新模块共 24 条定理的公理检查均只用标准三公理。全仓构建通过。
 
-- [RotationMixedJet](../LeanSmallProblems/RotationMixedJet.lean) 证明混合项展开与配方、矩投影恒等式、极点系数符号及单坐标支撑导致五维 Hessian 核维至少四。
-- [RotationChargeWall](../LeanSmallProblems/RotationChargeWall.lean) 证明给定单调及端点界后的根定位、沿移动根的变化、两根排序及截面临界值的符号转换。
-- [RotationWallBounds](../LeanSmallProblems/RotationWallBounds.lean) 核验前三项的奇数约束、权重缺口、分离界和消去参数后的单调性等代数步骤。
+- [RotationMixedJet](../LeanSmallProblems/BlackHoles/RotationMixedJet.lean) 证明混合项展开与配方、矩投影恒等式、极点系数符号及单坐标支撑导致五维 Hessian 核维至少四。
+- [RotationChargeWall](../LeanSmallProblems/BlackHoles/RotationChargeWall.lean) 证明给定单调及端点界后的根定位、沿移动根的变化、两根排序及截面临界值的符号转换。
+- [RotationWallBounds](../LeanSmallProblems/BlackHoles/RotationWallBounds.lean) 核验前三项的奇数约束、权重缺口、分离界和消去参数后的单调性等代数步骤。
 
 **仍需独立复核。** 解析场方程约化、从物理二次型提取混合矩阵、各估计的全部前提、Morse 论证及四维重建没有全部形式化。物理输入沿用此前的区间和正则性假设。证明没有解决四次项恰零的普通二重点、一般法向量与权重、任意更高谱共振，也不主张文献首创性。
 

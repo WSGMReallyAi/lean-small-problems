@@ -250,7 +250,7 @@ $$
 $$
  \|X-Y\|\le\frac{\|\mathcal T(Y)-Y\|}{1-\Lambda L_0}.
 $$
-这是[RotationRowLimit](../LeanSmallProblems/RotationRowLimit.lean)中 solve 和 residual 的内容。允许输入和输出标签数目不同。只须每个响应统一有界并满足同一个 Lipschitz 估计。若响应解析，$I-D\mathcal T$ 的 Neumann 逆给出解析依赖。
+这是[RotationRowLimit](../LeanSmallProblems/BlackHoles/RotationRowLimit.lean)中 solve 和 residual 的内容。允许输入和输出标签数目不同。只须每个响应统一有界并满足同一个 Lipschitz 估计。若响应解析，$I-D\mathcal T$ 的 Neumann 逆给出解析依赖。
 
 **物理上还要证明什么。** 忽略分量后，$X_0$ 记录引力源和角动量修正，$X_i$ 记录第 $i$ 个标量投影的源。可令每个 $X_a$ 都取值于引力源、角动量修正、标量源的同一个直积空间；每行只读取自己需要的分量。下一步验证单场响应只需解一套真空几何方程和单个标量及 Maxwell 方程。它们的输入都在固定大小的邻域内。
 
@@ -406,11 +406,11 @@ $$
 
 本次 5 个 Lean 模块共 34 条公开定理。它们不依赖对具体场数、矩阵或维度作枚举。
 
-- [RotationGramLift](../LeanSmallProblems/RotationGramLift.lean) 的 test_iff 给出 Gram 单轮廓充要条件，unique_mean 证明有效向量唯一，recovery 证明原标量恢复估计。
-- [RotationChargeGroups](../LeanSmallProblems/RotationChargeGroups.lean) 的 compatible 证明组间行和相等与正交条件等价。其余引理验证指数投影、源聚合、方差刚性和应力系数。
-- [RotationBoostSeed](../LeanSmallProblems/RotationBoostSeed.lean) 的 vector 同时实现任意有限非零电荷向量、角动量和一个大于一的视界方程根。这里实现的是参数方程，几何性质仍引用原解。
-- [RotationRowLimit](../LeanSmallProblems/RotationRowLimit.lean) 的 solve 与 residual 在单场界给定后证明闭球内不动点的存在唯一性及后验误差。
-- [RotationDilation](../LeanSmallProblems/RotationDilation.lean) 的 transfer 从单位尺度解及缩放协变性推出任意有限数据的充分大尺度解。
+- [RotationGramLift](../LeanSmallProblems/BlackHoles/RotationGramLift.lean) 的 test_iff 给出 Gram 单轮廓充要条件，unique_mean 证明有效向量唯一，recovery 证明原标量恢复估计。
+- [RotationChargeGroups](../LeanSmallProblems/BlackHoles/RotationChargeGroups.lean) 的 compatible 证明组间行和相等与正交条件等价。其余引理验证指数投影、源聚合、方差刚性和应力系数。
+- [RotationBoostSeed](../LeanSmallProblems/BlackHoles/RotationBoostSeed.lean) 的 vector 同时实现任意有限非零电荷向量、角动量和一个大于一的视界方程根。这里实现的是参数方程，几何性质仍引用原解。
+- [RotationRowLimit](../LeanSmallProblems/BlackHoles/RotationRowLimit.lean) 的 solve 与 residual 在单场界给定后证明闭球内不动点的存在唯一性及后验误差。
+- [RotationDilation](../LeanSmallProblems/BlackHoles/RotationDilation.lean) 的 transfer 从单位尺度解及缩放协变性推出任意有限数据的充分大尺度解。
 
 **下一项值得优先验证的结果。** 直接研究 §12 的对称加权 Lichnerowicz 同构。先把末端的 Fredholm 参数子和指数写清，再验证 Kodama 微扰结论与光滑欧氏规范的衔接。若此步成立，其收益作用于整族矩阵与电荷数。若存在残核，应只对该几何核作有限维约化。
 

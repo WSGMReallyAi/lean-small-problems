@@ -214,8 +214,8 @@ $$
 
 **形式化范围。** 三个模块共 23 项，定理条件以源文件为准。
 
-- [端点比较](../LeanSmallProblems/RotationRodComparison.lean) 核验缩放不等式、参考因子导数、下降量非负和差商极限，以及在可测性和有限步比较假设下的 Fatou 积分上界。
-- [两极平衡](../LeanSmallProblems/RotationRodBalance.lean) 核验膨胀与轴应力代数、给定截断恒等式及误差控制后的极限、质量面积关系。
-- [多场极限](../LeanSmallProblems/RotationRodScreen.lean) 核验球壳和跳跃不等式、概率求和、正交例、试探上界的合并及在双向估计下的极限判据。
+- [端点比较](../LeanSmallProblems/BlackHoles/RotationRodComparison.lean) 核验缩放不等式、参考因子导数、下降量非负和差商极限，以及在可测性和有限步比较假设下的 Fatou 积分上界。
+- [两极平衡](../LeanSmallProblems/BlackHoles/RotationRodBalance.lean) 核验膨胀与轴应力代数、给定截断恒等式及误差控制后的极限、质量面积关系。
+- [多场极限](../LeanSmallProblems/BlackHoles/RotationRodScreen.lean) 核验球壳和跳跃不等式、概率求和、正交例、试探上界的合并及在双向估计下的极限判据。
 
 变分容许性、正则性、弱迹、解析延拓、场的物理识别以及 §§7–9 的构造与连续估计仍属纸笔论证。最值得独立复核的是[边界稿 §§5–10](rotation-edge.md)的球壳拼接和两种坐标之间的正则性传递，以及本文 §§4–5 的跨轴变分。外轴普通点不允许直接移动视界的一端到该点而保持小位移，§2 的估计尚未传到那些位置。
