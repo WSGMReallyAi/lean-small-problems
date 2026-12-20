@@ -373,3 +373,6 @@ public import LeanSmallProblems.TopKUnified
 public import LeanSmallProblems.TopKMany
 public import LeanSmallProblems.TopKBlock
 public import LeanSmallProblems.TopKWindow
+public import LeanSmallProblems.TopKImage
+public import LeanSmallProblems.TopKSimultaneous
+public import LeanSmallProblems.TopKAtoms
