@@ -458,6 +458,10 @@ public import LeanSmallProblems.RotationDropLimit
 public import LeanSmallProblems.RotationLens
 public import LeanSmallProblems.RotationLensError
 public import LeanSmallProblems.RotationLensTest
+public import LeanSmallProblems.RotationScaleDual
+public import LeanSmallProblems.RotationScaleShell
+public import LeanSmallProblems.RotationScaleRate
+public import LeanSmallProblems.RotationScaleFlux
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
