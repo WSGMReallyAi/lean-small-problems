@@ -69,7 +69,7 @@ theorem shared {m n k d X A B : ℕ} (hm : m = n + d) (hd : k < d)
   · rw [F,hk.neg_one_pow,neg_one_mul,show (r : ℤ)*g*s = s*g*(r : ℤ) by ring]
     exact odd_steps h₂ h₁ (by rw [sub_neg_eq_add]; exact hs) hr i
 
-private lemma first {D S n k B : ℕ} {a : ℤ} (h : (residual D n k : ℤ) ∣ (B : ℤ) - a) :
+lemma first_pivot {D S n k B : ℕ} {a : ℤ} (h : (residual D n k : ℤ) ∣ (B : ℤ) - a) :
     (pivot D S n k : ℤ) ∣ err (k : ℤ) D S a B 1 := by
   have hd : (pivot D S n k : ℤ) ∣ (D : ℤ) := by exact_mod_cast pivot_dvd D S n k
   have hs : (↑((common D n k).gcd (common S n k)) : ℤ) ∣ (S : ℤ) := by
@@ -80,7 +80,7 @@ private lemma first {D S n k B : ℕ} {a : ℤ} (h : (residual D n k : ℤ) ∣ 
   rw [pivot,Nat.cast_mul]
   exact mul_dvd_mul h hs
 
-private lemma neighbors {D S n k u v z : ℕ} (hd : 0 < D)
+lemma pivot_neighbors {D S n k u v z : ℕ} (hd : 0 < D)
     (hu : u ∣ D - 1) (hv : v ∣ D + 1) (hu' : u ∣ z) (hv' : v ∣ z)
     (hp : pivot D S n k ∣ z) : pivot D S n k * u.lcm v ∣ z := by
   have h₁ : D.Coprime (D-1) := (Nat.coprime_self_sub_right hd).mpr (by simp)
@@ -99,7 +99,7 @@ theorem sum_bound {m n k r X d : ℕ} (hm : m = n + d) (hx : X = m + n + k + 1)
   have hpos := positive (by omega) hab h (by omega : 1 < k)
   have hp : (pivot X d n k : ℤ) ∣ F m n k A B 1 := by
     rw [F,show center m n k = X by unfold center; omega,show (m : ℤ)-n=d by omega]
-    apply first
+    apply first_pivot
     simpa [hx,F,err,f] using plus_dvd (by omega) h (Nat.zero_le k) le_rfl
   have hu : residual (X-1) n (k-1) ∣ (F m n k A B 1).natAbs := by
     simpa [hx] using Int.natAbs_dvd_natAbs.mpr
@@ -107,7 +107,7 @@ theorem sum_bound {m n k r X d : ℕ} (hm : m = n + d) (hx : X = m + n + k + 1)
   have hv : residual (X+1) (n+1) (k-1) ∣ (F m n k A B 1).natAbs := by
     simpa [hx] using Int.natAbs_dvd_natAbs.mpr
       (plus_dvd (by omega) h (by omega : 1 ≤ k) le_rfl)
-  have hw := neighbors (by omega : 0 < X) (residual_dvd _ _ _) (residual_dvd _ _ _)
+  have hw := pivot_neighbors (by omega : 0 < X) (residual_dvd _ _ _) (residual_dvd _ _ _)
     hu hv (S := d) (n := n) (k := k) (by simpa using Int.natAbs_dvd_natAbs.mpr hp)
   apply lt_of_le_of_lt (Nat.le_of_dvd (Int.natAbs_pos.mpr hpos.ne') hw)
   have hl := Nat.le_of_dvd (Nat.lcmUpto_pos _) hb
@@ -134,7 +134,7 @@ theorem gap_bound {m n k r X d : ℕ} (hm : m = n + d) (hx : X = m + n + k + 1)
   have hpos := Recurrence.positive (by omega) hab h (by omega : 1 < k)
   have hp : (pivot d X n k : ℤ) ∣ E m n k A B 1 := by
     rw [E,show center m n k = X by unfold center; omega,show (m : ℤ)-n=d by omega]
-    apply first
+    apply first_pivot
     simpa [E,err,f] using Recurrence.plus_dvd hm h (Nat.zero_le k) le_rfl
   have hu : residual (d-1) (n+1) (k-1) ∣ (E m n k A B 1).natAbs := by
     simpa using Int.natAbs_dvd_natAbs.mpr
@@ -142,7 +142,7 @@ theorem gap_bound {m n k r X d : ℕ} (hm : m = n + d) (hx : X = m + n + k + 1)
   have hv : residual (d+1) n (k-1) ∣ (E m n k A B 1).natAbs := by
     simpa using Int.natAbs_dvd_natAbs.mpr
       (Recurrence.plus_dvd hm h (by omega : 1 ≤ k) le_rfl)
-  have hw := neighbors (by omega : 0 < d) (residual_dvd _ _ _) (residual_dvd _ _ _)
+  have hw := pivot_neighbors (by omega : 0 < d) (residual_dvd _ _ _) (residual_dvd _ _ _)
     hu hv (S := X) (n := n) (k := k) (by simpa using Int.natAbs_dvd_natAbs.mpr hp)
   have h₀ : (E m n k A B 0).natAbs ≤ Nat.lcmUpto k := by
     have := Nat.le_of_dvd (Nat.lcmUpto_pos _) hb

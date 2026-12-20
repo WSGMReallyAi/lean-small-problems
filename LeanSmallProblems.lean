@@ -120,6 +120,12 @@ public import LeanSmallProblems.Erdos677Factors
 public import LeanSmallProblems.Erdos677Capacity
 public import LeanSmallProblems.Erdos677Grid
 public import LeanSmallProblems.Erdos677Boxes
+public import LeanSmallProblems.Erdos677Distribution
+public import LeanSmallProblems.Erdos677Matrix
+public import LeanSmallProblems.Erdos677Affine
+public import LeanSmallProblems.Erdos677Coupled
+public import LeanSmallProblems.Erdos677Families
+public import LeanSmallProblems.Erdos677Profile
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
