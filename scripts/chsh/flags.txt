@@ -1,0 +1,143 @@
+def CHSH.Quantum.Shared.Flags.loss : ℝ → ℝ :=
+fun c =>
+  HDiv.hDiv.{0, 0, 0}
+    (HSub.hSub.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0} √(HAdd.hAdd.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} 2 c))
+        √(HSub.hSub.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} 2 c)))
+      2)
+    8
+@CHSH.Quantum.Shared.Flags.loss_lt : ∀ {a b : ℝ},
+  LE.le.{0} 0 a →
+    LT.lt.{0} a b → LE.le.{0} b 1 → LT.lt.{0} (CHSH.Quantum.Shared.Flags.loss b) (CHSH.Quantum.Shared.Flags.loss a)
+'CHSH.Quantum.Shared.Flags.loss_lt' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Flags.worst_pair.{u_1} : ∀ {I : Type u_1} [Finite.{u_1 + 1} I] [Nonempty.{u_1 + 1} I] (c : I → ℝ),
+  (∀ (i : I), LE.le.{0} 0 (c i)) →
+    (∀ (i : I), LE.le.{0} (c i) 1) →
+      ∃ j,
+        (∀ (i : I), LE.le.{0} (c j) (c i)) ∧
+          ∀ (i : I), LE.le.{0} (CHSH.Quantum.Shared.Flags.loss (c i)) (CHSH.Quantum.Shared.Flags.loss (c j))
+'CHSH.Quantum.Shared.Flags.worst_pair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Flags.exact_menu.{u_1,
+    u_2} : ∀ {I : Type u_1} {S : Type u_2} [inst : Fintype.{u_1} I] (v : I → S → ℝ) (c : I → ℝ),
+  (∀ (i : I), IsLUB.{0} (Set.range.{0, u_2 + 1} (v i)) (c i)) →
+    ∀ (m : ℝ),
+      (∀ (i : I), LE.le.{0} m (c i)) →
+        ((∃ T,
+            LE.le.{0} (Finset.card.{u_2} T) (Fintype.card.{u_1} I) ∧
+              ∀ (i : I), ∃ s, Membership.mem.{u_2, u_2} T s ∧ LE.le.{0} m (v i s)) ↔
+          ∀ (i : I), Eq.{1} (c i) m → ∃ s, Eq.{1} (v i s) m)
+'CHSH.Quantum.Shared.Flags.exact_menu' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Flags.near_menu.{u_1,
+    u_2} : ∀ {I : Type u_1} {S : Type u_2} [inst : Fintype.{u_1} I] (v : I → S → ℝ) (c : I → ℝ),
+  (∀ (i : I), IsLUB.{0} (Set.range.{0, u_2 + 1} (v i)) (c i)) →
+    ∀ (e : ℝ),
+      LT.lt.{0} 0 e →
+        ∃ T,
+          LE.le.{0} (Finset.card.{u_2} T) (Fintype.card.{u_1} I) ∧
+            ∀ (i : I), ∃ s, Membership.mem.{u_2, u_2} T s ∧ LT.lt.{0} (HSub.hSub.{0, 0, 0} (c i) e) (v i s)
+'CHSH.Quantum.Shared.Flags.near_menu' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Flags.balanced.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (a b q l u : I → ℝ) (t : ℝ),
+  (∀ (i : I), LE.le.{0} 0 (a i)) →
+    (∀ (i : I), LE.le.{0} 0 (b i)) →
+      (∀ (i : I), LE.le.{0} (HAdd.hAdd.{0, 0, 0} (a i) (b i)) (q i)) →
+        Eq.{1} (∑ i, a i) (∑ i, b i) →
+          LE.le.{0} (∑ i, HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (a i) (l i)) (HMul.hMul.{0, 0, 0} (b i) (u i)))
+            (∑ i,
+              HMul.hMul.{0, 0, 0} (q i)
+                (max.{0} 0 (max.{0} (HSub.hSub.{0, 0, 0} (l i) t) (HSub.hSub.{0, 0, 0} t (u i)))))
+'CHSH.Quantum.Shared.Flags.balanced' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.Flags.chain_gap : LT.lt.{0} (CHSH.Quantum.Shared.Flags.loss (1 / 2))
+  (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 √3) 4) 12)
+'CHSH.Quantum.Shared.Flags.chain_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def CHSH.Quantum.Shared.Flags.angle : ℝ → ℝ :=
+fun d =>
+  HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} d √(HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} d 2))) 1)
+    4
+CHSH.Quantum.Shared.Flags.flag_gap : LT.lt.{0} (CHSH.Quantum.Shared.Flags.angle (124 / 125))
+  (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (4 / 5) (CHSH.Quantum.Shared.Flags.angle (99 / 100)))
+    (HMul.hMul.{0, 0, 0} (1 / 10) (CHSH.Quantum.Shared.Flags.angle (24 / 25))))
+'CHSH.Quantum.Shared.Flags.flag_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Boundary.perfect_face.{u_1} : ∀ {I : Type u_1} {p : ℝ},
+  LT.lt.{0} p 1 →
+    ∀ {x t : I → ℝ},
+      (∀ (i : I), LE.le.{0} (x i) 1) →
+        (∀ (i : I), LE.le.{0} (t i) (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p) (x i)) p)) →
+          ∀ (i : I), Eq.{1} (t i) 1 → Eq.{1} (x i) 1
+'CHSH.Quantum.Shared.Boundary.perfect_face' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Boundary.open_box : ∀ {p q x t : ℝ},
+  LE.le.{0} 0 p →
+    LT.lt.{0} p q →
+      LT.lt.{0} q 1 →
+        LE.le.{0} x 1 →
+          LE.le.{0} t (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p) x) p) →
+            Eq.{1} x 1 ∨
+              ∃ e,
+                GT.gt.{0} e 0 ∧
+                  ∀ (y : ℝ),
+                    LE.le.{0} (HSub.hSub.{0, 0, 0} x e) y →
+                      LT.lt.{0} t (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 q) y) q)
+'CHSH.Quantum.Shared.Boundary.open_box' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Boundary.joint_square.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (a b c : I → ℝ),
+  (∀ (i : I), LE.le.{0} 0 (a i)) →
+    (∀ (i : I), LE.le.{0} 0 (b i)) →
+      (∀ (i : I), LE.le.{0} 0 (c i)) →
+        (∀ (i : I), LE.le.{0} (HPow.hPow.{0, 0, 0} (c i) 2) (HMul.hMul.{0, 0, 0} (a i) (b i))) →
+          LE.le.{0} (∑ i, b i) 1 → LE.le.{0} (HPow.hPow.{0, 0, 0} (∑ i, c i) 2) (∑ i, a i)
+'CHSH.Quantum.Shared.Boundary.joint_square' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Boundary.transversal.{u_1} : ∀ {I : Type u_1} {K : Set.{u_1} (I → ℝ)},
+  CHSH.Quantum.Shared.Edges.Down.{u_1} K →
+    ∀ (r z : I → ℝ),
+      (∀ (i : I), LT.lt.{0} 0 (r i)) →
+        Membership.mem.{u_1, u_1} K z →
+          (∀ (i : I), LE.le.{0} (HPow.hPow.{0, 0, 0} (r i) 2) (HMul.hMul.{0, 0, 0} (r i) (z i))) →
+            Membership.mem.{u_1, u_1} K r
+'CHSH.Quantum.Shared.Boundary.transversal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Boundary.exp_fraction.{u_1,
+    u_2} : ∀ {I : Type u_1} {K : Type u_2} [inst : Field.{u_2} K] [inst_1 : Algebra.{u_2, 0} K ℝ] (t : I → ℝ),
+  AlgebraicIndependent.{u_1, u_2, 0} K (Function.comp.{u_1 + 1, 1, 1} Real.exp t) →
+    ∀ (a b c d : MvPolynomial.{u_1, u_2} I K),
+      Ne.{max (u_1 + 1) (u_2 + 1)} b 0 →
+        Ne.{max (u_1 + 1) (u_2 + 1)} d 0 →
+          have ev := MvPolynomial.aeval.{u_2, 0, u_1} (Function.comp.{u_1 + 1, 1, 1} Real.exp t);
+          Eq.{1} (HDiv.hDiv.{0, 0, 0} (ev a) (ev b)) (HDiv.hDiv.{0, 0, 0} (ev c) (ev d)) ↔
+            Eq.{max (u_1 + 1) (u_2 + 1)} (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} a d)
+              (HMul.hMul.{max u_1 u_2, max u_1 u_2, max u_1 u_2} c b)
+'CHSH.Quantum.Shared.Boundary.exp_fraction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Boundary.first_order : ∀ {m s : ℝ},
+  LE.le.{0} 0 m →
+    (∀ (t : ℝ),
+        LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t) s)
+          (HMul.hMul.{0, 0, 0} m (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) s))) →
+      LE.le.{0} s (HPow.hPow.{0, 0, 0} m 2)
+'CHSH.Quantum.Shared.Boundary.first_order' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Boundary.rms_test.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : Fintype.{u_2} J] (p : J → ℝ) (q : I → ℝ)
+  (x : J → I → ℝ) (r : I → ℝ),
+  (∀ (j : J), LE.le.{0} 0 (p j)) →
+    Eq.{1} (∑ j, p j) 1 →
+      (∀ (i : I),
+          Eq.{1} (HPow.hPow.{0, 0, 0} (r i) 2) (∑ j, HMul.hMul.{0, 0, 0} (p j) (HPow.hPow.{0, 0, 0} (x j i) 2))) →
+        (∀ (j : J), LE.le.{0} (∑ i, HMul.hMul.{0, 0, 0} (q i) (HPow.hPow.{0, 0, 0} (x j i) 2)) 1) →
+          LE.le.{0} (∑ i, HMul.hMul.{0, 0, 0} (q i) (HPow.hPow.{0, 0, 0} (r i) 2)) 1
+'CHSH.Quantum.Shared.Boundary.rms_test' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Boundary.of_forms.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {𝕜 : Type u_2} {E : Type u_3} {J : Type u_4} [inst : RCLike.{u_2} 𝕜]
+  [inst_1 : NormedAddCommGroup.{u_3} E] [inst_2 : InnerProductSpace.{u_2, u_3} 𝕜 E] [CompleteSpace.{u_3} E]
+  [inst_4 : Fintype.{u_1} I]
+  (B :
+    I →
+      ContinuousLinearMap.{u_2, u_2, u_3, max u_2 u_3} (starRingEnd.{u_2} 𝕜) E
+        (ContinuousLinearMap.{u_2, u_2, u_3, u_2} (RingHom.id.{u_2} 𝕜) E 𝕜))
+  (T S : J → ContinuousLinearMap.{u_2, u_2, u_3, u_3} (RingHom.id.{u_2} 𝕜) E E),
+  (∀ (j : J) (x y : E), Eq.{u_2 + 1} (inner.{u_2, u_3} 𝕜 ((T j) x) y) (inner.{u_2, u_3} 𝕜 x ((S j) y))) →
+    (∀ (i : I) (x y : E), Eq.{u_2 + 1} (((B i) x) y) (star.{u_2} (((B i) y) x))) →
+      (∀ (i : I) (x : E), LE.le.{0} 0 (RCLike.re.{u_2} (((B i) x) x))) →
+        (∀ (x y : E), Eq.{u_2 + 1} (∑ i, ((B i) x) y) (inner.{u_2, u_3} 𝕜 x y)) →
+          (∀ (i : I) (j : J) (x y : E), Eq.{u_2 + 1} (((B i) ((T j) x)) y) (((B i) x) ((S j) y))) →
+            ∃ P,
+              (∀ (i : I) (x y : E), Eq.{u_2 + 1} (inner.{u_2, u_3} 𝕜 ((P i) x) y) (((B i) x) y)) ∧
+                (∀ (i : I) (x y : E), Eq.{u_2 + 1} (inner.{u_2, u_3} 𝕜 ((P i) x) y) (inner.{u_2, u_3} 𝕜 x ((P i) y))) ∧
+                  (∀ (i : I) (x : E), LE.le.{0} 0 (RCLike.re.{u_2} (inner.{u_2, u_3} 𝕜 ((P i) x) x))) ∧
+                    (∀ (x : E), Eq.{u_3 + 1} (∑ i, (P i) x) x) ∧
+                      ∀ (i : I) (j : J) (x : E), Eq.{u_3 + 1} ((P i) ((T j) x)) ((T j) ((P i) x))
+'CHSH.Quantum.Shared.Boundary.of_forms' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

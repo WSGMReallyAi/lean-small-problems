@@ -151,3 +151,5 @@ public import LeanSmallProblems.CHSH.TensorGap
 public import LeanSmallProblems.CHSH.TensorSpin
 public import LeanSmallProblems.CHSH.TensorState
 public import LeanSmallProblems.CHSH.TraceScore
+public import LeanSmallProblems.CHSH.SharedFlags
+public import LeanSmallProblems.CHSH.SharedBoundary
