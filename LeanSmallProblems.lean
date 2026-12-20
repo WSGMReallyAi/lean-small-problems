@@ -401,6 +401,10 @@ public import LeanSmallProblems.RotationFaceProbe
 public import LeanSmallProblems.RotationFaceSlope
 public import LeanSmallProblems.RotationFaceCone
 public import LeanSmallProblems.RotationFacePool
+public import LeanSmallProblems.RotationDropGram
+public import LeanSmallProblems.RotationDropMetric
+public import LeanSmallProblems.RotationDropPhase
+public import LeanSmallProblems.RotationDropLimit
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
