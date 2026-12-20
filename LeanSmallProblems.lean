@@ -69,6 +69,8 @@ public import LeanSmallProblems.Erdos677
 public import LeanSmallProblems.Erdos677Gcd
 public import LeanSmallProblems.Erdos677Cuts
 public import LeanSmallProblems.Erdos677Match
+public import LeanSmallProblems.Erdos677Packets
+public import LeanSmallProblems.Erdos677Interpolate
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
