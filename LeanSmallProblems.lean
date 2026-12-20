@@ -261,6 +261,7 @@ public import LeanSmallProblems.HomBuckets
 public import LeanSmallProblems.HomDictionary
 public import LeanSmallProblems.HomBlockTree
 public import LeanSmallProblems.HomJoint
+public import LeanSmallProblems.HomRing
 public import LeanSmallProblems.PowerSemigroup
 public import LeanSmallProblems.RandomVoting
 public import LeanSmallProblems.RingPatterns.Appendix
