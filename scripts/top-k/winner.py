@@ -1,15 +1,16 @@
-"""Choose a winner for ordered top-(n-2) reports using integer comparisons.
+"""Choose a winner for ordered top-(n-2) reports using exact arithmetic.
 
 Run with a JSON array of ballots on standard input. Candidate labels are
-0,...,n-1. See notes/top-k-link.md (n >= 5) and notes/top-k-all.md (n = 3,4).
+0,...,n-1. See notes/top-k-bridge.md (n >= 5) and notes/top-k-all.md (n = 3,4).
 """
 
 from collections import Counter
+from fractions import Fraction as Q
 import json
 import sys
 
 
-def winner(ballots: list[list[int]]) -> int:
+def select(ballots: list[list[int]]) -> tuple[int, str]:
     """Return one winner, breaking ties by label and processing votes in order."""
     if not ballots or not ballots[0]:
         raise ValueError("Provide at least one ballot of positive length.")
@@ -29,46 +30,75 @@ def winner(ballots: list[list[int]]) -> int:
             row[a] = position
         ranks.append(row)
 
-    def passes(x: int, y: int) -> bool:
-        # x + L*y >= size, with x <= size and y >= 0.
-        if n == 3:
-            return x + 2 * y >= size
-        if n == 4:
-            return 2 * y * y >= (size - x) ** 2
-        return 20 * x + 27 * y >= 20 * size
-
-    def safe_score(a: int, b: int) -> bool:
+    def comparisons(a: int, b: int) -> tuple[int, int]:
         ahead = sum(row[a] < row[b] for row in ranks)
         omitted = sum(row[a] == row[b] == k for row in ranks)
-        return passes(ahead, ahead + omitted)
+        return ahead, omitted
+
+    def covered(c: int, L: Q) -> bool:
+        # Check Bridge.paid or Bridge.Protected using the observed comparisons.
+        if (9 - 5 * L) * size <= (3 + L) * hits[c]:
+            return True
+        for b in names:
+            if b == c:
+                continue
+            ahead, pair = comparisons(b, c)
+            if ahead >= size - L * (size - hits[c]):
+                continue
+            reverse = size - ahead - pair
+            if ((1 + L) * reverse + L * pair < size
+                    or size - L * (size - ahead) > pair
+                    or (2 - L) * size > hits[c] + pair):
+                return False
+        return True
+
+    if n >= 5:
+        L = Q(4, 3)
+        if not all(covered(c, L) for c in names):
+            L = max(L, max(min(Q(2 * size, 2 * size - t), Q(9 * size - 3 * t, 5 * size + t))
+                           for t in hits))
+        bound = str(1 + 2 * L)
+        low = {a for a in names if 7 * hits[a] < 3 * size}
+    elif n == 4:
+        bound = "1 + 2*sqrt(2)"
+        low = {a for a in names if 2 * hits[a] ** 2 < (size - hits[a]) ** 2}
+    else:
+        bound = "5"
+        low = {a for a in names if 3 * hits[a] < size}
+
+    def safe_score(a: int, b: int) -> bool:
+        ahead, omitted = comparisons(a, b)
+        if n == 3:
+            return ahead + 2 * (ahead + omitted) >= size
+        if n == 4:
+            return 2 * (ahead + omitted) ** 2 >= (size - ahead) ** 2
+        return ahead + L * (ahead + omitted) >= size
 
     def keep_against(a: int, b: int) -> bool:
         if n < 5:
             return safe_score(a, b)
-        # h_ab >= 1 - L + L*t_b, with L = 27/20.
-        ahead = sum(row[a] < row[b] for row in ranks)
-        return 20 * ahead + 7 * size >= 27 * hits[b]
+        ahead, _ = comparisons(a, b)
+        return ahead >= size - L * (size - hits[b])
 
-    low = {a for a in names if not passes(hits[a], hits[a])}
     pool = {a for a in names if a not in low and all(keep_against(a, b) for b in low)}
     if not pool:
         raise AssertionError("The matching bound rules out an empty initial pool.")
     while True:
         c = min(pool, key=lambda a: (hits[a], a))
-        if n >= 5 and 500 * hits[c] > 259 * size:
+        if n >= 5 and (9 - 5 * L) * size <= (3 + L) * hits[c]:
             break
         if n < 5 and 2000 * hits[c] > 993 * size:
             break
         keep = {a for a in pool if a != c and keep_against(a, c)}
         if not keep:
-            return c
+            return c, bound
         pool = keep
 
     if len(pool) == 1:
-        return next(iter(pool))
+        return next(iter(pool)), bound
     if len(pool) == 2:
         a, b = sorted(pool)
-        return a if safe_score(a, b) else b
+        return (a if safe_score(a, b) else b), bound
 
     # Each ballot lists at least one member of this pool. The two copies
     # reverse the order of the omitted names. Only these ranks can tie.
@@ -81,8 +111,18 @@ def winner(ballots: list[list[int]]) -> int:
             tokens[label] -= 1
             if not tokens[label]:
                 del tokens[label]
-    return label
+    return label, bound
+
+
+def winner(ballots: list[list[int]]) -> int:
+    return select(ballots)[0]
 
 
 if __name__ == "__main__":
-    print(winner(json.load(sys.stdin)))
+    a, upper = select(json.load(sys.stdin))
+    if sys.argv[1:] == ["--bound"]:
+        print(json.dumps(dict(winner=a, upper=upper)))
+    elif not sys.argv[1:]:
+        print(a)
+    else:
+        raise SystemExit("Usage: python winner.py [--bound]")
