@@ -43,6 +43,11 @@ public import LeanSmallProblems.CHSHSharedFreedom
 public import LeanSmallProblems.CHSHSharedIncidence
 public import LeanSmallProblems.CHSHSharedSlice
 public import LeanSmallProblems.CHSHSharedEnergy
+public import LeanSmallProblems.CHSHSharedPairs
+public import LeanSmallProblems.CHSHSharedPairBalls
+public import LeanSmallProblems.CHSHSharedPairTV
+public import LeanSmallProblems.CHSHSharedPairSlack
+public import LeanSmallProblems.CHSHSharedPairGap
 public import LeanSmallProblems.CHSHSharedPolygon
 public import LeanSmallProblems.CHSHSharedProfile
 public import LeanSmallProblems.CHSHSharedGame
