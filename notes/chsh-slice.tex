@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Vector completion with one quantum partner},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{bf5f4216ee5c2af818f4b452470f57e3eed12afb}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}VECTOR COMPLETION}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\capq}{q}
+\newcommand{\dist}{\operatorname{dist}}
+
+\newcommand{\sw}{\mathrm{sw}}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\U}{\mathbb D}
+\newcommand{\row}{\mathbf b}
+\newcommand{\spn}{\operatorname{span}_{\mathbb F_2}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\noise}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/a185e5e/notes/chsh-noise.pdf}{\emph{Visibility, error and the choice of a quantum receiver}}}
+\begin{document}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad FULL BINARY OUTPUT LAWS}\par
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Vector completion with one\\[4pt] quantum partner\par}
+\medskip
+{\large Fixed rows, sharp error budgets and a planar formula for forests\par}
+\medskip
+
+Suppose a receiver table is partially specified. How far can a missing correlation vector move while the other prescribed rows remain unchanged? Can several vectors move independently? We study full binary distributions with uniform proper marginals. The simulator may use a shared seed to choose at most one quantum partner for Alice.
+
+\step{One vector.}
+When the prescribed vectors have norm one, one additional row has a simple range. It is forced, fills the unit ball, or ranges over the convex hull of finitely many antipodal pairs. The result holds for arbitrary finite receiver counts.
+
+\step{Many vectors.}
+When the new rows are independent modulo the fixed rows over $\F$, an exact test for attainable vectors groups them by the active receiver's input. Under a local orthogonality condition, testing a single table decides the entire product of balls, with a separate total variation (TV) tolerance on each row. The resulting scalar feasibility problem uses second-order cones.
+
+\barbox{\textbf{Example.} Take the observed setting pairs $(0,0),(0,1),(1,1)$. In any real direction space of dimension at least two, the largest radius for which \emph{every} triple in the product of balls can be simulated is
+\[
+ \frac1{\sqrt2}\ \text{with a fixed partner},\qquad
+ \frac45\ \text{when either partner is eligible}.
+\]
+For radius $h\in[0,1]$ the worst optimal TV is half the positive excess over the corresponding threshold.}
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1cm,font=\small]
+\draw[line width=1.6pt,teal] (0,0)--(2,0)--(4,0)--(6,0);
+\foreach \i/\lab in {0/C_0,2/B_0,4/C_1,6/B_1}{
+\filldraw[fill=mist,draw=ink,thick] (\i,0) circle (.34cm);
+\node at (\i,0) {$\lab$};}
+\foreach \i/\lab in {1/{(0,0)},3/{(0,1)},5/{(1,1)}}{
+\node[above=3pt] at (\i,0) {$\lab$};}
+\node[below=14pt,text=muted] at (3,0) {Four local inputs and three observed pairs};
+\end{tikzpicture}
+\end{center}
+\step{Lower dimensions.}
+On a forest, the exact dimension dependence reduces to a local problem on signed sums. In the plane it is given by an inverse sine formula. For arbitrary dependencies we give a finite conic representation of the feasible set and an exact support test.
+\entry{Pages 2--6 contain the model and main results with Lean counterparts. Pages 7--10 give further paper proofs. Page 11 describes the verification boundary. This is a research draft without a priority claim.}
+
+\page{The completion problem}
+Let $m\ge1$ be finite. Receiver $i$ chooses a local setting $s_i$ and the joint setting $s$ is a row. Alice chooses any unit vector $x$ in a real Euclidean space $E$ of dimension $d\ge1$. With outputs $a,b_i\in\{\pm1\}$ and $\|V_s\|\le1$, prescribe
+\[
+ P_V(a,b\mid x,s)=2^{-m-1}\left(1+a\prod_i b_i\,\ip{x}{V_s}\right).
+\]
+Every proper marginal is uniform. These are nonsignaling targets. Our question concerns simulation by a particular model. A general target need not admit a quantum preparation.
+
+\step{Resources.}
+Fix a nonempty eligible list $D$. A shared classical seed, sampled independently of the inputs, chooses a partner $k\in D$, a state, Alice's linear Clifford observables, commuting binary effects at $k$, and local signs at all other sites. Here commutation is with Alice. The list must work for the entire family. The strategy can depend on the requested table. Unobserved rows may be completed freely.
+
+As proved in \href{\base/LeanSmallProblems/CHSHSharedParity.lean}{the full-law reduction}, the feasible vector tables form the convex hull $K_D$ of the atoms
+\[
+ U_s=\chi_s u(s_k),\qquad
+ \chi_s=\prod_{i\ne k}d_i(s_i),\qquad d_i(y)=\pm1,\quad\|u(y)\|\le1.
+\]
+Indeed the full product moment extracts a vector table, and a Clifford pair realizes each response function $u$. Randomizing the outputs by flips of total product $+1$ makes the proper marginals uniform. For approximate simulation, a sign mean differs by at most twice TV. Conversely for target laws the maximum TV over $x$ at row $s$ is precisely $\|V_s-W_s\|/2$.
+
+\step{Pinned and requested rows.}
+On $H$ require exact agreement with $T$, where $\|T_s\|=1$ for $s\in H$. On a finite set $F$ disjoint from $H$, ask for vectors $X_i$ with TV tolerances $\delta_i\ge0$. Thus one needs
+\[
+ W\in K_D,\qquad W|_H=T|_H,\qquad
+                 \|W_i-X_i\|\le2\delta_i\quad(i\in F).
+\]
+Every positive-weight atom of such a $W$ agrees on $H$, by strict convexity. Call an owner $k$ \emph{compatible} when it admits at least one such atom. Assume one exists. The Lean results use finite mixtures and allow arbitrary setting types.
+\entry{For a fixed owner, directions on each pinned fiber $s_k=y$ must agree up to sign. Choosing a representative per fiber leaves binary linear equations for the spectator and representative signs. Solvability is equivalent to compatibility.}
+
+\page{One missing vector}
+Give each pair of site and local setting a binary basis vector $e_{i,y}$ and put
+\[
+ \row_s=\sum_i e_{i,s_i},\qquad L(H)=\spn\{\row_s:s\in H\}.
+\]
+A product of local signs has the form $(-1)^{\ell(\row_s)}$ for a binary linear functional $\ell$. It multiplies an atom without changing its owner, by absorbing the active sign into $u$. A sign change at $r$ fixing $H$ is possible exactly when $\row_r\notin L(H)$.
+
+\barbox{\textbf{Theorem 1.} For a single new row $r$, the exact range is as follows.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $\row_r\in L(H)$, the value is the same in every matching atom.
+\item Otherwise, if a compatible $k$ has no $s\in H$ with $s_k=r_k$, the range is the closed unit ball.
+\item In the remaining case choose $s(k)\in H$ with $s(k)_k=r_k$ for each compatible $k$. The range is
+\[
+                 \operatorname{conv}\{\pm T_{s(k)}: k\text{ compatible}\}.
+\]
+\end{enumerate}}
+
+\step{Proof and inverse.}
+In (i) each setting of $r$ occurs on $H$, so every matching atom has norm one at $r$. Compose the unit values with any odd map from the sphere to the signs. This produces a local sign product on $H\cup\{r\}$, determined at $r$ by $H$. Odd maps distinguish unit vectors. This proves (i), including for mixtures. In (ii) set the unused response to $\chi_r X_r$. In (iii) the active input already fixes the ray. Both signs are possible by the binary test. Use the barycentric coordinates of the desired vector as branch probabilities. This retains every pinned row.
+
+\step{Example.}
+Pin $(0,0)$ to $e_1$ and $(1,1)$ to $e_2$, with orthogonal unit vectors. At $(0,1)$ either owner can be used. The range is the diamond $|x_1|+|x_2|\le1$ in their plane. Along a unit direction $v$ in that plane the radial endpoint is $1/(|v_1|+|v_2|)$. Off that plane it is zero. For a given target the least TV equals half its Euclidean distance to the range.
+\begin{center}
+\begin{tikzpicture}[scale=1.6,font=\small]
+\draw[muted,dashed] (0,0) circle(1);
+\filldraw[fill=mist,draw=teal,thick] (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+\draw[->,muted] (-1.18,0)--(1.2,0) node[right] {$e_1$};
+\draw[->,muted] (0,-1.12)--(0,1.2) node[above] {$e_2$};
+\draw[ink,thick,->] (0,0)--(.5,.5);
+\draw[teal] (.5,.5)--(1.45,.7) node[right] {Endpoint on the diagonal};
+\fill[teal] (.5,.5) circle (1.5pt);
+\node[right,text=ink] at (1.45,.38) {$X=(e_1+e_2)/2$};
+\node[right,text=ink] at (1.45,.09) {$\|X\|=1/\sqrt2$};
+\end{tikzpicture}
+\end{center}
+\entry{\src{SharedSlice}{Slice.one\_iff} gives the hull of the allowed values in (ii)--(iii). The dependent case uses \src{SharedFreedom}{Freedom.forced}. Empty pinned sets and repeated directions are allowed.}
+
+\page{Several rows and one common owner}
+For a fixed $k$ group $F$ into blocks $B_{ky}=\{i\in F:i_k=y\}$. A block is occupied if $s_k=y$ for some $s\in H$, and fresh otherwise. Suppose
+\[
+       \row_i\notin L\big(H\cup(F\setminus\{i\})\big)
+                                      \quad\text{for every }i\in F.       \tag{1}
+\]
+This is linear independence of the new incidence vectors modulo $L(H)$.
+
+\barbox{\textbf{Theorem 2.} Under (1) the joint range is the convex hull over compatible owners of the following patterns. Each fresh block chooses one vector $u_y$ in the unit ball. Each occupied block takes a pinned representative $u_y=T_s$ with $s_k=y$. In either case set
+\[
+                        X_i=\pm u_y\qquad(i\in B_{ky})
+\]
+with signs independently chosen on all requested rows.}
+
+\step{Proof.}
+Any atom satisfying the pins is such a pattern. Conversely start with an atom witnessing compatibility, replacing its unused responses by the requested fresh vectors. Condition (1) permits changing the sign of each requested row without disturbing any other observed row. Apply these changes and mix. A product of independent block mixtures is allowed for a fixed owner. The owner itself is chosen once for the whole table in each branch.
+
+\step{Full freedom without (1).}
+Suppose $d\ge2$ and $H,F$ are finite. A product of full unit balls is possible exactly when one compatible owner has distinct fresh inputs on all of $F$. To prove necessity, assign different unit rays to the new rows avoiding every pinned ray. Saturation forces each participating atom to realize them simultaneously. Therefore any owner in this decomposition must have the required property. Conversely, for that owner set $u(i_k)=\chi_i X_i$ at each new input. All old inputs remain unchanged.
+
+The same test applies whenever such distinct rays exist, even on infinite sets. With infinitely many pins and finitely many owners it suffices to avoid one pinned ray per occupied requested block of each compatible owner. This is a finite collection when $F$ is finite.
+
+\step{A distinction.}
+With a fixed owner and two independent new rows sharing one fresh setting, each row can range over the whole ball when the other is unspecified. Two nonparallel unit targets cannot occur together. The quantitative obstruction depends on both lengths and directions.
+\entry{\src{SharedSlice}{Slice.patterns\_iff} proves Theorem 2. \src{SharedSlice}{Slice.balls\_iff} takes the separating unit assignment as a hypothesis. The finite-dimensional choice of those rays is explained above.}
+
+\page{A scalar budget for vector balls}
+Let $0\le r_i\le1$. Require simulation for every $\|X_i\|\le r_i$ with the pins exact and errors $\delta_i$ on $F$. Write $A$ for the compatible owners in $D$ and $a_i=(r_i-2\delta_i)_+$. For each $k\in A$, take a mass $\lambda_k\ge0$ and contributions $z_{ki}\ge0$.
+
+\barbox{\textbf{Theorem 3.} Assume (1). The following budget suffices in every dimension.
+\[
+\begin{gathered}
+   \sum_{k\in A}\lambda_k=1,\qquad \sum_{k\in A} z_{ki}\ge a_i,\\
+ z_{ki}=0\ \text{in occupied blocks},\qquad
+ \sum_{i\in B_{ky}}z_{ki}^2\le\lambda_k^2\ \text{in fresh blocks}.
+\end{gathered}                                                        \tag{2}
+\]
+It is also necessary if there are unit vectors $e_i$ which are orthonormal within each fresh block of every compatible owner and perpendicular to the pinned ray in each occupied block. In that case one test table $X_i=r_i e_i$ decides the whole product of balls.}
+
+\step{Necessity.}
+Use the test table. In each matching atom project row $i$ onto $e_i$. The projections vanish in occupied blocks. In a fresh block their squares sum to at most one by Bessel's inequality applied to the same response $u_y$. Multiply by branch weights and group by owner. Taking absolute values and applying the triangle inequality gives the block budgets. The full-product moment at Alice input $e_i$ forces the sum of contributions to be at least $r_i-2\delta_i$. This argument does not need (1).
+
+\step{Sufficiency.}
+For a requested vector, shorten it along its own ray to length $\min(\|X_i\|,a_i)$. Split that length among owners within the contributions $z_{ki}$. Divide the assigned vectors by the owner's mass, skipping zero masses. On each fresh block the squared norms now sum to at most one. Page 6 constructs this block. Occupied blocks can be zeroed by independent signs. Take the product of the block mixtures, then mix owners with probabilities $\lambda_k$. Shortening changes TV by at most $\delta_i$.
+
+\step{Candidate limit.}
+A budget of $b$ names permits at most $b$ positive masses. The list is fixed before the test. With uniform tolerance the smallest $\delta$ satisfying (2) is the exact worst optimal TV when the probe exists.
+\entry{\src{SharedEnergy}{Energy.covers\_iff} uses the convex hull of signed scalar block profiles. Grouping by owner and taking absolute values gives (2). Conversely divide each contribution by its positive owner mass.}
+
+\page{The inverse construction}
+A fresh block allows the convex hull of $(\sigma_i u)_i$ with signs $\sigma_i=\pm1$ and $\|u\|\le1$. We give a constructive sufficient condition that works in any real Hilbert space.
+
+\barbox{\textbf{Splitting lemma.} If $\|u\|^2+\|x\|^2\le R^2$ and $R\ge0$, there are $a,b\ge0$ summing to one and vectors $v,w$ of norms at most $R$ such that
+\[
+                    av+bw=u,\qquad av-bw=x .
+\]}
+
+\step{Solving backwards.}
+The parallelogram law and Cauchy--Schwarz give
+\[
+ \|u+x\|+\|u-x\|\le2\sqrt{\|u\|^2+\|x\|^2}\le2R.
+\]
+For $R>0$ choose $a=\|u+x\|/(2R)$ and $b=1-a$. Set $v=(u+x)/(2a)$ and $w=(u-x)/(2b)$ with zero vectors for zero denominators. A zero denominator forces the numerator to vanish. For $R=0$ both targets vanish.
+
+\step{Inserting one row.}
+Suppose $\sum_i\|X_i\|^2\le R^2$. Remove one row with target $x$. By induction realize the remaining rows using signed copies of vectors of norm at most $\sqrt{R^2-\|x\|^2}$. For each branch with vector $u$, split it into two subbranches of relative probabilities $a,b$. Use $v,w$ with the old signs on the old rows, and $v,-w$ on the new row. The two equations preserve the old means and give the new target in each split. Start with an empty block. This proves the block assertion on page 5.
+
+\step{When the dimension suffices.}
+In particular the test in Theorem 3 exists if $d\ge |F|+\dim\operatorname{span}(T|_H)$. Only local orthogonality is needed. With no pins, color the requested rows so that rows in each block have distinct colors. Assign orthogonal unit directions to colors. For a bipartite forest of setting pairs, the maximum vertex degree suffices by greedy edge coloring from the roots.
+
+\step{Why independence matters.}
+For the entire $2\times2$ square with no pins, (2) would allow radius $1/\sqrt2$. In fact the threshold is $1/2$. Project onto one line and request signs of odd product times $h$. Every deterministic product has even parity, so $4h\le2$. Conversely fix the first partner. Equally mix the patterns $(u,u)$ and $(v,-v)$ in each row of the square, with $u=X_{i1}+X_{i2}$ and $v=X_{i1}-X_{i2}$. Both have norm at most one for $h\le1/2$. Use the same pattern choice in both rows.
+\entry{\src{SharedEnergy}{Energy.split\_pair} and \src{SharedEnergy}{Energy.fill} implement the recursion. The square example shows why testing only orthogonal targets can miss a collinear obstruction.}
+
+\page{Exact dimension dependence on forests}
+Here $H$ is empty. Build a bipartite graph with one vertex per requested row and one vertex per eligible block $(k,y)$, joining a row to its block for each $k\in D$. Assume this graph is a forest. This implies (1) when $|D|\ge2$, since any nonempty subset of rows has a neighboring block of degree one in the restricted forest. For a single eligible owner, impose (1) separately.
+
+For nonnegative weights $p$ on a block $B$ set
+\[
+ M_d(p_B)=\min_{\|v_i\|=1}\max_{\sigma_i=\pm1}
+                     \left\|\sum_{i\in B}\sigma_i p_i v_i\right\|.
+\]
+The minimum exists by compactness. Empty blocks cost zero.
+
+\barbox{\textbf{Theorem 4.} With the forest and independence assumptions, the product of balls is covered with errors $\delta_i$ exactly when
+\[
+              \sum_i (r_i-2\delta_i)_+ p_i
+              \ \le\ \max_{k\in D}\sum_{y}M_d(p_{B_{ky}})
+              \qquad\text{for every }p\ge0.                              \tag{3}
+\]}
+
+\step{Proof.}
+For row tests $f_i=p_i v_i$, the support of the feasible set is the maximum over owners of the sum over their blocks of the maximum signed norm. This follows from Theorem 2 by optimizing first over the signs, then the response vectors. The support of the target product is $\sum_i r_i p_i$. The error product adds $\sum_i2\delta_i p_i$ to the simulator support. Compact convex separation gives the comparison for all tests.
+
+For fixed $p$, choose minimizing directions separately at each block. Starting at a row in each component, transport them through the tree. Every newly reached block has just one previously chosen row. Rotate or reflect its whole configuration to agree with that row. No other choice is disturbed. Thus all block minima occur simultaneously. Finally, $M_d$ is nondecreasing in each weight because the maximum over its two signs is even and convex in that weight before minimization. One can set weights with negative left coefficients to zero. This gives (3).
+
+\step{Limits.}
+$M_1(p)=\sum_i p_i$. For $d\ge|B|$, $M_d(p)=\|p\|_2$ by averaging squared norms over independent signs and taking orthogonal directions. For a block of size two this gives the same answer in every $d\ge2$. Page 8 gives the planar case for arbitrary block sizes.
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=.62cm,font=\small]
+\draw[thick,muted] (0,0)--(6,0);
+\foreach \i/\lab in {0/C_0,2/B_0,4/C_1,6/B_1}{
+\filldraw[draw=ink,fill=white,thick] (\i,0) circle(.28cm);
+\node at (\i,0) {$\lab$};}
+\foreach \i/\lab in {1/p_1,3/p_2,5/p_3}{
+\filldraw[fill=mist,draw=teal,thick] (\i-.22,-.45) rectangle (\i+.22,.45);
+\node at (\i,0) {$\lab$};}
+\node[below=13pt,text=muted] at (3,0) {Squares represent rows. Circles represent blocks.};
+\end{tikzpicture}
+\end{center}
+\entry{In the two-receiver case with both eligible, this graph subdivides the graph of observed setting pairs. Without the forest condition the simultaneous choice of minimizing directions requires an additional argument.}
+
+\page{A planar formula for arbitrary block sizes}
+\barbox{\textbf{Proposition 5.} For $p\ne0$, $M_2(p)$ is the unique $R\ge\max_i p_i$ such that
+\[
+                       \sum_i\arcsin(p_i/R)=\pi/2.
+\]
+For $p=0$ use $M_2=0$. In particular, for one block of $n$ requested rows satisfying (1), the sharp common planar radius is $1/(n\sin(\pi/(2n)))$.}
+
+\step{Polygon inequality.}
+For a centrally symmetric convex polygon centered at the origin inside a disk of radius $R>0$, let $l_j$ be its successive edge lengths. Then
+\[
+                    \sum_j\arcsin(l_j/(2R))\le\pi.                         \tag{4}
+\]
+Collinear subdivisions can be merged because $\arcsin$ is convex and vanishes at zero, so merging cannot decrease the sum. A segment traversed twice satisfies the inequality. For a parallelogram with edge lengths $2a,2b$, the parallelogram law gives $a^2+b^2\le R^2$, which proves (4).
+
+For at least six genuine vertices move an interior vertex and its opposite symmetrically along a line, keeping the polygon convex with the same cyclic order and all vertices in the disk. The allowed component containing zero displacement is a closed interval with zero in its interior. Indeed, strict convexity of the turns holds locally and one can continue to the first boundary event in either direction. The other vertices span the plane. The sum in (4) is convex in the displacement, since the changing lengths are norms of affine functions. At one endpoint it does not decrease. Either two more vertices have reached the circle or redundant vertices can be removed. Repeating terminates by decreasing the number of vertices or, at fixed size, the number of interior vertices. For an inscribed polygon each term is half the central angle of its edge, giving (4).
+
+\step{Application.}
+The signed sums have convex hull $\sum_i[-p_i v_i,p_i v_i]$. Each generator contributes two opposite sides of length $2p_i$, with parallel sides merged. This follows by rotating a supporting normal, which flips the corresponding maximizing sign at perpendicularity. Equation (4) gives the lower bound. Conversely place chords of central angles $2\arcsin(p_i/R)$ consecutively on a semicircle and complete by central symmetry. Half the oriented edges on the semicircle are generators of the same polygon, since they give the same successive edges and center. A single nonzero weight gives a segment. The root is unique by monotonicity. For equal radii maximize $\sum p_i/R$ by concavity of sine at equal angles, then apply (3).
+\entry{For $n\ge3$ the planar common radius exceeds $1/\sqrt n$ and tends to $2/\pi$. Thus the dimension hypothesis in Theorem 3 can change the sharp answer.}
+
+\page{An exact candidate budget}
+Take $m\ge2$ sites and a central row of all zeros. For each $k$ add $L\ge1$ rows sharing just site $k$ with the center, using distinct private nonzero inputs at all remaining sites. Use a list of $b$ sites, $1\le b\le m$. There are no pins. Each eligible owner has one block of size $L+1$ and all other blocks are singletons. The graph on page 7 is a forest, and private coordinates imply (1).
+
+\barbox{\textbf{Theorem 6.} For a common radius $h$ put $y=(bh-b+1)_+$. The product is covered exactly when a single block can handle arbitrary targets of radii $(h,y,\ldots,y)$ in dimension $d$. For $d\ge L+1$ the sharp radius is
+\[
+                h_*=\frac{L b(b-1)+\sqrt{1+L(2b-1)}}{1+Lb^2}.
+\]
+For $d=2$ the exact condition is
+\[
+  \max_{0\le\alpha\le\pi/2}
+   \left[h\sin\alpha+yL\sin\left(\frac{\pi/2-\alpha}{L}\right)\right]\le1 .
+\]}
+
+\step{Sufficiency.}
+Mix the listed owners uniformly. Each uses the center target and supplies up to $y$ on its own leaves. Each other owner can supply up to one on those leaves as they have private settings there. The required length per leaf is attainable since $y+b-1\ge bh$. For leaves whose site is unlisted all owners have private inputs. Sign freedom realizes the block choices together.
+
+\step{Necessity.}
+For $y>0$ use (3), assigning weight $p_0$ to the center and repeating a nonnegative leaf weight vector $p$ at every listed site. Give all other rows weight zero. Each owner has cost $M_d(p_0,p)+(b-1)\sum_j p_j$. Subtracting the singleton contribution gives precisely the one-block test $hp_0+y\sum_j p_j\le M_d(p_0,p)$. For $y=0$ the block condition is automatic. In high dimension solve $h^2+Ly^2\le1$. In the plane apply Proposition 5 and equalize the leaf angles by concavity. Uniform tolerance replaces $h$ by $(h-2\delta)_+$.
+
+\step{Three edges.}
+At $b=2,L=1$ one gets $h_*=4/5$. The center needs $4/5$ and the shared leaf needs $3/5$ in each branch group. The other leaf receives up to one. Their averages give $4/5$. With $b=1$ the answer is $1/\sqrt2$.
+\entry{The result depends only on the number of eligible sites in this family. A common orthogonal probe uses one center direction and the same $L$ perpendicular directions at each group of leaves.}
+
+\page{General dependencies and interior pins}
+For any finite observed set $R=H\cup F$ we can also allow the fixed values on $H$ to have norms below one. No binary independence is assumed. The following conic description works in every dimension. Its size can be exponential.
+
+\step{Grouping branches.}
+For each owner $k\in D$ group spectator sign products on $R$ that differ by a sign depending only on $s_k$. Keep one representative $c$ per class, since such differences are absorbed into the active responses. Write $\alpha=(k,c)$. Introduce masses $p_\alpha$ and vectors $w_{\alpha y}$ for each observed active input. The exact program is
+\[
+ \sum_\alpha p_\alpha=1,\qquad p_\alpha\ge0,\qquad
+ \|w_{\alpha y}\|\le p_\alpha,\qquad
+ W_i=\sum_{\alpha=(k,c)} c_i w_{\alpha,i_k}.
+\]
+Impose $W_i=T_i$ on $H$ and $\|W_i-X_i\|\le2\delta_i$ on $F$. To restrict the list use at most $b$ distinct owners with positive mass. Grouping atoms proves necessity. Conversely select $\alpha$ with probability $p_\alpha$ and use $w_{\alpha y}/p_\alpha$, omitting zero masses. This proves sufficiency and gives an inverse for all fixed targets.
+
+\step{One arbitrary missing row.}
+For $F=\{r\}$ solve the pinned constraints using just masses and responses appearing on $H$. For each such solution the range at $r$ is the closed ball centered at
+\[
+ \sum_{\alpha:\,r_k\in H_k} c_r w_{\alpha,r_k}
+ \quad\text{with radius}\quad
+ \sum_{\alpha:\,r_k\notin H_k}p_\alpha,\qquad H_k=\{s_k:s\in H\}.
+\]
+Here $k,c$ refer to the current $\alpha$. Use the free vectors in a common direction, split in proportion to mass. The union of these balls is the whole range and is convex for a fixed list.
+
+\step{Testing a product.}
+For a fixed list and feasible pins let $h(f)$ maximize $\sum_{i\in F}\ip{f_i}{W_i}$ under the pinned conic constraints. The entire product of radius-$r_i$ balls is feasible within tolerance exactly when
+\[
+             \sum_{i\in F}(r_i-2\delta_i)\|f_i\|\le h(f)
+                         \qquad\text{for every }f.
+\]
+This is separation of a compact convex set plus the error balls. For interior pins one should keep the signed coefficients as written. The list quantifier precedes every test.
+\entry{This exact fallback still quantifies over vector tests. It does not give the scalar reduction (2) or (3) for arbitrary dependencies.}
+
+\page{Verification and scope}
+\step{Pinned version.}
+See \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{revision \texttt{bf5f421}} and the \href{\base/scripts/chsh/slice.txt}{declarations and axiom log}. The Lean statements use a finite receiver type, a common nonempty local setting type, a finite-dimensional real direction space and finite seed mixtures. Branch spaces are in \texttt{Type 0}. Bounds on radii by one are needed for the probability interpretation. The formal inequalities also make sense algebraically beyond that range.
+
+\step{Vector completion.}
+\src{SharedSlice}{Slice.extend\_iff} relates the two groups of full-law constraints to vector completion. \src{SharedSlice}{Slice.patterns\_iff} and \src{SharedSlice}{Slice.one\_iff} handle independent new rows and the one-row hull. \src{SharedSlice}{Slice.probe\_iff} and \src{SharedSlice}{Slice.balls\_iff} characterize full freedom given the separating rays. The algebraic version of (1) follows from \src{SharedIncidence}{Freedom.isolate\_iff}.
+
+\step{Radii and TV.}
+\src{SharedEnergy}{Energy.fill} supplies the signed block construction. \src{SharedEnergy}{Energy.sufficient} needs independent row signs but no orthogonality. \src{SharedEnergy}{Energy.probe\_budget} needs a probe but no sign independence. \src{SharedEnergy}{Energy.covers\_iff} and \src{SharedEnergy}{Energy.one\_test} combine the two implications. The probe assumption is local to a block. The scalar statement uses the convex hull of the profiles of individual compatible owners. The explicit regrouping into masses in (2) is on paper.
+
+\step{Reproduction.}
+From the repository root in Bash run
+{\small\begin{verbatim}
+mods=(LeanSmallProblems.CHSHShared{Slice,Energy})
+lake build "${mods[@]}"
+lake env lean scripts/chsh/Slice.lean | diff -u scripts/chsh/slice.txt -
+lake env leanchecker -v "${mods[@]}"
+\end{verbatim}}
+All 16 audited declarations use only the standard Lean axioms. This verifies the formal statements. The geometry of forests, polygon inequality, examples, candidate formula and general conic reduction on pages 7--10 are paper arguments. They have not been independently verified.
+
+\step{Context.}
+This note continues the \href{\base/notes/chsh-freedom.pdf}{signed visibility analysis}. The arguments use classical convex separation, binary incidence, Bessel's inequality and planar zonotopes. Signed block convex hulls are projective tensor norm balls. No exhaustive literature review or claim of priority is made.
+\label{last}
+\entry{The claims concern the specified parity laws. We do not characterize general unrestricted quantum preparations or preserve arbitrary nonuniform marginals.}
+\end{document}
