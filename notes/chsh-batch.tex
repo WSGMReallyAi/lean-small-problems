@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={What changes when predictions share a measurement?},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{c0d7cd2ddaa34a6de94da30a9e02fd0c3f82e170}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}JOINT PREDICTIONS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\core}{\kappa}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad FULL JOINT DISTRIBUTIONS}\par
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+What changes when predictions\\share a measurement?\par}
+\medskip
+One partner of Alice predicts a list of answers of a spectator. On each run we check just one entry. How accurately can we simulate the original joint distribution with only that partner sharing quantum resources with Alice?
+
+\barbox{\textbf{The same pair data can give different limits.} Consider one spectator with $n$ settings and error budget $1/n$ per predicted entry. With one separate prediction question per pair, the worst optimal TV error stays bounded away from zero. With one question reporting all $n$ answers simultaneously, it is $\Theta(n^{-1/2})$. The induced pair budgets are identical.}
+
+\step{Bounded question size.} If each question requests at most $r$ settings, the weighted graph of induced pair budgets still determines whether the worst error vanishes for fixed $r$. The loss in the lower bound compared with the pair model is at most a factor $\sqrt{r-1}$, and that dependence is necessary up to constants.
+
+\step{Complete lists.} One full-list question per spectator admits a different estimate, with no factor depending on list length. The sum over spectators of their largest entry budgets controls the squared error. We construct one spectator measurement for all entries and estimate the full joint law without commuting different questions of the partner past one another.
+
+\step{Arbitrary families.} A fractional allocation of edge weights gives lower bounds. A distribution over available lists gives upper bounds. They leave a gap for some unbounded families. The results do not identify a universal sharp parameter in this last regime.
+
+\entry{Research draft prepared with OpenAI Codex. Uses the pair theorem from \href{\base/notes/chsh-peel.pdf}{Weighted cores and quantum pair tests}. Verification scope and source notes are on the last page.}
+
+\page{Model and statements}
+Alice, a partner $U$, and spectators $V_s$ share a commuting quantum strategy. The original menu is Cartesian. Each setting has finitely many outcomes. At site $s$ with setting set $I_s$, a test $H\in\HH_s$ asks $U$ for a tuple indexed by $H\subseteq I_s$. Repeated sets with different budgets are allowed. When $V_s$ is asked $i\in H$, the unconditional probability of disagreement with the reported entry is at most $a_{Hi}\in[0,1]$. All entries come from the same measurement for this $H$. Different tests can use different measurements.
+
+Let $E_f,E_w$ denote worst optimal errors. For each passing extension, minimize worst-context total variation on the original full outcomes over simulations using input-independent shared randomness, private randomness and a quantum strategy for Alice and one partner. In $E_f$ the partner is $U$, in $E_w$ the seed can choose from a list including $U$. Take the supremum over passing extensions and finite output alphabets. The lower bounds allow the partner to report vectors. Alice may be independent.
+
+At one site define $e_{ii}=0$ and, for $i\ne j$,
+\[
+ e_{ij}=\inf_{H\supseteq\{i,j\}}\max(a_{Hi},a_{Hj}),\qquad
+ \core(e)=\sup_{\varnothing\ne S\subseteq I_s,\ |S|<\infty}
+            \min_{i\in S}\sum_{j\in S} e_{ij}.
+\]
+Use $e_{ij}=1$ for missing pairs and write $D=\sum_s\core(e_s)$.
+
+\barbox{\textbf{Theorem 1.} If $|H|\le r$ for every test, $r\ge2$, then
+\[
+ \frac1{64}\min\{1,\sqrt{D/(r-1)}\}\le E_w\le E_f
+ \le\min\{1,\sqrt{56D}\}.
+\]
+\textbf{Theorem 2.} For one complete list per site and no other tests, put $B=\sum_{s:\,|I_s|\ge2}\max_{i\in I_s}a_{I_s i}$. Then
+\[
+ \frac1{64}\min\{1,\sqrt B\}\le E_w\le E_f
+ \le\min\{1,\sqrt{12B}\}.
+\]}
+A site with just one setting can always measure it in advance. We begin with finite menus. Page 9 specifies extensions.
+\entry{Both theorems concern a worst case over sources consistent with upper limits. No positive error is asserted for every individual source.}
+
+\page{Which conflicts fit a test?}
+At one site consider nonnegative symmetric edge weights $x_{ij}\le1$, with diagonal zero. For each $H$ separately require numbers $y^H_{ij}\ge0$ on distinct ordered pairs in $H$ such that
+\[
+ y^H_{ij}+y^H_{ji}=x_{ij},\qquad
+ \sum_{j\in H\setminus\{i\}}y^H_{ij}\le a_{Hi}.
+ \tag{1}
+\]
+This describes a fractional assignment of each edge to its endpoints. Use the same $x$ for every test. There is no need to use the same split between tests.
+
+\step{Equivalent subset inequalities.} Condition (1) at a fixed test is equivalent to
+\[
+ \sum_{\{i,j\}\subseteq A} x_{ij}\le\sum_{i\in A}a_{Hi}
+ \qquad(A\subseteq H).
+ \tag{2}
+\]
+The sum is over unordered pairs. Necessity follows by summation. Conversely connect a source to an edge node with capacity $x_{ij}$, connect that node to its two endpoint nodes with unlimited capacity, and connect each vertex to the sink with capacity $a_{Hi}$. A finite cut retaining the vertices in $A$ on the source side can retain only edges internal to $A$. Inequality (2) makes every cut at least the total edge weight, so a saturating flow gives the split.
+
+\step{The lower parameter.} Write $L=\sum_s\sup_{x\text{ satisfying (1)}}\core(x)$. For a finite site this can equivalently be obtained by maximizing a minimum weighted degree on each candidate subset under linear constraints, then taking the largest value. The optimizations on different subsets need not share solutions. Pages 4--5 prove
+\[
+ E_w\ge\tfrac1{64}\min(1,\sqrt L).
+ \tag{3}
+\]
+For tests of size at most $r$, $x=e/(r-1)$ fits. Charge each edge to the endpoint with larger budget, splitting ties equally. Each charged amount at $i$ is at most $a_{Hi}/(r-1)$ and there are at most $r-1$ of them. This proves $L\ge D/(r-1)$.
+
+\step{The upper parameter.} For a pair choose a nearly minimizing test and forget the other entries. Every passing strategy is feasible for the resulting pair constraints. The upper bound of the \href{\base/notes/chsh-peel.pdf}{pair theorem}, followed by a limit, gives $E_f\le\sqrt{56D}$. This implication only goes one way.
+\entry{The loss in Theorem 1 can be reduced whenever (1) permits a larger $x$. For a full list, putting weight on just one edge incident to a largest-budget vertex gives the lower bound of Theorem 2.}
+
+\page{Realizing all tests simultaneously}
+We give the modification to the pair construction in detail. Choose weights satisfying (1) and a nonempty core $S_s$ at each site of positive degeneracy $d_s=\core(x_s)$. Put $D_x=\sum_s d_s>0$. Assume finite menus. On $S=S_s$ each row has mass at least $d_s$. Set
+\[
+ p_{ij}=\frac{x_{ij}}{\sum_{k\in S}x_{ik}}\le x_{ij}/d_s,\qquad
+ c_j=1+\left\lfloor\sum_i p_{ij}\right\rfloor.
+\]
+The sampling lemma of the pair note gives a random map $f:S\to S$ with these row marginals, no fixed points, and $|f^{-1}(j)|\le c_j$ on every realization. Also $\sum_j c_j\le2|S|$. To recall its proof, split each column into $c_j$ equal columns. The resulting matrix $A$ has row sums one and column sums $u_b\le1$. Apply Birkhoff--von Neumann to the doubly stochastic block matrix with rows of blocks $(0,A)$ and $(A^\top,\diag(1-u_b))$, then merge split columns.
+
+Choose site $s$ with probability $d_s/D_x$, then its map. All receivers include this common flag in their outputs. On each arrow $i\to f(i)$ use an independent real maximally entangled qubit pair. Write
+\[
+ t=\min(1/2,\sqrt{D_x}),\qquad c=\sqrt{1-t^2}.
+\]
+The selected spectator measures $cZ+tX$ at the tail and $Z$ at the head of each arrow on their respective questions. It reports the incident signs. Unused signs are padded. The two original inputs of $U$ ask for all $X$ signs or all $Z$ signs on the partner halves.
+
+\step{Answering a whole test.} Copy requested observables by transposition. If both endpoints of an arrow are requested, choose to risk the answer at $i$ with probability $y^H_{ij}/x_{ij}$ and at $j$ with the remaining probability. Copy the other endpoint exactly and return that sign for both. Zero-weight edges never occur. Each arrow has its own qubit, so this is a single joint measurement with classical postprocessing, even if many conflicts occur. For item $i$ the contribution from neighbor $j$ is at most
+\[
+ \frac{d_s}{D_x}(p_{ij}+p_{ji})\,\frac{1-c}{2}\,
+ \frac{y^H_{ij}}{x_{ij}}\le y^H_{ij}.
+\]
+Summing over $j$ proves the claimed item budget including all signs and the flag.
+\entry{The physical error is at most the sum of the sign errors by the union bound. We require no independence among those error events.}
+
+\page{A common separating statistic}
+At each positive site, independently sample one setting $j$ of its core with probability
+\[
+ \pi_s(j)=\frac{1+c_j}{\sum_{i\in S_s}(1+c_i)}.
+\]
+This law is fixed before any flags are observed. At other sites use any fixed input. For a given partner flag, let $n$ be the size of the selected core. For an arrow with endpoint signs $a,b$ and partner signs $u,v$ on the two different partner questions, consider
+\[
+ X_e=u(a-b)/2,\qquad Z_e=\one_{v\ne a}+\one_{v\ne b}.
+\]
+Each quantity is a sum of endpoint terms. For the observed vertex $j$ at the selected site add its terms and divide by $n\pi_s(j)$. Decode signs according to the partner flag even if flags disagree, with fixed padding. Each statistic is observable with one spectator input per site. For deterministic local strategies its mean is the arrow average for the respective partner question. The same assertion holds conditionally on the true flag in the construction, by the separate endpoint means.
+
+There are at most $1+c_j$ incident arrows, so the statistics take values in $[-3/2,3/2]$ and $[0,3]$, respectively. The target means are $t/2$ and $(1-c)/2$. Any one-partner simulation gives a local receiver marginal after tracing out Alice, even when switching is allowed. Refine that marginal to deterministic strategies.
+
+If the worst TV error is $\delta$, the two partner flags can differ on at most $2\delta$ of the refined seeds. Indeed compare each with the same spectator's flag at a fixed input, which agrees perfectly in the target. With equal flags $X_e\le Z_e$ for each arrow. With unequal flags the difference between the two arrow averages is at most one. The means $X',Z'$ in the simulation therefore satisfy
+\[
+ X'-Z'\le2\delta,\qquad t/2-X'\le3\delta,\qquad Z'-(1-c)/2\le3\delta .
+\]
+As $1-c\le t^2\le t/2$, we obtain
+\[
+ 8\delta\ge(t+c-1)/2\ge t/4,\qquad
+ \delta\ge\tfrac1{64}\min(1,\sqrt{D_x}).
+\]
+Taking suprema proves (3). In particular, a large class of tests can be imposed on the same source without altering its original separating statistic.
+\entry{This step is the pair note's separation argument, repeated to make explicit its independence from the additional test questions.}
+
+\page{One measurement for all entries}
+We now prove the length-independent upper bound of Theorem 2. Work on a complex Hilbert space, complexifying a real strategy if needed. Purify the state or use its vector representation. Dilate finite POVMs to projective measurements with separate local ancillas as on page 3 of the pair note. This preserves cross-party commutation. Write $\psi$ for the state vector.
+
+Fix one spectator, its von Neumann algebra $\cA$, and the partner's projective list measurement $(M_w)_w$. It commutes with $\cA$. Let $\xi$ in the natural cone of a standard form $(\cA,K,J,\PP)$ represent the restriction of the state to $\cA$. On $\overline{\cA\xi}$ the map $A\xi\mapsto A\psi$ is an isometry. Extend it by zero on the orthogonal complement to $V:K\to\mathcal H_{\rm original}$. It intertwines the two actions of $\cA$. Hence $V^*M_w V$ belongs to $\cA'$. Add $I-V^*V$ to one outcome to obtain a POVM $T_w$ in the commutant, still satisfying
+\[
+ \langle\xi,A T_w\xi\rangle=\langle\psi,A M_w\psi\rangle
+ \quad(A\in\cA).
+\]
+Reflect it to a spectator POVM $F_w=JT_wJ\in\cA$, interpreted back in its original representation. This is a single measurement, independent of the requested entry.
+
+\step{Agreement estimate.} For self-adjoint $A,B\in\cA$ set
+$\beta(A,B)=\operatorname{Re}\langle A\xi,JB\xi\rangle$. This is symmetric since $J$ is an antiunitary involution. It is positive semidefinite since $AJAJ$ preserves the self-dual cone and $J\xi=\xi$. For any entry, let $P_b$ be the original spectator projections and $F_b,M_b$ the corresponding coarse-grainings. If the observed mismatch is $\eta$, then
+\[
+ \sum_b \beta(P_b,F_b)=1-\eta,\qquad
+ \sum_b \beta(P_b,P_b)\le\sum_b\|P_b\xi\|^2=1.
+\]
+Expand $\sum_b \beta(P_b-F_b,P_b-F_b)\ge0$ to obtain
+\[
+ \sum_b\langle\psi,F_b M_b\psi\rangle=\sum_b \beta(F_b,F_b)\ge1-2\eta.
+\]
+This works simultaneously for every entry of the one list.
+\entry{The standard form is used separately at each spectator. The reflected effects belong to that spectator's algebra and commute with all the other parties.}
+
+\page{Combining many spectators}
+Dilate each whole $F$ locally, calling its projective marginal for the requested setting $R_b$. Keep the original $P_b$ extended by identity on the new ancilla. For one site omit its index and denote the partner's corresponding marginal by $M_b$. Define
+\[
+ K=\sum_b P_b R_b,\quad
+ a=\tfrac12\sum_b\|(P_b-M_b)\psi\|^2,\quad
+ b'=\tfrac12\sum_b\|(M_b-R_b)\psi\|^2 .
+\]
+The quantities $a,b'$ are the two mismatch probabilities, so $b'\le2a$. The operator $K$ is a contraction by Cauchy--Schwarz on the two lists of projected vectors.
+
+\step{A one-site estimate.} Let $W$ be any contraction commuting with all $P_b,M_b,R_b$. Then
+\[
+ \operatorname{Re}\langle\psi,(I-K)W\psi\rangle\le 2(a+b')\le6a.
+\]
+Indeed put $A_b=P_b-M_b$ and $B_b=M_b-R_b$. As $M_b$ commutes with both other projections, direct expansion gives
+\[
+ I-K=\tfrac12\sum_b(A_b^2+B_b^2)+\sum_b A_bB_b .
+\]
+In the expectation against $W$ the square terms cost at most $a+b'$ and the mixed terms at most $2\sqrt{ab'}$. This proof permits $P_b$ and $R_b$ to be incompatible.
+
+\step{Full joint law.} For each site $s$ use as $W$ the product of the subsequent $K$ operators. These act solely on other spectators, so the commutations above hold even when different list questions of $U$ are incompatible. Telescope to obtain, for the original and replacement joint projections $P_z,R_z$,
+\[
+ \sum_z\|P_z\psi-R_z\psi\|^2
+ =2\operatorname{Re}\langle\psi,(I-\prod_s K_s)\psi\rangle\le12\sum_s a_s .
+\]
+Refining the two lists by square roots of the original Alice--partner effects preserves total squared distance. For normalized lists $x,y$ the TV of their squared norms is at most $(\sum_z\|x_z-y_z\|^2)^{1/2}$ by Cauchy--Schwarz. Measure all the $F$ lists in advance. Their outcomes give the seed and their conditional states give Alice and $U$ the allowed strategy. This proves Theorem 2.
+\entry{Singleton sites can use their original measurement as the replacement, with zero cost. The construction preserves every original Alice--partner marginal exactly.}
+
+\page{What a pair projection forgets}
+Let there be one spectator with $n\ge2$ settings. Take the same error limit $\eta$ in every coordinate. Comparing Theorems 1 and 2 gives
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule
+Questions at the partner & Pair weights & Worst error order\\\midrule
+One separate question per pair & $\eta$ & $\min(1,\sqrt{(n-1)\eta})$\\
+One joint question for all items & $\eta$ & $\sqrt{\eta}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+With $\eta=1/n$ these have different vanishing behavior. With $n=r$ this also proves sharpness in order of the factor $\sqrt{r-1}$ in the comparison with pair tests. The lower example for the complete list needs just one conflicting pair, with all other settings constant or exact copies.
+
+\step{A parameter using actual budgets.} In Theorem 1 one can replace $r-1$ in the denominator by any $C\ge1$ satisfying
+\[
+ \sum_{\{i,j\}\subseteq A}e_{ij}\le C\sum_{i\in A}a_{Hi}
+ \quad(A\subseteq H,\ H\in\HH_s,\ \text{every }s).
+\]
+Indeed $x=e/C$ then satisfies (2). This gives a uniform criterion for some families with unbounded list sizes. For example, if positive pair weights inside every test have ordinary maximum degree bounded by $C$, charge each to the endpoint with the larger budget. No condition on the number of zero-weight neighbors is needed.
+
+\step{Complete lists with alternatives.} Suppose $E_s^*=\sup_{i\ne j}e_{ij}$ and there is an available complete list per site whose largest budget is at most $C E_s^*$. Then (3) with just one edge per site and page 7 give the sharp scale $\min(1,\sqrt{\sum_s E_s^*})$ for bounded $C$. A single edge of weight $e_{ij}$ fits every test containing it because one endpoint always has that much budget. This also covers arbitrary extra questions with no loss when the chosen full list is already coordinatewise tightest.
+
+\barbox{For complete lists the number of settings can grow without increasing the worst-case order. For independent pair questions, accumulating many individually small errors can keep the worst-case error bounded away from zero.}
+\entry{The two experiments have the same upper limits after pair projection. We do not assert that the same quantum behavior realizes the worst case in both experiments.}
+
+\page{Partial coverage and arbitrary menus}
+\step{Random choice of a test.} At each nonsingleton site select a test $H_s$ before seeing the input. The selections may be correlated across sites. Use the reflected measurement of that test, padding unreported settings arbitrarily. For a tuple $j$ let $G_j$ be the event that every requested setting is covered. Convexity of TV gives the upper bound
+\[
+ E_f\le\sup_j\left[\Prob(G_j^c)+\E\left(\one_{G_j}
+            \sqrt{12\sum_s a_{H_s j_s}}\right)\right],
+\]
+where sums and coverage omit singleton sites. One can optimize the selection law. In particular, if every $k$-subset of $n$ settings at one site has a test with coordinate errors at most $\eta$, the uniform selection gives $1-k/n+(k/n)\sqrt{12\eta}$. With exactly these tests and common budget $\eta$, $2\le k\le n$ and $k/n\to1$, the worst error vanishes iff $\eta\to0$. A single edge of weight $\eta$ proves necessity.
+
+\step{An open intermediate range.} With exactly those tests and uniform budgets, (2) on $k$-sets gives $\sum_{\{i,j\}\subseteq S}x_{ij}\le |S|(|S|-1)\eta/(k-1)$ whenever $|S|\ge k$, by averaging. For smaller $S$ extend it to a test and apply (2). Thus for $2\le k\le n$, $0\le\eta\le1/2$, a constant assignment $x_{ij}=2\eta/(k-1)$ off the diagonal proves
+\[
+ L=2(n-1)\eta/(k-1).
+\]
+For $k$ near $n/2$ and $\eta=1/n$, the lower estimate tends to zero but the available upper estimates stay of constant order. A matching general criterion remains open.
+
+\step{Tests spanning several sites.} Restrict each test to its part at each site for the upper bounds. For (3) only one site is active per flag. The partner can answer all other parts exactly since their outputs are the known flag and padding. Thus the same bounds apply to these tests as well.
+
+\step{Infinite scope.} Allow arbitrary settings and sites, finite observed contexts, and finite projections of list reports. Infinite reports can be interpreted as consistent cylinder POVMs. Every finite subproblem inherits the upper constructions. Use compactness of probability measures on the product of all spectator answer spaces and the weak-star state space of the original Alice--partner $C^*$-algebra. Finite events are continuous cylinder evaluations, so all closed TV constraints are simultaneously feasible. Conditional states have commuting representations by GNS. Unrestricted shared randomness is essential to this argument.
+
+For lower bounds restrict to finite cores and use constant answers outside them. Each test intersects the active core in a finite set, so (1) can be used there and padded. Take suprema over finite restrictions. For an infinite complete list use a supremum in place of the maximum in $B$.
+\entry{The unbounded-rank gap here concerns the proof bounds. It does not prove that the fractional allocation lower bound is suboptimal.}
+
+\page{Earlier tools and verification scope}
+\step{Predicting several functions.} R. K\"onig and B. M. Terhal, \emph{The bounded storage model in the presence of a quantum adversary}, \arx{quant-ph/0608101}, explicitly use one pretty good measurement refining the pretty good measurements for a family of functions. See also R. Iten, J. M. Renes and D. Sutter, \arx{1608.08229}, on pretty good guessing. A simultaneous readout and a factor-two error estimate in finite dimensions have close precedents. We make no priority claim for these steps.
+
+\step{Operator setting.} For the natural cone and conjugation rules see U. Haagerup, \href{https://doi.org/10.7146/math.scand.a-11606}{\emph{The standard form of von Neumann algebras}}, and R. Okayasu and R. Tomatsu, \arx{1403.3971}, Definition 2.1. The proof uses the standard theorem that a normal positive functional has a representing vector in the natural cone. The fractional orientation on page 3 is a direct max-flow/min-cut argument. The weighted order, sampling lemma and separating game come from the \href{\base/notes/chsh-peel.pdf}{pair note}. The literature check was selective.
+
+\step{Lean correspondence.} The source links refer to \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{c0d7cd2}}.
+\begin{itemize}
+\item \src{SharedBatch}{CHSHSharedBatch} verifies the scalar implication of form positivity, the one-site estimate, contraction, telescoping, and the squared TV bound with constant 12 under the projection and vector-refinement hypotheses.
+\item \src{SharedPacking}{CHSHSharedPacking} verifies the split at bounded rank, necessity of the subset inequalities and the scalar edge-risk bound. The \href{\base/scripts/chsh/batch.txt}{log} contains 15 declarations and their axiom reports.
+\end{itemize}
+The standard-form construction, dilation and physical reading of the vector hypotheses, flow sufficiency, hypergraph realization, full separation and infinite extension remain paper proofs. Neither numbered theorem is fully formalized.
+{\footnotesize\begin{verbatim}
+lake build LeanSmallProblems.CHSHSharedPacking
+lake env lean scripts/chsh/Batch.lean
+lake env leanchecker -v LeanSmallProblems.CHSHSharedBatch
+lake env leanchecker -v LeanSmallProblems.CHSHSharedPacking
+\end{verbatim}}
+\entry{Review priorities include the simultaneous measurement on page 6 and the treatment of noncommuting partner tests on page 7. No independent review has been recorded.}
+\label{last}
+\end{document}
