@@ -1,0 +1,352 @@
+def CHSH.Quantum.Shared.Parity.Physical.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] →
+              Set.{u_1} J → Set.{max (max u_3 u_2) u_1} (Parity.Law.{u_1, u_2, u_3} J Y E) :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] D =>
+  (convexHull.{0, max (max u_1 u_2) u_3} ℝ)
+    (Set.ofPred.{max (max u_1 u_2) u_3} fun P =>
+      ∃ k,
+        Membership.mem.{u_1, u_1} D k ∧
+          ∃ d g V x x_1 A w M,
+            CHSH.Quantum.Rank.Clifford.{u_3, 0} A ∧
+              Eq.{1} (inner.{0, 0} ℝ w w) 1 ∧
+                (∀ (y : Y) (c : Bool) (v z : V), Eq.{1} (inner.{0, 0} ℝ v ((M y c) z)) (inner.{0, 0} ℝ ((M y c) v) z)) ∧
+                  (∀ (y : Y) (c : Bool) (v : V), LE.le.{0} 0 (inner.{0, 0} ℝ v ((M y c) v))) ∧
+                    (∀ (y : Y) (v : V), Eq.{1} (∑ c, (M y c) v) v) ∧
+                      (∀ (y : Y) (c : Bool) (x_2 : E), Function.Commute.{0} ⇑(A x_2) ⇑(M y c)) ∧
+                        Eq.{max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)} P (Parity.born.{u_1, u_2, u_3, 0} k d g A w M))
+def CHSH.Quantum.Shared.Parity.target.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] → Parity.Table.{u_1, u_2, u_3} J Y E → Parity.Law.{u_1, u_2, u_3} J Y E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] Z s x a b =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0} 1
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Parity.sign a) (Parity.chi.{u_1} b)) (inner.{0, u_3} ℝ x (Z s))))
+    (HMul.hMul.{0, 0, 0} 2 ↑(Fintype.card.{u_1} (Parity.Out.{u_1} J)))
+def CHSH.Quantum.Shared.Parity.atom.{u_1, u_2, u_3} : {J : Type u_1} →
+  {Y : Type u_2} →
+    {E : Type u_3} →
+      [Fintype.{u_1} J] →
+        [DecidableEq.{u_1 + 1} J] →
+          [inst : NormedAddCommGroup.{u_3} E] →
+            [InnerProductSpace.{0, u_3} ℝ E] → J → (J → Y → Bool) → (Y → E) → Parity.Table.{u_1, u_2, u_3} J Y E :=
+fun {J} {Y} {E} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [NormedAddCommGroup.{u_3} E]
+    [InnerProductSpace.{0, u_3} ℝ E] k d u s =>
+  HSMul.hSMul.{0, u_3, u_3} (Parity.chi.{u_1} (Parity.base.{u_1, u_2} k d s)) (u (s k))
+def CHSH.Quantum.Shared.Cover.Weights.{u_6} : (A : Type u_6) → [Fintype.{u_6} A] → Set.{u_6} (A → ℝ) :=
+fun A [Fintype.{u_6} A] => Set.ofPred.{u_6} fun p => (∀ (i : A), LE.le.{0} 0 (p i)) ∧ Eq.{1} (∑ i, p i) 1
+def CHSH.Quantum.Shared.Cover.entry.{u_1, u_2, u_3, u_4, u_5} : {A : Type u_1} →
+  {I : Type u_2} →
+    {J : Type u_3} →
+      {Y : Type u_4} →
+        {E : Type u_5} →
+          [Fintype.{u_3} J] →
+            [DecidableEq.{u_3 + 1} J] →
+              [inst : NormedAddCommGroup.{u_5} E] →
+                [InnerProductSpace.{0, u_5} ℝ E] →
+                  (I → J → Y) → (A → J) → Cover.Signs.{u_1, u_3, u_4} A J Y → A → (Y → E) → I → E :=
+fun {A} {I} {J} {Y} {E} [Fintype.{u_3} J] [DecidableEq.{u_3 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] s k d a v i =>
+  Parity.atom.{u_3, u_4, u_5} (k a) (d a) v (s i)
+def CHSH.Quantum.Shared.Cover.mix.{u_1, u_2, u_3, u_4, u_5} : {A : Type u_1} →
+  {I : Type u_2} →
+    {J : Type u_3} →
+      {Y : Type u_4} →
+        {E : Type u_5} →
+          [Fintype.{u_1} A] →
+            [Fintype.{u_3} J] →
+              [DecidableEq.{u_3 + 1} J] →
+                [inst : NormedAddCommGroup.{u_5} E] →
+                  [InnerProductSpace.{0, u_5} ℝ E] →
+                    (I → J → Y) →
+                      (A → J) →
+                        Cover.Signs.{u_1, u_3, u_4} A J Y → (A → ℝ) → Cover.Resp.{u_1, u_4, u_5} A Y E → I → E :=
+fun {A} {I} {J} {Y} {E} [Fintype.{u_1} A] [Fintype.{u_3} J] [DecidableEq.{u_3 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] s k d p u =>
+  ∑ a, HSMul.hSMul.{0, max u_2 u_5, max u_2 u_5} (p a) (Cover.entry.{u_1, u_2, u_3, u_4, u_5} s k d a (u a))
+def CHSH.Quantum.Shared.Cover.Hull.{u_1, u_2, u_3, u_4, u_5} : {A : Type u_1} →
+  {I : Type u_2} →
+    {J : Type u_3} →
+      {Y : Type u_4} →
+        {E : Type u_5} →
+          [Fintype.{u_1} A] →
+            [Fintype.{u_3} J] →
+              [DecidableEq.{u_3 + 1} J] →
+                [inst : NormedAddCommGroup.{u_5} E] →
+                  [InnerProductSpace.{0, u_5} ℝ E] →
+                    (I → J → Y) → (A → J) → Cover.Signs.{u_1, u_3, u_4} A J Y → Set.{max u_2 u_5} (I → E) :=
+fun {A} {I} {J} {Y} {E} [Fintype.{u_1} A] [Fintype.{u_3} J] [DecidableEq.{u_3 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] s k d =>
+  Set.ofPred.{max u_2 u_5} fun X =>
+    ∃ p,
+      Membership.mem.{u_1, u_1} (Cover.Weights.{u_1} A) p ∧
+        ∃ u,
+          Cover.Unit.{u_1, u_4, u_5} u ∧ Eq.{max (u_2 + 1) (u_5 + 1)} X (Cover.mix.{u_1, u_2, u_3, u_4, u_5} s k d p u)
+def CHSH.Quantum.Shared.Cover.Errors.{u_2, u_5} : {I : Type u_2} →
+  {E : Type u_5} → [NormedAddCommGroup.{u_5} E] → (I → ℝ) → Set.{max u_2 u_5} (I → E) :=
+fun {I} {E} [NormedAddCommGroup.{u_5} E] δ =>
+  Set.ofPred.{max u_2 u_5} fun R => ∀ (i : I), LE.le.{0} (norm.{u_5} (R i)) (HMul.hMul.{0, 0, 0} 2 (δ i))
+def CHSH.Quantum.Shared.Cover.Fits.{u_1, u_2, u_3, u_4, u_5} : {A : Type u_1} →
+  {I : Type u_2} →
+    {J : Type u_3} →
+      {Y : Type u_4} →
+        {E : Type u_5} →
+          [Fintype.{u_1} A] →
+            [Fintype.{u_3} J] →
+              [DecidableEq.{u_3 + 1} J] →
+                [inst : NormedAddCommGroup.{u_5} E] →
+                  [InnerProductSpace.{0, u_5} ℝ E] →
+                    (I → J → Y) → (A → J) → Cover.Signs.{u_1, u_3, u_4} A J Y → (I → E) → (I → ℝ) → Prop :=
+fun {A} {I} {J} {Y} {E} [Fintype.{u_1} A] [Fintype.{u_3} J] [DecidableEq.{u_3 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] s k d X δ =>
+  ∃ W,
+    Membership.mem.{max u_2 u_5, max u_5 u_2} (Cover.Hull.{u_1, u_2, u_3, u_4, u_5} s k d) W ∧
+      ∀ (i : I), LE.le.{0} (norm.{u_5} (HSub.hSub.{u_5, u_5, u_5} (X i) (W i))) (HMul.hMul.{0, 0, 0} 2 (δ i))
+def CHSH.Quantum.Shared.Cover.Hits.{u_1, u_2, u_3, u_4, u_5} : {A : Type u_1} →
+  {I : Type u_2} →
+    {J : Type u_3} →
+      {Y : Type u_4} →
+        {E : Type u_5} →
+          [Fintype.{u_3} J] →
+            [DecidableEq.{u_3 + 1} J] →
+              [inst : NormedAddCommGroup.{u_5} E] →
+                [InnerProductSpace.{0, u_5} ℝ E] →
+                  (I → J → Y) → (A → J) → Cover.Signs.{u_1, u_3, u_4} A J Y → (I → E) → (I → ℝ) → Prop :=
+fun {A} {I} {J} {Y} {E} [Fintype.{u_3} J] [DecidableEq.{u_3 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] s k d X δ =>
+  ∀ (f : ContinuousLinearMap.{0, 0, max u_2 u_5, 0} (RingHom.id.{0} ℝ) (I → E) ℝ),
+    ∃ a v,
+      (∀ (y : Y), LE.le.{0} (norm.{u_5} (v y)) 1) ∧
+        ∃ R,
+          Membership.mem.{max u_2 u_5, max u_5 u_2} (Cover.Errors.{u_2, u_5} δ) R ∧
+            LE.le.{0} (f X)
+              (f
+                (HAdd.hAdd.{max u_2 u_5, max u_2 u_5, max u_2 u_5} (Cover.entry.{u_1, u_2, u_3, u_4, u_5} s k d a v) R))
+def CHSH.Quantum.Shared.Cover.Menu.{u_1, u_2, u_3, u_4, u_5} : {A : Type u_1} →
+  {I : Type u_2} →
+    {J : Type u_3} →
+      {Y : Type u_4} →
+        {E : Type u_5} →
+          [Fintype.{u_1} A] →
+            [Fintype.{u_3} J] →
+              [DecidableEq.{u_3 + 1} J] →
+                [inst : NormedAddCommGroup.{u_5} E] →
+                  [InnerProductSpace.{0, u_5} ℝ E] →
+                    (I → J → Y) → Set.{max u_1 u_3} (A → J) → Set.{max u_2 u_5} (I → E) :=
+fun {A} {I} {J} {Y} {E} [Fintype.{u_1} A] [Fintype.{u_3} J] [DecidableEq.{u_3 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] s L =>
+  Set.ofPred.{max u_2 u_5} fun W =>
+    ∃ k,
+      Membership.mem.{max u_1 u_3, max u_1 u_3} L k ∧
+        ∃ d, Membership.mem.{max u_2 u_5, max u_5 u_2} (Cover.Hull.{u_1, u_2, u_3, u_4, u_5} s k d) W
+def CHSH.Quantum.Shared.Cover.Budget.{u_1, u_2, u_3, u_4, u_5} : {A : Type u_1} →
+  {I : Type u_2} →
+    {J : Type u_3} →
+      {Y : Type u_4} →
+        {E : Type u_5} →
+          [Fintype.{u_1} A] →
+            [Fintype.{u_3} J] →
+              [DecidableEq.{u_3 + 1} J] →
+                [inst : NormedAddCommGroup.{u_5} E] →
+                  [InnerProductSpace.{0, u_5} ℝ E] →
+                    (I → J → Y) → Set.{max u_1 u_3} (A → J) → (I → E) → (I → ℝ) → Prop :=
+fun {A} {I} {J} {Y} {E} [Fintype.{u_1} A] [Fintype.{u_3} J] [DecidableEq.{u_3 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] s L X δ =>
+  ∃ W,
+    Membership.mem.{max u_2 u_5, max u_5 u_2} (Cover.Menu.{u_1, u_2, u_3, u_4, u_5} s L) W ∧
+      ∀ (i : I), LE.le.{0} (norm.{u_5} (HSub.hSub.{u_5, u_5, u_5} (X i) (W i))) (HMul.hMul.{0, 0, 0} 2 (δ i))
+def CHSH.Quantum.Shared.Cover.Owners.{u_3} : {J : Type u_3} → Set.{u_3} J → (n : ℕ) → Set.{u_3} (Fin n → J) :=
+fun {J} D n => Set.ofPred.{u_3} fun k => ∀ (a : Fin n), Membership.mem.{u_3, u_3} D (k a)
+def CHSH.Quantum.Shared.Cover.MinCostLE.{u_2, u_3, u_4, u_5} : {I : Type u_2} →
+  {J : Type u_3} →
+    {Y : Type u_4} →
+      {E : Type u_5} →
+        [Fintype.{u_3} J] →
+          [DecidableEq.{u_3 + 1} J] →
+            [inst : NormedAddCommGroup.{u_5} E] →
+              [InnerProductSpace.{0, u_5} ℝ E] → Set.{u_3} J → ℕ → (I → J → Y) → (I → E) → (I → ℝ) → Prop :=
+fun {I} {J} {Y} {E} [Fintype.{u_3} J] [DecidableEq.{u_3 + 1} J] [NormedAddCommGroup.{u_5} E]
+    [InnerProductSpace.{0, u_5} ℝ E] D n s X δ =>
+  Cover.Budget.{0, u_2, u_3, u_4, u_5} s (Cover.Owners.{u_3} D n) X δ
+def CHSH.Quantum.Shared.Face.code : {n : ℕ} → Face.Word n → Face.Word n → ℝ :=
+fun {n} d a => ite.{1} (Eq.{1} a d) (-1) 1
+def CHSH.Quantum.Shared.Face.gain : {n : ℕ} → (Face.Word n → ℝ) → ℝ → (Fin n → ℝ) → ℝ :=
+fun {n} u b v =>
+  HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑n) (1 / 2)) (∑ a, u a)) b)
+    (∑ i, HMul.hMul.{0, 0, 0} (Face.coeff u i) (v i))
+def CHSH.Quantum.Shared.Face.score : (n : ℕ) → LinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) (Face.Table n) ℝ :=
+fun n =>
+  LinearMap.mk.{0, 0, 0, 0}
+    (AddHom.mk.{0, 0}
+      (fun X =>
+        HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑n) (1 / 2)) (∑ a, X a none.{0}))
+          (∑ i, ∑ a, HMul.hMul.{0, 0, 0} (X a (some.{0} i)) (Parity.sign (a i))))
+      ⋯)
+    ⋯
+def CHSH.Quantum.Shared.Face.vertex : {n : ℕ} → Face.Word n → Face.Table n :=
+fun {n} d => Face.outer (Face.code d) 1 fun i => Parity.sign (d i)
+def CHSH.Quantum.Shared.Face.family : {n : ℕ} → (Face.Word n → ℝ) → Face.Table n :=
+fun {n} q => ∑ d, HSMul.hSMul.{0, 0, 0} (q d) (Face.vertex d)
+def CHSH.Quantum.Shared.Face.profile : {n : ℕ} → Face.Obs n → Bool → Face.Label n :=
+fun {n} i j => ite.{1} (Eq.{1} j true) (Sum.inr.{0, 0} i.2) (Sum.inl.{0, 0} i.1)
+def CHSH.Quantum.Shared.Face.rows : {n : ℕ} → (Face.Word n → ℝ) → Face.Obs n → ℝ :=
+fun {n} q i => Face.family q i.1 i.2
+def CHSH.Quantum.Shared.Face.support : {n : ℕ} → (Face.Word n → ℝ) → Finset.{0} (Face.Word n) :=
+fun {n} q => {d | LT.lt.{0} 0 (q d)}
+def CHSH.Quantum.Shared.Face.RankOne : {n : ℕ} → Face.Table n → Prop :=
+fun {n} X =>
+  ∃ u b v,
+    (∀ (a : Face.Word n), LE.le.{0} (abs.{0} (u a)) 1) ∧
+      LE.le.{0} (abs.{0} b) 1 ∧ (∀ (i : Fin n), LE.le.{0} (abs.{0} (v i)) 1) ∧ Eq.{1} X (Face.outer u b v)
+@Cover.hull_eq.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {A : Type u_1} {I : Type u_2} {J : Type u_3} {Y : Type u_4} {E : Type u_5} [inst : Fintype.{u_1} A]
+  [inst_1 : Fintype.{u_3} J] [inst_2 : DecidableEq.{u_3 + 1} J] [inst_3 : NormedAddCommGroup.{u_5} E]
+  [inst_4 : InnerProductSpace.{0, u_5} ℝ E] (s : I → J → Y) (k : A → J) (d : Cover.Signs.{u_1, u_3, u_4} A J Y),
+  Eq.{max (u_2 + 1) (u_5 + 1)} (Cover.Hull.{u_1, u_2, u_3, u_4, u_5} s k d)
+    ((convexHull.{0, max u_5 u_2} ℝ) (Cover.Single.{u_1, u_2, u_3, u_4, u_5} s k d))
+@Cover.hull_compact.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {A : Type u_1} {I : Type u_2} {J : Type u_3} {Y : Type u_4} {E : Type u_5} [inst : Fintype.{u_1} A]
+  [inst_1 : Fintype.{u_3} J] [inst_2 : DecidableEq.{u_3 + 1} J] [inst_3 : NormedAddCommGroup.{u_5} E]
+  [inst_4 : InnerProductSpace.{0, u_5} ℝ E] (s : I → J → Y) (k : A → J) (d : Cover.Signs.{u_1, u_3, u_4} A J Y)
+  [FiniteDimensional.{0, u_5} ℝ E], IsCompact.{max u_5 u_2} (Cover.Hull.{u_1, u_2, u_3, u_4, u_5} s k d)
+@Cover.hits_of_fits.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {A : Type u_1} {I : Type u_2} {J : Type u_3} {Y : Type u_4} {E : Type u_5} [inst : Fintype.{u_1} A]
+  [inst_1 : Fintype.{u_3} J] [inst_2 : DecidableEq.{u_3 + 1} J] [inst_3 : NormedAddCommGroup.{u_5} E]
+  [inst_4 : InnerProductSpace.{0, u_5} ℝ E] {s : I → J → Y} {k : A → J} {d : Cover.Signs.{u_1, u_3, u_4} A J Y}
+  {X : I → E} {δ : I → ℝ},
+  Cover.Fits.{u_1, u_2, u_3, u_4, u_5} s k d X δ → Cover.Hits.{u_1, u_2, u_3, u_4, u_5} s k d X δ
+@Cover.fits_iff_hits.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {A : Type u_1} {I : Type u_2} {J : Type u_3} {Y : Type u_4} {E : Type u_5} [inst : Fintype.{u_1} A]
+  [inst_1 : Fintype.{u_3} J] [inst_2 : DecidableEq.{u_3 + 1} J] [inst_3 : NormedAddCommGroup.{u_5} E]
+  [inst_4 : InnerProductSpace.{0, u_5} ℝ E] {s : I → J → Y} {k : A → J} {d : Cover.Signs.{u_1, u_3, u_4} A J Y}
+  [FiniteDimensional.{0, u_5} ℝ E] {X : I → E} {δ : I → ℝ},
+  Cover.Fits.{u_1, u_2, u_3, u_4, u_5} s k d X δ ↔ Cover.Hits.{u_1, u_2, u_3, u_4, u_5} s k d X δ
+@Cover.dual.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {A : Type u_1} {I : Type u_2} {J : Type u_3} {Y : Type u_4} {E : Type u_5} [inst : Fintype.{u_1} A]
+  [inst_1 : Fintype.{u_3} J] [inst_2 : DecidableEq.{u_3 + 1} J] [inst_3 : NormedAddCommGroup.{u_5} E]
+  [inst_4 : InnerProductSpace.{0, u_5} ℝ E] {s : I → J → Y} {L : Set.{max u_1 u_3} (A → J)} {X : I → E} {δ : I → ℝ}
+  [FiniteDimensional.{0, u_5} ℝ E],
+  Cover.Budget.{u_1, u_2, u_3, u_4, u_5} s L X δ ↔
+    ∃ k, Membership.mem.{max u_1 u_3, max u_1 u_3} L k ∧ ∃ d, Cover.Hits.{u_1, u_2, u_3, u_4, u_5} s k d X δ
+@Cover.menu_compact.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {A : Type u_1} {I : Type u_2} {J : Type u_3} {Y : Type u_4} {E : Type u_5} [inst : Fintype.{u_1} A]
+  [inst_1 : Fintype.{u_3} J] [inst_2 : DecidableEq.{u_3 + 1} J] [inst_3 : NormedAddCommGroup.{u_5} E]
+  [inst_4 : InnerProductSpace.{0, u_5} ℝ E] [FiniteDimensional.{0, u_5} ℝ E] (s : I → J → Y)
+  (L : Set.{max u_1 u_3} (A → J)), IsCompact.{max u_5 u_2} (Cover.Menu.{u_1, u_2, u_3, u_4, u_5} s L)
+@Cover.finite_iff.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {A : Type u_1} {I : Type u_2} {J : Type u_3} {Y : Type u_4} {E : Type u_5} [inst : Fintype.{u_1} A]
+  [inst_1 : Fintype.{u_3} J] [inst_2 : DecidableEq.{u_3 + 1} J] [inst_3 : NormedAddCommGroup.{u_5} E]
+  [inst_4 : InnerProductSpace.{0, u_5} ℝ E] {s : I → J → Y} {L : Set.{max u_1 u_3} (A → J)} {X : I → E} {δ : I → ℝ}
+  [FiniteDimensional.{0, u_5} ℝ E],
+  Cover.Budget.{u_1, u_2, u_3, u_4, u_5} s L X δ ↔
+    ∀ (F : Finset.{u_2} I), Cover.Budget.{u_1, u_2, u_3, u_4, u_5} (fun i => s ↑i) L (fun i => X ↑i) fun i => δ ↑i
+@Cover.finite_hits_iff.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {A : Type u_1} {I : Type u_2} {J : Type u_3} {Y : Type u_4} {E : Type u_5} [inst : Fintype.{u_1} A]
+  [inst_1 : Fintype.{u_3} J] [inst_2 : DecidableEq.{u_3 + 1} J] [inst_3 : NormedAddCommGroup.{u_5} E]
+  [inst_4 : InnerProductSpace.{0, u_5} ℝ E] {s : I → J → Y} {L : Set.{max u_1 u_3} (A → J)} {X : I → E} {δ : I → ℝ}
+  [FiniteDimensional.{0, u_5} ℝ E],
+  Cover.Budget.{u_1, u_2, u_3, u_4, u_5} s L X δ ↔
+    ∀ (F : Finset.{u_2} I),
+      ∃ k,
+        Membership.mem.{max u_1 u_3, max u_1 u_3} L k ∧
+          ∃ d, Cover.Hits.{u_1, u_2, u_3, u_4, u_5} (fun i => s ↑i) k d (fun i => X ↑i) fun i => δ ↑i
+@Cover.lift_table.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {A : Type u_1} {I : Type u_2} {J : Type u_3} {Y : Type u_4} {E : Type u_5} [inst : Fintype.{u_1} A]
+  [inst_1 : Fintype.{u_3} J] [inst_2 : DecidableEq.{u_3 + 1} J] [inst_3 : NormedAddCommGroup.{u_5} E]
+  [inst_4 : InnerProductSpace.{0, u_5} ℝ E] {s : I → J → Y} {k : A → J} {d : Cover.Signs.{u_1, u_3, u_4} A J Y}
+  {D : Set.{u_3} J},
+  (∀ (a : A), Membership.mem.{u_3, u_3} D (k a)) →
+    ∀ {W : I → E},
+      Membership.mem.{max u_2 u_5, max u_5 u_2} (Cover.Hull.{u_1, u_2, u_3, u_4, u_5} s k d) W →
+        ∃ T,
+          Membership.mem.{max (max u_3 u_5) u_4, max (max u_5 u_4) u_3} (Parity.K.{u_3, u_4, u_5} D) T ∧
+            Eq.{max (u_2 + 1) (u_5 + 1)} (Function.comp.{u_2 + 1, max (u_3 + 1) (u_4 + 1), u_5 + 1} T s) W
+@Cover.physical.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {J : Type u_2} {Y : Type u_3} {E : Type u_4} [inst : Fintype.{u_2} J]
+  [inst_1 : DecidableEq.{u_2 + 1} J] [inst_2 : NormedAddCommGroup.{u_4} E] [inst_3 : InnerProductSpace.{0, u_4} ℝ E]
+  {s : I → J → Y} {X : I → E} {δ : I → ℝ} [FiniteDimensional.{0, u_4} ℝ E] [Nonempty.{u_3 + 1} Y] {D : Set.{u_2} J}
+  {n : ℕ},
+  Cover.MinCostLE.{u_1, u_2, u_3, u_4} D n s X δ →
+    ∃ T,
+      Membership.mem.{max (max u_2 u_4) u_3, max (max u_4 u_3) u_2} (Parity.K.{u_2, u_3, u_4} D) T ∧
+        Membership.mem.{max (max u_4 u_3) u_2, max (max u_4 u_3) u_2} (Parity.Physical.{u_2, u_3, u_4} D)
+            (Parity.target.{u_2, u_3, u_4} T) ∧
+          ∀ (i : I) (x : E),
+            Eq.{1} (norm.{u_4} x) 1 →
+              LE.le.{0}
+                (Parity.dist.{u_2} (Parity.target.{u_2, u_3, u_4} (fun x => X i) (s i) x)
+                  (Parity.target.{u_2, u_3, u_4} T (s i) x))
+                (δ i)
+@Face.rigid : ∀ {n : ℕ} {u : Face.Word n → ℝ} {b : ℝ} {v : Fin n → ℝ},
+  (∀ (a : Face.Word n), LE.le.{0} (abs.{0} (u a)) 1) →
+    LE.le.{0} (abs.{0} b) 1 →
+      (∀ (i : Fin n), LE.le.{0} (abs.{0} (v i)) 1) →
+        LE.le.{0} 2 n →
+          LE.le.{0} (Face.gain u b v) (Face.top n) ∧
+            (LE.le.{0} (Face.top n) (Face.gain u b v) →
+              ∃ d, ∀ (a : Face.Word n), Eq.{1} (HMul.hMul.{0, 0, 0} (u a) b) (Face.code d a))
+@Face.score_family : ∀ {n : ℕ} {q : Face.Word n → ℝ},
+  Membership.mem.{0, 0} (Cover.Weights.{0} (Face.Word n)) q → Eq.{1} ((Face.score n) (Face.family q)) (Face.top n)
+@Face.last_column : ∀ {n : ℕ} {q : Face.Word n → ℝ},
+  Membership.mem.{0, 0} (Cover.Weights.{0} (Face.Word n)) q →
+    ∀ (a : Face.Word n), Eq.{1} (Face.family q a none.{0}) (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (q a)))
+@Face.support_lower.{u_1} : ∀ {n : ℕ} {A : Type u_1} [inst : Fintype.{u_1} A] {p : A → ℝ} {q : Face.Word n → ℝ},
+  LE.le.{0} 2 n →
+    Membership.mem.{u_1, u_1} (Cover.Weights.{u_1} A) p →
+      Membership.mem.{0, 0} (Cover.Weights.{0} (Face.Word n)) q →
+        ∀ {Z : A → Face.Table n},
+          (∀ (i : A), Face.RankOne (Z i)) →
+            Eq.{1} (Face.family q) (∑ i, HSMul.hSMul.{0, 0, 0} (p i) (Z i)) →
+              LE.le.{0} (Finset.card.{0} {d | LT.lt.{0} 0 (q d)}) (Fintype.card.{u_1} A)
+@Face.branch_rankOne : ∀ {n : ℕ} (k : Bool) (d : Bool → Face.Label n → Bool) (v : Face.Label n → ℝ),
+  (∀ (y : Face.Label n), LE.le.{0} (norm.{0} (v y)) 1) →
+    Face.RankOne fun a j => Parity.atom.{0, 0, 0} k d v (Face.profile (Prod.mk.{0, 0} a j))
+@Face.count_lower : ∀ {n : ℕ} {q : Face.Word n → ℝ},
+  Membership.mem.{0, 0} (Cover.Weights.{0} (Face.Word n)) q →
+    LE.le.{0} 2 n →
+      ∀ {D : Set.{0} Bool} {N : ℕ},
+        (Cover.MinCostLE.{0, 0, 0, 0} D N Face.profile (Face.rows q) fun x => 0) →
+          LE.le.{0} (Finset.card.{0} (Face.support q)) N
+@Face.count_upper : ∀ {n : ℕ} {q : Face.Word n → ℝ},
+  Membership.mem.{0, 0} (Cover.Weights.{0} (Face.Word n)) q →
+    ∀ {D : Set.{0} Bool},
+      Membership.mem.{0, 0} D false →
+        Cover.MinCostLE.{0, 0, 0, 0} D (Finset.card.{0} (Face.support q)) Face.profile (Face.rows q) fun x => 0
+@Face.full_support : ∀ {n : ℕ} {q : Face.Word n → ℝ},
+  Membership.mem.{0, 0} (Cover.Weights.{0} (Face.Word n)) q →
+    LE.le.{0} 2 n →
+      (∀ (d : Face.Word n), LT.lt.{0} 0 (q d)) →
+        ∀ {D : Set.{0} Bool},
+          Membership.mem.{0, 0} D false →
+            (Cover.MinCostLE.{0, 0, 0, 0} D (HPow.hPow.{0, 0, 0} 2 n) Face.profile (Face.rows q) fun x => 0) ∧
+              ∀ (N : ℕ),
+                (Cover.MinCostLE.{0, 0, 0, 0} D N Face.profile (Face.rows q) fun x => 0) →
+                  LE.le.{0} (HPow.hPow.{0, 0, 0} 2 n) N
+'CHSH.Quantum.Shared.Cover.hull_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cover.hull_compact' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cover.hits_of_fits' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cover.fits_iff_hits' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cover.dual' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cover.menu_compact' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cover.finite_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cover.finite_hits_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cover.lift_table' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Cover.physical' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Face.rigid' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Face.score_family' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Face.last_column' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Face.support_lower' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Face.branch_rankOne' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Face.count_lower' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Face.count_upper' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+'CHSH.Quantum.Shared.Face.full_support' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
