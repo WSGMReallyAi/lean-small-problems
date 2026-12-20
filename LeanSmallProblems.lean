@@ -84,6 +84,9 @@ public import LeanSmallProblems.Erdos677Strip
 public import LeanSmallProblems.Erdos677Gap
 public import LeanSmallProblems.Erdos677Reflect
 public import LeanSmallProblems.Erdos677Pivot
+public import LeanSmallProblems.Erdos677Overlap
+public import LeanSmallProblems.Erdos677Core
+public import LeanSmallProblems.Erdos677Bands
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
