@@ -289,6 +289,10 @@ public import LeanSmallProblems.RotationFlowComparison
 public import LeanSmallProblems.RotationPole
 public import LeanSmallProblems.RotationLogKernel
 public import LeanSmallProblems.RotationAlgebraicSlice
+public import LeanSmallProblems.RotationGramMass
+public import LeanSmallProblems.RotationMassBounds
+public import LeanSmallProblems.RotationChargeFeedback
+public import LeanSmallProblems.RotationFieldSplit
 public import LeanSmallProblems.TephnadzeLemma
 public import LeanSmallProblems.TopKVoting
 public import LeanSmallProblems.TopKLinear
