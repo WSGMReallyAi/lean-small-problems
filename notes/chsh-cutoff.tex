@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Finite answer alphabets for quantum prediction},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{ec82f6e8a6caa07cb6adcebaa72ea3caf7e63edd}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}ANSWER ALPHABETS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\pre}[2]{\href{\base/notes/chsh-#1.pdf}{#2}}
+\newcommand{\ls}{\lesssim}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pack}{L_{\rm pack}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ST}{\operatorname{STAB}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\Idop}{\mathbf I}
+\newcommand{\ch}{\chi_{\rm f}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\A}{\mathfrak A}
+\newcommand{\cb}{\mathfrak M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\prc}{\gamma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathcal N}
+{\sffamily\small\bfseries\color{teal}RESEARCH NOTE\quad / \quad QUANTUM SIDE INFORMATION\par}
+\vspace{12pt}
+{\sffamily\bfseries\color{ink}\fontsize{26}{30}\selectfont
+Finite answer alphabets for\\ quantum prediction\par}
+\vspace{6pt}
+{\large One deterministic relabeling for all joint reports\par}
+\medskip
+A partner measures a quantum system once and guesses the answers to $n$ possible questions. How much easier can prediction become after replacing each answer by a short tag? The partner knows every tagging rule and may redesign the entire measurement. Bounding accidental matches for a predetermined measurement would leave this question open.
+
+\step{Model.} Fix $1\le n<\infty$. A source $\sigma$ consists of a vector state $\xi$, a von Neumann algebra $M$ available to the partner, and a finite POVM $(P_{ia})_{a\in A_i}$ in $M'$ for each question $i$. Settings at distinct spectator sites must commute. A report is a POVM $(F_z)_{z\in\prod_i A_i}$ in $M$. Write
+\[
+ c_i(F)=\sum_z\ip{\xi}{P_{i,z_i} F_z\xi},\qquad
+ K_\sigma=\{y\in[0,1]^n:\exists F,\ y\le c(F)\}.
+\]
+Only individual unconditional successes enter $K_\sigma$. The same report serves all entries of a given demand. Different demands may use different reports.
+
+\barbox{\textbf{Theorem 1.} For $0<\eps\le1$ there is an explicit $D(n,\eps)$ with
+$\log D=O(n\log(2n/\eps))$. Every source admits deterministic maps $f_i:A_i\to[D]$ such that replacing $P_{ia}$ by its sums over tag fibers gives
+\[
+ K_\sigma\ \subseteq\ K_{\sigma^f}\ \subseteq\
+ (K_\sigma+[0,\eps]^n)\cap[0,1]^n .
+\]
+The state, partner algebra and sites stay fixed. The maps can depend on the source. One choice works for every demand.}
+
+The first inclusion follows by tagging both the answers and the partner's guesses. The hard inclusion says that every new report can be matched on the original source within $\eps$ in every coordinate. It permits a different matching report for each new report.
+
+\step{Consequences.} Even infinitely many old tests may be imposed with no relaxation. For a fixed number of settings their effect on any further demand can be approximated using a finite subfamily. Exact finite answer truncation fails already for two perfect singleton tests.
+\entry{Review draft. The full argument is analytic. Page 11 lists the separate Lean checks. The result concerns prediction, with no total variation guarantee for the original outcomes.}
+
+\page{The size bound and the quantifiers}
+Put $\W=\{w\in\R^n:w\ge0,\ \sum_i w_i\le1\}$. Let $h_\sigma(w)=\max_F w\cdot c(F)$. The POVMs form a compact convex set in the product ultraweak topology and each $c_i$ is continuous affine. In particular $K_\sigma$ is compact, convex and downward closed in the cube. By affine minimax,
+\[
+ \min_F\max_i (y_i-c_i(F))_+
+ =\max_{w\in\W}\big(w\cdot y-h_\sigma(w)\big).
+\]
+Indeed $0$ and the coordinate vectors suffice in the inner maximum before interchanging the two optimizations. Thus it suffices to bound $h_{\sigma^f}(w)-h_\sigma(w)$ by $\eps$ simultaneously for all $w$.
+
+\step{Constants.} For the remainder of the proof set
+\[
+ \tau=\delta=\eps/8,\quad C=1/\tau,\quad x=(1+\delta)^{-1},\qquad
+ K=\frac{n C^{n+1}(2n)!}{(1-x)^{2n+1}} .
+\]
+Here $K$ without a subscript is a scalar. Use the integer
+\[
+ D=\left\lceil 8(1+4n/\eps)^n C^2 K^2\right\rceil . \tag{1}
+\]
+The logarithmic estimate follows from $(2n)!\le(2n)^{2n}$ and $1/(1-x)=1+8/\eps$. This is a coarse sufficient bound, polynomial in $1/\eps$ for fixed $n$.
+
+\step{What has to be uniform.} Choose independently for each original letter at each question a uniform tag in $[D]$. For each fixed $w$ we will find nonnegative numbers $L_f(w)^2$ with
+\begin{align}
+ h_{\sigma^f}(w)&\le(1+\delta)(h_\sigma(w)+\tau)+C L_f(w)^2,\tag{2}\\
+ \E_f L_f(w)^2&\le 5K^2(h_\sigma(w)+\tau)/D .\tag{3}
+\end{align}
+The term on the right of (2) already allows optimization \emph{after} seeing $f$. Only the last term will be summed over a net of weights. This distinction keeps the logarithm of the size bound linear in $n$ up to a logarithmic factor.
+
+\step{Proof plan.} A common positive majorant turns each consistent choice of letters into an operator contraction. Powers of a tagged sum can grow only through words using two different original letters at one question. We stop the word at the first such conflict, exposing a collision between two tags.
+\entry{The argument is independent of the number of old tests, the size of the original alphabets and the dimension of the partner system. It does not provide an efficient search for the maps.}
+
+\page{A common operator bound before tagging}
+Fix $w$ and write $h=h_\sigma(w)$. On $M$ set
+\[
+ \phi_{ia}(X)=\ip{\xi}{P_{ia} X\xi},\qquad
+ \rho(X)=\ip{\xi}{X\xi},\qquad \sum_a\phi_{ia}=\rho .
+\]
+These functionals are positive by commutation. For every original guess tuple $a$ put $g_a=\sum_i w_i\phi_{i,a_i}$. There is a positive functional $\psi$ such that
+\[
+ \psi(1)=h,\qquad \psi\ge g_a \quad\text{for every }a .
+\]
+For completeness, on the real subspace of self-adjoint tuples with $\sum_a X_a=t1$ define $ht-\sum_a g_a(X_a)$. This is positive by rescaling a positive tuple to a POVM, with the zero case immediate. The subspace contains the order unit. Positive extension to all tuples gives positive components $\lambda_a$. Evaluating on tuples with $X$ and $-X$ in two slots shows that $\lambda_a+g_a$ is independent of $a$. Evaluating at a unit in one slot gives its mass. Complexify to obtain $\psi$.
+
+\step{Regularization.} Take the GNS representation $(\pi,H,\Omega)$ of $\mu=\psi+\tau\rho$ and put $m=\sq{\Omega}=h+\tau$. The forms
+\[
+ \ip{\pi(X)\Omega}{A_{ia}\pi(Y)\Omega}=w_i\phi_{ia}(X^*Y)
+\]
+define positive contractions commuting with $\pi(M)$. Indeed each functional is dominated by $\mu$, which bounds the diagonal on the cyclic domain. Cauchy--Schwarz gives boundedness and moving left multiplication across the form gives commutation. This gives both bounds below.
+\[
+ \sum_{i\in S} A_{i,a_i}\le I\quad(S\subseteq[n]),\qquad
+ \sum_{i,a} A_{ia}\le CI .\tag{4}
+\]
+For the first, extend to a full tuple and apply $\psi\ge g_a$. For the second, sum the forms and use $(\sum_i w_i)\rho\le C\mu$. Normality of $\psi$ is unnecessary.
+
+\step{Tagged scores.} For $z\in[D]^n$ let $T_{fz}=\sum_{i,a:f_i(a)=z_i}A_{ia}$. Then $0\le T_{fz}\le CI$. Write $Q_{fz}$ for its spectral projection on $(1+\delta,\infty)$ and $R_{fz}$ for the reciprocal there, zero elsewhere. Thus $\|R_{fz}\|\le x$ and $T_{fz}\le (1+\delta)I+C Q_{fz}$. Take an optimal tagged POVM $F_{fz}$ for every $f$, suppressing $\pi$ on its effects. Its score is $\sum_z\ip{\Omega}{F_{fz}T_{fz}\Omega}$. Commutation proves (2) with
+\[
+ L_f(w)^2=\sum_z\sq{F_{fz}^{1/2}Q_{fz}\Omega}.
+\]
+\entry{No commutation between $A_{ia}$ and $A_{jb}$ is used. The fixed-weight representation is only an estimate on the original experiment.}
+
+\page{Stopping at the first conflicting answer}
+Fix $f,z$ and abbreviate $T,Q,R$. Call $(i,a)$ eligible when $f_i(a)=z_i$. A word of length $q$ is a sequence of eligible letters read in order of application. Its operator is $A_{i_q a_q}\cdots A_{i_1 a_1}$. A conflict occurs when the same question appears with a different answer. Write $U_q$ for the sum of the operators of conflict-free words of length $q$ and $V_t$ for the sum over prefixes with first conflict at position $t$.
+
+\step{Exact stopping identity.} For $q\ge1$,
+\[
+ T^q=U_q+\sum_{t=2}^q T^{q-t} V_t,\qquad
+ Q\Omega=R^q U_q\Omega+\sum_{t=2}^q R^t V_t\Omega .\tag{5}
+\]
+All suffixes after the conflict are allowed, giving the left factor $T^{q-t}$. Spectral calculus gives $R^qT^{q-t}=R^t$ for $t\ge1$. No factor is moved through a prefix.
+
+\step{The residual vanishes.} Group conflict-free words by the exact set $S$ of questions used and by their one chosen eligible letter $a_i$ at each $i\in S$. Their sum in that group is
+\[
+ \sum_{B\subseteq S}(-1)^{|S|-|B|}\left(\sum_{i\in B}A_{i,a_i}\right)^q .
+\]
+Expansion and inclusion-exclusion retain precisely the words using every question in $S$. By (4) the norm is at most $2^{|S|}$. There are finitely many groups for the fixed source, independent of $q$. Hence $R^q U_q\to0$. The bound on the number of groups can depend on the source here because this term disappears before we take any worst case.
+
+\step{Patterns within $V_t$.} Specify the terminal question $j$ and, for each question in the first $t-1$ positions, its first and last occurrence. Absence is one extra option. There are at most $n t^{2n}$ patterns since $1+(t-1)t/2\le t^2$. Ignore inconsistent choices. The set $S$ of present questions includes $j$. Put $r=|S|$.
+
+At a marked position apply the letter of its specified question. At every unmarked position $k$, precisely the questions whose first and last times strictly enclose $k$ are allowed. Given their labels, summing these choices means applying
+\[
+ B_k=\sum_{i:\,\mathrm{first}_i<k<\mathrm{last}_i} A_{i,a_i}.
+\]
+This is a contraction by (4), including when the sum is empty. The choice of marks avoids paying an exponential factor in the word length.
+\entry{Only within the first $t-1$ positions is a letter unique per question. The operator at position $t$ must still impose a different letter with the same tag.}
+
+\page{Two bounds for the same prefix}
+Fix a pattern and all tag rules except $f_j$. Sum the first $t-1$ positions, starting with $\Omega$. For question $j$ keep the actual letter $a$, and for the other questions keep only their tags $u=(u_i)_{i\in S\setminus\{j\}}$. Denote the resulting vector by $x_a(u)$. Each $x_a$ belongs to the direct sum of copies of $H$ over $u$ and is independent of $f_j$. We claim
+\[
+ \sum_a\sq{x_a}\le C^{2r}m,\qquad
+ \sq{\sum_a x_a}\le C^{2r}m .\tag{6}
+\]
+The second bound is needed because the different letters may add coherently.
+
+\step{Direct sum construction.} A live question carries its original label as a direct sum index. A finished question carries its output index, determined by some map $g_i$. Use $g_i=f_i$ for $i\ne j$. Using the identity for $g_j$ gives the first bound. Using a constant for $g_j$ gives the second. The evolution at any step acts separately over all untouched indices.
+
+\begin{enumerate}
+\item At a first occurrence with a later last occurrence, open the label index by sending $v$ to $(A_{ia}v)_a$. Its norm as a map is at most $\sqrt C$, since $\sum_a A_{ia}^2\le\sum_a A_{ia}\le CI$.
+\item At the last occurrence of that question, send
+\[
+ (v_a)_a\ \longmapsto\ \left(\sum_{a:g_i(a)=u} A_{ia}v_a\right)_u .
+\]
+Each fiber is a row operator whose product with its adjoint is $\sum_{a:g_i(a)=u} A_{ia}^2\le CI$. Fibers use disjoint input coordinates, giving norm at most $\sqrt C$ for the map.
+\item For a single occurrence use $v\mapsto (D_u v)_u$, with $D_u=\sum_{a:g_i(a)=u} A_{ia}$. This applies the letter only once. Since $\sum_u D_u\le CI$ and $D_u^2\le C D_u$, the norm is at most $C$.
+\item At unmarked positions use $B_k$ on each live-label summand. Its norm is at most one.
+\end{enumerate}
+
+Expanding the composition gives precisely the desired sum. After a last mark, no later step in the prefix needs that original label, so aggregating the labels at this mark is legitimate. The final conflicting step is outside this construction. Each of the $r$ questions costs at most $C$ in norm, proving (6).
+\entry{The identity and constant choices are two ways of organizing the same vectors. The coherent sum does not incur a factor equal to the size of the original alphabet.}
+
+\page{The terminal collision estimate}
+Continue to condition on all $f_i$ except $f_j$. Let $g=f_j$, $p=1/D$, $A_b=A_{jb}$ acting diagonally over the other tags, and $V_b=A_b^{1/2}$. The contribution of the pattern after the final step, indexed by the tag $v$ of $j$, is
+\[
+ Y_v=\sum_{b:g(b)=v} A_b\sum_{\substack{a\ne b\\g(a)=v}} x_a .
+\]
+The $Y_v$ still have the other tag indices. Put $s_b=\sum_{a\ne b:g(a)=g(b)}x_a$. A row estimate yields
+\[
+ \sum_v\sq{Y_v}\le C\sum_b\sq{V_b s_b} .
+\]
+Indeed, on a fiber of $g$ apply the row with entries $V_b$ to the column with entries $V_b s_b$. Its squared operator norm is at most $C$ by $\sum_b V_b^2\le CI$.
+
+\step{Second moment.} Conditional on $g(b)$, the indicators for $g(a)=g(b)$ with $a\ne b$ have mean $p$ and distinct pairs have product mean $p^2$. Thus
+\[
+ \E_g\sq{V_b s_b}
+ =p(1-p)\sum_{a\ne b}\sq{V_b x_a}
+ +p^2\sq{V_b\left(\sum_a x_a-x_b\right)} .
+\]
+This identity follows by expanding the squared norm. Three-wise independent uniform tags within the question suffice. The vectors $x_a$ are independent of this particular rule even though the partner's report is allowed to depend on it.
+
+Let $B=C^{2r}m$. By (6) and (4),
+\[
+ \sum_{b,a}\sq{V_b x_a}\le CB,\qquad
+ \sum_b\sq{V_b\sum_a x_a}\le CB .
+\]
+The diagonal sum is at most the full double sum. Applying $\|s-t\|^2\le 2\|s\|^2+2\|t\|^2$ gives
+\[
+ \E_g\sum_v\sq{Y_v}\le C^2(p+4p^2)B\le5p C^{2r+2}m .\tag{7}
+\]
+This is also a bound after averaging over the other rules. With all the tag coordinates displayed, the left side becomes $\E_f\sum_{z_S}\|Y_{z_S}\|^2$.
+\barbox{The gain is proportional to $1/D$ in squared norm. Counting all potentially colliding pairs before taking the norm would introduce a dependence on the original alphabet.}
+\entry{The real Hilbert space version of the conditional estimate is checked in Lean as \texttt{collision}. Realification preserves norms and symmetry of the square roots.}
+
+\page{Adaptive reports and a deterministic choice}
+A fixed pattern contributes $Y_{z_S}$ to $V_t\Omega$ for every full guess $z$ restricting to $z_S$. Both $F_{fz}$ and $R_{fz}$ may depend on the full guess. For each $f$,
+\[
+ \begin{aligned}
+ \sum_z\sq{F_{fz}^{1/2}R_{fz}^t Y_{z_S}}
+ &\le x^{2t}\sum_z\sq{F_{fz}^{1/2}Y_{z_S}}\\
+ &\le x^{2t}\sum_{z_S}\sq{Y_{z_S}} .
+ \end{aligned}
+\]
+The first step commutes $R_{fz}$ with the partner effect. In the second, the sum of effects over completions of a fixed $z_S$ is bounded by $I$. This avoids paying for unused coordinates or for a choice of measurement after learning the rules.
+
+Apply the triangle inequality in the Hilbert direct sum over $f,z$ weighted by the seed probabilities. Use (5) first for finite $q$, then let $q$ grow. The residual vanishes since the seed and guess sets are finite. Equations (6)--(7) and the pattern count give
+\[
+ \left(\E_f L_f(w)^2\right)^{1/2}
+ \le \sqrt{5m/D}\, n C^{n+1}\sum_{t\ge2} t^{2n} x^t
+ \le \sqrt{5m/D}\, K .
+\]
+The last step follows from $t^{2n}\le(2n)!\binom{t+2n-1}{2n}$ and the binomial series. This proves (3).
+
+\step{Fixing one rule.} Round every coordinate of $w$ down to a multiple of $\eps/(4n)$. The resulting net $\N\subset\W$ has size at most $(1+4n/\eps)^n$ and radius at most $\eps/4$ in $\ell_1$. Choose a seed for which the sum of $L_f(w)^2/(h_\sigma(w)+\tau)$ over $\N$ is at most its mean. By nonnegativity and (1), for every $w\in\N$,
+\[
+ C L_f(w)^2/(h_\sigma(w)+\tau)\le 5C|\N|K^2/D\le\tau .
+\]
+Consequently $h_{\sigma^f}(w)\le(h_\sigma(w)+\tau)(1+2\tau)\le h_\sigma(w)+4\tau$ on the net. Both support functions are 1-Lipschitz in $\ell_1$, giving the desired $4\tau+2(\eps/4)=\eps$ everywhere. The minimax identity on page 2 finishes Theorem 1.
+
+\step{Implementation.} Tagging is a local classical operation. Coarse-graining preserves commutation between sites. If measurements are projective, summing over a fiber preserves projectivity. The argument also works in a fixed spatial realization with the partner algebra held fixed.
+\entry{The selected seed is part of the specification of the maps. No extra random flag, entanglement or change of algebra is needed to run the resulting experiment.}
+
+\page{Uniform prices and the exact obstruction}
+A menu $S\subseteq[0,1]^n$ specifies lower bounds on successes. Each row is witnessed by one joint report, independently of the other rows. Define
+\[
+ \gamma_S(w)=\inf_{\sigma:S\subseteq K_\sigma} h_\sigma(w),\qquad
+ d_S(y)=\max_{w\in\W}(w\cdot y-\gamma_S(w)).
+\]
+The infimum ranges over all finite answer sizes. The second quantity is the worst least uniform relaxation of a new row over all passing sources, by page 2. Write $\gamma_{S,d},d_{S,d}$ when each alphabet has size at most $d$.
+
+\barbox{\textbf{Corollary 2.} For every menu $S$, every $y\in[0,1]^n$, every $w\in\W$ and $d\ge D(n,\eps)$,
+\[
+ 0\le\gamma_{S,d}(w)-\gamma_S(w)\le\eps,\qquad
+ 0\le d_S(y)-d_{S,d}(y)\le\eps .
+\]}
+Restriction gives the first lower bound. Each passing source gives a tagged source still passing every row, with support increased by at most $\eps$. Take the infimum and then use the maximum formula. The statement does not require a single source minimizing all prices.
+
+\step{Two questions suffice to prevent exact truncation.} At one site take the two rows $(r,0),(0,r)$ for $0<r\le1$. For $w=(1/2,1/2)$ one has
+\[
+ \gamma_S(w)=r/2,\qquad
+ \gamma_{S,d}(w)\ge r/2+1/(2d).
+\]
+Indeed predict the first and guess the other uniformly. For sharpness at unbounded size use a maximally entangled pair of dimension $N$. Measure the computational or Fourier basis, replacing the answer privately by a uniform symbol with probability $1-r$. Measuring the conjugate basis predicts each singleton with success at least $r$. For every pair of guesses the sum of the two ideal rank-one projections has norm $1+1/\sqrt N$ by their overlap. Tracing against the partner POVM and dividing by $2N$ bounds the weighted success by $r(1+1/\sqrt N)/2+(1-r)/N$. Let $N$ grow.
+
+The same example has $d_S(1,1)=1-r/2$ by the equal-weight bound and mixing the two singleton reports equally. For bounded size the mix with uniform guesses on the unused entry gives $d_{S,d}(1,1)\le1-r/2-1/(2d)$. Thus any universal $\eps$ guarantee of this kind requires $d\ge1/(2\eps)$, even at $r=4/5$.
+
+\entry{The example uses the familiar mutually unbiased basis prediction problem. See \href{https://arxiv.org/abs/1804.09693}{Carmeli, Heinosaari and Toigo} and the \pre{prices}{previous note}, page 6. The upper and lower rates are far apart.}
+
+\page{Infinite menus and countable answers}
+\step{Corollary 3.} For finite $n$, any menu $S$, even uncountable, and any $\eta>0$, there is a finite $T\subseteq S$ such that simultaneously for every $w,y$,
+\[
+ 0\le\gamma_S(w)-\gamma_T(w)\le\eta,\qquad
+ 0\le d_T(y)-d_S(y)\le\eta .
+\]
+This is asserted for the commuting model of page 1.
+
+\step{Proof.} First fix a finite answer bound $d$, padding with zero effects as needed. Then $\gamma_{S,d}(w)=\sup_{T\subseteq S\ {\rm finite}}\gamma_{T,d}(w)$. Here are the compactness details. Take a universal unital C*-algebra generated by a spectator POVM at each question and a partner tuple POVM for each row of $S$, with the required commutations. It exists by taking the supremal representation norm on polynomials in the bounded generators and completing after quotienting the null ideal. Deterministic representations exist. Denote the partner subalgebra by $A$.
+
+For a state impose all old success inequalities and the condition that every partner POVM in $A$ scores at most the displayed supremum plus $\alpha>0$ at $w$. These are closed conditions on a compact state space. Each finite set of conditions holds in a near-minimizing physical source for its finite rows, assigning arbitrary partner measurements elsewhere. Hence one state satisfies them all. In its GNS representation take the partner algebra to be $\pi(A)''$. The score bound extends to this algebra. Indeed approximate the column of square roots of a POVM strongly by contractive columns over $\pi(A)$ by matrix Kaplansky density. Columns can be lifted to contractions over $A$ by lifting entries and normalizing the column $b$ on the right by $\max(1,b^*b)^{-1/2}$. Use the corresponding squares and add the positive deficit to one outcome. Their scores converge by vector evaluation. Let $\alpha$ decrease to zero.
+
+Take a finite weight net, choose near-optimal finite menus at its points and take their union. Monotonicity and the common Lipschitz bound give uniform approximation at fixed $d$. Choose $d$ by Corollary 2 with error at most $\eta/2$ and take the net approximation within $\eta/2$. Then $\gamma_S\le\gamma_{S,d}$ and $\gamma_{T,d}\le\gamma_T+\eta/2$, proving the claim. The maximum formula transfers it to $d_S$.
+
+\step{Countable discrete answers.} With countably additive POVMs, merge each tail of marginal mass at most $\alpha$ into one retained answer. This preserves successes upwards. Any merged report used as original guesses loses at most $\alpha$ per coordinate. Apply Theorem 1 with $\eps/2$ after merging with $\alpha=\eps/2$. Thus $D(n,\eps/2)$ suffices directly for countable alphabets. Taking arbitrarily small tails shows that allowing them leaves the worst prices unchanged. Use suprema for countable reports if attainment is not assumed.
+\entry{No uniform bound on the number of retained rows follows here. The menu can be infinite while the number of distinct spectator questions remains finite.}
+
+\page{Arbitrary sets of questions}
+Let $J$ be any nonempty set, with a finite nonempty alphabet at each coordinate, and let $S\subseteq[0,1]^J$. A report is a regular POVM on the compact product of the discrete alphabets, with values in the partner von Neumann algebra. Equivalently specify consistent finite marginal POVMs. To see this, integrate continuous cylinder functions using the marginals. The resulting positive unital map extends by uniform density to the continuous functions. Scalar Riesz representation for vector evaluations, followed by polarization, gives a weakly countably additive regular POVM. Its values commute with the commutant by uniqueness of the scalar measures. The argument allows nonmetrizable products.
+
+\barbox{\textbf{Theorem 4.} With the same individual success convention, put $S|_B=\{s|_B:s\in S\}$. Then
+\[
+ d_S(y)=\sup_{\varnothing\ne B\subseteq J,\ B\ {\rm finite}}
+             d_{S|_B}(y|_B).
+\]
+Here $d_S$ means the worst least uniform relaxation. In particular exact implication holds precisely when it holds on every finite restriction with \emph{all} rows restricted.}
+
+\step{A report on the fixed source.} Suppose every finite restriction admits a report achieving its targets within $a$. In the product over all finite sets of their compact spaces of POVMs, impose consistency under marginalization and all singleton success inequalities with relaxation $a$. These conditions are closed. Every finite collection can be satisfied by a report on the union of the sets mentioned, using its marginals there and arbitrary POVMs elsewhere. Compactness gives one global report. This also proves attainment at the infimum by including the conditions for every strictly larger relaxation. On any passing source apply this argument with $a$ the displayed supremum.
+
+\step{Extending hard sources.} Any source on $B$ passing $S|_B$ extends to one passing $S$ by using a deterministic spectator answer and the matching constant guess everywhere else. This keeps all commutations and the partner algebra. A global report restricts to a report on $B$, proving the opposite inequality. In particular any strict failure $d_S(y)>a$ is witnessed on finitely many coordinates. The old menu may still be infinite.
+
+\step{One finite approximation with unequal error scales.} Let $0\le r_i\le1$ and suppose $\{i:r_i>\eta\}$ is finite for every $\eta>0$. Measure loss by $\sup_i r_i(y_i-c_i)_+$. For $\eps>0$ keep just $B=\{i:r_i>\eps\}$. The full worst loss lies between the restricted value and its maximum with $\eps$, by deterministic extension and arbitrary guesses off $B$. For $0<\eps\le1$ on $B$ the ordinary cutoff changes this weighted loss by at most $\eps$. Thus one finite approximation is accurate to $\eps$ in total, taking value zero if $B$ is empty.
+\entry{For equal weights on infinitely many settings the supremum formula remains exact. No answer bound independent of the number of retained questions is inferred.}
+
+\page{Strict certificates and verification scope}
+For finite $S$ the \pre{prices}{previous note}, pages 3--5 and 10, gives finite moment relaxations $g_{d,k}(w)\uparrow\gamma_{S,d}(w)$ uniformly on $\W$ at each fixed $d$ in the commuting model. The relaxations encode the old reports, the spectator data and one common majorant. The word length is governed by $k$. At fixed $w$ the problems are semidefinite programs. The objectives as functions of $w$ are 1-Lipschitz.
+
+\step{A single direction of approximation.} Put $\eps_j=2^{-j}$, $d_j=D(n,\eps_j)$, and take rational $\ell_1$ nets $N_j$ of radius $\eps_j$. Then
+\[
+ d_S(y)=\inf_{j,k\ge1}
+ \left\{\max_{w\in N_j}\big(w\cdot y-g_{d_j,k}(w)\big)+3\eps_j\right\} .
+\]
+Indeed every bracket is an upper bound, paying $\eps_j$ for answers and $2\eps_j$ for weights. At fixed $j$ take $k$ large, then use $d_{S,d_j}\le d_S$ and let $j$ increase. This argument avoids interchanging limits. For infinite $S$ take one more infimum over finite submenus by Corollary 3.
+
+For rational finite input each finite comparison with a rational threshold can be decided by real quantifier elimination on the moment constraints. Thus a search through finite pairs certifies $d_S(y)<t$ whenever it holds. This is an upper semicomputability statement. It supplies neither a word length rate nor a decision at equality. Sizes in (1) make a direct implementation unattractive.
+
+\step{Reproducibility.} The \src{SharedCutoff}{Lean module} and \href{\base/scripts/chsh/cutoff.txt}{type and axiom transcript} use revision
+\par{\small\ttfamily\rev\par}
+\begin{itemize}
+\item \texttt{Frame.row}, \texttt{release}, \texttt{marked}, \texttt{singleton} give finite row and grouping estimates. The general \texttt{marked} bound alone is weaker than the paired opening and closing argument on page 5.
+\item \texttt{moment}, \texttt{oneCollision}, \texttt{collision} check the vector estimate through (7) assuming the indicator moments and both prefix bounds. \texttt{overhead} and \texttt{commonSeed} check the scalar and finite selection steps. The earlier \src{SharedPrices}{majorant} checks the order-unit extension step.
+\end{itemize}
+The spectral reduction, word grouping, assembly of these estimates, compactness arguments and hierarchy consequences remain analytic. No full Lean verification of Theorem 1 or claim of priority is made.
+\entry{Run \texttt{lake build LeanSmallProblems.CHSHSharedCutoff}, then \texttt{lake env lean scripts/chsh/Cutoff.lean} and \texttt{lake env leanchecker -v LeanSmallProblems.CHSHSharedCutoff}.}
+\label{last}
+\end{document}
