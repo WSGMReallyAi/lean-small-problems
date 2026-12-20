@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Finite seeds on infinite input sets},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{54b16e4e326cf9a540817e5ae4341295f85e6e9d}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}FINITE RANDOMNESS}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\fin}{\mathrm{fin}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\spn}{\operatorname{span}}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad FULL BINARY OUTPUT LAWS}\par
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Finite seeds on infinite input sets\par}
+\medskip
+{\large Uniform approximation, exact visibility and the cost of switching\par}
+\medskip
+
+One quantum receiver per draw can be chosen from a fixed list. The other receivers use deterministic signs. We ask when a finite classical seed suffices on a full Cartesian menu, allowing the identity of the quantum partner to change across draws.
+
+\barbox{\textbf{Three tests for three questions.}
+\begin{itemize}
+\item Uniform approximation to arbitrary accuracy requires exact finite tests and totally bounded families of slices in every coordinate.
+\item Exact simulation at some positive visibility requires finite-dimensional slice spans and a finite number of slice classes, with different equivalence relations for eligible and ineligible receivers.
+\item Whenever the second test passes, finite tests determine the supremal exact visibility. A decomposition into contributions of individual partners decides whether that supremum is attained.
+\end{itemize}}
+
+\step{Two explicit separations.}
+For $X(x,y)=txy$ on $[-1,1]^2$, the optimal worst-case total variation with $N$ vector atoms is exactly $t/2^{N+1}$. The table passes every finite test but no positive visibility admits finite exact simulation.
+
+For $X(x,j)=tx e_j$ with $L\ge2$ orthonormal directions, allowing switching gives exact simulation at every $t<1$ and fails at $t=1$. We compute the full error curve with a bound on the number of draws of the discrete-input partner, counted as distinct atoms. On this example the amount of randomness diverges at a finite visibility threshold.
+
+\step{Reading guide.} Pages 2--4 cover the model, slices and uniform errors. Pages 5--7 prove the exact visibility criteria. Pages 8--10 give the two examples and quantitative bounds. Page 11 describes the Lean verification.
+
+\entry{The model concerns parity distributions with uniform proper marginals. The receiver set and direction dimension are finite. No regularity in the input labels is assumed.}
+
+\page{The model and the error metric}
+Let $J$ be a finite set of $m\ge1$ receivers, $D\subseteq J$ a nonempty list, and $s\in\prod_{j\in J}Y_j$ a full profile of arbitrary nonempty input sets. Take $E=\R^d$, $1\le d<\infty$. A bounded table $X$ of vectors of norm at most one prescribes
+\[
+ P_X(a,b\mid z,s)=2^{-m-1}\big(1+a\textstyle\prod_j b_j\ip{z}{X(s)}\big)
+\]
+on signs $a,b_j$ for each unit direction $z$. We apply visibility by replacing $X$ with $tX$, $0\le t\le1$. The list is fixed before all inputs.
+
+\step{A vector atom.} Independently of the inputs choose $k\in D$, local signs $d_j:Y_j\to\{-1,1\}$ for $j\ne k$ and a response $u:Y_k\to\overline B_E$. Put
+\[
+ A(s)=u(s_k)\prod_{j\ne k}d_j(s_j),\qquad
+ \cK_D=\co\{A\}.
+\]
+Convex hull means finite convex combinations. A cost of $N$ atoms counts the terms before output symmetrization. Repeat terms or use zero weights if needed.
+
+\step{The full law.} Alice measures a linear Clifford family on all unit directions. In a physical branch she shares a state with $k$ and the other receivers output local signs. The expectation of the product of all outputs is $\ip{z}{A(s)}$. Indeed the quantum correlation is linear in $z$ and bounded by one on the sphere, by the Clifford relation and the partner's contractive observable. Thus a strategy with TV error $\delta$ gives $W\in\cK_D$ with $\|X-W\|_\infty\le2\delta$ by testing the direction of the vector difference.
+
+Conversely use a maximally entangled pair and the transpose Clifford observable for $u(s_k)$. The normalized trace correlation is $\ip{z}{u(s_k)}$. Flip all receiver outputs by independent fair signs and multiply Alice's output by their product. The resulting distribution is uniform inside each parity class. This realizes $P_W$ with worst TV $\|X-W\|_\infty/2$. The extra randomness costs at most $2^m$ physical branches per atom.
+
+\barbox{Write $e_{\fin}(X)=\tfrac12\inf_{W\in\cK_D}\|X-W\|_\infty$ and $e_{\loc}(X)=\sup_F e_{\fin}(X|_F)$, where $F$ runs over all finite Cartesian submenus. On each finite submenu the hull is compact, since the set of atoms is compact in finite dimension.}
+
+\entry{See \href{\base/notes/chsh-blocks.pdf}{the block marginal note} and \src{SharedParity}{Parity} for the physical construction. A table of valid distributions need not be a general quantum source.}
+
+\page{A criterion in terms of slices}
+For each $j$ define $X_{j,y}$ to be the entire function of the remaining inputs obtained by setting $s_j=y$. Use the supremum norm on such functions. A family is totally bounded when it admits finite covers by balls of every positive radius. Equivalently it admits finite partitions of arbitrarily small diameter.
+
+\barbox{\textbf{Theorem 1.} For any fixed list, including a list with switching,
+\[
+ e_{\fin}(X)=0\quad\Longleftrightarrow\quad
+ \begin{cases}
+ e_{\loc}(X)=0,\\
+ \{X_{j,y}:y\in Y_j\}\text{ is totally bounded for each }j .
+ \end{cases}
+\]
+More generally, under the second condition alone $e_{\fin}(X)=e_{\loc}(X)$, with no assertion of attainment of the global infimum.}
+
+\step{Necessity.} For a single atom the slice family of a spectator has at most two elements. For the active coordinate its slice distance is just $\|u(y)-u(y')\|$. The closed unit ball of $E$ is compact. Finite mixtures preserve total boundedness, by refining finite partitions of the inputs for all branches. This argument applies separately at each coordinate, even if its role changes across branches.
+
+If $X$ is a uniform limit of such tables, for any $\eta>0$ choose a table within $\eta/4$ in vector norm and a slice partition of diameter $\eta/2$ for that table. The same partition has diameter at most $\eta$ for $X$. Restriction gives $e_{\loc}\le e_{\fin}$.
+
+\step{Sufficiency and quantitative equality.} Choose a finite partition in every coordinate of slice diameter at most $\eta$. Pick a representative $r_j(y)$ in every cell. Replacing inputs one coordinate at a time gives
+\[
+ \|X(s)-X(r_1(s_1),\ldots,r_m(s_m))\|\le m\eta.
+\]
+Take an optimal finite strategy on the representative grid. Precompose each response and each local sign with its own representative map. This is one finite strategy on the whole menu and has TV error at most $e_{\loc}+m\eta/2$. Let $\eta$ decrease to zero.
+
+\step{Why the full menu matters.} The argument visits intermediate profiles and uses all combinations of representatives. For partial observations one may apply the result to a suitable completion. A guarantee of such a completion must be proved separately.
+
+\entry{Lean verifies both equivalences for a common input type, including uncountable types. Distinct nonempty alphabets may be encoded by retractions from their disjoint union.}
+
+\page{Quantitative control without compact slices}
+Write $\omega_j$ for the infimum of the maximal slice diameter over finite partitions of $Y_j$. For example, if the slices are all distinct and mutually at distance one, then $\omega_j=1$ on an infinite input set. The same argument as on page 3 gives
+\[
+ \max\left\{e_{\loc}(X),\tfrac14\max_j\omega_j\right\}
+ \le e_{\fin}(X)\le e_{\loc}(X)+\tfrac12\sum_j\omega_j . \tag{1}
+\]
+Indeed a uniform approximation with TV $\delta$ puts each slice within $2\delta$ of a slice of a finite mixture. Taking arbitrarily fine partitions for that mixture gives $\omega_j\le4\delta$. The lower coefficient $1/4$ is attained by the infinite equality table $X(i,j)=\Id_{i=j}v$, with optimal constant approximation $v/2$.
+
+\step{An exact cell formula.} For a finite partition of every input set, denoted jointly by $\pi$, write $C$ for a cell of the product partition. On the finite menu of cell labels use the same list $D$. Then
+\[
+ 2e_{\fin}(X)=
+ \inf_{\pi}\ \min_{U\in\cK_D(\pi)}
+             \max_{C}\sup_{s\in C}\|X(s)-U(C)\|. \tag{2}
+\]
+For one direction, pull the finite-menu strategy back by the cell labels. For the other, approximate an arbitrary $W\in\cK_D$ uniformly by its values at representatives, using the totally bounded slices of $W$. The inner minimum exists by compactness and Lipschitz continuity in $U$. Formula (2) remains true if $X$ lacks totally bounded slices.
+
+\step{Atom budget.} Suppose partitions of diameters $\eta_j$ use $M_j$ cells. Carath\'eodory's theorem on the representative grid bounds the number of vector atoms sufficient for TV $e_{\loc}+\tfrac12\sum_j\eta_j$ by
+\[
+                        1+d\prod_j M_j .
+\]
+This may be loose. On page 8 the dependence on accuracy is logarithmic even with a continuum of target values.
+
+\barbox{When $e_{\fin}=0$, a sequence of finite seeds suffices for arbitrarily small uniform error. The existence of a single finite exact seed requires additional structure. We next characterize when this is possible after a positive rescaling.}
+
+\entry{The partition in (2) also coarsens active inputs. It gives an infimum. Keeping active inputs intact is essential for tests of exact attainment.}
+
+\page{Which tables admit any positive visibility?}
+A finite-range function takes only finitely many distinct values over its entire domain. Such functions form a vector space. For an eligible coordinate $j\in D$, group two inputs together when
+\[
+       y\sim_j y'\quad\Longleftrightarrow\quad
+       X_{j,y}-X_{j,y'}\text{ has finite range}.
+\]
+For $j\notin D$ use equality of slices. These are equivalence relations determined by the table. Let $V_j=\spn\{X_{j,y}:y\in Y_j\}$, a space of vector-valued functions.
+
+\barbox{\textbf{Theorem 2.} There exists $0<t\le1$ with $tX\in\cK_D$ if and only if for every $j$
+\[
+                  \dim V_j<\infty\quad\text{and}\quad |Y_j/{\sim_j}|<\infty. \tag{3}
+\]
+In particular, the finite rank condition alone can miss an obstruction even for a scalar table of rank one.}
+
+\step{Necessity.} A spectator contributes at most two slices per atom. Active slices lie in a space of dimension at most $d$. Partition inputs at each $j$ by the finitely many bits where $j$ is a spectator. Within a cell all changes come from atoms active at $j$. A difference of two slices of such an atom is a fixed vector times a product of signs on the other inputs and has finite range. For an ineligible coordinate the difference is zero. Scaling back preserves both conditions.
+
+\step{A finite-range lemma.} Let $H$ be a finite-range table with finite-dimensional slice spans. In each coordinate its family of slices is finite. Indeed in the span of the slices finitely many evaluations separate all functions. To obtain them choose a nonzero function in the current joint kernel and evaluate where it is nonzero. Each step decreases the kernel dimension. A slice has only finitely many possible values at each of these evaluations and is determined by them. The resulting partitions make $H$ constant on every product cell.
+
+\step{Apply the lemma.} For each eligible $j$ take the span of all differences between equivalent slices. Choose a finite basis consisting of such differences, possible by (3). Each basis function has finite range. In every remaining coordinate its slices belong to the image of the corresponding original slice span under subtraction of two evaluations at coordinate $j$. Hence those spans are finite-dimensional too, and the lemma applies.
+
+\entry{A finite-range difference by itself need not be constant on a finite product partition. Finite slice rank supplies the missing joint control.}
+
+\page{Reconstruction and the visibility supremum}
+Refine the equivalence classes by the finitely many partitions just obtained for all the basis differences. Write $c_j(y)$ for the cell of $y$ and $a_j(y)$ for its representative. Within each cell of $j$, the difference of any two slices is now constant on every product cell of the remaining inputs. For ineligible coordinates it vanishes. Change inputs one at a time from $a(s)$ to $s$ to obtain
+\[
+ X(s)=B(c(s))+\sum_{j\in D} H_j(s_j,c_{-j}(s)),\qquad
+ B(c(s))=X(a(s)). \tag{4}
+\]
+Here $H_j(y,c_{-j})$ is the difference between the slices at $y$ and $a_j(y)$ evaluated at representatives of $c_{-j}$. All functions are bounded. Absorb $B$ in one eligible term by reading its own cell from its actual input.
+
+For a fixed tuple of spectator cells its indicator is a product of indicators, each of which is $(1+d_l)/2$ for a local sign. Expanding gives a convex average of products of signs. Multiply by the vector response for this tuple and normalize by its supremum norm. Summing over the finitely many tuples and partners gives a finite positive multiple of a convex combination of atoms. This proves sufficiency of (3), including the zero table by a zero response.
+
+\step{Theorem 3.} Suppose (3) holds. Let $T$ be the largest $t\in[0,1]$ such that every finite restriction of $tX$ is exactly feasible. The maximum exists by closedness on finite menus, and $T>0$ by Theorem 2. Then
+\[
+             \sup\{t\in[0,1]: tX\in\cK_D\}=T.
+\]
+\step{Proof.} Refine each active input partition so that every one of the finitely many functions $H_j(\cdot,c_{-j})$ varies by at most $\eta$ on each new cell. This is possible by boundedness in finite dimension. Choose new representatives $r_j$ and pull back an exact finite strategy for $TX(r(s))$. By (4),
+\[
+ X(s)-X(r(s))=
+ \sum_{j\in D}\big[H_j(s_j,c_{-j})-H_j(r_j(s_j),c_{-j})\big].
+\]
+Each difference uses the original spectator cells. The preceding indicator expansion therefore puts the residual in $M\eta\,\cK_D$, where $M$ counts the original tuples summed over partners, independently of the refinement. Consequently $TX\in(1+TM\eta)\cK_D$. Let $\eta$ decrease and use convexity with zero to obtain every $t<T$. The reverse inequality follows by restriction.
+
+\entry{If (3) fails then the supremal finite exact visibility is zero even when $T=1$. For the multiplication table this happens by the failure of the second condition.}
+
+\page{An exact criterion at the endpoint}
+We give a decomposition criterion for $X\in\cK_D$, applicable also to $TX$. For a fixed partner $k$ and a bounded table $U$, let $g_k(U)$ be the supremum over finite submenus of the least nonnegative mass required by that partner alone. Mass $a$ means membership in $a\cK_{\{k\}}$ on the finite submenu, with zero mass allowed only for the zero restriction. The value can be infinite. All finite costs are given by finite-dimensional convex optimization.
+
+\barbox{\textbf{Theorem 4.} Exact simulation by a finite seed is equivalent to a decomposition
+\[
+ X=\sum_{k\in D}U_k,\qquad \sum_{k\in D}g_k(U_k)\le1, \tag{5}
+\]
+where for every $k$ and every $j\ne k$ there are only finitely many distinct $j$-slices of $U_k$. Existence of a decomposition meeting the bound is required.}
+
+\step{Proof.} Group the atoms of a finite realization by partner. The resulting unnormalized contributions have finite spectator slice families. Their assigned masses bound their finite costs on every restriction.
+
+Conversely fix a nonzero $U_k$ and set $a=g_k(U_k)>0$. For each spectator choose one representative per distinct slice. The resulting spectator menu is finite and $U_k$ factors through it. The set of joint spectator sign assignments $d$ is now finite. Write $\chi_d(c)$ for their products at representative profiles $c$. Seek
+\[
+ \sum_d p_d\le a,\quad p_d\ge0,\quad
+ \|m_{d,y}\|\le p_d,\qquad
+ U_k(y,c)=\sum_d\chi_d(c)m_{d,y}.
+\]
+For each finite set of active inputs these constraints hold by definition of $a$, compactness on finite menus and merging atoms with the same assignment. On the full input set use the compact product of the mass simplex and the closed radius-$a$ balls for all $m_{d,y}$. The constraints are closed and have the finite intersection property. Thus one family works everywhere. Divide by each positive mass, ignore zero masses, and pull the signs back by the spectator representatives. Combine the finitely many partner constructions, filling unused mass with zero.
+
+\step{Interpretation.} This removes the need to guess a common partition in advance. It still asks for a decomposition of functions, which may be infinite-dimensional. The next examples show why a limit of costs alone loses information.
+
+\entry{All tests in (3) are intrinsic to $X$. At a prescribed visibility (5) is existential. Whether one can eliminate the component functions in full generality remains open here.}
+
+\page{Sharp cost for the multiplication table}
+Let $X(x,y)=txy$ with $x,y\in[-1,1]$, $0\le t\le1$ and scalar direction space. Count vector atoms before parity averaging. Permit the first partner alone or either partner.
+
+\barbox{\textbf{Theorem 5.} For every $N\ge1$, the optimal worst-case TV of the full parity laws using $N$ vector atoms is
+\[
+                             \boxed{e_N(t)=t\,2^{-N-1}}.
+\]
+Switching cannot improve this value. For $t>0$ every finite submenu is exact, uniform error tends to zero, and finite exact realization is impossible.}
+
+\step{Lower bound.} Suppose $a$ atoms use the first input as spectator and $b=N-a$ the second. Each $x$ has at most $2^a$ records of its spectator bits. Among $2^a+1$ equally spaced points of $[-1,1]$ choose $x<x'$ with the same record, so $x'-x\ge2/2^a$. The analogous choice gives $y'-y\ge2/2^b$. Each atom is constant along one side of this rectangle. Thus its mixed difference vanishes. The target difference is at least $4t/2^N$. If the scalar error is at most $h$ on every entry, the four errors sum in absolute value to at most $4h$. Hence $h\ge t/2^N$.
+
+\step{Matching construction.} Set $y_0=y$. For $i\ge1$ use $d_i(y)=\sgn(y_{i-1})$, taking $+1$ at zero, and $y_i=2y_{i-1}-d_i(y)$. Each remainder belongs to $[-1,1]$ and
+\[
+               y=\sum_{i=1}^N2^{-i}d_i(y)+2^{-N}y_N.
+\]
+Use $tx$ as the first partner's response with the displayed weights for the signs. Absorb the unused mass into the last atom by halving its response and doubling its weight. This realizes the truncated expansion with $N$ atoms and attains the lower bound. Parity averaging divides the scalar error by two in TV.
+
+\step{Finite tests and the infinite limit.} The infinite series is an exact countably supported mixture. On any finite grid its expectation belongs to the compact finite hull. Alternatively apply Theorem 1. The slice spans have dimension one for $t>0$, but distinct rows differ by a nonconstant linear function of $y$, giving infinitely many classes in (3).
+
+\entry{For $\delta>0$ and $t>0$ the least atom count is $\max(1,\lceil\log_2(t/(2\delta))\rceil)$. Counts of raw physical seed outcomes can differ from these vector counts.}
+
+\page{An open endpoint with a switching benefit}
+Let $x\in[-1,1]$, $j\in\{1,\ldots,L\}$ and $X(x,j)=tx e_j$, where $L\ge2$ and $e_j$ are orthonormal. Call the first receiver $A$ and the second $B$. Allow both. Limit the number of vector atoms active at $B$ to $r\ge0$, leaving the finite number active at $A$ unrestricted.
+
+\barbox{\textbf{Theorem 6.} Put $c=\sqrt L$ and $M=2^r$. The optimal worst-row TV and the largest exact visibility under this restriction are
+\[
+ e_r(t)=\frac{[t(1+(c-1)/M)-1]_+}{2c},\qquad
+ T_r=\frac{1}{1+(c-1)/M}. \tag{6}
+\]
+Hence finite exact feasibility with switching holds precisely for $0\le t<1$. The finite-submenu threshold is one.}
+
+\step{Lower bound.}
+Let $\lambda$ be the mass active at $A$. Score an approximating table by
+\[
+       z(x)=L^{-1}\sum_j\ip{e_j}{W(x,j)}.
+\]
+The target score is $tx$. An $A$-atom has score at most $1/c$ in absolute value by Cauchy--Schwarz applied to a signed sum of the $e_j$. The $B$-contribution takes at most $M$ scalar values, all within $[-(1-\lambda),1-\lambda]$, since only the spectator bits vary with $x$. With vector error $h$, the interval $[-t,t]$ is covered by $M$ intervals of radius $h+\lambda/c$ centered at these values. Length and the right endpoint give
+\[
+ t/M\le h+\lambda/c,\qquad t\le h+\lambda/c+1-\lambda .
+\]
+Multiply the first inequality by $c-1$ and add the second to get the claimed lower bound for $h/2$.
+
+\step{First part of the construction.}
+Use $B$-atoms of mass $t2^{-i}$ for $1\le i\le r$ with response $e_j$ and the dyadic signs of $x$ from page 8. They leave a scalar residual $q(x)$ of absolute value at most $t/M$, along $e_j$. The remaining mass is
+\[
+                        \lambda=1-t+t/M.
+\]
+\entry{For $r=0$ the construction on page 10 uses only $A$, giving threshold $1/\sqrt L$. With only $B$, a finite seed has finitely many distinct rows and cannot realize any positive $t$.}
+
+\page{Matching strategy and branch counts}
+Choose a random sign vector $d\in\{-1,1\}^L$ with $\av d_jd_l=\Id_{j=l}$. A finite distribution suffices. Write $q'(x)$ for $q(x)$ clipped to $[-\lambda/c,\lambda/c]$. In the $A$-part let $B$ output $d_j$ and choose
+\[
+              u_d(x)=\frac{q'(x)}{\lambda}\sum_l d_l e_l .
+\]
+Its norm is at most one. After multiplication by $\lambda$ and averaging, this contributes $q'(x)e_j$. The remaining vector error is at most
+\[
+ (t/M-\lambda/c)_+=\frac{[t(1+(c-1)/M)-1]_+}{c}.
+\]
+This proves (6). The infinite binary expansion alone realizes visibility one with a countable seed active at $B$. Thus all finite restrictions pass at one. Theorem 2 also applies since the row slices have one-dimensional span and any row difference has finite range over $j$.
+
+\step{Total cost for exact simulation.} For $0<t<1$ define
+\[
+ r_*(t)=\max\left(0,\left\lceil \log_2\frac{(\sqrt L-1)t}{1-t}\right\rceil\right).
+\]
+Any finite exact implementation has at least $r_*(t)$ atoms active at $B$. It also needs at least $L$ atoms active at $A$. Indeed take two distinct continuous inputs with identical spectator records in the $B$-atoms. Subtraction leaves $L$ independent vectors $t(x-x')e_j$ in the span of the differences of the $A$-responses. Each $A$-atom contributes only one such vector.
+
+Let $H=2^{\lceil\log_2 L\rceil}$. A uniform binary string of length $\log_2 H$ supplies $L$ distinct sign characters. Their pairwise products have zero mean off the diagonal. They give the required distribution with at most $H$ atoms. Thus
+\[
+              L+r_*(t)\le N_{\rm exact}\le H+r_*(t).
+\]
+If an order-$L$ real Hadamard matrix exists, its uniformly chosen rows suffice and the lower bound is exact. This includes every power of two.
+
+\barbox{\textbf{Endpoint check.} No positive mass can remain at $A$ for exact visibility one, by the score at $x=1$. The $B$-atoms would then have to reproduce a continuum of rows using a finite record. Thus exact attainment in (5) can fail even when every smaller visibility is feasible.}
+\entry{The allowance $r$ in (6) counts atoms at one specified receiver. The final two-sided estimate counts both kinds. The zero table needs only a zero response.}
+
+\page{Lean correspondence and limitations}
+The two Lean modules use the pinned repository revision\\
+{\small\texttt{\rev}}. Lean version 4.37.0-rc1. The \href{\base/scripts/chsh/Slices.lean}{audit script} and \href{\base/scripts/chsh/slices.txt}{declarations and axiom output} expose the precise types.
+
+\step{Theorem 1.}
+\src{SharedSlices}{Slices.SmallSlices} encodes finite slice partitions by finitely many membership bits for each coordinate and tolerance. \texttt{FiniteAt} uses every finite subset of the common alphabet, including its full Cartesian power. This covers any finite selection of profiles. \texttt{UniformAt} quantifies over all additional positive errors, one physical strategy per tolerance simultaneously serving all profiles. Theorems \texttt{infimum\_iff} and \texttt{uniform\_iff} prove the two assertions. The former takes totally bounded slices as a hypothesis, even at positive error. No upper bound on the cardinality of the input type is used.
+
+\step{Theorem 5.}
+\src{SharedProduct}{Product.Cost} counts leaves in an explicit convex combination. \texttt{cost\_iff} verifies that their union is the entire finite hull. \texttt{signatures}, \texttt{collision} and \texttt{lower} prove the lower bound with switching. \texttt{dyadic} supplies the responses. \texttt{sharp} proves the vector error test, and \texttt{sharp\_tv} proves the optimal TV predicate for physical parity tables of the specified vector cost. \texttt{separates} gives arbitrarily close physical simulation and failure of physical exact simulation. As elsewhere, the number of terms in the twirl is excluded from this cost.
+
+\step{Reproduction.}
+\begin{verbatim}
+lake build LeanSmallProblems.CHSHSharedProduct
+lake env lean scripts/chsh/Slices.lean
+lake env leanchecker -v LeanSmallProblems.CHSHSharedSlices
+lake env leanchecker -v LeanSmallProblems.CHSHSharedProduct
+\end{verbatim}
+Both target modules passed kernel replay. The fifteen audited declarations depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\barbox{\textbf{Proof boundary.} The estimates on page 4, the positive-visibility and endpoint results on pages 5--7, and the orthogonal family on pages 9--10 are paper proofs. The full Cartesian assumption matters. No classification of general binary distributions with biased proper marginals or of general quantum sources is claimed.}
+
+\entry{This note continues the \href{\base/notes/chsh-blocks.pdf}{block marginal note}. No systematic priority search, independent review or human verification of the formal statements is reported here.}
+\label{last}
+\end{document}

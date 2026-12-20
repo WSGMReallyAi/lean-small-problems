@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无限输入下的分支预算与模拟误差</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:32px 18px;background:#f6f7f3;color:#162f46;font:16px/1.65 system-ui,sans-serif}h1{font-size:clamp(23px,4vw,34px);line-height:1.35;margin:.25em auto}p{margin:.55em auto}h2{font-size:20px;margin:0}strong,output{color:#006e69}b{font-weight:600}small{color:#485e72}section{border:1px solid #dae3e4;background:white;border-radius:14px;padding:18px;margin:14px auto}label{display:flex;justify-content:space-between}input{width:100%;accent-color:#006e69;margin:10px auto 16px}button{color:#005950;background:#eff8f6;border:1px solid #a5cdc8;padding:5px 12px;margin:4px 2px;border-radius:6px;cursor:pointer;font:inherit}button:hover{background:#d2efec}output{font-weight:680;font-variant-numeric:tabular-nums}.metric{font-size:1.45em;display:block}.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}.grid div{background:#edf5f3;border-radius:8px;padding:10px 14px}svg{display:block;width:100%;max-width:690px;margin:auto;font:15px system-ui;overflow:visible}#law{display:block;margin:.8em 0;font-size:.95em;color:#364e63} @media(max-width:500px){body{font-size:14px;padding:22px 12px}section{padding:14px}.grid{grid-template-columns:1fr}svg{font-size:18px}}
+</style>
+<main>
+<strong>量子信息　/　有限共享随机性</strong>
+<h1>无限多种输入，需要多少分支？</h1>
+<p>两位接收者每次至多一位与 Alice 共用量子态。两种模型共用可见度 t，分别计算最坏输入下完整奇偶联合律的最小总变差误差。</p>
+<section>
+<label for="t">可见度 t <output id="tv"></output></label>
+<input id="t" type="range" min="0" max="1" step="any" value=".95">
+<button id="at">取正交表阈值</button><button id="near">0.99</button><button id="full">1</button>
+</section>
+<section>
+<h2>一　乘法表 txy</h2>
+<p>x 和 y 都能在 [−1, 1] 上连续变化。限制两位伙伴合计的向量分支数 N。</p>
+<label for="n">全部分支 N <output id="nv"></output></label>
+<input type="range" min="1" max="24" id="n" value="4">
+<div class="grid"><div>最优 TV<output class="metric" id="pe"></output></div><div>有限分支能否精确模拟<output class="metric" id="pa"></output></div></div>
+<p>每增加一个分支，误差减半。固定第一位伙伴就能取到这个最优值。</p>
+<small>定理 5　误差 t / 2<sup>N+1</sup>，Lean 已验证。</small>
+</section>
+<section>
+<h2>二　正交表 tx eⱼ</h2>
+<p>A 输入连续数值 x，B 选择一条正交方向 j。这里只限制 B 活动的分支数 r，A 可以使用任意有限个分支。</p>
+<label for="l">正交方向数 L <output id="lv"></output></label>
+<input type="range" min="2" max="64" id="l" value="4">
+<label for="r">B 活动的分支上限 r <output id="rv"></output></label>
+<input type="range" min="0" max="20" id="r" value="3">
+<div class="grid"><div>最大精确可见度<output id="cut" class="metric"></output></div><div>最优 TV<output id="oe" class="metric"></output></div></div>
+<svg viewBox="0 0 540 190" role="img" aria-label="固定方向数和分支预算时，最优总变差误差随可见度的变化">
+<path d="M60 20V152H500" fill="none" stroke="#9aaeb8"/>
+<text x="60" y="14">TV</text><text x="60" y="177" text-anchor="middle">0</text><text x="500" y="177" text-anchor="middle">1</text><text x="276" y="178" text-anchor="middle">可见度 t</text>
+<path id="curve" stroke="#006e69" stroke-width="3.5" fill="none"/>
+<path id="guide" stroke="#9aaeb8" stroke-dasharray="4 4"/>
+<circle id="dot" fill="#c85e22" stroke="white" stroke-width="1.5" r="6"/>
+<text id="maxv" x="490" y="20" text-anchor="end"></text>
+</svg>
+<p id="cost"></p><small>定理 6　纵轴按最大误差自动缩放，橙点表示当前输入。该例为纸笔推导。总分支数的上下界在 L 为 2 的幂时重合。</small>
+</section>
+<small>两种计数均在随机翻转输出之前。每个向量分支最多再分成四个物理分支。界面采用浮点数，阈值按钮使用未舍入数值。</small>
+</main>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x!==0&&x<1e-6?x.toExponential(4):x.toFixed(8);
+let exactT=null;
+function update(){
+ const t=exactT??+$('t').value,n=+$('n').value,L=+$('l').value,r=+$('r').value,c=Math.sqrt(L),T=1/(1+(c-1)*2**(-r));
+ $('tv').value=fmt(t);$('nv').value=n;$('rv').value=r;$('lv').value=L;
+ $('pe').value=fmt(t*2**(-n-1));$('pa').value=t===0?'可以':'不可以';
+ let e=Math.max(0,(t-T)*(1+(c-1)*2**(-r))/(2*c)),max=(c-1)*2**(-r)/(2*c);
+ $('cut').value=fmt(T);$('oe').value=fmt(e);
+ $('curve').setAttribute('d','M60 152H'+(60+440*T)+'L500 28');
+ $('guide').setAttribute('d','M'+(60+440*T)+' 28V152');
+ $('dot').setAttribute('cx',60+440*t);$('dot').setAttribute('cy',152-124*e/max);
+ $('maxv').textContent=fmt(max);
+ let k=t===0?0:Math.max(0,Math.ceil(Math.log2((c-1)*t/(1-t))));
+ if(t===T)k=r;
+ let high=2**Math.ceil(Math.log2(L));
+ $('cost').textContent=t===1?'即使提高有限预算，精确模拟仍然不可行。可数支撑的二进制混合可以精确实现。':t===0?'零表只需一个零响应。':
+ '精确模拟至少需要 B 活动 '+k+' 个分支。两位伙伴的最小总分支数'+(high===L?'为 '+(k+L):'在 '+(k+L)+' 至 '+(k+high)+' 之间')+'。';
+}
+function set(t,exact=false){$('t').value=t;exactT=exact?t:null;update()}
+$('t').oninput=()=>{exactT=null;update()};$('n').oninput=update;
+$('r').oninput=$('l').oninput=()=>{exactT=null;update()};
+$('at').onclick=()=>set(1/(1+(Math.sqrt(+$('l').value)-1)*2**(-+$('r').value)),true);
+$('near').onclick=()=>set(.99);$('full').onclick=()=>set(1);
+update();
+</script></html>
