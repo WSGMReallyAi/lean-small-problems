@@ -38,6 +38,10 @@ public import LeanSmallProblems.CHSHSharedAsym
 public import LeanSmallProblems.CHSHSharedWidth
 public import LeanSmallProblems.CHSHSharedBudget
 public import LeanSmallProblems.CHSHSharedNoise
+public import LeanSmallProblems.CHSHSharedBox
+public import LeanSmallProblems.CHSHSharedFreedom
+public import LeanSmallProblems.CHSHSharedIncidence
+public import LeanSmallProblems.CHSHSharedPolygon
 public import LeanSmallProblems.CHSHSharedProfile
 public import LeanSmallProblems.CHSHSharedGame
 public import LeanSmallProblems.ClassSizeProduct
