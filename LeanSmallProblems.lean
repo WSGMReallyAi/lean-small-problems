@@ -129,6 +129,12 @@ public import LeanSmallProblems.Erdos677Affine
 public import LeanSmallProblems.Erdos677Coupled
 public import LeanSmallProblems.Erdos677Families
 public import LeanSmallProblems.Erdos677Profile
+public import LeanSmallProblems.Erdos677Margins
+public import LeanSmallProblems.Erdos677Gradient
+public import LeanSmallProblems.Erdos677Moving
+public import LeanSmallProblems.Erdos677Robust
+public import LeanSmallProblems.Erdos677Limits
+public import LeanSmallProblems.Erdos677Shadow
 public import LeanSmallProblems.Erdos677Sums
 public import LeanSmallProblems.EvenGame
 public import LeanSmallProblems.FairDivision
