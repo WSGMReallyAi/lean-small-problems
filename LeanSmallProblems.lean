@@ -520,6 +520,13 @@ public import LeanSmallProblems.RotationSplitEnergy
 public import LeanSmallProblems.RotationSplitThreshold
 public import LeanSmallProblems.RotationSplitBalance
 public import LeanSmallProblems.RotationSplitShift
+public import LeanSmallProblems.RotationDomainCone
+public import LeanSmallProblems.RotationDomainTime
+public import LeanSmallProblems.RotationDomainMass
+public import LeanSmallProblems.RotationDomainPeak
+public import LeanSmallProblems.RotationDomainLift
+public import LeanSmallProblems.RotationDomainRank
+public import LeanSmallProblems.RotationDomainDual
 public import LeanSmallProblems.RotationPole
 public import LeanSmallProblems.RotationLogKernel
 public import LeanSmallProblems.RotationAlgebraicSlice
