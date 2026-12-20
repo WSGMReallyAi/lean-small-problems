@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Stability from pair tests},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{c3c429dfff2c2ce9955456c08353ab5c96851adf}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad LOCAL CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}APPROXIMATE COMPATIBILITY}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\co}{\operatorname{conv}}
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad FULL JOINT PROBABILITIES}\par
+{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont
+Stability from pair tests\par}
+\medskip
+{\large One quantum partner, arbitrary alphabets and a sharp error scale\par}
+\medskip
+Alice, a designated receiver $U$ and spectators $V_s$ share a commuting quantum strategy. We wish to simulate their original joint law by a classical seed and quantum resources shared only between Alice and $U$. Can approximate checks on pairs of spectator settings certify such a simulation?
+
+\barbox{\textbf{Main result.} Spectator $s$ has $n_s\ge1$ settings. For each pair at that site let $U$ have an extra question reporting both answers. Each report must disagree with the corresponding spectator answer with probability at most $\eps_s$, tested separately. Put
+\[
+ T=\sum_s(n_s-1)\eps_s.
+\]
+One common simulation achieves worst-context total variation at most $\min(1,\sqrt{56T})$. For every choice of finite menu sizes and error budgets there are examples requiring at least
+\[
+ \tfrac1{16}\min(1,\sqrt T)
+\]
+even if the quantum partner may switch. The lower bound allows the output alphabets to vary.}
+
+\step{Mechanism.} Measure the spectator settings in advance. To bound the disturbance at a requested setting, compare the earlier measurements with copies applied in reverse order. Those copies can be chosen separately for each comparison, while the simulator itself is fixed. The estimates sum probabilities of failure before taking a square root.
+
+\step{Other results.} We optimize the proof bound for inhomogeneous tests, extend the upper bound by compactness and give a quantitative version of the earlier binary intersection test. No lower bound on the tested outcome probabilities or restriction on the Hilbert dimension enters the result.
+
+\entry{Research draft prepared with OpenAI Codex. Mathematical proof on pages 2--9. The last page lists earlier ingredients and the limits of the partial Lean verification.}
+
+\page{The model and the common simulator}
+Use a unit vector $\psi$ and finite-outcome measurements with operators from distinct parties commuting. Menus are finite here. We impose no relations between different settings at a given party. Alice may, in particular, have fixed Clifford measurements. We measure error by the maximum, over original input tuples, of half the sum of absolute differences in the full outcome probabilities.
+
+\step{Tests.} At site $s$, write $P_{i,b}$ for answer $b$ to setting $i$. For each pair $i,j$ there is a measurement at $U$ with outcomes $(b,c)$ predicting settings $i,j$. Its marginals $M_{i,b}$ and $Y_{j,c}$ are indexed implicitly by this pair. Denote the error probabilities of the two predictions by $a_{ij}$ and $a_{ji}$. They are observed on separate runs. Each is at most $\eps_s$ in the main result. The extra questions may also be retained as original questions at $U$.
+
+\step{Projective convention.} We may dilate each finite POVM to a projective measurement. For effects $E_b$ the column $(\sqrt{E_b})_b$ is an isometry. The block unitary with rows $(0,V^*)$ and $(V,I-VV^*)$ for this column $V$ dilates it on a direct sum. Conjugate the outcome projections of the second summand, assigning the first summand to any outcome. Use separate local ancillas initialized in the first summand. The entries use only the original party's operators, so cross-party commutation and joint probabilities persist. We need only dilate the spectators and the pair tests.
+
+\step{Construction.} Fix an order at each spectator. Perform its entire list sequentially and record every answer in $w$. Write $K_w$ for the product with the first operation on the right. Different sites commute. Use
+\[
+ p_w=\|K_w\psi\|^2,\qquad \psi_w=K_w\psi/\sqrt{p_w}\quad(p_w>0).
+\]
+Draw $w$ before receiving inputs. The spectators report their stored answers. Alice and $U$ use their original operators on $\psi_w$. This is an allowed one-partner strategy with at most $\prod_{s,i}|\mathcal B_{s,i}|$ seed values for output sets $\mathcal B_{s,i}$. All Alice--$U$ marginals are preserved exactly by commutation and completeness. The construction also preserves the original operator relations at Alice.
+
+\entry{A spectator with one setting contributes zero to the error budget. The simulation can use a seed value for its outcome. No assumption of uniform proper marginals is made.}
+
+\page{Forward records and reverse copies}
+Consider any ordered list of spectator questions $1,\dots,r$ with projective copies $M_{i,b}$ at $U$. They commute across the two sides. Set
+\[
+ D_i=\sum_b M_{i,b}P_{i,b},\qquad
+ L(v)=\sum_i\|(I-D_i)v\|^2 .
+\]
+Each $D_i$ is an orthogonal projection. For unit $v$, each summand is the disagreement probability on $v$.
+
+\step{An overlap estimate.} Put $x_0=v$ and $x_i=D_i x_{i-1}$. The potential $F(x)=4\operatorname{Re}\langle v,x\rangle-\|x\|^2$ satisfies
+\[
+ F(x)-F(D_i x)
+ =4\operatorname{Re}\langle(I-D_i)v,(I-D_i)x\rangle-\|(I-D_i)x\|^2
+ \le 4\|(I-D_i)v\|^2.
+\]
+Since $F(v)-F(x_r)$ equals $2\|v\|^2-2\operatorname{Re}\langle x_r,v\rangle+\|v-x_r\|^2$, summation proves
+\[
+ 2\|v\|^2-2\operatorname{Re}\langle D_r\cdots D_1v,v\rangle\le 4L(v).
+\]
+This is the overlap form of a quantum union estimate.
+
+\step{Two isometries.} With $w=(b_1,\dots,b_r)$ abbreviate
+\[
+ K_w=P_{r,b_r}\cdots P_{1,b_1},\qquad
+ R_w=M_{1,b_1}\cdots M_{r,b_r}.
+\]
+Both lists of paths preserve total squared norm. Moving the $M$ operators across the inner product and past the $P$ operators gives
+\[
+ \sum_w\langle K_w v,R_w v\rangle=\langle D_r\cdots D_1 v,v\rangle .
+\]
+The order of the copies is essential. No permutation among the $M$ operators was used. Expanding the square yields
+\barbox{\[
+ \sum_w\|K_w v-R_w v\|^2\le4L(v).
+ \tag{1}
+\]}
+This holds for unnormalized vectors as well. We will apply it to every component after a further measurement and sum without dividing by any probabilities.
+
+\entry{Lean checks the projection calculation, the path identity and (1) in \texttt{Menu.proj}, \texttt{Menu.pairing} and \texttt{Menu.reverse\_bound}.}
+
+\page{One estimate for the whole context}
+Fix one queried setting $j_s$ per site. Let $Q_z$ be the product of the requested spectator projections for the joint answer $z$. Take as the list on page 3 precisely the settings preceding $j_s$ at each site. Every path for the full simulator can be reordered as this prefix, the requested projections and a suffix. Only distinct sites are interchanged.
+
+\step{Move the prefix.} Since the reverse path commutes with every $Q_z$, insert $R_w Q_z\psi=Q_z R_w\psi$ between $K_w Q_z\psi$ and $Q_z K_w\psi$. By (1) and completeness,
+\[
+ \begin{aligned}
+ \Delta^2&=\sum_{w,z}\|K_w Q_z\psi-Q_z K_w\psi\|^2\\
+ &\le 8\left(\sum_z L(Q_z\psi)+L(\psi)\right).
+ \end{aligned}\tag{2}
+\]
+The two vector families describe the original and simulated probabilities after refinement by the prefix record $w$. In the original experiment applying the prefix after $Q_z$ and forgetting it preserves all observed joint probabilities. In the simulator the suffix can be discarded. Both facts use commutation with Alice and $U$.
+
+\step{Total variation.} Refine both lists further by applying the square roots of the joint Alice--$U$ effects. This preserves total squared distance and both normalizations. For any two normalized lists $x,y$, Cauchy--Schwarz gives
+\[
+ \tfrac12\sum_h\big|\|x_h\|^2-\|y_h\|^2\big|
+ \le \tfrac12\Big(\sum_h\|x_h-y_h\|^2\Big)^{1/2}
+          \Big(\sum_h(\|x_h\|+\|y_h\|)^2\Big)^{1/2}
+ \le\Big(\sum_h\|x_h-y_h\|^2\Big)^{1/2}.
+\]
+Forgetting the extra records cannot increase TV. Hence the full error is at most $\Delta$.
+
+\barbox{\textbf{Quantifiers.} The order and the distribution of the full record are fixed once. Only the comparison uses a different prefix and possibly different copies for each tuple of requested settings. The proof does not require learning the inputs before sampling the seed.}
+
+\entry{The joint projector $Q_z$ avoids a sum of separate TV errors over spectators. The estimate applies with any number of Alice and partner settings.}
+
+\page{From measured errors to a uniform bound}
+For each prefix setting $i$ at site $s$ use the first marginal of the test for $i,j_s$ as its copy. Fix that $i$ for the next estimate and write $j=j_s$. Let $Y_z$ replace just the $j$ component of $Q_z$ by the second marginal of the same pair question. Then $Y$ is a projective measurement commuting with $D_i$. The other spectator factors are unchanged. Consequently
+\[
+ \|(I-D_i)\psi\|^2=a_{ij},\qquad
+ \sum_z\|Q_z\psi-Y_z\psi\|^2=2a_{ji}.
+\]
+The second equality follows by expanding both normalized lists and summing over the other spectators. Split $Q_z\psi$ at $Y_z\psi$ to get
+\[
+ \sum_z\|(I-D_i)Q_z\psi\|^2
+ \le 2\sum_z\|Y_z(I-D_i)\psi\|^2+
+     2\sum_z\|Q_z\psi-Y_z\psi\|^2
+ =2a_{ij}+4a_{ji}.
+\]
+With (2) this proves the more detailed estimate
+\barbox{\[
+ \tv^2\le8\sum_s\sum_{i\prec_s j_s}(3a_{ij_s}+4a_{j_si}).
+ \tag{3}
+\]}
+There are at most $n_s-1$ preceding settings at site $s$. Thus $\tv^2\le56T$ for every tuple, proving the upper bound. Replacing the two uses of the squared triangle estimate by Minkowski also gives $\tv\le(4+2\sqrt2)\sqrt T$.
+
+\step{Choosing the order.} At a fixed site set $w_{ij}=3a_{ij}+4a_{ji}$ for $i\ne j$. The least possible maximum incoming cost from earlier settings is
+\[
+ d_s=\max_{\varnothing\ne S\subseteq I_s}\min_{j\in S}
+            \sum_{i\in S\setminus\{j\}}w_{ij}.
+\]
+The last element of any $S$ in an order proves the lower bound. To attain it, work backwards, always removing an element of minimum current incoming weight and placing it last. This optimizes (3) for a full Cartesian menu, giving $\tv^2\le8\sum_s d_s$. It need not minimize the actual simulation error.
+\entry{With partial observations one can optimize the maximum of (3) over the observed tuples alone. The displayed greedy formula concerns the full menu.}
+
+\page{A matching lower bound for all menu sizes}
+Assume $T>0$. Put $k_s=\lfloor n_s/2\rfloor$, $H=\sum_s k_s\eps_s\ge T/2$ and
+$t=\min(1/2,\sqrt H)$. Choose site $s$ with probability $k_s\eps_s/H$ and an independent uniform cyclic shift $h$ modulo $k_s$ at that site. Call $(s,h)$ the flag. Every receiver includes the flag in each original answer. Alice may be independent.
+
+\step{Quantum realization.} On the chosen site split $2k_s$ questions into two banks of size $k_s$. Pair first-bank position $i$ with second-bank position $i+h$ modulo $k_s$. Use one real maximally entangled qubit pair with $U$ per matched pair. With $c=\sqrt{1-t^2}$, the two measurements in a pair are $cZ+tX$ and $cZ-tX$ respectively, in sign notation. All unused settings and other sites give a fixed sign. On its two original questions $U$ measures $Z$ on every qubit or $X$ on every qubit and reports the vector of signs and the flag. Alphabets can be padded.
+
+\step{Extra tests.} Distinct unmatched settings can be predicted simultaneously by their transposed measurements on the partner systems. For matched settings measure the first observable and return its sign twice. The two predictions have errors zero and $t^2$ because the sign correlation is $1-2t^2$. A given cross-bank pair is matched with probability $\eps_s/H$. Including the exact flags, every tested error is therefore at most $\eps_s$.
+
+\step{Separating game.} Pick $U$'s input $x$ uniformly. Independently, at every site with $k_s>0$ sample a bank $b$ and position uniformly. Require matching valid flags. Use the indicated site's bank and position to look up the corresponding first-bank index. Require the product of the indicated $U$ sign and spectator sign to equal $(-1)^{xb}$. For deterministic local answers, if $U$ changes the flag with $x$, at most one input can pass for each fixed spectator tuple. Otherwise, drop the flag check and fix the paired index. The four CHSH conditions allow at most three successes. Thus the local value is at most $3/4$.
+
+The quantum value is $1/2+(c+t)/4$. Its excess is $(c+t-1)/4\ge t/8\ge\min(1,\sqrt T)/16$. This lower bounds worst-context TV. Tracing out Alice leaves local receiver data even under partner switching.
+\entry{The flags are part of a legitimate finite output alphabet. The example establishes a worst-case bound over alphabets. It does not establish the same bound for every prescribed alphabet.}
+
+\page{The earlier binary tests also suffice}
+Suppose the spectator answers are binary. At $U$ ask for single copies and one binary conjunction per pair, as in the preceding note. Bound the following numbers at site $s$ by $\eps_s=r^2$ for this page and the next.
+\begin{itemize}
+\item Each single-copy mismatch probability.
+\item Each probability that the conjunction succeeds while one specified bit fails.
+\item The positive part of the probability that the first copy and the second bit both succeed minus the conjunction success probability.
+\end{itemize}
+One orientation per pair suffices. Write $A,B$ for the two spectator success projections, $M,N$ for their copies and $J$ for the conjunction projection. Put $K=\|[A,B]\psi\|$ and $u=\operatorname{Re}\langle A\psi,B\psi\rangle$.
+
+\step{Estimating interference.} Let $p=A\psi$ and $q=(I-A)\psi$. Orthogonal splitting at $M$ and commutation with $A,B$ give
+\[
+ \begin{aligned}
+ |\langle q,Bp\rangle|
+ &\le\|Mq\|\,\|(I-A)Bp\|+\|(I-M)p\|\,\|ABq\|\\
+ &\le rK .
+ \end{aligned}\tag{2}
+\]
+Indeed the first two mismatch norms $\|Mq\|,\|(I-M)p\|$ have squared sum at most $r^2$, and the other two norms have squared sum $K^2$. Thus $\|BA\psi\|^2\le u+rK$. The same proof with $B,N$ gives $\|AB\psi\|^2\le u+rK$.
+
+\step{From a copy to a measured probability.} Set $E=A-M$. Then $E^3=E$ and $\|E\psi\|\le r$. With $\beta=\langle\psi,MB\psi\rangle$,
+\[
+ |u-\beta|=|\operatorname{Re}\langle E\psi,E^2 B\psi\rangle|
+ \le r\|EB\psi\|\le r(K+r).
+\]
+Here $E^2$ is the projection onto disagreement, $[E,B]=[A,B]$ and $\|E\|\le1$. Keeping the factor $K$ in both estimates avoids a second square root in the final error rate.
+\entry{These calculations use only the original one-bit copies and one conjunction. Neither copy is assumed to commute with the conjunction or with the other copy.}
+
+\page{From conjunctions to the same rate}
+Let $h=J\psi$, $\sigma=\|h\|^2$. Then $\beta-\sigma\le r^2$ and
+$\|(I-A)h\|,\|(I-B)h\|\le r$. Since $J$ commutes with $A,B$,
+\[
+ \operatorname{Re}\langle BA\psi,h\rangle
+ =\operatorname{Re}\langle Ah,Bh\rangle
+ \ge\sigma-3r^2.
+\]
+The last step follows by expanding at $h$ and bounding the mixed term by $r^2$. The same holds for $AB\psi$. Page 7 therefore gives
+\[
+ \|BA\psi-h\|^2,\ \|AB\psi-h\|^2\le 8r^2+2rK.
+\]
+Consequently $K^2\le32r^2+8rK$, so $K\le 13r$ (a loose constant).
+
+\step{Insertion in a context.} For an earlier setting with projection $A$ and copy $M$ use $D=AM+(I-A)(I-M)$. Then $[D,B]=(2M-I)[A,B]$. Summing over both answers of $B$ and over all other requested spectators gives $\sum_z\|[D,Q_z]\psi\|^2=2K^2$. Hence
+\[
+ \left(\sum_z\|(I-D)Q_z\psi\|^2\right)^{1/2}
+ \le \|(I-D)\psi\|+\sqrt2K\le(1+13\sqrt2)r.
+\]
+The estimate for $K$ is symmetric in the two settings even when the observed comparison uses just one orientation. Applying the triangle inequality before squaring in (2) yields
+\[
+ \tv\le 2(2+13\sqrt2)\sqrt T\le41\sqrt T.
+\]
+
+\step{Sharpness for binary spectator tests with an extra flag site.} Move the flag of page 6 to one additional spectator with a single setting, so the original tested spectators report only signs. The partner retains its flag. This extra site adds zero to $T$. Give perfect single copies. For unmatched bits use the true joint conjunction on the partner. For a matched pair take the copy of the first bit as the conjunction. One leakage is zero and the other is $t^2/2$. The mass deficit is nonpositive. Averaging preserves the required budgets. The same game checks the flag site and gives the same lower bound.
+\entry{The extra flag can also be encoded by several one-setting binary spectators. The original partner still reports multiple outcomes.}
+
+\page{Limits, noise and seed budgets}
+\step{Arbitrary menus.} Allow arbitrary sets of finite-outcome measurements, arbitrary spectator sets and only finite observed contexts. Define $d_s$ by the supremum of the page 5 expression over nonempty finite submenus, with value zero for an empty menu. Interpret sums of nonnegative numbers by finite subsums. If $\sum_s d_s$ is finite, the pair tests imply one common worst-context bound $\sqrt{8\sum_s d_s}$ with unrestricted classical randomness.
+
+Here are the compactness details. Take the product of all spectator answer sets with the state space of the unital $C^*$-algebra generated by the actual Alice and original partner operators. Use the product topology and the weak-star topology respectively. These are compact Hausdorff spaces. Conditional vector states in the construction restrict to this algebra. A regular probability measure on the product specifies a classical record and a conditional state. Integrands for finite events are continuous, being cylinder indicators times state evaluations. The space of such measures is weak-star compact by the representation theorem for positive functionals on continuous functions. Every finite collection of closed TV constraints is feasible by the finite construction, padding unused answers arbitrarily. Compactness proves simultaneous feasibility. Conditional states admit commuting representations by GNS. One can also impose exact preservation of all Alice--partner marginals. This argument gives no uniform bound on the finite seed size.
+
+\step{Worst-case extension.} Define $T$ as the supremum of the finite-submenu totals. The same two bounds hold for the supremum of optimal errors over strategies and finite output alphabets. For the lower bound, embed any finite example from page 6. Give all extra spectator settings a constant answer. A pair test involving just one old setting copies that one perfectly and supplies the constant answer for the other. Every simulation restricts to a simulation of the finite game with at most the same worst error. Take the supremum over finite examples.
+
+\step{Noise.} If a candidate table is within rowwise TV $\delta_x$ of a table with the tested extension, add $\delta_x$ to the error on row $x$. For a mixture of certified extensions with input-independent weights $\lambda_b$ the randomized simulation has error at most $\sum_b\lambda_b\sqrt{56T_b}\le\sqrt{56\sum_b\lambda_bT_b}$. The designated partner may vary with $b$. A visible fraction $t$ of an extension mixed with a perfectly simulable background costs at most $t\sqrt{56T}$ when the decomposition is given.
+
+\step{Limited seeds.} In the finite construction let $\tau_N$ be the mass outside the $N$ largest record probabilities. Retain those records and renormalize. For $N\ge1$ the additional TV cost is at most $\tau_N$, by contraction of TV under a stochastic kernel. The same truncation works on a combined list of branch and record pairs. Neither order optimization nor this truncation establishes optimal cost at fixed $N$.
+\entry{The noisy tests are sufficient certificates. The exact zero-error completion criterion follows in the other direction by sampling deterministic spectator lists and reporting each queried pair from the lists.}
+
+\page{Verification and related results}
+\step{Prior ingredients.} The quantum union estimate is related to X. Gao, \emph{Quantum union bounds for sequential projective measurements}, \arx{1410.5688}, and R. O'Donnell and R. Venkateswaran, \emph{The Quantum Union Bound made easy}, \arx{2103.07827}, Theorems 1.1--1.3. The use of sequential measurements to extract a classical strategy from approximate commutation has precedents in J. Kempe et al., \emph{Entangled games are hard to approximate}, \arx{0704.2903}. Consistency via additional questions also occurs in T. Ito, H. Kobayashi and K. Matsumoto, \arx{0810.0693}. The lower bound uses the classical CHSH inequality.
+
+These references supply background for the tools. The comparison here concerns simultaneous worst-context TV with an unmeasured quantum pair retained, and the dependence on the full list of error budgets. The literature check was selective. Priority is unresolved.
+
+\step{Lean correspondence.} At \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{\texttt{c3c429d}}, the module \src{SharedReverse}{CHSHSharedReverse} uses real inner products. Realification retains the relevant norms and real parts. The code uses a common finite alphabet, with zero projections available for padding.
+\begin{itemize}
+\item \texttt{overlap}, \texttt{Menu.pairing}, \texttt{Menu.reverse\_bound} and \texttt{Menu.prefix\_bound} check the path calculation and (1)--(2).
+\item \texttt{conditional}, \texttt{tv\_bound}, \texttt{total} and \texttt{observed} check the conditional and TV estimates, including the factor 56 given the comparison projections, errors and a vector refinement.
+\item \texttt{gap} and \texttt{absorb} check scalar steps only. The latter uses the weaker coefficient 10 in place of 8.
+\end{itemize}
+The dilation, passage from measured probabilities to the operator and refinement hypotheses, construction of the matching game, binary commutator argument, infinite extension and optimal-order proof are on paper. The complete theorem has not been formalized.
+
+{\footnotesize\begin{verbatim}
+lake build LeanSmallProblems.CHSHSharedReverse
+lake env lean scripts/chsh/Reverse.lean
+lake env leanchecker -v LeanSmallProblems.CHSHSharedReverse
+\end{verbatim}}
+The \href{\base/scripts/chsh/reverse.txt}{audit log} gives types and axiom reports for 14 declarations.
+\entry{Review priorities are the choice of comparison copies on page 5, the classical flag strategy on page 6 and the interference bound on page 7. No independent review has been recorded.}
+\label{last}
+\end{document}
