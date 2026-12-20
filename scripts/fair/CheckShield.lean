@@ -1,0 +1,29 @@
+import LeanSmallProblems.FairShieldPhase
+
+#print axioms FairMany.Atlas.Joint.universal.fair
+#print axioms FairMany.Atlas.Joint.guards.hit
+#print axioms FairMany.Atlas.Joint.guards.protect
+#print axioms FairMany.Atlas.Joint.guards.solve
+#print axioms FairMany.Atlas.Joint.choose_best
+#print axioms FairMany.Atlas.Joint.serial_stock
+#print axioms FairMany.Atlas.Joint.serial
+#print axioms FairMany.Atlas.Joint.triple_size
+#print axioms FairMany.Atlas.Joint.stock_room
+#print axioms FairMany.Atlas.Joint.guards.wide
+#print axioms FairMany.Atlas.Joint.price
+#print axioms FairMany.Atlas.Joint.wide.fair
+#print axioms FairMany.Atlas.Joint.simultaneous
+#print axioms FairMany.Atlas.Joint.all_tests
+#print axioms FairMany.Atlas.Joint.full_groups
+#print axioms FairMany.Atlas.Joint.surplus
+#print axioms FairMany.Atlas.Joint.ratio
+#print axioms FairMany.Atlas.Joint.rescue
+#print axioms FairMany.Atlas.Joint.any_groups
+#print axioms FairMany.Atlas.Joint.necessary
+#print axioms FairMany.Atlas.Joint.edge_iff
+#print axioms FairMany.Atlas.Joint.enough
+#print axioms FairMany.Atlas.Joint.gap
+#print axioms FairMany.Atlas.Joint.phase
+#print axioms FairMany.Atlas.Joint.finite_phase
+#print axioms FairMany.Atlas.Joint.arity
+#print axioms FairMany.Atlas.Joint.gain

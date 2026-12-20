@@ -352,6 +352,12 @@ public import LeanSmallProblems.FairJointIndividual
 public import LeanSmallProblems.FairJointScale
 public import LeanSmallProblems.FairJointSmall
 public import LeanSmallProblems.FairJointRegion
+public import LeanSmallProblems.FairShieldPool
+public import LeanSmallProblems.FairShieldSerial
+public import LeanSmallProblems.FairShieldCount
+public import LeanSmallProblems.FairShieldRange
+public import LeanSmallProblems.FairShieldEdge
+public import LeanSmallProblems.FairShieldPhase
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
