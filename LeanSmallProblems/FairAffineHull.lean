@@ -29,12 +29,25 @@ lemma contact {b : ℕ} (h : 2 * (s + 1) ≤ b) :
     peak (s + 2) b = s + 1 := by
   unfold peak; omega
 
-lemma ray_fails (v : ℕ) :
-    ¬ certified s (turn s + 2 * v) (corner s + (2 * s + 1) * v) := by
-  obtain ⟨r,h,p⟩ := turn_id s
-  unfold certified
-  rw [contact (by omega : 2 * (s + 1) ≤ turn s + 2 * v)]
-  have e : turn s + 2 * v + 1 - (s + 1) + s = turn s + 2 * v := by omega
+namespace Hull
+
+variable {D K z : ℕ}
+
+/-- A product bound together with a linear bound of adjustable intercept. -/
+def accept (z s d k : ℕ) :=
+  (d ≤ k ∧ peak (s + 2) d * (d + 1 - peak (s + 2) d) ≤ k + 2) ∨
+    (2 * s + 1) * d + 2 ≤ 2 * k + z
+
+abbrev Contact (s z D K : ℕ) :=
+  2 * K + z = (2 * s + 1) * D + 1 ∧
+    K + 3 + (s + 1) * s = (s + 1) * D ∧ 2 * (s + 1) ≤ D
+
+lemma ray_fails (idn : Contact s z D K) (v : ℕ) :
+    ¬ accept z s (D + 2 * v) (K + (2 * s + 1) * v) := by
+  obtain ⟨r,h,p⟩ := idn
+  unfold accept
+  rw [contact (by omega : 2 * (s + 1) ≤ D + 2 * v)]
+  have e : D + 2 * v + 1 - (s + 1) + s = D + 2 * v := by omega
   have t := congrArg ((s + 1) * ·) e
   rw [Nat.mul_add (s + 1) _ s] at t
   push Not
@@ -43,17 +56,17 @@ lemma ray_fails (v : ℕ) :
     nlinarith
   nlinarith
 
-lemma unit_fails (hs : 1 ≤ s) : ¬ certified s 2 1 := by
-  unfold certified; omega
+lemma unit_fails (zs : z ≤ s) (hs : 1 ≤ s) : ¬ accept z s 2 1 := by
+  unfold accept; omega
 
 /-- Every small rejected point is below the chord from (2,1) to
 (turn,corner), by interpolation for the active quadratic branch. -/
-lemma small_hull (hs : 1 ≤ s) (bad : ¬ certified s d k) (hk : 0 < k)
-    (le : d ≤ turn s) :
-    2 ≤ d ∧ ((turn s : ℝ) - 2) * ((k : ℝ) - 1) ≤
-      ((d : ℝ) - 2) * ((corner s : ℝ) - 1) := by
-  obtain ⟨r,h,p⟩ := turn_id s
-  unfold certified at bad
+lemma small_hull (idn : Contact s z D K) (hs : 1 ≤ s) (bad : ¬ accept z s d k) (hk : 0 < k)
+    (le : d ≤ D) :
+    2 ≤ d ∧ ((D : ℝ) - 2) * ((k : ℝ) - 1) ≤
+      ((d : ℝ) - 2) * ((K : ℝ) - 1) := by
+  obtain ⟨r,h,p⟩ := idn
+  unfold accept at bad
   push Not at bad
   let q := peak (s + 2) d
   have qle : q ≤ s + 1 := by unfold q peak; omega
@@ -65,12 +78,12 @@ lemma small_hull (hs : 1 ≤ s) (bad : ¬ certified s d k) (hk : 0 < k)
     rcases (show d = 0 ∨ d = 1 by omega) with e | e <;> rw [e] at b <;>
       simp at b
   refine ⟨low,?_⟩
-  have lt : 2 < turn s := by unfold turn; omega
-  have large : turn s ≤ corner s + 1 := by nlinarith [Nat.le_mul_of_pos_left (turn s) hs]
-  have k1 : (turn s : ℝ) ≤ corner s + 1 := by exact_mod_cast large
+  have lt : 2 < D := by omega
+  have large : D ≤ K + 1 := by nlinarith [Nat.le_mul_of_pos_left D hs]
+  have k1 : (D : ℝ) ≤ K + 1 := by exact_mod_cast large
   have dl : (2 : ℝ) ≤ d := by exact_mod_cast low
-  have dr : (d : ℝ) ≤ turn s := by exact_mod_cast le
-  have tl : (2 : ℝ) < turn s := by exact_mod_cast lt
+  have dr : (d : ℝ) ≤ D := by exact_mod_cast le
+  have tl : (2 : ℝ) < D := by exact_mod_cast lt
   by_cases dk : d ≤ k
   · have atd : (k : ℝ) ≤ q * ((d : ℝ) + 1 - q) - 3 := by
       have e := bad.1 dk
@@ -79,13 +92,13 @@ lemma small_hull (hs : 1 ≤ s) (bad : ¬ certified s d k) (hk : 0 < k)
       rw [Nat.cast_mul,Nat.cast_sub dq] at f
       push_cast at f
       linarith
-    have right : (q : ℝ) * ((turn s : ℝ) + 1 - q) - 3 ≤ corner s := by
+    have right : (q : ℝ) * ((D : ℝ) + 1 - q) - 3 ≤ K := by
       have h' := congrArg (Nat.cast : ℕ → ℝ) h
       push_cast at h'
       have c : (q : ℝ) ≤ s + 1 := by exact_mod_cast qle
-      have t : 2 * ((s : ℝ) + 1) ≤ turn s := by exact_mod_cast p
+      have t : 2 * ((s : ℝ) + 1) ≤ D := by exact_mod_cast p
       nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ s + 1 - (q : ℝ))
-        (by linarith : (0 : ℝ) ≤ turn s - (s : ℝ) - q)]
+        (by linarith : (0 : ℝ) ≤ D - (s : ℝ) - q)]
     have left : (q : ℝ) * (3 - (q : ℝ)) - 3 ≤ 1 := by
       nlinarith [sq_nonneg ((q : ℝ) - 3 / 2)]
     linarith [mul_le_mul_of_nonneg_left atd (sub_nonneg.mpr tl.le),
@@ -95,56 +108,80 @@ lemma small_hull (hs : 1 ≤ s) (bad : ¬ certified s d k) (hk : 0 < k)
   linarith [mul_le_mul_of_nonneg_left e (sub_nonneg.mpr tl.le),
     mul_le_mul_of_nonneg_left k1 (sub_nonneg.mpr dl)]
 
-def envelope (s : ℕ) (x y : ℝ) :=
-  x + y < 2 ∧ x + y * corner s < turn s ∧ y * (2 * (s : ℝ) + 1) ≤ 2
+def envelope (s D K : ℕ) (x y : ℝ) :=
+  x + y < 2 ∧ x + y * K < D ∧ y * (2 * (s : ℝ) + 1) ≤ 2
 
-theorem envelope_iff (hs : 1 ≤ s) :
-    envelope s x y ↔
-      ∀ d k : ℕ, 0 < k → (d : ℝ) ≤ x + y * k → certified s d k := by
+theorem envelope_iff (idn : Contact s z D K) (zs : z ≤ s) (hs : 1 ≤ s) :
+    envelope s D K x y ↔
+      ∀ d k : ℕ, 0 < k → (d : ℝ) ≤ x + y * k → accept z s d k := by
   constructor
   · rintro ⟨l,r,v⟩ d k hk b
     by_contra bad
-    have lt : 2 < turn s := by unfold turn; omega
-    have tl : (2 : ℝ) < turn s := by exact_mod_cast lt
+    have lt : 2 < D := by have := idn.2.2; omega
+    have tl : (2 : ℝ) < D := by exact_mod_cast lt
     have one : (1 : ℝ) ≤ k := by exact_mod_cast hk
     have lo : (2 : ℝ) ≤ d := by
-      by_cases le : d ≤ turn s
-      · exact_mod_cast (small_hull hs bad hk le).1
+      by_cases le : d ≤ D
+      · exact_mod_cast (small_hull idn hs bad hk le).1
       exact_mod_cast (by omega : 2 ≤ d)
     have yp : 0 < y := by
       by_contra! z
       nlinarith
-    rcases le_total d (turn s) with sm | lg
-    · have h := (small_hull hs bad hk sm).2
-      have dr : (d : ℝ) ≤ turn s := by exact_mod_cast sm
+    rcases le_total d (D) with sm | lg
+    · have h := (small_hull idn hs bad hk sm).2
+      have dr : (d : ℝ) ≤ D := by exact_mod_cast sm
       rcases lo.eq_or_lt with eq | e
       · have f : (k : ℝ) ≤ 1 := by nlinarith
         nlinarith
       linarith [mul_le_mul_of_nonneg_left b (sub_nonneg.mpr tl.le),
         mul_le_mul_of_nonneg_left h yp.le, mul_le_mul_of_nonneg_left l.le (sub_nonneg.mpr dr),
         mul_lt_mul_of_pos_left r (sub_pos.mpr e)]
-    have big : (turn s : ℝ) ≤ d := by exact_mod_cast lg
-    have cost : 2 * k ≤ (2 * s + 1) * d + 1 := by
-      unfold certified at bad
+    have big : (D : ℝ) ≤ d := by exact_mod_cast lg
+    have cost : 2 * k + z ≤ (2 * s + 1) * d + 1 := by
+      unfold accept at bad
       omega
     have w := Nat.cast_le (α := ℝ) |>.mpr cost
-    have u := congrArg (Nat.cast : ℕ → ℝ) (turn_id s).1
+    have u := congrArg (Nat.cast : ℕ → ℝ) (idn).1
     push_cast at w u
     linarith [mul_le_mul_of_nonneg_left w yp.le,congrArg (y * ·) u,
       mul_le_mul_of_nonneg_right v (sub_nonneg.mpr big)]
   intro h
   have hit (t : ℕ) :
-      x + y * ((corner s : ℝ) + (2 * (s : ℝ) + 1) * t) < turn s + 2 * (t : ℝ) := by
+      x + y * ((K : ℝ) + (2 * (s : ℝ) + 1) * t) < D + 2 * (t : ℝ) := by
     by_contra! e
-    exact ray_fails t (h _ _ (by unfold corner; omega) (by push_cast; linarith))
+    have pos : 0 < K := by nlinarith [idn.1,idn.2.2]
+    exact ray_fails idn t (h _ _ (by omega) (by push_cast; linarith))
   have u : x + y < 2 := by
     by_contra! b
-    exact unit_fails hs (h _ _ (by omega) (by push_cast; linarith))
+    exact unit_fails zs hs (h _ _ (by omega) (by push_cast; linarith))
   have v : y * (2 * (s : ℝ) + 1) - 2 ≤ 0 := by
-    apply per_unit (y := turn s - x - y * corner s)
+    apply per_unit (y := D - x - y * K)
     intro t _
     linarith [hit t]
   exact ⟨u,by simpa using hit 0,by linarith⟩
+
+end Hull
+
+lemma ray_fails (v : ℕ) :
+    ¬ certified s (turn s + 2 * v) (corner s + (2 * s + 1) * v) :=
+  Hull.ray_fails (s := s) (z := 0) (D := turn s) (K := corner s) (turn_id s) v
+
+lemma unit_fails (hs : 1 ≤ s) : ¬ certified s 2 1 :=
+  Hull.unit_fails (Nat.zero_le s) hs
+
+lemma small_hull (hs : 1 ≤ s) (bad : ¬ certified s d k) (hk : 0 < k)
+    (le : d ≤ turn s) :
+    2 ≤ d ∧ ((turn s : ℝ) - 2) * ((k : ℝ) - 1) ≤
+      ((d : ℝ) - 2) * ((corner s : ℝ) - 1) :=
+  Hull.small_hull (z := 0) (turn_id s) hs bad hk le
+
+def envelope (s : ℕ) (x y : ℝ) :=
+  x + y < 2 ∧ x + y * corner s < turn s ∧ y * (2 * (s : ℝ) + 1) ≤ 2
+
+theorem envelope_iff (hs : 1 ≤ s) :
+    envelope s x y ↔
+      ∀ d k : ℕ, 0 < k → (d : ℝ) ≤ x + y * k → certified s d k :=
+  Hull.envelope_iff (turn_id s) (Nat.zero_le s) hs
 
 /-- Applies directly to the original problem, without extra hypotheses
 on how agents rank incomparable bundles. -/

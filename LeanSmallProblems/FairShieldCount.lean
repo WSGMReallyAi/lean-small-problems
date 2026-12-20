@@ -26,13 +26,13 @@ lemma triple_size (x : Feasible X) (l : live X = univ)
     ncard_insert_of_notMem (by simp [ij,ip]),ncard_pair jp] at a
   omega
 
-lemma stock_room (x : Feasible X) (j : I) (S : Set I) (off : j ∉ S)
-    (one : {i ∈ S | X i ⊆ V}.ncard ≤ 1)
-    (stock : Nat.card G + 1 ≤ V.ncard + k + S.ncard) :
+lemma stock_count {b : ℕ} (x : Feasible X) (j : I) (S : Set I) (off : j ∉ S)
+    (one : {i ∈ S | X i ⊆ V}.ncard ≤ b)
+    (stock : Nat.card G + b ≤ V.ncard + k + S.ncard) :
     (X j).ncard - k ≤ (X j ∩ V).ncard := by
   classical
   let D := {i ∈ S | ¬ X i ⊆ V}
-  have large : S.ncard ≤ D.ncard + 1 := by
+  have large : S.ncard ≤ D.ncard + b := by
     have eq : S \ D = {i ∈ S | X i ⊆ V} := by ext; simp [D]
     have c := ncard_sdiff_add_ncard_of_subset (show D ⊆ S from fun _ p ↦ p.1)
     rw [eq] at c
@@ -53,6 +53,12 @@ lemma stock_room (x : Feasible X) (j : I) (S : Set I) (off : j ∉ S)
   have c := ncard_inter_add_ncard_sdiff_eq_ncard (X j) V
   have v := ncard_le_card V
   omega
+
+lemma stock_room (x : Feasible X) (j : I) (S : Set I) (off : j ∉ S)
+    (one : {i ∈ S | X i ⊆ V}.ncard ≤ 1)
+    (stock : Nat.card G + 1 ≤ V.ncard + k + S.ncard) :
+    (X j).ncard - k ≤ (X j ∩ V).ncard := by
+  exact stock_count x j S off one stock
 
 def wide (k r : ℕ) (u : I → Set G → R) (Y : I → Set G) :=
   ∀ X, Feasible X → live X = univ → ∀ j (O : Set I), r ≤ (O \ {j}).ncard →
