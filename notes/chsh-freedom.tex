@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,enumitem,fancyhdr,booktabs,tabularx}
+\usepackage[scaled=.91]{helvet}
+\usepackage{titlesec,tikz}
+\definecolor{ink}{HTML}{162F46}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{mist}{HTML}{EBF5F2}
+\definecolor{muted}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Which visibilities can vary independently?},pdfauthor={WSGMReallyAi | Research draft}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\newcommand{\rev}{76bb4cda18cb19a7d1a44c8c1b574677351cd055}
+\newcommand{\base}{https://github.com/WSGMReallyAi/lean-small-problems/blob/\rev}
+\newcommand{\src}[2]{\href{\base/LeanSmallProblems/CHSH#1.lean}{\texttt{#2}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\bspan}{\operatorname{span}}
+\newcommand{\sq}[1]{\|#1\|^2}
+\newcommand{\step}[1]{\par\smallskip\noindent{\color{ink}\bfseries #1}\enspace}
+\newcommand{\barbox}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\medskip}
+\newcommand{\entry}[1]{\par\vfill{\color{teal}\hrule height .45pt}\vspace{4pt}{\raggedright\footnotesize\sffamily\color{muted}NOTES\enspace / \enspace #1\par}}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{teal}\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{12pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM INFORMATION\quad\textcolor{teal}{/}\quad CLIFFORD CORRELATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}INDEPENDENT VISIBILITIES}
+\fancyfoot[L]{\sffamily\small\color{muted}WSGMReallyAi\quad\textcolor{teal}{/}\quad Research draft}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace / \pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=1.8em,itemsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\capq}{q}
+\newcommand{\dist}{\operatorname{dist}}
+
+\newcommand{\sw}{\mathrm{sw}}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\U}{\mathbb D}
+\newcommand{\row}{\mathbf b}
+\newcommand{\spn}{\operatorname{span}_{\mathbb F_2}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\A}{\mathcal A}
+\newcommand{\noise}{\href{https://github.com/WSGMReallyAi/lean-small-problems/blob/a185e5e/notes/chsh-noise.pdf}{\emph{Visibility, error and the choice of a quantum receiver}}}
+\begin{document}
+{\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad FULL BINARY OUTPUT LAWS}\par
+{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Which visibilities can vary\\[3pt] independently?\par}
+\medskip
+{\large A binary rank criterion for a shared choice of quantum partner\par}
+\medskip
+
+Consider an experiment in which Alice measures in every unit direction. A shared classical seed selects at most one receiver as her quantum partner. At each joint setting of the receivers, we prescribe a direction for the full product correlation and allow its magnitude to vary. All proper marginals of the target law are uniform.
+
+\step{Independent controls.}
+Suppose all designated rows can simultaneously reach visibility one while any prescribed zeros hold. Keep some of these rows fixed. On each remaining row ask for an independent interval ending at one. The following three demands are equivalent, with the same eligible list and the same zero constraints.
+\barbox{\begin{itemize}[leftmargin=1.4em,itemsep=3pt,topsep=0pt]
+\item Each adjustable row can be lowered a little on its own while the others stay at one.
+\item All the intervals are jointly feasible.
+\item Every adjustable row can be varied independently over the whole signed interval $[-1,1]$.
+\end{itemize}}
+Theorem 1 tests these conditions by linear algebra over $\F$. A simultaneous extension can even use the same single quantum partner for the entire box. The strategy is allowed to depend on the requested vector of visibilities.
+
+\step{Away from the upper endpoint.}
+Theorem 2 gives a support-function test for arbitrary affine parameter boxes and TV tolerances. For a two-receiver cycle of $n$ observed pairs with collinear directions, there are two explicit thresholds. The whole box $[0,h]^n$ is feasible in the one-partner model precisely for
+\[
+ h\le 1-\frac1{n-1}.
+\]
+Allowing unrestricted quantum resources raises the threshold to $\cos(\pi/(2(n-1)))$. On four pairs this gives $2/3$ versus $\sqrt3/2$. We also give the exact maximum approximation error over the box.
+\entry{Pages 2--4 give the endpoint classification. Page 5 covers general intervals. Pages 6--9 compare models and quantify loss. Page 10 gives a stability bound. Page 11 records the Lean scope. No priority claim is made.}
+
+\page{Rows, settings and local signs}
+There are finitely many receivers indexed by $i=1,\ldots,m$, with $m\ge1$. Let $s=(s_i)_i$ be a joint setting, called a row. Alice chooses a unit vector $x$ in a nonzero finite-dimensional real inner product space. The outputs $a,b_i$ are signs. For a unit-ball-valued table $V$, prescribe
+\[
+ P_V(a,b\mid x,s)=2^{-m-1}\left(1+a\prod_i b_i\,\ip{x}{V_s}\right).
+\]
+For instance, in the plane $V_s=t_s\exp(\ii\sum_i\theta_{i,s_i})$ allows a separate visibility at each row. For $|t_s|\le 1$ these choices yield nonnegative nonsignaling probabilities. Their realization by quantum measurements needs a separate argument. This family is more general than visibility from a single white-noise mixture.
+
+\step{The simulator.}
+The list $D$ of eligible receivers is nonempty and fixed. A seed sampled before any input selects $k\in D$, a unit state, Alice's self-adjoint linear Clifford representation and binary effects at $k$ commuting with Alice. Other receivers use deterministic local signs given the seed. There is no communication. For finite menus the feasible vector tables form the convex hull $K_D$ of atoms
+\[
+ U_s=u(s_k)\prod_{i\ne k}d_i(s_i),\qquad \|u(y)\|\le1,\quad d_i(y)=\pm1 .
+\]
+In fact the best worst-input total variation error on any prescribed rows $R$ equals
+\[
+ \tfrac12\min_{U\in K_D}\max_{s\in R}\|V_s-U_s\|.            \tag{1}
+\]
+For finite menus absorb local coins into the seed. Full product expectations give the lower bound by linearity in $x$ and the factor two between a sign mean and TV. Conversely a maximally entangled Clifford pair realizes the vectors $u$. Independent uniform sign flips at each receiver, with their product applied at Alice, preserve the full product and uniformize every proper marginal. See \noise, p.~2. Only rows in $R$ are tested. All other inputs still have local responses.
+
+\step{Incidence vectors.}
+Use one binary coordinate for every pair $(i,y)$ of receiver and local setting. With $e_{i,y}$ its basis vector define
+\[
+ \row_s=\sum_i e_{i,s_i},\quad L(S)=\spn\{\row_s:s\in S\}.
+\]
+A product of local signs is exactly $M_s=(-1)^{\ell(\row_s)}$ for a binary linear functional $\ell$. It preserves the simulator class by local relabeling. In particular $M=+1$ on $S$ and $M_r=-1$ are possible precisely when $\row_r\notin L(S)$.
+\entry{For infinite menus take the algebraic direct sum for the incidence space. We distinguish finite seed mixtures from arbitrary probability measures on branch choices on page 4.}
+
+\page{A classification at full visibility}
+Let $S$ be rows with prescribed unit vectors $T_s$. Let $F\subseteq S$ be adjustable. On $S\setminus F$ keep $V_s=T_s$, and on $F$ ask for $V_s=t_sT_s$ with $\ell_s\le t_s\le1$, $-1\le\ell_s<1$. Fix $V=0$ on a disjoint set $Z$. Rows outside $S\cup Z$ are free. The model may adapt to the whole vector $t$, independently of the experimental settings.
+
+\barbox{\textbf{Theorem 1.} Every combination is feasible if and only if
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=3pt]
+\item one atom with owner in $D$ agrees with $T$ on $S$,
+\item $\row_r\notin L(S\setminus\{r\})$ for each $r\in F$,
+\item $\row_z\notin L(S)$ for each $z\in Z$.
+\end{enumerate}
+For finite $F,Z$ a finite mixture suffices even when $S$ is infinite. For arbitrary $F,Z$ allow general seed measures as on page 4.}
+
+\step{Rigidity.}
+Any atom in a positive-weight decomposition of a table agreeing with a unit target on a row must itself agree there, by strict convexity of the ball. Thus the all-one choice implies (i).
+
+Suppose $\row_r\in L(H)$ and two atoms agree on $H$ with unit values there. Each setting $r_i$ occurs in some row of $H$ by the $(i,r_i)$ coordinate. Both atoms therefore have unit values on $r$, even if their owners differ. Choose any odd map $c$ from the unit sphere to $\{\pm1\}$. Applied to the values of either atom on $H\cup\{r\}$ this gives a product of local signs, by absorbing $c(u(s_k))$ at the owner. The two products agree on $H$ and hence at $r$ by linearity over $\F$. Odd maps separate distinct unit vectors by choosing signs on antipodal pairs. Thus the atom values agree at $r$.
+
+Apply this first with $H=S$ to exclude a zero at any row in its span, and then with $H=S\setminus\{r\}$ to exclude any change of a forced row $r$. This proves necessity even if the list may change between requested tables, provided the anchor is accessible and the allowed owners stay in $D$.
+
+\step{Synthesis.}
+Start with the atom in (i). For each $r\in F$ take a local mask negative at $r$ and positive on $S\setminus\{r\}$. Apply it with probability $(1-t_r)/2$. The resulting mean at $r$ is multiplied by $t_r$. For each $z\in Z$ apply a mask negative at $z$ and positive on $S$ with probability $1/2$. These last operations preserve previously created zeros. None changes the owner.
+\entry{\src{SharedIncidence}{Freedom.incidence\_iff} proves the equivalence for finite $F,Z$ from the physical law on the observed rows. The quantifiers allow every $\ell_s$ in the stated range.}
+
+\page{Extracting the free coordinates}
+\step{Checking the anchor.}
+For a proposed owner $k$, first check that the unit directions on each fiber $s_k=y$ agree up to sign. Pick one representative $v_y$ and write $T_s=(-1)^{a_s}v_{s_k}$. Then solve the binary linear equations $\ell(\row_s)=a_s$ for $s\in S$. A solution absorbs the owner's sign into $v_y$ and gives an atom. Conversely every atom yields a solution. This is a complete check of (i), including repeated directions.
+
+\step{Maximum size.}
+Given a feasible all-one anchor including the zero constraints, the largest simultaneously adjustable set while the others stay fixed consists of all rows whose deletion lowers the rank. If unselected rows may instead be completed arbitrarily and there are no prescribed zeros, the maximum is $\dim L(S)$ for finite $S$. Take any row basis. Any larger selectable set has a dependency. More generally with fixed unit rows $H$, selectable rows must be independent modulo $L(H)$.
+
+On a full Cartesian product with $n_i$ choices at each site, the rank is
+\[
+                       1+\sum_i(n_i-1).
+\]
+Take one reference row and every single-site change. Subtracting the reference gives independent differences on disjoint site blocks and spans all differences. If at least two sites vary, every row lies in a four-row rectangle summing to zero. No single row can then be lowered while the entire rest stays saturated. This is compatible with the rank formula, which allows completion outside the selected basis.
+
+\step{Varying the directions as well.}
+When the direction space has dimension at least two, an arbitrary unit-ball vector can be requested independently at each row of $F$ with all other rows unspecified exactly when some $k\in D$ is injective on $F$ as a coordinate projection. Sufficiency uses $u(s_k)=V_s$. For finite $F$, prescribe pairwise distinct rays and apply saturation. For infinite $F$ use the finiteness of $D$: if each $k$ fails, select a colliding pair for each $k$ and test their finite union.
+
+\step{Arbitrary setting sets.}
+Allow probability measures on the compact product of disk and sign choices, with a finite disjoint union over owners. For necessity, each finite set of saturated rows imposes a nonempty closed set of matching atoms, so compactness gives a common atom. Every span obstruction uses only finitely many rows. For sufficiency, enforce each finite collection by page 3 and apply compactness of the probability measures to the closed row constraints. This keeps the same owner. It imposes no bound on seed support.
+\entry{When the target rays come from GHZ phases the anchor test concerns the entire prescribed set. A change in the visibility pattern can leave the class of physical GHZ preparations even if it still defines a probability law.}
+
+\page{Arbitrary intervals and tolerances}
+On finite menus take an affine family $V(z)=T+\sum_i z_i B_i$, $|z_i|\le r_i$. A shifted interval is absorbed into $T$. Assume the targets are in the unit ball rowwise. Let $f$ be a real linear test on tables, with norm dual to $\max_s\|V_s\|$, and put $h_D(f)=\max_U f(U)$ over atoms allowed by $D$.
+
+\barbox{\textbf{Theorem 2.} For a nonnegative TV tolerance $\delta$ and budget $k$, one list works for the entire box exactly when there is a nonempty $D$ of size at most $k$ such that
+\[
+                f(T)+\sum_i r_i|f(B_i)|\le h_D(f)+2\delta\|f\|
+                     \qquad\text{for all } f.                 \tag{2}
+\]
+The seed distribution and measurements can follow $z$.}
+
+\step{Proof.}
+For each fixed $z$, separate $V(z)$ from $K_D$ plus the radius-$2\delta$ ball as in (1). With $D$ fixed, the two universal quantifiers over $z$ and $f$ commute. Maximizing each scalar coordinate with the sign of $f(B_i)$ gives (2). For partial observations first project the atoms onto the observed coordinates. For infinitely many settings the finite tests suffice by compactness as on page 4.
+
+\step{Single-parameter range.}
+On a line $V(t)=T+tB$, write $c_f=h_D(f)+2\delta\|f\|-f(T)$. Every test with $f(B)=0$ must have $c_f\ge0$. Subject to those constraints and the unit-ball condition, the exact range is
+\[
+ \sup_{f(B)<0}\frac{c_f}{f(B)}
+       \ \le\ t\ \le\
+ \inf_{f(B)>0}\frac{c_f}{f(B)} .
+\]
+With a choice of lists the allowed range is a union of such intervals. A common list for a whole interval has to cover it by itself.
+
+\step{One simulation fixed in advance.}
+If the very same law must work for every $z$, the order of quantifiers changes. For rowwise scalar intervals $[\ell_s,h_s]$ along unit $T_s$, this means finding one $U\in K_D$ with both endpoint distances from $U_s$ at most $2\delta$ at each row. Necessity follows by the moment bound and sufficiency by the same parity randomization. In particular exact agreement with two different target laws is impossible.
+\entry{\src{SharedBox}{Ranges.robust\_budget\_iff} and \src{SharedBox}{Ranges.line\_iff} prove the finite-table test and the line inequalities with general support prices. The proof uses ordinary convex separation.}
+
+\page{Exact distance on a single dependency}
+Take $n$ rows with a single binary dependency involving all $n$ rows. Their sum is zero and every proper subset is independent. Thus $n$ is even. Prescribe $V_i=t_i e$ along one unit vector $e$, $0\le t_i\le1$. Set $p_i=1-t_i$. All untested rows can follow.
+
+\barbox{\textbf{Theorem 3.} For every nonempty list the optimal worst-row TV error is
+\[
+ E(t)=\frac{1}{2n}\max_i\left[p_i-\sum_{j\ne i}p_j\right]_+.
+\]
+The worst error over $\prod_i[\ell_i,h_i]\subseteq[0,1]^n$ equals
+\[
+ \frac{1}{2n}\max_i\left[1-\ell_i-\sum_{j\ne i}(1-h_j)\right]_+.
+\]}
+
+\step{The collinear slice.}
+Projection of an atom onto $e$ gives a product of signs with one scalar in $[-1,1]$ depending on the owner's input. Refining local randomness puts this in the convex hull of sign products. Conversely each sign product times $e$ is an atom for any owner. Orthogonal projection decreases error. By the single dependency the realizable signs are exactly the strings of product $+1$.
+
+\step{Support and distance.}
+For scalar weights $f_i$ put $q_i=|f_i|$. If the maximizing signs are permitted, the support is $\sum q_i$. Otherwise it is $\sum q_i-2\min q_i$, by flipping the cheapest sign. Only an odd number of negative coefficients can yield a positive excess. For any one of the negative indices $i$,
+\[
+ f\cdot t-h(f)
+ \le (\min_j q_j)\left[2-(1+t_i)-\sum_{j\ne i}(1-t_j)\right].
+\]
+Indeed all penalties $q_j(1-\operatorname{sign}(f_j)t_j)$ are nonnegative, and extra negative signs can only increase them. Under $\sum q_i\le1$ we have $\min q_i\le1/n$. For a positive bracket take equal magnitudes $1/n$ and just one negative sign at $i$. Equation (1) and separation prove the pointwise formula. Maximizing each bracket individually proves the box formula.
+
+\step{One coordinate.}
+With all other rows fixed, the allowed $p_i$ lie between
+$\max(0,\max_{j\ne i}(p_j-\sum_{k\ne i,j}p_k))$ and $\min(1,\sum_{j\ne i}p_j)$. Setting every other visibility to one forces the last one to be one as well.
+\entry{The support calculation uses the even-parity polytope and the forbidden-sign inequalities for one parity check. The TV conversion uses the full output model on page 2.}
+
+\page{Which boxes can quantum states realize?}
+Take two receivers, Bob and Charlie. Their local settings are the alternating vertices of a simple even cycle of length $n\ge4$. Each edge specifies one observed pair. The full cycle is the only nonempty even-degree edge subset, so Theorem 3 applies. Keep $V_i=t_i e$, $0\le t_i\le1$. Now allow unrestricted quantum correlations, including entanglement between Bob and Charlie.
+
+\barbox{\textbf{Theorem 4.} These laws admit a quantum realization on the observed pairs exactly when the lengths $\beta_i=\arccos t_i$ satisfy
+\[
+                  \beta_i\le\sum_{j\ne i}\beta_j\quad\text{for every }i.
+\]
+The entire box is quantum realizable with a strategy depending on its point precisely when $\arccos\ell_i\le\sum_{j\ne i}\arccos h_j$ for every $i$.}
+
+\step{Necessity.}
+Fix Alice's input at $e$. With state vector $w$, take real inner products of $B_y w$ and $A_e C_z w$. Commutation between sites gives the required edge entries $t_i$. The vectors have norm at most one and can be padded to unit length in mutually orthogonal new coordinates. Spherical distance obeys the triangle inequality along the other path between each edge's endpoints.
+
+\step{Spherical polygon.}
+For a chain of lengths in $[0,\pi/2]$ with sum $s$ and largest $b$, the possible endpoint distances within $[0,\pi/2]$ are
+\[
+             [\max(0,2b-s),\min(\pi/2,s)] .
+\]
+The bounds follow from triangle inequalities. For attainment start with one segment. If the previous interval is $[L,U]$ and the next length is $c$, distances from $|v-c|$ to $v+c$ occur in three real dimensions for each $v\in[L,U]$ by rotating the last arc. The union clipped at $\pi/2$ is $[\max(0,L-c,c-U),\min(\pi/2,U+c)]$, the updated interval. Taking the last edge as closing distance proves sufficiency of the polygon inequalities.
+
+\step{Sufficiency for the entire law.}
+Use a maximally entangled qubit pair between Bob and Charlie with transposed Pauli measurements on one side along these three-dimensional vectors. Alice independently uses a Clifford state with mean $\ip{x}{e}$, by choosing a representation with a $+1$ eigenvector of $\Gamma(e)$ and using that vector. Anticommutation makes all perpendicular means vanish. Uniformize proper marginals by common parity-preserving flips. This realizes every Alice input simultaneously. Monotonicity of $\arccos$ gives the box criterion.
+\entry{This is a cycle application of the vector representation of quantum correlators. The one-partner simulator excludes the Bob--Charlie entangled resource used in this construction.}
+
+\page{A sharp quantum separation}
+The one-partner criterion uses polygon lengths $1-t_i$, and the quantum criterion uses $\arccos t_i$. The largest common upper endpoints for the box $[0,h]^n$ are found by putting one edge at zero and all others at $h$.
+\[
+ h_{\rm one}=1-\frac1{n-1},\qquad
+ h_{\rm qm}=\cos\frac{\pi}{2(n-1)} .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=11cm,y=1cm,font=\small]
+\fill[mist] (0,0) rectangle (.666667,.66);
+\fill[teal!28] (.666667,0) rectangle (.8660254,.66);
+\fill[gray!14] (.8660254,0) rectangle (1,.66);
+\draw[ink] (0,0) rectangle (1,.66);
+\draw[teal,thick] (.666667,-.12)--(.666667,.83);
+\draw[teal,thick] (.8660254,-.12)--(.8660254,.83);
+\node[below] at (0,0) {$0$};
+\node[below] at (.666667,-.12) {$2/3$};
+\node[below] at (.8660254,-.12) {$\sqrt3/2$};
+\node[below] at (1,0) {$1$};
+\node at (.333,.33) {Both models cover the box};
+\node at (.76635,.33) {QM only};
+\node at (.933,.33) {\footnotesize Neither};
+\node[above] at (.5,.93) {Four observed pairs, common upper endpoint $h$};
+\end{tikzpicture}
+\end{center}
+
+\step{Maximum loss on the quantum region.}
+In fact the worst one-partner error over all nonnegative collinear quantum cycle data is exactly
+\barbox{\[
+ \max_{t\ {\rm quantum}} E(t)
+   =\frac{(n-1)\cos(\pi/(2(n-1)))-(n-2)}{2n}.
+\]}
+Fix the edge $i$ tested in Theorem 3. By concavity and monotonicity of cosine on $[0,\pi/2]$,
+\[
+ \sum_{j\ne i}t_j-t_i
+ \le(n-1)\cos\bigl(\beta_i/(n-1)\bigr)-\cos\beta_i .
+\]
+The derivative in $\beta_i$ is $\sin\beta_i-\sin(\beta_i/(n-1))\ge0$. Equality holds at $\beta_i=\pi/2$ with all other edges of length $\pi/(2(n-1))$. This is a quantum point by page 7.
+
+\step{A four-row witness.}
+For two settings each, take
+\[
+             (t_{ij})=\begin{pmatrix}\sqrt3/2&\sqrt3/2\\
+                                      \sqrt3/2&0\end{pmatrix}.
+\]
+Use planar angles $0,\pi/3$ for Bob and $\pi/6,-\pi/6$ for Charlie. This gives an exact worst-input TV loss of $(3\sqrt3-4)/16$. The maximization is restricted to nonnegative, collinear cycle data. The result does not bound general multipartite quantum laws.
+\entry{The thresholds apply to every combination in the specified box. Above a threshold some combinations can still be feasible. Endpoints are included in the corresponding feasible ranges.}
+
+\page{Allowing the sign to change}
+On the same cycle take $-1\le t_i\le 1$. For every sign string $\sigma$ with $\prod_i\sigma_i=-1$, put $a_i^\sigma=\sigma_i t_i$. The exact tests take a common form.
+\barbox{\[
+\begin{array}{rll}
+\text{One partner}&\displaystyle\sum_i(1-a_i^\sigma)\ge2 &\text{for all such }\sigma,\\[5pt]
+\text{Quantum}&\displaystyle\sum_i\arccos a_i^\sigma\ge\pi &\text{for all such }\sigma.
+\end{array}
+\]
+The optimal one-partner error is
+$\displaystyle E(t)=\frac{1}{2n}\max_{\sigma}\left[2-\sum_i(1-a_i^\sigma)\right]_+$.}
+
+\step{Proof.}
+The support proof on page 6 works with the exact signed penalties $q_i(1-a_i^\sigma)$, again taking equal magnitudes for equality. For quantum necessity, transport the edge signs along the cycle by changing the signs of the successive unit vectors. This produces a path from a vector to its antipode with lengths $\arccos a_i^\sigma$.
+
+For sufficiency relabel local outcomes to make every entry nonnegative except possibly one. This uses a sign product of even parity. If all entries are nonnegative, the single-minus tests give page 7. Otherwise close the chain with the negative edge. Its required length $\gamma>\pi/2$ is at most the sum of the other lengths by the test with a minus there. The shorter edges can attain $\gamma$. Indeed the chain interval on page 7 extends to $[\max(0,2b-s),\min(\pi,s)]$ when all segments have length at most $\pi/2$. In the induction the upper end for each $v$ becomes $\min(v+c,2\pi-v-c)$. Its maximum is $\min(\pi,U+c)$ since $L\le\pi/2\le\pi-c$. The lower end is unchanged and the union is connected by continuity. This gives the requisite unit vectors and hence the same full-law construction.
+
+\step{Intervals and worst loss.}
+For a box replace $a_i^\sigma$ by $\max(\sigma_i\ell_i,\sigma_i h_i)$ in each test and in the maximum-error formula. In particular $[-h,h]^n$ has thresholds $1-2/n$ and $\cos(\pi/n)$ respectively. The maximum loss over the signed collinear quantum cycle is
+\[
+             \frac{n\cos(\pi/n)-(n-2)}{2n}.
+\]
+To see this, decrease the signed angles to sum to $\pi$, which only increases the cosine sum. Averaging two angles $u,v$ of sum at most $\pi$ can only increase that sum of cosines, by the cosine addition formula. Iteratively averaging the largest and smallest converges to equal angles by the decrease in variance. Equality is attained by a chain of $n$ equal steps to the antipode with the last sign reversed.
+\entry{These signed tests recover the familiar chained Bell bounds. On four pairs the signed thresholds are $1/2$ and $1/\sqrt2$. The smaller region of nonnegative entries on page 8 has a different maximizing configuration.}
+
+\page{Stability without collinearity}
+Let $C$ be a nonempty finite collection of rows satisfying $\sum_{s\in C}\row_s=0$. Every local setting occurs an even number of times there. This allows several independent dependencies. Directions need not coincide.
+
+\barbox{\textbf{Proposition 5.} Every $W\in K_D$ satisfies, for $r\in C$,
+\[
+ \sqrt{1-\|W_r\|^2}\ \le\
+                 \sum_{s\in C\setminus\{r\}}\sqrt{1-\|W_s\|^2}.
+\]}
+
+\step{A deterministic comparison.}
+On these finite rows each atom can be refined into atoms with unit vectors, by writing each active response as a mixture of two opposite unit vectors. For a unit atom $U$, pair up rows using the same active setting. In each pair the values differ by a sign. The product of those pair signs is $+1$ since every spectator setting occurs evenly.
+
+Given two such atoms $U,V$, draw one vertex for each $U_s$ and each $V_s$. Join matched vertices within each layer by edges labeled by their relative signs. Join the two copies of each row by an unlabeled edge. The graph is a disjoint union of cycles, and the product of all edge signs, taking unlabeled edges positive, is $+1$.
+
+If the cycle through $r$ has positive sign product, follow the rest of this cycle from $U_r$ to $V_r$, transporting signs. The triangle inequality gives
+\[
+                         \|U_r-V_r\|\le\sum_{s\ne r}\|U_s-V_s\|.
+\]
+If its sign product is negative, another cycle has negative product too. Traversing that cycle transports a unit vector to its negative, so its unlabeled distances sum to at least two. This proves the same bound.
+
+\step{Variance and a noise floor.}
+Draw the two atoms independently from a decomposition of $W$. Take $L^2$ norms and use Minkowski's inequality with
+$\av\|U_s-V_s\|^2=2(1-\|W_s\|^2)$. This proves the proposition.
+
+If a target vanishes at $r$ and has unit norm on the remaining $n-1$ rows, a vector error $d\le1$ requires $1-d^2\le(n-1)^2(2d-d^2)$. Thus the TV error is at least
+\[
+ \frac1{2(M+\sqrt{M^2-M+1})},\qquad M=(n-1)^2.
+\]
+\entry{All sums in the comparison range over $C$. This necessary estimate is independent of dimension, list size and ray alignment. It need not be sharp. Equation (1) applies even with biased approximating marginals.}
+
+\page{Verification and context}
+\step{Lean correspondence.}
+At \href{https://github.com/WSGMReallyAi/lean-small-problems/tree/\rev}{revision \texttt{76bb4cd}}, \src{SharedFreedom}{Freedom.Partial} asks for one physical law matching the target on the observed rows at all unit Alice inputs. Branches can use different real inner product spaces in \texttt{Type 0}. Mixtures are finite. The receiver set is finite, the common setting type is arbitrary nonempty, and the real direction space is finite-dimensional.
+
+{\raggedright \src{SharedFreedom}{Freedom.forced} shows that a dependent row is determined by the saturated rows. \src{SharedFreedom}{Freedom.simultaneous} and \src{SharedFreedom}{Freedom.erase\_rows} implement mask mixtures. \src{SharedIncidence}{Freedom.incidence\_iff} proves Theorem 1 for finite $F,Z$. The saturated set itself can be infinite. The first condition uses an explicit atom. The fiber test and maximum-size interpretations on page 4 are given on paper.\par}
+
+\src{SharedBox}{Ranges.robust\_iff} and \src{SharedBox}{Ranges.robust\_budget\_iff} use arbitrary continuous linear tests on finite tables. A target family must be unit-ball-valued to interpret all its entries as probabilities. The support inequality itself is valid as a statement about the defining expressions without this hypothesis.
+
+\src{SharedPolygon}{Polygon.whole}, \src{SharedPolygon}{Polygon.intersects} and \src{SharedPolygon}{Polygon.distance\_iff} verify interval and distance statements for the abstract polygon cone. The identification with sign products, the spherical construction, the signed extension, the worst quantum loss and the variance bound are paper proofs. The unrestricted entangled source on page 7 is separate from the physical comparison class in Lean.
+
+\step{Reproduction.}
+The \href{\base/scripts/chsh/freedom.txt}{definition and axiom log} records 14 declarations. From the repository root in Bash run
+{\small\begin{verbatim}
+mods=(LeanSmallProblems.CHSHShared{Freedom,Incidence,Box,Polygon})
+lake build "${mods[@]}"
+lake env lean scripts/chsh/Freedom.lean | diff -u scripts/chsh/freedom.txt -
+lake env leanchecker -v "${mods[@]}"
+\end{verbatim}}
+
+\step{Mathematical context.}
+The comparison model and the full-law reduction follow \noise. Background includes binary linear codes, the parity polytope, signed cycles, Tsirelson's vector representation and cycle criteria for correlation matrix completion. The scalar and spherical inequalities on cycles have classical antecedents. No independent literature search or priority assessment for this note has been completed.
+\label{last}
+\entry{The checked statements use only standard Lean axioms. Kernel verification covers the formal statements, including their stated hypotheses. Further review of the physical interpretation and paper proofs is needed.}
+\end{document}

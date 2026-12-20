@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四格可见度实验室 · 非负与带符号区间</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f5;font:16px/1.65 system-ui,sans-serif;color:#17394a;margin:0 auto;padding:25px 16px;max-width:960px;font-variant-numeric:tabular-nums}h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:10px 0}h2{font-size:20px;margin:0 0 6px}p{margin:8px 0 14px}small,footer{color:#47606c}header{color:#006964;font-weight:650;letter-spacing:.1em}.panel,.dial,article{background:white;border:1px solid #d6e1de;border-radius:14px;padding:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}button,select{color:#16404a;border:1px solid #9bb9b7;background:white;border-radius:8px;padding:7px 11px;font:inherit;cursor:pointer;margin:3px 4px 3px 0}button:hover,button:focus{background:#e1f4f0}output{float:right;color:#006964;font-weight:bold}input{width:100%;cursor:pointer;accent-color:#007c76;margin:9px 0 2px}.ticks{display:flex;justify-content:space-between;font-size:12px;color:#617583}.dial b{font-size:18px}.dial>div:last-child{font-size:14px}.ok{color:#006c62}.bad{color:#ac3c16}article{background:#163846;color:#fff;border:none}article strong{font-size:22px;display:block;margin-top:4px}article .ok{color:#85f2d5}article .bad{color:#ffbe99}#box{margin-top:10px}footer{font-size:14px;margin:14px 0}.bar{background:#a2e0cf;position:relative;height:20px;margin:15px 0 8px;border-radius:4px}.marker{height:32px;background:#142e3b;position:absolute;top:-6px;width:3px}summary{cursor:pointer}details{margin-top:14px}@media(max-width:620px){.grid{grid-template-columns:1fr;gap:8px}.dial,article{padding:12px}body{font-size:15px}#stats{grid-template-columns:1fr 1fr}article strong{font-size:17px}}
+</style>
+<header>量子信息研究笔记　/　完整联合分布</header>
+<h1>四格可见度可以独立调到哪里？</h1>
+<p>Bob 和 Charlie 各有两个设置。每格的目标向量为 tᵢⱼ e，共用同一单位方向 e。拖动一格，观察固定其余三格时的可行范围。单伙伴模型允许共享随机性，每轮至多一人与 Alice 共享量子资源。</p>
+<div id="presets"><button>非负最大分离</button><button>带符号最大分离</button><button>四格全满</button><button>只抹去一格</button></div>
+<div id="stats" class="grid" aria-live="polite"><article>单伙伴模拟<strong id="single"></strong></article><article>一般量子实现<strong id="quantum"></strong></article></div>
+<div class="grid" id="controls"></div>
+<section class="panel">
+<h2>换一个问题　整段内任意组合都可行吗？</h2>
+<label>四格各自的区间　<select id="mode"><option>[0, h]</option><option>[−h, h]</option></select></label>
+<label for="hi"><output id="hout"></output></label>
+<input id="hi" aria-label="共同上限" type="range" min="0" max="1" step="any" value="0.8">
+<div class="bar" id="bar"><div class="marker" id="mark"></div></div>
+<div class="ticks"><span>0</span><span>1</span></div><small><span style="color:#398975">■</span> 两者均可　 <span style="color:#b96e0c">■</span> 仅一般量子　 <span style="color:#84969e">■</span> 均无法保证</small>
+<div id="box" aria-live="polite"></div>
+<small>黑线是 h。下方判定覆盖整个区间的笛卡尔积，独立于上面的四个滑块。具体模拟可以随参数组合改变。</small>
+</section>
+<details><summary>怎么算的？</summary><p>对乘积为 −1 的符号 σ，单伙伴要求 Σ(1−σᵢtᵢ) ≥ 2，一般量子要求 Σ arccos(σᵢtᵢ) ≥ π。每种检验先沿用 t 的符号，若符号乘积为正，只须翻转绝对值最小的一格。单伙伴的最优最坏输入总变差距离 TV 等于第一条检验的最大正缺口除以 8。</p><p>固定三格时，按这三格的符号乘积把第四格定向为 u。记前三格与各自符号对齐的总代价为 A，翻转其中代价最低的一格后的总代价为 B。设代价函数为 c，阈值为 T。第四格只需满足 T−B ≤ c(u) ≤ A。与 [0,T] 取交后反解即可。</p></details>
+<footer>仅适用于这四格的共线奇偶联合律。一般量子实现允许 Bob 和 Charlie 共享纠缠。数值显示保留五位小数，边界判定容差为 10⁻¹⁰。可离线使用。</footer>
+<script>
+const el=id=>document.getElementById(id), fmt=x=>(Math.abs(x)<1e-10?0:x).toFixed(5);
+const h=Math.sqrt(3)/2,q=Math.SQRT1_2,presets=[[h,h,h,0],[q,q,q,-q],[1,1,1,1],[1,1,1,0]];
+const sign=x=>x<0?-1:1, prod=a=>a.reduce((b,x)=>b*sign(x),1), sum=a=>a.reduce((b,x)=>b+x,0);
+const one={cost:x=>1-x,inv:x=>1-x,T:2},qm={cost:Math.acos,inv:Math.cos,T:Math.PI};
+function prices(a,m){
+ const c=a.map(x=>m.cost(Math.abs(x))), A=sum(c);
+ return [A,A+Math.max(0,m.T-2*Math.max(...c))];
+}
+function deficit(a,m){return Math.max(0,m.T-prices(a,m)[prod(a)<0?0:1])}
+function range(a,m){
+ const [A,B]=prices(a,m),s=prod(a),l=m.inv(Math.min(m.T,A)),u=m.inv(Math.max(0,m.T-B));
+ if(l>u+1e-10)return '<span class="bad">空集</span>';
+ return '['+fmt(s>0?l:-u)+', '+fmt(s>0?u:-l)+']';
+}
+const names=['B₁ × C₁','B₁ × C₂','B₂ × C₁','B₂ × C₂'];
+el('controls').innerHTML=names.map((x,i)=>'<div class="dial"><label for="t'+i+'"><b>'+x+'</b><output id="v'+i+'"></output></label><input type="range" step="any" min="-1" max="1" id="t'+i+'"><div class="ticks"><span>−1</span><span>0</span><span>1</span></div><div id="r'+i+'"></div></div>').join('');
+function status(id,d,txt){
+ el(id).className=d<=1e-10?'ok':'bad'; el(id).textContent=(d<=1e-10?'可行':'不可行')+txt;
+}
+function refresh(){
+ const a=names.map((_,i)=>+el('t'+i).value),d=deficit(a,one);
+ status('single',d,' · TV '+fmt(d/8)); status('quantum',deficit(a,qm),'');
+ a.forEach((x,i)=>{let b=a.filter((_,j)=>j!==i);el('v'+i).value=fmt(x);
+ el('r'+i).innerHTML='单伙伴　'+range(b,one)+'<br>一般量子　'+range(b,qm)});
+}
+function setVals(a){a.forEach((x,i)=>el('t'+i).value=x);refresh()}
+function box(){
+ const z=+el('hi').value, signed=el('mode').selectedIndex===1, a=signed ? 0.5 : 2/3,b=signed?q:h;
+ el('hout').value='h = '+fmt(z);
+ el('mark').style.left='calc('+100*z+'% - 1.5px)';
+ el('bar').style.background='linear-gradient(to right,#a2e0cf '+100*a+'%,#ffd393 '+100*a+'% '+100*b+'%,#d0d9df '+100*b+'%)';
+ el('box').textContent='单伙伴上限 '+(signed?'1/2':'2/3')+'，一般量子上限 '+(signed?'1/√2':'√3/2')+'。'+(z<=a+1e-10?'两者都能覆盖整段。':z<=b+1e-10?'只有一般量子能覆盖整段。':'两者都无法保证所有组合。')+' 单伙伴最坏 TV 为 '+fmt(Math.max(0,(signed?4:3)*z-2)/8)+'。';
+}
+document.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>setVals(presets[i]));
+el('controls').oninput=refresh;el('hi').oninput=box;el('mode').onchange=box;setVals(presets[0]);box();
+</script>
+</html>
