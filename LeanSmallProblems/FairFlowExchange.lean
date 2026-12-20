@@ -12,8 +12,10 @@ variable {G I : Type*} {k : ℕ} {D : I → PairBlock G k} {X : I × Bool → Se
   {a b : I} {U : I → Set G}
 variable [Finite G] [Finite I]
 
-theorem Family.exchange (d : Family D) (p : Partitioned X) (po : Efficient (market D) X)
-    (z : (D a).z ∈ X (a, true)) (ne : b ≠ a)
+theorem exchange_of_unique
+    (unique : ∀ ⦃x i j⦄, x ∈ core D i → x ∈ core D j → i.1 ≠ j.1 → x = (D i.1).z)
+    (label : (D b).z = (D a).z) (p : Partitioned X) (po : Efficient (market D) X)
+    {side : Bool} (z : (D a).z ∈ X (a, side)) (ne : b ≠ a)
     {L R : Bool → Set G} (l : Feasible L) (r : Feasible R)
     (sep : ∀ i j, (D a).z ∈ L i → (D a).z ∉ R j)
     (left : ∀ i, (D a).score i (X (a, i)) ≤ (D a).score i (L i))
@@ -48,7 +50,17 @@ theorem Family.exchange (d : Family D) (p : Partitioned X) (po : Efficient (mark
     rintro ⟨g, i⟩ ⟨h, j⟩ x u v
     have eq : g = h := by
       by_contra n
-      have t : x = (D a).z := (d.core_unique u.2 v.2 n).trans (d.common _ a)
+      have t : x = (D a).z := by
+        by_cases e : g = a ∨ g = b
+        · exact (unique u.2 v.2 n).trans (by
+            change (D g).z = _; rcases e with rfl|rfl <;> trivial)
+        by_cases w : h = a ∨ h = b
+        · exact (unique v.2 u.2 (Ne.symm n)).trans (by
+            change (D h).z = _; rcases w with rfl|rfl <;> trivial)
+        have old (t : I) (l : Bool) (o : ¬(t = a ∨ t = b)) : Y (t,l) = X (t,l) :=
+          rest t l (fun m ↦ o (.inl m)) (fun m ↦ o (.inr m))
+        exact False.elim (n (congrArg Prod.fst
+          (p.1 ((old g i e).subset u.1) ((old h j w).subset v.1))))
       exact n (same (t ▸ u.1) (t ▸ v.1))
     subst h
     have e := u.1
@@ -85,6 +97,17 @@ theorem Family.exchange (d : Family D) (p : Partitioned X) (po : Efficient (mark
   have mb : mass Y b = (R true).ncard + (R false).ncard := by simp [mass, yb]
   omega
 
+
+theorem Family.exchange (d : Family D) (p : Partitioned X) (po : Efficient (market D) X)
+    (z : (D a).z ∈ X (a, true)) (ne : b ≠ a)
+    {L R : Bool → Set G} (l : Feasible L) (r : Feasible R)
+    (sep : ∀ i j, (D a).z ∈ L i → (D a).z ∉ R j)
+    (left : ∀ i, (D a).score i (X (a, i)) ≤ (D a).score i (L i))
+    (right : ∀ i, (D b).score i (X (b, i)) ≤ (D b).score i (R i))
+    (better : ∃ i, (D b).score i (X (b, i)) < (D b).score i (R i)) :
+    mass X a + mass X b <
+      (L true).ncard + (L false).ncard + ((R true).ncard + (R false).ncard) :=
+  exchange_of_unique (fun _ _ _ ↦ d.core_unique) (d.common b a) p po z ne l r sep left right better
 
 theorem Family.limit (d : Family D) (w : Weak D X) (z : (D a).z ∈ X (a, true))
     (ne : b ≠ a) {S : Set G}

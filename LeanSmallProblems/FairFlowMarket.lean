@@ -53,7 +53,9 @@ variable [Finite I]
 
 /-- A group short of even one private good cannot simultaneously
 hold an ordinary foreign good. No fairness assumption is needed. -/
-theorem Family.no_transit (d : Family D) (p : Partitioned X)
+theorem no_transit_of_unique
+    (unique : ∀ ⦃x i j⦄, x ∈ core D i → x ∈ core D j → i.1 ≠ j.1 → x = (D i.1).z)
+    (p : Partitioned X)
     (po : Efficient (market D) X) (miss : ¬ (D a).M ⊆ X (a,true) ∪ X (a,false))
     (i : Bool) : X (a,i) ⊆ core D (a,i) := by
   classical
@@ -86,7 +88,7 @@ theorem Family.no_transit (d : Family D) (p : Partitioned X)
   have away {j} (u : x ∈ core D j) (v : x ∈ X j) : False := by
     have eq : j.1 = a := by
       by_contra ne
-      have t := d.core_unique (i := (a,i)) (mem_insert_of_mem _ hx) u (Ne.symm ne)
+      have t := unique (i := (a,i)) (mem_insert_of_mem _ hx) u (Ne.symm ne)
       exact (D a).outside (t ▸ hx)
     obtain ⟨g,l⟩ := j
     change g = a at eq
@@ -111,5 +113,10 @@ theorem Family.no_transit (d : Family D) (p : Partitioned X)
         (by simp [(Equiv.swap x y).surjective.range_eq])).symm
     simp [Y,e]
   exact inc.not_ge ((Flow.necessary p po responds (fun j ↦ (D j.1).strict j.2) f pay).2 eq _)
+
+theorem Family.no_transit (d : Family D) (p : Partitioned X)
+    (po : Efficient (market D) X) (miss : ¬ (D a).M ⊆ X (a,true) ∪ X (a,false))
+    (i : Bool) : X (a,i) ⊆ core D (a,i) :=
+  no_transit_of_unique (fun _ _ _ ↦ d.core_unique) p po miss i
 
 end FairMany.PairBlock
