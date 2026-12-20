@@ -1,0 +1,153 @@
+structure CHSH.Quantum.Shared.Cutoff.Frame.{u_5, u_6} (H : Type u_5) (A : Type u_6) [NormedAddCommGroup.{u_5} H]
+  [InnerProductSpace.{0, u_5} ℝ H] [Fintype.{u_6} A] (C : ℝ) : Type (max u_5 u_6)
+number of parameters: 6
+fields:
+  CHSH.Quantum.Shared.Cutoff.Frame.V.{u_5, u_6} : A → CHSH.Quantum.Op.{u_5} H
+  CHSH.Quantum.Shared.Cutoff.Frame.sym.{u_5,
+    u_6} : ∀ (a : A) (x y : H),
+      Eq.{1} (inner.{0, u_5} ℝ ((Frame.V.{u_5, u_6} self a) x) y) (inner.{0, u_5} ℝ x ((Frame.V.{u_5, u_6} self a) y))
+  CHSH.Quantum.Shared.Cutoff.Frame.bd.{u_5,
+    u_6} : ∀ (x : H),
+      LE.le.{0} (∑ a, HPow.hPow.{0, 0, 0} (norm.{u_5} ((Frame.V.{u_5, u_6} self a) x)) 2)
+        (HMul.hMul.{0, 0, 0} C (HPow.hPow.{0, 0, 0} (norm.{u_5} x) 2))
+  CHSH.Quantum.Shared.Cutoff.Frame.pos.{u_5, u_6} : LE.le.{0} 0 C
+constructor:
+  CHSH.Quantum.Shared.Cutoff.Frame.mk.{u_5, u_6} {H : Type u_5} {A : Type u_6} [NormedAddCommGroup.{u_5} H]
+    [InnerProductSpace.{0, u_5} ℝ H] [Fintype.{u_6} A] {C : ℝ} (V : A → CHSH.Quantum.Op.{u_5} H)
+    (sym : ∀ (a : A) (x y : H), Eq.{1} (inner.{0, u_5} ℝ ((V a) x) y) (inner.{0, u_5} ℝ x ((V a) y)))
+    (bd :
+      ∀ (x : H),
+        LE.le.{0} (∑ a, HPow.hPow.{0, 0, 0} (norm.{u_5} ((V a) x)) 2)
+          (HMul.hMul.{0, 0, 0} C (HPow.hPow.{0, 0, 0} (norm.{u_5} x) 2)))
+    (pos : LE.le.{0} 0 C) : Frame.{u_5, u_6} H A C
+def CHSH.Quantum.Shared.Cutoff.TagMoments.{u_2, u_3, u_4} : {A : Type u_2} →
+  {S : Type u_3} →
+    {Z : Type u_4} →
+      [Fintype.{u_3} S] → [DecidableEq.{u_2 + 1} A] → [DecidableEq.{u_4 + 1} Z] → (S → ℝ) → (S → A → Z) → ℝ → Prop :=
+fun {A} {S} {Z} [Fintype.{u_3} S] [DecidableEq.{u_2 + 1} A] [DecidableEq.{u_4 + 1} Z] p f q =>
+  ∀ (b i : A),
+    Ne.{u_2 + 1} i b →
+      ∀ (j : A),
+        Ne.{u_2 + 1} j b →
+          Eq.{1}
+            (∑ s, HMul.hMul.{0, 0, 0} (p s) (HMul.hMul.{0, 0, 0} (hit.{u_2, u_4} (f s) b i) (hit.{u_2, u_4} (f s) b j)))
+            (HAdd.hAdd.{0, 0, 0} (ite.{1} (Eq.{u_2 + 1} i j) (HSub.hSub.{0, 0, 0} q (HPow.hPow.{0, 0, 0} q 2)) 0)
+              (HPow.hPow.{0, 0, 0} q 2))
+def CHSH.Quantum.Shared.Cutoff.others.{u_1, u_2, u_4} : {H : Type u_1} →
+  {A : Type u_2} →
+    {Z : Type u_4} →
+      [inst : NormedAddCommGroup.{u_1} H] →
+        [InnerProductSpace.{0, u_1} ℝ H] →
+          [Fintype.{u_2} A] → [DecidableEq.{u_2 + 1} A] → [DecidableEq.{u_4 + 1} Z] → (A → Z) → (A → H) → A → H :=
+fun {H} {A} {Z} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_2} A]
+    [DecidableEq.{u_2 + 1} A] [DecidableEq.{u_4 + 1} Z] f x b =>
+  ∑ a ∈ Finset.erase.{u_2} Finset.univ.{u_2} b, HSMul.hSMul.{0, u_1, u_1} (hit.{u_2, u_4} f b a) (x a)
+@Frame.row.{u_1,
+    u_2} : ∀ {H : Type u_1} {A : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} A] {C : ℝ} (F : Frame.{u_1, u_2} H A C) (B : Finset.{u_2} A) (x : A → H),
+  LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (∑ a ∈ B, (Frame.effect.{u_1, u_2} F a) (x a))) 2)
+    (HMul.hMul.{0, 0, 0} C (∑ a ∈ B, HPow.hPow.{0, 0, 0} (norm.{u_1} ((Frame.V.{u_1, u_2} F a) (x a))) 2))
+'CHSH.Quantum.Shared.Cutoff.Frame.row' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Frame.release.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {A : Type u_2} {Z : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} A] [inst_3 : Fintype.{u_3} Z] {C : ℝ}
+  (F : Frame.{u_1, u_2} H A C) [inst_4 : DecidableEq.{u_3 + 1} Z] (f : A → Z) (x : A → H),
+  LE.le.{0}
+    (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (∑ a with Eq.{u_3 + 1} (f a) z, (Frame.effect.{u_1, u_2} F a) (x a))) 2)
+    (HMul.hMul.{0, 0, 0} C (∑ a, HPow.hPow.{0, 0, 0} (norm.{u_1} ((Frame.V.{u_1, u_2} F a) (x a))) 2))
+'CHSH.Quantum.Shared.Cutoff.Frame.release' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Frame.marked.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {A : Type u_2} {Z : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} A] [inst_3 : Fintype.{u_3} Z] {C : ℝ}
+  (F : Frame.{u_1, u_2} H A C) [inst_4 : DecidableEq.{u_3 + 1} Z] (f : A → Z) (x : A → H),
+  LE.le.{0}
+    (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (∑ a with Eq.{u_3 + 1} (f a) z, (Frame.effect.{u_1, u_2} F a) (x a))) 2)
+    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} C 2) (∑ a, HPow.hPow.{0, 0, 0} (norm.{u_1} (x a)) 2))
+'CHSH.Quantum.Shared.Cutoff.Frame.marked' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@Frame.singleton.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {A : Type u_2} {Z : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} A] [inst_3 : Fintype.{u_3} Z] {C : ℝ}
+  (F : Frame.{u_1, u_2} H A C) [inst_4 : DecidableEq.{u_3 + 1} Z] (f : A → Z) (x : H),
+  LE.le.{0} (∑ z, HPow.hPow.{0, 0, 0} (norm.{u_1} (∑ a with Eq.{u_3 + 1} (f a) z, (Frame.effect.{u_1, u_2} F a) x)) 2)
+    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} C 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2))
+'CHSH.Quantum.Shared.Cutoff.Frame.singleton' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@moment.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {A : Type u_2} {S : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_3} S] [inst_3 : DecidableEq.{u_2 + 1} A] (p : S → ℝ)
+  (k : S → A → ℝ) (B : Finset.{u_2} A) (x : A → H) (q : ℝ),
+  (∀ (i : A),
+      Membership.mem.{u_2, u_2} B i →
+        ∀ (j : A),
+          Membership.mem.{u_2, u_2} B j →
+            Eq.{1} (∑ s, HMul.hMul.{0, 0, 0} (p s) (HMul.hMul.{0, 0, 0} (k s i) (k s j)))
+              (HAdd.hAdd.{0, 0, 0} (ite.{1} (Eq.{u_2 + 1} i j) (HSub.hSub.{0, 0, 0} q (HPow.hPow.{0, 0, 0} q 2)) 0)
+                (HPow.hPow.{0, 0, 0} q 2))) →
+    Eq.{1}
+      (∑ s,
+        HMul.hMul.{0, 0, 0} (p s)
+          (HPow.hPow.{0, 0, 0} (norm.{u_1} (∑ i ∈ B, HSMul.hSMul.{0, u_1, u_1} (k s i) (x i))) 2))
+      (HAdd.hAdd.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q (HPow.hPow.{0, 0, 0} q 2))
+          (∑ i ∈ B, HPow.hPow.{0, 0, 0} (norm.{u_1} (x i)) 2))
+        (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} q 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} (∑ i ∈ B, x i)) 2)))
+'CHSH.Quantum.Shared.Cutoff.moment' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@oneCollision.{u_1, u_2, u_3,
+    u_4} : ∀ {H : Type u_1} {A : Type u_2} {S : Type u_3} {Z : Type u_4} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} A] [inst_3 : Fintype.{u_3} S] {C : ℝ}
+  (F : Frame.{u_1, u_2} H A C) [inst_4 : DecidableEq.{u_2 + 1} A] [inst_5 : DecidableEq.{u_4 + 1} Z] (p : S → ℝ)
+  (f : S → A → Z) (x : A → H) (q : ℝ),
+  LE.le.{0} 0 q →
+    TagMoments.{u_2, u_3, u_4} p f q →
+      ∀ (b : A),
+        LE.le.{0}
+          (∑ s,
+            HMul.hMul.{0, 0, 0} (p s)
+              (HPow.hPow.{0, 0, 0} (norm.{u_1} ((Frame.V.{u_1, u_2} F b) (others.{u_1, u_2, u_4} (f s) x b))) 2))
+          (HAdd.hAdd.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} q (∑ a, HPow.hPow.{0, 0, 0} (norm.{u_1} ((Frame.V.{u_1, u_2} F b) (x a))) 2))
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HPow.hPow.{0, 0, 0} q 2))
+              (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} ((Frame.V.{u_1, u_2} F b) (∑ a, x a))) 2)
+                (HPow.hPow.{0, 0, 0} (norm.{u_1} ((Frame.V.{u_1, u_2} F b) (x b))) 2))))
+'CHSH.Quantum.Shared.Cutoff.oneCollision' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@collision.{u_1, u_2, u_3,
+    u_4} : ∀ {H : Type u_1} {A : Type u_2} {S : Type u_3} {Z : Type u_4} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} A] [inst_3 : Fintype.{u_3} S]
+  [inst_4 : Fintype.{u_4} Z] {C : ℝ} (F : Frame.{u_1, u_2} H A C) [inst_5 : DecidableEq.{u_2 + 1} A]
+  [inst_6 : DecidableEq.{u_4 + 1} Z] (p : S → ℝ) (f : S → A → Z) (x : A → H) (q : ℝ),
+  (∀ (s : S), LE.le.{0} 0 (p s)) →
+    LE.le.{0} 0 q →
+      LE.le.{0} q 1 →
+        TagMoments.{u_2, u_3, u_4} p f q →
+          ∀ {B : ℝ},
+            LE.le.{0} (∑ a, HPow.hPow.{0, 0, 0} (norm.{u_1} (x a)) 2) B →
+              LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (∑ a, x a)) 2) B →
+                LE.le.{0}
+                  (∑ s,
+                    HMul.hMul.{0, 0, 0} (p s)
+                      (∑ z,
+                        HPow.hPow.{0, 0, 0}
+                          (norm.{u_1}
+                            (∑ b with Eq.{u_4 + 1} (f s b) z,
+                              (Frame.effect.{u_1, u_2} F b) (others.{u_1, u_2, u_4} (f s) x b)))
+                          2))
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 5 q) (HPow.hPow.{0, 0, 0} C 2)) B)
+'CHSH.Quantum.Shared.Cutoff.collision' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@overhead : ∀ {h τ e : ℝ},
+  LE.le.{0} 0 h →
+    LE.le.{0} h 1 →
+      LE.le.{0} 0 τ →
+        LE.le.{0} τ (1 / 4) →
+          LE.le.{0} e τ →
+            LE.le.{0} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} h τ) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 τ) e))
+              (HAdd.hAdd.{0, 0, 0} h (HMul.hMul.{0, 0, 0} 4 τ))
+'CHSH.Quantum.Shared.Cutoff.overhead' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@commonSeed.{u_1,
+    u_2} : ∀ {S : Type u_1} [inst : Fintype.{u_1} S] (p : S → ℝ) {I : Type u_2} [inst_1 : Fintype.{u_2} I],
+  (∀ (s : S), LE.le.{0} 0 (p s)) →
+    Eq.{1} (∑ s, p s) 1 →
+      ∀ (loss : I → S → ℝ),
+        (∀ (i : I) (s : S), LE.le.{0} 0 (loss i s)) →
+          ∀ {a : ℝ},
+            (∀ (i : I), LE.le.{0} (∑ s, HMul.hMul.{0, 0, 0} (p s) (loss i s)) a) →
+              ∃ s, ∀ (i : I), LE.le.{0} (loss i s) (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} I)) a)
+'CHSH.Quantum.Shared.Cutoff.commonSeed' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
