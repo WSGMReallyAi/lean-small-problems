@@ -1,4 +1,4 @@
-import LeanSmallProblems.TopKPack
+import LeanSmallProblems.TopKPackBarrier
 
 #check TopKVoting.Pack.budget
 #print axioms TopKVoting.Pack.budget
@@ -78,3 +78,7 @@ import LeanSmallProblems.TopKPack
 #print axioms TopKVoting.Pack.upper
 #check TopKVoting.Pack.biased
 #print axioms TopKVoting.Pack.biased
+#check TopKVoting.Pack.Relax
+#print axioms TopKVoting.Pack.Relax
+#check TopKVoting.Pack.scalar_limit
+#print axioms TopKVoting.Pack.scalar_limit

@@ -29,6 +29,7 @@ def _ticket(ballots, ranks, pool: set[int], level: dict[int, int] | None = None)
                     del tokens[label]
     return label
 
+
 def _weighted(ballots, ranks, successor, comparisons):
     # Extend by the identity outside this set, as in Pack.level.
     pool = set(successor)

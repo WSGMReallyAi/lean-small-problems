@@ -495,6 +495,7 @@ public import LeanSmallProblems.TopKLink
 public import LeanSmallProblems.TopKBridge
 public import LeanSmallProblems.TopKRing
 public import LeanSmallProblems.TopKPack
+public import LeanSmallProblems.TopKPackBarrier
 public import LeanSmallProblems.TopKProjection
 public import LeanSmallProblems.TopKLoad
 public import LeanSmallProblems.TopKMirror
