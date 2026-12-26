@@ -260,6 +260,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[弦估计形式化](../LeanSmallProblems/CHSH/SharedSignChord.lean)（[审计](../scripts/chsh/sign-chord.txt)）。SharedSignCommutator、SharedSignChord 的 22 条均由 Lake 构建，逐条公理检查至多三标准公理，leanchecker 重放两模块。Lean LSP MCP 用过 lean_diagnostic_messages，已改长行，退出有传输清理警告，最终以 CLI 独立构建为准。仅投影族的交换子调整、收缩与接触式，尚未形式化其在联合圆盘上的全部应用。
+
 [联合圆盘有限达界](chsh-sign-plateau.md)（[10 页 PDF](chsh-sign-plateau.pdf)）。逐字母饱和固定两组质量、E 与 J。对中心负分量的子空间补投影 Rᵢ 引入 Rᵢ−α[ΣRⱼ,Rᵢ]，以收缩证明所有 n≥2 的相邻弦约束。五字母时 V/2 还需保留该弦的下界。混合至多两种有 1–3 个正组字母的纯化补零策略即精确实现。有限维与交换达界判据相同。新证明为纸笔，待独立复核。
 
 [第二临界点的有限规模曲线](chsh-sign-critical.md)（[11 页 PDF](chsh-sign-critical.pdf)）。β→有限 β₀≥B_d 时，在支撑式给 V/(p−1) 定价 ω。以低角平方 y 解 f(y)=f'(y)=0、接触预算=β 三式，得到 D x*'=−ω J*'。取 ωJ*²=C/p，近饱和谱质量唯一，δ_EV≥C−o(1)。小块重数 ceil((1+ε)C_V/J*)、调权及奇数补偿匹配。p^(1/3)(β−B_d)→s 时首项常数以正根 (As+Bh)j²h²=C 给出。新增为纸笔，尚待独立复核。接着攻中间段、第一临界点及一般菜单。

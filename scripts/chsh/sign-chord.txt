@@ -1,0 +1,268 @@
+@CHSH.Quantum.Shared.SignQuantum.Chord.total_inner.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H),
+  Eq.{1} (inner.{0, u_1} ℝ x (CHSH.Quantum.Shared.SignQuantum.Chord.total.{u_1, u_2} P x))
+    (CHSH.Quantum.Shared.SignQuantum.Chord.energy.{u_1, u_2} P x)
+'CHSH.Quantum.Shared.SignQuantum.Chord.total_inner' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.mixed_ge.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H),
+  LE.le.{0} (CHSH.Quantum.Shared.SignQuantum.Chord.energy.{u_1, u_2} P x)
+    (CHSH.Quantum.Shared.SignQuantum.Chord.mixed.{u_1, u_2} P x)
+'CHSH.Quantum.Shared.SignQuantum.Chord.mixed_ge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.sum_commutator.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H),
+  Eq.{u_1 + 1} (∑ i, CHSH.Quantum.Shared.SignQuantum.Chord.comm.{u_1, u_2} P x i) 0
+'CHSH.Quantum.Shared.SignQuantum.Chord.sum_commutator' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.sum_adjust.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H) (a : ℝ),
+  Eq.{u_1 + 1} (∑ i, CHSH.Quantum.Shared.SignQuantum.Chord.adjust.{u_1, u_2} P x a i)
+    (CHSH.Quantum.Shared.SignQuantum.Chord.total.{u_1, u_2} P x)
+'CHSH.Quantum.Shared.SignQuantum.Chord.sum_adjust' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.sum_bound.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] (s : Finset.{u_2} I) (f : I → H),
+  LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (∑ i ∈ s, f i)) 2)
+    (HMul.hMul.{0, 0, 0} (↑(Finset.card.{u_2} s)) (∑ i ∈ s, HPow.hPow.{0, 0, 0} (norm.{u_1} (f i)) 2))
+'CHSH.Quantum.Shared.SignQuantum.Chord.sum_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.sub_bound.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [InnerProductSpace.{0, u_1} ℝ H] (x y : H),
+  LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} x y)) 2)
+    (HMul.hMul.{0, 0, 0} 2
+      (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} y) 2)))
+'CHSH.Quantum.Shared.SignQuantum.Chord.sub_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.comm_bound_aux.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H) (i : I),
+  LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.comm.{u_1, u_2} P x i)) 2)
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_2} I)) 1) 2)
+      (HSub.hSub.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0}
+          (∑ j,
+            HPow.hPow.{0, 0, 0}
+              (norm.{u_1}
+                ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (P j))
+                  ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (P i)) x)))
+              2)
+          (∑ j,
+            HPow.hPow.{0, 0, 0}
+              (norm.{u_1}
+                ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (P i))
+                  ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (P j)) x)))
+              2))
+        (HMul.hMul.{0, 0, 0} 2
+          (HPow.hPow.{0, 0, 0} (norm.{u_1} ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (P i)) x)) 2))))
+'CHSH.Quantum.Shared.SignQuantum.Chord.comm_bound_aux' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.comm_bound.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H),
+  LE.le.{0} (∑ i, HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.comm.{u_1, u_2} P x i)) 2)
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_2} I)) 1))
+      (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Chord.mixed.{u_1, u_2} P x)
+        (CHSH.Quantum.Shared.SignQuantum.Chord.energy.{u_1, u_2} P x)))
+'CHSH.Quantum.Shared.SignQuantum.Chord.comm_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.comm_inner.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H),
+  Eq.{1}
+    (∑ i,
+      inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (P i)) x)
+        (CHSH.Quantum.Shared.SignQuantum.Chord.comm.{u_1, u_2} P x i))
+    (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Chord.mixed.{u_1, u_2} P x)
+      (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.total.{u_1, u_2} P x)) 2))
+'CHSH.Quantum.Shared.SignQuantum.Chord.comm_inner' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.norm_smul_sq.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (x : H) (a : ℝ),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_1} (HSMul.hSMul.{0, u_1, u_1} a x)) 2)
+    (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2))
+'CHSH.Quantum.Shared.SignQuantum.Chord.norm_smul_sq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.adjust_eq.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H) (a : ℝ),
+  Eq.{1} (∑ i, HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.adjust.{u_1, u_2} P x a i)) 2)
+    (HAdd.hAdd.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Chord.energy.{u_1, u_2} P x)
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a)
+          (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Chord.mixed.{u_1, u_2} P x)
+            (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.total.{u_1, u_2} P x)) 2))))
+      (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2)
+        (∑ i, HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.comm.{u_1, u_2} P x i)) 2)))
+'CHSH.Quantum.Shared.SignQuantum.Chord.adjust_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.adjust_bound.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H) (a : ℝ),
+  LE.le.{0} 0 a →
+    LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_2} I)) 1)) 1 →
+      LE.le.{0}
+        (∑ i, HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.adjust.{u_1, u_2} P x a i)) 2)
+        (HAdd.hAdd.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 a))
+            (CHSH.Quantum.Shared.SignQuantum.Chord.energy.{u_1, u_2} P x))
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a)
+            (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.total.{u_1, u_2} P x)) 2)))
+'CHSH.Quantum.Shared.SignQuantum.Chord.adjust_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.sum_part.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H) (a c l : ℝ),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} I)) l) 1 →
+    Eq.{u_1 + 1} (∑ i, CHSH.Quantum.Shared.SignQuantum.Chord.part.{u_1, u_2} P x a c l i) 0
+'CHSH.Quantum.Shared.SignQuantum.Chord.sum_part' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.head_sq.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H) (b : ℝ),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.head.{u_1, u_2} P x b)) 2)
+    (HAdd.hAdd.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2)
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 b) (CHSH.Quantum.Shared.SignQuantum.Chord.energy.{u_1, u_2} P x)))
+      (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} b 2)
+        (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.total.{u_1, u_2} P x)) 2)))
+'CHSH.Quantum.Shared.SignQuantum.Chord.head_sq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.part_sq.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H) (a c l : ℝ),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} I)) l) 1 →
+    Eq.{1} (∑ i, HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.part.{u_1, u_2} P x a c l i)) 2)
+      (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 2)
+        (HSub.hSub.{0, 0, 0}
+          (∑ i, HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.adjust.{u_1, u_2} P x a i)) 2)
+          (HMul.hMul.{0, 0, 0} l
+            (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.total.{u_1, u_2} P x)) 2))))
+'CHSH.Quantum.Shared.SignQuantum.Chord.part_sq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.contraction.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H) (a b c l : ℝ),
+  Eq.{1} (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_2} I)) l) 1 →
+    LE.le.{0} 0 a →
+      LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_2} I)) 1)) 1 →
+        Eq.{1} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 2) (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 a)))
+            (HMul.hMul.{0, 0, 0} 2 b) →
+          Eq.{1} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 2) (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) l))
+              (Neg.neg.{0} (HPow.hPow.{0, 0, 0} b 2)) →
+            LE.le.{0}
+              (HAdd.hAdd.{0, 0, 0}
+                (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.head.{u_1, u_2} P x b)) 2)
+                (∑ i,
+                  HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.part.{u_1, u_2} P x a c l i))
+                    2))
+              (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2)
+'CHSH.Quantum.Shared.SignQuantum.Chord.contraction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.orthogonal_adjust.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H) (a : ℝ) (i : I),
+  Eq.{u_1 + 1} ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (P i)) x) 0 →
+    Eq.{1} (inner.{0, u_1} ℝ x (CHSH.Quantum.Shared.SignQuantum.Chord.adjust.{u_1, u_2} P x a i)) 0
+'CHSH.Quantum.Shared.SignQuantum.Chord.orthogonal_adjust' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.contact.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x : H) (a b c l u v w : ℝ)
+  (i : I),
+  Eq.{u_1 + 1} ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (P i)) x) 0 →
+    Eq.{1}
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Neg.neg.{0} u) b) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} w c) l))
+        (HSub.hSub.{0, 0, 0} v u) →
+      Eq.{1}
+        (HAdd.hAdd.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} u (inner.{0, u_1} ℝ x (CHSH.Quantum.Shared.SignQuantum.Chord.head.{u_1, u_2} P x b)))
+          (HMul.hMul.{0, 0, 0} w
+            (inner.{0, u_1} ℝ x (CHSH.Quantum.Shared.SignQuantum.Chord.part.{u_1, u_2} P x a c l i))))
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} u (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2))
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} v u) (CHSH.Quantum.Shared.SignQuantum.Chord.energy.{u_1, u_2} P x)))
+'CHSH.Quantum.Shared.SignQuantum.Chord.contact' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.constants : ∀ {n u v w : ℝ},
+  LT.lt.{0} 1 n →
+    LT.lt.{0} 0 u →
+      LT.lt.{0} 0 v →
+        LE.le.{0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 1) v) (HMul.hMul.{0, 0, 0} n u) →
+          LE.le.{0} u v →
+            Eq.{1}
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} n (HSub.hSub.{0, 0, 0} n 1))
+                  (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} v 2) (HPow.hPow.{0, 0, 0} u 2)))
+                (HPow.hPow.{0, 0, 0} w 2) →
+              ∃ a b c l,
+                Eq.{1} (HMul.hMul.{0, 0, 0} n l) 1 ∧
+                  LE.le.{0} 0 a ∧
+                    LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) (HSub.hSub.{0, 0, 0} n 1)) 1 ∧
+                      Eq.{1}
+                          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 2)
+                            (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 a)))
+                          (HMul.hMul.{0, 0, 0} 2 b) ∧
+                        Eq.{1}
+                            (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 2)
+                              (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) l))
+                            (Neg.neg.{0} (HPow.hPow.{0, 0, 0} b 2)) ∧
+                          Eq.{1}
+                            (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Neg.neg.{0} u) b)
+                              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} w c) l))
+                            (HSub.hSub.{0, 0, 0} v u)
+'CHSH.Quantum.Shared.SignQuantum.Chord.constants' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.height_sq : ∀ {n k : ℝ},
+  LT.lt.{0} 0 n →
+    LT.lt.{0} 0 k →
+      LE.le.{0} k 1 →
+        LT.lt.{0} 0 (CHSH.Quantum.Shared.SignQuantum.Chord.height n k) ∧
+          Eq.{1}
+            (HMul.hMul.{0, 0, 0} n
+              (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Chord.height n k) 2) k))
+            (HSub.hSub.{0, 0, 0} 1 k)
+'CHSH.Quantum.Shared.SignQuantum.Chord.height_sq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.normalized : ∀ {n k : ℝ},
+  LT.lt.{0} 1 n →
+    LT.lt.{0} 0 k →
+      LE.le.{0} k 1 →
+        ∃ a b c l,
+          Eq.{1} (HMul.hMul.{0, 0, 0} n l) 1 ∧
+            LE.le.{0} 0 a ∧
+              LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) (HSub.hSub.{0, 0, 0} n 1)) 1 ∧
+                Eq.{1} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 2) (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 a)))
+                    (HMul.hMul.{0, 0, 0} 2 b) ∧
+                  Eq.{1}
+                      (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} c 2) (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 a) l))
+                      (Neg.neg.{0} (HPow.hPow.{0, 0, 0} b 2)) ∧
+                    Eq.{1}
+                      (HAdd.hAdd.{0, 0, 0}
+                        (HMul.hMul.{0, 0, 0} (Neg.neg.{0} (CHSH.Quantum.Shared.SignQuantum.Chord.height n k)) b)
+                        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (√(HSub.hSub.{0, 0, 0} 1 k)) c) l))
+                      (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Chord.height (HSub.hSub.{0, 0, 0} n 1) k)
+                        (CHSH.Quantum.Shared.SignQuantum.Chord.height n k))
+'CHSH.Quantum.Shared.SignQuantum.Chord.normalized' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Chord.last_chord.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (P : I → CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) {k : ℝ},
+  LT.lt.{0} 1 (Fintype.card.{u_2} I) →
+    LT.lt.{0} 0 k →
+      LE.le.{0} k 1 →
+        ∃ a b c l,
+          (∀ (z : H), Eq.{u_1 + 1} (∑ i, CHSH.Quantum.Shared.SignQuantum.Chord.part.{u_1, u_2} P z a c l i) 0) ∧
+            (∀ (z : H),
+                LE.le.{0}
+                  (HAdd.hAdd.{0, 0, 0}
+                    (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.head.{u_1, u_2} P z b)) 2)
+                    (∑ i,
+                      HPow.hPow.{0, 0, 0}
+                        (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Chord.part.{u_1, u_2} P z a c l i)) 2))
+                  (HPow.hPow.{0, 0, 0} (norm.{u_1} z) 2)) ∧
+              ∀ (z : H) (i : I),
+                Eq.{u_1 + 1} ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (P i)) z) 0 →
+                  Eq.{1}
+                    (HAdd.hAdd.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Chord.height (↑(Fintype.card.{u_2} I)) k)
+                        (inner.{0, u_1} ℝ z (CHSH.Quantum.Shared.SignQuantum.Chord.head.{u_1, u_2} P z b)))
+                      (HMul.hMul.{0, 0, 0} (√(HSub.hSub.{0, 0, 0} 1 k))
+                        (inner.{0, u_1} ℝ z (CHSH.Quantum.Shared.SignQuantum.Chord.part.{u_1, u_2} P z a c l i))))
+                    (HAdd.hAdd.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Chord.height (↑(Fintype.card.{u_2} I)) k)
+                        (HPow.hPow.{0, 0, 0} (norm.{u_1} z) 2))
+                      (HMul.hMul.{0, 0, 0}
+                        (HSub.hSub.{0, 0, 0}
+                          (CHSH.Quantum.Shared.SignQuantum.Chord.height
+                            (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_2} I)) 1) k)
+                          (CHSH.Quantum.Shared.SignQuantum.Chord.height (↑(Fintype.card.{u_2} I)) k))
+                        (CHSH.Quantum.Shared.SignQuantum.Chord.energy.{u_1, u_2} P z)))
+'CHSH.Quantum.Shared.SignQuantum.Chord.last_chord' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

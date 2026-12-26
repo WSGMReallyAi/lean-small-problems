@@ -179,3 +179,5 @@ public import LeanSmallProblems.CHSH.SharedSignWalk
 public import LeanSmallProblems.CHSH.SharedSignTransfer
 public import LeanSmallProblems.CHSH.SharedSignMotion
 public import LeanSmallProblems.CHSH.SharedSignDisk
+public import LeanSmallProblems.CHSH.SharedSignCommutator
+public import LeanSmallProblems.CHSH.SharedSignChord
