@@ -22,6 +22,8 @@ $W$ 取在 $T/\sqrt\gamma$。在此类中，几何和标量只看 $\phi$。场�
 
 ## 2. 任意光滑正势都有一个规范选定的值函数
 
+**文献对照。** 经典超势方程及配方已有 [Perz 等式 (3.11)–(3.14)](https://arxiv.org/abs/0810.1528) 与 [Alim 等 §3.1](https://arxiv.org/abs/2108.08309)。下文从零参数极小化指定函数，保留不可微点。参见[文献核对 §3](rotation-prior.md)。
+
 用前稿的径向坐标 $y$，无穷远为 $0$，视界方向为 $+\infty$。令 $Z=(X,T), e=(1,0)$。写
 $$
  I_h[Z]=\int_0^\infty\left(\tfrac14|Z'-he|^2+V(Z)\right)dy,
