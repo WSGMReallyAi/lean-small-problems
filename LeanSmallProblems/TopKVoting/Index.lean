@@ -68,10 +68,14 @@ public import LeanSmallProblems.TopKVoting.Ring
 public import LeanSmallProblems.TopKVoting.Route
 public import LeanSmallProblems.TopKVoting.Scale
 public import LeanSmallProblems.TopKVoting.Second
+public import LeanSmallProblems.TopKVoting.SharedBudget
+public import LeanSmallProblems.TopKVoting.SharedRadius
+public import LeanSmallProblems.TopKVoting.SharedWorld
 public import LeanSmallProblems.TopKVoting.Simultaneous
 public import LeanSmallProblems.TopKVoting.Slots
 public import LeanSmallProblems.TopKVoting.SmallPolar
 public import LeanSmallProblems.TopKVoting.SparseRate
+public import LeanSmallProblems.TopKVoting.SparseTransfer
 public import LeanSmallProblems.TopKVoting.Split
 public import LeanSmallProblems.TopKVoting.Square
 public import LeanSmallProblems.TopKVoting.Stride
