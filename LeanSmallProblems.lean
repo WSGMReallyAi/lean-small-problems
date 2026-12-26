@@ -270,6 +270,9 @@ public import LeanSmallProblems.FairFrontierSwitch
 public import LeanSmallProblems.FairSwapWitness
 public import LeanSmallProblems.FairCeilingTest
 public import LeanSmallProblems.FairCeilingReserve
+public import LeanSmallProblems.FairCeilingThird
+public import LeanSmallProblems.FairLadderTest
+public import LeanSmallProblems.FairLadderExample
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
