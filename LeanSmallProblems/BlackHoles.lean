@@ -146,6 +146,12 @@ public import LeanSmallProblems.BlackHoles.RotationFloorReserve
 public import LeanSmallProblems.BlackHoles.RotationFloorInsert
 public import LeanSmallProblems.BlackHoles.RotationFloorScale
 public import LeanSmallProblems.BlackHoles.RotationFloorPower
+public import LeanSmallProblems.BlackHoles.RotationFloorTrace
+public import LeanSmallProblems.BlackHoles.RotationFloorDamping
+public import LeanSmallProblems.BlackHoles.RotationFloorBlocks
+public import LeanSmallProblems.BlackHoles.RotationFloorTransfer
+public import LeanSmallProblems.BlackHoles.RotationFloorProfiles
+public import LeanSmallProblems.BlackHoles.RotationFloorSmooth
 public import LeanSmallProblems.BlackHoles.RotationFloorRadial
 public import LeanSmallProblems.BlackHoles.RotationFloorGrowth
 public import LeanSmallProblems.BlackHoles.RotationFloorInner

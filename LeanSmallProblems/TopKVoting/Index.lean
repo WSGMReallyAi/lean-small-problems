@@ -16,6 +16,7 @@ public import LeanSmallProblems.TopKVoting.Clones
 public import LeanSmallProblems.TopKVoting.Column
 public import LeanSmallProblems.TopKVoting.Committee
 public import LeanSmallProblems.TopKVoting.Continuous
+public import LeanSmallProblems.TopKVoting.CopyBound
 public import LeanSmallProblems.TopKVoting.Cut
 public import LeanSmallProblems.TopKVoting.Cycles
 public import LeanSmallProblems.TopKVoting.Decision
@@ -24,6 +25,7 @@ public import LeanSmallProblems.TopKVoting.Farthest
 public import LeanSmallProblems.TopKVoting.Flow
 public import LeanSmallProblems.TopKVoting.Fold
 public import LeanSmallProblems.TopKVoting.Golden
+public import LeanSmallProblems.TopKVoting.HalfLayers
 public import LeanSmallProblems.TopKVoting.HeadGroups
 public import LeanSmallProblems.TopKVoting.Heavy
 public import LeanSmallProblems.TopKVoting.Image
@@ -53,6 +55,7 @@ public import LeanSmallProblems.TopKVoting.Partners
 public import LeanSmallProblems.TopKVoting.Path
 public import LeanSmallProblems.TopKVoting.Polar
 public import LeanSmallProblems.TopKVoting.PolarLimit
+public import LeanSmallProblems.TopKVoting.PrefixLayers
 public import LeanSmallProblems.TopKVoting.Price
 public import LeanSmallProblems.TopKVoting.Priority
 public import LeanSmallProblems.TopKVoting.Projection
@@ -74,6 +77,8 @@ public import LeanSmallProblems.TopKVoting.SharedWorld
 public import LeanSmallProblems.TopKVoting.Simultaneous
 public import LeanSmallProblems.TopKVoting.Slots
 public import LeanSmallProblems.TopKVoting.SmallPolar
+public import LeanSmallProblems.TopKVoting.SortedAttack
+public import LeanSmallProblems.TopKVoting.SparseFiveSixths
 public import LeanSmallProblems.TopKVoting.SparseRate
 public import LeanSmallProblems.TopKVoting.SparseTransfer
 public import LeanSmallProblems.TopKVoting.Split

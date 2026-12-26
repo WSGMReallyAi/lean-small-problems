@@ -117,5 +117,22 @@ public import LeanSmallProblems.Erdos677.SieveHeight
 public import LeanSmallProblems.Erdos677.DirectionDistance
 public import LeanSmallProblems.Erdos677.JointDistance
 public import LeanSmallProblems.Erdos677.ExponentialDeficit
+public import LeanSmallProblems.Erdos677.RepeatBase
+public import LeanSmallProblems.Erdos677.DirectionLayers
+public import LeanSmallProblems.Erdos677.BlockRatio
+public import LeanSmallProblems.Erdos677.DirectionDiscount
+public import LeanSmallProblems.Erdos677.DirectionWidth
+public import LeanSmallProblems.Erdos677.HeightProbe
+public import LeanSmallProblems.Erdos677.ProbeMod
+public import LeanSmallProblems.Erdos677.GapDet
+public import LeanSmallProblems.Erdos677.JointHeight
+public import LeanSmallProblems.Erdos677.DeterminantHeight
+public import LeanSmallProblems.Erdos677.RatioGap
+public import LeanSmallProblems.Erdos677.PeriodGap
+public import LeanSmallProblems.Erdos677.ProbeLift
+public import LeanSmallProblems.Erdos677.ChooseResidue
+public import LeanSmallProblems.Erdos677.ProbeFamily
+public import LeanSmallProblems.Erdos677.WindowFailure
+public import LeanSmallProblems.Erdos677.ProbeSeparation
 
 /-! Erdős 677 全部专题模块的统一入口。 -/
