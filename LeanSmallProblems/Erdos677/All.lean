@@ -187,5 +187,18 @@ public import LeanSmallProblems.Erdos677.RayHigh
 public import LeanSmallProblems.Erdos677.RayCount
 public import LeanSmallProblems.Erdos677.RayConvergent
 public import LeanSmallProblems.Erdos677.RayShift
+public import LeanSmallProblems.Erdos677.RayLocation
+public import LeanSmallProblems.Erdos677.RayInvert
+public import LeanSmallProblems.Erdos677.RayBlock
+public import LeanSmallProblems.Erdos677.DeletionExact
+public import LeanSmallProblems.Erdos677.RayNeighbors
+public import LeanSmallProblems.Erdos677.RayIndex
+public import LeanSmallProblems.Erdos677.RayBracket
+public import LeanSmallProblems.Erdos677.RayJoint
+public import LeanSmallProblems.Erdos677.RayParity
+public import LeanSmallProblems.Erdos677.RayReduced
+public import LeanSmallProblems.Erdos677.RayReducedGap
+public import LeanSmallProblems.Erdos677.RayExclusion
+public import LeanSmallProblems.Erdos677.RayLower
 
 /-! Erdős 677 全部专题模块的统一入口。 -/

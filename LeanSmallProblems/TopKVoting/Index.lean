@@ -91,9 +91,12 @@ public import LeanSmallProblems.TopKVoting.SparseContact
 public import LeanSmallProblems.TopKVoting.SparseCover
 public import LeanSmallProblems.TopKVoting.SparseDual
 public import LeanSmallProblems.TopKVoting.SparseFiveSixths
+public import LeanSmallProblems.TopKVoting.SparseGreedy
 public import LeanSmallProblems.TopKVoting.SparseMatrix
 public import LeanSmallProblems.TopKVoting.SparsePerturb
+public import LeanSmallProblems.TopKVoting.SparsePositions
 public import LeanSmallProblems.TopKVoting.SparseRate
+public import LeanSmallProblems.TopKVoting.SparseRegions
 public import LeanSmallProblems.TopKVoting.SparseRelay
 public import LeanSmallProblems.TopKVoting.SparseReplicas
 public import LeanSmallProblems.TopKVoting.SparseSlope
