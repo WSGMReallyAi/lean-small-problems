@@ -18,7 +18,7 @@ $$\eta_*=\frac{N}{(N-1)M+1}.$$
 
 原文 [Massar–Pironio 猜想 2](https://arxiv.org/abs/quant-ph/0210103) 陈述下界，并报告数值步骤覆盖到 500 站。这里给出任意有限站数的构造。量子反例方向需另证，二元答案受限时不能直接套用。
 
-[英文证明](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/notes/chsh-detector.pdf)　·　[形式化入口](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/LeanSmallProblems/CHSH/DetectorLocal.lean)　·　[审计输出](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/scripts/chsh/detector.txt)
+[英文证明](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/notes/chsh-detector.pdf)　·　[形式化入口](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/LeanSmallProblems/CHSH/DetectorUniversal.lean)　·　[审计输出](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/scripts/chsh/detector.txt)
 
 ## 02　为何至多一个站能任意响应就够了
 
@@ -26,7 +26,7 @@ $$\eta_*=\frac{N}{(N-1)M+1}.$$
 
 $$P^T(a_S,\perp_{S^c}\mid x)=T(S\mid x)P_S(a_S\mid x_S).$$
 
-先允许点击依赖设置，也允许站与站的点击相关。一个确定性计划为各站选定可响应设置集 $A_i$，问到其中任一设置就报答案。暂时要求至多一个 $A_j$ 含有两个以上的设置。
+先允许点击依赖设置，也允许站与站的点击相关。一个确定性计划为各站选定可响应设置集 $A_i$，问到其中任一设置就报答案。暂时要求至多一个 $A_j$ 含有至少两个设置。
 
 **从计划生成输出。** 对 $j$ 之外各有一个可响应设置的站，按理想表的共同边缘，一次抽好所有答案。给定这份向量，对站 $j$ 每个能响应的设置，分别按理想条件律补一个答案。所有抽样都在收到问题前完成。零质量条件事件可以任意补齐。
 
@@ -85,7 +85,7 @@ $$V_{S\cup\{i\}}=B_i V_S+D_i F_S.$$
 
 初值 $R_\varnothing=V_\varnothing=0$，$F_\varnothing=1$。乘 $B_i$ 或 $D_i$ 都不会增加全开站。用两行递推及 $F=K+R$ 归纳，三个量都有合法非负分解。乘回 $\prod_i m_i\eta_i$ 后，因目标总质量为一，分解系数自动归一。
 
-这给出**同一组权重**，同时保留所有部分点击概率。接上第 2 页的条件补全，就恢复包括全部空符号的原始分布。Lean 的核心命题是 [remainder_mix](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/LeanSmallProblems/CHSH/DetectorTensor.lean) 与 [massar_pironio](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/LeanSmallProblems/CHSH/DetectorLocal.lean)。
+这给出**同一组权重**，同时保留所有部分点击概率。接上第 2 页的条件补全，就恢复包括全部空符号的原始分布。Lean 的核心命题是 [remainder_mix](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/LeanSmallProblems/CHSH/DetectorTensor.lean) 与 [massar_pironio](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/LeanSmallProblems/CHSH/DetectorUniversal.lean)。
 
 ## 06　任意设置依赖的独立点击
 
@@ -142,6 +142,16 @@ $$1-\frac{1+\sum_i(m_i-1)}{\prod_i m_i}.$$
 
 **比较口径。** [Pál–Vértesi](https://arxiv.org/abs/1508.01494) 和 [Cope](https://arxiv.org/abs/2005.03344) 的答案限制须单独核对。[Miklin 等](https://arxiv.org/abs/2204.11726) 与 [Xu 等](https://arxiv.org/abs/2205.05098) 也研究降低探测效率。这里要固定的量是每站的原始设置数，允许放大的是答案字母表和纠缠资源。2026 年 12 月 26 日使用 Exa 与 alphaXiv 按论文名、作者、公式、量子紧性和多站猜想交叉检索。这里不作优先权结论。
 
-**首批 Lean 核验。** 五个模块覆盖共同概率混合、任意站数的递推、点击分解双向式、条件抽样和完整局域模拟。[55 条类型及公理](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/scripts/chsh/detector.txt) 与 [验证入口](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/scripts/chsh/Detector.lean) 可逐条核查。量子反向与 TV 极值是不同命题，不能从分解的充要性自动推出。
+**形式化工作的关系。** Mathlib 的 CHSH 恒等式直接用于预定符号。另核对 [Google DeepMind 的 CHSH 代码](https://github.com/google-deepmind/formal-papers-2025/blob/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2509.08219/Papers/arxiv_2509_08219/CHSHGame.lean)。其中标准二比特策略产生的概率与本项目单对实验逐项相同。这里还需证明多站并行装配、部分漏检时的代价以及任意输入数的分离。该外部文件未引入本项目。
 
-**复核建议。** 分别检查预定响应能否预先抽完、未点击的站是否真的可边缘化、每个块是否共用同一个输入，以及重复增长的是答案数还是设置数。形式化陈述与物理模型仍需独立审查。
+**边界。** 英文第 6 节和下一页对应 Lean 核验范围。设置依赖时的简化分配定理、相关律的上集判据、最坏 TV 及有限字母严格改进都保留独立纸笔证明。与正文模型的对应、原始出处及查新范围仍欢迎独立复核。
+
+## 10　双向定理怎样复核
+
+[验证入口](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/scripts/chsh/Detector.lean) 输出 [38 项模型定义与 154 条定理类型及公理](https://github.com/WSGMReallyAi/lean-small-problems/blob/main/scripts/chsh/detector.txt)。Lean 4.37.0-rc1 编译及 17 个模块的内核重放通过。命名空间为 CHSH.Detector。
+
+**先查量词。** NS 在两份输入相同的那些坐标上检验任意统计量。Local 要一次抽出整张隐藏响应表，同时满足每个输入和每个含空结果的输出统计量。UniversalTensor 量化任意有限的共同基和答案类型，实纯态与局域投影。Experiment.ns 从态和矩阵证明无信号。UniversalNS 允许各站不同的有限答案类型。
+
+**再查方向。** mask_classification 把两个普适局域性命题与同一个点击表凸包相连。universal_independent 给各站不同效率的条件，universal_symmetric 给共同临界值。massar_pironio 可单查等号及以下的模拟，sharp_symmetric 可单查超阈值有限量子反例。其余物理模型用标准包含关系接入，未在 Lean 中分别构造。
+
+**量子见证。** apparatus_realizes 验证同一份有限维态及各站测量的全部 Born 概率。英文前半用二进制码节省资源。Lean 版每个设置用一个指示位，各有序站对的每对指示位设一块，单次赢记 $4/5$、输记 $2$，块内连乘。违规响应表至少有一处得分不小于一，因为四个输入的得分之积每次至少是 $2(4/5)^3>1$。量子单次均值小于 $49/50$，连乘后指数衰减。由 price_bound，任何严格分离点击律的线性不等式都能在有限次重复后检测到违规。

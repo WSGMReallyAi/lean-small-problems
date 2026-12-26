@@ -192,3 +192,15 @@ public import LeanSmallProblems.CHSH.DetectorTensor
 public import LeanSmallProblems.CHSH.DetectorEfficiency
 public import LeanSmallProblems.CHSH.DetectorLaw
 public import LeanSmallProblems.CHSH.DetectorLocal
+public import LeanSmallProblems.CHSH.DetectorPair
+public import LeanSmallProblems.CHSH.DetectorEPR
+public import LeanSmallProblems.CHSH.DetectorProbe
+public import LeanSmallProblems.CHSH.DetectorHull
+public import LeanSmallProblems.CHSH.DetectorSeparation
+public import LeanSmallProblems.CHSH.DetectorNoSignal
+public import LeanSmallProblems.CHSH.DetectorThreshold
+public import LeanSmallProblems.CHSH.DetectorParallel
+public import LeanSmallProblems.CHSH.DetectorWire
+public import LeanSmallProblems.CHSH.DetectorRealization
+public import LeanSmallProblems.CHSH.DetectorBorn
+public import LeanSmallProblems.CHSH.DetectorUniversal
