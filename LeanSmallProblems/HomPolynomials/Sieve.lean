@@ -375,4 +375,87 @@ theorem sparse (D : Finset ℕ) (pos : ∀ j ∈ D, 0 < j) (b : ℕ → K)
     · rw [low j hj ne,zero_mul]
   exact additive id D pos b fam s hs size e c cz dist
 
+/-- A short list suffices if each monomial has bounded length.
+No short-block hypothesis. We maintain nonzero shifted coordinates. -/
+theorem bounded (D : Finset ℕ) (pos : ∀ j ∈ D, 0 < j) (b : ℕ → K)
+    (ok : ∀ j ∈ D, b j ≠ 0) (n : ℕ) (s : Finset E) (hs : s.Nonempty)
+    (e : E → ℕ → ℕ) (c : E → K) (cz : ∀ a ∈ s, c a ≠ 0)
+    (cap : ∀ a ∈ s, ∑ j ∈ D, e a j ≤ n)
+    (dist : ∀ a ∈ s, ∀ a' ∈ s, a ≠ a' → ∃ j ∈ D, e a j ≠ e a' j) :
+    ∃ l : List K, l.length ≤ n ∧ (∀ j ∈ D, b j + ps l j ≠ 0) ∧
+      value s D e c (fun j => b j + ps l j) ≠ 0 := by
+  classical
+  induction n using Nat.strong_induction_on generalizing s e c with
+  | ind n ih =>
+    let U := D.filter fun j => ∃ a ∈ s, 0 < e a j
+    by_cases ne : U.Nonempty
+    case neg =>
+      have z (a) (ha : a ∈ s) (j) (hj : j ∈ D) : e a j = 0 := by
+        by_contra h
+        exact ne ⟨j,mem_filter.mpr ⟨hj,a,ha,Nat.pos_of_ne_zero h⟩⟩
+      obtain ⟨a,ha⟩ := hs
+      have eq : s = {a} := eq_singleton_iff_unique_mem.mpr ⟨ha,fun v hv => by
+        by_contra h
+        obtain ⟨j,hj,bad⟩ := dist v hv a ha h
+        exact bad ((z v hv _ hj).trans (z a ha _ hj).symm)⟩
+      refine ⟨[],by simp,by simpa [ps] using ok,?_⟩
+      simp only [value,eq,sum_singleton]
+      exact mul_ne_zero (cz a ha)
+        (prod_ne_zero_iff.mpr fun j hj => by simp [z a ha j hj])
+    let i := U.min' ne
+    obtain ⟨hi,a,ha,pa⟩ := mem_filter.mp (U.min'_mem ne)
+    change i ∈ D at hi
+    let S := s.filter fun a => 0 < e a i
+    let d (a : E) (j : ℕ) := e a j - if i = j then 1 else 0
+    let u (a : E) := c a * (e a i : K)
+    have sub : S ⊆ s := filter_subset _ _
+    have up (a) (ha : a ∈ S) (j) :
+        e a j = d a j + if i = j then 1 else 0 := by
+      have pi : 0 < e a i := (mem_filter.mp ha).2
+      unfold d
+      split
+      · subst j; omega
+      · simp
+    have drop (a) (h : a ∈ S) : ∑ j ∈ D, d a j + 1 ≤ n := by
+      have he := cap a (sub h)
+      simp_rw [up a h] at he
+      simpa [sum_add_distrib,hi] using he
+    have sn : S.Nonempty := ⟨a,mem_filter.mpr ⟨ha,pa⟩⟩
+    have np := drop a (mem_filter.mpr ⟨ha,pa⟩)
+    have nd (v) (hv : v ∈ S) (r) (hr : r ∈ S) (ne : v ≠ r) :
+        ∃ j ∈ D, d v j ≠ d r j := by
+      obtain ⟨j,hj,dif⟩ := dist v (sub hv) r (sub hr) ne
+      exact ⟨j,hj,fun eq => dif (by rw [up v hv j,up r hr j,eq])⟩
+    obtain ⟨l,hl,good,nz⟩ := ih (n-1) (by omega) S sn d u
+      (fun v hv => mul_ne_zero (cz v (sub hv))
+        (Nat.cast_ne_zero.mpr (mem_filter.mp hv).2.ne'))
+      (fun v hv => by have := drop v hv; omega) nd
+    let x := fun j => b j + ps l j
+    have low (v) (hv : v ∈ s) (j) (hj : j ∈ D) (lt : j < i) : e v j = 0 := by
+      by_contra h
+      exact lt.not_ge (min'_le U _ (mem_filter.mpr ⟨hj,v,hv,Nat.pos_of_ne_zero h⟩))
+    have jet := sumJet id s D i (pos i hi) e c x (fun _ => 1) low
+      (fun _ _ j hj h => (good _ hj h).elim)
+    have eq : value s D e u x = value S D d u x * x i := by
+      unfold value
+      rw [← sum_subset sub (fun v hv h => ?_),sum_mul]
+      · refine sum_congr rfl fun v hv => ?_
+        simp_rw [up v hv, pow_add]
+        rw [prod_mul_distrib, show (∏ j ∈ D, x j ^ (if i = j then 1 else 0)) = x i by
+          rw [prod_eq_single_of_mem i hi (fun j _ h => by simp [Ne.symm h])]; simp, mul_assoc]
+        simp only [u,mul_assoc]
+      · have z : e v i = 0 := Nat.eq_zero_of_not_pos fun p => h (mem_filter.mpr ⟨hv,p⟩)
+        simp [u,z]
+    have pn := jet.nonzero (pos i hi) (by
+      rw [sum_eq_single_of_mem i hi (fun j _ h => by simp [h])]
+      simp only [id_eq, ite_true,mul_one]
+      change value s D e u x / x i ≠ 0
+      rw [eq,mul_div_cancel_right₀ _ (good i hi)]
+      exact nz)
+    obtain ⟨t,away,hit⟩ := extend id s D ∅ e c x (fun _ => 1) (fun _ => 0)
+      pos (by simp) (by simp) (by simp) (by simp) (by simpa using pn)
+    refine ⟨t :: l,by simp; omega,?_,?_⟩
+    · simpa [ps,x,add_comm,add_left_comm,add_assoc] using away
+    · simpa [ps,x,add_comm,add_left_comm,add_assoc] using hit
+
 end HomSieve
