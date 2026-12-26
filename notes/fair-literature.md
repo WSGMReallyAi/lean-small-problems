@@ -1,4 +1,22 @@
-# 公平分配查重记录（2026-12-19）
+# 公平分配查重记录
+
+## 2026-12-26 复查与可直接使用的证明
+
+这次对照的是 [563e6a7 的结果](fair-weave.md)，另加入[共同包络下的判据与证明](fair-envelope.md)。在 SciSpace、alphaXiv、Exa 与 GitHub 交叉检索。关键词包括 weak / ordinary Pareto、strictly increasing、few goods、EFk、sEF1、uHEF、same good、common envelope、common-weight matroid rank、leximin、hitting set / intersecting family，以及论文号、4k+3、2k+1、n+2k。核查了从 arXiv 取得的以下原文，版本以 PDF 页眉为准。数据库中 2607.18220 有较早的标题，引用采用 v2。
+
+| 文献 | 已有结果与重合风险 |
+|---|---|
+| [Teh v1](https://arxiv.org/abs/2607.23367v1)，Theorems 3.1、4.4，结尾 | 两人严格递增 EF1 与 PO 的 7 件保证和 8 件反例已有，文末提出多人普通 EF1 问题。两人时统一与普通删除等价。 |
+| [Chandramouleeswaran 与 Nimbhorkar v2](https://arxiv.org/abs/2607.18220v2)，Theorem 4、§6 | 两人单调次模、单调次可加、一人次可加一人加性，保证上限依次为 4k+1、2k+1、3k+1，下一件都有反例。下文保留从其交叉分拆证明推出严格递增 4k+3 正向的说明。这条推论不同于声称论文已写出严格版。上一轮 2k+1 件平台反例不满足次可加性，两份各不超过 k 件的零值包合并可以增值。 |
+| [Hosseini 等](https://arxiv.org/abs/1907.02583)，Definitions 1–2、Proposition 1 | sEF1 已命名，加性 uHEF-(n−1) 与 PO 已有。统一 EFk 对每份单独设预算，不能直接把 k 当作全局隐藏件数。 |
+| [Mackenzie 与 Suzuki v1](https://arxiv.org/abs/2607.17811v1)，Theorem 4.4、Corollary 4.5 | 共同包络下次模估值的 EF1、PO 与 leximin 选择已有，含公共权重拟阵秩。用其证书与转移法，选自身效用最低的嫉妒者就可加强为 sEF1，补全后可得 uHEF-(n−1)。这是接近原证明的推论。我们进一步给出有界改善件数、任意形状见证与删除族的精确判据。上轮的严格递增主线允许不同偏好，不能直接套这篇。 |
+| [Cui、Wang、Wei v1](https://arxiv.org/abs/2612.20620v1)，Theorem 1 | 单调估值下 n+4 件以内保证完整 EFX，不同时保证全局 PO。 |
+
+GitHub 搜两个论文号及 Lean 里的 sEF1、EFk 与 Pareto。抽查 [cslib-frontier 的定义](https://github.com/cslib-community/cslib-frontier/blob/1715721ea6e72ccef3b5ed8f23c65529ea0bb347/CslibFrontier/GameTheory/FairDivision/Indivisible/Basic.lean#L350-L368)，IsEF1 的量词是每对人分别选一件，搜索命中的 sEF1 是 IsEF1 的子串。没有运行外部代码。
+
+未定位到同时覆盖多人严格递增、各目标统一删除与全局 PO 的新下界 $(2n-3)d+4\le 2k+n$，或本项目的整族共同改善分界、共同包络下精确相交族判据的公开证明。搜索结果不能确立优先权，尤其公式可能用完全不同的记号表述。论文中宜将已有定义、短推论、精确充要条件和未解决问题分别列出。文献核对仅针对列明版本。
+
+## 2026-12-19 首轮记录
 
 核对基线为 [5022283](https://github.com/WSGMReallyAi/lean-small-problems/tree/50222834357965cd28d0b9b606e2a34a2932a402)，[两人结果](efk-threshold.md) 和 [多人结果](fair-source.md)。本次对照公开论文和部分公开代码，未独立复核本仓库 Lean 证明，不据此断言首创。
 
