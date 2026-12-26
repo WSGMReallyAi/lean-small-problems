@@ -258,6 +258,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[三答案与任意菜单](chsh-mixed-menu.md)（[12 页 PDF](chsh-mixed-menu.pdf)）。n≥3、B≥3 任意伙伴答案数下保留原最优最坏情境 TV 的最小统一行数为 Z=∏dⱼ，有限维量子和无信号相同。新部分是 n≥4 且至少一个 g≥3 的输入，用 R^g=I+R 的移位、两个头部和任意多个内部列。普通块靠非整数幂谱，常数块给正权，四输入扣除重叠。含全字母平局量子内球与删行正间隙。SharedMenuSpectrum、SharedMenuBlocks 经 MCP 调试、CHSH 总入口构建、两模块内核重放和 21 项标准公理审计，Lean 已证明谱排除、移位、特殊分量核与正解、部分计分，未组合全表定理。纯二元四、五输入沿用已授权旧证书，新构造没有枚举。B=2 异构菜单单独研究。
+
 [设置数查重与直接推论](chsh-menu-prior.md)（[六页 PDF](chsh-menu-prior.pdf)）。核到 Yang–Qian 2612.25647v1 引理 2.1 和 §3 的平局、未取顶串与正依赖，定理 4.1 已给异构多伙伴的局域检测和量子下界。Araújo 等式 (30) 已有一般 TV 对偶归一化。未检出二元三答案正距离分界的完整重复，未认证优先权。合并边缘比较与上述下界，任意单伙伴菜单下固定边缘、保留原始距离至少一半、同时两者均恰需 K 行。多伙伴固定联合边缘可行时有响应矩阵秩公式和 Hoffman 正比例界。纸笔推论，未在 Lean 组合。
 
 [二元伙伴设置数分界](chsh-binary-menu.md)（[16 页 PDF](chsh-binary-menu.pdf)）。固定 Alice、无额外旧题、n≥3 个二元伙伴输入，最坏情境原始 TV 的最小保留行数在 B=2 为 2^n−n，在 B≥3 为 2^n。无信号与有限维量子一致。二元上界用精确对偶代价、去除非负性项与紧割微分秩，量子下界引 Yang–Qian。三答案用平局连通、实 Bell 对扰动给出显式有理内球。n=3 见前稿，n≥6 解析，用户同意仅对 n=4,5 每种不超过 10 万组小构造的枚举核验。两个规模各用不到 5000 组 LP 尝试，最终两份证书由 [verify.py](../scripts/chsh/binary/verify.py) 纯整数复核，[tables.py](../scripts/chsh/binary/tables.py) 生成有理表并核验距离。SharedBinaryMenu 经 MCP 诊断、总入口构建、内核重放和十项标准公理审计。Lean 只涵盖标量引理。完整分类尚待独立复核及专项查重。下一步是伙伴有非二元输入且 2≤B<n 的异构菜单。
