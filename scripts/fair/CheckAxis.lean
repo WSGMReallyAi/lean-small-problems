@@ -1,0 +1,29 @@
+import LeanSmallProblems.FairAxisMain
+
+#print axioms FairMany.Axis.positive
+#print axioms FairMany.Axis.put
+#print axioms FairMany.Axis.size_pos
+#print axioms FairMany.Axis.two
+#print axioms FairMany.Axis.price
+#print axioms FairMany.Axis.spare
+#print axioms FairMany.Axis.safe
+#print axioms FairMany.Axis.safe_drop
+#print axioms FairMany.Axis.safe_long
+#print axioms FairMany.Axis.divide
+#print axioms FairMany.Axis.strict_owner
+#print axioms FairMany.Axis.owner
+#print axioms FairMany.Axis.bound
+#print axioms FairMany.Axis.path
+#print axioms FairMany.Axis.cheap
+#print axioms FairMany.Axis.leave_one
+#print axioms FairMany.Axis.move_one
+#print axioms FairMany.Axis.warm
+#print axioms FairMany.Axis.only
+#print axioms FairMany.Axis.more
+#print axioms FairMany.Axis.short
+#print axioms FairMany.Axis.outside
+#print axioms FairMany.Axis.panel
+#print axioms FairMany.Axis.joint
+#print axioms FairMany.Axis.test
+#print axioms FairMany.Axis.counter
+#print axioms FairMany.Axis.obstruction
