@@ -163,3 +163,7 @@ public import LeanSmallProblems.CHSH.SharedRectangleBalance
 public import LeanSmallProblems.CHSH.SharedRectangleEliminate
 public import LeanSmallProblems.CHSH.SharedRectangleMoment
 public import LeanSmallProblems.CHSH.SharedBellBalance
+public import LeanSmallProblems.CHSH.SharedSignSection
+public import LeanSmallProblems.CHSH.SharedSignRigidity
+public import LeanSmallProblems.CHSH.SharedSignBudget
+public import LeanSmallProblems.CHSH.SharedSignPenalty

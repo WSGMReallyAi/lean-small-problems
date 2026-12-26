@@ -1,0 +1,572 @@
+@CHSH.Quantum.Shared.SignSection.dual_large.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} (CHSH.Quantum.Shared.SignSection.dual.{u_1, u_2} d)
+'CHSH.Quantum.Shared.SignSection.dual_large' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.pair_bound.{u_1} : ∀ {I : Type u_1} {f : I → ℝ},
+  (∀ (i : I), LE.le.{0} 0 (f i)) →
+    ∀ {s : Finset.{u_1} I} {i j : I},
+      Membership.mem.{u_1, u_1} s i →
+        Membership.mem.{u_1, u_1} s j → Ne.{u_1 + 1} i j → LE.le.{0} (HAdd.hAdd.{0, 0, 0} (f i) (f j)) (∑ k ∈ s, f k)
+'CHSH.Quantum.Shared.SignSection.pair_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.u_le.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J) (i : I),
+  LE.le.{0} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d i) 1
+'CHSH.Quantum.Shared.SignSection.u_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.v_le.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J) (i : I),
+  LE.le.{0} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d i) 1
+'CHSH.Quantum.Shared.SignSection.v_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.neg_pair.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J) {a : J} {i j : I},
+  Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a) i →
+    Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a) j →
+      Ne.{u_1 + 1} i j →
+        LE.le.{0}
+          (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d i)
+            (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d j))
+          1
+'CHSH.Quantum.Shared.SignSection.neg_pair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.pos_pair.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J) {a : J} {i j : I},
+  i ∉ CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a →
+    j ∉ CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a →
+      Ne.{u_1 + 1} i j →
+        LE.le.{0}
+          (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d i)
+            (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d j))
+          1
+'CHSH.Quantum.Shared.SignSection.pos_pair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.integer_capacity.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  ∃ k l,
+    Eq.{1} (HAdd.hAdd.{0, 0, 0} k l) (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_1} I) 1) ∧
+      LE.le.{0} (∑ i, CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d i) ↑k ∧
+        LE.le.{0} (∑ i, CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d i) ↑l
+'CHSH.Quantum.Shared.SignSection.integer_capacity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.loss_nonneg.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J) (a : J) (i : I),
+  LE.le.{0} 0 (CHSH.Quantum.Shared.SignSection.loss.{u_1, u_2} d a i)
+'CHSH.Quantum.Shared.SignSection.loss_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.loss_sum.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J) (a : J),
+  Eq.{1} (∑ i, CHSH.Quantum.Shared.SignSection.loss.{u_1, u_2} d a i)
+    (HSub.hSub.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑(Fintype.card.{u_1} I)) 2)
+        (∑ i, CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d i))
+      (∑ i, CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d i))
+'CHSH.Quantum.Shared.SignSection.loss_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.exceptional.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∀ {a : J} {i : I},
+      Eq.{1} (CHSH.Quantum.Shared.SignSection.loss.{u_1, u_2} d a i) 1 →
+        LT.lt.{0} (∑ j ∈ Finset.erase.{u_1} Finset.univ.{u_1} i, CHSH.Quantum.Shared.SignSection.loss.{u_1, u_2} d a j)
+          1
+'CHSH.Quantum.Shared.SignSection.exceptional' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.exclude.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∀ {a : J} {i j : I},
+      Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a) i →
+        Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d i) 0 →
+          Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d j) 0 →
+            Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a) j
+'CHSH.Quantum.Shared.SignSection.exclude' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.outside.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∀ {a : J} {i j k : I},
+      Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a) i →
+        Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d i) 0 →
+          j ∉ CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a →
+            k ∉ CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a →
+              Ne.{u_1 + 1} j k →
+                LT.lt.{0} 1
+                  (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d j)
+                    (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d k))
+'CHSH.Quantum.Shared.SignSection.outside' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.inside.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∀ {b : J} {i j k : I},
+      i ∉ CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d b →
+        Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d i) 0 →
+          Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d b) j →
+            Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d b) k →
+              Ne.{u_1 + 1} j k →
+                LT.lt.{0} 1
+                  (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d j)
+                    (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d k))
+'CHSH.Quantum.Shared.SignSection.inside' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.sdiff_mass.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I] {f : I → ℝ}
+  {A B : Finset.{u_1} I},
+  Eq.{1} (∑ i ∈ A, f i) (∑ i ∈ B, f i) → Eq.{1} (∑ i ∈ sdiff.{u_1} A B, f i) (∑ i ∈ sdiff.{u_1} B A, f i)
+'CHSH.Quantum.Shared.SignSection.sdiff_mass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.exchange.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∀ {a b : J} {i j : I},
+      Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a) i →
+        j ∉ CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d b →
+          Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d i) 0 →
+            Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d j) 0 →
+              ∃ c,
+                Eq.{u_1 + 1}
+                    (sdiff.{u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a)
+                      (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d b))
+                    (insert.{u_1, u_1} i (singleton.{u_1, u_1} j)) ∧
+                  Eq.{u_1 + 1}
+                      (sdiff.{u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d b)
+                        (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a))
+                      (singleton.{u_1, u_1} c) ∧
+                    Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d c)
+                        (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d i) ∧
+                      Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d c)
+                        (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d j)
+'CHSH.Quantum.Shared.SignSection.exchange' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.common_large.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∀ {a b : J} {i j c : I},
+      Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a) i →
+        j ∉ CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d b →
+          Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d i) 0 →
+            Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d j) 0 →
+              Eq.{u_1 + 1}
+                  (sdiff.{u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d b)
+                    (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a))
+                  (singleton.{u_1, u_1} c) →
+                LT.lt.{0} 1
+                  (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d c)
+                    (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d c))
+'CHSH.Quantum.Shared.SignSection.common_large' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.pure.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∀ (i : I),
+      Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d i) 0 →
+        Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d i) 1
+'CHSH.Quantum.Shared.SignSection.pure' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.central.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∃ c,
+      Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d c) 1 ∧
+        Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d c) 1 ∧
+          ∀ (x : I),
+            Ne.{u_1 + 1} x c →
+              Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d x) 1 ∧
+                  Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d x) 0 ∨
+                Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d x) 0 ∧
+                  Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d x) 1
+'CHSH.Quantum.Shared.SignSection.central' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.unit_loss.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J) {a : J} {x : I},
+  CHSH.Quantum.Shared.SignSection.ExceptionAt.{u_1, u_2} d a x →
+    Eq.{1} (CHSH.Quantum.Shared.SignSection.loss.{u_1, u_2} d a x) 1
+'CHSH.Quantum.Shared.SignSection.unit_loss' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.exception_unique.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∀ (a : J), ExistsUnique.{u_1 + 1} fun x => CHSH.Quantum.Shared.SignSection.ExceptionAt.{u_1, u_2} d a x
+'CHSH.Quantum.Shared.SignSection.exception_unique' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.center_cut.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∀ {c : I},
+      Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d c) 1 →
+        Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d c) 1 →
+          ∀ {a : J} {i : I},
+            CHSH.Quantum.Shared.SignSection.ExceptionAt.{u_1, u_2} d a i →
+              (Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a) c ↔
+                Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d i) 0)
+'CHSH.Quantum.Shared.SignSection.center_cut' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.exceptional_index.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J),
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    ∀ {c : I},
+      Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d c) 1 →
+        Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d c) 1 →
+          (∀ (x : I),
+              Ne.{u_1 + 1} x c →
+                Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d x) 1 ∧
+                    Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d x) 0 ∨
+                  Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d x) 0 ∧
+                    Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d x) 1) →
+            ∃ e,
+              Function.Surjective.{u_2 + 1, u_1 + 1} e ∧
+                ∀ (a : J) (x : I),
+                  Eq.{u_1 + 1} (↑(e a)) x ↔ CHSH.Quantum.Shared.SignSection.ExceptionAt.{u_1, u_2} d a x
+'CHSH.Quantum.Shared.SignSection.exceptional_index' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.classification.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (d : CHSH.Quantum.Shared.SignSection.Section.{u_1, u_2} I J) [inst_2 : Fintype.{u_2} J],
+  CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} d →
+    Eq.{1} (Fintype.card.{u_1} I) (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_2} J) 1) →
+      ∃ c e,
+        Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d c) 1 ∧
+          Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d c) 1 ∧
+            (∀ (a : J),
+                Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a) c ↔
+                  Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d ↑(e a)) 0) ∧
+              ∀ (x : I),
+                Ne.{u_1 + 1} x c →
+                  (Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d x) 1 ∧
+                      Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d x) 0 ∧
+                        ∀ (a : J),
+                          Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a) x ↔
+                            Eq.{u_1 + 1} (↑(e a)) x) ∨
+                    Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} d x) 0 ∧
+                      Eq.{1} (CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} d x) 1 ∧
+                        ∀ (a : J),
+                          x ∉ CHSH.Quantum.Shared.SignSection.Section.cut.{u_1, u_2} d a ↔ Eq.{u_1 + 1} (↑(e a)) x
+'CHSH.Quantum.Shared.SignSection.classification' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.cap_gt : ∀ {a : ℝ},
+  LT.lt.{0} 0 a → LT.lt.{0} a 1 → LT.lt.{0} 2 (CHSH.Quantum.Shared.SignSection.cap a)
+'CHSH.Quantum.Shared.SignSection.cap_gt' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.sum_u.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (e : CHSH.Quantum.Shared.SignSection.Ends.{u_1, u_2} I J),
+  Eq.{1}
+    (∑ i,
+      CHSH.Quantum.Shared.SignSection.Section.u.{u_1, u_2} (CHSH.Quantum.Shared.SignSection.normalized.{u_1, u_2} e) i)
+    (CHSH.Quantum.Shared.SignSection.cap (CHSH.Quantum.Shared.SignSection.Ends.a.{u_1, u_2} e))
+'CHSH.Quantum.Shared.SignSection.sum_u' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.sum_v.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (e : CHSH.Quantum.Shared.SignSection.Ends.{u_1, u_2} I J),
+  Eq.{1}
+    (∑ i,
+      CHSH.Quantum.Shared.SignSection.Section.v.{u_1, u_2} (CHSH.Quantum.Shared.SignSection.normalized.{u_1, u_2} e) i)
+    (CHSH.Quantum.Shared.SignSection.cap (CHSH.Quantum.Shared.SignSection.Ends.b.{u_1, u_2} e))
+'CHSH.Quantum.Shared.SignSection.sum_v' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.arithmetic_bound : ∀ {x y : ℝ},
+  LT.lt.{0} 0 x →
+    LT.lt.{0} 0 y →
+      LE.le.{0} (HDiv.hDiv.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} x y))
+        (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 x) (HDiv.hDiv.{0, 0, 0} 1 y))
+'CHSH.Quantum.Shared.SignSection.arithmetic_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.width_pos : ∀ {p : ℕ},
+  LE.le.{0} 2 p → LT.lt.{0} 0 (CHSH.Quantum.Shared.SignSection.width p)
+'CHSH.Quantum.Shared.SignSection.width_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.cap_reciprocal : ∀ {a : ℝ},
+  LT.lt.{0} 0 a →
+    LT.lt.{0} a 1 →
+      Eq.{1} (HDiv.hDiv.{0, 0, 0} 1 a)
+        (HAdd.hAdd.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.SignSection.cap a) 2)))
+'CHSH.Quantum.Shared.SignSection.cap_reciprocal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.large_of_short.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (e : CHSH.Quantum.Shared.SignSection.Ends.{u_1, u_2} I J) {m : ℝ},
+  LT.lt.{0} 3 m →
+    Eq.{1} (↑(Fintype.card.{u_1} I)) (HAdd.hAdd.{0, 0, 0} m 1) →
+      LT.lt.{0}
+          (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (CHSH.Quantum.Shared.SignSection.Ends.a.{u_1, u_2} e))
+            (HDiv.hDiv.{0, 0, 0} 1 (CHSH.Quantum.Shared.SignSection.Ends.b.{u_1, u_2} e)))
+          (HMul.hMul.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} m 1) (HSub.hSub.{0, 0, 0} m 3))) →
+        CHSH.Quantum.Shared.SignSection.Large.{u_1, u_2} (CHSH.Quantum.Shared.SignSection.normalized.{u_1, u_2} e)
+'CHSH.Quantum.Shared.SignSection.large_of_short' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.balanced_bound : ∀ {k l p q : ℕ},
+  LE.le.{0} 2 p →
+    LE.le.{0} p q →
+      LE.le.{0} q (HAdd.hAdd.{0, 0, 0} p 1) →
+        LT.lt.{0} 2 k →
+          LT.lt.{0} 2 l →
+            Eq.{1} (HAdd.hAdd.{0, 0, 0} k l) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 2) →
+              LE.le.{0}
+                (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignSection.width p)
+                  (CHSH.Quantum.Shared.SignSection.width q))
+                (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (↑k) 2)))
+                  (HAdd.hAdd.{0, 0, 0} 1 (HDiv.hDiv.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (↑l) 2))))
+'CHSH.Quantum.Shared.SignSection.balanced_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.chord.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (e : CHSH.Quantum.Shared.SignSection.Ends.{u_1, u_2} I J) {p q : ℕ},
+  LE.le.{0} 2 p →
+    LE.le.{0} p q →
+      LE.le.{0} q (HAdd.hAdd.{0, 0, 0} p 1) →
+        Eq.{1} (Fintype.card.{u_1} I) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 1) →
+          LE.le.{0}
+            (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignSection.width p) (CHSH.Quantum.Shared.SignSection.width q))
+            (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 (CHSH.Quantum.Shared.SignSection.Ends.a.{u_1, u_2} e))
+              (HDiv.hDiv.{0, 0, 0} 1 (CHSH.Quantum.Shared.SignSection.Ends.b.{u_1, u_2} e)))
+'CHSH.Quantum.Shared.SignSection.chord' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.average_bound : ∀ {a b τ u R : ℝ},
+  LT.lt.{0} 0 a →
+    LT.lt.{0} 0 b →
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} u a))
+          (HMul.hMul.{0, 0, 0} R (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} τ a))) →
+        LE.le.{0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} u b))
+            (HMul.hMul.{0, 0, 0} R (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} τ b))) →
+          LE.le.{0}
+            (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 1 a) (HDiv.hDiv.{0, 0, 0} 1 b))
+              (HSub.hSub.{0, 0, 0} 1 R))
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 τ) R)
+'CHSH.Quantum.Shared.SignSection.average_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.retention.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (e : CHSH.Quantum.Shared.SignSection.Ends.{u_1, u_2} I J) {p q : ℕ},
+  LE.le.{0} 2 p →
+    LE.le.{0} p q →
+      LE.le.{0} q (HAdd.hAdd.{0, 0, 0} p 1) →
+        Eq.{1} (Fintype.card.{u_1} I) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 1) →
+          ∀ {τ u R : ℝ},
+            LE.le.{0} 0 τ →
+              LE.le.{0} R 1 →
+                LE.le.{0}
+                    (HAdd.hAdd.{0, 0, 0} 1
+                      (HMul.hMul.{0, 0, 0} u (CHSH.Quantum.Shared.SignSection.Ends.a.{u_1, u_2} e)))
+                    (HMul.hMul.{0, 0, 0} R
+                      (HAdd.hAdd.{0, 0, 0} 1
+                        (HMul.hMul.{0, 0, 0} τ (CHSH.Quantum.Shared.SignSection.Ends.a.{u_1, u_2} e)))) →
+                  LE.le.{0}
+                      (HSub.hSub.{0, 0, 0} 1
+                        (HMul.hMul.{0, 0, 0} u (CHSH.Quantum.Shared.SignSection.Ends.b.{u_1, u_2} e)))
+                      (HMul.hMul.{0, 0, 0} R
+                        (HAdd.hAdd.{0, 0, 0} 1
+                          (HMul.hMul.{0, 0, 0} τ (CHSH.Quantum.Shared.SignSection.Ends.b.{u_1, u_2} e)))) →
+                    LE.le.{0} (CHSH.Quantum.Shared.SignSection.factor p q τ) R
+'CHSH.Quantum.Shared.SignSection.retention' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.sharp : ∀ {p q : ℕ},
+  LE.le.{0} 2 p →
+    LE.le.{0} 2 q →
+      ∀ {τ : ℝ},
+        LE.le.{0} 0 τ →
+          LE.le.{0} (abs.{0} (CHSH.Quantum.Shared.SignSection.slope p q τ)) τ ∧
+            Eq.{1}
+                (HDiv.hDiv.{0, 0, 0}
+                  (HAdd.hAdd.{0, 0, 0} 1
+                    (HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.SignSection.slope p q τ)
+                      (HDiv.hDiv.{0, 0, 0} 1 (CHSH.Quantum.Shared.SignSection.width p))))
+                  (HAdd.hAdd.{0, 0, 0} 1
+                    (HMul.hMul.{0, 0, 0} τ (HDiv.hDiv.{0, 0, 0} 1 (CHSH.Quantum.Shared.SignSection.width p)))))
+                (CHSH.Quantum.Shared.SignSection.factor p q τ) ∧
+              Eq.{1}
+                (HDiv.hDiv.{0, 0, 0}
+                  (HSub.hSub.{0, 0, 0} 1
+                    (HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.SignSection.slope p q τ)
+                      (HDiv.hDiv.{0, 0, 0} 1 (CHSH.Quantum.Shared.SignSection.width q))))
+                  (HAdd.hAdd.{0, 0, 0} 1
+                    (HMul.hMul.{0, 0, 0} τ (HDiv.hDiv.{0, 0, 0} 1 (CHSH.Quantum.Shared.SignSection.width q)))))
+                (CHSH.Quantum.Shared.SignSection.factor p q τ)
+'CHSH.Quantum.Shared.SignSection.sharp' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.rigid_of_budget.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (e : CHSH.Quantum.Shared.SignSection.Ends.{u_1, u_2} I J) [inst_2 : Fintype.{u_2} J],
+  LT.lt.{0} 3 ↑(Fintype.card.{u_2} J) →
+    Eq.{1} (Fintype.card.{u_1} I) (HAdd.hAdd.{0, 0, 0} (Fintype.card.{u_2} J) 1) →
+      ∀ {τ u R : ℝ},
+        LT.lt.{0} R 1 →
+          LE.le.{0}
+              (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} u (CHSH.Quantum.Shared.SignSection.Ends.a.{u_1, u_2} e)))
+              (HMul.hMul.{0, 0, 0} R
+                (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} τ (CHSH.Quantum.Shared.SignSection.Ends.a.{u_1, u_2} e)))) →
+            LE.le.{0}
+                (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} u (CHSH.Quantum.Shared.SignSection.Ends.b.{u_1, u_2} e)))
+                (HMul.hMul.{0, 0, 0} R
+                  (HAdd.hAdd.{0, 0, 0} 1
+                    (HMul.hMul.{0, 0, 0} τ (CHSH.Quantum.Shared.SignSection.Ends.b.{u_1, u_2} e)))) →
+              LT.lt.{0} (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} τ R) (HSub.hSub.{0, 0, 0} 1 R))
+                  (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (↑(Fintype.card.{u_2} J)) 1)
+                    (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_2} J)) 3)) →
+                ∃ c f,
+                  Eq.{1} (CHSH.Quantum.Shared.SignSection.Ends.s.{u_1, u_2} e c)
+                      (HDiv.hDiv.{0, 0, 0} 1
+                        (CHSH.Quantum.Shared.SignSection.cap (CHSH.Quantum.Shared.SignSection.Ends.a.{u_1, u_2} e))) ∧
+                    Eq.{1} (CHSH.Quantum.Shared.SignSection.Ends.t.{u_1, u_2} e c)
+                        (HDiv.hDiv.{0, 0, 0} 1
+                          (CHSH.Quantum.Shared.SignSection.cap (CHSH.Quantum.Shared.SignSection.Ends.b.{u_1, u_2} e))) ∧
+                      (∀ (j : J),
+                          Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Ends.cut.{u_1, u_2} e j) c ↔
+                            Eq.{1} (CHSH.Quantum.Shared.SignSection.Ends.s.{u_1, u_2} e ↑(f j)) 0) ∧
+                        ∀ (x : I),
+                          Ne.{u_1 + 1} x c →
+                            (Eq.{1} (CHSH.Quantum.Shared.SignSection.Ends.s.{u_1, u_2} e x)
+                                  (HDiv.hDiv.{0, 0, 0} 1
+                                    (CHSH.Quantum.Shared.SignSection.cap
+                                      (CHSH.Quantum.Shared.SignSection.Ends.a.{u_1, u_2} e))) ∧
+                                Eq.{1} (CHSH.Quantum.Shared.SignSection.Ends.t.{u_1, u_2} e x) 0 ∧
+                                  ∀ (j : J),
+                                    Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.SignSection.Ends.cut.{u_1, u_2} e j)
+                                        x ↔
+                                      Eq.{u_1 + 1} (↑(f j)) x) ∨
+                              Eq.{1} (CHSH.Quantum.Shared.SignSection.Ends.s.{u_1, u_2} e x) 0 ∧
+                                Eq.{1} (CHSH.Quantum.Shared.SignSection.Ends.t.{u_1, u_2} e x)
+                                    (HDiv.hDiv.{0, 0, 0} 1
+                                      (CHSH.Quantum.Shared.SignSection.cap
+                                        (CHSH.Quantum.Shared.SignSection.Ends.b.{u_1, u_2} e))) ∧
+                                  ∀ (j : J),
+                                    x ∉ CHSH.Quantum.Shared.SignSection.Ends.cut.{u_1, u_2} e j ↔
+                                      Eq.{u_1 + 1} (↑(f j)) x
+'CHSH.Quantum.Shared.SignSection.rigid_of_budget' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.boundary_identity : ∀ {p q : ℝ},
+  LE.le.{0} 2 p →
+    LE.le.{0} 2 q →
+      Eq.{1}
+        (HSub.hSub.{0, 0, 0} q
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q 2)
+            (HSub.hSub.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} 2
+                (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 1)
+                  (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 3)))
+              (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p 1) (HSub.hSub.{0, 0, 0} p 1)))))
+        (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} p q) 1)
+          (HSub.hSub.{0, 0, 0}
+            (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 1)
+              (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 3))
+            (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p 1) (HSub.hSub.{0, 0, 0} p 1))))
+'CHSH.Quantum.Shared.SignSection.boundary_identity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.last_penalty : ∀ {p q T u B : ℝ},
+  LE.le.{0} 2 q →
+    LE.le.{0} q p →
+      LT.lt.{0} 0 T →
+        LE.le.{0} u
+            (HSub.hSub.{0, 0, 0} B
+              (HMul.hMul.{0, 0, 0} T (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p 1) (HSub.hSub.{0, 0, 0} p 1)))) →
+          LE.le.{0} 0 u →
+            LE.le.{0} (HDiv.hDiv.{0, 0, 0} B T)
+                (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 1)
+                  (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 3)) →
+              LE.le.{0}
+                (HSub.hSub.{0, 0, 0} B
+                  (HMul.hMul.{0, 0, 0} T (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p 1) (HSub.hSub.{0, 0, 0} p 1))))
+                (CHSH.Quantum.Shared.SignSection.penal T u B (HSub.hSub.{0, 0, 0} q 1))
+'CHSH.Quantum.Shared.SignSection.last_penalty' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.penalty_bound : ∀ {q T u B k H : ℝ},
+  LE.le.{0} k (HSub.hSub.{0, 0, 0} q 1) →
+    LE.le.{0} H (CHSH.Quantum.Shared.SignSection.penal T u B (HSub.hSub.{0, 0, 0} q 1)) →
+      LE.le.{0} (CHSH.Quantum.Shared.SignSection.penal T u B q) 0 →
+        LE.le.{0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} q k) H) (CHSH.Quantum.Shared.SignSection.penal T u B k)
+'CHSH.Quantum.Shared.SignSection.penalty_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.single_loss : ∀ {k l q T u B H e : ℝ},
+  LE.le.{0} 2 q →
+    Eq.{1} k 0 ∨ LE.le.{0} 1 k →
+      LE.le.{0} 0 l →
+        Eq.{1} l q ∨ LE.le.{0} l (HSub.hSub.{0, 0, 0} q 1) →
+          LE.le.{0} 0 e →
+            LE.le.{0} 0 H →
+              LE.le.{0} H (CHSH.Quantum.Shared.SignSection.penal T u B (HSub.hSub.{0, 0, 0} q 1)) →
+                LE.le.{0} (CHSH.Quantum.Shared.SignSection.penal T u B q) 0 →
+                  (Eq.{1} k 0 →
+                      LE.le.{0} l (HSub.hSub.{0, 0, 0} q 1) →
+                        LE.le.{0} (CHSH.Quantum.Shared.SignSection.penal T u B l) e) →
+                    LE.le.{0}
+                      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} q (HMul.hMul.{0, 0, 0} q k)) l) H)
+                      e
+'CHSH.Quantum.Shared.SignSection.single_loss' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.aggregate.{u_1} : ∀ {X : Type u_1} [inst : Fintype.{u_1} X] (μ e k l : X → ℝ),
+  (∀ (i : X), LE.le.{0} 0 (μ i)) →
+    Eq.{1} (∑ i, μ i) 1 →
+      ∀ {p q t H : ℝ},
+        LE.le.{0} 2 p →
+          LE.le.{0} 2 q →
+            LE.le.{0} 0 H →
+              LE.le.{0} (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} p 1) (HAdd.hAdd.{0, 0, 0} p 1)) t →
+                Eq.{1} (∑ i, HMul.hMul.{0, 0, 0} (μ i) (k i))
+                    (HMul.hMul.{0, 0, 0} p (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 t) 2)) →
+                  Eq.{1} (∑ i, HMul.hMul.{0, 0, 0} (μ i) (l i))
+                      (HMul.hMul.{0, 0, 0} q (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 t) 2)) →
+                    (∀ (i : X),
+                        LE.le.{0}
+                          (HMul.hMul.{0, 0, 0}
+                            (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} q (HMul.hMul.{0, 0, 0} q (k i))) (l i)) H)
+                          (e i)) →
+                      LE.le.{0}
+                        (HMul.hMul.{0, 0, 0} H
+                          (HSub.hSub.{0, 0, 0} t
+                            (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} p 1) (HAdd.hAdd.{0, 0, 0} p 1))))
+                        (∑ i, HMul.hMul.{0, 0, 0} (μ i) (e i))
+'CHSH.Quantum.Shared.SignSection.aggregate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.fraction_le : ∀ {a σ H t : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 σ →
+      LE.le.{0} 0 t →
+        LE.le.{0} t a →
+          LE.le.{0}
+            (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} t H))
+              (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} σ t)))
+            (CHSH.Quantum.Shared.SignSection.curve a σ H)
+'CHSH.Quantum.Shared.SignSection.fraction_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.price_bound : ∀ {a σ H t u L E : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 σ →
+      LE.le.{0} 0 u →
+        LE.le.{0} u H →
+          LE.le.{0} 0 E →
+            Eq.{1} L (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} t u)) E) →
+              (LE.le.{0} a t → LE.le.{0} (HMul.hMul.{0, 0, 0} H (HSub.hSub.{0, 0, 0} t a)) E) →
+                LE.le.{0} (HDiv.hDiv.{0, 0, 0} L (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} σ (abs.{0} t))))
+                  (CHSH.Quantum.Shared.SignSection.curve a σ H)
+'CHSH.Quantum.Shared.SignSection.price_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.outside_price.{u_1} : ∀ {X : Type u_1} [inst : Fintype.{u_1} X] (μ e k l : X → ℝ),
+  (∀ (i : X), LE.le.{0} 0 (μ i)) →
+    Eq.{1} (∑ i, μ i) 1 →
+      ∀ {p q t u T B σ L : ℝ},
+        LE.le.{0} 2 q →
+          LE.le.{0} q p →
+            LT.lt.{0} 0 T →
+              LE.le.{0} 0 σ →
+                LE.le.{0} u
+                    (HSub.hSub.{0, 0, 0} B
+                      (HMul.hMul.{0, 0, 0} T
+                        (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p 1) (HSub.hSub.{0, 0, 0} p 1)))) →
+                  LE.le.{0} 0 u →
+                    LE.le.{0}
+                        (HMul.hMul.{0, 0, 0} T
+                          (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} q 1) (HSub.hSub.{0, 0, 0} q 1)))
+                        (HAdd.hAdd.{0, 0, 0} u B) →
+                      LE.le.{0} (HDiv.hDiv.{0, 0, 0} B T)
+                          (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 1)
+                            (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p q) 3)) →
+                        Eq.{1} (∑ i, HMul.hMul.{0, 0, 0} (μ i) (k i))
+                            (HMul.hMul.{0, 0, 0} p (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 t) 2)) →
+                          Eq.{1} (∑ i, HMul.hMul.{0, 0, 0} (μ i) (l i))
+                              (HMul.hMul.{0, 0, 0} q (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 t) 2)) →
+                            (∀ (i : X), Eq.{1} (k i) 0 ∨ LE.le.{0} 1 (k i)) →
+                              (∀ (i : X), LE.le.{0} 0 (l i)) →
+                                (∀ (i : X), Eq.{1} (l i) q ∨ LE.le.{0} (l i) (HSub.hSub.{0, 0, 0} q 1)) →
+                                  (∀ (i : X), LE.le.{0} 0 (e i)) →
+                                    (∀ (i : X),
+                                        Eq.{1} (k i) 0 →
+                                          LE.le.{0} (l i) (HSub.hSub.{0, 0, 0} q 1) →
+                                            LE.le.{0} (CHSH.Quantum.Shared.SignSection.penal T u B (l i)) (e i)) →
+                                      Eq.{1} L
+                                          (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} t u))
+                                            (∑ i, HMul.hMul.{0, 0, 0} (μ i) (e i))) →
+                                        LE.le.{0}
+                                          (HDiv.hDiv.{0, 0, 0} L
+                                            (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} σ (abs.{0} t))))
+                                          (CHSH.Quantum.Shared.SignSection.curve
+                                            (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} p 1) (HAdd.hAdd.{0, 0, 0} p 1)) σ
+                                            (HSub.hSub.{0, 0, 0} B
+                                              (HMul.hMul.{0, 0, 0} T
+                                                (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} p 1)
+                                                  (HSub.hSub.{0, 0, 0} p 1)))))
+'CHSH.Quantum.Shared.SignSection.outside_price' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignSection.eight : ∀ {K : ℝ},
+  (∃ p q,
+      Eq.{1} (HAdd.hAdd.{0, 0, 0} p q) 8 ∧
+        LE.le.{0} 2 q ∧ LE.le.{0} q p ∧ CHSH.Quantum.Shared.SignSection.prices p q 0 (2 / 9) (7 / 18) K) ↔
+    LE.le.{0} 1 K ∧ LE.le.{0} K (91 / 90) ∨ Eq.{1} K (28 / 27)
+'CHSH.Quantum.Shared.SignSection.eight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
