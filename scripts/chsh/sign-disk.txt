@@ -1,0 +1,596 @@
+@CHSH.Quantum.Shared.SignQuantum.Motion.pos_apply.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x : H),
+  Eq.{u_1 + 1} ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x)
+    (HAdd.hAdd.{u_1, u_1, u_1} x ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))
+'CHSH.Quantum.Shared.SignQuantum.Motion.pos_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.neg_apply.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x : H),
+  Eq.{u_1 + 1} ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x)
+    (HSub.hSub.{u_1, u_1, u_1} x ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))
+'CHSH.Quantum.Shared.SignQuantum.Motion.neg_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.pos_adj.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x y : H),
+  Eq.{1} (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x) y)
+    (inner.{0, u_1} ℝ x ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) y))
+'CHSH.Quantum.Shared.SignQuantum.Motion.pos_adj' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.neg_adj.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x y : H),
+  Eq.{1} (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x) y)
+    (inner.{0, u_1} ℝ x ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) y))
+'CHSH.Quantum.Shared.SignQuantum.Motion.neg_adj' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.pos_f.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x : H),
+  Eq.{u_1 + 1}
+    ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))
+    ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x))
+'CHSH.Quantum.Shared.SignQuantum.Motion.pos_f' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.neg_f.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x : H),
+  Eq.{u_1 + 1}
+    ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))
+    ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x))
+'CHSH.Quantum.Shared.SignQuantum.Motion.neg_f' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.total.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x y : H),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x)
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) y))
+        (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x)
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) y)))
+      (HMul.hMul.{0, 0, 0} 2
+        (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) x)
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) y))))
+    (HMul.hMul.{0, 0, 0} 4 (inner.{0, u_1} ℝ x y))
+'CHSH.Quantum.Shared.SignQuantum.Motion.total' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.total_sq.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x : H),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x)) 2)
+        (HPow.hPow.{0, 0, 0} (norm.{u_1} ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x)) 2))
+      (HMul.hMul.{0, 0, 0} 2
+        (HPow.hPow.{0, 0, 0} (norm.{u_1} ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) x)) 2)))
+    (HMul.hMul.{0, 0, 0} 4 (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2))
+'CHSH.Quantum.Shared.SignQuantum.Motion.total_sq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.bias.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x y : H),
+  Eq.{1}
+    (HSub.hSub.{0, 0, 0}
+      (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x)
+        ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) y))
+      (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x)
+        ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) y)))
+    (HMul.hMul.{0, 0, 0} 4 (inner.{0, u_1} ℝ x ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) y)))
+'CHSH.Quantum.Shared.SignQuantum.Motion.bias' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.Respects.plus.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H}
+  {T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H},
+  CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} A T →
+    ∀ (x : H),
+      Eq.{u_1 + 1} (T ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x))
+        ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) (T x))
+'CHSH.Quantum.Shared.SignQuantum.Motion.Respects.plus' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.Respects.minus.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H}
+  {T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H},
+  CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} A T →
+    ∀ (x : H),
+      Eq.{u_1 + 1} (T ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x))
+        ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) (T x))
+'CHSH.Quantum.Shared.SignQuantum.Motion.Respects.minus' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.Respects.flip.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H}
+  {T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H},
+  CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} A T →
+    CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} A (Neg.neg.{u_1} T)
+'CHSH.Quantum.Shared.SignQuantum.Motion.Respects.flip' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.walk_succ.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (n : ℕ) (r : ℝ)
+  (x : H),
+  Eq.{u_1 + 1} ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A (HAdd.hAdd.{0, 0, 0} n 1) r) x)
+    (HSMul.hSMul.{0, u_1, u_1} (1 / 4)
+      (HSub.hSub.{u_1, u_1, u_1}
+        (HAdd.hAdd.{u_1, u_1, u_1}
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A)
+            ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n (HAdd.hAdd.{0, 0, 0} r 1))
+              ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x)))
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A)
+            ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n (HSub.hSub.{0, 0, 0} r 1))
+              ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x))))
+        (HSMul.hSMul.{0, u_1, u_1} 2
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A)
+            ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n (Neg.neg.{0} r))
+              ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) x))))))
+'CHSH.Quantum.Shared.SignQuantum.Motion.walk_succ' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.kernel.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (n : ℕ) (r : ℝ)
+  (x y : H),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} 4
+      (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A (HAdd.hAdd.{0, 0, 0} n 1) r) x) y))
+    (HSub.hSub.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (inner.{0, u_1} ℝ
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n (HAdd.hAdd.{0, 0, 0} r 1))
+            ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x))
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) y))
+        (inner.{0, u_1} ℝ
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n (HSub.hSub.{0, 0, 0} r 1))
+            ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x))
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) y)))
+      (HMul.hMul.{0, 0, 0} 2
+        (inner.{0, u_1} ℝ
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n (Neg.neg.{0} r))
+            ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) x))
+          ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) y))))
+'CHSH.Quantum.Shared.SignQuantum.Motion.kernel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.walk_comm.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H)
+  {T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H},
+  CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} A T →
+    ∀ (n : ℕ) (r : ℝ) (x : H),
+      Eq.{u_1 + 1} (T ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n r) x))
+        ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n r) (T x))
+'CHSH.Quantum.Shared.SignQuantum.Motion.walk_comm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.walk_adj.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (n : ℕ) (r : ℝ)
+  (x y : H),
+  Eq.{1} (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n r) x) y)
+    (inner.{0, u_1} ℝ x ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n r) y))
+'CHSH.Quantum.Shared.SignQuantum.Motion.walk_adj' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.walk_energy.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (n : ℕ) (r : ℝ)
+  (x y : H),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n r) x) y))
+    (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} y) 2))
+'CHSH.Quantum.Shared.SignQuantum.Motion.walk_energy' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.walk_bound.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (n : ℕ) (r : ℝ)
+  (x : H),
+  LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n r) x)) 2)
+    (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2)
+'CHSH.Quantum.Shared.SignQuantum.Motion.walk_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.spread.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (w x : H),
+  LE.le.{0}
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HPow.hPow.{0, 0, 0}
+          (norm.{u_1}
+            (HSub.hSub.{u_1, u_1, u_1} ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) w)
+              ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x)))
+          2)
+        (HPow.hPow.{0, 0, 0}
+          (norm.{u_1}
+            (HAdd.hAdd.{u_1, u_1, u_1} ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) w)
+              ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x)))
+          2))
+      (HMul.hMul.{0, 0, 0} 2
+        (HPow.hPow.{0, 0, 0} (norm.{u_1} ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) w)) 2)))
+    (HMul.hMul.{0, 0, 0} 4
+      (HAdd.hAdd.{0, 0, 0}
+        (HPow.hPow.{0, 0, 0}
+          (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} w ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))) 2)
+        (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2)))
+'CHSH.Quantum.Shared.SignQuantum.Motion.spread' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.variance.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (c r : ℝ) (x : H),
+  LE.le.{0}
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HPow.hPow.{0, 0, 0}
+          (norm.{u_1}
+            (CHSH.Quantum.Shared.SignQuantum.Motion.residual.{u_1} A (HAdd.hAdd.{0, 0, 0} c 1) (HAdd.hAdd.{0, 0, 0} r 1)
+              ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x)))
+          2)
+        (HPow.hPow.{0, 0, 0}
+          (norm.{u_1}
+            (CHSH.Quantum.Shared.SignQuantum.Motion.residual.{u_1} A (HAdd.hAdd.{0, 0, 0} c 1) (HSub.hSub.{0, 0, 0} r 1)
+              ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x)))
+          2))
+      (HMul.hMul.{0, 0, 0} 2
+        (HPow.hPow.{0, 0, 0}
+          (norm.{u_1}
+            (CHSH.Quantum.Shared.SignQuantum.Motion.residual.{u_1} A (HAdd.hAdd.{0, 0, 0} c 1) (Neg.neg.{0} r)
+              ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) x)))
+          2)))
+    (HMul.hMul.{0, 0, 0} 4
+      (HAdd.hAdd.{0, 0, 0}
+        (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Motion.residual.{u_1} A c r x)) 2)
+        (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2)))
+'CHSH.Quantum.Shared.SignQuantum.Motion.variance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.terminal.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (h c r : ℝ),
+  LE.le.{0} 0 h →
+    ∀ (x y : H),
+      LE.le.{0} (norm.{u_1} y) (norm.{u_1} x) →
+        LE.le.{0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} h c)
+            (HSub.hSub.{0, 0, 0} (inner.{0, u_1} ℝ y ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))
+              (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A 0 r) x)
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))))
+          (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} h 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2))
+            (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Motion.residual.{u_1} A c r x)) 2))
+'CHSH.Quantum.Shared.SignQuantum.Motion.terminal' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.score_step.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H)
+  {T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H},
+  CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} A T →
+    ∀ (n : ℕ) (r : ℝ) (x : H),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0} 4
+          (HSub.hSub.{0, 0, 0} (inner.{0, u_1} ℝ (T x) ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))
+            (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A (HAdd.hAdd.{0, 0, 0} n 1) r) x)
+              ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))))
+        (HAdd.hAdd.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0}
+            (HSub.hSub.{0, 0, 0}
+              (inner.{0, u_1} ℝ (T ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x))
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A)
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x)))
+              (inner.{0, u_1} ℝ
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n (HAdd.hAdd.{0, 0, 0} r 1))
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x))
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A)
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.pos.{u_1} A) x))))
+            (HSub.hSub.{0, 0, 0}
+              (inner.{0, u_1} ℝ (T ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x))
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A)
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x)))
+              (inner.{0, u_1} ℝ
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n (HSub.hSub.{0, 0, 0} r 1))
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x))
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A)
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.neg.{u_1} A) x)))))
+          (HMul.hMul.{0, 0, 0} 2
+            (HSub.hSub.{0, 0, 0}
+              (inner.{0, u_1} ℝ ((Neg.neg.{u_1} T) ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) x))
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A)
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) x)))
+              (inner.{0, u_1} ℝ
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n (Neg.neg.{0} r))
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) x))
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A)
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.g.{u_1} A) x))))))
+'CHSH.Quantum.Shared.SignQuantum.Motion.score_step' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.approximation.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (h : ℝ),
+  LE.le.{0} 0 h →
+    ∀ (n : ℕ) (c r : ℝ) (x : H) (T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H),
+      CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} A T →
+        (∀ (z : H), LE.le.{0} (norm.{u_1} (T z)) (norm.{u_1} z)) →
+          LE.le.{0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} h (HAdd.hAdd.{0, 0, 0} c ↑n))
+              (HSub.hSub.{0, 0, 0} (inner.{0, u_1} ℝ (T x) ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))
+                (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n r) x)
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))))
+            (HAdd.hAdd.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} h 2) ↑n)
+                (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2))
+              (HPow.hPow.{0, 0, 0} (norm.{u_1} (CHSH.Quantum.Shared.SignQuantum.Motion.residual.{u_1} A c r x)) 2))
+'CHSH.Quantum.Shared.SignQuantum.Motion.approximation' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.walk_error.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x : H),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2) 1 →
+    ∀ (T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H),
+      CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} A T →
+        (∀ (z : H), LE.le.{0} (norm.{u_1} (T z)) (norm.{u_1} z)) →
+          ∀ {ε : ℝ},
+            LT.lt.{0} 0 ε →
+              ∀ (n : ℕ),
+                LT.lt.{0} (HPow.hPow.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 2 ε) 2) ↑n →
+                  LE.le.{0} (inner.{0, u_1} ℝ (T x) ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))
+                    (HAdd.hAdd.{0, 0, 0}
+                      (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n 0) x)
+                        ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))
+                      ε)
+'CHSH.Quantum.Shared.SignQuantum.Motion.walk_error' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Motion.transfer.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Motion.{u_1} H) (x : H),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2) 1 →
+    ∀ (T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H),
+      CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} A T →
+        (∀ (z : H), LE.le.{0} (norm.{u_1} (T z)) (norm.{u_1} z)) →
+          ∀ {u : ℝ},
+            (∀ (n : ℕ),
+                LE.le.{0}
+                  (inner.{0, u_1} ℝ ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1} A n 0) x)
+                    ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x))
+                  u) →
+              LE.le.{0} (inner.{0, u_1} ℝ (T x) ((CHSH.Quantum.Shared.SignQuantum.Motion.f.{u_1} A) x)) u
+'CHSH.Quantum.Shared.SignQuantum.Motion.transfer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Event.reflection_apply.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (v : H),
+  Eq.{u_1 + 1} ((CHSH.Quantum.Shared.SignQuantum.Event.reflection.{u_1} A) v)
+    (HSub.hSub.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} 2 ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} A) v)) v)
+'CHSH.Quantum.Shared.SignQuantum.Event.reflection_apply' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Event.reflection_norm.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A : CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (v : H),
+  LE.le.{0} (norm.{u_1} ((CHSH.Quantum.Shared.SignQuantum.Event.reflection.{u_1} A) v)) (norm.{u_1} v)
+'CHSH.Quantum.Shared.SignQuantum.Event.reflection_norm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Event.from_neg.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] {A : CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H}
+  {T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H},
+  (∀ (v : H),
+      Eq.{u_1 + 1}
+        (T ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (CHSH.Quantum.Shared.SignQuantum.Event.neg.{u_1} A)) v))
+        ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (CHSH.Quantum.Shared.SignQuantum.Event.neg.{u_1} A)) (T v))) →
+    ∀ (x : H),
+      Eq.{u_1 + 1} (T ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} A) x))
+        ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} A) (T x))
+'CHSH.Quantum.Shared.SignQuantum.Event.from_neg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Event.reflection_comm.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (A B : CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H),
+  (∀ (v : H),
+      Eq.{u_1 + 1}
+        ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} A) ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} B) v))
+        ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} B) ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} A) v))) →
+    ∀ (x : H),
+      Eq.{u_1 + 1}
+        ((CHSH.Quantum.Shared.SignQuantum.Event.reflection.{u_1} A)
+          ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} B) x))
+        ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} B)
+          ((CHSH.Quantum.Shared.SignQuantum.Event.reflection.{u_1} A) x))
+'CHSH.Quantum.Shared.SignQuantum.Event.reflection_comm' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Pair.respects.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {J : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} J]
+  (A : CHSH.Quantum.Shared.SignQuantum.Pair.{u_2, u_3, u_1} I J H)
+  {T : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H},
+  (∀ (v : H),
+      Eq.{u_1 + 1}
+        (T
+          ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+              (CHSH.Quantum.Shared.SignQuantum.Arm.first.{u_2, u_1}
+                (CHSH.Quantum.Shared.SignQuantum.Pair.a.{u_2, u_3, u_1} A)))
+            v))
+        ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+            (CHSH.Quantum.Shared.SignQuantum.Arm.first.{u_2, u_1}
+              (CHSH.Quantum.Shared.SignQuantum.Pair.a.{u_2, u_3, u_1} A)))
+          (T v))) →
+    (∀ (v : H),
+        Eq.{u_1 + 1}
+          (T
+            ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+                (CHSH.Quantum.Shared.SignQuantum.Arm.group.{u_2, u_1}
+                  (CHSH.Quantum.Shared.SignQuantum.Pair.a.{u_2, u_3, u_1} A)))
+              v))
+          ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+              (CHSH.Quantum.Shared.SignQuantum.Arm.group.{u_2, u_1}
+                (CHSH.Quantum.Shared.SignQuantum.Pair.a.{u_2, u_3, u_1} A)))
+            (T v))) →
+      CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1}
+        (CHSH.Quantum.Shared.SignQuantum.Pair.motion.{u_1, u_2, u_3} A) T
+'CHSH.Quantum.Shared.SignQuantum.Pair.respects' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Pair.respects_a.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {J : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} J]
+  (A : CHSH.Quantum.Shared.SignQuantum.Pair.{u_2, u_3, u_1} I J H) (i : I),
+  CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} (CHSH.Quantum.Shared.SignQuantum.Pair.motion.{u_1, u_2, u_3} A)
+    (CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+      (CHSH.Quantum.Shared.SignQuantum.Arm.click.{u_2, u_1} (CHSH.Quantum.Shared.SignQuantum.Pair.a.{u_2, u_3, u_1} A)
+        i))
+'CHSH.Quantum.Shared.SignQuantum.Pair.respects_a' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Pair.respects_b.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {J : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} J]
+  (A : CHSH.Quantum.Shared.SignQuantum.Pair.{u_2, u_3, u_1} I J H) (i : J),
+  CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1} (CHSH.Quantum.Shared.SignQuantum.Pair.motion.{u_1, u_2, u_3} A)
+    (CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+      (CHSH.Quantum.Shared.SignQuantum.Arm.click.{u_3, u_1} (CHSH.Quantum.Shared.SignQuantum.Pair.b.{u_2, u_3, u_1} A)
+        i))
+'CHSH.Quantum.Shared.SignQuantum.Pair.respects_b' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Pair.respects_c.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {J : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} J]
+  (A : CHSH.Quantum.Shared.SignQuantum.Pair.{u_2, u_3, u_1} I J H) {C : CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H},
+  CHSH.Quantum.Shared.SignQuantum.Pair.central.{u_1, u_2, u_3} A C →
+    CHSH.Quantum.Shared.SignQuantum.Motion.Respects.{u_1}
+      (CHSH.Quantum.Shared.SignQuantum.Pair.motion.{u_1, u_2, u_3} A)
+      (CHSH.Quantum.Shared.SignQuantum.Event.reflection.{u_1} C)
+'CHSH.Quantum.Shared.SignQuantum.Pair.respects_c' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Pair.read_transfer.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {J : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} J]
+  (A : CHSH.Quantum.Shared.SignQuantum.Pair.{u_2, u_3, u_1} I J H) (x : H),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2) 1 →
+    ∀ (C : CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H),
+      CHSH.Quantum.Shared.SignQuantum.Pair.central.{u_1, u_2, u_3} A C →
+        ∀ {u : ℝ},
+          (∀ (n : ℕ),
+              LE.le.{0}
+                (inner.{0, u_1} ℝ
+                  ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1}
+                      (CHSH.Quantum.Shared.SignQuantum.Pair.motion.{u_1, u_2, u_3} A) n 0)
+                    x)
+                  (CHSH.Quantum.Shared.SignQuantum.Pair.diff.{u_1, u_2, u_3} A x))
+                u) →
+            LE.le.{0} (CHSH.Quantum.Shared.SignQuantum.Pair.read.{u_1, u_2, u_3} A x C) u
+'CHSH.Quantum.Shared.SignQuantum.Pair.read_transfer' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Pair.score_identity.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {J : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} J]
+  (A : CHSH.Quantum.Shared.SignQuantum.Pair.{u_2, u_3, u_1} I J H) (x : H)
+  {K : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H},
+  (∀ (u w : H), Eq.{1} (inner.{0, u_1} ℝ (K u) w) (inner.{0, u_1} ℝ u (K w))) →
+    Eq.{1} (inner.{0, u_1} ℝ (K x) (CHSH.Quantum.Shared.SignQuantum.Pair.diff.{u_1, u_2, u_3} A x))
+      (HSub.hSub.{0, 0, 0}
+        (inner.{0, u_1} ℝ
+          ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+              (CHSH.Quantum.Shared.SignQuantum.Arm.group.{u_2, u_1}
+                (CHSH.Quantum.Shared.SignQuantum.Pair.a.{u_2, u_3, u_1} A)))
+            x)
+          (K
+            ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+                (CHSH.Quantum.Shared.SignQuantum.Arm.first.{u_2, u_1}
+                  (CHSH.Quantum.Shared.SignQuantum.Pair.a.{u_2, u_3, u_1} A)))
+              x)))
+        (inner.{0, u_1} ℝ
+          ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+              (CHSH.Quantum.Shared.SignQuantum.Arm.group.{u_3, u_1}
+                (CHSH.Quantum.Shared.SignQuantum.Pair.b.{u_2, u_3, u_1} A)))
+            x)
+          (K
+            ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+                (CHSH.Quantum.Shared.SignQuantum.Arm.first.{u_3, u_1}
+                  (CHSH.Quantum.Shared.SignQuantum.Pair.b.{u_2, u_3, u_1} A)))
+              x))))
+'CHSH.Quantum.Shared.SignQuantum.Pair.score_identity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.split_tangent.{u_1} : ∀ {H : Type u_1} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] (M : CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H) (x y : H) (t : ℝ),
+  LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t) (inner.{0, u_1} ℝ x y))
+    (HAdd.hAdd.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2)
+        (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} (norm.{u_1} x) 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} y) 2)))
+      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} t 2))
+        (HAdd.hAdd.{0, 0, 0}
+          (HPow.hPow.{0, 0, 0}
+            (norm.{u_1}
+              ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} (CHSH.Quantum.Shared.SignQuantum.Event.neg.{u_1} M)) x))
+            2)
+          (HPow.hPow.{0, 0, 0} (norm.{u_1} ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1} M) y)) 2))))
+'CHSH.Quantum.Shared.SignQuantum.split_tangent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Arm.tangent.{u_1,
+    u_2} : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup.{u_1} H] [inst_1 : InnerProductSpace.{0, u_1} ℝ H]
+  [inst_2 : Fintype.{u_2} I] (A : CHSH.Quantum.Shared.SignQuantum.Arm.{u_2, u_1} I H) (v : H) {t : ℝ},
+  LE.le.{0} (HPow.hPow.{0, 0, 0} t 2) 1 →
+    ∀ (K : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) H H),
+      (∀ (w : H), LE.le.{0} (HPow.hPow.{0, 0, 0} (norm.{u_1} (K w)) 2) (HPow.hPow.{0, 0, 0} (norm.{u_1} w) 2)) →
+        (∀ (i : I) (w : H),
+            Eq.{u_1 + 1}
+              ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+                  (CHSH.Quantum.Shared.SignQuantum.Arm.click.{u_2, u_1} A i))
+                (K w))
+              (K
+                ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+                    (CHSH.Quantum.Shared.SignQuantum.Arm.click.{u_2, u_1} A i))
+                  w))) →
+          LE.le.{0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t)
+              (inner.{0, u_1} ℝ
+                ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+                    (CHSH.Quantum.Shared.SignQuantum.Arm.group.{u_2, u_1} A))
+                  v)
+                (K
+                  ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+                      (CHSH.Quantum.Shared.SignQuantum.Arm.first.{u_2, u_1} A))
+                    v))))
+            (HAdd.hAdd.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2)
+                (HAdd.hAdd.{0, 0, 0}
+                  (HPow.hPow.{0, 0, 0}
+                    (norm.{u_1}
+                      ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+                          (CHSH.Quantum.Shared.SignQuantum.Arm.group.{u_2, u_1} A))
+                        v))
+                    2)
+                  (HPow.hPow.{0, 0, 0}
+                    (norm.{u_1}
+                      ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+                          (CHSH.Quantum.Shared.SignQuantum.Arm.group.{u_2, u_1} A))
+                        (K
+                          ((CHSH.Quantum.Shared.SignQuantum.Event.op.{u_1}
+                              (CHSH.Quantum.Shared.SignQuantum.Arm.first.{u_2, u_1} A))
+                            v))))
+                    2)))
+              (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} t 2))
+                (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Arm.miss.{u_1, u_2} A v)
+                  (CHSH.Quantum.Shared.SignQuantum.Arm.wrong.{u_1, u_2} A v))))
+'CHSH.Quantum.Shared.SignQuantum.Arm.tangent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Pair.walk_tangent.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {J : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} J]
+  (A : CHSH.Quantum.Shared.SignQuantum.Pair.{u_2, u_3, u_1} I J H) (v : H),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_1} v) 2) 1 →
+    ∀ {t : ℝ},
+      LE.le.{0} (HPow.hPow.{0, 0, 0} t 2) 1 →
+        ∀ (n : ℕ),
+          LE.le.{0}
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t)
+              (inner.{0, u_1} ℝ
+                ((CHSH.Quantum.Shared.SignQuantum.Motion.walk.{u_1}
+                    (CHSH.Quantum.Shared.SignQuantum.Pair.motion.{u_1, u_2, u_3} A) n 0)
+                  v)
+                (CHSH.Quantum.Shared.SignQuantum.Pair.diff.{u_1, u_2, u_3} A v)))
+            (HAdd.hAdd.{0, 0, 0}
+              (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Pair.U.{u_1, u_2, u_3} A v)
+                (CHSH.Quantum.Shared.SignQuantum.Pair.L.{u_1, u_2, u_3} A v))
+              (HMul.hMul.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0} 2
+                  (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Pair.U.{u_1, u_2, u_3} A v)
+                    (CHSH.Quantum.Shared.SignQuantum.Pair.L.{u_1, u_2, u_3} A v)))
+                (HPow.hPow.{0, 0, 0} t 2)))
+'CHSH.Quantum.Shared.SignQuantum.Pair.walk_tangent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Pair.read_tangent.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {J : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} J]
+  (A : CHSH.Quantum.Shared.SignQuantum.Pair.{u_2, u_3, u_1} I J H) (v : H),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_1} v) 2) 1 →
+    ∀ (C : CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H),
+      CHSH.Quantum.Shared.SignQuantum.Pair.central.{u_1, u_2, u_3} A C →
+        ∀ {t : ℝ},
+          LT.lt.{0} 0 t →
+            LE.le.{0} (HPow.hPow.{0, 0, 0} t 2) 1 →
+              LE.le.{0}
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t)
+                  (CHSH.Quantum.Shared.SignQuantum.Pair.read.{u_1, u_2, u_3} A v C))
+                (HAdd.hAdd.{0, 0, 0}
+                  (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Pair.U.{u_1, u_2, u_3} A v)
+                    (CHSH.Quantum.Shared.SignQuantum.Pair.L.{u_1, u_2, u_3} A v))
+                  (HMul.hMul.{0, 0, 0}
+                    (HSub.hSub.{0, 0, 0} 2
+                      (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Pair.U.{u_1, u_2, u_3} A v)
+                        (CHSH.Quantum.Shared.SignQuantum.Pair.L.{u_1, u_2, u_3} A v)))
+                    (HPow.hPow.{0, 0, 0} t 2)))
+'CHSH.Quantum.Shared.SignQuantum.Pair.read_tangent' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Pair.disk.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {J : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} J]
+  (A : CHSH.Quantum.Shared.SignQuantum.Pair.{u_2, u_3, u_1} I J H) (v : H),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_1} v) 2) 1 →
+    ∀ (C : CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H),
+      CHSH.Quantum.Shared.SignQuantum.Pair.central.{u_1, u_2, u_3} A C →
+        LE.le.{0}
+            (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Pair.U.{u_1, u_2, u_3} A v)
+              (CHSH.Quantum.Shared.SignQuantum.Pair.L.{u_1, u_2, u_3} A v))
+            1 →
+          LE.le.{0} 0 (CHSH.Quantum.Shared.SignQuantum.Pair.read.{u_1, u_2, u_3} A v C) →
+            LE.le.{0}
+              (HAdd.hAdd.{0, 0, 0}
+                (HPow.hPow.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Pair.read.{u_1, u_2, u_3} A v C) 2)
+                (HPow.hPow.{0, 0, 0}
+                  (HSub.hSub.{0, 0, 0} 1
+                    (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Pair.U.{u_1, u_2, u_3} A v)
+                      (CHSH.Quantum.Shared.SignQuantum.Pair.L.{u_1, u_2, u_3} A v)))
+                  2))
+              1
+'CHSH.Quantum.Shared.SignQuantum.Pair.disk' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.SignQuantum.Pair.joint_max.{u_1, u_2,
+    u_3} : ∀ {H : Type u_1} {I : Type u_2} {J : Type u_3} [inst : NormedAddCommGroup.{u_1} H]
+  [inst_1 : InnerProductSpace.{0, u_1} ℝ H] [inst_2 : Fintype.{u_2} I] [inst_3 : Fintype.{u_3} J]
+  (A : CHSH.Quantum.Shared.SignQuantum.Pair.{u_2, u_3, u_1} I J H) (v : H),
+  Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_1} v) 2) 1 →
+    ∀ (C : CHSH.Quantum.Shared.SignQuantum.Event.{u_1} H),
+      CHSH.Quantum.Shared.SignQuantum.Pair.central.{u_1, u_2, u_3} A C →
+        LE.le.{0}
+          (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Pair.read.{u_1, u_2, u_3} A v C)
+            (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.SignQuantum.Pair.U.{u_1, u_2, u_3} A v)
+              (CHSH.Quantum.Shared.SignQuantum.Pair.L.{u_1, u_2, u_3} A v)))
+          (HSub.hSub.{0, 0, 0} (√2) 1)
+'CHSH.Quantum.Shared.SignQuantum.Pair.joint_max' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
