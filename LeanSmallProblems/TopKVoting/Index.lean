@@ -5,6 +5,7 @@ public import LeanSmallProblems.TopKVoting.All
 public import LeanSmallProblems.TopKVoting.Arbitrary
 public import LeanSmallProblems.TopKVoting.Atom
 public import LeanSmallProblems.TopKVoting.Atoms
+public import LeanSmallProblems.TopKVoting.AxisForest
 public import LeanSmallProblems.TopKVoting.Barrier
 public import LeanSmallProblems.TopKVoting.Below
 public import LeanSmallProblems.TopKVoting.BiasTwo
@@ -24,6 +25,8 @@ public import LeanSmallProblems.TopKVoting.Donate
 public import LeanSmallProblems.TopKVoting.Farthest
 public import LeanSmallProblems.TopKVoting.Flow
 public import LeanSmallProblems.TopKVoting.Fold
+public import LeanSmallProblems.TopKVoting.ForestEstimate
+public import LeanSmallProblems.TopKVoting.ForestTraffic
 public import LeanSmallProblems.TopKVoting.Golden
 public import LeanSmallProblems.TopKVoting.HalfLayers
 public import LeanSmallProblems.TopKVoting.HeadGroups
