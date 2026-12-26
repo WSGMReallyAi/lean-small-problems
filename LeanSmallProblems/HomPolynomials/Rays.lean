@@ -146,17 +146,22 @@ private theorem splitSum [DecidableEq I] [DecidableEq (ℕ → ℕ)]
     exact prod_congr rfl fun k hk => by simp [y,(mem_erase.mp hk).1]
   · simp [y,he]
 
-/-- If there are fewer than 2 ^ (d + 1) profiles per direction, the cost of
-separating s is linear in log |s|, times the short-block length B. -/
-theorem separate [DecidableEq (ℕ → ℕ)] (R : Rows K I D) (pos : ∀ j ∈ D, 0 < j)
-    {d B : ℕ} (blocks : HomSieve.Blocks K D d B)
+/-- Charge each exposed direction by a local interpolation budget.
+Only the profiles left in the current fibre are relevant. -/
+theorem flexible [DecidableEq (ℕ → ℕ)] (R : Rows K I D) (pos : ∀ j ∈ D, 0 < j)
+    {B : ℕ}
     (A : Finset I) (s : Finset E) (hs : s.Nonempty)
     (e : E → I → ℕ → ℕ) (c : E → K) (cz : ∀ a ∈ s, c a ≠ 0)
     (dist : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∃ i ∈ A, e a i ≠ e b i)
-    (profiles : ∀ i ∈ A, (s.image fun a => e a i).card < 2 ^ (d + 1))
+    (pay : ∀ i ∈ A, ∀ U : Finset (ℕ → ℕ), U ⊆ s.image (fun a => e a i) →
+      1 < U.card → ∀ V ⊆ U, V.Nonempty → ∀ b : (ℕ → ℕ) → K, (∀ v ∈ V, b v ≠ 0) →
+      ∀ y : ℕ → K, (∀ j ∈ D, y j ≠ 0) →
+      (∀ v ∈ V, ∀ z ∈ V, v ≠ z → ∃ j ∈ D, v j ≠ z j) →
+      ∃ l : List K, l.length ≤ Nat.log 2 U.card * B ∧
+        HomSieve.value V D id b (fun j => y j + HomSieve.ps l j) ≠ 0)
     (sep : ∀ i ∈ A, ∀ a ∈ s, ∀ b ∈ s, e a i ≠ e b i →
       ∃ j ∈ D, e a i j ≠ e b i j) :
-    ∃ n ≤ 2 * Nat.log 2 s.card * B, ∃ x, R.hit n x ∧ form D A s e c x ≠ 0 := by
+    ∃ n ≤ Nat.log 2 s.card * B, ∃ x, R.hit n x ∧ form D A s e c x ≠ 0 := by
   classical
   by_cases ne : A.Nonempty
   case neg =>
@@ -188,9 +193,9 @@ theorem separate [DecidableEq (ℕ → ℕ)] (R : Rows K I D) (pos : ∀ j ∈ D
       exact hne ((mem_filter.mp hv).2.trans (mem_filter.mp hz).2.symm)
     exact ⟨k,mem_erase.mpr ⟨kiu,hk⟩,hne⟩
   have lt : (A.erase i).card < A.card := card_erase_lt_of_mem hi
-  obtain ⟨n,hn,x,hx,nz⟩ := separate R pos blocks (A.erase i) (fiber u) fn e c
+  obtain ⟨n,hn,x,hx,nz⟩ := flexible R pos (B := B) (A.erase i) (fiber u) fn e c
     (fun v hv => cz v (sub hv)) drop
-    (fun k hk => lt_of_le_of_lt (card_le_card (image_mono _ sub)) (profiles k (mem_erase.mp hk).2))
+    (fun k hk V hv => pay k (mem_erase.mp hk).2 V (hv.trans (image_mono _ sub)))
     (fun k hk v hv z hz => sep k (mem_erase.mp hk).2 v (sub hv) z (sub hz))
   have cnt := cost bd (card_pos.mpr un) (card_pos.mpr fn)
   by_cases many : 1 < U.card
@@ -210,24 +215,18 @@ theorem separate [DecidableEq (ℕ → ℕ)] (R : Rows K I D) (pos : ∀ j ∈ D
       rw [← prod_erase_mul _ _ hi, ← mul_assoc,show e a' i = u from con a' ha']
     rw [eqf]
     exact mul_ne_zero yn (prod_ne_zero_iff.mpr fun j hj => pow_ne_zero _ (yp j hj))
+  obtain ⟨x,hx,nz,good⟩ := restore R pos (A.erase i) (fiber u) e c hx nz i
   let b := fun v => form D (A.erase i) (fiber v) e c x
   let V := U.filter (fun v => b v ≠ 0)
   have vn : V.Nonempty := ⟨u,mem_filter.mpr ⟨hu,nz⟩⟩
   have vs : V ⊆ U := filter_subset _ _
-  have du : Nat.log 2 U.card ≤ d := by
-    have lb := Nat.pow_log_le_self 2 (card_pos.mpr un).ne'
-    exact Nat.le_of_lt_succ ((Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp
-      (lb.trans_lt (profiles i hi)))
-  have bk : HomSieve.Blocks K D (Nat.log 2 U.card) B :=
-    fun Z hZ hz => blocks Z hZ (hz.trans du)
   have dif : ∀ v ∈ V, ∀ z ∈ V, v ≠ z → ∃ j ∈ D, v j ≠ z j := by
     intro v hv z hz hne
     obtain ⟨a',ha',rfl⟩ := mem_image.mp (vs hv)
     obtain ⟨b',hb',rfl⟩ := mem_image.mp (vs hz)
     exact sep i hi a' ha' b' hb' hne
-  obtain ⟨l,hl,pnz⟩ := HomSieve.sparse D pos (x i) bk V vn
-    ((card_le_card vs).trans_lt (Nat.lt_pow_succ_log_self (by decide : 1 < 2) _))
-    id b (fun v hv => (mem_filter.mp hv).2) dif
+  obtain ⟨l,hl,pnz⟩ := pay i hi U (by exact Subset.rfl) many V vs vn b
+    (fun v hv => (mem_filter.mp hv).2) (x i) good dif
   have ok : form D A s e c (fun k j => x k j + if k = i then HomSieve.ps l j else 0) ≠ 0 := by
     rw [splitSum A i hi]
     unfold HomSieve.value at pnz ⊢
@@ -236,16 +235,101 @@ theorem separate [DecidableEq (ℕ → ℕ)] (R : Rows K I D) (pos : ∀ j ∈ D
     · have h0 : b v = 0 := by_contra fun h => nv (mem_filter.mpr ⟨hv,h⟩)
       exact mul_eq_zero_of_left h0 _
   obtain ⟨y,hy,ny⟩ := liftFace R pos A s e c i w wi wp l (app hx l) ok
-  have up : 1 ≤ Nat.log 2 U.card := by
-    by_contra! hh
-    have tt := Nat.lt_pow_succ_log_self (by decide : 1 < 2) U.card
-    rw [show Nat.log 2 U.card = 0 by omega] at tt
-    simp at tt
-    omega
   refine ⟨_,(Nat.add_le_add hn hl).trans ?_,y,hy,ny⟩
   rw [← Nat.add_mul]
-  exact Nat.mul_le_mul_right B (by omega)
+  exact Nat.mul_le_mul_right B cnt
 termination_by A.card
+
+private theorem logPos {r : ℕ} (many : 1 < r) : 1 ≤ Nat.log 2 r := by
+  by_contra! hh
+  have tt := Nat.lt_pow_succ_log_self (by decide : 1 < 2) r
+  rw [show Nat.log 2 r = 0 by omega] at tt
+  simp at tt
+  omega
+
+/-- If there are fewer than 2 ^ (d + 1) profiles per direction, the cost of
+separating s is linear in log |s|, times the short-block length B. -/
+theorem separate [DecidableEq (ℕ → ℕ)] (R : Rows K I D) (pos : ∀ j ∈ D, 0 < j)
+    {d B : ℕ} (blocks : HomSieve.Blocks K D d B)
+    (A : Finset I) (s : Finset E) (hs : s.Nonempty)
+    (e : E → I → ℕ → ℕ) (c : E → K) (cz : ∀ a ∈ s, c a ≠ 0)
+    (dist : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∃ i ∈ A, e a i ≠ e b i)
+    (profiles : ∀ i ∈ A, (s.image fun a => e a i).card < 2 ^ (d + 1))
+    (sep : ∀ i ∈ A, ∀ a ∈ s, ∀ b ∈ s, e a i ≠ e b i →
+      ∃ j ∈ D, e a i j ≠ e b i j) :
+    ∃ n ≤ 2 * Nat.log 2 s.card * B, ∃ x, R.hit n x ∧ form D A s e c x ≠ 0 := by
+  rw [show 2 * Nat.log 2 s.card * B = Nat.log 2 s.card * (2 * B) by ring]
+  classical
+  refine flexible R pos A s hs e c cz dist ?_ sep
+  intro i hi U hu many V vs vn b nz y _ dif
+  have du : Nat.log 2 U.card ≤ d := by
+    have lb := Nat.pow_log_le_self 2 (by omega : U.card ≠ 0)
+    exact Nat.le_of_lt_succ ((Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp
+      (lb.trans_lt ((card_le_card hu).trans_lt (profiles i hi))))
+  have bk : HomSieve.Blocks K D (Nat.log 2 U.card) B :=
+    fun Z hZ hz => blocks Z hZ (hz.trans du)
+  obtain ⟨l,hl,pnz⟩ := HomSieve.sparse D pos y bk V vn
+    ((card_le_card vs).trans_lt (Nat.lt_pow_succ_log_self (by decide : 1 < 2) _))
+    id b nz dif
+  refine ⟨l,hl.trans ?_,pnz⟩
+  rw [← Nat.mul_assoc]
+  have := logPos many
+  exact Nat.mul_le_mul_right _ (by omega)
+
+/-- A bound independent of short-block interpolation. -/
+theorem capped (R : Rows K I D) (pos : ∀ j ∈ D, 0 < j)
+    (J : ℕ)
+    (A : Finset I) (s : Finset E) (hs : s.Nonempty)
+    (e : E → I → ℕ → ℕ) (c : E → K) (cz : ∀ a ∈ s, c a ≠ 0)
+    (dist : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∃ i ∈ A, e a i ≠ e b i)
+    (cap : ∀ i ∈ A, ∀ a ∈ s, ∑ j ∈ D, e a i j ≤ J)
+    (sep : ∀ i ∈ A, ∀ a ∈ s, ∀ b ∈ s, e a i ≠ e b i →
+      ∃ j ∈ D, e a i j ≠ e b i j) :
+    ∃ n ≤ Nat.log 2 s.card * J, ∃ x, R.hit n x ∧ form D A s e c x ≠ 0 := by
+  classical
+  refine flexible R pos A s hs e c cz dist ?_ sep
+  intro i hi U hu many V vs vn b nz y good dif
+  have len (v) (hv : v ∈ V) : ∑ j ∈ D, v j ≤ J := by
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp (hu (vs hv))
+    exact cap i hi a ha
+  obtain ⟨l,hl,_,pnz⟩ := HomSieve.bounded D pos y good J V vn id b nz len dif
+  exact ⟨l,hl.trans (Nat.le_mul_of_pos_left _ (logPos many)),pnz⟩
+
+/-- Take the cheaper of the degree and sparse bounds at each step. -/
+theorem hybrid (R : Rows K I D) (pos : ∀ j ∈ D, 0 < j)
+    (J B : ℕ) (budget : 6 * J ≤ B * B)
+    (blocks : ∀ t, HomSieve.Blocks K D t (2 * t + 1))
+    (A : Finset I) (s : Finset E) (hs : s.Nonempty)
+    (e : E → I → ℕ → ℕ) (c : E → K) (cz : ∀ a ∈ s, c a ≠ 0)
+    (dist : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∃ i ∈ A, e a i ≠ e b i)
+    (cap : ∀ i ∈ A, ∀ a ∈ s, ∑ j ∈ D, e a i j ≤ J)
+    (sep : ∀ i ∈ A, ∀ a ∈ s, ∀ b ∈ s, e a i ≠ e b i →
+      ∃ j ∈ D, e a i j ≠ e b i j) :
+    ∃ n ≤ Nat.log 2 s.card * B, ∃ x, R.hit n x ∧ form D A s e c x ≠ 0 := by
+  classical
+  refine flexible R pos A s hs e c cz dist ?_ sep
+  intro i hi U hu many V vs vn b nz y good dif
+  have len (v) (hv : v ∈ V) : ∑ j ∈ D, v j ≤ J := by
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp (hu (vs hv))
+    exact cap i hi a ha
+  let t := Nat.log 2 U.card
+  by_cases cheap : J ≤ t * B
+  · obtain ⟨l,hl,_,pnz⟩ := HomSieve.bounded D pos y good J V vn id b nz len dif
+    exact ⟨l,hl.trans cheap,pnz⟩
+  obtain ⟨l,hl,pnz⟩ := HomSieve.sparse D pos y (blocks t) V vn
+    ((card_le_card vs).trans_lt (Nat.lt_pow_succ_log_self (by decide : 1 < 2) _))
+    id b nz dif
+  have large : 6 * t ≤ B := by
+    by_contra! h
+    have hh := Nat.mul_le_mul_right B h.le
+    rw [Nat.mul_assoc] at hh
+    omega
+  have small : 1 ≤ t := logPos many
+  refine ⟨l,hl.trans ?_,pnz⟩
+  calc
+    _ ≤ (2*t) * (3*t) := Nat.mul_le_mul (by omega) (by omega)
+    _ = t * (6*t) := by ring
+    _ ≤ t * B := Nat.mul_le_mul_left t large
 
 /-- Each row uses just two parameters, independent of the number of rays. -/
 def table (w : I → ℕ) (l : List (K × K)) (i : I) (j : ℕ) : K :=
@@ -305,5 +389,77 @@ theorem bivariate (w : I → ℕ) (inj : Function.Injective w)
   obtain ⟨n,hn,x,hx,nz⟩ := separate (planar K D w inj) pos blocks A s hs e c cz dist profiles sep
   obtain ⟨l,hl,rfl⟩ := hx
   exact ⟨l,hl.trans_le hn,nz⟩
+
+/-- The interpolated bound with explicit two-parameter rows. -/
+theorem planarHybrid (w : I → ℕ) (inj : Function.Injective w)
+    (pos : ∀ j ∈ D, 0 < j) (J B : ℕ) (budget : 6 * J ≤ B * B)
+    (blocks : ∀ t, HomSieve.Blocks K D t (2 * t + 1))
+    (A : Finset I) (s : Finset E) (hs : s.Nonempty)
+    (e : E → I → ℕ → ℕ) (c : E → K) (cz : ∀ a ∈ s, c a ≠ 0)
+    (dist : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∃ i ∈ A, e a i ≠ e b i)
+    (cap : ∀ i ∈ A, ∀ a ∈ s, ∑ j ∈ D, e a i j ≤ J)
+    (sep : ∀ i ∈ A, ∀ a ∈ s, ∀ b ∈ s, e a i ≠ e b i →
+      ∃ j ∈ D, e a i j ≠ e b i j) :
+    ∃ l : List (K × K), l.length ≤ Nat.log 2 s.card * B ∧
+      form D A s e c (table w l) ≠ 0 := by
+  obtain ⟨n,hn,x,hx,nz⟩ := hybrid (planar K D w inj) pos J B budget
+    blocks A s hs e c cz dist cap sep
+  obtain ⟨l,hl,rfl⟩ := hx
+  exact ⟨l,hl.trans_le hn,nz⟩
+
+/-- If each direction has at most one possible degree, one extra
+sample suffices for every nontrivial split, even with repetitions. -/
+theorem singleDegree (R : Rows K I D) (pos : ∀ j ∈ D, 0 < j)
+    (A : Finset I) (s : Finset E) (hs : s.Nonempty)
+    (e : E → I → ℕ → ℕ) (c : E → K) (cz : ∀ a ∈ s, c a ≠ 0)
+    (dist : ∀ a ∈ s, ∀ b ∈ s, a ≠ b → ∃ i ∈ A, e a i ≠ e b i)
+    (one : ∀ i ∈ A, ∃ j ∈ D, ∀ a ∈ s, ∀ k, k ≠ j → e a i k = 0) :
+    ∃ n ≤ Nat.log 2 s.card, ∃ x, R.hit n x ∧ form D A s e c x ≠ 0 := by
+  classical
+  have sep : ∀ i ∈ A, ∀ a ∈ s, ∀ b ∈ s, e a i ≠ e b i →
+      ∃ j ∈ D, e a i j ≠ e b i j := by
+    intro i hi a ha b hb ne
+    obtain ⟨j,hj,h⟩ := one i hi
+    refine ⟨j,hj,fun eq => ne (funext fun k => ?_)⟩
+    by_cases jk : k = j
+    · exact jk.symm ▸ eq
+    · rw [h _ ha _ jk,h _ hb _ jk]
+  rw [← Nat.mul_one (Nat.log 2 s.card)]
+  refine flexible R pos A s hs e c cz dist ?_ sep
+  intro i hi U hu many V vs vn b nz y _ dif
+  obtain ⟨j,hj,h⟩ := one i hi
+  have flat (v) (hv : v ∈ V) (k) (ne : k ≠ j) : v k = 0 := by
+    obtain ⟨a,ha,rfl⟩ := mem_image.mp (hu (vs hv))
+    exact h a ha k ne
+  let p : K[X] := ∑ v ∈ V, C (b v) * X ^ (v j)
+  have non : p ≠ 0 := by
+    obtain ⟨u,uV⟩ := vn
+    intro z
+    apply nz u uV
+    have eq := congrArg (fun g : K[X] => g.coeff (u j)) z
+    simp only [p,finsetSum_coeff,coeff_C_mul_X_pow,coeff_zero] at eq
+    rw [sum_eq_single_of_mem u uV (fun v hv ne => ?_)] at eq
+    · simpa using eq
+    · refine ite_eq_right (fun same => ne (funext fun k => ?_))
+      by_cases jk : k = j
+      · subst k; exact same.symm
+      · rw [flat v hv k jk,flat u uV k jk]
+  have inj : Function.Injective (fun t : ℕ => y j + (t : K) ^ j) := by
+    intro a b eq
+    exact Nat.pow_left_injective (pos j hj).ne' (by
+      have aa := add_left_cancel eq
+      exact_mod_cast aa)
+  have hit : ∃ t : ℕ, p.eval (y j + (t : K) ^ j) ≠ 0 := by
+    by_contra! bad
+    exact non (eq_zero_of_infinite_isRoot p
+      ((Set.infinite_range_of_injective inj).mono (by rintro _ ⟨t,rfl⟩; exact bad t)))
+  obtain ⟨t,ht⟩ := hit
+  refine ⟨[t],by simpa using logPos many,?_⟩
+  simp only [p,eval_finsetSum,eval_mul,eval_C,eval_pow,eval_X] at ht
+  refine ne_of_eq_of_ne ?_ ht
+  unfold HomSieve.value
+  refine sum_congr rfl fun v hv => ?_
+  rw [prod_eq_single_of_mem j hj (fun k _ ne => by simp [flat v hv k ne])]
+  simp [HomSieve.ps]
 
 end HomRays

@@ -181,3 +181,7 @@ public import LeanSmallProblems.CHSH.SharedSignMotion
 public import LeanSmallProblems.CHSH.SharedSignDisk
 public import LeanSmallProblems.CHSH.SharedSignCommutator
 public import LeanSmallProblems.CHSH.SharedSignChord
+public import LeanSmallProblems.CHSH.SharedElimination
+public import LeanSmallProblems.CHSH.SharedChambers
+public import LeanSmallProblems.CHSH.SharedAtomicTV
+public import LeanSmallProblems.CHSH.SharedDefect
