@@ -1,0 +1,36 @@
+Upstream: https://github.com/nicholsl/metric-distortion-m4-proof
+Revision: 7f4f06c02d2d5ad6c5d2605e704bb31b0938cd21
+Scope: replay of upstream Python verifier, no search and no rebuild of upstream Lean.
+Command (in upstream checkout):
+python -I -B -u -O verify_m4_proof.py m4_proof_exact_alpha4.json.gz --expect-proof-type exact_alpha4_zero_gap
+Exit status: 0
+SHA-256:
+6b4e7d2858f9c5ee7917adca0f7581b1248e5a5cc514bb6b13e9f03fb1dc3467  verify_m4_proof.py
+8ffb029991f238e9333e81272e1957cd24e372cb7a208dcbd432d413e5d32a07  m4_proof_exact_alpha4.json.gz
+
+Verifier stdout:
+[OK] Derived 9 exact base rays -> 122 S_4 biased-metric rays.
+[OK] Orbit coverage: 469 canonical faces cover all 10,626 = C(24,4) 4-ranking faces.
+[OK] Exact algebraic symmetry verified: beta_180(w) == beta_191(Phi(w)) identically.
+[OK] Krawczyk certified UNIQUE critical point v* in X_191 (||I-CH||_inf = 1.310e-06).
+[OK] Outward-rounded alpha_4 enclosure: [2.04957371301669737629, 2.04957371301669737927] (width = 2.97e-18, B_out = 4099/2000 < alpha4_lo).
+[OK] Dual-LP lower bound certified: all 4 singleton multipliers mu_k > 0 => V(v*) >= alpha_4.
+[OK] Critical points strictly inside convex boxes: X_191 subset int(B_191), Phi^-1(X_191) subset int(B_180).
+[OK] Local box B_180 certified across 216 QIV sub-boxes: max_rho=0.1177 < 1, min_gersh=+0.3166 > 0, min_p=0.05589 > 0, max_118ray=-0.00753 <= 0
+[OK] Local box B_191 certified across 216 QIV sub-boxes: max_rho=0.0976 < 1, min_gersh=+0.3588 > 0, min_p=0.05348 > 0, max_118ray=-0.01773 <= 0
+[OK] Exact zero-gap local proof on B_180 & B_191 passed in 3.38s.
+[OK] Verifying global outer bound B_out = 4099/2000 (2.049500) < alpha_4 across all 469 binary trees...
+  Verified 100/469 canonical faces (18,000 leaves, 18,498,372 exact checks, 21.1s)
+  Verified 200/469 canonical faces (43,400 leaves, 45,974,816 exact checks, 46.6s)
+  Verified 300/469 canonical faces (68,581 leaves, 73,646,856 exact checks, 71.8s)
+  Verified 400/469 canonical faces (93,909 leaves, 101,654,152 exact checks, 97.1s)
+  Verified 469/469 canonical faces (113,021 leaves, 123,453,356 exact checks, 117.9s)
+
+=== 100% INDEPENDENT EXACT-RATIONAL VERIFICATION PASSED ===
+THEOREM PROVED:      max_{w in Delta_24} V(w) = alpha_4 (EXACT ZERO GAP!)
+Certified alpha_4:   [2.04957371301669737629, 2.04957371301669737927]
+Outer face bound:    V(w) <= 4099/2000 (2.049500) < alpha_4 on all canonical 4-ranking faces outside B_180 U B_191
+Canonical faces:     469 (covering all 10,626 4-ranking faces)
+Total leaf cells:    113,021 (const=19,494, affine=93,391, local=136, max_depth=23)
+Total exact checks:  123,453,356 arbitrary-precision integer inequalities
+Elapsed:             117.87s

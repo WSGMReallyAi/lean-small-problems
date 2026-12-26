@@ -22,6 +22,8 @@ L 是以下不可约多项式在上述区间的唯一实根，故 R(4,2) 在有�
 
 ## 2. 为什么只需 14 个场景
 
+本节的二值归约已有 [Sun–Zhu v1 定理 5、6](https://arxiv.org/pdf/2607.03564v1)。下文保留直接证明，便于对照检查器。分面、对称约化、二分、仿射抽签及 Bernstein 证书有[四人完整排名的先例](https://github.com/nicholsl/metric-distortion-m4-proof/blob/7f4f06c02d2d5ad6c5d2605e704bb31b0938cd21/RESULT.md)。该工作按票支持分面，本题按攻击支持分面。两种模型、复跑记录及四种票长的精确值见[文献对照](top-k-literature.md)。
+
 对半径向量 x≥0，min x=0，记 Z_i 为从 i 开始的后缀半径最小值，I=max_i(x_i−Z_i)。对票 b=ij，第一位的 Z 为零，第二位取除 i 外所有名字的最小值，遗漏者取自身半径。若 x_i>0，则 I=max(x_i,x_j)。若 x_i=0，则 I=x_j−min_{c≠i}x_c。将 x 按高度切成二值向量 1[x_c>t]，以上两种情形下 I 都等于各层 I 的积分。第一种情形中 t≥x_i 后，除 i 外仍有零点。Z 也逐层相加。故线性测试 Z−L I 完全由二值测试决定。这里用到了票长二。
 
 以位掩码 X 表示零点集合，最低位为名字 0。去掉恒定层，X=1,…,14。二值时 I=0 当且仅当第一名为唯一零点或两名都是零点。记 G_{Xbi}=Z_i。由 [Mixed.strict_cut](../LeanSmallProblems/TopKVoting/Optimum.lean) 的严格见证判据和 [Kernel.reduce](../LeanSmallProblems/TopKVoting/Kernel.lean) 的双侧支持压缩，阈值 1+2L 失败等价于存在独立票分布 u 和场景分布 z，使所有 i 同时满足
