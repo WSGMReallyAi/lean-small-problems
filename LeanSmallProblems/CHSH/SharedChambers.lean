@@ -1,5 +1,6 @@
 module
 public import LeanSmallProblems.CHSH.SharedElimination
+public import LeanSmallProblems.CHSH.Shared
 
 /-! # Simultaneous positive lifting on a finite partition of all right hand sides -/
 @[expose] public section
