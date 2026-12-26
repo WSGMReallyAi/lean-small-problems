@@ -98,5 +98,11 @@ public import LeanSmallProblems.Erdos677.WindowProbe
 public import LeanSmallProblems.Erdos677.Universal
 public import LeanSmallProblems.Erdos677.AuxBound
 public import LeanSmallProblems.Erdos677.SlopeProbe
+public import LeanSmallProblems.Erdos677.Alignment
+public import LeanSmallProblems.Erdos677.DirectionHeight
+public import LeanSmallProblems.Erdos677.DirectionGap
+public import LeanSmallProblems.Erdos677.CofactorHeight
+public import LeanSmallProblems.Erdos677.Escape
+public import LeanSmallProblems.Erdos677.MissingRows
 
 /-! Erdős 677 全部专题模块的统一入口。 -/

@@ -37,13 +37,15 @@ private lemma compare {a b u v : ℕ} (hk : 0 < k)
   have h' := aux _ ⟨k,mem_Ioc.mpr ⟨hk,le_rfl⟩⟩ Subset.rfl
   simpa only [prod_mul_distrib,prod_const,Nat.card_Ioc,Nat.sub_zero,consecutive] using h'
 
-theorem locate (hk : 0 < k) (hm : n + k ≤ m) (ha : 0 < A)
-    (hp : prodI m k * A = prodI n k * B) (hn : near m k A B s t) :
-    inside m n k s t := by
+/-- 两个截点独立选择，可保留方向区间两侧的余量。 -/
+theorem locate_between {L U : ℕ} (hk : 0 < k) (hm : n + k ≤ m) (ha : 0 < A)
+    (hp : prodI m k * A = prodI n k * B)
+    (hn : B * L ^ k ≤ A * (s * (m + k)) ^ k ∧ A * (s * (m + 1)) ^ k ≤ B * U ^ k) :
+    L ≤ s * (n + k) ∧ s * (n + 1) ≤ U := by
   obtain ⟨r,hr⟩ := Nat.exists_eq_add_of_le (by omega : n ≤ m)
   constructor
   · by_contra! h
-    have he : (s*(m+k))^k * prodI n k < (t*(m+1))^k * prodI m k := by
+    have he : (s*(m+k))^k * prodI n k < L^k * prodI m k := by
       apply compare hk
       intro i hi
       obtain ⟨hi,hk'⟩ := mem_Ioc.mp hi
@@ -55,12 +57,12 @@ theorem locate (hk : 0 < k) (hm : n + k ≤ m) (ha : 0 < A)
     have hl := Nat.mul_lt_mul_of_pos_left he ha
     apply hl.not_ge
     calc
-      _ = prodI n k * (B * (t*(m+1))^k) := by
+      _ = prodI n k * (B * L^k) := by
         rw [← mul_assoc (prodI n k),← hp]; ring
       _ ≤ _ := by
         simpa only [mul_assoc,mul_left_comm,mul_comm] using Nat.mul_le_mul_left (prodI n k) hn.1
   · by_contra! h
-    have he : (t*(m+k))^k * prodI m k < (s*(m+1))^k * prodI n k := by
+    have he : U^k * prodI m k < (s*(m+1))^k * prodI n k := by
       apply compare hk
       intro i hi
       obtain ⟨hi,hk'⟩ := mem_Ioc.mp hi
@@ -73,8 +75,13 @@ theorem locate (hk : 0 < k) (hm : n + k ≤ m) (ha : 0 < A)
     apply hl.not_ge
     calc
       _ = prodI n k * (A * (s*(m+1))^k) := by ring
-      _ ≤ prodI n k * (B * (t*(m+k))^k) := Nat.mul_le_mul_left _ hn.2
+      _ ≤ prodI n k * (B * U^k) := Nat.mul_le_mul_left _ hn.2
       _ = _ := by rw [← mul_assoc,← hp]; ring
+
+theorem locate (hk : 0 < k) (hm : n + k ≤ m) (ha : 0 < A)
+    (hp : prodI m k * A = prodI n k * B) (hn : near m k A B s t) :
+    inside m n k s t :=
+  locate_between hk hm ha hp hn
 
 /-- 任意已知被排除的方向均可使用，不要求分数足够小。 -/
 theorem avoid (hk : 0 < k) (hm : n + k ≤ m)
