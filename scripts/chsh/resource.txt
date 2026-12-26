@@ -1,0 +1,104 @@
+@CHSH.Quantum.Shared.Unified.equality_iff.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] (A : J → I → ℝ) (s : Finset.{u_2} J) (b : I → ℝ),
+  (∃ x, LE.le.{u_2} 0 x ∧ Eq.{u_1 + 1} b (∑ j ∈ s, HSMul.hSMul.{0, u_1, u_1} (x j) (A j))) ↔
+    ∀ (w : I → ℝ),
+      (∀ (j : J), Membership.mem.{u_2, u_2} s j → LE.le.{0} (dotProduct.{0, u_1} w (A j)) 0) →
+        LE.le.{0} (dotProduct.{0, u_1} w b) 0
+'CHSH.Quantum.Shared.Unified.equality_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.finite_generators.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I]
+  (s : Finset.{u_1} (I → ℝ)),
+  ∃ U,
+    Finset.Nonempty.{u_1} U ∧
+      (∀ (w : I → ℝ), Membership.mem.{u_1, u_1} U w → LE.le.{u_1} 0 w ∧ CHSH.Quantum.Shared.Unified.Pass.{u_1} s w) ∧
+        ∀ (b : I → ℝ),
+          LE.le.{u_1} 0 b →
+            CHSH.Quantum.Shared.Unified.Pass.{u_1} s b →
+              ∃ x, LE.le.{u_1} 0 x ∧ Eq.{u_1 + 1} b (∑ w ∈ U, HSMul.hSMul.{0, u_1, u_1} (x w) w)
+'CHSH.Quantum.Shared.Unified.finite_generators' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.dot_pullback.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] {B : Type u_2} [inst_1 : Fintype.{u_2} B]
+  (L : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (B → ℝ) (I → ℝ)) (v : I → ℝ),
+  ∃ w, ∀ (b : B → ℝ), Eq.{1} (dotProduct.{0, u_2} w b) (dotProduct.{0, u_1} v (L b))
+'CHSH.Quantum.Shared.Unified.dot_pullback' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.price_fan.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {J : Type u_2} [Finite.{u_2 + 1} J] {B : Type u_3} [Finite.{u_1 + 1} I] [Finite.{u_3 + 1} B]
+  (A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ))
+  (L : LinearMap.{0, 0, u_3, u_1} (RingHom.id.{0} ℝ) (B → ℝ) (I → ℝ)),
+  ∃ R,
+    Membership.mem.{u_3, u_3} R 0 ∧
+      (∀ (w : B → ℝ), Membership.mem.{u_3, u_3} R w → LE.le.{u_3} 0 w) ∧
+        ∀ (b : B → ℝ),
+          LE.le.{u_3} 0 b →
+            ∃ S ⊆ R,
+              Finset.Nonempty.{u_3} S ∧
+                ∃ c,
+                  LE.le.{u_3} 0 c ∧
+                    Eq.{u_3 + 1} b (∑ w, HSMul.hSMul.{0, u_3, u_3} (c w) ↑w) ∧
+                      CHSH.Quantum.Shared.Unified.CommonSupport.{u_1, u_2, u_3} A fun w =>
+                        HSMul.hSMul.{0, u_1, u_1} (c w) (L ↑w)
+'CHSH.Quantum.Shared.Unified.price_fan' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.finite_test_lifts.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_2} {J : Type u_3} [Finite.{u_3 + 1} J] {B : Type u_4} [Finite.{u_2 + 1} I] [Finite.{u_4 + 1} B]
+  (A : LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ))
+  (L : LinearMap.{0, 0, u_4, u_2} (RingHom.id.{0} ℝ) (B → ℝ) (I → ℝ)),
+  ∃ R,
+    (∀ (r : B → ℝ), Membership.mem.{u_4, u_4} R r → LE.le.{u_4} 0 r) ∧
+      ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (p : K → LinearMap.{0, 0, u_3, 0} (RingHom.id.{0} ℝ) (J → ℝ) ℝ)
+        (f : LinearMap.{0, 0, u_4, 0} (RingHom.id.{0} ℝ) (B → ℝ) ℝ),
+        (∀ (b : B → ℝ), LE.le.{u_4} 0 b → CHSH.Quantum.Shared.Unified.TestLifts.{u_2, u_3, u_4, u_1} A L p f b) ↔
+          ∀ (r : B → ℝ),
+            Membership.mem.{u_4, u_4} R r → CHSH.Quantum.Shared.Unified.TestLifts.{u_2, u_3, u_4, u_1} A L p f r
+'CHSH.Quantum.Shared.Unified.finite_test_lifts' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.charge_le_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {J : Type u_2} {B : Type u_3} {K : Type u_4} [inst : Fintype.{u_2} J]
+  [inst_1 : Fintype.{u_4} K] (A : J → I → ℝ) (C : J → B → ℝ) (p : K → I → ℝ) (d : B → ℝ) (x : Prod.{u_4, u_2} K J → ℝ),
+  LE.le.{max (max u_1 u_3) u_4} (CHSH.Quantum.Shared.Unified.demand.{u_1, u_3, u_4} p d)
+      (∑ v,
+        HSMul.hSMul.{0, max (max u_1 u_3) u_4, max (max u_1 u_3) u_4} (x v)
+          (CHSH.Quantum.Shared.Unified.charge.{u_1, u_2, u_3, u_4} A C v)) ↔
+    (∀ (k : K), LE.le.{u_1} (p k) (∑ j, HSMul.hSMul.{0, u_1, u_1} (x (Prod.mk.{u_4, u_2} k j)) (A j))) ∧
+      LE.le.{u_3} (∑ k, ∑ j, HSMul.hSMul.{0, u_3, u_3} (x (Prod.mk.{u_4, u_2} k j)) (C j)) d
+'CHSH.Quantum.Shared.Unified.charge_le_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.price_charge.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {J : Type u_2} {B : Type u_3} {K : Type u_4} [inst : Fintype.{u_1} I]
+  [inst_1 : Fintype.{u_3} B] [inst_2 : Fintype.{u_4} K] (A : J → I → ℝ) (C : J → B → ℝ)
+  (h : Sum.{max u_1 u_4, u_3} (Prod.{u_4, u_1} K I) B → ℝ) (k : K) (j : J),
+  Eq.{1}
+    (dotProduct.{0, max (max u_1 u_3) u_4} h
+      (CHSH.Quantum.Shared.Unified.charge.{u_1, u_2, u_3, u_4} A C (Prod.mk.{u_4, u_2} k j)))
+    (HSub.hSub.{0, 0, 0} (dotProduct.{0, u_1} (fun i => h (Sum.inl.{max u_1 u_4, u_3} (Prod.mk.{u_4, u_1} k i))) (A j))
+      (dotProduct.{0, u_3} (fun b => h (Sum.inr.{max u_1 u_4, u_3} b)) (C j)))
+'CHSH.Quantum.Shared.Unified.price_charge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.price_demand.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {B : Type u_2} {K : Type u_3} [inst : Fintype.{u_1} I] [inst_1 : Fintype.{u_2} B]
+  [inst_2 : Fintype.{u_3} K] (p : K → I → ℝ) (d : B → ℝ) (h : Sum.{max u_1 u_3, u_2} (Prod.{u_3, u_1} K I) B → ℝ),
+  Eq.{1} (dotProduct.{0, max (max u_1 u_2) u_3} h (CHSH.Quantum.Shared.Unified.demand.{u_1, u_2, u_3} p d))
+    (HSub.hSub.{0, 0, 0}
+      (∑ k, dotProduct.{0, u_1} (fun i => h (Sum.inl.{max u_1 u_3, u_2} (Prod.mk.{u_3, u_1} k i))) (p k))
+      (dotProduct.{0, u_2} (fun b => h (Sum.inr.{max u_1 u_3, u_2} b)) d))
+'CHSH.Quantum.Shared.Unified.price_demand' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.allocates_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {J : Type u_2} {B : Type u_3} {K : Type u_4} [inst : Fintype.{u_1} I]
+  [inst_1 : Fintype.{u_2} J] [inst_2 : Fintype.{u_3} B] [inst_3 : Fintype.{u_4} K] (A : J → I → ℝ) (C : J → B → ℝ)
+  (p : K → I → ℝ) (d : B → ℝ),
+  CHSH.Quantum.Shared.Unified.Allocates.{u_1, u_2, u_3, u_4} A C p d ↔
+    ∀ (w : B → ℝ), LE.le.{u_3} 0 w → CHSH.Quantum.Shared.Unified.AtPrice.{u_1, u_2, u_3, u_4} A C p d w
+'CHSH.Quantum.Shared.Unified.allocates_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.price_as_lifts.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {J : Type u_2} {B : Type u_3} {K : Type u_4} [inst : Fintype.{u_1} I]
+  [inst_1 : Fintype.{u_3} B] [inst_2 : Fintype.{u_4} K] (A : J → I → ℝ) (C : J → B → ℝ) (p : K → I → ℝ) (d w : B → ℝ),
+  CHSH.Quantum.Shared.Unified.AtPrice.{u_1, u_2, u_3, u_4} A C p d w ↔
+    CHSH.Quantum.Shared.Unified.TestLifts.{u_2, max u_2 u_1, u_3, u_4} (CHSH.Quantum.Shared.Unified.priced.{u_1, u_2} A)
+      (CHSH.Quantum.Shared.Unified.billed.{u_2, u_3} C) (fun k => CHSH.Quantum.Shared.Unified.earned.{u_1, u_2} J (p k))
+      (CHSH.Quantum.Shared.Unified.bill.{u_3} d) w
+'CHSH.Quantum.Shared.Unified.price_as_lifts' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.finite_resource_prices.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_2} {J : Type u_3} {B : Type u_4} [inst : Fintype.{u_2} I] [inst_1 : Fintype.{u_3} J]
+  [inst_2 : Fintype.{u_4} B] (A : J → I → ℝ) (C : J → B → ℝ),
+  ∃ R,
+    (∀ (r : B → ℝ), Membership.mem.{u_4, u_4} R r → LE.le.{u_4} 0 r) ∧
+      ∀ {L : Type u_1} [inst_3 : Fintype.{u_1} L] (p : L → I → ℝ) (d : B → ℝ),
+        CHSH.Quantum.Shared.Unified.Allocates.{u_2, u_3, u_4, u_1} A C p d ↔
+          ∀ (r : B → ℝ),
+            Membership.mem.{u_4, u_4} R r → CHSH.Quantum.Shared.Unified.AtPrice.{u_2, u_3, u_4, u_1} A C p d r
+'CHSH.Quantum.Shared.Unified.finite_resource_prices' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

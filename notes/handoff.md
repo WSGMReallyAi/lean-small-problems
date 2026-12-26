@@ -280,6 +280,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[删行与共同资源](chsh-budget-fan.md)（[11 条审计](../scripts/chsh/resource.txt)）。SharedPriceFan、SharedResource 在任意线性读出下证明有限价格，独立于答案数、目标实数和总预算。Lean MCP 两文件无诊断，Lake 专题及 leanchecker 通过，三标准公理。纸笔用每份极射线的非零行项划分，合并同一行的价格后取最大，同一套合计分充分处理所有保留数和行间相同的预算。给定源通过同时取等的覆盖数反求最小行数。用户允许转向，已在[复盘](chsh-unification-log.md)记下试推的预测价格反例、森林耦合及共同覆盖路线，优先原始 TV 的全局极值与无损条件。
+
 [同一物理源](chsh-decision-body.md)（[15 页 PDF](chsh-decision-body.pdf)，[阶段复盘](chsh-unification-log.md)）。每行 Hₓ(V)=∑ₐ maxᵥ v·pₓₐ。一个源能同时实现所有行等价于同一 H 支配全部 Hₓ。逐情境 TV 只加振幅乘预算。四模型分别为有限秩、正常迹类、有限秩函数闭包和一般代数正泛函，前两种可对序列共同限制秩或谱尾。按有限价格分支可消去概率及所有旁观测量，只核对同一源上全部非负混合目标。纸笔。下一步从极射线和价格分组消去行选择，核对物理阶数与最坏比值。新版 AGENTS 要求实际试推独立路线并对照预期纠偏。
 
 [共同缺额](chsh-defect.md)（[12 页 PDF](chsh-defect.pdf)，[34 项审计](../scripts/chsh/defect.txt)）。任意实 M，令 D=[M,I,−I]。H 是每个支撑外最小质量之和。合并前后 H 的差为零恰能拆回每个非负解，逐坐标恢复绝对误差。SharedElimination、SharedChambers、SharedAtomicTV、SharedDefect 已由 Lean MCP 诊断、Lake 编译、三标准公理审计、leanchecker 重放。MCP 退出偶有 Event loop is closed 清理信息，三个批量及一个单独诊断均完整成功。纸笔用固定价格扇描述 Φ，求和即可计算一行在任意隐藏分布和容差下的可行性。归一化或指定共同分布条件时用可行集紧下界。只解决局域拟合的反向拆分，物理反向实现还要保留被测概率。

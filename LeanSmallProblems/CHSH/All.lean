@@ -185,3 +185,5 @@ public import LeanSmallProblems.CHSH.SharedElimination
 public import LeanSmallProblems.CHSH.SharedChambers
 public import LeanSmallProblems.CHSH.SharedAtomicTV
 public import LeanSmallProblems.CHSH.SharedDefect
+public import LeanSmallProblems.CHSH.SharedPriceFan
+public import LeanSmallProblems.CHSH.SharedResource
