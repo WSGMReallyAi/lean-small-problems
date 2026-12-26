@@ -258,6 +258,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [四人查重、最远委员转移](top-k-literature.md)及[偏序名单压缩](top-k-tail.md)。获准复跑 nicholsl 的四人完整排名 Python 证书，469 个面、123453356 条整数检查通过，未重编外部 Lean。LastReport 把 R(4,4) 转给 R(4,3)，R(4,2) 的二值化归 Sun–Zhu v1 定理 6。Farthest 对两类规则证明补位等价。沿用 Zheng 定理 1 证明和引理 3，TailOrder 形式化着色、比较和尾段夹逼。三模块构建、32 项公理检查、MCP 9 项核验通过，MCP 答复后有清理警告。跳幅等式和遗漏数二阶矩控制的抽样界仍为纸笔推论。后续优先复核链族并界、形式化三原子构造并推进一般偏置上界。
 
+[同步前缀价格和带符号能量界](top-k-sparse-envelope.md)。从 LeanEconomics 移植三个 Apache 2.0 文件。SparsePrices.exists_gate、SparseSigned.row、SparseTerminal.certificate 适用于一般有限块。若有共同名字，SparseEnvelope.small 在 W≤4−√2 证明目标。W=3、τ=1 时 at_three 得 53/8，仍差 1/8。目标构建、69 项公理和 MCP 核验通过。下一步加强互斥图界及一般覆盖的参照行估计。
+
 [各票不同顺序的前驱需求](top-k-sparse-greedy.md)。SparseGreedy.peel 对任意票子集保持剩余前驱约束。SparseRegions.disjoint 给任意互斥组的保留量，pair 给互斥名字的联合界。三模块构建、MCP 和 27 项公理核验通过。下一步把所有零点的前缀阈值与此计数接合。
 
 [同票比较的严格价值](top-k-sparse-relay.md)。对五名七票固定块，SparseRelay.optima 核验 E+b 的前缀、完整模型最小值 32、33，b 自由。两步需在不同票共用中间名字的半径。MCP、23 项检查和构建通过。排除逐块精确的单步替换，未否定 5/6。
