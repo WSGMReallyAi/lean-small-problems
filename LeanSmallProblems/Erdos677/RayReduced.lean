@@ -31,18 +31,27 @@ theorem offsetLcm_pos (k : ℕ) : 0 < offsetLcm k := by
 theorem reducedScale_pos (k : ℕ) (hg : 0 < g) : 0 < reducedScale g k :=
   Nat.div_pos (Nat.gcd_le_left _ hg) (Nat.gcd_pos_of_pos_left _ hg)
 
-/-- 未消去中间项系数之前的一般配对积判据。 -/
-theorem reduced_pairs {a b : ℕ} (hx : center m k = p * g) (hy : center n k = q * g)
+def offsetUnit (g k : ℕ) := offsetLcm k / g.gcd (offsetLcm k)
+
+def offsetQuot (k i : ℕ) := offsetLcm k / (k + 1 - 2 * i)
+
+def centeredProduct (k g r : ℕ) : ℤ :=
+  ∏ i ∈ Ioc 0 (k / 2), ((offsetUnit g k : ℤ) ^ 2 -
+    ((r : ℤ) * reducedScale g k * offsetQuot k i) ^ 2)
+
+theorem scale_coprime (g k : ℕ) : (reducedScale g k).Coprime (offsetUnit g k) :=
+  Nat.coprime_div_gcd_div_gcd (Nat.gcd_pos_of_pos_right _ (offsetLcm_pos k))
+
+theorem centered_pairs {a b : ℕ} (hx : center m k = p * g) (hy : center n k = q * g)
     (he : (∏ i ∈ Ioc 0 (k / 2), pair m k i) * a =
       (∏ i ∈ Ioc 0 (k / 2), pair n k i) * b) :
-    a ≡ b [MOD reducedScale g k ^ 2] := by
+    centeredProduct k g p * a = centeredProduct k g q * b := by
   let S := Ioc 0 (k / 2)
   let D := g.gcd (offsetLcm k)
   let w := reducedScale g k
   let v := offsetLcm k / D
   let t (i : ℕ) := offsetLcm k / (k + 1 - 2 * i)
   have hd : 0 < D := Nat.gcd_pos_of_pos_right _ (offsetLcm_pos k)
-  have hc : w.Coprime v := Nat.coprime_div_gcd_div_gcd hd
   have hw : w * D = g := Nat.div_mul_cancel (Nat.gcd_dvd_left _ _)
   have hv : v * D = offsetLcm k := Nat.div_mul_cancel (Nat.gcd_dvd_right _ _)
   let f (r i : ℕ) : ℤ := (v : ℤ) ^ 2 - ((r : ℤ) * w * t i) ^ 2
@@ -76,6 +85,21 @@ theorem reduced_pairs {a b : ℕ} (hx : center m k = p * g) (hy : center n k = q
     apply mul_left_cancel₀ (show ((D : ℤ) ^ 2) ^ S.card ≠ 0 by positivity)
     rw [← mul_assoc, split _ _ hx, mul_assoc, ← Nat.cast_mul, he, Nat.cast_mul,
       ← mul_assoc, ← split _ _ hy, mul_assoc]
+  exact eq
+
+/-- 未消去中间项系数之前的一般配对积判据。 -/
+theorem reduced_pairs {a b : ℕ} (hx : center m k = p * g) (hy : center n k = q * g)
+    (he : (∏ i ∈ Ioc 0 (k / 2), pair m k i) * a =
+      (∏ i ∈ Ioc 0 (k / 2), pair n k i) * b) :
+    a ≡ b [MOD reducedScale g k ^ 2] := by
+  let S := Ioc 0 (k / 2)
+  let v := offsetUnit g k
+  let w := reducedScale g k
+  let t := offsetQuot k
+  let f (r i : ℕ) : ℤ := (v : ℤ) ^ 2 - ((r : ℤ) * w * t i) ^ 2
+  let P (r : ℕ) := ∏ i ∈ S, f r i
+  have hc : w.Coprime v := scale_coprime g k
+  have eq : P p * (a : ℤ) = P q * (b : ℤ) := centered_pairs hx hy he
   have key (r : ℕ) : P r ≡ ↑((v ^ 2) ^ S.card : ℕ) [ZMOD ↑(w ^ 2 : ℕ)] := by
     rw [Nat.cast_pow, Nat.cast_pow, ← prod_const]
     apply Int.ModEq.prod
@@ -101,15 +125,20 @@ private lemma mid (h : center m k = p * g) :
     unfold center at h
     omega
 
-theorem reduced_mod_of_product {A B : ℕ} (hx : center m k = p * g) (hy : center n k = q * g)
+theorem paired_from_product {A B : ℕ} (hx : center m k = p * g) (hy : center n k = q * g)
     (he : prodI m k * A = prodI n k * B) :
-    A * p ^ (k % 2) ≡ B * q ^ (k % 2) [MOD reducedScale g k ^ 2] := by
+    (∏ i ∈ Ioc 0 (k / 2), pair m k i) * (A * p ^ (k % 2)) =
+    (∏ i ∈ Ioc 0 (k / 2), pair n k i) * (B * q ^ (k % 2)) := by
   rw [← middle_product m k, ← middle_product n k] at he
   have hg : 0 < g := Nat.pos_of_mul_pos_left (show 0 < q * g by rw [← hy]; unfold center; omega)
-  apply reduced_pairs hx hy
   apply Nat.eq_of_mul_eq_mul_right (pow_pos hg (k % 2))
   rw [mul_assoc, mul_assoc A, ← mid hx, mul_assoc _ _ (g ^ _), mul_assoc B, ← mid hy]
   linarith only [congrArg (fun z ↦ z * 2 ^ (k % 2)) he]
+
+theorem reduced_mod_of_product {A B : ℕ} (hx : center m k = p * g) (hy : center n k = q * g)
+    (he : prodI m k * A = prodI n k * B) :
+    A * p ^ (k % 2) ≡ B * q ^ (k % 2) [MOD reducedScale g k ^ 2] := by
+  exact reduced_pairs hx hy (paired_from_product hx hy he)
 
 theorem reduced_mod (hx : center m k = p * g) (hy : center n k = q * g)
     (he : lcmInterval m k = lcmInterval n k) :
