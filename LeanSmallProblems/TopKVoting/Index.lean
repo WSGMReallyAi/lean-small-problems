@@ -24,6 +24,7 @@ public import LeanSmallProblems.TopKVoting.Farthest
 public import LeanSmallProblems.TopKVoting.Flow
 public import LeanSmallProblems.TopKVoting.Fold
 public import LeanSmallProblems.TopKVoting.Golden
+public import LeanSmallProblems.TopKVoting.HeadGroups
 public import LeanSmallProblems.TopKVoting.Heavy
 public import LeanSmallProblems.TopKVoting.Image
 public import LeanSmallProblems.TopKVoting.Joint
@@ -34,6 +35,7 @@ public import LeanSmallProblems.TopKVoting.Linear
 public import LeanSmallProblems.TopKVoting.Link
 public import LeanSmallProblems.TopKVoting.Load
 public import LeanSmallProblems.TopKVoting.LocalPrice
+public import LeanSmallProblems.TopKVoting.LogBudget
 public import LeanSmallProblems.TopKVoting.LongCycle
 public import LeanSmallProblems.TopKVoting.Many
 public import LeanSmallProblems.TopKVoting.Mirror
@@ -57,8 +59,10 @@ public import LeanSmallProblems.TopKVoting.Projection
 public import LeanSmallProblems.TopKVoting.Quartic
 public import LeanSmallProblems.TopKVoting.Quota
 public import LeanSmallProblems.TopKVoting.QuotaCut
+public import LeanSmallProblems.TopKVoting.RandomUpper
 public import LeanSmallProblems.TopKVoting.Ratio
 public import LeanSmallProblems.TopKVoting.Realize
+public import LeanSmallProblems.TopKVoting.ReportFraction
 public import LeanSmallProblems.TopKVoting.Restore
 public import LeanSmallProblems.TopKVoting.Ring
 public import LeanSmallProblems.TopKVoting.Route
@@ -67,6 +71,7 @@ public import LeanSmallProblems.TopKVoting.Second
 public import LeanSmallProblems.TopKVoting.Simultaneous
 public import LeanSmallProblems.TopKVoting.Slots
 public import LeanSmallProblems.TopKVoting.SmallPolar
+public import LeanSmallProblems.TopKVoting.SparseRate
 public import LeanSmallProblems.TopKVoting.Split
 public import LeanSmallProblems.TopKVoting.Square
 public import LeanSmallProblems.TopKVoting.Stride
