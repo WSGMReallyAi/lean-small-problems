@@ -282,6 +282,7 @@ public import LeanSmallProblems.FairAxisMain
 public import LeanSmallProblems.FairSpaceMain
 public import LeanSmallProblems.FairDomainLocal
 public import LeanSmallProblems.FairColdThree
+public import LeanSmallProblems.FairReservePath
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
