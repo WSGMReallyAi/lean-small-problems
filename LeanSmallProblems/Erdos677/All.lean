@@ -85,5 +85,8 @@ public import LeanSmallProblems.Erdos677.Powers
 public import LeanSmallProblems.Erdos677.Quotients
 public import LeanSmallProblems.Erdos677.WindowRules
 public import LeanSmallProblems.Erdos677.Kernel
+public import LeanSmallProblems.Erdos677.ExactPeriod
+public import LeanSmallProblems.Erdos677.Transport
+public import LeanSmallProblems.Erdos677.Literature
 
 /-! Erdős 677 全部专题模块的统一入口。 -/

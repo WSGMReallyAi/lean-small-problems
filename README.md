@@ -230,6 +230,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+[文献查重与适用范围](notes/erdos677-literature.md) 对照 Farhi–Kane、Danesh–Bianchetti、Julsgaard、Kapre 和 Wang 的结论。[ExactPeriod](LeanSmallProblems/Erdos677/ExactPeriod.lean) 证明精确周期及两点判据，[Transport](LeanSmallProblems/Erdos677/Transport.lean) 将完整素数幂分配转到约化矩阵，全部格子额外因子的乘积恰为 $L_k$。[Literature](LeanSmallProblems/Erdos677/Literature.lean) 将文献的分离界和对数上界作为显式假设，推出指数总量下界和整数搜索截止值。三个模块已构建，17 项定理无占位依赖。未核验外部计算和曲线高度定理在本题的完整应用。
+
 基础陈述保留在 [Erdos677.lean](LeanSmallProblems/Erdos677.lean)，各专题现位于 [Erdos677/](LeanSmallProblems/Erdos677/)，可统一导入 [All](LeanSmallProblems/Erdos677/All.lean)。[最新联合推导与核验范围](notes/erdos677-joint-search.md) 包括反例必有 $W\ge18k$、某行删一格后乘积不超过 $B$ 时 $m<2L_k^5 B^2$、所有高度的补充同余、尺度压缩、多项式根数与整数参数曲线的联合消失阶。专题构建通过，主猜想仍开放。
 
 记 `M(n,k) = lcm(n+1, …, n+k)`，`P(m) = (m+1)⋯(m+k)`，`d = m − n`。问题：两个区间不相交时，`M(m,k)` 能否等于 `M(n,k)`？整体仍是**开放问题**。工作笔记见 [`notes/erdos677.md`](notes/erdos677.md)。
