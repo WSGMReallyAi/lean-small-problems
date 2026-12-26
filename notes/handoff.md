@@ -240,7 +240,9 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
-[可见标志与带噪预测文献核查](chsh-flags-prior.md)（[六页 PDF](chsh-flags-prior.pdf)，对照 6e188b1）。最坏情境距离见 Amaral–Terra Cunha 定义 12。Cruzeiro–Gisin 的局域检测截断已有 He、Nasser 等量子后续，已读 Nistal 及 riderdecade 的外部 Lean 主声明，未重编。Nasser 的 Zenodo 压缩包下载受限。独立 Alice、无额外旧题，固定 X 个 A 答案伙伴输入，K=A^X−X(A−1) 为保留逐表至少半数 TV 所需的最小统一旁观设置数，精确保留的范围是 K 到 A^X。二元欧氏界和 Clifford 固定编码价格须补引。另推导不同答案数的二次母测量价格下界。两项推导仍属纸笔，未确认首创。后续复核最优局域近似能否固定边缘，保留一般概率计分。
+[固定一侧边缘的最优局域距离](chsh-marginal.md)（[九页 PDF](chsh-marginal.pdf)）。独立 Alice、无额外旧题、最坏输入 TV。使用 Zambrini Cruzeiro–Gisin 式 (69) 与 Yang–Qian §2.2 的正方形违反，奇数维平衡划分给出三对五设置固定五设置侧时 7/6，拼接独立 CHSH 后有限维二元量子表的 Dfix/D 恰取 [1,2)。修正边缘时扣去已移除的超额得到严格上界。沿用 Steffinlongo–Renner §VI 的边缘纤维和旧稿对偶合并，固定伙伴菜单下无信号最坏比值是可有限求解的有理数，严格小于 2。尚未解决三个二元伙伴输入保留 D 的精确设置数（5 到 8）。SharedMarginal 经 MCP 诊断、CHSH 总入口构建、单模块重放和 8 项公理审计。仅修正估计、抽象切片、射线及标量部分已形式化。具体面、量子、拼接及截断仍为纸笔，未运行枚举，未确认首创。
+
+[可见标志与带噪预测文献核查](chsh-flags-prior.md)（[六页 PDF](chsh-flags-prior.pdf)，对照 6e188b1）。最坏情境距离见 Amaral–Terra Cunha 定义 12。Cruzeiro–Gisin 的局域检测截断已有 He、Nasser 等量子后续，已读 Nistal 及 riderdecade 的外部 Lean 主声明，未重编。Nasser 的 Zenodo 压缩包下载受限。独立 Alice、无额外旧题，固定 X 个 A 答案伙伴输入，K=A^X−X(A−1) 为保留逐表至少半数 TV 所需的最小统一旁观设置数，精确保留的范围是 K 到 A^X。二元欧氏界和 Clifford 固定编码价格须补引。另推导不同答案数的二次母测量价格下界。两项推导仍属纸笔，未确认首创。固定边缘问题见上条，一般概率计分继续保留。
 
 [可见标志、非紧菜单与一阶预测](chsh-flags.md)（[13 页英文稿](chsh-flags.pdf)，Lean ee86fe7）。伙伴双二元输入下，r 个可见标志的逐表精确区间距离，r+1 个旁观设置足够且必要。二元标志等偏置成对旧题有闭式最坏值，标志、链式和 CGLMP 三条反例排除直接外推。独立 Alice 非紧菜单精确截断当且仅当所有最小对取到。任意有限二元设置的单项平方下界、同源 Clifford 取等类与一阶价格。满分面带判空信息时可计算修复概率。SharedFlags、SharedBoundary 构建、重放、MCP、15 项审计通过，包含共同空间正形式反演与有代数独立前提的指数分式归约。主 LP、量子和算法仍含纸笔。未做枚举及专项查重。后续优先复核平衡任务分解、闭式阈值和一阶平均，攻非均匀三设置标志模型及一般带噪 J_F。
 
