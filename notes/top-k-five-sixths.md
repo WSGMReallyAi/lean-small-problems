@@ -75,3 +75,21 @@
 - [PrefixLayers](../LeanSmallProblems/TopKVoting/PrefixLayers.lean) 从 (3) 构造共同半径。
 - [HalfLayers](../LeanSmallProblems/TopKVoting/HalfLayers.lean) 实现循环层、逐票及逐名计数。
 - [SparseFiveSixths](../LeanSmallProblems/TopKVoting/SparseFiveSixths.lean) 的 copies、quotient、band 分别是 (1)、(2) 和双边最终不等式。[公理脚本](../scripts/top-k/CheckFiveSixths.lean)列出 45 项声明。第 4 节手算例和一般极限存在性不在这些声明之中。
+
+## 6. 任意实权、任意有限层数下的精确常数
+
+固定第 1 节的共同层序和 (3)，允许改变选民、名字、层数与全部概率，不限制单个名字的最大权重。**所有此类系统的最小可保证亏损 c 的下确界恰为 5/12**。第 3 节达到逼近方向。以下证明任意此类系统都满足 Σ p_a t_a≤7/12。一张票的活跃总权重至少 1−c，取平均即知 c≥5/12。
+
+取正整数 L，给名字 a 分配 d_a=⌊Lp_a⌋ 个不同位置 j∈{0,…,L−1}，每个位置满足 j/L≥t_a。要求能在同一张票上活跃的任意两个名字不共用位置。按层序从后向前安排，同层内任选次序。处理 a 时，所有已安排且与 a 冲突的名字都在 L(a) 内。将这些名字和 a 的位置数相加得 D。由 (3) 知 D≤L(1−t_a)。最后 D 个位置的 j/L 均≥t_a，至多 D−d_a 个位置已被冲突者占用，故总能分配。
+
+固定位置 j，令 u=j/L，使用该位置的名字数为 r，覆盖率和为 z。因它们的活跃票集互不相交，z≤1，又 z≤ru。于是
+
+    z−r/3 ≤ H(u) = max{ 0, u−1/3, min(1,2u)−2/3 }。
+
+这里必须使用 r 的整数性。r≥3 时左边≤0，余下三项对应 r=0,1,2。H 在 [0,1/3] 等于零，在 [1/3,1/2] 斜率为 2，在 [1/2,2/3] 恒为 1/3，最后等于 u−1/3。它单调且积分为 1/4。对位置求和，
+
+    Σ_a d_a(t_a−1/3) ≤ Σ_{j=0}^{L−1} H(j/L) ≤ L/4。
+
+第二个不等式在 Lean 中通过分段二次原函数的切线不等式望远镜求和。除以 L 后取极限即得结论，取整总误差至多 |A|/L。
+
+[LayerSchedule](../LeanSmallProblems/TopKVoting/LayerSchedule.lean) 的 allocate 实现任意分辨率的分配。[LayerSharp](../LeanSmallProblems/TopKVoting/LayerSharp.lean) 的 optimal、necessary、sharp 依次给出平均覆盖率、亏损及下确界。[公理脚本](../scripts/top-k/CheckLayerSharp.lean)列出 16 项。结论只给出这一构造类的最优参数。任意有序选票可能在不同票上形成循环，无法直接使用上述反向分配。一般半径也未必满足 (3)。
