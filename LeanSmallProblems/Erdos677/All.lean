@@ -185,5 +185,6 @@ public import LeanSmallProblems.Erdos677.RayNumerator
 public import LeanSmallProblems.Erdos677.RaySolve
 public import LeanSmallProblems.Erdos677.RayHigh
 public import LeanSmallProblems.Erdos677.RayCount
+public import LeanSmallProblems.Erdos677.RayConvergent
 
 /-! Erdős 677 全部专题模块的统一入口。 -/
