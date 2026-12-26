@@ -254,6 +254,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [四人查重、最远委员转移](top-k-literature.md)及[偏序名单压缩](top-k-tail.md)。获准复跑 nicholsl 的四人完整排名 Python 证书，469 个面、123453356 条整数检查通过，未重编外部 Lean。LastReport 把 R(4,4) 转给 R(4,3)，R(4,2) 的二值化归 Sun–Zhu v1 定理 6。Farthest 对两类规则证明补位等价。沿用 Zheng 定理 1 证明和引理 3，TailOrder 形式化着色、比较和尾段夹逼。三模块构建、32 项公理检查、MCP 9 项核验通过，MCP 答复后有清理警告。跳幅等式和遗漏数二阶矩控制的抽样界仍为纸笔推论。后续优先复核链族并界、形式化三原子构造并推进一般偏置上界。
 
+[同票比较的严格价值](top-k-sparse-relay.md)。对五名七票固定块，SparseRelay.optima 核验 E+b 的前缀、完整模型最小值 32、33，b 自由。两步需在不同票共用中间名字的半径。MCP、23 项检查和构建通过。排除逐块精确的单步替换，未否定 5/6。
+
 [任意有限选举的共同支持价](top-k-sparse-slope.md)。总票重 W、参照总高 b、能量 E、分数覆盖 τ 可作不相交相加。SparseSlope.uniform_iff 证明所有不平衡块共享一个价 r 的等价对偶，SparseTangent.unique 用半组票族两侧扰动强制目标价为 1。target_iff 将 Uniform(5/12) 等价为 4E+4b+15τ≥14W。六模块构建、MCP、103 项检查通过，数值猜想仍未解决。下一步查多步流量与单步放宽差异。
 
 [分数覆盖与活跃票阈值](top-k-sparse-threshold.md)。按新版 AGENTS 复盘。SparseCover、SparseReplicas 证明跨全部选举时可放开票长与对角线。Marginal.optimal_iff 与 SparseThreshold.uniform_iff 给出同一零点逐票差额、共同边际阈值的等号判据和一致界的等价对偶。四模块、MCP、67 项公理通过。没有据此断言 C_* 等于 5/6。下一步研究总票重与参照总高不等时的线性不等式。

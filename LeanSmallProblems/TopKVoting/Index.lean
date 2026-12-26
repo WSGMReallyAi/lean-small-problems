@@ -94,6 +94,7 @@ public import LeanSmallProblems.TopKVoting.SparseFiveSixths
 public import LeanSmallProblems.TopKVoting.SparseMatrix
 public import LeanSmallProblems.TopKVoting.SparsePerturb
 public import LeanSmallProblems.TopKVoting.SparseRate
+public import LeanSmallProblems.TopKVoting.SparseRelay
 public import LeanSmallProblems.TopKVoting.SparseReplicas
 public import LeanSmallProblems.TopKVoting.SparseSlope
 public import LeanSmallProblems.TopKVoting.SparseStages
