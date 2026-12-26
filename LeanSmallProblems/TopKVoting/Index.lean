@@ -46,6 +46,7 @@ public import LeanSmallProblems.TopKVoting.LocalPrice
 public import LeanSmallProblems.TopKVoting.LogBudget
 public import LeanSmallProblems.TopKVoting.LongCycle
 public import LeanSmallProblems.TopKVoting.Many
+public import LeanSmallProblems.TopKVoting.Marginal
 public import LeanSmallProblems.TopKVoting.Mirror
 public import LeanSmallProblems.TopKVoting.Mixed
 public import LeanSmallProblems.TopKVoting.Nonpolar
@@ -85,10 +86,13 @@ public import LeanSmallProblems.TopKVoting.Slots
 public import LeanSmallProblems.TopKVoting.SmallPolar
 public import LeanSmallProblems.TopKVoting.SortedAttack
 public import LeanSmallProblems.TopKVoting.SparseContact
+public import LeanSmallProblems.TopKVoting.SparseCover
 public import LeanSmallProblems.TopKVoting.SparseDual
 public import LeanSmallProblems.TopKVoting.SparseFiveSixths
 public import LeanSmallProblems.TopKVoting.SparseMatrix
 public import LeanSmallProblems.TopKVoting.SparseRate
+public import LeanSmallProblems.TopKVoting.SparseReplicas
+public import LeanSmallProblems.TopKVoting.SparseThreshold
 public import LeanSmallProblems.TopKVoting.SparseTransfer
 public import LeanSmallProblems.TopKVoting.SparseTransport
 public import LeanSmallProblems.TopKVoting.Split

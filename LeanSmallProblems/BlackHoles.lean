@@ -172,6 +172,14 @@ public import LeanSmallProblems.BlackHoles.RotationFloorDefect
 public import LeanSmallProblems.BlackHoles.RotationFloorLeaves
 public import LeanSmallProblems.BlackHoles.RotationFloorAbstractCut
 public import LeanSmallProblems.BlackHoles.RotationFloorCommonCut
+public import LeanSmallProblems.BlackHoles.RotationFloorClock
+public import LeanSmallProblems.BlackHoles.RotationFloorAnchor
+public import LeanSmallProblems.BlackHoles.RotationFloorProfile
+public import LeanSmallProblems.BlackHoles.RotationFloorCharge
+public import LeanSmallProblems.BlackHoles.RotationFloorCriticalCut
+public import LeanSmallProblems.BlackHoles.RotationFloorShells
+public import LeanSmallProblems.BlackHoles.RotationFloorShotCost
+public import LeanSmallProblems.BlackHoles.RotationFloorNeedle
 public import LeanSmallProblems.BlackHoles.RotationFloorRadial
 public import LeanSmallProblems.BlackHoles.RotationFloorGrowth
 public import LeanSmallProblems.BlackHoles.RotationFloorInner
