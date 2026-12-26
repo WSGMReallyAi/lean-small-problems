@@ -88,5 +88,9 @@ public import LeanSmallProblems.Erdos677.Kernel
 public import LeanSmallProblems.Erdos677.ExactPeriod
 public import LeanSmallProblems.Erdos677.Transport
 public import LeanSmallProblems.Erdos677.Literature
+public import LeanSmallProblems.Erdos677.Deficit
+public import LeanSmallProblems.Erdos677.Spread
+public import LeanSmallProblems.Erdos677.Separation
+public import LeanSmallProblems.Erdos677.Occupancy
 
 /-! Erdős 677 全部专题模块的统一入口。 -/
