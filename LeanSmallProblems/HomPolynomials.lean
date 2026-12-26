@@ -47,6 +47,7 @@ public import LeanSmallProblems.HomPolynomials.Atoms
 public import LeanSmallProblems.HomPolynomials.Local
 public import LeanSmallProblems.HomPolynomials.Peel
 public import LeanSmallProblems.HomPolynomials.Spine
+public import LeanSmallProblems.HomPolynomials.Coupled
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
