@@ -1,5 +1,8 @@
 module
 public import LeanSmallProblems.CHSH.SharedElimination
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
 
 /-! # The cone of click patterns with at most one unrestricted detector -/
 @[expose] public section

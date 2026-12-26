@@ -1,5 +1,7 @@
 module
 public import LeanSmallProblems.CHSH.DetectorPair
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 /-! # The CHSH pair as an explicit finite tensor-product experiment -/
 @[expose] public section

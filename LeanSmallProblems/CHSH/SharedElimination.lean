@@ -1,5 +1,11 @@
 module
-public import LeanSmallProblems.CHSH.Shared
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.Order.Pi
+public import Mathlib.Algebra.Order.Module.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-! # Finite price lists for nonnegative systems with a variable right hand side -/
 @[expose] public section

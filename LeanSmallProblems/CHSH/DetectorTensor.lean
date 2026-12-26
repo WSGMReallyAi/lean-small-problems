@@ -1,5 +1,6 @@
 module
 public import LeanSmallProblems.CHSH.DetectorMask
+public import Mathlib.Algebra.Module.BigOperators
 
 /-! # Recovering all click patterns from the first-order terms -/
 @[expose] public section

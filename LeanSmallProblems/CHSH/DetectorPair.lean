@@ -1,6 +1,8 @@
 module
 public import LeanSmallProblems.CHSH.DetectorLocal
 public import Mathlib.Algebra.Star.CHSH
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.LinearCombination
 
 /-! # A multiplicative CHSH test with a finite length certificate -/
 @[expose] public section
