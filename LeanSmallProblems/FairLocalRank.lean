@@ -71,8 +71,7 @@ include hu hk m hd
 
 /-- One pivot survives every choice of exceptional goods and packing
 size. The two alternatives are a complete layer and a dense layer. -/
-theorem obstruction
-    (no : ¬ ∃ Y, Partitioned Y ∧ Efficient u Y ∧ UniformEF k u Y) :
+theorem from_rows {F : I → Set G} {M : I → I → Set G} (h : Schedule u k F M) :
     ∃ i X B, 0 < X.ncard ∧ X.ncard ≤ d ∧
       contested u k i X B ∧ (∀ A, A ⊂ B → u i A < u i X) ∧
       ((∃ s : ℕ, 0 < s ∧ s ≤ d ∧ B.ncard = k + s ∧
@@ -81,7 +80,6 @@ theorem obstruction
         (∀ P ⊆ B, d + 2 ≤ P.ncard → ∃ A ∈ reversed (u i) w d X, A ⊆ P) ∧
         ∀ P ⊆ B, ∀ r : ℕ, 2 ≤ r → r * d + 1 ≤ P.ncard →
           packs (reversed (u i) w d X) P r)) := by
-  obtain ⟨F,M,h⟩ := schedule_exists hu no
   let S := {A : Set G | A.ncard ≤ d ∧ ∃ q, u q (F q) < u q A}
   have alt (j) :
       (∃ s : ℕ, 0 < s ∧ s ≤ d ∧ (M j j).ncard = k + s ∧
@@ -134,5 +132,18 @@ theorem obstruction
   intro P p r b e
   obtain ⟨T,t,c,y⟩ := packing h hu hk m hd i r b P e
   exact ⟨T,t.trans (use P p),fun _ a ↦ (t a).1,c,y⟩
+
+theorem obstruction
+    (no : ¬ ∃ Y, Partitioned Y ∧ Efficient u Y ∧ UniformEF k u Y) :
+    ∃ i X B, 0 < X.ncard ∧ X.ncard ≤ d ∧
+      contested u k i X B ∧ (∀ A, A ⊂ B → u i A < u i X) ∧
+      ((∃ s : ℕ, 0 < s ∧ s ≤ d ∧ B.ncard = k + s ∧
+        ∀ A ⊆ B, A.ncard = s → A ∈ reversed (u i) w d X) ∨
+       (B.ncard = k + d + 1 ∧
+        (∀ P ⊆ B, d + 2 ≤ P.ncard → ∃ A ∈ reversed (u i) w d X, A ⊆ P) ∧
+        ∀ P ⊆ B, ∀ r : ℕ, 2 ≤ r → r * d + 1 ≤ P.ncard →
+          packs (reversed (u i) w d X) P r)) := by
+  obtain ⟨F,M,h⟩ := schedule_exists hu no
+  exact from_rows hu hk m hd w h
 
 end FairMany.Local

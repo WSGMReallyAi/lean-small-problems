@@ -264,6 +264,7 @@ public import LeanSmallProblems.FairAffineArity
 public import LeanSmallProblems.FairWeaveSlices
 public import LeanSmallProblems.FairEnvelopeApplications
 public import LeanSmallProblems.FairLocalBarrier
+public import LeanSmallProblems.FairTriadCore
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap

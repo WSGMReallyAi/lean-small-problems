@@ -59,12 +59,13 @@ variable (hu : ∀ i, StrictMono (u i)) (hk : 0 < k)
     (w : Set G → L)
 include hu hk m hd
 
-theorem at_contested (ok : ∀ i X B, 0 < X.ncard → X.ncard ≤ d → k < B.ncard →
+theorem excludes_rows {F : I → Set G} {M : I → I → Set G}
+    (ok : ∀ i X B, 0 < X.ncard → X.ncard ≤ d → k < B.ncard →
     contested u k i X B → (∀ A, A ⊂ B → u i A < u i X) →
     test k d (inside (reversed (u i) w d X) B)) :
-    ∃ Y, Partitioned Y ∧ Efficient u Y ∧ UniformEF k u Y := by
-  by_contra no
-  obtain ⟨i,X,B,a,b,l,low,⟨s,p,t,z,all⟩|⟨z,dense,many⟩⟩ := obstruction hu hk m hd w no
+    ¬ Schedule u k F M := by
+  intro h
+  obtain ⟨i,X,B,a,b,l,low,⟨s,p,t,z,all⟩|⟨z,dense,many⟩⟩ := from_rows hu hk m hd w h
   · exact fail_short (S := inside (reversed (u i) w d X) B) p t z (fun A v c ↦ ⟨all A v c,v⟩)
       (ok i X B a b (by omega) l low)
   apply fail_long z _ _ (ok i X B a b (by omega) l low)
@@ -74,6 +75,14 @@ theorem at_contested (ok : ∀ i X B, 0 < X.ncard → X.ncard ≤ d → k < B.nc
   intro P e r p c
   obtain ⟨T,v,q,z,y⟩ := many P e r p c
   exact ⟨T,fun A x ↦ ⟨v x,(q A x).trans e⟩,q,z,y⟩
+
+theorem at_contested (ok : ∀ i X B, 0 < X.ncard → X.ncard ≤ d → k < B.ncard →
+    contested u k i X B → (∀ A, A ⊂ B → u i A < u i X) →
+    test k d (inside (reversed (u i) w d X) B)) :
+    ∃ Y, Partitioned Y ∧ Efficient u Y ∧ UniformEF k u Y := by
+  by_contra no
+  obtain ⟨F,M,h⟩ := schedule_exists hu no
+  exact excludes_rows hu hk m hd w ok h
 
 theorem at_point (ok : ∀ i X B, 0 < X.ncard → X.ncard ≤ d → k < B.ncard →
     locked u i X B → (∀ A, A ⊂ B → u i A < u i X) →
