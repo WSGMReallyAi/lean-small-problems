@@ -1,4 +1,4 @@
-import LeanSmallProblems.FairCeilingTest
+import LeanSmallProblems.FairCeilingReserve
 
 #print axioms FairMany.Ceiling.Available.sub
 #print axioms FairMany.Ceiling.Available.lower
@@ -9,7 +9,7 @@ import LeanSmallProblems.FairCeilingTest
 #print axioms FairMany.Ceiling.Tight.bound
 #print axioms FairMany.Ceiling.Tight.cost
 #print axioms FairMany.Ceiling.offer_eq
-#print axioms FairMany.Ceiling.Tight.shift
+#print axioms FairMany.Ceiling.shift
 #print axioms FairMany.Ceiling.Tight.path
 #print axioms FairMany.Ceiling.seen_big
 #print axioms FairMany.Ceiling.seen_closed
@@ -37,3 +37,43 @@ import LeanSmallProblems.FairCeilingTest
 #print axioms FairMany.Ceiling.size_test
 #print axioms FairMany.Ceiling.selected
 #print axioms FairMany.Ceiling.two
+#print axioms FairMany.Ceiling.Group.ne
+#print axioms FairMany.Ceiling.all_small
+#print axioms FairMany.Ceiling.leave_one
+#print axioms FairMany.Ceiling.Group.single
+#print axioms FairMany.Ceiling.Group.small
+#print axioms FairMany.Ceiling.Group.protect
+#print axioms FairMany.Ceiling.Group.outside
+#print axioms FairMany.Ceiling.Group.release
+#print axioms FairMany.Ceiling.add_stock
+#print axioms FairMany.Ceiling.give
+#print axioms FairMany.Ceiling.worst
+#print axioms FairMany.Ceiling.pool_hit
+#print axioms FairMany.Ceiling.pair_large
+#print axioms FairMany.Ceiling.Seed.ok
+#print axioms FairMany.Ceiling.other
+#print axioms FairMany.Ceiling.Seed.limit
+#print axioms FairMany.Ceiling.Seed.available
+#print axioms FairMany.Ceiling.Seed.cheap
+#print axioms FairMany.Ceiling.cheap_joint
+#print axioms FairMany.Ceiling.separated
+#print axioms FairMany.Ceiling.one
+#print axioms FairMany.Ceiling.Rate.quiet
+#print axioms FairMany.Ceiling.Rate.cost
+#print axioms FairMany.Ceiling.Binding.rate
+#print axioms FairMany.Ceiling.fail_forces
+#print axioms FairMany.Ceiling.Binding.light
+#print axioms FairMany.Ceiling.excess
+#print axioms FairMany.Ceiling.Binding.bound
+#print axioms FairMany.Ceiling.aggregate
+#print axioms FairMany.Ceiling.put
+#print axioms FairMany.Ceiling.endpoint
+#print axioms FairMany.Ceiling.restore
+#print axioms FairMany.Ceiling.Bench.safe
+#print axioms FairMany.Ceiling.Group.bench
+#print axioms FairMany.Ceiling.Bench.find
+#print axioms FairMany.Ceiling.Bench.guard
+#print axioms FairMany.Ceiling.single_trim
+#print axioms FairMany.Ceiling.Binding.prepare
+#print axioms FairMany.Ceiling.reserve
+#print axioms FairMany.Ceiling.inclusive

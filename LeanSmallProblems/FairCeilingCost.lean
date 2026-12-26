@@ -121,9 +121,10 @@ lemma offer_eq {D : Set I} (X : I → Set G) (e : i ∉ D) : offer X D i = X i :
 variable [Finite I] {D : Set I}
 
 omit [Finite G] in
-lemma Tight.shift (t : Tight u F) (f : Feasible X) (m : Meets u F X)
+lemma shift (pos : ∀ i, u i ∅ < u i (F i)) (f : Feasible X) (m : Meets u F X)
     (r : q ∈ Reach u F (offer X D) p) :
     ∃ Y, Feasible Y ∧ Y q = X p ∧ (∀ l, l ≠ q → u l (F l) ≤ u l (Y l)) ∧
+      (∀ l ∉ D, l ≠ q → ∃ a ∉ D, a ≠ p ∧ Y l = X a) ∧
       ∀ l ∈ D, p ≠ l → l ≠ q ∧ Y l = X l := by
   obtain ⟨g,b,e,s⟩ := move r
   have step (l) (d : l ≠ q) : l = g l ∨ (g l ∉ D ∧ u l (F l) ≤ u l (X (g l))) := by
@@ -131,14 +132,19 @@ lemma Tight.shift (t : Tight u F) (f : Feasible X) (m : Meets u F X)
     · exact .inl a
     by_cases h : g l ∈ D
     · rw [show offer X D (g l) = ∅ by simp [offer,h]] at v
-      exact False.elim ((t.positive l).not_ge v)
+      exact False.elim ((pos l).not_ge v)
     rw [offer_eq X h] at v
     exact .inr ⟨h,v⟩
-  refine ⟨X ∘ g,fun _ _ _ x y ↦ b (f x y),congrArg X e,?_,?_⟩
+  refine ⟨X ∘ g,fun _ _ _ x y ↦ b (f x y),congrArg X e,?_,?_,?_⟩
   · intro l d
     rcases step l d with a | v
     · simpa only [comp_apply,← a] using m l
     exact v.2
+  · intro l v d
+    refine ⟨g l,?_,fun a ↦ d (b (a.trans e.symm)),rfl⟩
+    rcases step l d with a | t
+    · rwa [← a]
+    exact t.1
   intro l d n
   obtain ⟨z,c⟩ := Finite.surjective_of_injective b l
   have a : z ≠ q := fun h ↦ n (e.symm.trans ((congrArg g h.symm).trans c))
@@ -150,7 +156,7 @@ lemma Tight.path (t : Tight u F) (hu : ∀ i, StrictMono (u i))
     (f : Feasible X) (m : Meets u F X) (r : q ∈ Reach u F (offer X D) p)
     (d : j ∈ D) (c : Enough u F j h) (a : A ⊂ X j) (v : u q (F q) ≤ u q A) :
     p ≠ j ∧ (X p).ncard + (X j).ncard ≤ A.ncard + h := by
-  obtain ⟨Y,y,e,g,b⟩ := t.shift f m r
+  obtain ⟨Y,y,e,g,_,b⟩ := shift t.positive f m r
   have n : p ≠ j := by
     rintro rfl
     have z : Meets u F Y := by
