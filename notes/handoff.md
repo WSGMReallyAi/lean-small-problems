@@ -266,6 +266,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[两等号上的整张表](chsh-sign-table.md)（[11 页 PDF](chsh-sign-table.pdf)）。任意 p,q。在整条开放圆弧和误点击下界同时取等，正组投影和为 z，负组为正交测量，每个负行有一个支持在 diag(I−D_h,F) 的自由效应。全部表有充要刻画及逆构造，闭包用所有混合矩。z=1 时化为两正交测量和负组效应的一阶迹。纸笔待复核。继续用两投影差的正谱投影编码，扩至偶数菜单。
+
 [固定最差删行比例时的量子模型](chsh-sign-models.md)（[14 页 PDF](chsh-sign-models.pdf)）。圆盘参数 r，t=(1−r²)/(1+r²)，e=2r/(1+r²)。p≥5，m=2p−1，L=H/a，u=(L+1−r)²/(4L)，z=u/(u−1)。两项 TV、圆盘角、同组误击下确界一并指定时得到正组矩阵像及达到下界的有理性分类。普通 TV，1/(8p)≤1−r≤1/(4p) 适用。17 对重叠投影和 5 个以上补量，经支持条件及二范数恒等式无损读出八投影矩阵，p≥39 仍可嵌入交换与闭包的差异。全为纸笔，未证明规模最小。继续研究统一的完整点击表和有效稳定性。
 
 [两输入表中的迹恢复](chsh-sign-trace.md)（[14 页 PDF](chsh-sign-trace.pdf)）。在 x=√2−1 上，z=1+V/(dπ)，(1−π)/π≥√(k+(1−k)/z)。极分解与严格凸性给同时取等时 ΣRᵢ=zI。任意交织子恢复迹，2C₋MᵢC₋ 恢复投影。有限维闭包的必要性用全算子列、谱切片，反向用两份相近的纯化。接 KRS、Musat–Rørdam、Gao–Yu–Zhi 得 (2,6)×7 非空间极限及 (2,17)×18 严格分离。Yang–Qian 2612.25533v1 §8 已有另一菜单上的同步投影，不主张首次。新证明均纸笔。继续接入删行预算。
