@@ -105,6 +105,7 @@ public import LeanSmallProblems.TopKVoting.SparseRate
 public import LeanSmallProblems.TopKVoting.SparseRegions
 public import LeanSmallProblems.TopKVoting.SparseRelay
 public import LeanSmallProblems.TopKVoting.SparseReplicas
+public import LeanSmallProblems.TopKVoting.SparseReserve
 public import LeanSmallProblems.TopKVoting.SparseSigned
 public import LeanSmallProblems.TopKVoting.SparseSlope
 public import LeanSmallProblems.TopKVoting.SparseStages
