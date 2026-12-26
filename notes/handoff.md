@@ -260,6 +260,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[变化边缘预算下的量子损失](chsh-sign-scales.md)（[5 页 PDF](chsh-sign-scales.pdf)，[审计](../scripts/chsh/sign-scale.txt)）。τp→∞ 统一等价式 u∼d₀²+2d₀/√p，d₀=(1+τ)/(2τp)。直接分解点击向量，Z(1+V)≤V+3(L+c)。用 g/(1−g)∼d_r√r 选投影秩，兼容接近满秩。SharedSignPVM、SharedSignCoherence、SharedSignScale 的 Pair.dephasing、Pair.two_scale_loss 已从实投影和三个统计条件证明有限下界，48 条全为标准三公理，CHSH.All 构建及 leanchecker 重放通过，MCP 对入口诊断无问题，客户端退出有异步清理警告。一般表的归约、极限、构造仍为纸笔。后续做量子圆盘的无维数 Lean 证明及 τp 有界的分类。
+
 [取等时的量子距离](chsh-sign-quantum.md)（[11 页 PDF](chsh-sign-quantum.pdf)）。两组分别为 Yang–Qian 式 (9.1) 的 Pironio 面，须共用中心与满足跨字母约束。实 Hilbert 投影及自伴截断把中心转到伙伴代数，得 (E+Hs)²+(1−E)²≤1。任意 τ>0 量子上确界严格小于无信号上界。m=4 比值精确为 √2−1，偶数 r l_r/h_r≤1+1/(2√2) 时 CHSH 同样达到圆盘顶点。用 2/(1+ΣM_i) 列收缩控制 V，得 u=1−Ns 的显式下界。谱重数 k 约 d_r r^(3/2) 的投影态匹配首项，τ√p→∞ 时 u_min∼(1+τ)/(τ p^(3/2))，有限维至交换同阶同常数。纸笔，待复核。后续做 τ 也任意变动及核心引理 Lean。
 
 [最差保留比例与绝对距离](chsh-sign-size.md)（[10 页 PDF](chsh-sign-size.pdf)）。伙伴 (2,m)，m≥4，0<τ≤1。指定 R=S/(S+2τ) 最差，s=D_m(τ)/2。刚性强制两组单字母行与中心。合并为二元行，删 k 迫使字母 k 的隐藏量至少 e_k+l_r s，从而精确得到 (2)–(3) 三类交叉限制。反向有四个共同隐藏分布及逐行耦合。可对组内平均，约化为固定数目的总量且保留所选模型。无信号恰为 0<s≤1/N，N=Σ max(h_r,r l_r)，普通 TV 取 h_r=3r+1,l_r=2r−1。N 在此专指概率预算系数。纸笔，尚无独立复核。后续用交叉限制做量子上界及匹配构造。
