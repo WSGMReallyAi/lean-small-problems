@@ -33,6 +33,8 @@ public import LeanSmallProblems.TopKVoting.Joint
 public import LeanSmallProblems.TopKVoting.Jump
 public import LeanSmallProblems.TopKVoting.Kernel
 public import LeanSmallProblems.TopKVoting.LastReport
+public import LeanSmallProblems.TopKVoting.LayerSchedule
+public import LeanSmallProblems.TopKVoting.LayerSharp
 public import LeanSmallProblems.TopKVoting.Linear
 public import LeanSmallProblems.TopKVoting.Link
 public import LeanSmallProblems.TopKVoting.Load
