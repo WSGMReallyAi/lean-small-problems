@@ -262,6 +262,7 @@ public import LeanSmallProblems.FairAffineSlope
 public import LeanSmallProblems.FairAffinePivot
 public import LeanSmallProblems.FairAffineArity
 public import LeanSmallProblems.FairWeaveSlices
+public import LeanSmallProblems.FairEnvelopeApplications
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
