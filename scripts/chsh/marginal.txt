@@ -1,0 +1,124 @@
+def CHSH.Quantum.Shared.Marginal.excess : ℝ → ℝ → ℝ :=
+fun p q => max.{0} (HSub.hSub.{0, 0, 0} q p) 0
+def CHSH.Quantum.Shared.Marginal.FlatAt.{u_3} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [inst_1 : NormedSpace.{0, u_3} ℝ E] → Set.{u_3} E → LinearMap.{0, 0, u_3, 0} (RingHom.id.{0} ℝ) E ℝ → E → Prop :=
+fun {E} [NormedAddCommGroup.{u_3} E] [NormedSpace.{0, u_3} ℝ E] L f R =>
+  ∀ (v : E),
+    Eq.{1} (f v) 0 →
+      ∀ᶠ (t : ℝ) in nhds.{0} 0,
+        Membership.mem.{u_3, u_3} L (HAdd.hAdd.{u_3, u_3, u_3} R (HSMul.hSMul.{0, u_3, u_3} t v))
+CHSH.Quantum.Shared.Marginal.thin : ∀ (p q r z : ℝ),
+  LE.le.{0} 0 p →
+    LE.le.{0} 0 r →
+      LE.le.{0} r 1 →
+        LE.le.{0} 0 z →
+          LE.le.{0}
+            (CHSH.Quantum.Shared.Marginal.excess p
+              (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 r) q) z))
+            (HAdd.hAdd.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 r) (CHSH.Quantum.Shared.Marginal.excess p q)) z)
+'CHSH.Quantum.Shared.Marginal.thin' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Marginal.column.{u_1} : ∀ {A : Type u_1} [inst : Fintype.{u_1} A] (p q z : A → ℝ) (r t : ℝ),
+  (∀ (a : A), LE.le.{0} 0 (p a)) →
+    (∀ (a : A), LE.le.{0} 0 (q a)) →
+      (∀ (a : A), LE.le.{0} 0 (z a)) →
+        LE.le.{0} 0 r →
+          LE.le.{0} r 1 →
+            LE.le.{0} (HMul.hMul.{0, 0, 0} r (∑ a, q a)) (∑ a, CHSH.Quantum.Shared.Marginal.excess (p a) (q a)) →
+              LE.le.{0}
+                (∑ a,
+                  CHSH.Quantum.Shared.Marginal.excess (p a)
+                    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 r) (q a)) (z a)))
+                (HAdd.hAdd.{0, 0, 0}
+                  (HAdd.hAdd.{0, 0, 0} (∑ a, CHSH.Quantum.Shared.Marginal.excess (p a) (q a)) (∑ a, z a))
+                  (HMul.hMul.{0, 0, 0}
+                    (HSub.hSub.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t) r))
+                    (∑ a, q a)))
+'CHSH.Quantum.Shared.Marginal.column' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Marginal.repair.{u_1,
+    u_2} : ∀ {A : Type u_1} {B : Type u_2} [inst : Fintype.{u_1} A] [inst_1 : Fintype.{u_2} B] (p q z : B → A → ℝ)
+  (r : B → ℝ) (t d e : ℝ),
+  (∀ (b : B) (a : A), LE.le.{0} 0 (p b a)) →
+    (∀ (b : B) (a : A), LE.le.{0} 0 (q b a)) →
+      (∀ (b : B) (a : A), LE.le.{0} 0 (z b a)) →
+        (∀ (b : B), LE.le.{0} 0 (r b)) →
+          (∀ (b : B), LE.le.{0} (r b) 1) →
+            (∀ (b : B),
+                LE.le.{0} (HMul.hMul.{0, 0, 0} (r b) (∑ a, q b a))
+                  (∑ a, CHSH.Quantum.Shared.Marginal.excess (p b a) (q b a))) →
+              Eq.{1} (∑ b, ∑ a, q b a) 1 →
+                Eq.{1} (∑ b, HMul.hMul.{0, 0, 0} (r b) (∑ a, q b a)) e →
+                  Eq.{1} (∑ b, ∑ a, z b a) e →
+                    LE.le.{0} (∑ b, ∑ a, CHSH.Quantum.Shared.Marginal.excess (p b a) (q b a)) d →
+                      LE.le.{0}
+                        (∑ b,
+                          ∑ a,
+                            CHSH.Quantum.Shared.Marginal.excess (p b a)
+                              (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (r b)) (q b a)) (z b a)))
+                        (HAdd.hAdd.{0, 0, 0}
+                          (HAdd.hAdd.{0, 0, 0} d
+                            (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 t)) e))
+                          (HPow.hPow.{0, 0, 0} t 2))
+'CHSH.Quantum.Shared.Marginal.repair' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Marginal.strict_factor : ∀ {d e : ℝ},
+  LT.lt.{0} 0 d →
+    LE.le.{0} e d →
+      LT.lt.{0}
+        (HAdd.hAdd.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0} d
+            (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (min.{0} d (1 / 2)))) e))
+          (HPow.hPow.{0, 0, 0} (min.{0} d (1 / 2)) 2))
+        (HMul.hMul.{0, 0, 0} 2 d)
+'CHSH.Quantum.Shared.Marginal.strict_factor' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Marginal.slice_min.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] {L : Set.{u_1} E} {f : LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) E ℝ} {R : E}
+  (K : Submodule.{0, u_1} ℝ E),
+  (∀ (Q : E), Membership.mem.{u_1, u_1} L Q → LE.le.{0} (f Q) (f R)) →
+    CHSH.Quantum.Shared.Marginal.FlatAt.{u_1} L f R →
+      ∀ (U W : E) (c : ℝ),
+        LT.lt.{0} 0 c →
+          Membership.mem.{u_1, u_1} K W →
+            Eq.{1} (f U) (HMul.hMul.{0, 0, 0} c (f W)) →
+              LT.lt.{0} 0 (f W) →
+                (∀ (x : E),
+                    Membership.mem.{u_1, u_1} K x →
+                      LE.le.{0} (HMul.hMul.{0, 0, 0} (f x) (norm.{u_1} W)) (HMul.hMul.{0, 0, 0} (f W) (norm.{u_1} x))) →
+                  ∀ᶠ (t : ℝ) in nhdsWithin.{0} 0 (Set.Ioi.{0} 0),
+                    have P := HAdd.hAdd.{u_1, u_1, u_1} R (HSMul.hSMul.{0, u_1, u_1} t U);
+                    IsLeast.{0}
+                      (Set.ofPred.{0} fun d =>
+                        ∃ Q,
+                          Membership.mem.{u_1, u_1} L Q ∧
+                            Membership.mem.{u_1, u_1} K (HSub.hSub.{u_1, u_1, u_1} P Q) ∧
+                              Eq.{1} (norm.{u_1} (HSub.hSub.{u_1, u_1, u_1} P Q)) d)
+                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} t c) (norm.{u_1} W))
+'CHSH.Quantum.Shared.Marginal.slice_min' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Marginal.lift_ray.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] {L Q : Set.{u_1} E} {f : LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) E ℝ}
+  {R V : E},
+  CHSH.Quantum.Shared.Marginal.FlatAt.{u_1} L f R →
+    L ⊆ Q →
+      Convex.{0, u_1} ℝ Q →
+        Membership.mem.{u_1, u_1} Q V →
+          LT.lt.{0} (f R) (f V) →
+            ∀ (U : E),
+              LT.lt.{0} 0 (f U) →
+                ∀ᶠ (t : ℝ) in nhdsWithin.{0} 0 (Set.Ioi.{0} 0),
+                  Membership.mem.{u_1, u_1} Q (HAdd.hAdd.{u_1, u_1, u_1} R (HSMul.hSMul.{0, u_1, u_1} t U))
+'CHSH.Quantum.Shared.Marginal.lift_ray' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Marginal.ratio_bounds : ∀ {K M n : ℝ},
+  LT.lt.{0} 0 K →
+    LE.le.{0} 3 n →
+      LE.le.{0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 1) K) M →
+        LE.le.{0} (HSub.hSub.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} 4 n))
+            (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} M (HSub.hSub.{0, 0, 0} M (HMul.hMul.{0, 0, 0} 2 K))) M) ∧
+          LT.lt.{0} (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} M (HSub.hSub.{0, 0, 0} M (HMul.hMul.{0, 0, 0} 2 K))) M) 2
+'CHSH.Quantum.Shared.Marginal.ratio_bounds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Marginal.tune : ∀ {d c r : ℝ},
+  LT.lt.{0} 0 d →
+    LE.le.{0} 1 r →
+      LE.le.{0} r c →
+        have s := HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} c d) r;
+        LT.lt.{0} 0 s ∧ Eq.{1} (max.{0} (HMul.hMul.{0, 0, 0} c d) s) (HMul.hMul.{0, 0, 0} r (max.{0} d s))
+'CHSH.Quantum.Shared.Marginal.tune' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
