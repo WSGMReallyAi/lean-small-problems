@@ -1,5 +1,7 @@
 # 不同严格递增偏好下的局部比较与不相交需求
 
+**后续进展**　[三人定理](fair-triad.md) 已解决三人、任意正预算 k、m≤3+2k 的情形，包括三人 13 件预算 5。下文记录该轮证明时的范围。
+
 [原问题](../LeanSmallProblems/FairMany.lean) · [前一轮的共同包络和相交族](fair-envelope.md) · [多人数量界](fair-weave.md) · [Lean 公理检查](../scripts/fair/CheckLocal.lean)
 
 ## 适用范围
