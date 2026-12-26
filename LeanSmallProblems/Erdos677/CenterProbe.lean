@@ -175,7 +175,7 @@ theorem center_probe (hk : 0 < k) (hm : n + k ≤ m)
     linarith only [hrs,Nat.mul_le_mul_right (center n k ^ 2) h₀,
       Nat.mul_le_mul_right ((k - 1) ^ 2) hr]
 
-private lemma convex {Y : ℕ} (hk : 0 < k) (hx : 0 < Y) (hl : k * N ≤ Y) (hu : Y ≤ 4 * k * N)
+lemma band_convex {Y : ℕ} (hk : 0 < k) (hx : 0 < Y) (hl : k * N ≤ Y) (hu : Y ≤ 4 * k * N)
     (hv : v ≤ N) :
     Y ^ 2 + 4 * v * (N + 1) * (k - 1) ^ 2 < 5 * k * (N + 1) * Y := by
   have hg : Y ^ 2 + 4 * (k * N) ^ 2 ≤ 5 * (k * N) * Y := by
@@ -204,7 +204,7 @@ theorem sharp_band {c : ℕ} (hk : 0 < k) (hm : n + k ≤ m)
   · apply Nat.lt_of_mul_lt_mul_right (a := N + 1)
     rw [add_mul]
     exact h₁.trans_lt (Nat.add_lt_add_left h₃ _)
-  · have h₄ := convex hk hy hl (hu.trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hc)))
+  · have h₄ := band_convex hk hy hl (hu.trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hc)))
       ha.2.1
     apply Nat.lt_of_mul_lt_mul_right (a := center n k * (N + 1))
     linarith only [h₂,h₄]
@@ -229,14 +229,12 @@ variable {a b q : ℕ}
 def mark (a b k q u v : ℕ) : ℕ :=
   ((((u * center b k + 2 * k : ℕ) : ℤ) - ↑(v * center a k)) % ↑(2 * q : ℕ)).toNat
 
-/-- 若 2q ≥ 7k，模 q 的两个起点剩余类把窄条锁定为至多一条直线。 -/
-theorem lock (hk : 0 < k) (hm : n + k ≤ m) (he : lcmInterval m k = lcmInterval n k)
-    (ha : approx k (coef n m k) (coef m n k) N u v)
-    (hl : k * N ≤ center n k) (hu : center n k ≤ 2 * k * N)
+theorem lock_of_band
+    (h₁ : v * center m k < u * center n k + 2 * k)
+    (h₂ : u * center n k < v * center m k + 5 * k)
     (hma : m ≡ a [MOD q]) (hnb : n ≡ b [MOD q]) (hq : 7 * k ≤ 2 * q) :
     0 < mark a b k q u v ∧ mark a b k q u v < 7 * k ∧
     u * center n k + 2 * k = v * center m k + mark a b k q u v := by
-  obtain ⟨h₁,h₂⟩ := sharp_band hk hm he ha hl hu (by decide)
   have h₃ : u * center n k + 2 * k ≡ u * center b k + 2 * k [MOD 2 * q] :=
     ((((hnb.mul_left' 2).add_right k).add_right 1).mul_left u).add_right _
   have h₄ : v * center m k ≡ v * center a k [MOD 2 * q] :=
@@ -246,6 +244,15 @@ theorem lock (hk : 0 < k) (hm : n + k ≤ m) (he : lcmInterval m k = lcmInterval
   unfold mark
   rw [← hr,Int.emod_eq_of_lt (by omega) (by omega)]
   omega
+
+/-- 若 2q ≥ 7k，模 q 的两个起点剩余类把窄条锁定为至多一条直线。 -/
+theorem lock (hk : 0 < k) (hm : n + k ≤ m) (he : lcmInterval m k = lcmInterval n k)
+    (ha : approx k (coef n m k) (coef m n k) N u v)
+    (hl : k * N ≤ center n k) (hu : center n k ≤ 2 * k * N)
+    (hma : m ≡ a [MOD q]) (hnb : n ≡ b [MOD q]) (hq : 7 * k ≤ 2 * q) :
+    0 < mark a b k q u v ∧ mark a b k q u v < 7 * k ∧
+    u * center n k + 2 * k = v * center m k + mark a b k q u v := by
+  exact (band hk hm he ha hl hu).elim fun h₁ h₂ ↦ lock_of_band h₁ h₂ hma hnb hq
 
 /-- 对固定周期类和整段高度的充分排除条件。 -/
 theorem exclude_band (hk : 0 < k) (hm : n + k ≤ m) (hq : Nat.lcmUpto (k - 1) ∣ q)

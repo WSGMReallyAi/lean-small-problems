@@ -48,7 +48,7 @@ theorem collision_bounds (hk : 0 < k) (hm : n + k ≤ m)
       _ = (coef n m k) ^ 2 * (4 ^ k * prodI m k ^ 2) := by rw [← hr]; ring
       _ ≤ _ := Nat.mul_le_mul_left _ (square_products m k).2
 
-private lemma upper_four (hk : 0 < k) (ha : 0 < A) (hb : B ≤ 16 ^ k * A)
+lemma upper_four (hk : 0 < k) (ha : 0 < A) (hb : B ≤ 16 ^ k * A)
     (h : SquareBounds X Y A B k) : X ≤ 4 * Y := by
   apply (Nat.pow_le_pow_iff_left (show 2 ≠ 0 by decide)).mp
   apply (Nat.pow_le_pow_iff_left hk.ne').mp
@@ -58,7 +58,7 @@ private lemma upper_four (hk : 0 < k) (ha : 0 < A) (hb : B ≤ 16 ^ k * A)
     _ ≤ _ := Nat.mul_le_mul_right _ hb
     _ = _ := by rw [mul_pow,mul_pow]; ring
 
-private lemma cross_le (hk : 0 < k) (ha : 0 < A)
+lemma cross_le (hk : 0 < k) (ha : 0 < A)
     (h : SquareBounds X Y A B k) (h' : SquareBounds X' Y' A B k) :
     X' ^ 2 * (Y ^ 2 - (k - 1) ^ 2) ≤ X ^ 2 * Y' ^ 2 := by
   apply (Nat.pow_le_pow_iff_left hk.ne').mp
@@ -70,7 +70,7 @@ private lemma cross_le (hk : 0 < k) (ha : 0 < A)
     _ ≤ _ := Nat.mul_le_mul_right _ h.2
     _ = _ := by rw [mul_pow (X ^ 2),mul_assoc]
 
-private lemma ordered (hk : 2 ≤ k) (hq : 4 * (k - 1) ^ 2 ≤ q)
+lemma ordered (hk : 2 ≤ k) (hq : 4 * (k - 1) ^ 2 ≤ q)
     (hy : 2 * (k - 1) ≤ Y) (hh : Y' ≤ 2 * Y)
     (ha : 0 < A) (hb : B ≤ 16 ^ k * A) (h : SquareBounds X Y A B k)
     (h' : SquareBounds X' Y' A B k) (hxq : X ≡ X' [MOD 2 * q]) (hyq : Y ≡ Y' [MOD 2 * q]) :

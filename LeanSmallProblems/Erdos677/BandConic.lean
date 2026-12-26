@@ -41,14 +41,16 @@ theorem adjusted_bounds (hk : 0 < k) (hn : n ≤ m) (he : prodI m k * A = prodI 
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (adj_upper m hk))
       _ = _ := by unfold w; rw [mul_pow (adj m k)]; ring
 
-theorem collision_band (hk : 2 ≤ k) (hm : n + k ≤ m)
-    (he : lcmInterval m k = lcmInterval n k)
+theorem band_of_adjusted (hk : 2 ≤ k) (ha : 0 < A)
+    (hc : center m k ≤ 4 * center n k)
+    (h₁ : A * adj m k ^ k ≤ B * adj n k ^ k)
+    (h₂ : B * (adj n k * (4 * floorSq n k ^ 2)) ^ k ≤
+      A * (adj m k * (4 * floorSq n k ^ 2 + (k - 1) ^ 4)) ^ k)
     (hy : 2 * (k - 1) ≤ center n k)
     (hl : k * N ≤ center n k) (hu : center n k ≤ 2 * k * N)
-    (hr : approx k (coef n m k ^ 2) (coef m n k ^ 2) (16 * N ^ 2) r s) :
+    (hr : approx k A B (16 * N ^ 2) r s) :
     s * adj m k < r * adj n k + (k ^ 2 - 1) ∧ r * adj n k < s * adj m k + 343 * k ^ 2 := by
   have h₀ : 0 < k := by omega
-  have hc := center_le_four h₀ hm he.dvd
   have hw : adj m k ≤ 48 * center n k ^ 2 := by
     unfold adj
     exact (Nat.sub_le _ _).trans (by linarith only [Nat.pow_le_pow_left hc 2])
@@ -59,9 +61,17 @@ theorem collision_band (hk : 2 ≤ k) (hm : n + k ≤ m)
   have hb : 9 * center n k ^ 4 ≤ 4 * (4 * floorSq n k ^ 2) := by
     linarith only [Nat.pow_le_pow_left hf 2]
   have hh : 0 < 4 * floorSq n k ^ 2 := by rw [floorSq_eq n h₀]; positivity
-  have ht := adjusted_bounds h₀ (by omega : n ≤ m) ((exact_ratio _ _ _).mp he)
-  exact quadratic_band hk (pow_pos (coef_pos _ _ _) 2) hl hu (Nat.sub_le _ _) hw hb hh
-    ht.1 ht.2 hr
+  exact quadratic_band hk ha hl hu (Nat.sub_le _ _) hw hb hh h₁ h₂ hr
+
+theorem collision_band (hk : 2 ≤ k) (hm : n + k ≤ m)
+    (he : lcmInterval m k = lcmInterval n k)
+    (hy : 2 * (k - 1) ≤ center n k)
+    (hl : k * N ≤ center n k) (hu : center n k ≤ 2 * k * N)
+    (hr : approx k (coef n m k ^ 2) (coef m n k ^ 2) (16 * N ^ 2) r s) :
+    s * adj m k < r * adj n k + (k ^ 2 - 1) ∧ r * adj n k < s * adj m k + 343 * k ^ 2 := by
+  have ht := adjusted_bounds (by omega) (by omega : n ≤ m) ((exact_ratio _ _ _).mp he)
+  exact band_of_adjusted hk (pow_pos (coef_pos _ _ _) 2) (center_le_four (by omega) hm he.dvd)
+    ht.1 ht.2 hy hl hu hr
 
 def intercept (a b k q u v : ℕ) : ℤ := (mark a b k q u v : ℤ) - 2 * k
 

@@ -154,5 +154,27 @@ public import LeanSmallProblems.Erdos677.BandUnique
 public import LeanSmallProblems.Erdos677.BandConic
 public import LeanSmallProblems.Erdos677.BandTest
 public import LeanSmallProblems.Erdos677.WindowTerminal
+public import LeanSmallProblems.Erdos677.LinearBounds
+public import LeanSmallProblems.Erdos677.CrossPeriod
+public import LeanSmallProblems.Erdos677.ScaleRigidity
+public import LeanSmallProblems.Erdos677.UniversalProbe
+public import LeanSmallProblems.Erdos677.OverlapRigidity
+public import LeanSmallProblems.Erdos677.RootTransport
+public import LeanSmallProblems.Erdos677.PrimitiveRoot
+public import LeanSmallProblems.Erdos677.RootRead
+public import LeanSmallProblems.Erdos677.RootMatrix
+public import LeanSmallProblems.Erdos677.SignedDeletion
+public import LeanSmallProblems.Erdos677.WindowCover
+public import LeanSmallProblems.Erdos677.DeletionCover
+public import LeanSmallProblems.Erdos677.AdjustedGap
+public import LeanSmallProblems.Erdos677.PrecisionSaving
+public import LeanSmallProblems.Erdos677.RootWindows
+public import LeanSmallProblems.Erdos677.RootTerminal
+public import LeanSmallProblems.Erdos677.RootObstruction
+public import LeanSmallProblems.Erdos677.CellCancellation
+public import LeanSmallProblems.Erdos677.ThinCover
+public import LeanSmallProblems.Erdos677.ThinSize
+public import LeanSmallProblems.Erdos677.ThinTest
+public import LeanSmallProblems.Erdos677.RootSpacing
 
 /-! Erdős 677 全部专题模块的统一入口。 -/
