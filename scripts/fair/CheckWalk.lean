@@ -1,4 +1,4 @@
-import LeanSmallProblems.FairWalkBound
+import LeanSmallProblems.FairWalkLocal
 
 #print axioms FairMany.Walk.Best.one
 #print axioms FairMany.Walk.Best.two
@@ -23,3 +23,12 @@ import LeanSmallProblems.FairWalkBound
 #print axioms FairMany.Walk.first
 #print axioms FairMany.Walk.local_first
 #print axioms FairMany.Walk.level_test
+#print axioms FairMany.Walk.cheap_claim
+#print axioms FairMany.Walk.guard
+#print axioms FairMany.Walk.witness
+#print axioms FairMany.Walk.Witness.hit
+#print axioms FairMany.Walk.Witness.budget
+#print axioms FairMany.Walk.Witness.excess
+#print axioms FairMany.Walk.Witness.two
+#print axioms FairMany.Walk.single_level
+#print axioms FairMany.Walk.tests

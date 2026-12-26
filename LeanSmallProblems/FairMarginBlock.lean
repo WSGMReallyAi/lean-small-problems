@@ -59,15 +59,15 @@ theorem hits (a : Window u k r F) (z : Limit u F h) (hu : ∀ i, StrictMono (u i
   intro q b _
   exact disjoint_left.mpr fun l g r ↦ b (y.feasible (p g) r ▸ d.inside)
 
-theorem touch (a : Window u k r F) (z : Limit u F h) (hu : ∀ i, StrictMono (u i))
+theorem touch_price (a : Window u k r F) (z : Limit u F h) (hu : ∀ i, StrictMono (u i))
     (x : Camp u F h T X) (y : Camp u F h S Y) (d : Cut X Y i j D)
     (c : (X j).ncard = k + r + 1) (e : (Y i).ncard = k + r + 1)
-    (m : Nat.card G < Nat.card I * r + h + 2 * k) (s : (Y j).ncard = r) :
+    (m : Nat.card G < Nat.card I * r + h + 2 * k) (s : units u F j (Y j) ≤ r) :
     (Y j ∩ Items X D).Nonempty := by
   by_contra n
   exact bar a z hu x y d c e m (A := Y j) (disjoint_left.mpr fun l g b ↦ n ⟨l,g,b⟩)
     (fun q _ v ↦ disjoint_left.mpr fun _ g l ↦ v (y.feasible l g)) (y.pay _)
-    (units_le.trans s.le)
+    s
 
 omit [Finite I] [Finite G] in
 lemma budget (a : Window u k r F) (p : 0 < h)
@@ -94,23 +94,36 @@ theorem block (a : Window u k r F) (z : Limit u F h) (hu : ∀ i, StrictMono (u 
   omega
 
 
-theorem tight_block (a : Window u k r F) (z : Limit u F h) (hu : ∀ i, StrictMono (u i))
+theorem tight_price (a : Window u k r F) (z : Limit u F h) (hu : ∀ i, StrictMono (u i))
     (y : Camp u F h S Y) (e : (Y i).ncard = k + r + 1)
     (m : Nat.card G ≤ Nat.card I + 2 * k) (l : j ∈ possible u F k r h)
-    (s : (Y j).ncard = r) :
+    (n : i ≠ j) (s : units u F j (Y j) ≤ r) :
     ∃ P, Blocker u F r j (Y i) P ∧ P.ncard + r + Nat.card I + k ≤ Nat.card G := by
   obtain ⟨T,X,x,c⟩ := l
-  have n : i ≠ j := by intro v; subst j; omega
   have p := (ncard_pos (s := T) (by toFinite_tac)).mpr ⟨j,x.big hu a c⟩
   rw [x.size] at p
   obtain ⟨D,d⟩ := cut x.feasible y.feasible n
   refine ⟨_,hits a z hu x y d c e (budget a p m),?_⟩
-  obtain ⟨u',v,w⟩ := touch a z hu x y d c e (budget a p m) s
+  obtain ⟨u',v,w⟩ := touch_price a z hu x y d c e (budget a p m) s
   have q : ((Items X D \ Y i) \ Y j).ncard < (Items X D \ Y i).ncard :=
     ncard_lt_ncard ⟨sdiff_subset,fun g ↦
       (g (a := u') ⟨w,fun z ↦ n (y.feasible z v)⟩).2 v⟩
   have t := d.size (δ := 1) x.feasible (fun l ↦ (ncard_pos (by toFinite_tac)).mp
     (a.pos.trans_le (a.paid hu x.pay l))) (by have := d.weight; omega)
   omega
+
+theorem touch (a : Window u k r F) (z : Limit u F h) (hu : ∀ i, StrictMono (u i))
+    (x : Camp u F h T X) (y : Camp u F h S Y) (d : Cut X Y i j D)
+    (c : (X j).ncard = k + r + 1) (e : (Y i).ncard = k + r + 1)
+    (m : Nat.card G < Nat.card I * r + h + 2 * k) (s : (Y j).ncard = r) :
+    (Y j ∩ Items X D).Nonempty :=
+  touch_price a z hu x y d c e m (units_le.trans s.le)
+
+theorem tight_block (a : Window u k r F) (z : Limit u F h) (hu : ∀ i, StrictMono (u i))
+    (y : Camp u F h S Y) (e : (Y i).ncard = k + r + 1)
+    (m : Nat.card G ≤ Nat.card I + 2 * k) (l : j ∈ possible u F k r h)
+    (s : (Y j).ncard = r) :
+    ∃ P, Blocker u F r j (Y i) P ∧ P.ncard + r + Nat.card I + k ≤ Nat.card G :=
+  tight_price a z hu y e m l (by rintro rfl; omega) (units_le.trans s.le)
 
 end FairMany.Margin

@@ -53,9 +53,11 @@ import LeanSmallProblems.FairMarginMain
 #print axioms FairMany.Margin.Cut.size
 #print axioms FairMany.Margin.bar
 #print axioms FairMany.Margin.hits
-#print axioms FairMany.Margin.touch
+#print axioms FairMany.Margin.touch_price
 #print axioms FairMany.Margin.budget
 #print axioms FairMany.Margin.block
+#print axioms FairMany.Margin.tight_price
+#print axioms FairMany.Margin.touch
 #print axioms FairMany.Margin.tight_block
 #print axioms FairMany.Margin.bad_claim
 #print axioms FairMany.Margin.Complaint.low_claims
