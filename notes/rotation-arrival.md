@@ -316,6 +316,8 @@ $$
 
 ## 15. 证明范围与待解问题
 
+**后续进展。** [整组压缩稿](rotation-packing.md) 将相对质量差与面积重置结合，证明不需高阶导数增长界的加权平方根和，另给长指数下降段的真实失解例和非球对称约束比较。
+
 **Lean 4。** 本稿新增十个模块共 42 条定理，入口为 [BlackHoles](../LeanSmallProblems/BlackHoles.lean)。
 
 - [Separation](../LeanSmallProblems/BlackHoles/RotationFloorSeparation.lean) 证明两轨道相对差的指数比较与高度界。[Rolle](../LeanSmallProblems/BlackHoles/RotationFloorRolle.lean) 证明任意阶零点递推和整块宽度估计。[Tail](../LeanSmallProblems/BlackHoles/RotationFloorTail.lean) 的 `fromEndpoints` 从端点数据、曲率见证、双重尾界和导数界证明 §4 的无穷求和。
