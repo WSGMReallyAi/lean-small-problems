@@ -149,7 +149,7 @@ theorem at_most_one (hk : 0 < k) (ha : 0 < A) (hH : 8 * (k - 1) ^ 2 < H ^ 2)
 def direction (k : ℕ) (u : ℕ × ℕ) :=
   (center u.1 k / (center u.1 k).gcd (center u.2 k), denominator u.1 u.2 k)
 
-private lemma equal_direction {m n m' n' : ℕ}
+theorem equal_direction {m n m' n' : ℕ}
     (hk : 2 ≤ k) (hm : n + k ≤ m) (hm' : n' + k ≤ m')
     (he : lcmInterval m k = lcmInterval n k) (he' : lcmInterval m' k = lcmInterval n' k)
     (hr : coef m n k * coef n' m' k = coef m' n' k * coef n m k)
