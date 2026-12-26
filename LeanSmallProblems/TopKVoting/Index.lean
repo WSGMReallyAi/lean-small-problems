@@ -13,6 +13,7 @@ public import LeanSmallProblems.TopKVoting.Biased
 public import LeanSmallProblems.TopKVoting.Block
 public import LeanSmallProblems.TopKVoting.Blocks
 public import LeanSmallProblems.TopKVoting.Bridge
+public import LeanSmallProblems.TopKVoting.Channel
 public import LeanSmallProblems.TopKVoting.Clones
 public import LeanSmallProblems.TopKVoting.Column
 public import LeanSmallProblems.TopKVoting.Committee
@@ -83,9 +84,13 @@ public import LeanSmallProblems.TopKVoting.Simultaneous
 public import LeanSmallProblems.TopKVoting.Slots
 public import LeanSmallProblems.TopKVoting.SmallPolar
 public import LeanSmallProblems.TopKVoting.SortedAttack
+public import LeanSmallProblems.TopKVoting.SparseContact
+public import LeanSmallProblems.TopKVoting.SparseDual
 public import LeanSmallProblems.TopKVoting.SparseFiveSixths
+public import LeanSmallProblems.TopKVoting.SparseMatrix
 public import LeanSmallProblems.TopKVoting.SparseRate
 public import LeanSmallProblems.TopKVoting.SparseTransfer
+public import LeanSmallProblems.TopKVoting.SparseTransport
 public import LeanSmallProblems.TopKVoting.Split
 public import LeanSmallProblems.TopKVoting.Square
 public import LeanSmallProblems.TopKVoting.Stride
@@ -100,6 +105,7 @@ public import LeanSmallProblems.TopKVoting.Unified
 public import LeanSmallProblems.TopKVoting.Uniform
 public import LeanSmallProblems.TopKVoting.Universal
 public import LeanSmallProblems.TopKVoting.Variable
+public import LeanSmallProblems.TopKVoting.VoteChannels
 public import LeanSmallProblems.TopKVoting.WeightedVote
 public import LeanSmallProblems.TopKVoting.Window
 public import LeanSmallProblems.TopKVoting.World
