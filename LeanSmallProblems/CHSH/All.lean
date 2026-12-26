@@ -172,3 +172,10 @@ public import LeanSmallProblems.CHSH.SharedBoxColumn
 public import LeanSmallProblems.CHSH.SharedBoxRow
 public import LeanSmallProblems.CHSH.SharedBoxRadius
 public import LeanSmallProblems.CHSH.SharedBoxCycle
+public import LeanSmallProblems.CHSH.SharedSignPVM
+public import LeanSmallProblems.CHSH.SharedSignCoherence
+public import LeanSmallProblems.CHSH.SharedSignScale
+public import LeanSmallProblems.CHSH.SharedSignWalk
+public import LeanSmallProblems.CHSH.SharedSignTransfer
+public import LeanSmallProblems.CHSH.SharedSignMotion
+public import LeanSmallProblems.CHSH.SharedSignDisk
