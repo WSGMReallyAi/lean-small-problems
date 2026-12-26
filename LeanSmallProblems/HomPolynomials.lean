@@ -45,6 +45,8 @@ public import LeanSmallProblems.HomPolynomials.Residual
 public import LeanSmallProblems.HomPolynomials.Marked
 public import LeanSmallProblems.HomPolynomials.Atoms
 public import LeanSmallProblems.HomPolynomials.Local
+public import LeanSmallProblems.HomPolynomials.Peel
+public import LeanSmallProblems.HomPolynomials.Spine
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
