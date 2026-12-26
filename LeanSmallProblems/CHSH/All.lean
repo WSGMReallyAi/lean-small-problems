@@ -158,3 +158,8 @@ public import LeanSmallProblems.CHSH.SharedExactMenu
 public import LeanSmallProblems.CHSH.SharedBinaryMenu
 public import LeanSmallProblems.CHSH.SharedMenuSpectrum
 public import LeanSmallProblems.CHSH.SharedMenuBlocks
+public import LeanSmallProblems.CHSH.SharedRectangleBasis
+public import LeanSmallProblems.CHSH.SharedRectangleBalance
+public import LeanSmallProblems.CHSH.SharedRectangleEliminate
+public import LeanSmallProblems.CHSH.SharedRectangleMoment
+public import LeanSmallProblems.CHSH.SharedBellBalance

@@ -1,0 +1,515 @@
+@CHSH.Quantum.Shared.Rectangle.transform_sum.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y]
+  [inst_1 : DecidableEq.{u_1 + 1} Y] (k : ℝ) (w : Y → ℝ) (y : Y),
+  Eq.{1}
+    (∑ j, HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} k (ite.{1} (Eq.{u_1 + 1} y j) 1 0))) (w j))
+    (CHSH.Quantum.Shared.Rectangle.transform.{u_1} k w y)
+'CHSH.Quantum.Shared.Rectangle.transform_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.sum_transform.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y] (k : ℝ) (w : Y → ℝ),
+  Eq.{1} (∑ j, CHSH.Quantum.Shared.Rectangle.transform.{u_1} k w j)
+    (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_1} Y)) k) (∑ j, w j))
+'CHSH.Quantum.Shared.Rectangle.sum_transform' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.recover_transform.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y] {k : ℝ},
+  LT.lt.{0} 0 k →
+    LT.lt.{0} k ↑(Fintype.card.{u_1} Y) →
+      ∀ (w : Y → ℝ),
+        Eq.{u_1 + 1} (CHSH.Quantum.Shared.Rectangle.recover.{u_1} k (CHSH.Quantum.Shared.Rectangle.transform.{u_1} k w))
+          w
+'CHSH.Quantum.Shared.Rectangle.recover_transform' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.sum_recover.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y] {k : ℝ},
+  LT.lt.{0} 0 k →
+    LT.lt.{0} k ↑(Fintype.card.{u_1} Y) →
+      ∀ (F : Y → ℝ),
+        Eq.{1} (∑ j, CHSH.Quantum.Shared.Rectangle.recover.{u_1} k F j)
+          (HDiv.hDiv.{0, 0, 0} (∑ j, F j) (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_1} Y)) k))
+'CHSH.Quantum.Shared.Rectangle.sum_recover' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.transform_recover.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y] {k : ℝ},
+  LT.lt.{0} 0 k →
+    LT.lt.{0} k ↑(Fintype.card.{u_1} Y) →
+      ∀ (F : Y → ℝ),
+        Eq.{u_1 + 1} (CHSH.Quantum.Shared.Rectangle.transform.{u_1} k (CHSH.Quantum.Shared.Rectangle.recover.{u_1} k F))
+          F
+'CHSH.Quantum.Shared.Rectangle.transform_recover' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.transform_iff.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y] {k : ℝ},
+  LT.lt.{0} 0 k →
+    LT.lt.{0} k ↑(Fintype.card.{u_1} Y) →
+      ∀ (w F : Y → ℝ),
+        Eq.{u_1 + 1} (CHSH.Quantum.Shared.Rectangle.transform.{u_1} k w) F ↔
+          Eq.{u_1 + 1} w (CHSH.Quantum.Shared.Rectangle.recover.{u_1} k F)
+'CHSH.Quantum.Shared.Rectangle.transform_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.recover_pos_iff.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y] {k : ℝ},
+  LT.lt.{0} 0 k →
+    LT.lt.{0} k ↑(Fintype.card.{u_1} Y) →
+      ∀ (F : Y → ℝ) (y : Y),
+        LT.lt.{0} 0 (CHSH.Quantum.Shared.Rectangle.recover.{u_1} k F y) ↔
+          LT.lt.{0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_1} Y)) k) (F y)) (∑ j, F j)
+'CHSH.Quantum.Shared.Rectangle.recover_pos_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.sum_profile.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y]
+  [inst_1 : DecidableEq.{u_1 + 1} Y] (o : Y) (top low : ℝ),
+  Eq.{1} (∑ y, CHSH.Quantum.Shared.Rectangle.profile.{u_1} o top low y)
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_1} Y)) 1) top) low)
+'CHSH.Quantum.Shared.Rectangle.sum_profile' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.recover_lower.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y] {k : ℝ},
+  LT.lt.{0} 0 k →
+    LT.lt.{0} k ↑(Fintype.card.{u_1} Y) →
+      ∀ [inst_1 : DecidableEq.{u_1 + 1} Y] (o : Y) (top low : ℝ),
+        LE.le.{0} 1 k →
+          LE.le.{0} low top →
+            LE.le.{0} 0 low →
+              ∀ (y : Y),
+                LE.le.{0}
+                  (HDiv.hDiv.{0, 0, 0} low (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_1} Y)) k) k))
+                  (CHSH.Quantum.Shared.Rectangle.recover.{u_1} k (CHSH.Quantum.Shared.Rectangle.profile.{u_1} o top low)
+                    y)
+'CHSH.Quantum.Shared.Rectangle.recover_lower' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.recover_pos.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y] {k : ℝ},
+  LT.lt.{0} 0 k →
+    LT.lt.{0} k ↑(Fintype.card.{u_1} Y) →
+      ∀ [inst_1 : DecidableEq.{u_1 + 1} Y] (o : Y) (top low : ℝ),
+        LE.le.{0} 1 k →
+          LE.le.{0} low top →
+            LT.lt.{0} 0 low →
+              ∀ (y : Y),
+                LT.lt.{0} 0
+                  (CHSH.Quantum.Shared.Rectangle.recover.{u_1} k (CHSH.Quantum.Shared.Rectangle.profile.{u_1} o top low)
+                    y)
+'CHSH.Quantum.Shared.Rectangle.recover_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.recover_stability.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y] {k : ℝ},
+  LT.lt.{0} 0 k →
+    LT.lt.{0} k ↑(Fintype.card.{u_1} Y) →
+      ∀ {F G : Y → ℝ} {ε : ℝ},
+        (∀ (y : Y), LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (F y) (G y))) ε) →
+          ∀ (y : Y),
+            LE.le.{0}
+              (abs.{0}
+                (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.recover.{u_1} k F y)
+                  (CHSH.Quantum.Shared.Rectangle.recover.{u_1} k G y)))
+              (HDiv.hDiv.{0, 0, 0}
+                (HAdd.hAdd.{0, 0, 0}
+                  (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_1} Y)) ε)
+                    (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_1} Y)) k))
+                  ε)
+                k)
+'CHSH.Quantum.Shared.Rectangle.recover_stability' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.prod_degree.{u_1} : ∀ {I : Type u_1} (h : I → ℝ),
+  (∀ (i : I), LE.le.{0} 0 (h i)) →
+    ∀ (s : Finset.{u_1} I), LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (∑ i ∈ s, h i)) (∏ i ∈ s, HAdd.hAdd.{0, 0, 0} 1 (h i))
+'CHSH.Quantum.Shared.Rectangle.prod_degree' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.gain_lower.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (h : I → ℝ),
+  (∀ (i : I), LE.le.{0} 0 (h i)) →
+    ∀ {b p : ℝ},
+      LE.le.{0} 2 b →
+        LE.le.{0} 0 p →
+          LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} p (∑ i, h i))) 1)
+            (CHSH.Quantum.Shared.Rectangle.gain b p (∏ i, HAdd.hAdd.{0, 0, 0} 1 (h i)))
+'CHSH.Quantum.Shared.Rectangle.gain_lower' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.ratio_bounds : ∀ {K c : ℝ},
+  LE.le.{0} 0 c →
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 c) 1) K →
+      LE.le.{0} 0 (HDiv.hDiv.{0, 0, 0} c K) ∧
+        LT.lt.{0} (HDiv.hDiv.{0, 0, 0} c K) (1 / 2) ∧
+          LE.le.{0} (HDiv.hDiv.{0, 0, 0} 1 K) (HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (HDiv.hDiv.{0, 0, 0} c K)))
+'CHSH.Quantum.Shared.Rectangle.ratio_bounds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.Rectangle.balance_reduce : ∀ (b p M H A B const off : ℝ),
+  Eq.{1}
+    (HSub.hSub.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0}
+        (HSub.hSub.{0, 0, 0}
+          (HAdd.hAdd.{0, 0, 0} const (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} b p) M) B))
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} p 1) B))
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} p H) A) off))
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} H A) (HMul.hMul.{0, 0, 0} p B)))
+    (HSub.hSub.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} const (HMul.hMul.{0, 0, 0} H A))
+        (HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.gain b p M) B))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} p H) A) off))
+'CHSH.Quantum.Shared.Rectangle.balance_reduce' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.balance_gap.{u_1} : ∀ {Y : Type u_1} [inst : DecidableEq.{u_1 + 1} Y] (o : Y)
+  {K c A : ℝ},
+  LT.lt.{0} 0 K →
+    ∀ (y : Y),
+      Eq.{1}
+        (CHSH.Quantum.Shared.Rectangle.balance.{u_1} o K c A
+          (CHSH.Quantum.Shared.Rectangle.target.{u_1} o (HDiv.hDiv.{0, 0, 0} c K) A) y)
+        (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} K (HMul.hMul.{0, 0, 0} 2 c)) A)
+'CHSH.Quantum.Shared.Rectangle.balance_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.target_scale.{u_1} : ∀ {Y : Type u_1} [inst : DecidableEq.{u_1 + 1} Y] (o a b : Y),
+  Ne.{u_1 + 1} a o →
+    Ne.{u_1 + 1} b o →
+      ∀ (θ A : ℝ),
+        Eq.{1}
+          (HSub.hSub.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.target.{u_1} o θ A a)
+              (CHSH.Quantum.Shared.Rectangle.target.{u_1} o θ A b))
+            (CHSH.Quantum.Shared.Rectangle.target.{u_1} o θ A o))
+          A
+'CHSH.Quantum.Shared.Rectangle.target_scale' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.balance_iff.{u_1} : ∀ {Y : Type u_1} [inst : DecidableEq.{u_1 + 1} Y] (o a b : Y)
+  {K c A : ℝ},
+  Ne.{u_1 + 1} a o →
+    Ne.{u_1 + 1} b o →
+      LT.lt.{0} 0 K →
+        ∀ (B : Y → ℝ),
+          (Eq.{1} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (B a) (B b)) (B o)) A ∧
+              ∀ (y : Y),
+                Eq.{1} (CHSH.Quantum.Shared.Rectangle.balance.{u_1} o K c A B y)
+                  (CHSH.Quantum.Shared.Rectangle.balance.{u_1} o K c A B o)) ↔
+            Eq.{u_1 + 1} B (CHSH.Quantum.Shared.Rectangle.target.{u_1} o (HDiv.hDiv.{0, 0, 0} c K) A)
+'CHSH.Quantum.Shared.Rectangle.balance_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.target_pos.{u_1} : ∀ {Y : Type u_1} [inst : DecidableEq.{u_1 + 1} Y] (o : Y) {K c A : ℝ},
+  LE.le.{0} 0 c →
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 c) 1) K →
+      LT.lt.{0} 0 A →
+        ∀ (y : Y), LT.lt.{0} 0 (CHSH.Quantum.Shared.Rectangle.target.{u_1} o (HDiv.hDiv.{0, 0, 0} c K) A y)
+'CHSH.Quantum.Shared.Rectangle.target_pos' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.balance_stability.{u_1} : ∀ {Y : Type u_1} [inst : DecidableEq.{u_1 + 1} Y] (o a b : Y)
+  {K c A : ℝ},
+  Ne.{u_1 + 1} a o →
+    Ne.{u_1 + 1} b o →
+      LT.lt.{0} 0 K →
+        ∀ (B : Y → ℝ) {ε κ : ℝ},
+          LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (B a) (B b)) (B o)) A)) κ →
+            (∀ (y : Y),
+                LE.le.{0}
+                  (abs.{0}
+                    (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.balance.{u_1} o K c A B y)
+                      (CHSH.Quantum.Shared.Rectangle.balance.{u_1} o K c A B o)))
+                  ε) →
+              ∀ (y : Y),
+                LE.le.{0}
+                  (abs.{0}
+                    (HSub.hSub.{0, 0, 0} (B y)
+                      (CHSH.Quantum.Shared.Rectangle.target.{u_1} o (HDiv.hDiv.{0, 0, 0} c K) A y)))
+                  (HAdd.hAdd.{0, 0, 0} κ (HMul.hMul.{0, 0, 0} 3 (HDiv.hDiv.{0, 0, 0} ε K)))
+'CHSH.Quantum.Shared.Rectangle.balance_stability' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.target_recover_lb.{u_1} : ∀ {Y : Type u_1} [inst : DecidableEq.{u_1 + 1} Y] (o : Y)
+  {K c A : ℝ} [inst_1 : Fintype.{u_1} Y] {k L mult : ℝ},
+  LE.le.{0} 1 k →
+    LT.lt.{0} k ↑(Fintype.card.{u_1} Y) →
+      LE.le.{0} 0 c →
+        LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 c) 1) K →
+          LE.le.{0} 0 A →
+            LE.le.{0} 0 L →
+              LE.le.{0} 0 mult →
+                ∀ (y : Y),
+                  LE.le.{0}
+                    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} mult (HAdd.hAdd.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} A K) L))
+                      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_1} Y)) k) k))
+                    (CHSH.Quantum.Shared.Rectangle.recover.{u_1} k
+                      (fun j =>
+                        HMul.hMul.{0, 0, 0} mult
+                          (HAdd.hAdd.{0, 0, 0}
+                            (CHSH.Quantum.Shared.Rectangle.target.{u_1} o (HDiv.hDiv.{0, 0, 0} c K) A j) L))
+                      y)
+'CHSH.Quantum.Shared.Rectangle.target_recover_lb' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.signed_eq.{u_1} : ∀ {D : Type u_1} [inst : Fintype.{u_1} D]
+  [inst_1 : DecidableEq.{u_1 + 1} D] (v : Option.{u_1} D) (g : D → ℝ),
+  Eq.{1} (CHSH.Quantum.Shared.Rectangle.signed.{u_1} v g)
+    (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (CHSH.Quantum.Shared.Rectangle.read.{u_1} v g)) (∑ t, g t))
+'CHSH.Quantum.Shared.Rectangle.signed_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.single_cost.{u_1} : ∀ {D : Type u_1} [inst : Fintype.{u_1} D]
+  [inst_1 : DecidableEq.{u_1 + 1} D] (v : Option.{u_1} D) (L : ℝ) (X : D → ℝ),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0} (ite.{1} (Eq.{u_1 + 1} v none.{u_1}) L 0) (CHSH.Quantum.Shared.Rectangle.signed.{u_1} v X))
+    (HAdd.hAdd.{0, 0, 0}
+      (CHSH.Quantum.Shared.Rectangle.read.{u_1} v fun t => HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (X t)) L)
+      (HSub.hSub.{0, 0, 0} L (∑ t, X t)))
+'CHSH.Quantum.Shared.Rectangle.single_cost' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.additive_zero.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} I] {H : I → Type u_3}
+  (A : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_3, u_2} H Y) (y : Y),
+  Eq.{1} (CHSH.Quantum.Shared.Rectangle.additive.{u_1, u_2, u_3} A (CHSH.Quantum.Shared.Rectangle.zero.{u_1, u_3} H) y)
+    0
+'CHSH.Quantum.Shared.Rectangle.additive_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.ordinary_cost.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {Y : Type u_2} [inst : Fintype.{u_1} I] {H : I → Type u_3}
+  [inst_1 : (i : I) → Fintype.{u_3} (H i)] [inst_2 : (i : I) → DecidableEq.{u_3 + 1} (H i)] (L : I → ℝ)
+  (X : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_3, u_2} H Y)
+  (u : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_3} H) (y : Y),
+  Eq.{1}
+    (∑ i,
+      HAdd.hAdd.{0, 0, 0} (ite.{1} (Eq.{u_3 + 1} (u i) none.{u_3}) (L i) 0)
+        (CHSH.Quantum.Shared.Rectangle.signed.{u_3} (u i) fun t => X i t y))
+    (HSub.hSub.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0}
+        (CHSH.Quantum.Shared.Rectangle.additive.{u_1, u_2, u_3}
+          (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_2, u_3} L X) u y)
+        (HDiv.hDiv.{0, 0, 0}
+          (CHSH.Quantum.Shared.Rectangle.total.{u_1, u_2, u_3} (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_2, u_3} L X)
+            y)
+          2))
+      (CHSH.Quantum.Shared.Rectangle.charge.{u_1, u_3} H L))
+'CHSH.Quantum.Shared.Rectangle.ordinary_cost' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.score_eq.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {T : Type u_2} {Y : Type u_3} [inst : Fintype.{u_1} I] [inst_1 : Fintype.{u_2} T]
+  [inst_2 : DecidableEq.{u_2 + 1} T] {H : I → Type u_4} [inst_3 : (i : I) → Fintype.{u_4} (H i)]
+  [inst_4 : (i : I) → DecidableEq.{u_4 + 1} (H i)]
+  (P : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_4} H → Option.{u_2} T → Y → ℝ) (L : I → ℝ)
+  (W : Option.{u_2} T → ℝ) (E : Y → ℝ) (X : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_4, u_3} H Y) (V : T → Y → ℝ)
+  (u : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_4} H) (z : Option.{u_2} T) (y : Y),
+  Eq.{1} (CHSH.Quantum.Shared.Rectangle.score.{u_1, u_2, u_3, u_4} P L W E X V u z y)
+    (HSub.hSub.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HSub.hSub.{0, 0, 0}
+          (HSub.hSub.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} (P u z y)
+                (CHSH.Quantum.Shared.Rectangle.additive.{u_1, u_3, u_4}
+                  (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_3, u_4} L X) u y))
+              (CHSH.Quantum.Shared.Rectangle.charge.{u_1, u_4} H L))
+            (HDiv.hDiv.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} (E y)
+                (CHSH.Quantum.Shared.Rectangle.total.{u_1, u_3, u_4}
+                  (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_3, u_4} L X) y))
+              2))
+          (HDiv.hDiv.{0, 0, 0} (W z) 2))
+        (HMul.hMul.{0, 0, 0} 2 (CHSH.Quantum.Shared.Rectangle.read.{u_2} z fun s => V s y)))
+      (∑ s, V s y))
+'CHSH.Quantum.Shared.Rectangle.score_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.residual.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {T : Type u_2} {Y : Type u_3} [inst : Fintype.{u_1} I] [inst_1 : Fintype.{u_2} T]
+  [inst_2 : DecidableEq.{u_2 + 1} T] {H : I → Type u_4} [inst_3 : (i : I) → Fintype.{u_4} (H i)]
+  [inst_4 : (i : I) → DecidableEq.{u_4 + 1} (H i)]
+  (P : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_4} H → Option.{u_2} T → Y → ℝ) (L : I → ℝ)
+  (W : Option.{u_2} T → ℝ) (E : Y → ℝ) (X : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_4, u_3} H Y) (V : T → Y → ℝ),
+  (∀ (z : Option.{u_2} T) (y : Y), Eq.{1} (P (CHSH.Quantum.Shared.Rectangle.zero.{u_1, u_4} H) z y) 0) →
+    ∀ (u : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_4} H) (z : Option.{u_2} T) (y : Y),
+      Eq.{1}
+        (HSub.hSub.{0, 0, 0} (P u z y)
+          (CHSH.Quantum.Shared.Rectangle.additive.{u_1, u_3, u_4}
+            (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_3, u_4} L X) u y))
+        (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.score.{u_1, u_2, u_3, u_4} P L W E X V u z y)
+          (CHSH.Quantum.Shared.Rectangle.score.{u_1, u_2, u_3, u_4} P L W E X V
+            (CHSH.Quantum.Shared.Rectangle.zero.{u_1, u_4} H) z y))
+'CHSH.Quantum.Shared.Rectangle.residual' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.endpoint_diff.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {T : Type u_2} {Y : Type u_3} [inst : Fintype.{u_1} I] [inst_1 : Fintype.{u_2} T]
+  [inst_2 : DecidableEq.{u_2 + 1} T] {H : I → Type u_4} [inst_3 : (i : I) → Fintype.{u_4} (H i)]
+  [inst_4 : (i : I) → DecidableEq.{u_4 + 1} (H i)]
+  (P : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_4} H → Option.{u_2} T → Y → ℝ) (L : I → ℝ)
+  (W : Option.{u_2} T → ℝ) (E : Y → ℝ) (X : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_4, u_3} H Y) (V : T → Y → ℝ),
+  (∀ (z : Option.{u_2} T) (y : Y), Eq.{1} (P (CHSH.Quantum.Shared.Rectangle.zero.{u_1, u_4} H) z y) 0) →
+    ∀ (s : T) (y : Y),
+      Eq.{1}
+        (HMul.hMul.{0, 0, 0} 2
+          (HSub.hSub.{0, 0, 0} (V s y) (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (W (some.{u_2} s)) (W none.{u_2})) 4)))
+        (HSub.hSub.{0, 0, 0}
+          (CHSH.Quantum.Shared.Rectangle.score.{u_1, u_2, u_3, u_4} P L W E X V
+            (CHSH.Quantum.Shared.Rectangle.zero.{u_1, u_4} H) (some.{u_2} s) y)
+          (CHSH.Quantum.Shared.Rectangle.score.{u_1, u_2, u_3, u_4} P L W E X V
+            (CHSH.Quantum.Shared.Rectangle.zero.{u_1, u_4} H) none.{u_2} y))
+'CHSH.Quantum.Shared.Rectangle.endpoint_diff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.flat_iff.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {T : Type u_2} {Y : Type u_3} [inst : Fintype.{u_1} I] [inst_1 : Fintype.{u_2} T]
+  [inst_2 : DecidableEq.{u_2 + 1} T] {H : I → Type u_4} [inst_3 : (i : I) → Fintype.{u_4} (H i)]
+  [inst_4 : (i : I) → DecidableEq.{u_4 + 1} (H i)]
+  (P : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_4} H → Option.{u_2} T → Y → ℝ) (L : I → ℝ)
+  (W : Option.{u_2} T → ℝ) (E : Y → ℝ) (X : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_4, u_3} H Y) (V : T → Y → ℝ),
+  (∀ (z : Option.{u_2} T) (y : Y), Eq.{1} (P (CHSH.Quantum.Shared.Rectangle.zero.{u_1, u_4} H) z y) 0) →
+    (CHSH.Quantum.Shared.Rectangle.Flat.{u_1, u_2, u_3, u_4} P L W E X V ↔
+      (∀ (u : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_4} H) (z : Option.{u_2} T) (y : Y),
+          Eq.{1} (P u z y)
+            (CHSH.Quantum.Shared.Rectangle.additive.{u_1, u_3, u_4}
+              (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_3, u_4} L X) u y)) ∧
+        (∀ (s : T) (y : Y),
+            Eq.{1} (V s y) (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (W (some.{u_2} s)) (W none.{u_2})) 4)) ∧
+          ∀ (y y' : Y),
+            Eq.{1}
+              (HSub.hSub.{0, 0, 0} (E y)
+                (CHSH.Quantum.Shared.Rectangle.total.{u_1, u_3, u_4}
+                  (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_3, u_4} L X) y))
+              (HSub.hSub.{0, 0, 0} (E y')
+                (CHSH.Quantum.Shared.Rectangle.total.{u_1, u_3, u_4}
+                  (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_3, u_4} L X) y')))
+'CHSH.Quantum.Shared.Rectangle.flat_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.endpoint_bound.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {T : Type u_2} {Y : Type u_3} [inst : Fintype.{u_1} I] [inst_1 : Fintype.{u_2} T]
+  [inst_2 : DecidableEq.{u_2 + 1} T] {H : I → Type u_4} [inst_3 : (i : I) → Fintype.{u_4} (H i)]
+  [inst_4 : (i : I) → DecidableEq.{u_4 + 1} (H i)]
+  (P : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_4} H → Option.{u_2} T → Y → ℝ) (L : I → ℝ)
+  (W : Option.{u_2} T → ℝ) (E : Y → ℝ) (X : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_4, u_3} H Y) (V : T → Y → ℝ),
+  (∀ (z : Option.{u_2} T) (y : Y), Eq.{1} (P (CHSH.Quantum.Shared.Rectangle.zero.{u_1, u_4} H) z y) 0) →
+    ∀ {ε : ℝ},
+      CHSH.Quantum.Shared.Rectangle.Spread.{u_1, u_2, u_3, u_4} P L W E X V ε →
+        ∀ (s : T) (y : Y),
+          LE.le.{0}
+            (abs.{0}
+              (HSub.hSub.{0, 0, 0} (V s y)
+                (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (W (some.{u_2} s)) (W none.{u_2})) 4)))
+            (HDiv.hDiv.{0, 0, 0} ε 2)
+'CHSH.Quantum.Shared.Rectangle.endpoint_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.letter_bound.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {T : Type u_2} {Y : Type u_3} [inst : Fintype.{u_1} I] [inst_1 : Fintype.{u_2} T]
+  [inst_2 : DecidableEq.{u_2 + 1} T] {H : I → Type u_4} [inst_3 : (i : I) → Fintype.{u_4} (H i)]
+  [inst_4 : (i : I) → DecidableEq.{u_4 + 1} (H i)]
+  (P : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_4} H → Option.{u_2} T → Y → ℝ) (L : I → ℝ)
+  (W : Option.{u_2} T → ℝ) (E : Y → ℝ) (X : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_4, u_3} H Y) (V : T → Y → ℝ),
+  (∀ (z : Option.{u_2} T) (y : Y), Eq.{1} (P (CHSH.Quantum.Shared.Rectangle.zero.{u_1, u_4} H) z y) 0) →
+    ∀ {ε : ℝ},
+      CHSH.Quantum.Shared.Rectangle.Spread.{u_1, u_2, u_3, u_4} P L W E X V ε →
+        ∀ (y y' : Y),
+          LE.le.{0}
+            (abs.{0}
+              (HSub.hSub.{0, 0, 0}
+                (HSub.hSub.{0, 0, 0} (E y)
+                  (CHSH.Quantum.Shared.Rectangle.total.{u_1, u_3, u_4}
+                    (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_3, u_4} L X) y))
+                (HSub.hSub.{0, 0, 0} (E y')
+                  (CHSH.Quantum.Shared.Rectangle.total.{u_1, u_3, u_4}
+                    (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_3, u_4} L X) y'))))
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} 1 ↑(Fintype.card.{u_2} T))) ε)
+'CHSH.Quantum.Shared.Rectangle.letter_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.sum_incidence.{u_1, u_2, u_3,
+    u_4} : ∀ {U : Type u_1} {R : Type u_2} {T : Type u_3} {Y : Type u_4} [inst : Fintype.{u_2} R]
+  [inst_1 : DecidableEq.{u_1 + 1} U] [inst_2 : DecidableEq.{u_3 + 1} T] [inst_3 : DecidableEq.{u_4 + 1} Y]
+  [inst_4 : Fintype.{u_1} U] [inst_5 : Fintype.{u_3} T] (S : R → Finset.{u_1} U) (z : R → T) (C : R → Finset.{u_4} Y)
+  (w : R → ℝ) (y : Y),
+  Eq.{1} (∑ u, ∑ t, CHSH.Quantum.Shared.Rectangle.cover.{u_1, u_2, u_3, u_4} S z C w u t y)
+    (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.letterMass.{u_2, u_4} C w y)
+      (CHSH.Quantum.Shared.Rectangle.repeated.{u_1, u_2, u_4} S C w y))
+'CHSH.Quantum.Shared.Rectangle.sum_incidence' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.sum_endpoint.{u_1, u_2, u_3,
+    u_4} : ∀ {U : Type u_1} {R : Type u_2} {T : Type u_3} {Y : Type u_4} [inst : Fintype.{u_2} R]
+  [inst_1 : DecidableEq.{u_1 + 1} U] [inst_2 : DecidableEq.{u_3 + 1} T] [inst_3 : DecidableEq.{u_4 + 1} Y]
+  [inst_4 : Fintype.{u_1} U] [inst_5 : Fintype.{u_4} Y] (S : R → Finset.{u_1} U) (z : R → T) (C : R → Finset.{u_4} Y)
+  (w : R → ℝ) (t : T),
+  Eq.{1} (∑ u, ∑ y, CHSH.Quantum.Shared.Rectangle.cover.{u_1, u_2, u_3, u_4} S z C w u t y)
+    (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.endpointMass.{u_2, u_3} z w t)
+      (CHSH.Quantum.Shared.Rectangle.saving.{u_1, u_2, u_3, u_4} S z C w t))
+'CHSH.Quantum.Shared.Rectangle.sum_endpoint' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.sum_read.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {H : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (H i)] (i : I) (g : H i → ℝ),
+  Eq.{1} (∑ u, CHSH.Quantum.Shared.Rectangle.read.{u_2} (u i) g)
+    (HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.rest.{u_1, u_2} H i) (∑ t, g t))
+'CHSH.Quantum.Shared.Rectangle.sum_read' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.sum_additive.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {H : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (H i)] {Y : Type u_3} (A : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_2, u_3} H Y)
+  (y : Y),
+  Eq.{1} (∑ u, CHSH.Quantum.Shared.Rectangle.additive.{u_1, u_3, u_2} A u y)
+    (∑ i, HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.rest.{u_1, u_2} H i) (∑ t, A i t y))
+'CHSH.Quantum.Shared.Rectangle.sum_additive' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.parameter_bounds.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] (H : I → Type u_2)
+  [inst_2 : (i : I) → Fintype.{u_2} (H i)] (p : I) {b : ℝ},
+  LE.le.{0} 2 b →
+    LE.le.{0} 0 (CHSH.Quantum.Shared.Rectangle.times.{u_1, u_2} H p) ∧
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (CHSH.Quantum.Shared.Rectangle.times.{u_1, u_2} H p)) 1)
+        (CHSH.Quantum.Shared.Rectangle.coefficient.{u_1, u_2} H p b)
+'CHSH.Quantum.Shared.Rectangle.parameter_bounds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.total_diff.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {H : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (H i)] {Y : Type u_3} {A : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_2, u_3} H Y}
+  (p : I) (B : Y → ℝ),
+  (∀ (i : I) (t : H i) (y y' : Y),
+      Eq.{1} (HSub.hSub.{0, 0, 0} (A i t y) (A i t y'))
+        (ite.{1} (Eq.{u_1 + 1} i p) (HSub.hSub.{0, 0, 0} (B y) (B y')) 0)) →
+    ∀ (y y' : Y),
+      Eq.{1}
+        (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.total.{u_1, u_3, u_2} A y)
+          (CHSH.Quantum.Shared.Rectangle.total.{u_1, u_3, u_2} A y'))
+        (HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.degree.{u_1, u_2} H p) (HSub.hSub.{0, 0, 0} (B y) (B y')))
+'CHSH.Quantum.Shared.Rectangle.total_diff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.sum_additive_diff.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {H : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (H i)] {Y : Type u_3} {A : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_2, u_3} H Y}
+  (p : I) (B : Y → ℝ),
+  (∀ (i : I) (t : H i) (y y' : Y),
+      Eq.{1} (HSub.hSub.{0, 0, 0} (A i t y) (A i t y'))
+        (ite.{1} (Eq.{u_1 + 1} i p) (HSub.hSub.{0, 0, 0} (B y) (B y')) 0)) →
+    ∀ (y y' : Y),
+      Eq.{1}
+        (HSub.hSub.{0, 0, 0} (∑ u, CHSH.Quantum.Shared.Rectangle.additive.{u_1, u_3, u_2} A u y)
+          (∑ u, CHSH.Quantum.Shared.Rectangle.additive.{u_1, u_3, u_2} A u y'))
+        (HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.rest.{u_1, u_2} H p)
+            (CHSH.Quantum.Shared.Rectangle.degree.{u_1, u_2} H p))
+          (HSub.hSub.{0, 0, 0} (B y) (B y')))
+'CHSH.Quantum.Shared.Rectangle.sum_additive_diff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.incidence_balance.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {H : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (H i)] {Y : Type u_3} [inst_3 : (i : I) → DecidableEq.{u_2 + 1} (H i)]
+  [inst_4 : DecidableEq.{u_3 + 1} Y] {T : Type u_4} {R : Type u_5} [inst_5 : Fintype.{u_4} T]
+  [inst_6 : DecidableEq.{u_4 + 1} T] [inst_7 : Fintype.{u_5} R]
+  (S : R → Finset.{max u_2 u_1} (CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_2} H)) (z : R → T)
+  (C : R → Finset.{u_3} Y) (w : R → ℝ) (p : I) (o : Y) (A : ℝ) (B : Y → ℝ)
+  (F : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_2, u_3} H Y),
+  (∀ (u : CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_2} H) (t : T) (y : Y),
+      Eq.{1} (CHSH.Quantum.Shared.Rectangle.cover.{max u_1 u_2, u_5, u_4, u_3} S z C w u t y)
+        (CHSH.Quantum.Shared.Rectangle.additive.{u_1, u_3, u_2} F u y)) →
+    (∀ (i : I) (t : H i) (y y' : Y),
+        Eq.{1} (HSub.hSub.{0, 0, 0} (F i t y) (F i t y'))
+          (ite.{1} (Eq.{u_1 + 1} i p) (HSub.hSub.{0, 0, 0} (B y) (B y')) 0)) →
+      (∀ (y : Y),
+          Eq.{1}
+            (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.repeated.{max u_1 u_2, u_5, u_3} S C w y)
+              (CHSH.Quantum.Shared.Rectangle.repeated.{max u_1 u_2, u_5, u_3} S C w o))
+            (HAdd.hAdd.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.degree.{u_1, u_2} H p) 1)
+                (HSub.hSub.{0, 0, 0} (B y) (B o)))
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.times.{u_1, u_2} H p) A)
+                (ite.{1} (Eq.{u_3 + 1} y o) 0 1)))) →
+        ∀ (y : Y),
+          Eq.{1}
+            (HSub.hSub.{0, 0, 0}
+              (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.letterMass.{u_5, u_3} C w y)
+                (CHSH.Quantum.Shared.Rectangle.total.{u_1, u_3, u_2} F y))
+              (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.letterMass.{u_5, u_3} C w o)
+                (CHSH.Quantum.Shared.Rectangle.total.{u_1, u_3, u_2} F o)))
+            (HSub.hSub.{0, 0, 0}
+              (CHSH.Quantum.Shared.Rectangle.balance.{u_3} o
+                (CHSH.Quantum.Shared.Rectangle.coefficient.{u_1, u_2} H p ↑(Fintype.card.{u_4} T))
+                (CHSH.Quantum.Shared.Rectangle.times.{u_1, u_2} H p) A B y)
+              (CHSH.Quantum.Shared.Rectangle.balance.{u_3} o
+                (CHSH.Quantum.Shared.Rectangle.coefficient.{u_1, u_2} H p ↑(Fintype.card.{u_4} T))
+                (CHSH.Quantum.Shared.Rectangle.times.{u_1, u_2} H p) A B o))
+'CHSH.Quantum.Shared.Rectangle.incidence_balance' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.Rectangle.row_count : ∀ (M b d H p : ℝ),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} M 1) b) d)
+        (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} H p) 1) d))
+      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} H p) b) 1) d))
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} M b) d)
+'CHSH.Quantum.Shared.Rectangle.row_count' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Rectangle.flat_scale.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {H : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (H i)] {Y : Type u_3} [inst_3 : (i : I) → DecidableEq.{u_2 + 1} (H i)]
+  [inst_4 : DecidableEq.{u_3 + 1} Y] {T : Type u_4} {R : Type u_5} [inst_5 : Fintype.{u_4} T]
+  [inst_6 : DecidableEq.{u_4 + 1} T] [inst_7 : Fintype.{u_5} R]
+  (S : R → Finset.{max u_2 u_1} (CHSH.Quantum.Shared.Rectangle.Ordinary.{u_1, u_2} H)) (z : R → Option.{u_4} T)
+  (C : R → Finset.{u_3} Y) (w : R → ℝ) (p : I) (o a b : Y) (A : ℝ) (B : Y → ℝ) (L : I → ℝ) (W : Option.{u_4} T → ℝ)
+  (X : CHSH.Quantum.Shared.Rectangle.Coeff.{u_1, u_2, u_3} H Y) (V : T → Y → ℝ),
+  LE.le.{0} 2 ↑(Fintype.card.{u_4} (Option.{u_4} T)) →
+    Ne.{u_3 + 1} a o →
+      Ne.{u_3 + 1} b o →
+        Eq.{1} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (B a) (B b)) (B o)) A →
+          (∀ (t : Option.{u_4} T) (y : Y),
+              Eq.{1}
+                (CHSH.Quantum.Shared.Rectangle.cover.{max u_1 u_2, u_5, u_4, u_3} S z C w
+                  (CHSH.Quantum.Shared.Rectangle.zero.{u_1, u_2} H) t y)
+                0) →
+            (∀ (i : I) (t : H i) (y y' : Y),
+                Eq.{1}
+                  (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_3, u_2} L X i t y)
+                    (CHSH.Quantum.Shared.Rectangle.coeff.{u_1, u_3, u_2} L X i t y'))
+                  (ite.{1} (Eq.{u_1 + 1} i p) (HSub.hSub.{0, 0, 0} (B y) (B y')) 0)) →
+              (∀ (y : Y),
+                  Eq.{1}
+                    (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.repeated.{max u_1 u_2, u_5, u_3} S C w y)
+                      (CHSH.Quantum.Shared.Rectangle.repeated.{max u_1 u_2, u_5, u_3} S C w o))
+                    (HAdd.hAdd.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.degree.{u_1, u_2} H p) 1)
+                        (HSub.hSub.{0, 0, 0} (B y) (B o)))
+                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.times.{u_1, u_2} H p) A)
+                        (ite.{1} (Eq.{u_3 + 1} y o) 0 1)))) →
+                CHSH.Quantum.Shared.Rectangle.Flat.{u_1, u_4, u_3, u_2}
+                    (CHSH.Quantum.Shared.Rectangle.cover.{max u_2 u_1, u_5, u_4, u_3} S z C w) L W
+                    (CHSH.Quantum.Shared.Rectangle.letterMass.{u_5, u_3} C w) X V →
+                  Eq.{u_3 + 1} B
+                    (CHSH.Quantum.Shared.Rectangle.target.{u_3} o
+                      (HDiv.hDiv.{0, 0, 0} (CHSH.Quantum.Shared.Rectangle.times.{u_1, u_2} H p)
+                        (CHSH.Quantum.Shared.Rectangle.coefficient.{u_1, u_2} H p
+                          ↑(Fintype.card.{u_4} (Option.{u_4} T))))
+                      A)
+'CHSH.Quantum.Shared.Rectangle.flat_scale' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
