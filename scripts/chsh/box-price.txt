@@ -1,0 +1,439 @@
+CHSH.Quantum.Shared.BoxPrice.lo_hi : ∀ (v : ℝ),
+  LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.lo v) (CHSH.Quantum.Shared.BoxPrice.hi v)
+'CHSH.Quantum.Shared.BoxPrice.lo_hi' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.BoxPrice.hi_sum_lo : ∀ (v : ℝ),
+  Eq.{1} (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.hi v) (CHSH.Quantum.Shared.BoxPrice.lo v)) v
+'CHSH.Quantum.Shared.BoxPrice.hi_sum_lo' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.BoxPrice.hi_sub_lo : ∀ (v : ℝ),
+  Eq.{1} (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.hi v) (CHSH.Quantum.Shared.BoxPrice.lo v)) (abs.{0} v)
+'CHSH.Quantum.Shared.BoxPrice.hi_sub_lo' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.gap_eq_abs : ∀ {l u y : ℝ},
+  LE.le.{0} l u →
+    Eq.{1} (HMul.hMul.{0, 0, 0} 2 (CHSH.Quantum.Shared.BoxPrice.gap l u y))
+      (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (abs.{0} (HSub.hSub.{0, 0, 0} y l)) (abs.{0} (HSub.hSub.{0, 0, 0} u y)))
+        (HSub.hSub.{0, 0, 0} u l))
+'CHSH.Quantum.Shared.BoxPrice.gap_eq_abs' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.BoxPrice.split_move : ∀ (v y : ℝ),
+  Eq.{1} (HAdd.hAdd.{0, 0, 0} (abs.{0} y) (abs.{0} (HSub.hSub.{0, 0, 0} v y)))
+    (HAdd.hAdd.{0, 0, 0} (abs.{0} v)
+      (HMul.hMul.{0, 0, 0} 2
+        (CHSH.Quantum.Shared.BoxPrice.gap (CHSH.Quantum.Shared.BoxPrice.lo v) (CHSH.Quantum.Shared.BoxPrice.hi v) y)))
+'CHSH.Quantum.Shared.BoxPrice.split_move' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.gap_zero : ∀ {l u y : ℝ},
+  LE.le.{0} l y → LE.le.{0} y u → Eq.{1} (CHSH.Quantum.Shared.BoxPrice.gap l u y) 0
+'CHSH.Quantum.Shared.BoxPrice.gap_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.BoxPrice.gap_nonneg : ∀ (l u y : ℝ), LE.le.{0} 0 (CHSH.Quantum.Shared.BoxPrice.gap l u y)
+'CHSH.Quantum.Shared.BoxPrice.gap_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.gap_left : ∀ {l u y : ℝ},
+  LE.le.{0} l u → LE.le.{0} y l → Eq.{1} (CHSH.Quantum.Shared.BoxPrice.gap l u y) (HSub.hSub.{0, 0, 0} l y)
+'CHSH.Quantum.Shared.BoxPrice.gap_left' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.gap_right : ∀ {l u y : ℝ},
+  LE.le.{0} l u → LE.le.{0} u y → Eq.{1} (CHSH.Quantum.Shared.BoxPrice.gap l u y) (HSub.hSub.{0, 0, 0} y u)
+'CHSH.Quantum.Shared.BoxPrice.gap_right' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.gap_split : ∀ {l u m v y : ℝ},
+  LE.le.{0} l u →
+    LE.le.{0} m v →
+      ∃ a b,
+        Eq.{1} (HAdd.hAdd.{0, 0, 0} a b) y ∧
+          Eq.{1} (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.gap l u a) (CHSH.Quantum.Shared.BoxPrice.gap m v b))
+            (CHSH.Quantum.Shared.BoxPrice.gap (HAdd.hAdd.{0, 0, 0} l m) (HAdd.hAdd.{0, 0, 0} u v) y)
+'CHSH.Quantum.Shared.BoxPrice.gap_split' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.low_high.{u_1} : ∀ {I : Type u_1} (S : Finset.{u_1} I) (v : I → ℝ),
+  LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.low.{u_1} S v) (CHSH.Quantum.Shared.BoxPrice.high.{u_1} S v)
+'CHSH.Quantum.Shared.BoxPrice.low_high' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.group_gap.{u_1} : ∀ {I : Type u_1} (S : Finset.{u_1} I) (v y : I → ℝ),
+  LE.le.{0}
+    (CHSH.Quantum.Shared.BoxPrice.gap (CHSH.Quantum.Shared.BoxPrice.low.{u_1} S v)
+      (CHSH.Quantum.Shared.BoxPrice.high.{u_1} S v) (∑ i ∈ S, y i))
+    (CHSH.Quantum.Shared.BoxPrice.over.{u_1} S v y)
+'CHSH.Quantum.Shared.BoxPrice.group_gap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.realize_group.{u_1} : ∀ {I : Type u_1} (S : Finset.{u_1} I) (v : I → ℝ),
+  Finset.Nonempty.{u_1} S →
+    ∀ (Y : ℝ),
+      ∃ y,
+        Eq.{1} (∑ i ∈ S, y i) Y ∧
+          Eq.{1} (CHSH.Quantum.Shared.BoxPrice.over.{u_1} S v y)
+            (CHSH.Quantum.Shared.BoxPrice.gap (CHSH.Quantum.Shared.BoxPrice.low.{u_1} S v)
+              (CHSH.Quantum.Shared.BoxPrice.high.{u_1} S v) Y)
+'CHSH.Quantum.Shared.BoxPrice.realize_group' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.peak_bound : ∀ {L a b p Y : ℝ},
+  LE.le.{0}
+      (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.gap (Neg.neg.{0} b) a Y)
+        (CHSH.Quantum.Shared.BoxPrice.gap (HSub.hSub.{0, 0, 0} b L) (HSub.hSub.{0, 0, 0} L a)
+          (HSub.hSub.{0, 0, 0} p Y)))
+      (HSub.hSub.{0, 0, 0} 1 L) →
+    LE.le.{0} Y (CHSH.Quantum.Shared.BoxPrice.peak L a b p)
+'CHSH.Quantum.Shared.BoxPrice.peak_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.peak_ok : ∀ {L a b p : ℝ},
+  LE.le.{0} 0 a →
+    LE.le.{0} 0 b →
+      LE.le.{0} a L →
+        LE.le.{0} b L →
+          LE.le.{0} L 1 →
+            LE.le.{0} (abs.{0} p) 1 →
+              LE.le.{0}
+                (HAdd.hAdd.{0, 0, 0}
+                  (CHSH.Quantum.Shared.BoxPrice.gap (Neg.neg.{0} b) a (CHSH.Quantum.Shared.BoxPrice.peak L a b p))
+                  (CHSH.Quantum.Shared.BoxPrice.gap (HSub.hSub.{0, 0, 0} b L) (HSub.hSub.{0, 0, 0} L a)
+                    (HSub.hSub.{0, 0, 0} p (CHSH.Quantum.Shared.BoxPrice.peak L a b p))))
+                (HSub.hSub.{0, 0, 0} 1 L)
+'CHSH.Quantum.Shared.BoxPrice.peak_ok' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.peak_formula : ∀ {L : ℝ},
+  LE.le.{0} L 1 →
+    ∀ (a b p : ℝ),
+      Eq.{1} (CHSH.Quantum.Shared.BoxPrice.peak L a b p)
+        (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 p) b)
+          (HDiv.hDiv.{0, 0, 0}
+            (HAdd.hAdd.{0, 0, 0}
+              (CHSH.Quantum.Shared.BoxPrice.hinge (HAdd.hAdd.{0, 0, 0} a b) (HAdd.hAdd.{0, 0, 0} 1 p))
+              (CHSH.Quantum.Shared.BoxPrice.hinge
+                (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} 2 (HMul.hMul.{0, 0, 0} 2 L)) a) b)
+                (HAdd.hAdd.{0, 0, 0} 1 p)))
+            2))
+'CHSH.Quantum.Shared.BoxPrice.peak_formula' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.context_split.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (v y : I → ℝ),
+  Eq.{1} (CHSH.Quantum.Shared.BoxPrice.context.{u_1} v y)
+    (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v)
+      (CHSH.Quantum.Shared.BoxPrice.over.{u_1} Finset.univ.{u_1} v y))
+'CHSH.Quantum.Shared.BoxPrice.context_split' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.column_sums.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (v : I → ℝ),
+  Eq.{1} (∑ i, v i) 0 →
+    Eq.{1} (CHSH.Quantum.Shared.BoxPrice.high.{u_1} Finset.univ.{u_1} v)
+        (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v) ∧
+      Eq.{1} (CHSH.Quantum.Shared.BoxPrice.low.{u_1} Finset.univ.{u_1} v)
+        (Neg.neg.{0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v))
+'CHSH.Quantum.Shared.BoxPrice.column_sums' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.mean_le.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (v y : I → ℝ),
+  Eq.{1} (∑ i, v i) 0 → LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.context.{u_1} v y) 1 → LE.le.{0} (abs.{0} (∑ i, y i)) 1
+'CHSH.Quantum.Shared.BoxPrice.mean_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.complement.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (v : I → ℝ)
+  [inst_1 : DecidableEq.{u_1 + 1} I] (S : Finset.{u_1} I),
+  Eq.{1} (∑ i, v i) 0 →
+    Eq.{1} (CHSH.Quantum.Shared.BoxPrice.low.{u_1} (compl.{u_1} S) v)
+        (HSub.hSub.{0, 0, 0} (Neg.neg.{0} (CHSH.Quantum.Shared.BoxPrice.low.{u_1} S v))
+          (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v)) ∧
+      Eq.{1} (CHSH.Quantum.Shared.BoxPrice.high.{u_1} (compl.{u_1} S) v)
+        (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v)
+          (CHSH.Quantum.Shared.BoxPrice.high.{u_1} S v))
+'CHSH.Quantum.Shared.BoxPrice.complement' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.bounds.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (v : I → ℝ) (S : Finset.{u_1} I),
+  Eq.{1} (∑ i, v i) 0 →
+    LE.le.{0} 0 (CHSH.Quantum.Shared.BoxPrice.high.{u_1} S v) ∧
+      LE.le.{0} 0 (Neg.neg.{0} (CHSH.Quantum.Shared.BoxPrice.low.{u_1} S v)) ∧
+        LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.high.{u_1} S v) (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v) ∧
+          LE.le.{0} (Neg.neg.{0} (CHSH.Quantum.Shared.BoxPrice.low.{u_1} S v))
+            (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v)
+'CHSH.Quantum.Shared.BoxPrice.bounds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.two_groups.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (v : I → ℝ)
+  [inst_1 : DecidableEq.{u_1 + 1} I] (S : Finset.{u_1} I) {p Y : ℝ},
+  Finset.Nonempty.{u_1} S →
+    Finset.Nonempty.{u_1} (compl.{u_1} S) →
+      ((∃ y,
+          Eq.{1} (∑ i, y i) p ∧
+            Eq.{1} (∑ i ∈ S, y i) Y ∧ LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.context.{u_1} v y) 1) ↔
+        LE.le.{0}
+          (HAdd.hAdd.{0, 0, 0}
+            (CHSH.Quantum.Shared.BoxPrice.gap (CHSH.Quantum.Shared.BoxPrice.low.{u_1} S v)
+              (CHSH.Quantum.Shared.BoxPrice.high.{u_1} S v) Y)
+            (CHSH.Quantum.Shared.BoxPrice.gap (CHSH.Quantum.Shared.BoxPrice.low.{u_1} (compl.{u_1} S) v)
+              (CHSH.Quantum.Shared.BoxPrice.high.{u_1} (compl.{u_1} S) v) (HSub.hSub.{0, 0, 0} p Y)))
+          (HSub.hSub.{0, 0, 0} 1 (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v)))
+'CHSH.Quantum.Shared.BoxPrice.two_groups' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.amount_eq.{u_1} : ∀ {I : Type u_1} (v : I → ℝ) (S : Finset.{u_1} I),
+  Eq.{1} (CHSH.Quantum.Shared.BoxPrice.amount.{u_1} v S)
+    (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.high.{u_1} S v) (CHSH.Quantum.Shared.BoxPrice.low.{u_1} S v))
+'CHSH.Quantum.Shared.BoxPrice.amount_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.edge_bounds.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (v : I → ℝ)
+  [inst_1 : DecidableEq.{u_1 + 1} I] (S : Finset.{u_1} I),
+  LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v) 1 →
+    LE.le.{0} 0 (CHSH.Quantum.Shared.BoxPrice.amount.{u_1} v S) ∧
+      LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.amount.{u_1} v S)
+          (HSub.hSub.{0, 0, 0} 2 (CHSH.Quantum.Shared.BoxPrice.amount.{u_1} v (compl.{u_1} S))) ∧
+        LE.le.{0} (HSub.hSub.{0, 0, 0} 2 (CHSH.Quantum.Shared.BoxPrice.amount.{u_1} v (compl.{u_1} S))) 2
+'CHSH.Quantum.Shared.BoxPrice.edge_bounds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.column_best.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (v : I → ℝ)
+  [inst_1 : DecidableEq.{u_1 + 1} I] (S : Finset.{u_1} I),
+  Finset.Nonempty.{u_1} S →
+    Finset.Nonempty.{u_1} (compl.{u_1} S) →
+      Eq.{1} (∑ i, v i) 0 →
+        LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v) 1 →
+          ∀ {p : ℝ},
+            LE.le.{0} (abs.{0} p) 1 →
+              IsGreatest.{0}
+                (Set.ofPred.{0} fun Y =>
+                  ∃ y,
+                    Eq.{1} (∑ i, y i) p ∧
+                      Eq.{1} (∑ i ∈ S, y i) Y ∧ LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.context.{u_1} v y) 1)
+                (CHSH.Quantum.Shared.BoxPrice.best.{u_1} v S p)
+'CHSH.Quantum.Shared.BoxPrice.column_best' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.free_column.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (v : I → ℝ),
+  Nonempty.{u_1 + 1} I →
+    Eq.{1} (∑ i, v i) 0 →
+      LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_1} v) 1 →
+        ∀ {p : ℝ},
+          LE.le.{0} (abs.{0} p) 1 →
+            ∃ y, Eq.{1} (∑ i, y i) p ∧ LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.context.{u_1} v y) 1
+'CHSH.Quantum.Shared.BoxPrice.free_column' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.first_two.{u_1} : ∀ {A : Type u_1} (z : A → ℝ) [inst : Fintype.{u_1} A],
+  LE.le.{0} 2 (Fintype.card.{u_1} A) → ∃ i j, CHSH.Quantum.Shared.BoxPrice.FirstTwo.{u_1} z i j
+'CHSH.Quantum.Shared.BoxPrice.first_two' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.pair_upper.{u_1} : ∀ {A : Type u_1} (z : A → ℝ) (i j : A) [inst : Fintype.{u_1} A],
+  Ne.{u_1 + 1} i j →
+    ∀ (s : ℝ),
+      LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.payout.{u_1} z s)
+        (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (z i) (z j)) 2)
+'CHSH.Quantum.Shared.BoxPrice.pair_upper' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.pair_value.{u_1} : ∀ {A : Type u_1} (z : A → ℝ) (i j : A) [inst : Fintype.{u_1} A],
+  CHSH.Quantum.Shared.BoxPrice.FirstTwo.{u_1} z i j →
+    Eq.{1} (CHSH.Quantum.Shared.BoxPrice.payout.{u_1} z (z j)) (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (z i) (z j)) 2)
+'CHSH.Quantum.Shared.BoxPrice.pair_value' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.price_sum.{u_1,
+    u_2} : ∀ {J : Type u_1} [inst : Fintype.{u_1} J] {I : J → Type u_2} [inst_1 : (j : J) → Fintype.{u_2} (I j)]
+  [inst_2 : (j : J) → DecidableEq.{u_2 + 1} (I j)] (S : (j : J) → Finset.{u_2} (I j)) (v : (j : J) → I j → ℝ) (p : ℝ),
+  Eq.{1}
+    (HSub.hSub.{0, 0, 0} (∑ j, CHSH.Quantum.Shared.BoxPrice.best.{u_2} (v j) (S j) p)
+      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_1} J)) 1) p))
+    (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.base.{u_1, u_2} S v)
+      (CHSH.Quantum.Shared.BoxPrice.payout.{u_1} (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v)
+        (HAdd.hAdd.{0, 0, 0} 1 p)))
+'CHSH.Quantum.Shared.BoxPrice.price_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.endpoint_range.{u_1,
+    u_2} : ∀ {J : Type u_1} {I : J → Type u_2} [inst : (j : J) → Fintype.{u_2} (I j)]
+  [inst_1 : (j : J) → DecidableEq.{u_2 + 1} (I j)] (S : (j : J) → Finset.{u_2} (I j)) (v : (j : J) → I j → ℝ),
+  (∀ (j : J), LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_2} (v j)) 1) →
+    ∀ (k : Sum.{u_1, u_1} J J),
+      LE.le.{0} 0 (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v k) ∧
+        LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v k) 2
+'CHSH.Quantum.Shared.BoxPrice.endpoint_range' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.best_given_mean.{u_1,
+    u_2} : ∀ {J : Type u_1} [inst : Fintype.{u_1} J] {I : J → Type u_2} [inst_1 : (j : J) → Fintype.{u_2} (I j)]
+  [inst_2 : (j : J) → DecidableEq.{u_2 + 1} (I j)] (S : (j : J) → Finset.{u_2} (I j)) (v : (j : J) → I j → ℝ),
+  (∀ (j : J), Finset.Nonempty.{u_2} (S j)) →
+    (∀ (j : J), Finset.Nonempty.{u_2} (compl.{u_2} (S j))) →
+      (∀ (j : J), Eq.{1} (∑ i, v j i) 0) →
+        (∀ (j : J), LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_2} (v j)) 1) →
+          ∀ (p : ℝ),
+            LE.le.{0} (abs.{0} p) 1 →
+              IsGreatest.{0}
+                (Set.ofPred.{0} fun w =>
+                  ∃ y,
+                    CHSH.Quantum.Shared.BoxPrice.feasible.{u_1, u_2} v p y ∧
+                      Eq.{1} (CHSH.Quantum.Shared.BoxPrice.value.{u_1, u_2} S p y) w)
+                (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.base.{u_1, u_2} S v)
+                  (CHSH.Quantum.Shared.BoxPrice.payout.{u_1} (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v)
+                    (HAdd.hAdd.{0, 0, 0} 1 p)))
+'CHSH.Quantum.Shared.BoxPrice.best_given_mean' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.row_price.{u_1,
+    u_2} : ∀ {J : Type u_1} [inst : Fintype.{u_1} J] {I : J → Type u_2} [inst_1 : (j : J) → Fintype.{u_2} (I j)]
+  [inst_2 : (j : J) → DecidableEq.{u_2 + 1} (I j)] (S : (j : J) → Finset.{u_2} (I j)) (v : (j : J) → I j → ℝ),
+  (∀ (j : J), Finset.Nonempty.{u_2} (S j)) →
+    (∀ (j : J), Finset.Nonempty.{u_2} (compl.{u_2} (S j))) →
+      (∀ (j : J), Eq.{1} (∑ i, v j i) 0) →
+        (∀ (j : J), LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_2} (v j)) 1) →
+          ∀ [Nonempty.{u_1 + 1} J] {i j : Sum.{u_1, u_1} J J},
+            CHSH.Quantum.Shared.BoxPrice.FirstTwo.{u_1} (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v) i j →
+              IsGreatest.{0}
+                (Set.ofPred.{0} fun w =>
+                  ∃ p y,
+                    CHSH.Quantum.Shared.BoxPrice.feasible.{u_1, u_2} v p y ∧
+                      Eq.{1} (CHSH.Quantum.Shared.BoxPrice.value.{u_1, u_2} S p y) w)
+                (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.base.{u_1, u_2} S v)
+                  (HDiv.hDiv.{0, 0, 0}
+                    (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v i)
+                      (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v j))
+                    2))
+'CHSH.Quantum.Shared.BoxPrice.row_price' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.payout_le_mean.{u_1,
+    u_2} : ∀ {J : Type u_1} [inst : Fintype.{u_1} J] {I : J → Type u_2} [inst_1 : (j : J) → Fintype.{u_2} (I j)]
+  [inst_2 : (j : J) → DecidableEq.{u_2 + 1} (I j)] (S : (j : J) → Finset.{u_2} (I j)) (v : (j : J) → I j → ℝ),
+  LE.le.{0} 2 (Fintype.card.{u_1} J) →
+    ∀ (s : ℝ),
+      LE.le.{0}
+        (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_1} J))
+          (CHSH.Quantum.Shared.BoxPrice.payout.{u_1} (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v) s))
+        (∑ j, CHSH.Quantum.Shared.BoxPrice.amount.{u_2} (v j) (S j))
+'CHSH.Quantum.Shared.BoxPrice.payout_le_mean' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.row_upper.{u_1,
+    u_2} : ∀ {J : Type u_1} [inst : Fintype.{u_1} J] {I : J → Type u_2} [inst_1 : (j : J) → Fintype.{u_2} (I j)]
+  [inst_2 : (j : J) → DecidableEq.{u_2 + 1} (I j)] (S : (j : J) → Finset.{u_2} (I j)) (v : (j : J) → I j → ℝ),
+  (∀ (j : J), Finset.Nonempty.{u_2} (S j)) →
+    (∀ (j : J), Finset.Nonempty.{u_2} (compl.{u_2} (S j))) →
+      (∀ (j : J), Eq.{1} (∑ i, v j i) 0) →
+        (∀ (j : J), LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_2} (v j)) 1) →
+          LE.le.{0} 2 (Fintype.card.{u_1} J) →
+            ∀ {p : ℝ} {y : (j : J) → I j → ℝ},
+              CHSH.Quantum.Shared.BoxPrice.feasible.{u_1, u_2} v p y →
+                LE.le.{0}
+                  (HMul.hMul.{0, 0, 0} (↑(Fintype.card.{u_1} J))
+                    (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.value.{u_1, u_2} S p y)
+                      (CHSH.Quantum.Shared.BoxPrice.base.{u_1, u_2} S v)))
+                  (∑ j, CHSH.Quantum.Shared.BoxPrice.amount.{u_2} (v j) (S j))
+'CHSH.Quantum.Shared.BoxPrice.row_upper' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.attained.{u_1,
+    u_2} : ∀ {J : Type u_1} [inst : Fintype.{u_1} J] {I : J → Type u_2} [inst_1 : (j : J) → Fintype.{u_2} (I j)]
+  [inst_2 : (j : J) → DecidableEq.{u_2 + 1} (I j)] (S : (j : J) → Finset.{u_2} (I j)) (v : (j : J) → I j → ℝ),
+  (∀ (j : J), Finset.Nonempty.{u_2} (S j)) →
+    (∀ (j : J), Finset.Nonempty.{u_2} (compl.{u_2} (S j))) →
+      (∀ (j : J), Eq.{1} (∑ i, v j i) 0) →
+        (∀ (j : J), LE.le.{0} (CHSH.Quantum.Shared.BoxPrice.variation.{u_2} (v j)) 1) →
+          ∀ [Nonempty.{u_1 + 1} J],
+            ∃ i j,
+              CHSH.Quantum.Shared.BoxPrice.FirstTwo.{u_1} (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v) i j ∧
+                IsGreatest.{0}
+                  (Set.ofPred.{0} fun w =>
+                    ∃ p y,
+                      CHSH.Quantum.Shared.BoxPrice.feasible.{u_1, u_2} v p y ∧
+                        Eq.{1} (CHSH.Quantum.Shared.BoxPrice.value.{u_1, u_2} S p y) w)
+                  (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.base.{u_1, u_2} S v)
+                    (HDiv.hDiv.{0, 0, 0}
+                      (HAdd.hAdd.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v i)
+                        (CHSH.Quantum.Shared.BoxPrice.endpoints.{u_1, u_2} S v j))
+                      2))
+'CHSH.Quantum.Shared.BoxPrice.attained' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.local_price.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] {L C : Set.{u_1} E} {f : LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) E ℝ}
+  {H ρ : ℝ},
+  (∀ (Q : E), Membership.mem.{u_1, u_1} L Q → LE.le.{0} (f Q) 0) →
+    (∀ (Q : E),
+        LE.le.{0} (norm.{u_1} Q) (HMul.hMul.{0, 0, 0} 4 ρ) → LE.le.{0} (f Q) 0 → Membership.mem.{u_1, u_1} L Q) →
+      (∀ (W : E), Membership.mem.{u_1, u_1} C W → LE.le.{0} (norm.{u_1} W) 1) →
+        IsGreatest.{0} (Set.image.{u_1, 0} (⇑f) C) H →
+          LT.lt.{0} 0 H →
+            (∀ (U : E), LE.le.{0} (f U) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 H) (norm.{u_1} U))) →
+              ∀ {P : E},
+                LE.le.{0} (norm.{u_1} P) ρ →
+                  IsLeast.{0} (CHSH.Quantum.Shared.BoxPrice.radii.{u_1} L C P) (HDiv.hDiv.{0, 0, 0} (max.{0} (f P) 0) H)
+'CHSH.Quantum.Shared.BoxPrice.local_price' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.common_ray.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] {L C : Set.{u_1} E} {f : LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) E ℝ}
+  {H ρ : ℝ},
+  (∀ (Q : E), Membership.mem.{u_1, u_1} L Q → LE.le.{0} (f Q) 0) →
+    (∀ (Q : E),
+        LE.le.{0} (norm.{u_1} Q) (HMul.hMul.{0, 0, 0} 4 ρ) → LE.le.{0} (f Q) 0 → Membership.mem.{u_1, u_1} L Q) →
+      (∀ (W : E), Membership.mem.{u_1, u_1} C W → LE.le.{0} (norm.{u_1} W) 1) →
+        IsGreatest.{0} (Set.image.{u_1, 0} (⇑f) C) H →
+          LT.lt.{0} 0 H →
+            (∀ (U : E), LE.le.{0} (f U) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 H) (norm.{u_1} U))) →
+              ∀ {U : E},
+                LE.le.{0} (norm.{u_1} U) 1 →
+                  LE.le.{0} 0 (f U) →
+                    ∀ {d : ℝ},
+                      LE.le.{0} 0 d →
+                        LE.le.{0} d ρ →
+                          IsLeast.{0} (CHSH.Quantum.Shared.BoxPrice.radii.{u_1} L C (HSMul.hSMul.{0, u_1, u_1} d U))
+                            (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} d (f U)) H)
+'CHSH.Quantum.Shared.BoxPrice.common_ray' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.rotate : ∀ {t σ : ℝ},
+  LE.le.{0} (abs.{0} σ) 1 →
+    LE.le.{0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HPow.hPow.{0, 0, 0}
+          (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} t 2))
+            (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} t 2)))
+          2)
+        (HPow.hPow.{0, 0, 0}
+          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} σ (HMul.hMul.{0, 0, 0} 2 t))
+            (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} t 2)))
+          2))
+      1
+'CHSH.Quantum.Shared.BoxPrice.rotate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.score_control : ∀ {r l u g : ℝ},
+  LE.le.{0} 1 l →
+    LT.lt.{0} 0 u →
+      LE.le.{0} (abs.{0} g) (HMul.hMul.{0, 0, 0} 4 u) →
+        LE.le.{0} (abs.{0} r)
+            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 16 l) CHSH.Quantum.Shared.BoxPrice.step)
+              (HMul.hMul.{0, 0, 0} 8 u)) →
+          ∃ σ,
+            LE.le.{0} (abs.{0} σ) 1 ∧
+              Eq.{1} (HAdd.hAdd.{0, 0, 0} r (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} l (HMul.hMul.{0, 0, 0} 8 u)) σ)) g
+'CHSH.Quantum.Shared.BoxPrice.score_control' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.word_budget : ∀ {Z u : ℝ},
+  LT.lt.{0} 0 Z →
+    LE.le.{0} u (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 16384 Z)) →
+      LE.le.{0}
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 55 u)
+          (HDiv.hDiv.{0, 0, 0}
+            (HMul.hMul.{0, 0, 0} 16 (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 8 u) CHSH.Quantum.Shared.BoxPrice.speed))
+            2))
+        (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 Z))
+'CHSH.Quantum.Shared.BoxPrice.word_budget' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.local_budget : ∀ {n Z K t : ℝ},
+  LE.le.{0} 2 n →
+    LT.lt.{0} 0 Z →
+      LT.lt.{0} 0 K →
+        LE.le.{0} 0 t →
+          LE.le.{0} t
+              (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 128 n) Z) K)) →
+            LE.le.{0}
+              (HMul.hMul.{0, 0, 0} 3
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 8 (HAdd.hAdd.{0, 0, 0} n 1)) K) t))
+              (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 Z))
+'CHSH.Quantum.Shared.BoxPrice.local_budget' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.center.{u_1} : ∀ {A : Type u_1} [Finite.{u_1 + 1} A] [Nonempty.{u_1 + 1} A] (w N : A → ℝ),
+  (∀ (i j : A), LE.le.{0} (HSub.hSub.{0, 0, 0} (w i) (w j)) (HAdd.hAdd.{0, 0, 0} (N i) (N j))) →
+    ∃ c, ∀ (i : A), LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} (w i) c)) (N i)
+'CHSH.Quantum.Shared.BoxPrice.center' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.charge.{u_1} : ∀ {A : Type u_1} [inst : Fintype.{u_1} A] (w N v : A → ℝ),
+  (∀ (i j : A), LE.le.{0} (HSub.hSub.{0, 0, 0} (w i) (w j)) (HAdd.hAdd.{0, 0, 0} (N i) (N j))) →
+    Eq.{1} (∑ i, v i) 0 →
+      LE.le.{0} (Neg.neg.{0} (∑ i, HMul.hMul.{0, 0, 0} (w i) (v i))) (∑ i, HMul.hMul.{0, 0, 0} (N i) (abs.{0} (v i)))
+'CHSH.Quantum.Shared.BoxPrice.charge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.lower_sum.{u_1} : ∀ {A : Type u_1} (s : Finset.{u_1} A) (d : A → ℝ),
+  (∀ (i : A), Membership.mem.{u_1, u_1} s i → LE.le.{0} 2 (d i)) →
+    LE.le.{0} (↑(Finset.card.{u_1} s)) (∑ i ∈ s, HSub.hSub.{0, 0, 0} (d i) 1)
+'CHSH.Quantum.Shared.BoxPrice.lower_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.prod_linear.{u_1} : ∀ {A : Type u_1} (s : Finset.{u_1} A) (d : A → ℝ),
+  (∀ (i : A), Membership.mem.{u_1, u_1} s i → LE.le.{0} 2 (d i)) →
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (∑ i ∈ s, HSub.hSub.{0, 0, 0} (d i) 1)) (∏ i ∈ s, d i)
+'CHSH.Quantum.Shared.BoxPrice.prod_linear' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.prod_twice.{u_1} : ∀ {A : Type u_1} (s : Finset.{u_1} A) (d : A → ℝ),
+  (∀ (i : A), Membership.mem.{u_1, u_1} s i → LE.le.{0} 2 (d i)) →
+    LE.le.{0} 2 (Finset.card.{u_1} s) →
+      LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (∑ i ∈ s, HSub.hSub.{0, 0, 0} (d i) 1)) (∏ i ∈ s, d i)
+'CHSH.Quantum.Shared.BoxPrice.prod_twice' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.prod_three.{u_1} : ∀ {A : Type u_1} (s : Finset.{u_1} A) (d : A → ℝ),
+  (∀ (i : A), Membership.mem.{u_1, u_1} s i → LE.le.{0} 2 (d i)) →
+    LE.le.{0} 3 (Finset.card.{u_1} s) →
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (∑ i ∈ s, HSub.hSub.{0, 0, 0} (d i) 1))) (∏ i ∈ s, d i)
+'CHSH.Quantum.Shared.BoxPrice.prod_three' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.many_center.{u_1} : ∀ {A : Type u_1} (s : Finset.{u_1} A) (d : A → ℝ),
+  (∀ (i : A), Membership.mem.{u_1, u_1} s i → LE.le.{0} 2 (d i)) →
+    LE.le.{0} 3 (Finset.card.{u_1} s) →
+      ∀ t ⊆ s,
+        LE.le.{0}
+          (abs.{0}
+            (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.weight.{u_1} d t)
+              (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (∏ i ∈ s, d i) 1) 2)))
+          (HDiv.hDiv.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.counts.{u_1} s d t) 2)
+'CHSH.Quantum.Shared.BoxPrice.many_center' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.two_center.{u_1} : ∀ {A : Type u_1} (s : Finset.{u_1} A) (d : A → ℝ),
+  (∀ (i : A), Membership.mem.{u_1, u_1} s i → LE.le.{0} 2 (d i)) →
+    Eq.{1} (Finset.card.{u_1} s) 2 →
+      ∀ t ⊆ s,
+        LE.le.{0} (Finset.card.{u_1} t) 1 →
+          LE.le.{0}
+            (abs.{0}
+              (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.weight.{u_1} d t)
+                (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (∏ i ∈ s, d i) 1) 3)))
+            (HDiv.hDiv.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.counts.{u_1} s d t) 3)
+'CHSH.Quantum.Shared.BoxPrice.two_center' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BoxPrice.cycle_charge.{u_1,
+    u_2} : ∀ {A : Type u_1} (s : Finset.{u_1} A) (d : A → ℝ) {B : Type u_2} [inst : Fintype.{u_2} B],
+  (∀ (i : A), Membership.mem.{u_1, u_1} s i → LE.le.{0} 2 (d i)) →
+    LE.le.{0} 2 (Finset.card.{u_1} s) →
+      ∀ (t : B → Finset.{u_1} A),
+        (∀ (b : B), t b ⊆ s) →
+          (Eq.{1} (Finset.card.{u_1} s) 2 → ∀ (b : B), LE.le.{0} (Finset.card.{u_1} (t b)) 1) →
+            ∀ (v : B → ℝ),
+              Eq.{1} (∑ b, v b) 0 →
+                LE.le.{0}
+                  (Neg.neg.{0} (∑ b, HMul.hMul.{0, 0, 0} (CHSH.Quantum.Shared.BoxPrice.weight.{u_1} d (t b)) (v b)))
+                  (∑ b,
+                    HMul.hMul.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0}
+                        (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Finset.card.{u_1} s)) 1)
+                          (HAdd.hAdd.{0, 0, 0} (↑(Finset.card.{u_1} s)) 1))
+                        (CHSH.Quantum.Shared.BoxPrice.counts.{u_1} s d (t b)))
+                      (abs.{0} (v b)))
+'CHSH.Quantum.Shared.BoxPrice.cycle_charge' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

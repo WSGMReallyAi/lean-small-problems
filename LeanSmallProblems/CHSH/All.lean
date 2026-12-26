@@ -167,3 +167,8 @@ public import LeanSmallProblems.CHSH.SharedSignSection
 public import LeanSmallProblems.CHSH.SharedSignRigidity
 public import LeanSmallProblems.CHSH.SharedSignBudget
 public import LeanSmallProblems.CHSH.SharedSignPenalty
+public import LeanSmallProblems.CHSH.SharedBoxInterval
+public import LeanSmallProblems.CHSH.SharedBoxColumn
+public import LeanSmallProblems.CHSH.SharedBoxRow
+public import LeanSmallProblems.CHSH.SharedBoxRadius
+public import LeanSmallProblems.CHSH.SharedBoxCycle
