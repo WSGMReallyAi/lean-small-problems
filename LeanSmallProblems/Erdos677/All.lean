@@ -176,5 +176,14 @@ public import LeanSmallProblems.Erdos677.ThinCover
 public import LeanSmallProblems.Erdos677.ThinSize
 public import LeanSmallProblems.Erdos677.ThinTest
 public import LeanSmallProblems.Erdos677.RootSpacing
+public import LeanSmallProblems.Erdos677.ReciprocalScale
+public import LeanSmallProblems.Erdos677.ChordBound
+public import LeanSmallProblems.Erdos677.RaySearch
+public import LeanSmallProblems.Erdos677.RayBound
+public import LeanSmallProblems.Erdos677.RayRecovery
+public import LeanSmallProblems.Erdos677.RayNumerator
+public import LeanSmallProblems.Erdos677.RaySolve
+public import LeanSmallProblems.Erdos677.RayHigh
+public import LeanSmallProblems.Erdos677.RayCount
 
 /-! Erdős 677 全部专题模块的统一入口。 -/
