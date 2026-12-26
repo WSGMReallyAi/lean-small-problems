@@ -543,10 +543,56 @@ The machine-checked decomposition also admits a short recursion. On the stations
 \end{align*}
 The initial values are $R_\varnothing=V_\varnothing=0$, $F_\varnothing=1$. Multiplication by $B_i$ or $D_i$ never introduces a new unrestricted party. This proves the required nonnegativity without a choice of order for pairing odd terms.
 
-\topline{Lean boundary.}
-The accompanying project uses the namespace \texttt{CHSH.Detector}. The finite mixture on all Boolean patterns is defined in \texttt{DetectorMask}. The recursion is \texttt{remainder\_mix} in \texttt{DetectorTensor}. The equivalence \texttt{independent\_iff} concerns the \emph{mask cone}. Its loss threshold is restated by \texttt{symmetric\_iff}. The files \texttt{DetectorLaw} and \texttt{DetectorLocal} formalize conditional sampling and the full local simulation. In particular \texttt{massar\_pironio} specializes to equal setting counts. A source has a finite outcome type per party, common across its settings, as is possible by tagging and padding outcomes. The local hidden response may be postprocessed to send unused symbols to any valid symbol. The condition \texttt{NS} tests every real statistic of outcomes at coordinates where two inputs agree. The conclusion \texttt{Local} uses a single distribution over complete deterministic response tables and tests every real statistic of the observed outputs, including erasures.
+\subsection{Reading the Lean statements}\label{sec:lean}
+The formal development in \texttt{CHSH.Detector} uses finite nonempty parties and finite nonempty setting types $X_i$. A source has an outcome type for each party, common across that party's settings. For setting-dependent alphabets, tag and pad the outcomes, then send unused symbols locally to a valid symbol. The transfer to tagged alphabets is elementary and external to the formal statements.
 
-The distinction between the cone calculation and Bell locality matters. The proof that every forbidden click law can be exposed by finite quantum behaviours is a separate part of the argument. The quantitative optimizations and physical realizations require their own checks. The audit supplement specifies the exact scope of the individual formal statements.
+The predicate \texttt{NS} tests every real statistic of outcomes at coordinates where two inputs agree. \texttt{Local} quantifies over a \emph{single} probability law on complete deterministic response tables. It requires the expected value of every statistic of all observed outcomes, including erasures, to agree at each input. Finite probability is represented by a positive normalized expectation functional. The lemma \texttt{Prob.via\_mass} recovers the usual finite sum. A law on a finite space thus entails only ordinary shared randomness.
+
+\topline{Where the quantifiers enter.}
+\texttt{UniversalNS} quantifies over all such nonsignalling sources with finite alphabets. \texttt{UniversalTensor} quantifies over finite real pure-state projective experiments with arbitrary common finite basis and answer types. Both use universe level $\max(u,v)$ for outcomes, where $u,v$ are the levels of $I$ and $X_i$. In the second predicate the basis also has this level. This permits all positive finite sizes, including the registers of the probes. The direct simulator \texttt{NS.local\_of\_hull} also accepts answer types at an independent universe level.
+
+\texttt{Experiment} stores a unit real state in the product basis and one complete family of self-adjoint idempotent matrices for each local input. \texttt{Experiment.source} derives positivity and normalization of the Born probabilities, and \texttt{Experiment.ns} proves their nonsignalling property. The generalization to the other classes listed on page 2 uses their standard inclusions on paper. The abstract implication \texttt{sandwich} only requires the corresponding implications between universal locality predicates. It does not identify the correlation sets.
+
+\clearpage
+\subsection{A second witness proof, with only products and finite sums}
+The Lean verification of necessity uses a longer code and a different test from \cref{sec:witness}. This avoids using a formal large-deviation theorem. Use one bit per possible local setting, true precisely there. For each \emph{ordered} pair of distinct parties and each choice of one setting at each, form one block. The number of blocks is
+\[
+                H'=\sum_{i\ne j} m_i m_j .
+\]
+Each block uses $t$ fresh Bell pairs as before. Uninvolved parties have a fixed output bit and a local qubit in state $|0\rangle$. This padding gives the same local basis and answer types at every station. The proof \texttt{apparatus\_realizes} matches every probability using this one register layout. It uses \texttt{parallel\_born} to regroup the tensor factors by party.
+
+Charge $4/5$ for a CHSH win and $2$ for a loss. Multiply the charges within each block and add the results over blocks whose two endpoints respond. In a four-input rectangle with distinguishing bits, the product of the four charges at one position is at least $(4/5)^3\,2>1$. Hence at least one of the four block products is at least one. On each input the mean charge per position for the quantum experiment is
+\[
+              \frac{7-3/\sqrt2}{5} < \frac{49}{50} .
+\]
+The expected sum at fixed input and pattern is at most $H'(49/50)^t$. This estimate uses independence \emph{within} the ideal experiment. No independence of the hidden response bits is assumed.
+
+Let $\sum_x z(x,S_A(x))\le0$ for all allowed $A$ in \eqref{eq:poly}. A forbidden deterministic response table pays at least one somewhere, whereas its total price is bounded by $\|z\|_1=\sum_{x,S}|z(x,S)|$. Thus any local simulation of the erased probe gives
+\[
+              \sum_{x,S} T(S\mid x)z(x,S)
+                    \le\|z\|_1 M_X H'(49/50)^t .
+\]
+This is \texttt{price\_bound}. A separating price detects any $T\notin\Dom$ at a finite length. The same family of physical sources works for all $T$, although the length may depend on $T$.
+
+\topline{Formal scope.}
+The \href{https://github.com/WSGMReallyAi/lean-small-problems/blob/main/scripts/chsh/Detector.lean}{check file} and \href{https://github.com/WSGMReallyAi/lean-small-problems/blob/main/scripts/chsh/detector.txt}{model, type and axiom transcript} cover 154 results in 17 modules on Lean 4.37.0-rc1. The following entry points separate the assertions.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement to check & Name in \texttt{CHSH.Detector}\\
+\midrule
+Arbitrary click law, including every partial report & \texttt{mask\_classification}\\
+Heterogeneous independent rates & \texttt{universal\_independent}\\
+Common setting count and efficiency & \texttt{universal\_symmetric}\\
+Universal nonsignalling simulation below or at equality & \texttt{massar\_pironio}\\
+Finite projective witness for a forbidden law & \texttt{finite\_projective\_witness}\\
+Strict violation side of the common threshold & \texttt{sharp\_symmetric}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The code does not certify the shorter length bound \eqref{eq:length}, the up-set test, the reduction in \cref{sec:setting}, or the TV optimizations in Sections 4--5. These have separate proofs in this paper. The audit concerns the formal statements. Their interpretation and the comparison with prior work require independent review.
 
 \clearpage
 \begin{thebibliography}{99}
