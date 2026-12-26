@@ -275,6 +275,7 @@ public import LeanSmallProblems.FairLadderTest
 public import LeanSmallProblems.FairLadderExample
 public import LeanSmallProblems.FairScaleTest
 public import LeanSmallProblems.FairScaleBonus
+public import LeanSmallProblems.FairLiftMain
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
