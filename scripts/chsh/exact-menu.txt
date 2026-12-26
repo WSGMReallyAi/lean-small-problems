@@ -1,0 +1,105 @@
+def CHSH.Quantum.Shared.ExactMenu.score.{u_1, u_2} : {I : Type u_1} →
+  [Fintype.{u_1} I] →
+    [DecidableEq.{u_1 + 1} I] →
+      {A : I → Type u_2} →
+        [(i : I) → Fintype.{u_2} (A i)] →
+          [(i : I) → DecidableEq.{u_2 + 1} (A i)] →
+            (CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A → ℝ) →
+              CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A → ℝ :=
+fun {I} [Fintype.{u_1} I] [DecidableEq.{u_1 + 1} I] {A} [(i : I) → Fintype.{u_2} (A i)]
+    [(i : I) → DecidableEq.{u_2 + 1} (A i)] w x =>
+  HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (∑ y, w y) (∑ i, CHSH.Quantum.Shared.ExactMenu.mass.{u_1, u_2} w i (x i)))
+    (HMul.hMul.{0, 0, 0} 2 (w x))
+def CHSH.Quantum.Shared.ExactMenu.simplex.{u_1} : {I : Type u_1} →
+  [Fintype.{u_1} I] → [DecidableEq.{u_1 + 1} I] → (I → ℝ) → ℝ → I → ℝ :=
+fun {I} [Fintype.{u_1} I] [DecidableEq.{u_1 + 1} I] w base j =>
+  HAdd.hAdd.{0, 0, 0} base (∑ i, ite.{1} (Eq.{u_1 + 1} i j) (w i) (Neg.neg.{0} (w i)))
+@CHSH.Quantum.Shared.ExactMenu.fiber_change.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {A : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (A i)] [inst_3 : (i : I) → DecidableEq.{u_2 + 1} (A i)] (i : I) (a b : A i)
+  (w : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A → ℝ),
+  Eq.{1} (CHSH.Quantum.Shared.ExactMenu.mass.{u_1, u_2} w i b)
+    (∑ x ∈ CHSH.Quantum.Shared.ExactMenu.fiber.{u_1, u_2} i a, w (Function.update.{u_1 + 1, u_2 + 1} x i b))
+'CHSH.Quantum.Shared.ExactMenu.fiber_change' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.ExactMenu.change_one.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {A : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (A i)] [inst_3 : (i : I) → DecidableEq.{u_2 + 1} (A i)]
+  (w : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A → ℝ),
+  (∀ (x y : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A),
+      Eq.{1} (CHSH.Quantum.Shared.ExactMenu.score.{u_1, u_2} w x)
+        (CHSH.Quantum.Shared.ExactMenu.score.{u_1, u_2} w y)) →
+    ∀ (i : I) (b : A i) (x : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A),
+      Eq.{1} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} (w x) (w (Function.update.{u_1 + 1, u_2 + 1} x i b))))
+        (HSub.hSub.{0, 0, 0} (CHSH.Quantum.Shared.ExactMenu.mass.{u_1, u_2} w i (x i))
+          (CHSH.Quantum.Shared.ExactMenu.mass.{u_1, u_2} w i b))
+'CHSH.Quantum.Shared.ExactMenu.change_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.ExactMenu.mass_eq.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {A : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (A i)] [inst_3 : (i : I) → DecidableEq.{u_2 + 1} (A i)]
+  (w : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A → ℝ),
+  (∀ (x y : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A),
+      Eq.{1} (CHSH.Quantum.Shared.ExactMenu.score.{u_1, u_2} w x)
+        (CHSH.Quantum.Shared.ExactMenu.score.{u_1, u_2} w y)) →
+    ∀ (i : I) (a b : A i),
+      Ne.{1} (Finset.card.{max u_1 u_2} (CHSH.Quantum.Shared.ExactMenu.fiber.{u_1, u_2} i a)) 2 →
+        Eq.{1} (CHSH.Quantum.Shared.ExactMenu.mass.{u_1, u_2} w i a)
+          (CHSH.Quantum.Shared.ExactMenu.mass.{u_1, u_2} w i b)
+'CHSH.Quantum.Shared.ExactMenu.mass_eq' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.ExactMenu.rigid.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {A : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (A i)] [inst_3 : (i : I) → DecidableEq.{u_2 + 1} (A i)]
+  (w : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A → ℝ),
+  (∀ (x y : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A),
+      Eq.{1} (CHSH.Quantum.Shared.ExactMenu.score.{u_1, u_2} w x)
+        (CHSH.Quantum.Shared.ExactMenu.score.{u_1, u_2} w y)) →
+    (∀ (i : I) (a : A i), Ne.{1} (Finset.card.{max u_1 u_2} (CHSH.Quantum.Shared.ExactMenu.fiber.{u_1, u_2} i a)) 2) →
+      ∀ (x y : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A), Eq.{1} (w x) (w y)
+'CHSH.Quantum.Shared.ExactMenu.rigid' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.ExactMenu.indispensable.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {A : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (A i)] [inst_3 : (i : I) → DecidableEq.{u_2 + 1} (A i)]
+  (w : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A → ℝ),
+  (∀ (x y : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A),
+      Eq.{1} (CHSH.Quantum.Shared.ExactMenu.score.{u_1, u_2} w x)
+        (CHSH.Quantum.Shared.ExactMenu.score.{u_1, u_2} w y)) →
+    (∀ (i : I) (a : A i), Ne.{1} (Finset.card.{max u_1 u_2} (CHSH.Quantum.Shared.ExactMenu.fiber.{u_1, u_2} i a)) 2) →
+      LT.lt.{0} 0 (∑ x, w x) → ∀ (x : CHSH.Quantum.Shared.ExactMenu.Words.{u_1, u_2} A), LT.lt.{0} 0 (w x)
+'CHSH.Quantum.Shared.ExactMenu.indispensable' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.ExactMenu.simplex_formula.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I]
+  [inst_1 : DecidableEq.{u_1 + 1} I] (w : I → ℝ) (base : ℝ) (j : I),
+  Eq.{1} (CHSH.Quantum.Shared.ExactMenu.simplex.{u_1} w base j)
+    (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} base (HMul.hMul.{0, 0, 0} 2 (w j))) (∑ i, w i))
+'CHSH.Quantum.Shared.ExactMenu.simplex_formula' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.ExactMenu.simplex_rigid.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I]
+  [inst_1 : DecidableEq.{u_1 + 1} I] (w : I → ℝ) (base : ℝ),
+  (∀ (j : I), Eq.{1} (CHSH.Quantum.Shared.ExactMenu.simplex.{u_1} w base j) 0) →
+    ∀ (i : I),
+      (∀ (j : I), Eq.{1} (w j) (w i)) ∧
+        Eq.{1} base (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_1} I)) 2) (w i))
+'CHSH.Quantum.Shared.ExactMenu.simplex_rigid' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.ExactMenu.move_excess : ∀ (a b p q t : ℝ),
+  LE.le.{0} 0 t →
+    LE.le.{0} t (max.{0} (HSub.hSub.{0, 0, 0} a p) 0) →
+      LE.le.{0}
+        (HAdd.hAdd.{0, 0, 0} (max.{0} (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} a t) p) 0)
+          (max.{0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} b t) q) 0))
+        (HAdd.hAdd.{0, 0, 0} (max.{0} (HSub.hSub.{0, 0, 0} a p) 0) (max.{0} (HSub.hSub.{0, 0, 0} b q) 0))
+'CHSH.Quantum.Shared.ExactMenu.move_excess' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.ExactMenu.surplus : ∀ (r s p : ℝ),
+  LE.le.{0} 0 r →
+    LE.le.{0} 0 s →
+      LT.lt.{0} p (abs.{0} (HSub.hSub.{0, 0, 0} r s)) →
+        LT.lt.{0} p r ∧ LE.le.{0} (HSub.hSub.{0, 0, 0} r p) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} r s) p) ∨
+          LT.lt.{0} p s ∧ LE.le.{0} (HSub.hSub.{0, 0, 0} s p) (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} r s) p)
+'CHSH.Quantum.Shared.ExactMenu.surplus' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.ExactMenu.balance_cost : ∀ (u v : ℝ),
+  LE.le.{0} 0 u →
+    LE.le.{0} 0 v →
+      ∃ t,
+        LE.le.{0} 0 t ∧
+          LE.le.{0} t (min.{0} u v) ∧
+            Eq.{1}
+              (max.{0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} u v) (HMul.hMul.{0, 0, 0} 2 t))
+                (HMul.hMul.{0, 0, 0} 2 t))
+              (max.{0} (abs.{0} (HSub.hSub.{0, 0, 0} u v)) (HDiv.hDiv.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} u v) 2))
+'CHSH.Quantum.Shared.ExactMenu.balance_cost' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
