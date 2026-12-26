@@ -260,6 +260,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[有限字母临界区](chsh-sign-finite.md)（[11 页 PDF](chsh-sign-finite.pdf)）。联合 Bell 缺口 δ 与同组误点击 V 满足 δ(1+V)≥c_v，有限字母确界严格，单独 Bell 损失 1/p 阶。精确系数 β=max(1,(pl_p+ql_q)/H) 取 β>B_c 时 Δ=X(β)−x_Q>0。紧子区间内 β≤B_d 为 1/[p(B_d−β+p^(−1/3))] 阶，β≥B_d 为 √((β−B_d+p^(−1/3))/p) 阶。关键是低角谱投影只穿过中心和点击，不穿过逐字母投影。反向联合调低角平方 y、配重 k' 和小块秩 l=ceil(C/y)。纸笔待复核。后续攻 β→∞ 的第二项、第一临界及形式化。
+
 [任意正预算的量子距离](chsh-sign-limit.md)（[13 页 PDF](chsh-sign-limit.pdf)）。补查两组 Bell 分数、Pironio、倾斜 CHSH、谱重数，仍以 Yang–Qian §9 单面为最接近，未认证优先权。T=〈SF〉，z=〈S(P−Y)〉。谱截断 K=F/max(k,|F|) 给 E≥∫e_k，支撑函数最优解由 t=1 和低角 t₀ 混合得到。构造用大块与小块共享傅里叶字母测量，普通经典混合不能替代。无删行约束时 (1−v)T+vz−E 的任意字母量子确界误差 O(1/p)。有删行约束时用 l≈√q、奇数补偿和小份局域表精确满足所有组条件。最差保留比例取等处的量子相对缺口对任意 τ>0 一致等价于 1−B X(B)+2/(B√p)，B=max(1,2τp/(1+τ))。B 两端有闭式，中间一维参数。有限维下界和交换上界一致。B 此处非答案上限。新增部分纸笔，尚未独立复核。后续优先有限字母严格亏损、通用保留曲线、Lean 校核。
 
 [中心转移及量子圆盘](chsh-sign-walk.md)（[4 页 PDF](chsh-sign-walk.pdf)，[审计](../scripts/chsh/sign-disk.txt)）。SharedSignWalk、SharedSignTransfer、SharedSignMotion、SharedSignDisk 共 41 项构建、公理及内核重放通过，至多标准三公理。F=Y+P−I，G=Y−P，三路算子递推近似 F 的符号，n>4/ε²。Pair.read_tangent、disk、joint_max 已从实投影及必要交换性形式化，含非完备、非有限维。此步数不保证一般 J_F 的字长。与论文的上界可替换，原始表归约和量子实现仍纸笔。继续用截断奇函数和秩混合攻有界 τp。
