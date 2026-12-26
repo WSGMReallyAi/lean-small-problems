@@ -92,5 +92,11 @@ public import LeanSmallProblems.Erdos677.Deficit
 public import LeanSmallProblems.Erdos677.Spread
 public import LeanSmallProblems.Erdos677.Separation
 public import LeanSmallProblems.Erdos677.Occupancy
+public import LeanSmallProblems.Erdos677.Auxiliary
+public import LeanSmallProblems.Erdos677.Probe
+public import LeanSmallProblems.Erdos677.WindowProbe
+public import LeanSmallProblems.Erdos677.Universal
+public import LeanSmallProblems.Erdos677.AuxBound
+public import LeanSmallProblems.Erdos677.SlopeProbe
 
 /-! Erdős 677 全部专题模块的统一入口。 -/
