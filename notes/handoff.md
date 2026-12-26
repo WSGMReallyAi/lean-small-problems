@@ -276,6 +276,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[同一物理源](chsh-decision-body.md)（[15 页 PDF](chsh-decision-body.pdf)，[阶段复盘](chsh-unification-log.md)）。每行 Hₓ(V)=∑ₐ maxᵥ v·pₓₐ。一个源能同时实现所有行等价于同一 H 支配全部 Hₓ。逐情境 TV 只加振幅乘预算。四模型分别为有限秩、正常迹类、有限秩函数闭包和一般代数正泛函，前两种可对序列共同限制秩或谱尾。按有限价格分支可消去概率及所有旁观测量，只核对同一源上全部非负混合目标。纸笔。下一步从极射线和价格分组消去行选择，核对物理阶数与最坏比值。新版 AGENTS 要求实际试推独立路线并对照预期纠偏。
+
 [共同缺额](chsh-defect.md)（[12 页 PDF](chsh-defect.pdf)，[34 项审计](../scripts/chsh/defect.txt)）。任意实 M，令 D=[M,I,−I]。H 是每个支撑外最小质量之和。合并前后 H 的差为零恰能拆回每个非负解，逐坐标恢复绝对误差。SharedElimination、SharedChambers、SharedAtomicTV、SharedDefect 已由 Lean MCP 诊断、Lake 编译、三标准公理审计、leanchecker 重放。MCP 退出偶有 Event loop is closed 清理信息，三个批量及一个单独诊断均完整成功。纸笔用固定价格扇描述 Φ，求和即可计算一行在任意隐藏分布和容差下的可行性。归一化或指定共同分布条件时用可行集紧下界。只解决局域拟合的反向拆分，物理反向实现还要保留被测概率。
 [逐情境误差与可见概率](chsh-sign-profile.md)（[12 页 PDF](chsh-sign-profile.pdf)）。平衡表的全部误差容差只需三条线性约束，兼容同时保持旁观和字母边缘。同一容差集合内可用四份复制和谱切片恢复任意投影迹矩阵。两项共端点的变化可集中到单情境的 2×3 子表。纸笔，待独立复核。用户已要求暂停逐字母数、预算区间和特殊菜单扩展，转向参考 677 的共同不变量、全菜单联合实现和删行对偶。
 [两份正交测量与投影编码](chsh-sign-even.md)（[11 页 PDF](chsh-sign-even.pdf)）。用 n−1 个余块补足每列 Gram，使逐行效应可以是 Pᵢ−B 的正谱投影。取等由投影角强制 BPᵢB/c 为原投影，恢复所有二阶矩，包括矩阵迹极限。与整表稿的平衡角度分支结合，普通 TV 最差删行比例上得到偶数 m≥12 的非空间表，偶数 m≥18 和奇数 m≥21 的不可逼近交换表。奇数用三字母块，跨块零点击使条件化在极限中有效。新增为纸笔，接着核对可判定性及一般菜单的联合保留率。
