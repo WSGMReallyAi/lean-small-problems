@@ -260,6 +260,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[联合圆盘有限达界](chsh-sign-plateau.md)（[10 页 PDF](chsh-sign-plateau.pdf)）。逐字母饱和固定两组质量、E 与 J。对中心负分量的子空间补投影 Rᵢ 引入 Rᵢ−α[ΣRⱼ,Rᵢ]，以收缩证明所有 n≥2 的相邻弦约束。五字母时 V/2 还需保留该弦的下界。混合至多两种有 1–3 个正组字母的纯化补零策略即精确实现。有限维与交换达界判据相同。新证明为纸笔，待独立复核。
+
 [第二临界点的有限规模曲线](chsh-sign-critical.md)（[11 页 PDF](chsh-sign-critical.pdf)）。β→有限 β₀≥B_d 时，在支撑式给 V/(p−1) 定价 ω。以低角平方 y 解 f(y)=f'(y)=0、接触预算=β 三式，得到 D x*'=−ω J*'。取 ωJ*²=C/p，近饱和谱质量唯一，δ_EV≥C−o(1)。小块重数 ceil((1+ε)C_V/J*)、调权及奇数补偿匹配。p^(1/3)(β−B_d)→s 时首项常数以正根 (As+Bh)j²h²=C 给出。新增为纸笔，尚待独立复核。接着攻中间段、第一临界点及一般菜单。
 
 [量子缺口的修正项](chsh-sign-correction.md)（[6 页 PDF](chsh-sign-correction.pdf)）。τp→∞ 取 k=H/N→0，在扣去准确谱曲线后，剩余缺口等价于 2k/√p。k√p→∞ 时分别估 δ_E、δ_C 得 δ_E V≥(1−o(1))k² 和 δ_E+V/(p−1)≤(1+o(1))e。构造逐组选择大块与小块秩比约 d√r，并用方程调谱权重，不必两组同大小。其余序列连接两项损失稿。纸笔，待复核。继续研究第一临界点、有限字母和更一般菜单。
