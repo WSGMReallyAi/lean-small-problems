@@ -386,6 +386,8 @@ CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSm
 
 [多空位和新增参与者](fair-blocks.md) 已证明任意空位交换、带假设的 m≤n+k+h 界、n+2k 的不交物品对判据，以及一种将任意两人 4k+4 件实例延拓为有解三人实例的方法。FairBlocks 与 FairPadding 专题构建无警告，八项仅标准三公理。未枚举。一般 n+2k 下界、n+4k+1 上界仍未证明。[最少删除数与人数归约](fair-cost.md) 在 FairCost、FairLift 和 FairPadding 新增超可加权重判据、两档分组和人数归约。m=n+2k 时可用 k+1≤bh≤2k 的分组，允许不交强对不足。若除两人外可匹配到各自严格偏好的高档单件，two_core 在所列条件下保证至 n+4k+1。全仓构建通过（已有 Erdos677 警告），17 项新增结果仅标准三公理，另用 Lean MCP 抽查。未枚举，待独立复核与查重。[无条件分段保证](fair-growing.md) 已在 FairGrowing 模块的 FairMany.guaranteed_goods 中证明所有 n,k≥1 至 n+k−2+⌊√(4k+7)⌋，n²≤k+1 时至 2n+k−2+⌊(k+1)/n⌋。关键为同价交换、两次权重计数、失败包交集上界及排除取等。全仓构建通过，新增 18 项及公开的 charge 仅标准三公理，Lean MCP 抽查通过，未枚举、未独立复核或查重。[补齐交集与交换](fair-exchange.md) 已在 FairReach、FairBoundary 证明任意 n 人 m≤n+4 时统一删除 EF2 与 PO（four_extra），乘积条件放宽到 ar≤k+r（exchange_product），分段公式见 exchange_guarantee。全仓构建通过（已有 Erdos677 警告），24 项新增结果只用标准公理，Lean MCP 抽查通过。未枚举、未独立复核与查重。[空位可达人数与删除预算](fair-source.md) 已在 FairSource、FairShift 和 FairReach 证明任意 n 人 m≤n+6 时统一删除 EF3 与 PO（six_extra）。shifted_product 允许 d≤k、ar≤k+r+1，分段公式见 shifted_guarantee。pool_or_access 解决原单件进入失败包的可达性问题，omit_limit 可一次省去多个起点。全仓构建通过（已有 Erdos677 警告），核查 21 项仅标准三公理，Lean MCP 抽查通过。未枚举，待独立复核、人工核对和查重。n+2k 的首个缺口移至 k=4、m=n+8，关注 g=1、原单件进入失败包及两个例外块混用的情形。
 
+[指定人群的联合可行域](fair-domain.md)（Lean e11bfaa）。同一组效用下限、指定达标组与严格提升名单、指定保留物品。共同选择每人的件数和极大可选集，对全部子群作 Hall 检验。得到最少重复占用、空余与提升人数的比较、群体换包成本、实际嫉妒与 PO 加统一删除的等价式。268 个入口构建、联合导入和 84+796 项公理检查通过。下一步将 k+2 件包和其余人最少用量接到同一联合可行域。
+
 [剩余包与最大空余件数](fair-space.md)（Lean d2ce97b）。任意人数物品数下，无解会迫使同一 PO 点避开一个物品的整族实际需求逐个可实现并留空一件。m≤n+2k 且 L≤1 时无解要求全员都缺单件匹配，并有每人各自的大包失败点。267 个入口构建、联合导入和 59+737 项公理检查通过。继续攻全员缺口与多空位情形。
 
 [两人同时提升](fair-axis.md)（Lean 217140d）。去掉单件上界，Base 下 H≤1 即有解，不限物品数。任意 H<n 时从实际需求回溯的费用至多一。266 个入口构建、联合导入与 27+710 项公理检查通过。继续处理同时有多人严格提升时的局部冲突与组间条件。
