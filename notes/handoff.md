@@ -266,6 +266,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[两份正交测量与投影编码](chsh-sign-even.md)（[11 页 PDF](chsh-sign-even.pdf)）。用 n−1 个余块补足每列 Gram，使逐行效应可以是 Pᵢ−B 的正谱投影。取等由投影角强制 BPᵢB/c 为原投影，恢复所有二阶矩，包括矩阵迹极限。与整表稿的平衡角度分支结合，普通 TV 最差删行比例上得到偶数 m≥12 的非空间表，偶数 m≥18 和奇数 m≥21 的不可逼近交换表。奇数用三字母块，跨块零点击使条件化在极限中有效。新增为纸笔，接着核对可判定性及一般菜单的联合保留率。
+
 [两等号上的整张表](chsh-sign-table.md)（[11 页 PDF](chsh-sign-table.pdf)）。任意 p,q。在整条开放圆弧和误点击下界同时取等，正组投影和为 z，负组为正交测量，每个负行有一个支持在 diag(I−D_h,F) 的自由效应。全部表有充要刻画及逆构造，闭包用所有混合矩。z=1 时化为两正交测量和负组效应的一阶迹。纸笔待复核。继续用两投影差的正谱投影编码，扩至偶数菜单。
 
 [固定最差删行比例时的量子模型](chsh-sign-models.md)（[14 页 PDF](chsh-sign-models.pdf)）。圆盘参数 r，t=(1−r²)/(1+r²)，e=2r/(1+r²)。p≥5，m=2p−1，L=H/a，u=(L+1−r)²/(4L)，z=u/(u−1)。两项 TV、圆盘角、同组误击下确界一并指定时得到正组矩阵像及达到下界的有理性分类。普通 TV，1/(8p)≤1−r≤1/(4p) 适用。17 对重叠投影和 5 个以上补量，经支持条件及二范数恒等式无损读出八投影矩阵，p≥39 仍可嵌入交换与闭包的差异。全为纸笔，未证明规模最小。继续研究统一的完整点击表和有效稳定性。
