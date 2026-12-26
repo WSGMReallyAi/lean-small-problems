@@ -91,12 +91,13 @@ theorem Neighbors.split (h : Neighbors r T a b c d) (lo : T ≤ q) (hi : q < 2 *
   · linarith only [congrArg (· * q) h.det, congrArg (· * b) hu, congrArg (· * d) hv]
 
 /-- 以单个非负整数给出全部候选。允许公因数下界随候选变化。 -/
-theorem Neighbors.index (h : Neighbors r T a b c d) (lo : T ≤ q) (hi : q < 2 * T)
-    (hc : p.Coprime q) (hg : 0 < g) (hw : 0 < W) (f : Below r (p * g) (q * g) W) :
-    ∃ z, z * g ^ 2 < 2 * W ∧ entry T a b c d z = (p, q) := by
+theorem Neighbors.index_twice (h : Neighbors r T a b c d) (lo : T ≤ q) (hi : q < 2 * T)
+    (hc : p.Coprime q) (hg : 0 < g) (hw : 0 < W) (hl : 0 < r * ↑(q * g) - ↑(p * g))
+    (herr : 2 * ((r * ↑(q * g) - ↑(p * g)) * ↑(q * g)) ≤ W) :
+    ∃ z, z * g ^ 2 < W ∧ entry T a b c d z = (p, q) := by
   have ht : 0 < T := by omega
   have he : (p : ℝ) < r * q := by
-    have hl := sub_pos.mp f.lower
+    have hl := sub_pos.mp hl
     rw [Nat.cast_mul, Nat.cast_mul, ← mul_assoc] at hl
     exact lt_of_mul_lt_mul_right hl (Nat.cast_nonneg _)
   obtain ⟨u, v, hv, hp, hq⟩ := h.split lo hi he
@@ -108,11 +109,10 @@ theorem Neighbors.index (h : Neighbors r T a b c d) (lo : T ≤ q) (hi : q < 2 *
     refine ⟨0, by simp [hw], ?_⟩
     simp [entry, hp, hq, hu]
   obtain ⟨z, hi', hz'⟩ := decode_index h.hb ht h.hbt lo hi (Nat.pos_of_ne_zero hz) hp hq
-  have hv' : v * q * g ^ 2 ≤ b * W := by
+  have hv' : 2 * v * q * g ^ 2 ≤ b * W := by
     have hv₁ : (a : ℝ) * q = b * (p : ℝ) + v := by exact_mod_cast hv
-    have herr := f.error
     rw [Nat.cast_mul, Nat.cast_mul] at herr
-    have hh : (v : ℝ) * q * (g : ℝ) ^ 2 ≤ (b : ℝ) * W := by
+    have hh : 2 * (v : ℝ) * q * (g : ℝ) ^ 2 ≤ (b : ℝ) * W := by
       linarith only [congrArg (· * ((q : ℝ) * (g : ℝ) ^ 2)) hv₁,
         mul_le_mul_of_nonneg_left herr (Nat.cast_nonneg b),
         mul_le_mul_of_nonneg_right h.left (show 0 ≤ (q : ℝ) ^ 2 * (g : ℝ) ^ 2 by positivity)]
@@ -123,6 +123,15 @@ theorem Neighbors.index (h : Neighbors r T a b c d) (lo : T ≤ q) (hi : q < 2 *
   linarith only [Nat.mul_le_mul_right (g ^ 2 * T) hi',
     Nat.mul_le_mul_left (v * width T b * g ^ 2) lo, Nat.mul_le_mul_left (width T b) hv',
     Nat.mul_lt_mul_of_pos_right he' hw]
+
+theorem Neighbors.index (h : Neighbors r T a b c d) (lo : T ≤ q) (hi : q < 2 * T)
+    (hc : p.Coprime q) (hg : 0 < g) (hw : 0 < W) (f : Below r (p * g) (q * g) W) :
+    ∃ z, z * g ^ 2 < 2 * W ∧ entry T a b c d z = (p, q) := by
+  apply h.index_twice lo hi hc hg (by omega : 0 < 2 * W) f.lower
+  push_cast
+  have he := f.error
+  push_cast at he
+  linarith only [he]
 
 variable {m n k A B H : ℕ}
 

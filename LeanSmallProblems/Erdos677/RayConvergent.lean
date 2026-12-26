@@ -70,7 +70,7 @@ private lemma adjusted_error {K C F W l : ℝ}
   linarith only [mul_le_mul_of_nonneg_right h₁ hp, mul_le_mul_of_nonneg_right h₂ hf.le,
     mul_le_mul_of_nonneg_right h₃ (hK.trans hc)]
 
-private lemma chord_real (hk : 3 ≤ k) (hm : n + k ≤ m)
+theorem chord_real (hk : 3 ≤ k) (hm : n + k ≤ m)
     (he : lcmInterval m k = lcmInterval n k) :
     let l := ratioSq k (coef n m k) (coef m n k)
     let K := ((k : ℝ) - 1) ^ 2
