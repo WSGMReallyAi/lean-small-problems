@@ -60,6 +60,10 @@ public import LeanSmallProblems.HomPolynomials.Lift
 public import LeanSmallProblems.HomPolynomials.LiftBand
 public import LeanSmallProblems.HomPolynomials.LiftMoment
 public import LeanSmallProblems.HomPolynomials.LeafIncidence
+public import LeanSmallProblems.HomPolynomials.Names
+public import LeanSmallProblems.HomPolynomials.Beacon
+public import LeanSmallProblems.HomPolynomials.HashCount
+public import LeanSmallProblems.HomPolynomials.NameClasses
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
