@@ -134,6 +134,10 @@ public import LeanSmallProblems.BlackHoles.RotationFloorGap
 public import LeanSmallProblems.BlackHoles.RotationFloorCritical
 public import LeanSmallProblems.BlackHoles.RotationFloorHole
 public import LeanSmallProblems.BlackHoles.RotationFloorBranch
+public import LeanSmallProblems.BlackHoles.RotationFloorStair
+public import LeanSmallProblems.BlackHoles.RotationFloorRecords
+public import LeanSmallProblems.BlackHoles.RotationFloorLadder
+public import LeanSmallProblems.BlackHoles.RotationFloorExit
 public import LeanSmallProblems.BlackHoles.RotationFloorRadial
 public import LeanSmallProblems.BlackHoles.RotationFloorGrowth
 public import LeanSmallProblems.BlackHoles.RotationFloorInner
