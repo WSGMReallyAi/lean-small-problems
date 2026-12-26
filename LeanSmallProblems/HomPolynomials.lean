@@ -56,6 +56,10 @@ public import LeanSmallProblems.HomPolynomials.Cover
 public import LeanSmallProblems.HomPolynomials.Slice
 public import LeanSmallProblems.HomPolynomials.Outer
 public import LeanSmallProblems.HomPolynomials.Deck
+public import LeanSmallProblems.HomPolynomials.Lift
+public import LeanSmallProblems.HomPolynomials.LiftBand
+public import LeanSmallProblems.HomPolynomials.LiftMoment
+public import LeanSmallProblems.HomPolynomials.LeafIncidence
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
