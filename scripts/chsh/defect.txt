@@ -1,0 +1,295 @@
+@CHSH.Quantum.Shared.Unified.cancel_iff.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (T : Finset.{u_1} (I → ℝ))
+  (a b : I → ℝ),
+  CHSH.Quantum.Shared.Unified.Pass.{u_1} (CHSH.Quantum.Shared.Unified.cancel.{u_1} T a) b ↔
+    ∃ t,
+      LE.le.{0} 0 t ∧
+        CHSH.Quantum.Shared.Unified.Pass.{u_1} T (HSub.hSub.{u_1, u_1, u_1} b (HSMul.hSMul.{0, u_1, u_1} t a))
+'CHSH.Quantum.Shared.Unified.cancel_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.cancel_preserves.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I]
+  (T : Finset.{u_1} (I → ℝ)) (a : I → ℝ) (P : (I → ℝ) → Prop),
+  (∀ (w : I → ℝ), Membership.mem.{u_1, u_1} T w → P w) →
+    (∀ (u v : I → ℝ) (s t : ℝ),
+        LE.le.{0} 0 s →
+          LE.le.{0} 0 t →
+            P u → P v → P (HAdd.hAdd.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} s u) (HSMul.hSMul.{0, u_1, u_1} t v))) →
+      ∀ (w : I → ℝ),
+        Membership.mem.{u_1, u_1} (CHSH.Quantum.Shared.Unified.cancel.{u_1} T a) w →
+          P w ∧ LE.le.{0} (dotProduct.{0, u_1} w a) 0
+'CHSH.Quantum.Shared.Unified.cancel_preserves' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.eliminate.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] (A : J → I → ℝ) (s : Finset.{u_2} J)
+  (T : Finset.{u_1} (I → ℝ)) (P : (I → ℝ) → Prop),
+  (∀ (w : I → ℝ), Membership.mem.{u_1, u_1} T w → P w) →
+    (∀ (u v : I → ℝ) (c d : ℝ),
+        LE.le.{0} 0 c →
+          LE.le.{0} 0 d →
+            P u → P v → P (HAdd.hAdd.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} c u) (HSMul.hSMul.{0, u_1, u_1} d v))) →
+      ∃ U,
+        (∀ (w : I → ℝ),
+            Membership.mem.{u_1, u_1} U w →
+              P w ∧ ∀ (j : J), Membership.mem.{u_2, u_2} s j → LE.le.{0} (dotProduct.{0, u_1} w (A j)) 0) ∧
+          ∀ (b : I → ℝ),
+            CHSH.Quantum.Shared.Unified.Pass.{u_1} U b ↔
+              ∃ x,
+                LE.le.{u_2} 0 x ∧
+                  CHSH.Quantum.Shared.Unified.Pass.{u_1} T
+                    (HSub.hSub.{u_1, u_1, u_1} b (∑ j ∈ s, HSMul.hSMul.{0, u_1, u_1} (x j) (A j)))
+'CHSH.Quantum.Shared.Unified.eliminate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.finite_prices.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] (A : J → I → ℝ) (s : Finset.{u_2} J),
+  ∃ U,
+    (∀ (w : I → ℝ),
+        Membership.mem.{u_1, u_1} U w →
+          LE.le.{u_1} 0 w ∧ ∀ (j : J), Membership.mem.{u_2, u_2} s j → LE.le.{0} (dotProduct.{0, u_1} w (A j)) 0) ∧
+      ∀ (b : I → ℝ),
+        CHSH.Quantum.Shared.Unified.Pass.{u_1} U b ↔
+          ∃ x, LE.le.{u_2} 0 x ∧ LE.le.{u_1} b (∑ j ∈ s, HSMul.hSMul.{0, u_1, u_1} (x j) (A j))
+'CHSH.Quantum.Shared.Unified.finite_prices' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.feasible_iff.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] (A : J → I → ℝ) (s : Finset.{u_2} J) (b : I → ℝ),
+  (∃ x, LE.le.{u_2} 0 x ∧ LE.le.{u_1} b (∑ j ∈ s, HSMul.hSMul.{0, u_1, u_1} (x j) (A j))) ↔
+    ∀ (w : I → ℝ),
+      LE.le.{u_1} 0 w →
+        (∀ (j : J), Membership.mem.{u_2, u_2} s j → LE.le.{0} (dotProduct.{0, u_1} w (A j)) 0) →
+          LE.le.{0} (dotProduct.{0, u_1} w b) 0
+'CHSH.Quantum.Shared.Unified.feasible_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.finite_eq_prices.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I] (A : J → I → ℝ) (s : Finset.{u_2} J),
+  ∃ U,
+    ∀ (b : I → ℝ),
+      CHSH.Quantum.Shared.Unified.Pass.{u_1} U b ↔
+        ∃ x, LE.le.{u_2} 0 x ∧ Eq.{u_1 + 1} b (∑ j ∈ s, HSMul.hSMul.{0, u_1, u_1} (x j) (A j))
+'CHSH.Quantum.Shared.Unified.finite_eq_prices' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.support_prices.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_1} I]
+  (A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)) (s : Finset.{u_2} J),
+  ∃ U, ∀ (b : I → ℝ), CHSH.Quantum.Shared.Unified.Pass.{u_1} U b ↔ CHSH.Quantum.Shared.Unified.Fills.{u_1, u_2} A s b
+'CHSH.Quantum.Shared.Unified.support_prices' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.finite_chambers.{u_1, u_2,
+    u_3} : ∀ {I : Type u_2} {J : Type u_3} [inst : Fintype.{u_2} I] [Finite.{u_3 + 1} J]
+  (A : LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)),
+  ∃ T,
+    ∀ {L : Type u_1} [inst_2 : Fintype.{u_1} L] (p : L → I → ℝ),
+      (∀ (w : I → ℝ),
+          Membership.mem.{u_2, u_2} T w →
+            (∀ (k : L), LE.le.{0} (dotProduct.{0, u_2} w (p k)) 0) ∨
+              ∀ (k : L), LE.le.{0} 0 (dotProduct.{0, u_2} w (p k))) →
+        CHSH.Quantum.Shared.Unified.CommonSupport.{u_2, u_3, u_1} A p
+'CHSH.Quantum.Shared.Unified.finite_chambers' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.remove_step.{u_1} : ∀ {J : Type u_1} {s : Finset.{u_1} J} {x y : J → ℝ} {t : ℝ},
+  LE.le.{u_1} 0 x →
+    LE.le.{u_1} 0 y →
+      CHSH.Quantum.Shared.Unified.Within.{u_1} s y →
+        LE.le.{0} 0 t →
+          ∃ c,
+            LE.le.{0} 0 c ∧
+              LE.le.{0} c t ∧
+                LE.le.{u_1} (HSMul.hSMul.{0, u_1, u_1} c y) x ∧
+                  (Eq.{1} c t ∨
+                    ∃ j,
+                      Membership.mem.{u_1, u_1} s j ∧
+                        Eq.{1} (HSub.hSub.{u_1, u_1, u_1} x (HSMul.hSMul.{0, u_1, u_1} c y) j) 0)
+'CHSH.Quantum.Shared.Unified.remove_step' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.split_lift.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype.{u_3} K]
+  {A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)} {p : K → I → ℝ} [Nonempty.{u_3 + 1} K],
+  CHSH.Quantum.Shared.Unified.CommonSupport.{u_1, u_2, u_3} A p →
+    ∀ (s : Finset.{u_2} J) (x : J → ℝ) (t : ℝ),
+      LE.le.{u_2} 0 x →
+        CHSH.Quantum.Shared.Unified.Within.{u_2} s x →
+          LE.le.{0} 0 t →
+            Eq.{u_1 + 1} (A x) (HSMul.hSMul.{0, u_1, u_1} t (∑ k, p k)) →
+              ∃ f,
+                (∀ (k : K), LE.le.{u_2} 0 (f k) ∧ Eq.{u_1 + 1} (A (f k)) (HSMul.hSMul.{0, u_1, u_1} t (p k))) ∧
+                  Eq.{u_2 + 1} (∑ k, f k) x
+'CHSH.Quantum.Shared.Unified.split_lift' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.exact_split_iff.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype.{u_3} K]
+  {A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)} {p : K → I → ℝ} [Finite.{u_2 + 1} J]
+  [Nonempty.{u_3 + 1} K],
+  CHSH.Quantum.Shared.Unified.CommonSupport.{u_1, u_2, u_3} A p ↔
+    ∀ (x : J → ℝ),
+      LE.le.{u_2} 0 x →
+        Eq.{u_1 + 1} (A x) (∑ k, p k) →
+          ∃ f, (∀ (k : K), LE.le.{u_2} 0 (f k) ∧ Eq.{u_1 + 1} (A (f k)) (p k)) ∧ Eq.{u_2 + 1} (∑ k, f k) x
+'CHSH.Quantum.Shared.Unified.exact_split_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.finite_codes.{u_1, u_2,
+    u_3} : ∀ {I : Type u_2} {J : Type u_3} [Finite.{u_2 + 1} I] [Finite.{u_3 + 1} J]
+  (A : LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)),
+  ∃ n code,
+    ∀ {L : Type u_1} [inst : Fintype.{u_1} L] [Nonempty.{u_1 + 1} L] (b : L → I → ℝ),
+      (∀ (i j : L), Eq.{1} (code (b i)) (code (b j))) →
+        ∀ (x : J → ℝ),
+          LE.le.{u_3} 0 x →
+            Eq.{u_2 + 1} (A x) (∑ i, b i) →
+              ∃ f, (∀ (i : L), LE.le.{u_3} 0 (f i) ∧ Eq.{u_2 + 1} (A (f i)) (b i)) ∧ Eq.{u_3 + 1} (∑ i, f i) x
+'CHSH.Quantum.Shared.Unified.finite_codes' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.book_nonneg.{u_1,
+    u_2} : ∀ {I : Type u_1} {Z : Type u_2} {M : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (Z → ℝ) (I → ℝ)}
+  (b : I → ℝ) {q : Z → ℝ}, LE.le.{u_2} 0 q → LE.le.{max u_1 u_2} 0 (CHSH.Quantum.Shared.Unified.book.{u_1, u_2} M b q)
+'CHSH.Quantum.Shared.Unified.book_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.account_book.{u_1,
+    u_2} : ∀ {I : Type u_1} {Z : Type u_2} (M : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (Z → ℝ) (I → ℝ))
+  (b : I → ℝ) (q : Z → ℝ),
+  Eq.{u_1 + 1} ((CHSH.Quantum.Shared.Unified.account.{u_1, u_2} M) (CHSH.Quantum.Shared.Unified.book.{u_1, u_2} M b q))
+    b
+'CHSH.Quantum.Shared.Unified.account_book' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.book_total.{u_1,
+    u_2} : ∀ {I : Type u_1} {Z : Type u_2} (M : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (Z → ℝ) (I → ℝ))
+  (b : I → ℝ) (q : Z → ℝ) (i : I),
+  Eq.{1}
+    (HAdd.hAdd.{0, 0, 0}
+      (CHSH.Quantum.Shared.Unified.debt.{u_1, u_2} (CHSH.Quantum.Shared.Unified.book.{u_1, u_2} M b q) i)
+      (CHSH.Quantum.Shared.Unified.extra.{u_1, u_2} (CHSH.Quantum.Shared.Unified.book.{u_1, u_2} M b q) i))
+    (abs.{0} (HSub.hSub.{0, 0, 0} (b i) (M q i)))
+'CHSH.Quantum.Shared.Unified.book_total' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.book_split.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {Z : Type u_2} {K : Type u_3}
+  {M : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (Z → ℝ) (I → ℝ)} [inst : Fintype.{u_3} K] {p : K → I → ℝ},
+  (∀ (x : CHSH.Quantum.Shared.Unified.Ledger.{u_2, u_1} Z I → ℝ),
+      LE.le.{max u_1 u_2} 0 x →
+        Eq.{u_1 + 1} ((CHSH.Quantum.Shared.Unified.account.{u_1, u_2} M) x) (∑ k, p k) →
+          ∃ f,
+            (∀ (k : K),
+                LE.le.{max u_1 u_2} 0 (f k) ∧
+                  Eq.{u_1 + 1} ((CHSH.Quantum.Shared.Unified.account.{u_1, u_2} M) (f k)) (p k)) ∧
+              Eq.{max (u_1 + 1) (u_2 + 1)} (∑ k, f k) x) →
+    CHSH.Quantum.Shared.Unified.NoCancellation.{u_1, u_2, u_3} M p
+'CHSH.Quantum.Shared.Unified.book_split' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.atomic_codes.{u_1, u_2,
+    u_3} : ∀ {I : Type u_2} {Z : Type u_3} [Finite.{u_2 + 1} I] [Finite.{u_3 + 1} Z]
+  (M : LinearMap.{0, 0, u_3, u_2} (RingHom.id.{0} ℝ) (Z → ℝ) (I → ℝ)),
+  ∃ n code,
+    ∀ {L : Type u_1} [inst : Fintype.{u_1} L] [Nonempty.{u_1 + 1} L] (p : L → I → ℝ),
+      (∀ (i j : L), Eq.{1} (code (p i)) (code (p j))) → CHSH.Quantum.Shared.Unified.NoCancellation.{u_2, u_3, u_1} M p
+'CHSH.Quantum.Shared.Unified.atomic_codes' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.merge_lower.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {Z : Type u_2} {K : Type u_3} [inst : Fintype.{u_3} K]
+  (M : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (Z → ℝ) (I → ℝ)) (p : K → I → ℝ) (r : K → Z → ℝ) (i : I),
+  LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} ((∑ k, p k) i) (M (∑ k, r k) i)))
+    (∑ k, abs.{0} (HSub.hSub.{0, 0, 0} (p k i) (M (r k) i)))
+'CHSH.Quantum.Shared.Unified.merge_lower' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.merged_feasible_iff.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {Z : Type u_2} {K : Type u_3}
+  {M : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (Z → ℝ) (I → ℝ)} [inst : Fintype.{u_3} K] {p : K → I → ℝ},
+  CHSH.Quantum.Shared.Unified.NoCancellation.{u_1, u_2, u_3} M p →
+    ∀ (q : Z → ℝ) (E : I → ℝ),
+      (LE.le.{u_2} 0 q ∧ ∀ (i : I), LE.le.{0} (abs.{0} (HSub.hSub.{0, 0, 0} ((∑ k, p k) i) (M q i))) (E i)) ↔
+        ∃ r,
+          (∀ (k : K), LE.le.{u_2} 0 (r k)) ∧
+            Eq.{u_2 + 1} (∑ k, r k) q ∧
+              ∀ (i : I), LE.le.{0} (∑ k, abs.{0} (HSub.hSub.{0, 0, 0} (p k i) (M (r k) i))) (E i)
+'CHSH.Quantum.Shared.Unified.merged_feasible_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.menu_lift.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {Z : Type u_2} {K : Type u_3}
+  {M : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (Z → ℝ) (I → ℝ)} [inst : Fintype.{u_3} K] {B : K → Type u_4}
+  [inst_1 : (k : K) → Fintype.{u_4} (B k)] (p : (k : K) → B k → I → ℝ),
+  (∀ (k : K), CHSH.Quantum.Shared.Unified.NoCancellation.{u_1, u_2, u_4} M (p k)) →
+    ∀ (q : K → Z → ℝ),
+      (∀ (k : K), LE.le.{u_2} 0 (q k)) →
+        ∃ r,
+          (∀ (k : K) (b : B k), LE.le.{u_2} 0 (r k b)) ∧
+            Eq.{u_2 + 1} (∑ k, ∑ b, r k b) (∑ k, q k) ∧
+              ∀ (i : I),
+                Eq.{1} (∑ k, ∑ b, abs.{0} (HSub.hSub.{0, 0, 0} (p k b i) (M (r k b) i)))
+                  (∑ k, abs.{0} (HSub.hSub.{0, 0, 0} ((∑ b, p k b) i) (M (q k) i)))
+'CHSH.Quantum.Shared.Unified.menu_lift' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.outside_nonneg.{u_1} : ∀ {J : Type u_1} [inst : Fintype.{u_1} J] (s : Finset.{u_1} J)
+  {x : J → ℝ}, LE.le.{u_1} 0 x → LE.le.{0} 0 ((CHSH.Quantum.Shared.Unified.outside.{u_1} s) x)
+'CHSH.Quantum.Shared.Unified.outside_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.outside_zero.{u_1} : ∀ {J : Type u_1} [inst : Fintype.{u_1} J] (s : Finset.{u_1} J)
+  {x : J → ℝ},
+  LE.le.{u_1} 0 x →
+    (Eq.{1} ((CHSH.Quantum.Shared.Unified.outside.{u_1} s) x) 0 ↔ CHSH.Quantum.Shared.Unified.Within.{u_1} s x)
+'CHSH.Quantum.Shared.Unified.outside_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.closed_costs.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [Finite.{u_1 + 1} I] [Finite.{u_2 + 1} J]
+  (A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ))
+  (c : LinearMap.{0, 0, u_2, 0} (RingHom.id.{0} ℝ) (J → ℝ) ℝ) (b : I → ℝ),
+  IsClosed.{0} (CHSH.Quantum.Shared.Unified.costs.{u_1, u_2} A c b)
+'CHSH.Quantum.Shared.Unified.closed_costs' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.minOutside_nonneg.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_2} J]
+  (A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)) (s : Finset.{u_2} J) (b : I → ℝ),
+  LE.le.{0} 0 (CHSH.Quantum.Shared.Unified.minOutside.{u_1, u_2} A s b)
+'CHSH.Quantum.Shared.Unified.minOutside_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.minOutside_le.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_2} J]
+  {A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)} {b : I → ℝ} (s : Finset.{u_2} J) {x : J → ℝ},
+  LE.le.{u_2} 0 x →
+    Eq.{u_1 + 1} (A x) b →
+      LE.le.{0} (CHSH.Quantum.Shared.Unified.minOutside.{u_1, u_2} A s b)
+        ((CHSH.Quantum.Shared.Unified.outside.{u_2} s) x)
+'CHSH.Quantum.Shared.Unified.minOutside_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.minOutside_attained.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_2} J]
+  {A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)} {b : I → ℝ} [Finite.{u_1 + 1} I]
+  (s : Finset.{u_2} J),
+  CHSH.Quantum.Shared.Unified.Fills.{u_1, u_2} A Finset.univ.{u_2} b →
+    ∃ x,
+      LE.le.{u_2} 0 x ∧
+        Eq.{u_1 + 1} (A x) b ∧
+          Eq.{1} ((CHSH.Quantum.Shared.Unified.outside.{u_2} s) x)
+            (CHSH.Quantum.Shared.Unified.minOutside.{u_1, u_2} A s b)
+'CHSH.Quantum.Shared.Unified.minOutside_attained' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.minOutside_zero.{u_1,
+    u_2} : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype.{u_2} J]
+  {A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)} {b : I → ℝ} [Finite.{u_1 + 1} I]
+  (s : Finset.{u_2} J),
+  CHSH.Quantum.Shared.Unified.Fills.{u_1, u_2} A Finset.univ.{u_2} b →
+    (Eq.{1} (CHSH.Quantum.Shared.Unified.minOutside.{u_1, u_2} A s b) 0 ↔
+      CHSH.Quantum.Shared.Unified.Fills.{u_1, u_2} A s b)
+'CHSH.Quantum.Shared.Unified.minOutside_zero' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.fills_add.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype.{u_2} J]
+  {A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)} [inst_1 : Fintype.{u_3} K] {p : K → I → ℝ},
+  (∀ (k : K), CHSH.Quantum.Shared.Unified.Fills.{u_1, u_2} A Finset.univ.{u_2} (p k)) →
+    CHSH.Quantum.Shared.Unified.Fills.{u_1, u_2} A Finset.univ.{u_2} (∑ k, p k)
+'CHSH.Quantum.Shared.Unified.fills_add' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.cost_subadditive.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype.{u_2} J]
+  {A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)} [inst_1 : Fintype.{u_3} K] {p : K → I → ℝ}
+  [Finite.{u_1 + 1} I] (s : Finset.{u_2} J),
+  (∀ (k : K), CHSH.Quantum.Shared.Unified.Fills.{u_1, u_2} A Finset.univ.{u_2} (p k)) →
+    LE.le.{0} (CHSH.Quantum.Shared.Unified.minOutside.{u_1, u_2} A s (∑ k, p k))
+      (∑ k, CHSH.Quantum.Shared.Unified.minOutside.{u_1, u_2} A s (p k))
+'CHSH.Quantum.Shared.Unified.cost_subadditive' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.defect_sum.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype.{u_2} J] [inst_1 : Fintype.{u_3} K]
+  (A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)) (p : K → I → ℝ),
+  Eq.{1} (CHSH.Quantum.Shared.Unified.defect.{u_1, u_2, u_3} A p)
+    (∑ s,
+      HSub.hSub.{0, 0, 0} (∑ k, CHSH.Quantum.Shared.Unified.minOutside.{u_1, u_2} A s (p k))
+        (CHSH.Quantum.Shared.Unified.minOutside.{u_1, u_2} A s (∑ k, p k)))
+'CHSH.Quantum.Shared.Unified.defect_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.defect_nonneg.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype.{u_2} J]
+  {A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)} [inst_1 : Fintype.{u_3} K] {p : K → I → ℝ}
+  [Finite.{u_1 + 1} I],
+  (∀ (k : K), CHSH.Quantum.Shared.Unified.Fills.{u_1, u_2} A Finset.univ.{u_2} (p k)) →
+    LE.le.{0} 0 (CHSH.Quantum.Shared.Unified.defect.{u_1, u_2, u_3} A p)
+'CHSH.Quantum.Shared.Unified.defect_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.defect_zero_iff.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {J : Type u_2} {K : Type u_3} [inst : Fintype.{u_2} J]
+  {A : LinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) (J → ℝ) (I → ℝ)} [inst_1 : Fintype.{u_3} K] {p : K → I → ℝ}
+  [Finite.{u_1 + 1} I] [Nonempty.{u_3 + 1} K],
+  (∀ (k : K), CHSH.Quantum.Shared.Unified.Fills.{u_1, u_2} A Finset.univ.{u_2} (p k)) →
+    (Eq.{1} (CHSH.Quantum.Shared.Unified.defect.{u_1, u_2, u_3} A p) 0 ↔
+      CHSH.Quantum.Shared.Unified.CommonSupport.{u_1, u_2, u_3} A p)
+'CHSH.Quantum.Shared.Unified.defect_zero_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.support_of_exact.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype.{u_2} K] {Z : Type u_3}
+  {M : LinearMap.{0, 0, u_3, u_1} (RingHom.id.{0} ℝ) (Z → ℝ) (I → ℝ)} {p : K → I → ℝ},
+  CHSH.Quantum.Shared.Unified.NoCancellation.{u_1, u_3, u_2} M p →
+    CHSH.Quantum.Shared.Unified.CommonSupport.{u_1, max u_3 u_1, u_2} (CHSH.Quantum.Shared.Unified.account.{u_1, u_3} M)
+      p
+'CHSH.Quantum.Shared.Unified.support_of_exact' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.Unified.tv_defect_zero_iff.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype.{u_2} K] {Z : Type u_3}
+  {M : LinearMap.{0, 0, u_3, u_1} (RingHom.id.{0} ℝ) (Z → ℝ) (I → ℝ)} [inst_1 : Fintype.{u_1} I]
+  [inst_2 : Fintype.{u_3} Z] [Nonempty.{u_2 + 1} K] (p : K → I → ℝ),
+  Eq.{1}
+      (CHSH.Quantum.Shared.Unified.defect.{u_1, max u_3 u_1, u_2} (CHSH.Quantum.Shared.Unified.account.{u_1, u_3} M) p)
+      0 ↔
+    CHSH.Quantum.Shared.Unified.NoCancellation.{u_1, u_3, u_2} M p
+'CHSH.Quantum.Shared.Unified.tv_defect_zero_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
