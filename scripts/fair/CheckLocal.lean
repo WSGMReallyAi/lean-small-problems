@@ -1,0 +1,37 @@
+import LeanSmallProblems.FairLocalBarrier
+
+#print axioms FairMany.Local.calm.small
+#print axioms FairMany.Local.occupied
+#print axioms FairMany.Local.trapped
+#print axioms FairMany.Local.some_short
+#print axioms FairMany.Local.common_kernel
+#print axioms FairMany.Local.dense
+#print axioms FairMany.Local.two
+#print axioms FairMany.Local.packing
+#print axioms FairMany.Local.complete_layer
+#print axioms FairMany.Local.contested.lock
+#print axioms FairMany.Local.obstruction
+#print axioms FairMany.Local.fail_short
+#print axioms FairMany.Local.fail_long
+#print axioms FairMany.Local.intersect
+#print axioms FairMany.Local.at_contested
+#print axioms FairMany.Local.at_point
+#print axioms FairMany.Local.test.down
+#print axioms FairMany.Local.guarantee
+#print axioms FairMany.Local.intersecting
+#print axioms FairMany.Local.twice
+#print axioms FairMany.Local.peel_iff
+#print axioms FairMany.Local.rank_iff
+#print axioms FairMany.Local.of_peelable
+#print axioms FairMany.Local.Example.count
+#print axioms FairMany.Local.Example.good
+#print axioms FairMany.Local.Example.no_rank
+#print axioms FairMany.Local.Example.unlocked
+#print axioms FairMany.Local.Example.grows
+#print axioms FairMany.Local.Example.essential
+#print axioms FairMany.Local.Example.disjoint_blocks
+#print axioms FairMany.Local.Example.fair
+#print axioms FairMany.Local.Example.lower
+#print axioms FairMany.Local.Example.fixed
+#print axioms FairMany.Local.Example.stuck
+#print axioms FairMany.Local.Example.uncontested
