@@ -104,5 +104,18 @@ public import LeanSmallProblems.Erdos677.DirectionGap
 public import LeanSmallProblems.Erdos677.CofactorHeight
 public import LeanSmallProblems.Erdos677.Escape
 public import LeanSmallProblems.Erdos677.MissingRows
+public import LeanSmallProblems.Erdos677.LocalSample
+public import LeanSmallProblems.Erdos677.Exclusive
+public import LeanSmallProblems.Erdos677.ExclusiveTest
+public import LeanSmallProblems.Erdos677.GapFamily
+public import LeanSmallProblems.Erdos677.BinomialRate
+public import LeanSmallProblems.Erdos677.DirectionSieve
+public import LeanSmallProblems.Erdos677.FareyCost
+public import LeanSmallProblems.Erdos677.DirectionCost
+public import LeanSmallProblems.Erdos677.SieveGrowth
+public import LeanSmallProblems.Erdos677.SieveHeight
+public import LeanSmallProblems.Erdos677.DirectionDistance
+public import LeanSmallProblems.Erdos677.JointDistance
+public import LeanSmallProblems.Erdos677.ExponentialDeficit
 
 /-! Erdős 677 全部专题模块的统一入口。 -/
