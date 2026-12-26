@@ -260,6 +260,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[两输入表中的迹恢复](chsh-sign-trace.md)（[14 页 PDF](chsh-sign-trace.pdf)）。在 x=√2−1 上，z=1+V/(dπ)，(1−π)/π≥√(k+(1−k)/z)。极分解与严格凸性给同时取等时 ΣRᵢ=zI。任意交织子恢复迹，2C₋MᵢC₋ 恢复投影。有限维闭包的必要性用全算子列、谱切片，反向用两份相近的纯化。接 KRS、Musat–Rørdam、Gao–Yu–Zhi 得 (2,6)×7 非空间极限及 (2,17)×18 严格分离。Yang–Qian 2612.25533v1 §8 已有另一菜单上的同步投影，不主张首次。新证明均纸笔。继续接入删行预算。
+
 [弦估计形式化](../LeanSmallProblems/CHSH/SharedSignChord.lean)（[审计](../scripts/chsh/sign-chord.txt)）。SharedSignCommutator、SharedSignChord 的 22 条均由 Lake 构建，逐条公理检查至多三标准公理，leanchecker 重放两模块。Lean LSP MCP 用过 lean_diagnostic_messages，已改长行，退出有传输清理警告，最终以 CLI 独立构建为准。仅投影族的交换子调整、收缩与接触式，尚未形式化其在联合圆盘上的全部应用。
 
 [联合圆盘有限达界](chsh-sign-plateau.md)（[10 页 PDF](chsh-sign-plateau.pdf)）。逐字母饱和固定两组质量、E 与 J。对中心负分量的子空间补投影 Rᵢ 引入 Rᵢ−α[ΣRⱼ,Rᵢ]，以收缩证明所有 n≥2 的相邻弦约束。五字母时 V/2 还需保留该弦的下界。混合至多两种有 1–3 个正组字母的纯化补零策略即精确实现。有限维与交换达界判据相同。新证明为纸笔，待独立复核。
