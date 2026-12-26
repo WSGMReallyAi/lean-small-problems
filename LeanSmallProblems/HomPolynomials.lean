@@ -55,6 +55,7 @@ public import LeanSmallProblems.HomPolynomials.MomentGraph
 public import LeanSmallProblems.HomPolynomials.Cover
 public import LeanSmallProblems.HomPolynomials.Slice
 public import LeanSmallProblems.HomPolynomials.Outer
+public import LeanSmallProblems.HomPolynomials.Deck
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
