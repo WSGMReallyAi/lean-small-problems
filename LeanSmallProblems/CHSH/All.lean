@@ -162,3 +162,4 @@ public import LeanSmallProblems.CHSH.SharedRectangleBasis
 public import LeanSmallProblems.CHSH.SharedRectangleBalance
 public import LeanSmallProblems.CHSH.SharedRectangleEliminate
 public import LeanSmallProblems.CHSH.SharedRectangleMoment
+public import LeanSmallProblems.CHSH.SharedBellBalance

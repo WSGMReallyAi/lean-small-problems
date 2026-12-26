@@ -1,0 +1,177 @@
+@CHSH.Quantum.Shared.BellBalance.dominate.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ) (x : K → ℝ)
+  (i : K),
+  LE.le.{0} (abs.{0} (CHSH.Quantum.Shared.BellBalance.act.{u_1} J x i))
+    (CHSH.Quantum.Shared.BellBalance.act.{u_1} (CHSH.Quantum.Shared.BellBalance.mag.{u_1} J) (fun j => abs.{0} (x j)) i)
+'CHSH.Quantum.Shared.BellBalance.dominate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.total.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ),
+  CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} J →
+    ∀ (x : K → ℝ),
+      (∀ (j : K), LE.le.{0} 0 (x j)) →
+        LE.le.{0} (∑ i, CHSH.Quantum.Shared.BellBalance.act.{u_1} (CHSH.Quantum.Shared.BellBalance.mag.{u_1} J) x i)
+          (HDiv.hDiv.{0, 0, 0} (∑ j, x j) 2)
+'CHSH.Quantum.Shared.BellBalance.total' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.contraction.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ),
+  CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} J →
+    ∀ (x : K → ℝ),
+      LE.le.{0} (CHSH.Quantum.Shared.BellBalance.size.{u_1} (CHSH.Quantum.Shared.BellBalance.act.{u_1} J x))
+        (HDiv.hDiv.{0, 0, 0} (CHSH.Quantum.Shared.BellBalance.size.{u_1} x) 2)
+'CHSH.Quantum.Shared.BellBalance.contraction' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.injective.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ),
+  CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} J →
+    Function.Injective.{u_1 + 1, u_1 + 1} ⇑(CHSH.Quantum.Shared.BellBalance.system.{u_1} J)
+'CHSH.Quantum.Shared.BellBalance.injective' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.solve_unique.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ),
+  CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} J →
+    ∀ (r : K → ℝ),
+      ExistsUnique.{u_1 + 1} fun x =>
+        ∀ (i : K), Eq.{1} (HSub.hSub.{0, 0, 0} (x i) (CHSH.Quantum.Shared.BellBalance.act.{u_1} J x i)) (r i)
+'CHSH.Quantum.Shared.BellBalance.solve_unique' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.mag_bound.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ),
+  CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} J →
+    CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} (CHSH.Quantum.Shared.BellBalance.mag.{u_1} J)
+'CHSH.Quantum.Shared.BellBalance.mag_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.nonneg_solution.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ),
+  CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} J →
+    ∀ (x r : K → ℝ),
+      (∀ (i : K), LE.le.{0} 0 (r i)) →
+        (∀ (i : K),
+            Eq.{1}
+              (HSub.hSub.{0, 0, 0} (x i)
+                (CHSH.Quantum.Shared.BellBalance.act.{u_1} (CHSH.Quantum.Shared.BellBalance.mag.{u_1} J) x i))
+              (r i)) →
+          ∀ (i : K), LE.le.{0} 0 (x i)
+'CHSH.Quantum.Shared.BellBalance.nonneg_solution' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.control.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ),
+  CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} J →
+    ∀ (r : K → ℝ),
+      ∃ H x,
+        (∀ (i : K), LE.le.{0} 0 (H i)) ∧
+          (∀ (i : K), LE.le.{0} (abs.{0} (x i)) (H i)) ∧
+            (∀ (i : K), Eq.{1} (HAdd.hAdd.{0, 0, 0} (x i) (CHSH.Quantum.Shared.BellBalance.act.{u_1} J H i)) (r i)) ∧
+              LE.le.{0} (∑ i, H i) (HMul.hMul.{0, 0, 0} 2 (CHSH.Quantum.Shared.BellBalance.size.{u_1} r))
+'CHSH.Quantum.Shared.BellBalance.control' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.realize.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ),
+  CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} J →
+    ∀ {κ : ℝ},
+      LT.lt.{0} 0 κ →
+        ∀ (r : K → ℝ),
+          ∃ w σ,
+            (∀ (i : K), LE.le.{0} 0 (w i)) ∧
+              (∀ (i : K), LE.le.{0} (abs.{0} (σ i)) 1) ∧
+                (∀ (i : K),
+                    Eq.{1}
+                      (HMul.hMul.{0, 0, 0} κ
+                        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (w i) (σ i))
+                          (CHSH.Quantum.Shared.BellBalance.act.{u_1} J w i)))
+                      (r i)) ∧
+                  LE.le.{0} (∑ i, w i)
+                    (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (CHSH.Quantum.Shared.BellBalance.size.{u_1} r)) κ)
+'CHSH.Quantum.Shared.BellBalance.realize' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.BellBalance.measurement : ∀ (t σ : ℝ),
+  LE.le.{0} (abs.{0} σ) 1 →
+    LE.le.{0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HPow.hPow.{0, 0, 0}
+          (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} t 2))
+            (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} t 2)))
+          2)
+        (HPow.hPow.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} σ
+            (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t) (HAdd.hAdd.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} t 2))))
+          2))
+      1
+'CHSH.Quantum.Shared.BellBalance.measurement' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.kappa_bound : ∀ {s : ℝ},
+  LE.le.{0} 1 s →
+    LT.lt.{0} 0 (CHSH.Quantum.Shared.BellBalance.kappa (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s))) ∧
+      LE.le.{0} 1
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 5 s)
+          (CHSH.Quantum.Shared.BellBalance.kappa (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s))))
+'CHSH.Quantum.Shared.BellBalance.kappa_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.sparse_bound.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ) {s : ℝ},
+  LT.lt.{0} 0 s →
+    ∀ (S : K → Finset.{u_1} K),
+      (∀ (j : K), LE.le.{0} (↑(Finset.card.{u_1} (S j))) s) →
+        (∀ (i j : K), i ∉ S j → Eq.{1} (J i j) 0) →
+          (∀ (i j : K), LE.le.{0} (abs.{0} (J i j)) (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s))) →
+            CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} J
+'CHSH.Quantum.Shared.BellBalance.sparse_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.branch_weight.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] {s n δ : ℝ},
+  LE.le.{0} 1 s →
+    LE.le.{0} 1 n →
+      LE.le.{0} 0 δ →
+        ∀ {r : K → ℝ},
+          LE.le.{0} (CHSH.Quantum.Shared.BellBalance.size.{u_1} r)
+              (HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 s) n) (HAdd.hAdd.{0, 0, 0} n 1)) δ) →
+            ∀ {w : K → ℝ},
+              LE.le.{0} (∑ i, w i)
+                  (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (CHSH.Quantum.Shared.BellBalance.size.{u_1} r))
+                    (CHSH.Quantum.Shared.BellBalance.kappa (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s)))) →
+                LE.le.{0} (∑ i, w i)
+                  (HMul.hMul.{0, 0, 0}
+                    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 20 (HPow.hPow.{0, 0, 0} s 2)) n)
+                      (HAdd.hAdd.{0, 0, 0} n 1))
+                    δ)
+'CHSH.Quantum.Shared.BellBalance.branch_weight' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.mass_budget : ∀ {s n δ η W : ℝ},
+  LE.le.{0} 1 s →
+    LE.le.{0} 1 n →
+      LE.le.{0} 0 δ →
+        LE.le.{0} δ
+            (HDiv.hDiv.{0, 0, 0} η
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} s 2)) n)
+                (HAdd.hAdd.{0, 0, 0} n 1))) →
+          LE.le.{0} W
+              (HMul.hMul.{0, 0, 0}
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 20 (HPow.hPow.{0, 0, 0} s 2)) n)
+                  (HAdd.hAdd.{0, 0, 0} n 1))
+                δ) →
+            LE.le.{0}
+              (HAdd.hAdd.{0, 0, 0}
+                (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} n δ)
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} s (HAdd.hAdd.{0, 0, 0} n 1)) δ))
+                (HDiv.hDiv.{0, 0, 0} W 2))
+              η
+'CHSH.Quantum.Shared.BellBalance.mass_budget' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.subtree_l1.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K]
+  [inst_1 : DecidableEq.{u_1 + 1} K] (v : K → ℝ) {a : ℝ},
+  LE.le.{0} (∑ i, max.{0} (v i) 0) a →
+    LE.le.{0} (∑ i, max.{0} (Neg.neg.{0} (v i)) 0) a →
+      ∀ (b : K),
+        LE.le.{0} (∑ i, abs.{0} (HSub.hSub.{0, 0, 0} (v i) (ite.{1} (Eq.{u_1 + 1} i b) (∑ j, v j) 0)))
+          (HMul.hMul.{0, 0, 0} 2 a)
+'CHSH.Quantum.Shared.BellBalance.subtree_l1' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BellBalance.construction_budget.{u_1} : ∀ {K : Type u_1} [inst : Fintype.{u_1} K] (J : K → K → ℝ),
+  CHSH.Quantum.Shared.BellBalance.ColBound.{u_1} J →
+    ∀ {s n δ η : ℝ},
+      LE.le.{0} 1 s →
+        LE.le.{0} 1 n →
+          LE.le.{0} 0 δ →
+            LE.le.{0} δ
+                (HDiv.hDiv.{0, 0, 0} η
+                  (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 12 (HPow.hPow.{0, 0, 0} s 2)) n)
+                    (HAdd.hAdd.{0, 0, 0} n 1))) →
+              ∀ (r : K → ℝ),
+                LE.le.{0} (CHSH.Quantum.Shared.BellBalance.size.{u_1} r)
+                    (HMul.hMul.{0, 0, 0}
+                      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 s) n) (HAdd.hAdd.{0, 0, 0} n 1))
+                      δ) →
+                  ∃ w σ,
+                    (∀ (i : K), LE.le.{0} 0 (w i)) ∧
+                      (∀ (i : K), LE.le.{0} (abs.{0} (σ i)) 1) ∧
+                        (∀ (i : K),
+                            Eq.{1}
+                              (HMul.hMul.{0, 0, 0}
+                                (CHSH.Quantum.Shared.BellBalance.kappa
+                                  (HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 s)))
+                                (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (w i) (σ i))
+                                  (CHSH.Quantum.Shared.BellBalance.act.{u_1} J w i)))
+                              (r i)) ∧
+                          LE.le.{0}
+                            (HAdd.hAdd.{0, 0, 0}
+                              (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} n δ)
+                                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} s (HAdd.hAdd.{0, 0, 0} n 1)) δ))
+                              (HDiv.hDiv.{0, 0, 0} (∑ i, w i) 2))
+                            η
+'CHSH.Quantum.Shared.BellBalance.construction_budget' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
