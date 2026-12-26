@@ -141,6 +141,11 @@ public import LeanSmallProblems.BlackHoles.RotationFloorExit
 public import LeanSmallProblems.BlackHoles.RotationFloorCone
 public import LeanSmallProblems.BlackHoles.RotationFloorInverse
 public import LeanSmallProblems.BlackHoles.RotationFloorSpacing
+public import LeanSmallProblems.BlackHoles.RotationFloorBarrier
+public import LeanSmallProblems.BlackHoles.RotationFloorReserve
+public import LeanSmallProblems.BlackHoles.RotationFloorInsert
+public import LeanSmallProblems.BlackHoles.RotationFloorScale
+public import LeanSmallProblems.BlackHoles.RotationFloorPower
 public import LeanSmallProblems.BlackHoles.RotationFloorRadial
 public import LeanSmallProblems.BlackHoles.RotationFloorGrowth
 public import LeanSmallProblems.BlackHoles.RotationFloorInner

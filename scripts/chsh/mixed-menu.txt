@@ -1,0 +1,174 @@
+@CHSH.Quantum.Shared.MenuSpectrum.unit_of_inverse : ∀ {a : ℤ} {z : ℂ},
+  Eq.{1} (HMul.hMul.{0, 0, 0} (↑a) z) 1 → IsIntegral.{0, 0} ℤ z → IsUnit.{0} a
+'CHSH.Quantum.Shared.MenuSpectrum.unit_of_inverse' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.off_circle : ∀ {g : ℕ} {z : ℂ},
+  Eq.{1} (HPow.hPow.{0, 0, 0} z g) (HAdd.hAdd.{0, 0, 0} 1 z) → Eq.{1} (norm.{0} z) 1 → False
+'CHSH.Quantum.Shared.MenuSpectrum.off_circle' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.no_integer_power : ∀ {g p : ℕ},
+  LT.lt.{0} 0 g →
+    LT.lt.{0} 0 p →
+      ∀ {z : ℂ},
+        Eq.{1} (HPow.hPow.{0, 0, 0} z g) (HAdd.hAdd.{0, 0, 0} 1 z) →
+          ∀ (a : ℤ), Eq.{1} (HPow.hPow.{0, 0, 0} z p) ↑a → False
+'CHSH.Quantum.Shared.MenuSpectrum.no_integer_power' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.iterate_smul.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} ℂ V] (F : Module.End.{0, u_1} ℂ V) (x : V) (z : ℂ),
+  Eq.{u_1 + 1} (F x) (HSMul.hSMul.{0, u_1, u_1} z x) →
+    ∀ (p : ℕ), Eq.{u_1 + 1} ((HPow.hPow.{u_1, 0, u_1} F p) x) (HSMul.hSMul.{0, u_1, u_1} (HPow.hPow.{0, 0, 0} z p) x)
+'CHSH.Quantum.Shared.MenuSpectrum.iterate_smul' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.power_exclusion.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} ℂ V] [FiniteDimensional.{0, u_1} ℂ V] (R : Module.End.{0, u_1} ℂ V) {g p : ℕ},
+  LT.lt.{0} 0 g →
+    LT.lt.{0} 0 p →
+      Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} R g) (HAdd.hAdd.{u_1, u_1, u_1} 1 R) →
+        ∀ (a : ℤ) (v : V),
+          Eq.{u_1 + 1} ((HPow.hPow.{u_1, 0, u_1} R p) v) (HSMul.hSMul.{0, u_1, u_1} (↑a) v) → Eq.{u_1 + 1} v 0
+'CHSH.Quantum.Shared.MenuSpectrum.power_exclusion' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.mixed_block.{u_1} : ∀ {V : Type u_1} [inst : AddCommGroup.{u_1} V]
+  [inst_1 : Module.{0, u_1} ℂ V] [FiniteDimensional.{0, u_1} ℂ V] (R Y : Module.End.{0, u_1} ℂ V) {g p k : ℕ},
+  LT.lt.{0} 0 g →
+    Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} R g) (HAdd.hAdd.{u_1, u_1, u_1} 1 R) →
+      LT.lt.{0} 0 p →
+        Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} Y p) 1 →
+          Commute.{u_1} Y R →
+            LT.lt.{0} 0 k →
+              ∀ (a : ℤ) (v : V),
+                Eq.{u_1 + 1}
+                    (HAdd.hAdd.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} (↑a) v) (Y ((HPow.hPow.{u_1, 0, u_1} R k) v)))
+                    0 →
+                  Eq.{u_1 + 1} v 0
+'CHSH.Quantum.Shared.MenuSpectrum.mixed_block' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.MenuSpectrum.shift_forward.{u_1,
+  u_2} : ∀ (K : Type u_1) [inst : CommRing.{u_1} K] {V : Type u_2} [inst_1 : AddCommGroup.{u_2} V]
+  [inst_2 : Module.{u_1, u_2} K V] {g : ℕ} (hg : LE.le.{0} 2 g) (x : Fin g → V) (i : Fin g)
+  (h : LT.lt.{0} (HAdd.hAdd.{0, 0, 0} (↑i) 1) g),
+  Eq.{u_2 + 1} ((CHSH.Quantum.Shared.MenuSpectrum.shift.{u_1, u_2} K V g hg) x i) (x ⟨HAdd.hAdd.{0, 0, 0} (↑i) 1, h⟩)
+'CHSH.Quantum.Shared.MenuSpectrum.shift_forward' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.MenuSpectrum.shift_wrap.{u_1,
+  u_2} : ∀ (K : Type u_1) [inst : CommRing.{u_1} K] {V : Type u_2} [inst_1 : AddCommGroup.{u_2} V]
+  [inst_2 : Module.{u_1, u_2} K V] {g : ℕ} (hg : LE.le.{0} 2 g) (x : Fin g → V) (i : Fin g)
+  (h : Eq.{1} (HAdd.hAdd.{0, 0, 0} (↑i) 1) g),
+  Eq.{u_2 + 1} ((CHSH.Quantum.Shared.MenuSpectrum.shift.{u_1, u_2} K V g hg) x i)
+    (HAdd.hAdd.{u_2, u_2, u_2} (x ⟨0, ⋯⟩) (x ⟨1, ⋯⟩))
+'CHSH.Quantum.Shared.MenuSpectrum.shift_wrap' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.MenuSpectrum.shift_first.{u_1,
+  u_2} : ∀ (K : Type u_1) [inst : CommRing.{u_1} K] {V : Type u_2} [inst_1 : AddCommGroup.{u_2} V]
+  [inst_2 : Module.{u_1, u_2} K V] {g : ℕ} (hg : LE.le.{0} 2 g) (x : Fin g → V) (k : ℕ) (hk : LT.lt.{0} k g),
+  Eq.{u_2 + 1} ((HPow.hPow.{u_2, 0, u_2} (CHSH.Quantum.Shared.MenuSpectrum.shift.{u_1, u_2} K V g hg) k) x ⟨0, ⋯⟩)
+    (x ⟨k, hk⟩)
+'CHSH.Quantum.Shared.MenuSpectrum.shift_first' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.MenuSpectrum.shift_relation.{u_1,
+  u_2} : ∀ (K : Type u_1) [inst : CommRing.{u_1} K] {V : Type u_2} [inst_1 : AddCommGroup.{u_2} V]
+  [inst_2 : Module.{u_1, u_2} K V] {g : ℕ} (hg : LE.le.{0} 2 g),
+  Eq.{u_2 + 1} (HPow.hPow.{u_2, 0, u_2} (CHSH.Quantum.Shared.MenuSpectrum.shift.{u_1, u_2} K V g hg) g)
+    (HAdd.hAdd.{u_2, u_2, u_2} 1 (CHSH.Quantum.Shared.MenuSpectrum.shift.{u_1, u_2} K V g hg))
+'CHSH.Quantum.Shared.MenuSpectrum.shift_relation' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.gate_bounds : ∀ {g : ℕ} (hg : LE.le.{0} 2 g) (x : Fin g → ℝ) {b c : ℝ},
+  LE.le.{0} b 0 →
+    LE.le.{0} 0 c →
+      (∀ (i : Fin g), LE.le.{0} b (x i)) →
+        (∀ (i : Fin g), LE.le.{0} (x i) c) →
+          ∀ (i : Fin g),
+            LE.le.{0} (HMul.hMul.{0, 0, 0} 2 b) ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) x i) ∧
+              LE.le.{0} ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) x i) (HMul.hMul.{0, 0, 0} 2 c)
+'CHSH.Quantum.Shared.MenuSpectrum.gate_bounds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.gate_sum : ∀ {g : ℕ} (hg : LE.le.{0} 2 g) (x : Fin g → ℝ),
+  Eq.{1} (∑ i, (CHSH.Quantum.Shared.MenuSpectrum.gate hg) x i) (HAdd.hAdd.{0, 0, 0} (∑ i, x i) (x ⟨1, ⋯⟩))
+'CHSH.Quantum.Shared.MenuSpectrum.gate_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.gate_kernel : ∀ {g : ℕ} (hg : LE.le.{0} 2 g) {a s : ℝ},
+  LT.lt.{0} 2 a →
+    Eq.{1} (abs.{0} s) 1 →
+      ∀ (x : Fin g → ℝ),
+        (∀ (i : Fin g),
+            Eq.{1}
+              (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (x i))
+                (HMul.hMul.{0, 0, 0} s ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) x i)))
+              0) →
+          Eq.{1} x 0
+'CHSH.Quantum.Shared.MenuSpectrum.gate_kernel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.gate_exists : ∀ {g : ℕ} (hg : LE.le.{0} 2 g) {a s : ℝ},
+  LT.lt.{0} 2 a →
+    Eq.{1} (abs.{0} s) 1 →
+      ∃ x,
+        ∀ (i : Fin g),
+          Eq.{1}
+            (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (x i))
+              (HMul.hMul.{0, 0, 0} s ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) x i)))
+            1
+'CHSH.Quantum.Shared.MenuSpectrum.gate_exists' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.gate_pos_add : ∀ {g : ℕ} (hg : LE.le.{0} 2 g) {a : ℝ},
+  LT.lt.{0} 2 a →
+    ∀ (x : Fin g → ℝ),
+      (∀ (i : Fin g),
+          Eq.{1} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (x i)) ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) x i))
+            1) →
+        ∀ (i : Fin g), LT.lt.{0} 0 (x i)
+'CHSH.Quantum.Shared.MenuSpectrum.gate_pos_add' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.gate_pos_sub : ∀ {g : ℕ} (hg : LE.le.{0} 2 g) {r : ℝ},
+  LT.lt.{0} 2 r →
+    ∀ (x : Fin g → ℝ),
+      (∀ (i : Fin g),
+          Eq.{1} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} r (x i)) ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) x i))
+            1) →
+        ∀ (i : Fin g), LT.lt.{0} 0 (x i)
+'CHSH.Quantum.Shared.MenuSpectrum.gate_pos_sub' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.gate_unique : ∀ {g : ℕ} (hg : LE.le.{0} 2 g) {a s t : ℝ},
+  LT.lt.{0} 2 a →
+    Eq.{1} (abs.{0} s) 1 →
+      ∀ (x y : Fin g → ℝ),
+        (∀ (i : Fin g),
+            Eq.{1}
+              (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (x i))
+                (HMul.hMul.{0, 0, 0} s ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) x i)))
+              t) →
+          (∀ (i : Fin g),
+              Eq.{1}
+                (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (y i))
+                  (HMul.hMul.{0, 0, 0} s ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) y i)))
+                t) →
+            Eq.{1} x y
+'CHSH.Quantum.Shared.MenuSpectrum.gate_unique' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.head_block : ∀ {g : ℕ} (hg : LE.le.{0} 2 g) {a u : ℝ},
+  LT.lt.{0} 2 a →
+    LT.lt.{0} (HAdd.hAdd.{0, 0, 0} a 2) (HMul.hMul.{0, 0, 0} (↑g) u) →
+      ∀ (x : Fin g → ℝ),
+        (∀ (i : Fin g),
+            Eq.{1} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a (x i)) ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) x i))
+              (HMul.hMul.{0, 0, 0} u (∑ j, x j))) →
+          Eq.{1} x 0
+'CHSH.Quantum.Shared.MenuSpectrum.head_block' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.constant_block : ∀ {g : ℕ} (hg : LE.le.{0} 2 g) {r : ℝ},
+  LT.lt.{0} 2 r →
+    ∃ w,
+      (∀ (i : Fin g), LT.lt.{0} 0 (w i)) ∧
+        (∀ (i : Fin g),
+            Eq.{1} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} r (w i)) ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) w i))
+              1) ∧
+          ∀ (c : ℝ) (x : Fin g → ℝ),
+            (∃ y,
+                ∀ (i : Fin g),
+                  Eq.{1}
+                    (HAdd.hAdd.{0, 0, 0}
+                      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (Neg.neg.{0} r) (x i))
+                        ((CHSH.Quantum.Shared.MenuSpectrum.gate hg) x i))
+                      (HMul.hMul.{0, 0, 0} c (∑ j, x j)))
+                    y) ↔
+              ∃ t, Eq.{1} x (HSMul.hSMul.{0, 0, 0} t w)
+'CHSH.Quantum.Shared.MenuSpectrum.constant_block' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.A_gain : ∀ {d r s m : ℕ},
+  LE.le.{0} 1 m →
+    LE.le.{0} r m →
+      LE.le.{0} m (HAdd.hAdd.{0, 0, 0} r s) →
+        Eq.{1}
+          (max.{0} 0
+            (max.{0} (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 2 ↑d) ↑r)
+              (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 ↑d) ↑s)))
+          (HAdd.hAdd.{0, 0, 0} (max.{0} 0 (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} 2 ↑d) ↑r))
+            (ite.{1} (LE.le.{0} 2 m ∧ Eq.{1} d 0 ∧ Eq.{1} s 0) 1 0))
+'CHSH.Quantum.Shared.MenuSpectrum.A_gain' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.MenuSpectrum.row_rigidity : ∀ {u v w h : ℝ},
+  Eq.{1} w (HAdd.hAdd.{0, 0, 0} u v) →
+    Eq.{1} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} u v) w) h) 0 →
+      Eq.{1} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Neg.neg.{0} u) v) w) h) 0 →
+        Eq.{1} u v ∧ Eq.{1} w (HMul.hMul.{0, 0, 0} 2 u) ∧ Eq.{1} h w
+'CHSH.Quantum.Shared.MenuSpectrum.row_rigidity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

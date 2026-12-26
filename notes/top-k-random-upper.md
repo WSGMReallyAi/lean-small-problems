@@ -26,7 +26,7 @@ n 个候选人，每票有序报告 k 个不同名字，1≤k≤n。已报名在
     2/e ≤ liminf Q(y) ≤ limsup Q(y) ≤ 1，
     Q(y) = (3−F_R(1−y))/y，  y↓0。
 
-所以 3−F_R(x)=Θ(1−x)。尚未确定 Q 的极限是否存在，也没有确定一般 F_R 的精确公式。若限制为每个攻击恰有一个零点、其余半径相同，Q 的对应极限恰为 1，见第 5 节。
+所以 3−F_R(x)=Θ(1−x)。[后续变分证明](top-k-sparse-transfer.md)已在纸笔层面证明 Q 的极限存在，一般数值和 F_R 的精确公式仍未确定。若限制为每个攻击恰有一个零点、其余半径相同，Q 的对应极限恰为 1，见第 5 节。
 
 **稠密端。** 令 y↑1，正遗漏比例的右极限被夹在 (23+2√3)/11≈2.40582742 和 3−2u(1)≈2.62757866 之间。下端来自[三原子纸笔实现](top-k-compression.md)，上端来自上面的隐式界及根的连续性。x=0 时应使用完整排名的更强上界 2.1248。x=1 若仍要求每票非空则上确界为 3，若允许全部空票则无有限统一保证。
 
@@ -119,4 +119,4 @@ B ↦ −ln(1−g/B) 在 B>g 凸。用 B=M 处切线，左边至少为 −ln u�
 - [HeadGroups](../LeanSmallProblems/TopKVoting/HeadGroups.lean) 的 necessary、sufficient、cube、sparse 验证固定票族的两方向及阶梯下界。[SparseRate](../LeanSmallProblems/TopKVoting/SparseRate.lean) 的 curve、band 分别给出分段参数判据和任意 0<a<2/e、b>1 时最终 a≤Q≤b。collision 和 single 验证第 5 节核心代数不等式。单零点损失计数、F_one 的极限拼接、一般上界根的唯一性和图示小数仍是纸笔或数值说明。
 - [核验脚本](../scripts/top-k/CheckRandomUpper.lean) 输出新增声明的类型和公理依赖。没有进行新的选举枚举。
 - [Sun–Zhu v1](https://arxiv.org/pdf/2607.03564v1) 第 5 定理给前缀偏置公式，命题 1 是循环票的精确值。其相关工作部分将 3−2/floor(n/k) 下界归于 [Gross–Anshelevich–Xia](https://doi.org/10.1609/aaai.v31i1.10587)，首选最优规则参见 [Kempe](https://doi.org/10.1609/aaai.v34i02.5582)。本节的阶梯下界把特殊名字与普通轮换位置分开，可在 k/n=2/h 达到 3−2/h。[此前查重](top-k-literature.md)记录了完整排名及有限规模的先例。本轮补检 randomized metric distortion、ordered top-k、3−Ω(k/n)、truncated rankings 和 logarithmic bound，未检出相同的对数预算或相同阶梯构造。检索不保证首创。
-- 未解的是一般 F_R 的完整公式、稀疏端一般系数及稠密端精确右极限。当前上界用每个位置的局部损失控制进度，没有编码同一名字在不同报告中的全部相容条件。
+- 未解的是一般 F_R 的完整公式、稀疏端一般系数的数值及稠密端精确右极限。当前上界用每个位置的局部损失控制进度，没有编码同一名字在不同报告中的全部相容条件。
