@@ -1,0 +1,592 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,titlesec,tikz}
+\usetikzlibrary{calc,arrows.meta}
+\definecolor{teal}{HTML}{12675E}
+\definecolor{navy}{HTML}{16324D}
+\definecolor{grayink}{HTML}{46596E}
+\definecolor{pale}{HTML}{EDF6F4}
+\definecolor{ochre}{HTML}{BB571D}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={Research draft},
+pdftitle={Sharp detection thresholds in multipartite Bell experiments}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{teal}\sffamily\small BELL EXPERIMENTS}
+\rhead{\color{grayink}\sffamily\small Detection efficiency and simulation error}
+\lfoot{\color{grayink}\sffamily\footnotesize Research draft \quad December 2026}
+\rfoot{\color{teal}\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{navy}\Large\sffamily\bfseries}{\color{teal}\thesection}{.65em}{}
+\titleformat{\subsection}{\color{teal}\large\sffamily\bfseries}{\thesubsection}{.6em}{}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.45em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus .5pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheoremstyle{plainhead}{6pt}{4pt}{\itshape}{}{\bfseries\color{teal}}{.}{.55em}{}
+\theoremstyle{plainhead}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Loc}{\mathcal L}
+\newcommand{\RC}{\operatorname{RC}}
+\newcommand{\ncf}{\operatorname{NCF}}
+\newcommand{\Poly}{\mathcal K}
+\newcommand{\Body}{\mathcal R}
+\newcommand{\Fam}{\mathcal A}
+\newcommand{\Obs}{\mathcal H}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\sq}{\mathbin{\boxtimes}}
+\newcommand{\pw}[2]{{#1}^{[#2]}}
+\newcommand{\ipw}[2]{{#1}^{\boxtimes #2}}
+\newcommand{\state}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}%
+\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{navy}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\mix}{\operatorname{conv}}
+\newcommand{\off}{\mathrm{o}}
+\newcommand{\one}{\mathrm{s}}
+\newcommand{\full}{\mathrm{f}}
+\newcommand{\Dom}{\mathcal U}
+\newcommand{\Sig}{\mathcal S}
+\newcommand{\wgt}{\mathcal W}
+\newcommand{\eff}{\varepsilon}
+\newcommand{\mask}{\mathcal M}
+\newcommand{\pass}{\mathrm{pass}}
+\newcommand{\fail}{\mathrm{fail}}
+\newcommand{\pos}[1]{\left[#1\right]_{+}}
+\newcommand{\qb}{\frac{2+\sqrt2}{4}}
+\newcommand{\pay}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\prim}{\mathrm{q}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\act}{\mathrm{act}}
+\newcommand{\topline}[1]{\textcolor{teal}{\textsf{\bfseries #1}}\enskip}
+\begin{document}
+\thispagestyle{empty}
+{\color{teal}\sffamily\bfseries RESEARCH DRAFT\hfill QUANTUM INFORMATION\quad / \quad 26 DEC 2026}
+\par\vspace{5mm}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{navy}
+Sharp detection thresholds in\\ multipartite Bell experiments\par}
+\vspace{2mm}
+{\color{grayink}\large All finite numbers of settings, unrestricted finite outcomes\par}
+\vspace{4mm}
+
+Suppose party $i$ has $m_i\ge2$ settings. With probability $\eta_i$ the party reports its whole outcome, and otherwise reports a separate no-click symbol. The losses are independent across parties and independent of the ideal outcomes. We keep every trial, including those with only some detectors firing. For which efficiencies does \emph{every} quantum behaviour become Bell local?
+
+\state{Define $u_i=0$ if $\eta_i=0$, and otherwise set
+\[
+      u_i=\pos{\frac{m_i\eta_i-1}{(m_i-1)\eta_i}} .
+\]
+Universal locality holds precisely when $\sum_i u_i\le1$. At and below the boundary a single construction works for all nonsignalling behaviours. Above the boundary a finite tensor product of bipartite maximally entangled qubit pairs suffices for a violation.}
+
+For $N$ parties with $M$ settings each, the critical efficiency is
+\[
+                  \eta_*=\frac{N}{(N-1)M+1}.
+\]
+This proves the lower bound in Massar and Pironio's Conjecture~2 \cite{mp} for all $N$ and gives the matching quantum upper bound in this outcome regime. The two-party specialization gives quantum tightness of the threshold discussed by Cao and Peng \cite{cp}. We specify the alphabet cost of approaching the boundary. The threshold is an infimum for violations. We do not fix the number of conclusive outcomes or the local dimension.
+
+The proof identifies a convex hull of deterministic click patterns. It gives a test also for setting-dependent losses and, in that generality, a reduction for independent losses to the all-click and single-miss coefficients. A second argument determines the worst total variation distance to locality for every setting-independent law of possibly correlated losses. The resulting linear program uses at most $3^N$ types, independent of the outcome counts. It treats free and fixed single-party marginals.
+
+\medskip
+{\small\color{grayink}This is a mathematical research draft for independent checking. All proofs are included. The formalization and literature notes specify which parts have been checked separately. The draft makes no assertion of priority or peer review.}
+\clearpage
+
+\section{The experiment and the sharp boundary}\label{sec:boundary}
+
+Let $I$ be a finite nonempty set of parties, $N=|I|$, and let $X_i$ be a set of $m_i$ settings at party $i$. We use the full Cartesian product of the settings. The conclusive outcomes at each setting form a nonempty finite set of arbitrary size. Write $P(a\mid x)$ for the ideal behaviour. Nonsignalling means that the marginal $P_S(a_S\mid x_S)$ on any subset $S\subseteq I$ depends only on $x_S$. The marginal on the empty set has mass one.
+
+A click pattern is a subset $S\subseteq I$. Given a law $T(S\mid x)$ of these patterns, define
+\begin{equation}\label{eq:experiment}
+ P^T(a_S,\perp_{I\setminus S}\mid x)=T(S\mid x)P_S(a_S\mid x_S).
+\end{equation}
+The symbol $\perp$ is distinct from every conclusive outcome. The factorization in \eqref{eq:experiment} is an assumption. In particular, fixing detector marginals alone does not impose it. In the independent setting-blind case,
+\begin{equation}\label{eq:ind}
+              T(S)=\prod_{i\in S}\eta_i\prod_{i\notin S}(1-\eta_i).
+\end{equation}
+The whole string produced by one party in one trial is one outcome. Erasure acts once at that party, \emph{after} the string has been formed.
+
+A local behaviour is a mixture of deterministic assignments of one output to each local setting, with the mixing variable independent of the settings. The local simulator may correlate the click decisions with its hidden variable. It must match the entire observed distribution \eqref{eq:experiment}. We ask for universal locality as the ideal behaviour varies. We distinguish finite-dimensional tensor products, spatial tensor products on arbitrary Hilbert spaces, the closure of the finite-dimensional correlations at each fixed alphabet, commuting-operator correlations and all nonsignalling behaviours. The proofs use only the inclusion of finite-dimensional correlations in each class and of each class in nonsignalling.
+
+\begin{theorem}[Independent efficiencies]\label{thm:eff}
+Let $m_i\ge2$ and $0\le\eta_i\le1$. Under \eqref{eq:ind}, in each class above, $P^T$ is local for every ideal $P$ with finite outcomes if and only if
+\begin{equation}\label{eq:budget}
+ \sum_{i\in I} u_i\le1,\qquad
+ u_i=
+ \begin{cases}
+   0,&m_i\eta_i\le1,\\[1mm]
+   (m_i\eta_i-1)/((m_i-1)\eta_i),&m_i\eta_i>1 .
+ \end{cases}
+\end{equation}
+The proof gives an explicit finite simulator and a family of finite quantum witnesses.
+\end{theorem}
+
+For two parties with $n,m\ge2$ settings and a common efficiency this gives $(n+m-2)/(nm-1)$. For $N\ge2$ parties with $M\ge2$ settings it gives $N/((N-1)M+1)$. These follow by solving \eqref{eq:budget} above the single-setting thresholds $1/m_i$. A party with just one setting contributes zero to the sum. It can always be handled by an independent mixture of the off and single-setting procedures below. For one party locality is automatic.
+
+\subsection{Three elementary responses per party}
+
+Write $O_i$ for certain erasure, $U_i$ for certain detection and
+\[
+          B_i=(1-1/m_i) O_i + (1/m_i) U_i .
+\]
+The vector $B_i$ can be implemented by selecting one setting uniformly and responding only at that setting. We call these three choices off, single and full. Products below denote tensor products of vectors of probabilities. Scalars may be moved freely between tensor factors.
+
+\begin{lemma}[One unrestricted station]\label{lem:glue}
+Fix deterministic sets $A_i\subseteq X_i$ of responding settings. If $|A_i|\le1$ except possibly at one party, \eqref{eq:experiment} with these click decisions has a local model for every nonsignalling $P$. Consequently every convex combination of off, single and full product laws with at most one full factor is sufficient for universal locality.
+\end{lemma}
+\begin{proof}
+Designate one party as exceptional. For all the other parties with one responding setting, draw the outcomes of their selected settings jointly from their ideal marginal. Conditional on this vector, draw a response at each responding setting of the exceptional party using the corresponding ideal conditional distribution. The conditioning marginal is common to all these settings by nonsignalling. Null fibres may be filled arbitrarily. Use independent conditional draws if there is more than one such setting. All other responses are $\perp$. Every observed conclusive subtuple is now the required marginal, even when some of the selected settings were not asked. All choices can be made before the inputs are given. Finally randomize the sets $A_i$ using the prescribed product laws and their mixing weights.
+\end{proof}
+
+\subsection{Why the other no-click patterns have the right probabilities}
+
+Here is an identity that also applies to setting-dependent efficiencies. For elements $B_i,O_i$ of the local vector spaces and nonnegative $q_i$, put
+\[
+  K_J=\prod_{i\in J} B_i
+        -\sum_{i\in J} q_i O_i\prod_{j\in J\setminus\{i\}} B_j ,
+      \qquad K_\varnothing=1.
+\]
+Choose any total ordering of $I$. For $R\subseteq I$, set
+$L_R=\{i\in I\setminus R: i<r\text{ for every }r\in R\}$, in particular $L_\varnothing=I$.
+\begin{lemma}[Pairing the omitted sites]\label{lem:even}
+One has the exact identity
+\begin{equation}\label{eq:pair}
+ \prod_{i\in I}(B_i-q_i O_i)=
+  \sum_{\substack{R\subseteq I\\ |R|\ \mathrm{even}}}
+    \left(\prod_{i\in R}q_i O_i\right)
+    K_{L_R}
+    \prod_{j\notin R\cup L_R} B_j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each even subset occurs once with a positive sign. From each odd subset remove its least member $i$ to get $R$. Its term occurs with a negative sign precisely in the $i$-summand of $K_{L_R}$. This is a bijection, including odd singletons.
+\end{proof}
+
+For the sufficiency of \cref{thm:eff}, factors with $m_i\eta_i\le1$ can be drawn separately as mixtures of $B_i$ and $O_i$. Restrict temporarily to the remaining parties. Put
+\[
+ a_i=m_i\eta_i,\qquad q_i=1-1/a_i,\qquad
+ (1-\eta_i)O_i+\eta_i U_i=a_i(B_i-q_iO_i).
+\]
+Here $q_i=(1-1/m_i)u_i$. For every $J$ we have
+\begin{equation}\label{eq:top}
+  K_J=\left(1-\sum_{i\in J}u_i\right)\prod_{i\in J}B_i
+        +\sum_{i\in J}\frac{u_i}{m_i}\, U_i
+                          \prod_{j\in J\setminus\{i\}}B_j .
+\end{equation}
+Every coefficient is nonnegative by \eqref{eq:budget}. Multiply \eqref{eq:pair} by $\prod_i a_i$ and use \eqref{eq:top} in every summand. We get a nonnegative combination of probability laws with at most one full station. The total coefficient is one by summing over all click patterns. The identity is on the entire tensor, so it enforces the independence of the observed flags as well as their individual efficiencies. Now apply \cref{lem:glue}.
+
+\subsection{A finite witness above the threshold}\label{sec:witness}
+
+Suppose $\sum_i u_i>1$. Retain only the parties $J$ with $m_i\eta_i>1$ and put $s=|J|\ge2$, $M_J=\prod_{i\in J}m_i$. We will test their marginal. The input at each retained party is uniform and the inputs are independent. Write $p$ for the probability that all retained parties respond and $p_{-i}$ for the probability that precisely $i$ fails to respond among them.
+
+Choose a binary code of length $l_i=\lceil\log_2 m_i\rceil$ distinguishing the settings at each party. For each pair $i<j$ and pair of bit positions, share $t$ independent Bell pairs. At these $t$ coordinates measure the standard CHSH strategy with the two chosen bits as inputs. Explicitly, use $Z,X$ on the first side and $(Z+X)/\sqrt2,(Z-X)/\sqrt2$ on the second side of $(|00\rangle+|11\rangle)/\sqrt2$. With outcomes encoded as bits, the XOR equals the product of the input bits with probability $w=\qb$ at each input pair \cite{chsh,tsirelson}. Output the entire local string.
+
+On an all-click input require a fraction \emph{strictly greater} than $3/4$ of these XOR tests to pass in each block of length $t$. Write $f$ for the joint probability of all clicks and a failed block. In any deterministic local assignment with at least two responding settings at each of two parties, some full input fails if every remaining party has a responding setting. Indeed choose a distinguishing position for each of the two pairs of settings. Over the four resulting input pairs at most three XOR conditions can hold per coordinate, since the XOR of the four left sides is zero and of the four right sides is one. Averaging over the string proves the claim. The other inputs can be fixed arbitrarily among responding settings.
+
+\begin{proposition}[A Bell inequality with no postselection]\label{prop:price}
+Every local assignment, and hence every local mixture, satisfies
+\begin{equation}\label{eq:bell}
+      (s-1)p-\sum_{i\in J}\frac{p_{-i}}{m_i-1}
+                     \le (s-1) M_J f .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a deterministic assignment let $k_i$ be its number of responding settings. If some $k_i=0$, the left side is nonpositive. If at least two of the $k_i$ are greater than one and all are positive, then $f\ge1/M_J$, which suffices. Otherwise at least $s-1$ parties have $k_i=1$. For each of them $p_{-i}=(m_i-1)p$. This proves the inequality in all cases. Every term is linear in the unconditional distribution.
+\end{proof}
+
+For the proposed independent detectors $p=\prod_{i\in J}\eta_i>0$ and $p_{-i}/(m_i-1)=p(1-u_i)$. The left side of \eqref{eq:bell} is $p(\sum_i u_i-1)$. On the ideal quantum strategy Hoeffding's bound \cite{hoeffding} and the union bound give
+\[
+ f\le p H\exp(-2t(w-3/4)^2),\qquad H=\sum_{i<j\text{ in }J}l_i l_j.
+\]
+Thus a violation follows for any integer
+\begin{equation}\label{eq:length}
+ t>\frac{ \log\!\left((s-1)M_J H/(\sum_i u_i-1)\right)}
+                {2(w-3/4)^2}.
+\end{equation}
+The ideal alphabet at $i\in J$ has size at most $2^{t l_i\sum_{j\ne i} l_j}$, with the sum restricted to $J$. The remaining parties may give fixed conclusive answers before losses. Locality would be inherited by the retained marginal. This finishes the proof of \cref{thm:eff}.
+
+\begin{remark}
+Neither the conditional distribution of detected events alone nor a product of independent per-bit losses gives this calculation. The left side of \eqref{eq:bell} uses the single misses on the same footing as the all-click event. Making $t$ larger changes the size of the conclusive alphabet while leaving $m_i$ and $\eta_i$ fixed.
+\end{remark}
+
+\clearpage
+\section{The entire click law}\label{sec:hull}
+For a collection $A=(A_i)_{i\in I}$ with $A_i\subseteq X_i$ let $D_A$ be the deterministic click table
+\[
+     S_A(x)=\{i:x_i\in A_i\},\qquad D_A(S\mid x)=\1_{\{S=S_A(x)\}} .
+\]
+The following polytope uses only the input sets, irrespective of the size of any ideal output.
+\begin{equation}\label{eq:poly}
+     \Dom=\conv\{D_A:\#\{i:|A_i|\ge2\}\le1\}.
+\end{equation}
+No restriction on the correlations among the flags is imposed at the outset. A physical interpretation of a given setting-dependent $T$ requires an appropriate realization of the flags themselves. The equivalence below also makes sense as a statement about tables alone.
+
+\begin{theorem}[Arbitrary mask]\label{thm:mask}
+For every $T(S\mid x)$ the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+ \item The table $T$ belongs to $\Dom$.
+ \item For every finite nonsignalling $P$ the table $P^T$ is local.
+ \item For every finite-dimensional tensor-product quantum $P$ the table $P^T$ is local.
+\end{enumerate}
+In (iii) it suffices to use a single sequence of ideal behaviours made of independent CHSH blocks. For that sequence the following quantitative estimate holds. Let
+\[
+ d(T,\Dom)=\min_{U\in\Dom}\max_x\TV(T(\cdot\mid x),U(\cdot\mid x)),
+ \quad M_X=\prod_i m_i .
+\]
+If $P_t^T$ is local then
+\begin{equation}\label{eq:stable}
+              d(T,\Dom)\le M_X H\exp(-2t(w-3/4)^2),
+\end{equation}
+with $w,H$ from \cref{sec:witness}, now using all parties.
+\end{theorem}
+\begin{proof}
+The two forward implications are \cref{lem:glue} and inclusion. For the converse test every pair of \emph{responding} parties, whether or not other parties respond. Failure of a block has total probability at most $H\exp(-2t(w-3/4)^2)$ at any fixed full input. For a deterministic local response table whose click sets violate \eqref{eq:poly}, the four-input XOR argument produces a failure at at least one full input. The total weight of such deterministic tables in a local mixture is at most the sum of the failure probabilities over the $M_X$ full inputs. Replace this weight by the always-off assignment. The flag law changes in TV at any input by at most the replaced weight, and is now in $\Dom$. This proves \eqref{eq:stable}. As $\Dom$ is compact, locality for every $t$ implies (i).
+\end{proof}
+
+In fact if the maximum-input TV error of a local approximation to $P_t^T$ is $d$, the same argument gives
+\[
+ d(T,\Dom)\le (1+M_X)d+M_XH\exp(-2t(w-3/4)^2).
+\]
+The first $d$ pays for the flag marginal. One can avoid the term $M_Xd$ in some directions by using the weighted tests below.
+
+\subsection{A signed-coordinate test for correlated setting-blind flags}
+
+Assume $T(S\mid x)=\mu(S)$ and $m_i\ge2$. Average a deterministic pattern over independent permutations of the settings at each site. A site with $k_i=|A_i|$ responds with probability $k_i/m_i$. In \eqref{eq:poly} each such probability is $0$ or $1/m_i$, with one possible exception in $[0,1]$. Interpolating this last factor between off and full shows that $\mu$ must be a mixture of off, single and full products with at most one full factor. Conversely every such product belongs to $\Dom$.
+
+For a compact inequality description use $G_i=B_i/(1-1/m_i)=O_i+U_i/(m_i-1)$. There are unique coefficients $c_T$, possibly signed, such that
+\[
+       \mu=\sum_{T\subseteq I} c_T \prod_{i\in T}G_i\prod_{i\notin T}O_i.
+\]
+An \emph{up-set} $\mathcal V$ contains every superset of each of its members.
+\begin{corollary}[Correlated flags]\label{cor:upset}
+A setting-blind click law is universally localizing if and only if
+\[
+               \sum_{T\in\mathcal V} c_T\ge0
+                 \quad\text{for every up-set }\mathcal V\subseteq 2^I .
+\]
+\end{corollary}
+\begin{proof}
+Up to positive factors, the permitted generators in the $c$ coordinates are $e_T$ and $e_T-e_{T\setminus\{i\}}$ for $i\in T$, since $U_i=(m_i-1)(G_i-O_i)$. The dual cone consists of nonnegative increasing functions, each a nonnegative sum of indicators of up-sets by ordering its values. Finite cone duality gives the result. Normalization is automatic upon returning to probability coordinates.
+\end{proof}
+
+For independent efficiencies, $c_T=\prod_{i\in T}(m_i-1)\eta_i\prod_{j\notin T}(1-m_j\eta_j)$. On the stations with $m_i\eta_i>1$, the up-set omitting at most one station already forces \eqref{eq:budget}. The positive construction of Section~\ref{sec:boundary} shows why no other up-set strengthens it.
+
+\section{Independent losses that depend on the setting}\label{sec:setting}
+Suppose site $i$ clicks with probability $r_i(x_i)\in[0,1]$, independently across sites. Set $a_i=\sum_{y\in X_i}r_i(y)$. Sites with $a_i\le1$ can be deleted from the criterion. For sufficiency choose a single responding setting with probabilities $r_i(y)$, with the remaining probability assigned to the empty set. For necessity project the representation \eqref{eq:poly}. If no sites remain, locality is universal. Relabel the remaining ones by $I$ and write
+\[
+    b_i(y)=r_i(y)/a_i,\qquad q_i=1-1/a_i,\qquad
+    b(x)=\prod_{i\in I} b_i(x_i),\qquad b_{-i}(x_{-i})=\prod_{j\ne i}b_j(x_j).
+\]
+\begin{theorem}[A finite allocation problem]\label{thm:settings}
+Universal locality is equivalent to the existence of nonnegative numbers $z_i(x)$ satisfying
+\begin{align}
+       \sum_i z_i(x)&\le b(x) &&\text{for every input tuple }x, \label{eq:cap}\\
+       \sum_{y\ne v} z_i(y,x_{-i})&\ge q_i b_{-i}(x_{-i})
+            &&\text{for every }i,\ x_{-i},\ v\in X_i . \label{eq:line}
+\end{align}
+There are $N M_X$ variables and $(N+1)M_X$ displayed constraints besides nonnegativity. No symmetry of the setting-dependent efficiencies or of the quantum behaviour is required.
+\end{theorem}
+
+\begin{proof}
+In the real vector space of single-site response tables with a constant total mass across inputs, take the basis $O_i$ (always off) and $E_{iy}$ (respond only at $y$). Independence gives, after scaling by $1/\prod_i a_i$, the tensor
+\[
+        F_I=\prod_i(B_i-q_iO_i),\qquad B_i=\sum_{y\in X_i} b_i(y)E_{iy}.
+\]
+Here $B_i$ is a possibly nonuniform random single setting. The product basis is independent, since each factor is. For $A\ne\varnothing$ the deterministic response on $A$ has vector
+\begin{equation}\label{eq:many}
+          E_{iA}=\sum_{y\in A}E_{iy}-(|A|-1)O_i .
+\end{equation}
+In the coordinates with no $O_i$, the coefficient of $x$ in $F_I$ is $b(x)$. With one $O_i$ it is $-q_i b_{-i}(x_{-i})$. These are basis coefficients. The first is proportional to the all-click probability, whereas the second also subtracts the contribution of the all-click coordinates from the single-miss data.
+
+In any decomposition using \eqref{eq:poly}, a negative one-off term can be produced only by a generator with a multiple response at $i$ and one responding setting at each other site. Assign its positive entries along that $i$-line to $z_i$, leaving generators with no multiple response unassigned. These entries have total pointwise capacity $b(x)$. Each multiple response of weight $c$ consumes $c$ at every $y\in A$, and produces negative mass $c(|A|-1)$, no greater than the consumption outside any fixed $v$. Other contributions to the one-off coefficient are nonnegative. This proves \eqref{eq:cap}--\eqref{eq:line}.
+
+Conversely, on one line let $z_y=z_i(y,x_{-i})$, $Z=\sum_y z_y$ and $D=q_i b_{-i}(x_{-i})$. Put $W=Z-D$. Then $W\ge\max_y z_y\ge0$. If $W=0$ there is no mass to assign. Otherwise choose a random subset $A$ of settings with inclusion probabilities $z_y/W$, for example by independent choices. A mixture of weight $W$ of those deterministic responses has vector
+\[
+               \sum_y z_y E_{iy}-D O_i .
+\]
+This follows directly from \eqref{eq:many}, which holds also for the empty subset. Give all other parties their specified single settings on this line. Add the unused all-single mass $b(x)-\sum_i z_i(x)$ at each tuple. This realizes $K_I$ of \cref{lem:even} by nonnegative combinations of admissible products.
+
+The same construction realizes $K_J$ on \emph{every} subset $J$. Sum the variables $z_i$ for $i\in J$ over all input coordinates outside $J$. Both right sides in \eqref{eq:cap}--\eqref{eq:line} marginalize to the required products. Discarding the other nonnegative allocations can only loosen \eqref{eq:cap}. Now \cref{lem:even} gives the full tensor $F_I$ as an admissible nonnegative combination. Restoring the factors $a_i$ gives a normalized mixture. Apply \cref{thm:mask}.
+\end{proof}
+
+The freedom to assign a different amount at each input tuple is essential to the formulation. No division by an individual $b_i(y)$ is needed. For setting-blind rates one may take $z_i(x)=u_i b(x)$. Summing \eqref{eq:line} over $v$ and $x_{-i}$ then shows that the cost $u_i$ per party is necessary, recovering \cref{thm:eff}.
+
+\section{The sharp error for every setting-blind pattern law}\label{sec:tv}
+
+Write $\TV(p,q)=\frac12\sum_a|p(a)-q(a)|$ and $o(p,q)=1-\TV(p,q)=\sum_a\min(p(a),q(a))$. Let
+\[
+  D(P^\mu)=\min_{Q\ {\rm local}}\ \max_x\TV(P^\mu(\cdot\mid x),Q(\cdot\mid x)).
+\]
+The variant $D_{\fix}$ restricts $Q$ to agree with all single-party observed marginals, including $\perp$. These are separate constraints at each local setting, and do not fix the joint click law. Denote the supremum over ideal $P$ by $D_*(\mu)$ or $D_{*,\fix}(\mu)$. The settings are fixed, but the finite conclusive alphabets may grow.
+
+\subsection{The finite program}
+
+Use disjoint sets $A,B\subseteq I$ for the full and single parties, respectively, leaving the rest off. Set
+\[
+ \begin{split}
+ \pi_{AB}(S)&=\1_{\{A\subseteq S\subseteq A\cup B\}}
+       \prod_{i\in S\cap B}\frac{1}{m_i}\prod_{j\in B\setminus S}(1-1/m_j),\\
+ d_A&=1+\sum_{i\in A}(m_i-1),\qquad
+ \beta_A=\frac{d_A}{\prod_{i\in A}m_i},\qquad c_{AB}(S)=\beta_A\pi_{AB}(S).
+ \end{split}
+\]
+In particular $\beta_\varnothing=1$. The coefficients $c$ measure the amount of each pattern that can be matched by a common interpolation. Allow any number of full parties in this section.
+
+\begin{theorem}[Worst total variation]\label{thm:lp}
+Let $\lambda_{AB}\ge0$ and $\sum_{A,B}\lambda_{AB}=1$. In every class of \cref{sec:boundary},
+\begin{equation}\label{eq:program}
+    1-D_*(\mu)=\max_{\lambda}\ \sum_{S\subseteq I}
+                 \min\left\{\mu(S),\,\sum_{A,B}\lambda_{AB} c_{AB}(S)\right\}.
+\end{equation}
+For $1-D_{*,\fix}$ impose in addition
+\begin{equation}\label{eq:single}
+   \sum_{A,B}\lambda_{AB}\sum_{S\ni i}\pi_{AB}(S)=\sum_{S\ni i}\mu(S)
+                 \qquad(i\in I).
+\end{equation}
+For fixed \emph{joint} flag law replace \eqref{eq:single} by $\sum\lambda_{AB}\pi_{AB}=\mu$, retaining the single-party conclusive marginals if desired. All three answers hold also if the maximum over inputs in the definition of the distance is replaced by a uniform average. One sequence of finite-dimensional quantum sources approaches the suprema simultaneously for all $\mu$.
+\end{theorem}
+
+The program is linear after using an auxiliary variable below both arguments of each minimum. The number of types is $3^N$, independent of the setting counts. For the free version its dual game form is
+\begin{equation}\label{eq:dual}
+ D_*(\mu)=\max_{0\le h(S)\le1}\left[
+        \sum_S h(S)\mu(S)-\max_{A,B}\sum_S h(S)c_{AB}(S)\right].
+\end{equation}
+This follows by writing the difference as a sum of positive parts and applying finite minimax. In particular the same nonnegative prices control erasure and the conclusive data. The constrained dual replaces the inner maximum by a maximum over allowed mixtures.
+
+\subsection{One construction for all partial click patterns}
+
+Fix $A,B$. Choose a uniform central setting independently at each party of $A\cup B$. Each single party responds only at its central setting. Draw the outputs of all central settings jointly, using $P_{A\cup B}$. For each full party and each of its other settings, sample a replacement for that party's central answer conditional on all the other central answers. This is well defined by nonsignalling as in \cref{lem:glue}. All these draws can be made before receiving the inputs. This local model matches the required marginal on any subset of the parties whenever at most one responding setting differs from its centre.
+
+For every fixed full input the pattern has law $\pi_{AB}$. The probability that at most one full party differs from the centre is $\beta_A$, independently of the single-party choices. Thus the output measure in pattern $S$ dominates $c_{AB}(S)P_S(\cdot\mid x_S)$. The marginal at each responding site always has its ideal law. Consequently the mixture $\lambda$ gives at least the overlap in \eqref{eq:program} at \emph{each} input, including with the marginal constraints in \eqref{eq:single}. Taking any feasible $\lambda$ proves the upper bounds on all three distances.
+
+\subsection{A dimension bound using only two-party projections}
+
+\begin{lemma}[Projection forests]\label{lem:dimension}
+Let $F\subseteq\prod_{i\in S}K_i$, where $|K_i|=k_i\ge1$. Regard the projection on each pair of coordinates as the edges of a bipartite graph. If every such graph is a forest, then
+\begin{equation}\label{eq:rank}
+              |F|\le 1+\sum_{i\in S}(k_i-1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the edges of a forest every real function has the form $u(a)+v(b)$. Choose a value at a root of each tree, and assign successive vertex values by subtraction along its edges. On $F$ a product of two single-coordinate functions can therefore be replaced by a sum of two single-coordinate functions. Repeating this step on monomials of decreasing degree shows that every product of single-coordinate functions is a sum of such functions on $F$. In particular this holds for indicators of points. These span $\R^F$. The constants and the indicators of all but one value of each coordinate span the additive functions and have at most the stated dimension. This includes zero or one coordinate.
+\end{proof}
+
+It is important here to count tuples in $F$. The lemma makes no assertion about whether the whole family of pairwise forests can be extended to a common tree representation.
+
+\subsection{Forcing the forest condition with entangled pairs}
+
+For each pair of parties $i,j$ choose a spanning tree of the complete bipartite graph on $X_i,X_j$. For each edge $f=uv$ outside that tree use $t$ independent Bell pairs, measured with
+\[
+  A(\theta)=\cos(\theta)Z+\sin(\theta)X,\quad
+  Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+  X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Use angle $-\pi/3$ at $u$, $+\pi/3$ at $v$, and $0$ elsewhere. The disagreement probability on $(|00\rangle+|11\rangle)/\sqrt2$ is $\sin^2((\theta-\phi)/2)$: it is $3/4$ on $f$, $1/4$ at edges meeting just one endpoint, and zero elsewhere. Return the local strings of all incident blocks. This is an ordinary finite tensor-product experiment.
+
+For each pair of responding parties test its blocks, requiring the empirical disagreement on $f$ to exceed $2/3$, at an edge sharing one endpoint to be below $1/3$, and at all remaining edges to be zero. On the ideal strategy, for any fixed input, the probability of rejecting a reported subtuple is at most
+\begin{equation}\label{eq:err}
+     \xi_t=L e^{-t/72},\qquad L=\sum_{i<j}(m_i-1)(m_j-1).
+\end{equation}
+Indeed nonconstant tests have a deviation of at least $1/12$, giving this bound by Hoeffding, and all zero tests hold exactly. At party $i$ there are at most $2^{t\sum_{j\ne i}(m_i-1)(m_j-1)}$ conclusive outputs.
+
+For a deterministic local strategy, the passing pairs on two parties cannot contain a cycle. If they did, choose an edge $f$ of the cycle outside the chosen spanning tree. In the block indexed by $f$ the Hamming distance across $f$ would exceed the sum along the remaining path, since only the two neighbours can contribute. This contradicts the triangle inequality. In particular all pair projections of any set of passing tuples are forests.
+
+\subsection{Counting the passing mass}
+
+Let a deterministic comparison strategy respond on $k_i$ of its $m_i$ settings at party $i$. Uniform inputs produce an independent pattern law $\pi_k$ with rates $k_i/m_i$. Conditional on a pattern $S$ of positive probability, each responding setting is independently uniform among the $k_i$ active ones. By \cref{lem:dimension} the joint probability of this pattern and passing is at most
+\begin{equation}\label{eq:ck}
+      c_k(S)=
+      \left(\prod_{j\notin S}(1-k_j/m_j)\right)
+      \frac{1+\sum_{i\in S}(k_i-1)}{\prod_{i\in S}m_i}.
+\end{equation}
+If $k_i=0$ for any $i\in S$ define $c_k(S)=0$. The formula also holds for $S=\varnothing$. Off sites are fixed at zero. In the remaining variables both $\pi_k(S)$ and $c_k(S)$ are separately affine on the intervals $[1,m_i]$. Interpolate each coordinate between its two endpoints, keeping a singleton interval unchanged. The resulting convex weights express \emph{both} arrays simultaneously as a mixture of the pairs $(\pi_{AB},c_{AB})$. Averaging over the local hidden variable yields one $\lambda$ which retains all the required flag constraints.
+
+At any input and in any pattern the overlap on passing outputs is bounded by the lesser of the target pattern probability and the simulator's passing mass. Sum over patterns and average over inputs. Concavity of the minimum, and \eqref{eq:err} for the remaining outputs, bound the average overlap by the right side of \eqref{eq:program} plus $\xi_t$. This proves \cref{thm:lp}, with an additive error at most $\xi_t$ uniformly in the pattern law and the three constraints.
+
+\begin{corollary}[No erasures]\label{cor:all}
+With all parties always active, the sharp supremum for both distances is
+\[
+                   1-\frac{1+\sum_i(m_i-1)}{\prod_i m_i}.
+\]
+It is also the supremum of the additive quantum advantage over local strategies for games with these input counts and payoff in $[0,1]$, even with uniform inputs. Allowing an arbitrary input distribution cannot increase it.
+\end{corollary}
+\begin{proof}
+For the all-click law take the all-full type. Conversely only types with $A\cup B=I$ contribute overlap with that law, and their all-click capacities are $d_A/\prod_i m_i\le\beta_I$. A normalized payoff changes by at most the TV distance at each input. The passing game just constructed realizes the reverse supremum.
+\end{proof}
+
+\section{Closed forms and finite alphabets}\label{sec:examples}
+
+\subsection{Two parties with correlated erasures}
+
+Let $n,m\ge2$. Write $a,b$ for the two marginal click rates and $g$ for their joint click probability. Thus the four pattern probabilities are
+\[
+       g,\qquad u=a-g,\qquad v=b-g,\qquad h=1-a-b+g,
+\]
+all nonnegative. Dependence between the detectors is allowed. Put $\beta=(n+m-1)/(nm)$.
+
+\begin{corollary}\label{cor:two}
+For free marginals, fixed single-party marginals and fixed joint flags the sharp worst error is the same:
+\begin{equation}\label{eq:twosided}
+ D_*=\frac{\pos{(nm-1)g-(n-1)a-(m-1)b}}{nm}
+   =(1-\beta)\pos{g-\frac{u}{m-1}-\frac{v}{n-1}} .
+\end{equation}
+For a given ideal behaviour $P$ the corresponding observed distance is at most its ideal distance times the last positive part, using fixed ideal marginals when these are required.
+\end{corollary}
+\begin{proof}
+Choose $x\in[0,u/(m-1)]$, $y\in[0,v/(n-1)]$ with $x+y=\min\{g,u/(m-1)+v/(n-1)\}$. Use the following probabilities of deterministic active-set sizes, randomizing their locations uniformly:
+\[
+\begin{array}{c|cccccc}
+(k_1,k_2)&(n,1)&(1,m)&(n,0)&(0,m)&(0,0)&(n,m)\\ \hline
+\text{weight}&mx&ny&u-(m-1)x&v-(n-1)y&h&g-x-y.
+\end{array}
+\]
+They reproduce the exact flag law. All but the last component can be simulated perfectly. Use the best ideal local approximation on that component. This proves the upper bounds, since the uniform star error is $1-\beta$.
+
+For the reverse inequality in \eqref{eq:dual}, give weight one to the joint click, $1/n$ to a left click alone, $1/m$ to a right click alone and $\beta$ to no clicks. At active sizes $i,j\ge1$, multiplying the classical score bound by $nm$ gives
+\[
+ i+j-1+\frac{i(m-j)}{n}+\frac{(n-i)j}{m}+\beta(n-i)(m-j)
+   =nm\beta-(1-i/n)(1-j/m).
+\]
+With one side inactive the score is at most $\beta$ as well. Subtracting $\beta$ from $g+u/n+v/m+\beta h$ yields the desired expression before the positive part. Zero prices give the other bound.
+\end{proof}
+
+For equal independent rates $\eta$, the numerator becomes $\pos{(nm-1)\eta^2-(n+m-2)\eta}$. For independent unequal rates set $g=ab$. If erasures are perfectly synchronized, $a=b=g$, the error is $g(1-\beta)$.
+
+\subsection{Why fixing the marginals can change the answer}
+
+Suppose all parties in $J$ always respond. One additional party with $m\ge2$ settings responds with probability $\eta$. Write
+\[
+ M=\prod_{i\in J}m_i,\quad d=1+\sum_{i\in J}(m_i-1),\quad
+ a=d/M,\quad b=(d+m-1)/(mM),\quad q=1/m .
+\]
+For $d>1$ the maximum overlaps in \cref{thm:lp} are
+\begin{align}
+ 1-D_*&=\min\{a,\ b+(1-1/d)(1-\eta)\},\label{eq:rawextra}\\
+ 1-D_{*,\fix}&=\min\{a,\ b+a(1-1/d)(1-\eta)\}.\label{eq:fixextra}
+\end{align}
+These give strict separation whenever $a<1$ and $q<\eta<1$.
+
+To see this, retain only the two patterns in which every party of $J$ responds. For a type with a mandatory party off both capacities are zero. Replacing single parties in $J$ by full ones can only increase the two capacities: their setting counts stay in the denominator and the numerator increases. Thus, in the order (extra party off, extra party on), it suffices to use the three capacity points
+\[
+                   (a,0),\qquad (a(1-q),aq),\qquad (0,b).
+\]
+For fixed marginals the mixture must have average extra-party rate $\eta$. Maximizing total capacity uses the first segment up to $q$, then the second segment, giving \eqref{eq:fixextra}. Both capacities are at most the corresponding target masses in this case. For free marginals, total overlap is at most $a$, and capacity at the second entry plus $1/d$ times capacity at the first is at most $b$. Adding $(1-1/d)(1-\eta)$ yields the other upper bound. If $1-\eta<a(1-q)$, mix the second and third points to set the first capacity to $1-\eta$. Otherwise the first segment has a point with both capacities within the target masses. This proves \eqref{eq:rawextra}.
+
+\subsection{A strict bound with fixed finite outputs}\label{sec:strict}
+
+The infimum of efficiencies in \cref{thm:eff} should be distinguished from attaining the largest possible positive TV gap with finite outputs. We give a strict estimate that applies even to commuting operators.
+
+\begin{lemma}\label{lem:partial}
+For a commuting bipartite behaviour with two right settings having $d,d'$ outcomes, there is a local subdistribution of mass at least $1/(dd')$ dominated by every context law, with any finite number of left settings.
+\end{lemma}
+\begin{proof}
+Write the right effects as $B_b,C_c$ and the vector state as $\psi$. For a left measurement $E_a$ let $p_a=\langle\psi,E_a\psi\rangle$ and put
+\[
+          t(a,b,c)=\frac{|\langle B_b\psi,E_a C_c\psi\rangle|^2}{p_a}
+\]
+with value zero on null fibres. By Cauchy--Schwarz and cross-party commutation, the numerator is at most $P(a,b)P'(a,c)$, using $B_b^2\le B_b$ and $C_c^2\le C_c$. Therefore the two edge marginals of $t$ are dominated by the target laws. Another Cauchy--Schwarz gives
+$\sum_a t(a,b,c)\ge|\langle B_b\psi,C_c\psi\rangle|^2$. Scale each fibre to this last mass, common to every left setting. Given $(b,c)$, sample all left answers conditionally from their scaled fibres. The resulting total mass is at least $1/(dd')$, since the sum of the inner products over $b,c$ is one. The construction requires no commutation between the two right measurements.
+\end{proof}
+
+\begin{proposition}\label{prop:strict}
+Suppose $m_i\ge2$ for at least two parties. Fix two such parties $i,j$ and an upper bound $d$ on the number of conclusive outcomes at each setting of $j$. Without erasures, in every quantum model,
+\begin{equation}\label{eq:strict}
+    D_{\fix}(P)\le 1-\beta_I-\frac{m_i-1}{M_X d^2} .
+\end{equation}
+The same strictness holds for a positive value in \eqref{eq:twosided}. More generally the supremum for fixed joint flags is strict whenever positive and the alphabets are fixed and finite.
+\end{proposition}
+\begin{proof}
+In the random central-setting construction choose a second setting at $j$ uniformly from the noncentral ones. Condition on the central answers at the parties other than $i,j$. The conditional behaviour of $i,j$ is still commuting quantum: apply the square root of the product of the conditioning effects to the state and normalize on positive fibres. On the two selected columns use \cref{lem:partial}. Its normalized part is local. On the residual interpolate the central column and the central row by conditioning on their shared entry. The residual is nonsignalling and positive, since the dominated local part has common one-party marginals across settings. If the residual vanishes, this step is unnecessary.
+
+This matches all central-star edges for those two parties and adds overlap at least $1/d^2$ at every noncentral row on the second column. All other replacement answers can be attached conditionally on the appropriate other central answers. Thus every original star context is still exact. At a fixed input the probability that only $i$ and $j$ differ from their centres and the second column is the requested one is $(m_i-1)/M_X$. This gives \eqref{eq:strict}. Apply the last component in the proof of \cref{cor:two} for its strictness assertion.
+
+For fixed joint flags, any optimal mixture with positive error must use at least one type with two or more full parties having at least two settings. Improve that type by the same argument on its full parties, conditioning also on its single parties' selected central answers. The improvement persists in every partial pattern by marginalization. The sum of the capacities is the overlap bound without clipping because the flag law is exact. For fixed finite alphabets the resulting improvement is uniform in $P$.
+\end{proof}
+
+\section{Comparison and reproducibility}\label{sec:related}
+
+\topline{Efficiency bounds.}
+Theorem~1 of Massar and Pironio \cite{mp} constructs the two-party local model. Their Conjecture~2, Eq.~(7), is the symmetric many-party lower bound. They report a numerical step up to $N=500$ and describe the need to reconstruct the probabilities of partial detection. Their Theorem~3 studies a different requirement on the all-click events. Here \eqref{eq:pair} reconstructs every pattern for arbitrary $N$. For two settings at each station the threshold $N/(2N-1)$ was already reached using Clauser--Horne inequalities by Larsson and Semitecolos \cite{ls}. We do not claim a new two-setting scalar threshold.
+
+Cao and Peng \cite[Theorems 1--4]{cp} prove tightness in the bipartite nonsignalling case, distinguish the quantum question explicitly ahead of Theorem~2, and give multipartite bounds. The comparison with \cref{thm:eff} concerns unrestricted \emph{finite} conclusive output sets. In particular this theorem does not settle the fixed binary-output questions studied in \cite{pv,cope}. The low-efficiency settings studied using graph methods in \cite{graph} and the repeated-test approach of \cite{miklin} provide further context. In our repetition every block is queried using the same original setting at a site. The number of input labels never grows with $t$. No feedback, trial deletion, or change of the loss rate with the string length is used.
+
+\topline{Games and support.}
+For the normalized winning-probability gap, see Ara\'ujo, Hirsch and Quintino \cite{ahq}, in particular the optimization of an inequality's game representation. \Cref{cor:all} varies the entire game under a setting-count constraint. The absence of bipartite pseudo-telepathy with two settings on one side is known \cite{gms}. \Cref{lem:partial} uses a quantitative common subprobability, including for commuting-operator correlations. Our use of pairwise independence in the source means independence of different Bell pairs, with joint observations at each station. The formulation is standard Bell locality with unrestricted shared randomness, without source-independence restrictions on the classical model.
+
+\topline{Scope of the search.}
+The comparison concerns the statements in the linked versions. A targeted search is not a certification that an equivalent theorem has never appeared. Key distinctions for checking related results are whether outputs and dimension are bounded, whether all partial click probabilities are matched, and whether the number of settings stays fixed when accuracy grows.
+
+\subsection{Independent algebraic check of the construction}\label{sec:rec}
+The machine-checked decomposition also admits a short recursion. On the stations with $a_i>1$ write $D_i=q_i O_i$, $B_J=\prod_{i\in J}B_i$, $F_J=\prod_{i\in J}(B_i-D_i)$, and $K_J$ as above. For the other stations set $B_i$ equal to their target off/single mixture and take $D_i=0$. Define $R_J=F_J-K_J$ and $V_J=B_J-F_J$. For $i\notin J$ direct multiplication gives
+\begin{align*}
+ R_{J\cup\{i\}}&=B_i R_J+D_i V_J,\\
+ V_{J\cup\{i\}}&=B_i V_J+D_i F_J,\qquad
+ F_{J\cup\{i\}}=R_{J\cup\{i\}}+K_{J\cup\{i\}}.
+\end{align*}
+The initial values are $R_\varnothing=V_\varnothing=0$, $F_\varnothing=1$. Multiplication by $B_i$ or $D_i$ never introduces a new unrestricted party. This proves the required nonnegativity without a choice of order for pairing odd terms.
+
+\topline{Lean boundary.}
+The accompanying project uses the namespace \texttt{CHSH.Detector}. The finite mixture on all Boolean patterns is defined in \texttt{DetectorMask}. The recursion is \texttt{remainder\_mix} in \texttt{DetectorTensor}. The equivalence \texttt{independent\_iff} concerns the \emph{mask cone}. Its loss threshold is restated by \texttt{symmetric\_iff}. The files \texttt{DetectorLaw} and \texttt{DetectorLocal} formalize conditional sampling and the full local simulation. In particular \texttt{massar\_pironio} specializes to equal setting counts. A source has a finite outcome type per party, common across its settings, as is possible by tagging and padding outcomes. The local hidden response may be postprocessed to send unused symbols to any valid symbol. The condition \texttt{NS} tests every real statistic of outcomes at coordinates where two inputs agree. The conclusion \texttt{Local} uses a single distribution over complete deterministic response tables and tests every real statistic of the observed outputs, including erasures.
+
+The distinction between the cone calculation and Bell locality matters. The proof that every forbidden click law can be exposed by finite quantum behaviours is a separate part of the argument. The quantitative optimizations and physical realizations require their own checks. The audit supplement specifies the exact scope of the individual formal statements.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{mp} S. Massar and S. Pironio.
+\emph{Violation of local realism vs detection efficiency}.
+Phys. Rev. A \textbf{68}, 062109 (2003).
+\arxiv{quant-ph/0210103v2}. \doi{10.1103/PhysRevA.68.062109}.
+\bibitem{cp} Z. Cao and T. Peng.
+\emph{Tight detection efficiency bounds of Bell tests in no-signaling theories}.
+\arxiv{1607.04350v1} (2016).
+\bibitem{ls} J.-{\AA}. Larsson and J. Semitecolos.
+\emph{Strict detector-efficiency bounds for $n$-site Clauser--Horne inequalities}.
+\arxiv{quant-ph/0006022v2} (2000).
+\bibitem{chsh} J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt.
+\emph{Proposed experiment to test local hidden-variable theories}.
+Phys. Rev. Lett. \textbf{23}, 880 (1969). \doi{10.1103/PhysRevLett.23.880}.
+\bibitem{tsirelson} B. S. Cirel'son.
+\emph{Quantum generalizations of Bell's inequality}.
+Lett. Math. Phys. \textbf{4}, 93--100 (1980). \doi{10.1007/BF00417500}.
+\bibitem{hoeffding} W. Hoeffding.
+\emph{Probability inequalities for sums of bounded random variables}.
+J. Amer. Statist. Assoc. \textbf{58}, 13--30 (1963). \doi{10.1080/01621459.1963.10500830}.
+\bibitem{pv} K. F. P\'al and T. V\'ertesi.
+\emph{Bell inequalities violated using detectors of low efficiency}.
+\arxiv{1508.01494} (2015).
+\bibitem{cope} T. Cope.
+\emph{The binary-outcome detection loophole}.
+\arxiv{2005.03344} (2020).
+\bibitem{graph} Z.-P. Xu, J. Steinberg, J. Singh, A. J. L\'opez-Tarrida, J. R. Portillo and A. Cabello.
+\emph{Graph-theoretic approach to Bell experiments with low detection efficiency}.
+Quantum \textbf{7}, 922 (2023). \arxiv{2205.05098}.
+\bibitem{miklin} N. Miklin, A. Chaturvedi, M. Bourennane, M. Paw{\l}owski and A. Cabello.
+\emph{Exponentially decreasing critical detection efficiency for any Bell inequality}.
+\arxiv{2204.11726} (2022).
+\bibitem{ahq} M. Ara\'ujo, F. Hirsch and M. T. Quintino.
+\emph{Bell nonlocality with a single shot}. \arxiv{2005.13418} (2020).
+\bibitem{gms} N. Gisin, A. A. M\'ethot and V. Scarani.
+\emph{Pseudo-telepathy: input cardinality and Bell-type inequalities}.
+\arxiv{quant-ph/0610175} (2006).
+\end{thebibliography}
+\end{document}

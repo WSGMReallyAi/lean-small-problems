@@ -294,6 +294,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
+[多方 Bell 探测效率](chsh-detector-cn.md)（[中文核对](chsh-detector-cn.pdf) · [英文证明](chsh-detector.pdf) · [复盘](chsh-unification-log.md)）。Massar–Pironio 猜想 2 的下界已在 CHSH.Detector.massar_pironio 证明，任意正有限 N 站、M≥2 设置、各站有限答案。保留所有空结果，按 NS 补条件响应得到一份全局隐藏表。任意独立效率的负担和刻画可分解点击律，超阈量子紧性用每两站的并行同题 CHSH 纸笔得出。任意点击律充要凸包、逐设置独立损耗的一阶分配、与设置无关的相关损耗最坏 TV 的三态 LP、固定边缘差异及有限答案缺口见英文稿，仍为纸笔。DetectorMask/Tensor/Efficiency/Law/Local 共 [55 条](../scripts/chsh/detector.txt) 标准三公理，lmcp lean_diagnostic_messages 五个无诊断（客户端退出时异步清理警告），独立 Lean、CHSH.All 构建及逐模块 leanchecker 通过。Exa、alphaXiv 核实两篇早期原文及相邻主题，不作原创优先权结论。下一步接上有限量子反证、联合统计及覆盖律，避免退回逐字母枚举。尚待独立复核与人工核对。
+
 [删行与共同资源](chsh-budget-fan.md)（[11 条审计](../scripts/chsh/resource.txt)）。SharedPriceFan、SharedResource 在任意线性读出下证明有限价格，独立于答案数、目标实数和总预算。Lean MCP 两文件无诊断，Lake 专题及 leanchecker 通过，三标准公理。纸笔用每份极射线的非零行项划分，合并同一行的价格后取最大，同一套合计分充分处理所有保留数和行间相同的预算。给定源通过同时取等的覆盖数反求最小行数。用户允许转向，已在[复盘](chsh-unification-log.md)记下试推的预测价格反例、森林耦合及共同覆盖路线，优先原始 TV 的全局极值与无损条件。
 
 [同一物理源](chsh-decision-body.md)（[15 页 PDF](chsh-decision-body.pdf)，[阶段复盘](chsh-unification-log.md)）。每行 Hₓ(V)=∑ₐ maxᵥ v·pₓₐ。一个源能同时实现所有行等价于同一 H 支配全部 Hₓ。逐情境 TV 只加振幅乘预算。四模型分别为有限秩、正常迹类、有限秩函数闭包和一般代数正泛函，前两种可对序列共同限制秩或谱尾。按有限价格分支可消去概率及所有旁观测量，只核对同一源上全部非负混合目标。纸笔。下一步从极射线和价格分组消去行选择，核对物理阶数与最坏比值。新版 AGENTS 要求实际试推独立路线并对照预期纠偏。

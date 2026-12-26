@@ -187,3 +187,8 @@ public import LeanSmallProblems.CHSH.SharedAtomicTV
 public import LeanSmallProblems.CHSH.SharedDefect
 public import LeanSmallProblems.CHSH.SharedPriceFan
 public import LeanSmallProblems.CHSH.SharedResource
+public import LeanSmallProblems.CHSH.DetectorMask
+public import LeanSmallProblems.CHSH.DetectorTensor
+public import LeanSmallProblems.CHSH.DetectorEfficiency
+public import LeanSmallProblems.CHSH.DetectorLaw
+public import LeanSmallProblems.CHSH.DetectorLocal

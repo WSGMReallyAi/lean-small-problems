@@ -1,0 +1,398 @@
+@CHSH.Detector.law_apply.{u_1} : ∀ {I : Type u_1} (s : Finset.{u_1} I) (r : I → ℝ) (w : I → Bool),
+  Eq.{1} (CHSH.Detector.law.{u_1} s r w) (∏ j ∈ s, CHSH.Detector.bit (r j) (w j))
+'CHSH.Detector.law_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.law_mass.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I]
+  (r : I → ℝ), Eq.{1} (∑ w, CHSH.Detector.law.{u_1} Finset.univ.{u_1} r w) 1
+'CHSH.Detector.law_mass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Simple.mono.{u_1} : ∀ {I : Type u_1} {p r : I → ℝ} {s t : Finset.{u_1} I},
+  CHSH.Detector.Simple.{u_1} p s r → t ⊆ s → CHSH.Detector.Simple.{u_1} p t r
+'CHSH.Detector.Simple.mono' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Mix.sum.{u_1,
+    u_2} : ∀ {I : Type u_1} {p : I → ℝ} {s : Finset.{u_1} I} {J : Type u_2} (t : Finset.{u_2} J)
+  (f : J → (I → Bool) → ℝ),
+  (∀ (j : J), Membership.mem.{u_2, u_2} t j → CHSH.Detector.Mix.{u_1} p s (f j)) →
+    CHSH.Detector.Mix.{u_1} p s (∑ j ∈ t, f j)
+'CHSH.Detector.Mix.sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.law_insert.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {i : I} [inst : DecidableEq.{u_1 + 1} I],
+  i ∉ s →
+    ∀ (r : I → ℝ),
+      Eq.{u_1 + 1} (CHSH.Detector.law.{u_1} (insert.{u_1, u_1} i s) r)
+        (HMul.hMul.{u_1, u_1, u_1} (CHSH.Detector.gate.{u_1} i (r i)) (CHSH.Detector.law.{u_1} s r))
+'CHSH.Detector.law_insert' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.law_update.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {i : I} [inst : DecidableEq.{u_1 + 1} I],
+  i ∉ s →
+    ∀ (r : I → ℝ) (a : ℝ),
+      Eq.{u_1 + 1} (CHSH.Detector.law.{u_1} (insert.{u_1, u_1} i s) (Function.update.{u_1 + 1, 1} r i a))
+        (HMul.hMul.{u_1, u_1, u_1} (CHSH.Detector.gate.{u_1} i a) (CHSH.Detector.law.{u_1} s r))
+'CHSH.Detector.law_update' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Mix.extend.{u_1} : ∀ {I : Type u_1} {p : I → ℝ} {s : Finset.{u_1} I} {i : I} {a : ℝ} {x : (I → Bool) → ℝ}
+  [inst : DecidableEq.{u_1 + 1} I],
+  CHSH.Detector.Mix.{u_1} p s x →
+    i ∉ s →
+      LE.le.{0} 0 a →
+        LE.le.{0} a 1 →
+          LE.le.{0} a (p i) →
+            CHSH.Detector.Mix.{u_1} p (insert.{u_1, u_1} i s)
+              (HMul.hMul.{u_1, u_1, u_1} (CHSH.Detector.gate.{u_1} i a) x)
+'CHSH.Detector.Mix.extend' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.forget_law.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {i : I} [inst : DecidableEq.{u_1 + 1} I],
+  Membership.mem.{u_1, u_1} s i →
+    ∀ (r : I → ℝ),
+      Eq.{u_1 + 1} (CHSH.Detector.forget.{u_1} i (CHSH.Detector.law.{u_1} s r))
+        (CHSH.Detector.law.{u_1} (Finset.erase.{u_1} s i) r)
+'CHSH.Detector.forget_law' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Mix.forget_one.{u_1} : ∀ {I : Type u_1} {p : I → ℝ} {s : Finset.{u_1} I} {i : I} {x : (I → Bool) → ℝ}
+  [inst : DecidableEq.{u_1 + 1} I],
+  CHSH.Detector.Mix.{u_1} p s x →
+    Membership.mem.{u_1, u_1} s i → CHSH.Detector.Mix.{u_1} p (Finset.erase.{u_1} s i) (CHSH.Detector.forget.{u_1} i x)
+'CHSH.Detector.Mix.forget_one' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.restrict_law.{u_1} : ∀ {I : Type u_1} {p r : I → ℝ} {t s : Finset.{u_1} I},
+  t ⊆ s →
+    CHSH.Detector.Mix.{u_1} p s (CHSH.Detector.law.{u_1} s r) →
+      CHSH.Detector.Mix.{u_1} p t (CHSH.Detector.law.{u_1} t r)
+'CHSH.Detector.restrict_law' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Mix.finite.{u_1} : ∀ {I : Type u_1} {p : I → ℝ} {s : Finset.{u_1} I} {x : (I → Bool) → ℝ},
+  CHSH.Detector.Mix.{u_1} p s x →
+    ∃ J x_1 c b,
+      (∀ (j : J), LE.le.{0} 0 (c j)) ∧
+        (∀ (j : J), CHSH.Detector.Simple.{u_1} p s (b j)) ∧
+          Eq.{u_1 + 1} x (∑ j, HSMul.hSMul.{0, u_1, u_1} (c j) (CHSH.Detector.law.{u_1} s (b j)))
+'CHSH.Detector.Mix.finite' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.normalized_iff.{u_1} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] (p r : I → ℝ),
+  CHSH.Detector.Mix.{u_1} p Finset.univ.{u_1} (CHSH.Detector.law.{u_1} Finset.univ.{u_1} r) ↔
+    ∃ J x c b,
+      (∀ (j : J), LE.le.{0} 0 (c j)) ∧
+        Eq.{1} (∑ j, c j) 1 ∧
+          (∀ (j : J), CHSH.Detector.Simple.{u_1} p Finset.univ.{u_1} (b j)) ∧
+            ∀ (w : I → Bool),
+              Eq.{1} (CHSH.Detector.law.{u_1} Finset.univ.{u_1} r w)
+                (∑ j, HMul.hMul.{0, 0, 0} (c j) (CHSH.Detector.law.{u_1} Finset.univ.{u_1} (b j) w))
+'CHSH.Detector.normalized_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.leading_insert.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I] {s : Finset.{u_1} I} {i : I},
+  i ∉ s →
+    ∀ (b q : I → ℝ),
+      Eq.{u_1 + 1} (CHSH.Detector.leading.{u_1} (insert.{u_1, u_1} i s) b q)
+        (HSub.hSub.{u_1, u_1, u_1}
+          (HMul.hMul.{u_1, u_1, u_1} (CHSH.Detector.gate.{u_1} i (b i)) (CHSH.Detector.leading.{u_1} s b q))
+          (HMul.hMul.{u_1, u_1, u_1} (CHSH.Detector.loss.{u_1} q i) (CHSH.Detector.law.{u_1} s b)))
+'CHSH.Detector.leading_insert' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.remainder_mix.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I] {p b q : I → ℝ}
+  {s : Finset.{u_1} I},
+  (∀ (j : I), Membership.mem.{u_1, u_1} s j → LE.le.{0} 0 (p j)) →
+    (∀ (j : I), Membership.mem.{u_1, u_1} s j → LE.le.{0} 0 (b j) ∧ LE.le.{0} (b j) 1 ∧ LE.le.{0} (b j) (p j)) →
+      (∀ (j : I), Membership.mem.{u_1, u_1} s j → LE.le.{0} 0 (q j)) →
+        (∀ t ⊆ s, CHSH.Detector.Mix.{u_1} p t (CHSH.Detector.leading.{u_1} t b q)) →
+          CHSH.Detector.Mix.{u_1} p s
+              (HSub.hSub.{u_1, u_1, u_1} (CHSH.Detector.shifted.{u_1} s b q) (CHSH.Detector.leading.{u_1} s b q)) ∧
+            CHSH.Detector.Mix.{u_1} p s
+                (HSub.hSub.{u_1, u_1, u_1} (CHSH.Detector.law.{u_1} s b) (CHSH.Detector.shifted.{u_1} s b q)) ∧
+              CHSH.Detector.Mix.{u_1} p s (CHSH.Detector.shifted.{u_1} s b q)
+'CHSH.Detector.remainder_mix' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.leading_identity.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I] (s : Finset.{u_1} I)
+  (b u : I → ℝ),
+  Eq.{u_1 + 1} (CHSH.Detector.leading.{u_1} s b (CHSH.Detector.rebate.{u_1} b u))
+    (HAdd.hAdd.{u_1, u_1, u_1}
+      (HSMul.hSMul.{0, u_1, u_1} (HSub.hSub.{0, 0, 0} 1 (∑ i ∈ s, u i)) (CHSH.Detector.law.{u_1} s b))
+      (∑ i ∈ s,
+        HSMul.hSMul.{0, u_1, u_1} (HMul.hMul.{0, 0, 0} (u i) (b i))
+          (HMul.hMul.{u_1, u_1, u_1} (CHSH.Detector.gate.{u_1} i 1)
+            (CHSH.Detector.law.{u_1} (Finset.erase.{u_1} s i) b))))
+'CHSH.Detector.leading_identity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.leading_mix.{u_1} : ∀ {I : Type u_1} [inst : DecidableEq.{u_1 + 1} I] {p b : I → ℝ} {s : Finset.{u_1} I}
+  {u : I → ℝ},
+  (∀ (j : I), Membership.mem.{u_1, u_1} s j → LE.le.{0} 0 (b j) ∧ LE.le.{0} (b j) 1 ∧ LE.le.{0} (b j) (p j)) →
+    (∀ (j : I), Membership.mem.{u_1, u_1} s j → LE.le.{0} 0 (u j)) →
+      LE.le.{0} (∑ j ∈ s, u j) 1 →
+        CHSH.Detector.Mix.{u_1} p s (CHSH.Detector.leading.{u_1} s b (CHSH.Detector.rebate.{u_1} b u))
+'CHSH.Detector.leading_mix' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.shifted_mix.{u_1} : ∀ {I : Type u_1} {p b : I → ℝ} {s : Finset.{u_1} I} {u : I → ℝ},
+  (∀ (j : I), Membership.mem.{u_1, u_1} s j → LE.le.{0} 0 (b j) ∧ LE.le.{0} (b j) 1 ∧ LE.le.{0} (b j) (p j)) →
+    (∀ (j : I), Membership.mem.{u_1, u_1} s j → LE.le.{0} 0 (u j)) →
+      LE.le.{0} (∑ j ∈ s, u j) 1 →
+        CHSH.Detector.Mix.{u_1} p s (CHSH.Detector.shifted.{u_1} s b (CHSH.Detector.rebate.{u_1} b u))
+'CHSH.Detector.shifted_mix' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.need_bounds : ∀ {p r : ℝ},
+  LT.lt.{0} 0 p →
+    LT.lt.{0} p 1 → LE.le.{0} r 1 → LE.le.{0} 0 (CHSH.Detector.need p r) ∧ LE.le.{0} (CHSH.Detector.need p r) 1
+'CHSH.Detector.need_bounds' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.factor_bit : ∀ {p r : ℝ},
+  LT.lt.{0} 0 p →
+    LT.lt.{0} p 1 →
+      ∀ (z : Bool),
+        Eq.{1} (CHSH.Detector.bit r z)
+          (HMul.hMul.{0, 0, 0} (CHSH.Detector.factor p r)
+            (HSub.hSub.{0, 0, 0} (CHSH.Detector.bit (min.{0} r p) z)
+              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (min.{0} r p)) (CHSH.Detector.need p r))
+                (CHSH.Detector.bit 0 z))))
+'CHSH.Detector.factor_bit' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.independent_simulation.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {p r : I → ℝ},
+  (∀ (i : I), Membership.mem.{u_1, u_1} s i → LT.lt.{0} 0 (p i) ∧ LT.lt.{0} (p i) 1) →
+    (∀ (i : I), Membership.mem.{u_1, u_1} s i → LE.le.{0} 0 (r i) ∧ LE.le.{0} (r i) 1) →
+      LE.le.{0} (∑ i ∈ s, CHSH.Detector.need (p i) (r i)) 1 → CHSH.Detector.Mix.{u_1} p s (CHSH.Detector.law.{u_1} s r)
+'CHSH.Detector.independent_simulation' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Simple.cost.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {p r : I → ℝ},
+  CHSH.Detector.Simple.{u_1} p s r →
+    (∀ (i : I), Membership.mem.{u_1, u_1} s i → LT.lt.{0} 0 (p i) ∧ LT.lt.{0} (p i) 1) →
+      LE.le.{0} (∑ i ∈ s, CHSH.Detector.need (p i) (r i)) 1
+'CHSH.Detector.Simple.cost' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.single_miss.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} [inst : DecidableEq.{u_1 + 1} I] {i : I},
+  Membership.mem.{u_1, u_1} s i →
+    ∀ (r : I → ℝ),
+      Eq.{1} (CHSH.Detector.law.{u_1} s r fun j => ite.{1} (Eq.{u_1 + 1} j i) false true)
+        (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (r i)) (∏ j ∈ Finset.erase.{u_1} s i, r j))
+'CHSH.Detector.single_miss' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.cost_times : ∀ {a b : ℝ},
+  LT.lt.{0} 0 a →
+    LT.lt.{0} a 1 →
+      LT.lt.{0} a b →
+        Eq.{1} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (CHSH.Detector.need a b)) b)
+          (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} a (HSub.hSub.{0, 0, 0} 1 a)) (HSub.hSub.{0, 0, 0} 1 b))
+'CHSH.Detector.cost_times' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.price_off.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {p r : I → ℝ} [inst : DecidableEq.{u_1 + 1} I],
+  (∀ (i : I), Membership.mem.{u_1, u_1} s i → LT.lt.{0} 0 (p i) ∧ LT.lt.{0} (p i) 1) →
+    (∀ (i : I), Membership.mem.{u_1, u_1} s i → LE.le.{0} 0 (r i) ∧ LE.le.{0} (r i) 1) →
+      ∀ (i : I),
+        Membership.mem.{u_1, u_1} s i →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 (CHSH.Detector.need (p i) (r i))) (∏ j ∈ s, r j))
+            (HMul.hMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (p i) (HSub.hSub.{0, 0, 0} 1 (p i)))
+              (CHSH.Detector.law.{u_1} s r fun j => ite.{1} (Eq.{u_1 + 1} j i) false true))
+'CHSH.Detector.price_off' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.price_atom.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {p r : I → ℝ} [inst : DecidableEq.{u_1 + 1} I],
+  CHSH.Detector.Simple.{u_1} p s r →
+    (∀ (i : I), Membership.mem.{u_1, u_1} s i → LT.lt.{0} 0 (p i) ∧ LT.lt.{0} (p i) 1) →
+      LE.le.{0} (CHSH.Detector.price.{u_1} p s (CHSH.Detector.law.{u_1} s r)) 0
+'CHSH.Detector.price_atom' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Mix.price_le.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {p : I → ℝ} [inst : DecidableEq.{u_1 + 1} I]
+  {x : (I → Bool) → ℝ},
+  CHSH.Detector.Mix.{u_1} p s x →
+    (∀ (i : I), Membership.mem.{u_1, u_1} s i → LT.lt.{0} 0 (p i) ∧ LT.lt.{0} (p i) 1) →
+      LE.le.{0} (CHSH.Detector.price.{u_1} p s x) 0
+'CHSH.Detector.Mix.price_le' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.price_exact.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {p r : I → ℝ} [inst : DecidableEq.{u_1 + 1} I],
+  (∀ (i : I), Membership.mem.{u_1, u_1} s i → LT.lt.{0} 0 (p i) ∧ LT.lt.{0} (p i) 1) →
+    (∀ (i : I), Membership.mem.{u_1, u_1} s i → LT.lt.{0} (p i) (r i)) →
+      Eq.{1} (CHSH.Detector.price.{u_1} p s (CHSH.Detector.law.{u_1} s r))
+        (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (∑ j ∈ s, CHSH.Detector.need (p j) (r j)) 1) (∏ j ∈ s, r j))
+'CHSH.Detector.price_exact' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.independent_cost.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {p r : I → ℝ},
+  (∀ (i : I), Membership.mem.{u_1, u_1} s i → LT.lt.{0} 0 (p i) ∧ LT.lt.{0} (p i) 1) →
+    CHSH.Detector.Mix.{u_1} p s (CHSH.Detector.law.{u_1} s r) → LE.le.{0} (∑ i ∈ s, CHSH.Detector.need (p i) (r i)) 1
+'CHSH.Detector.independent_cost' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.independent_iff.{u_1} : ∀ {I : Type u_1} {s : Finset.{u_1} I} {p r : I → ℝ},
+  (∀ (i : I), Membership.mem.{u_1, u_1} s i → LT.lt.{0} 0 (p i) ∧ LT.lt.{0} (p i) 1) →
+    (∀ (i : I), Membership.mem.{u_1, u_1} s i → LE.le.{0} 0 (r i) ∧ LE.le.{0} (r i) 1) →
+      (CHSH.Detector.Mix.{u_1} p s (CHSH.Detector.law.{u_1} s r) ↔
+        LE.le.{0} (∑ i ∈ s, CHSH.Detector.need (p i) (r i)) 1)
+'CHSH.Detector.independent_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.need_settings : ∀ {m η : ℝ},
+  LT.lt.{0} 1 m →
+    LT.lt.{0} 0 η →
+      Eq.{1} (CHSH.Detector.need (HDiv.hDiv.{0, 0, 0} 1 m) η)
+        (max.{0} 0
+          (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} m η) 1)
+            (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} m 1) η)))
+'CHSH.Detector.need_settings' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.symmetric_iff.{u_1} : ∀ {I : Type u_1} (s : Finset.{u_1} I),
+  Finset.Nonempty.{u_1} s →
+    ∀ {M η : ℝ},
+      LT.lt.{0} 1 M →
+        LE.le.{0} 0 η →
+          LE.le.{0} η 1 →
+            (CHSH.Detector.Mix.{u_1} (fun x => HDiv.hDiv.{0, 0, 0} 1 M) s (CHSH.Detector.law.{u_1} s fun x => η) ↔
+              LE.le.{0} η
+                (HDiv.hDiv.{0, 0, 0} (↑(Finset.card.{u_1} s))
+                  (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Finset.card.{u_1} s)) 1) M) 1)))
+'CHSH.Detector.symmetric_iff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.linear_sum.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {I : Type u_2} (μ : CHSH.Detector.Prob.{u_1} Ω) (s : Finset.{u_2} I) (f : I → Ω → ℝ),
+  Eq.{1} (CHSH.Detector.Prob.E.{u_1} μ fun x => ∑ i ∈ s, f i x) (∑ i ∈ s, CHSH.Detector.Prob.E.{u_1} μ (f i))
+'CHSH.Detector.Prob.linear_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.mono.{u_1} : ∀ {Ω : Type u_1} (μ : CHSH.Detector.Prob.{u_1} Ω) {f g : Ω → ℝ},
+  (∀ (x : Ω), LE.le.{0} (f x) (g x)) → LE.le.{0} (CHSH.Detector.Prob.E.{u_1} μ f) (CHSH.Detector.Prob.E.{u_1} μ g)
+'CHSH.Detector.Prob.mono' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.congr.{u_1} : ∀ {Ω : Type u_1} (μ : CHSH.Detector.Prob.{u_1} Ω) {f g : Ω → ℝ},
+  (∀ (x : Ω), Eq.{1} (f x) (g x)) → Eq.{1} (CHSH.Detector.Prob.E.{u_1} μ f) (CHSH.Detector.Prob.E.{u_1} μ g)
+'CHSH.Detector.Prob.congr' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.mass_nonneg.{u_1} : ∀ {Ω : Type u_1} (μ : CHSH.Detector.Prob.{u_1} Ω) (x : Ω),
+  LE.le.{0} 0 (CHSH.Detector.Prob.mass.{u_1} μ x)
+'CHSH.Detector.Prob.mass_nonneg' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.via_mass.{u_1} : ∀ {Ω : Type u_1} [inst : Fintype.{u_1} Ω] (μ : CHSH.Detector.Prob.{u_1} Ω)
+  (f : Ω → ℝ),
+  Eq.{1} (CHSH.Detector.Prob.E.{u_1} μ f) (∑ x, HMul.hMul.{0, 0, 0} (CHSH.Detector.Prob.mass.{u_1} μ x) (f x))
+'CHSH.Detector.Prob.via_mass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.mass_sum.{u_1} : ∀ {Ω : Type u_1} [inst : Fintype.{u_1} Ω] (μ : CHSH.Detector.Prob.{u_1} Ω),
+  Eq.{1} (∑ x, CHSH.Detector.Prob.mass.{u_1} μ x) 1
+'CHSH.Detector.Prob.mass_sum' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.congr_on.{u_1} : ∀ {Ω : Type u_1} [Finite.{u_1 + 1} Ω] (μ : CHSH.Detector.Prob.{u_1} Ω)
+  {f g : Ω → ℝ},
+  (∀ (x : Ω), LT.lt.{0} 0 (CHSH.Detector.Prob.mass.{u_1} μ x) → Eq.{1} (f x) (g x)) →
+    Eq.{1} (CHSH.Detector.Prob.E.{u_1} μ f) (CHSH.Detector.Prob.E.{u_1} μ g)
+'CHSH.Detector.Prob.congr_on' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.commute.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {Γ : Type u_2} [Finite.{u_1 + 1} Ω] (μ : CHSH.Detector.Prob.{u_1} Ω)
+  (ν : CHSH.Detector.Prob.{u_2} Γ) (f : Ω → Γ → ℝ),
+  Eq.{1} (CHSH.Detector.Prob.E.{u_1} μ fun x => CHSH.Detector.Prob.E.{u_2} ν (f x))
+    (CHSH.Detector.Prob.E.{u_2} ν fun y => CHSH.Detector.Prob.E.{u_1} μ fun x => f x y)
+'CHSH.Detector.Prob.commute' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.product_test.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {X : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (X i)] (ν : (i : I) → CHSH.Detector.Prob.{u_2} (X i)) (f : (i : I) → X i → ℝ),
+  Eq.{1} (CHSH.Detector.Prob.E.{max u_1 u_2} (CHSH.Detector.Prob.product.{u_1, u_2} ν) fun x => ∏ i, f i (x i))
+    (∏ i, CHSH.Detector.Prob.E.{u_2} (ν i) (f i))
+'CHSH.Detector.Prob.product_test' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.product_coord.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {X : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (X i)] (ν : (i : I) → CHSH.Detector.Prob.{u_2} (X i)) (i : I) (f : X i → ℝ),
+  Eq.{1} (CHSH.Detector.Prob.E.{max u_1 u_2} (CHSH.Detector.Prob.product.{u_1, u_2} ν) fun x => f (x i))
+    (CHSH.Detector.Prob.E.{u_2} (ν i) f)
+'CHSH.Detector.Prob.product_coord' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.image_mass.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {Γ : Type u_2} (μ : CHSH.Detector.Prob.{u_1} Ω) (π : Ω → Γ) (x : Ω),
+  LE.le.{0} (CHSH.Detector.Prob.mass.{u_1} μ x)
+    (CHSH.Detector.Prob.mass.{u_2} (CHSH.Detector.Prob.map.{u_1, u_2} μ π) (π x))
+'CHSH.Detector.Prob.image_mass' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.conditional_cancel.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {Γ : Type u_2} [Finite.{u_1 + 1} Ω] (μ : CHSH.Detector.Prob.{u_1} Ω) (π : Ω → Γ) (y : Γ)
+  (f : Ω → ℝ),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0} (CHSH.Detector.Prob.mass.{u_2} (CHSH.Detector.Prob.map.{u_1, u_2} μ π) y)
+      (CHSH.Detector.Prob.E.{u_1} (CHSH.Detector.Prob.conditional.{u_1, u_2} μ π y) f))
+    (CHSH.Detector.Prob.restrict.{u_1, u_2} μ π y f)
+'CHSH.Detector.Prob.conditional_cancel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.total_conditional.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {Γ : Type u_2} [Finite.{u_1 + 1} Ω] [Finite.{u_2 + 1} Γ] (μ : CHSH.Detector.Prob.{u_1} Ω)
+  (π : Ω → Γ) (f : Ω → ℝ),
+  Eq.{1}
+    (CHSH.Detector.Prob.E.{u_2} (CHSH.Detector.Prob.map.{u_1, u_2} μ π) fun y =>
+      CHSH.Detector.Prob.E.{u_1} (CHSH.Detector.Prob.conditional.{u_1, u_2} μ π y) f)
+    (CHSH.Detector.Prob.E.{u_1} μ f)
+'CHSH.Detector.Prob.total_conditional' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Prob.splice.{u_1,
+    u_2} : ∀ {Ω : Type u_1} {Γ : Type u_2} [Finite.{u_1 + 1} Ω] [Finite.{u_2 + 1} Γ] (μ ν : CHSH.Detector.Prob.{u_1} Ω)
+  (π : Ω → Γ),
+  (∀ (t : Γ → ℝ),
+      Eq.{1} (CHSH.Detector.Prob.E.{u_2} (CHSH.Detector.Prob.map.{u_1, u_2} μ π) t)
+        (CHSH.Detector.Prob.E.{u_2} (CHSH.Detector.Prob.map.{u_1, u_2} ν π) t)) →
+    ∀ (f : Ω → Ω → ℝ) (g : Ω → ℝ),
+      (∀ (x z : Ω), Eq.{u_2 + 1} (π x) (π z) → Eq.{1} (f x z) (g z)) →
+        Eq.{1}
+          (CHSH.Detector.Prob.E.{u_1} μ fun x =>
+            CHSH.Detector.Prob.E.{u_1} (CHSH.Detector.Prob.conditional.{u_1, u_2} ν π (π x)) (f x))
+          (CHSH.Detector.Prob.E.{u_1} ν g)
+'CHSH.Detector.Prob.splice' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.NS.common.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {X : I → Type u_2} {A : I → Type u_3} [inst : DecidableEq.{u_1 + 1} I]
+  {P : CHSH.Detector.Source.{u_1, u_2, u_3} X A},
+  CHSH.Detector.NS.{u_1, u_2, u_3} P →
+    ∀ (g : (i : I) → X i) (j : I) (y : X j) (f : CHSH.Detector.Report.{u_1, u_3} A → ℝ),
+      Eq.{1}
+        (CHSH.Detector.Prob.E.{max u_1 u_3}
+          (CHSH.Detector.Prob.map.{max u_1 u_3, max u_1 u_3} (P g) (CHSH.Detector.others.{u_1, u_3} j)) f)
+        (CHSH.Detector.Prob.E.{max u_1 u_3}
+          (CHSH.Detector.Prob.map.{max u_1 u_3, max u_1 u_3} (P (Function.update.{u_1 + 1, u_2 + 1} g j y))
+            (CHSH.Detector.others.{u_1, u_3} j))
+          f)
+'CHSH.Detector.NS.common' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.NS.star.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {X : I → Type u_2} {A : I → Type u_3} {P : CHSH.Detector.Source.{u_1, u_2, u_3} X A},
+  CHSH.Detector.NS.{u_1, u_2, u_3} P →
+    ∀ [Finite.{u_1 + 1} I] [∀ (i : I), Finite.{u_3 + 1} (A i)] [∀ (i : I), Finite.{u_2 + 1} (X i)] (g : (i : I) → X i)
+      (j : I) (C : (i : I) → X i → Bool),
+      (∀ (i : I), Ne.{u_1 + 1} i j → ∀ (z : X i), Eq.{1} (C i z) true → Eq.{u_2 + 1} z (g i)) →
+        ∃ L,
+          ∀ (x : (i : I) → X i) (f : CHSH.Detector.Report.{u_1, u_3} A → ℝ),
+            Eq.{1} (CHSH.Detector.Prob.E.{max (max u_1 u_2) u_3} L fun d => f (CHSH.Detector.ask.{u_1, u_2, u_3} d x))
+              (CHSH.Detector.Prob.E.{max u_1 u_3} (P x) fun a =>
+                f (CHSH.Detector.blank.{u_1, u_3} (CHSH.Detector.flags.{u_1, u_2} C x) a))
+'CHSH.Detector.NS.star' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.button_exists.{u_1} : ∀ {Y : Type u_1} [inst : Fintype.{u_1} Y] [Nonempty.{u_1 + 1} Y] (free : Prop)
+  (r : Y → ℝ),
+  (∀ (y : Y), LE.le.{0} 0 (r y) ∧ LE.le.{0} (r y) 1) →
+    (¬free → LE.le.{0} (∑ y, r y) 1) →
+      ∃ μ,
+        ∀ (y : Y) (b : Bool),
+          Eq.{1} (CHSH.Detector.Prob.E.{u_1} μ fun v => ite.{1} (Eq.{1} ((↑v).2 y) b) 1 0) (CHSH.Detector.bit (r y) b)
+'CHSH.Detector.button_exists' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.product_flags.{u_1,
+    u_2} : ∀ {I : Type u_1} [inst : Fintype.{u_1} I] [inst_1 : DecidableEq.{u_1 + 1} I] {Y : I → Type u_2}
+  [inst_2 : (i : I) → Fintype.{u_2} (Y i)] (μ : (i : I) → CHSH.Detector.Prob.{u_2} (Y i)) (c : (i : I) → Y i → Bool)
+  (r : I → ℝ),
+  (∀ (i : I) (b : Bool),
+      Eq.{1} (CHSH.Detector.Prob.E.{u_2} (μ i) fun v => ite.{1} (Eq.{1} (c i v) b) 1 0) (CHSH.Detector.bit (r i) b)) →
+    ∀ (f : (I → Bool) → ℝ),
+      Eq.{1}
+        (CHSH.Detector.Prob.E.{max u_1 u_2} (CHSH.Detector.Prob.product.{u_1, u_2} μ) fun v => f fun i => c i (v i))
+        (∑ w, HMul.hMul.{0, 0, 0} (CHSH.Detector.law.{u_1} Finset.univ.{u_1} r w) (f w))
+'CHSH.Detector.product_flags' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.NS.rates.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {X : I → Type u_2} {A : I → Type u_3} [inst : Fintype.{u_1} I]
+  [inst_1 : DecidableEq.{u_1 + 1} I] [inst_2 : (i : I) → Fintype.{u_2} (X i)] [∀ (i : I), Nonempty.{u_2 + 1} (X i)]
+  [∀ (i : I), Finite.{u_3 + 1} (A i)] {P : CHSH.Detector.Source.{u_1, u_2, u_3} X A},
+  CHSH.Detector.NS.{u_1, u_2, u_3} P →
+    ∀ (r : (i : I) → X i → ℝ) (j : I),
+      (∀ (i : I) (y : X i), LE.le.{0} 0 (r i y) ∧ LE.le.{0} (r i y) 1) →
+        (∀ (i : I), Ne.{u_1 + 1} i j → LE.le.{0} (∑ y, r i y) 1) →
+          CHSH.Detector.Local.{u_1, u_2, u_3} P fun x => CHSH.Detector.law.{u_1} Finset.univ.{u_1} fun i => r i (x i)
+'CHSH.Detector.NS.rates' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.Local.combine.{u_1, u_2, u_3,
+    u_4} : ∀ {I : Type u_1} {X : I → Type u_2} {A : I → Type u_3} [inst : Fintype.{u_1} I]
+  [inst_1 : DecidableEq.{u_1 + 1} I] {P : CHSH.Detector.Source.{u_1, u_2, u_3} X A}
+  {T : ((i : I) → X i) → (I → Bool) → ℝ} {J : Type u_4} [inst_2 : Fintype.{u_4} J] (w : J → ℝ),
+  (∀ (j : J), LE.le.{0} 0 (w j)) →
+    Eq.{1} (∑ j, w j) 1 →
+      ∀ (V : J → ((i : I) → X i) → (I → Bool) → ℝ),
+        (∀ (j : J), CHSH.Detector.Local.{u_1, u_2, u_3} P (V j)) →
+          (∀ (x : (i : I) → X i) (v : I → Bool), Eq.{1} (T x v) (∑ j, HMul.hMul.{0, 0, 0} (w j) (V j x v))) →
+            CHSH.Detector.Local.{u_1, u_2, u_3} P T
+'CHSH.Detector.Local.combine' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.NS.simple.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {X : I → Type u_2} {A : I → Type u_3} [inst : Fintype.{u_1} I]
+  [inst_1 : DecidableEq.{u_1 + 1} I] [Nonempty.{u_1 + 1} I] [inst_3 : (i : I) → Fintype.{u_2} (X i)]
+  [∀ (i : I), Nonempty.{u_2 + 1} (X i)] [∀ (i : I), Finite.{u_3 + 1} (A i)]
+  {P : CHSH.Detector.Source.{u_1, u_2, u_3} X A},
+  CHSH.Detector.NS.{u_1, u_2, u_3} P →
+    ∀ {r : I → ℝ},
+      CHSH.Detector.Simple.{u_1} (CHSH.Detector.cutoff.{u_1, u_2} X) Finset.univ.{u_1} r →
+        CHSH.Detector.Local.{u_1, u_2, u_3} P fun x => CHSH.Detector.law.{u_1} Finset.univ.{u_1} r
+'CHSH.Detector.NS.simple' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.NS.local_of_mix.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {X : I → Type u_2} {A : I → Type u_3} [inst : Fintype.{u_1} I]
+  [inst_1 : DecidableEq.{u_1 + 1} I] [Nonempty.{u_1 + 1} I] [inst_3 : (i : I) → Fintype.{u_2} (X i)]
+  [∀ (i : I), Nonempty.{u_2 + 1} (X i)] [∀ (i : I), Finite.{u_3 + 1} (A i)]
+  {P : CHSH.Detector.Source.{u_1, u_2, u_3} X A},
+  CHSH.Detector.NS.{u_1, u_2, u_3} P →
+    ∀ {r : I → ℝ},
+      CHSH.Detector.Mix.{u_1} (CHSH.Detector.cutoff.{u_1, u_2} X) Finset.univ.{u_1}
+          (CHSH.Detector.law.{u_1} Finset.univ.{u_1} r) →
+        CHSH.Detector.Local.{u_1, u_2, u_3} P fun x => CHSH.Detector.law.{u_1} Finset.univ.{u_1} r
+'CHSH.Detector.NS.local_of_mix' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.NS.local_of_cost.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {X : I → Type u_2} {A : I → Type u_3} [inst : Fintype.{u_1} I]
+  [inst_1 : DecidableEq.{u_1 + 1} I] [Nonempty.{u_1 + 1} I] [inst_3 : (i : I) → Fintype.{u_2} (X i)]
+  [∀ (i : I), Nonempty.{u_2 + 1} (X i)] [∀ (i : I), Finite.{u_3 + 1} (A i)]
+  {P : CHSH.Detector.Source.{u_1, u_2, u_3} X A},
+  CHSH.Detector.NS.{u_1, u_2, u_3} P →
+    ∀ {r : I → ℝ},
+      (∀ (i : I), LT.lt.{0} 1 (Fintype.card.{u_2} (X i))) →
+        (∀ (i : I), LE.le.{0} 0 (r i) ∧ LE.le.{0} (r i) 1) →
+          LE.le.{0} (∑ i, CHSH.Detector.need (CHSH.Detector.cutoff.{u_1, u_2} X i) (r i)) 1 →
+            CHSH.Detector.Local.{u_1, u_2, u_3} P fun x => CHSH.Detector.law.{u_1} Finset.univ.{u_1} r
+'CHSH.Detector.NS.local_of_cost' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Detector.massar_pironio.{u_1, u_2,
+    u_3} : ∀ {I : Type u_1} {X : I → Type u_2} {A : I → Type u_3} [inst : Fintype.{u_1} I]
+  [inst_1 : DecidableEq.{u_1 + 1} I] [Nonempty.{u_1 + 1} I] [inst_3 : (i : I) → Fintype.{u_2} (X i)]
+  [∀ (i : I), Nonempty.{u_2 + 1} (X i)] [∀ (i : I), Finite.{u_3 + 1} (A i)]
+  {P : CHSH.Detector.Source.{u_1, u_2, u_3} X A},
+  CHSH.Detector.NS.{u_1, u_2, u_3} P →
+    ∀ {M : ℕ},
+      LT.lt.{0} 1 M →
+        (∀ (i : I), Eq.{1} (Fintype.card.{u_2} (X i)) M) →
+          ∀ {η : ℝ},
+            LE.le.{0} 0 η →
+              LE.le.{0} η 1 →
+                LE.le.{0} η
+                    (HDiv.hDiv.{0, 0, 0} (↑(Fintype.card.{u_1} I))
+                      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} (↑(Fintype.card.{u_1} I)) 1) ↑M)
+                        1)) →
+                  CHSH.Detector.Local.{u_1, u_2, u_3} P fun x => CHSH.Detector.law.{u_1} Finset.univ.{u_1} fun x => η
+'CHSH.Detector.massar_pironio' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
