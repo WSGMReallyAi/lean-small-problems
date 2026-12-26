@@ -2,6 +2,8 @@
 
 [问题背景](https://arxiv.org/abs/2607.23367v1) · [原问题定义](../LeanSmallProblems/FairMany.lean) · [主定理](../LeanSmallProblems/FairTriadMain.lean) · [任意人数归约](../LeanSmallProblems/FairTriadCore.lean) · [上轮局部排序](fair-local.md) · [核验脚本](../scripts/fair/CheckTriad.lean)
 
+**后续进展**　[四人反例与前沿切换](fair-switch.md) 证明四人可有完全符合本文限制的失败行族，同时有零嫉妒且 PO 的分配。新方法改用所有指定组的帕累托前沿和跨行拼接。
+
 ## 1. 结论
 
 **三人定理**　给定三个参与者、有限的 $m$ 件物品和任意正整数 $k$，若
