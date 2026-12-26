@@ -134,5 +134,25 @@ public import LeanSmallProblems.Erdos677.ChooseResidue
 public import LeanSmallProblems.Erdos677.ProbeFamily
 public import LeanSmallProblems.Erdos677.WindowFailure
 public import LeanSmallProblems.Erdos677.ProbeSeparation
+public import LeanSmallProblems.Erdos677.PairLcm
+public import LeanSmallProblems.Erdos677.PairedWindow
+public import LeanSmallProblems.Erdos677.CenterRemoval
+public import LeanSmallProblems.Erdos677.PairCut
+public import LeanSmallProblems.Erdos677.WindowValuation
+public import LeanSmallProblems.Erdos677.WindowBalance
+public import LeanSmallProblems.Erdos677.HarmonicWindow
+public import LeanSmallProblems.Erdos677.CutHarmonic
+public import LeanSmallProblems.Erdos677.CenterProbe
+public import LeanSmallProblems.Erdos677.CenterTwice
+public import LeanSmallProblems.Erdos677.TriangleGap
+public import LeanSmallProblems.Erdos677.QuadraticMean
+public import LeanSmallProblems.Erdos677.AdjustedRatio
+public import LeanSmallProblems.Erdos677.QuadraticProbe
+public import LeanSmallProblems.Erdos677.QuadraticLock
+public import LeanSmallProblems.Erdos677.ConicLine
+public import LeanSmallProblems.Erdos677.BandUnique
+public import LeanSmallProblems.Erdos677.BandConic
+public import LeanSmallProblems.Erdos677.BandTest
+public import LeanSmallProblems.Erdos677.WindowTerminal
 
 /-! Erdős 677 全部专题模块的统一入口。 -/
