@@ -267,6 +267,7 @@ public import LeanSmallProblems.FairLocalBarrier
 public import LeanSmallProblems.FairTriadCore
 public import LeanSmallProblems.FairFrontierCross
 public import LeanSmallProblems.FairFrontierSwitch
+public import LeanSmallProblems.FairSwapWitness
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
