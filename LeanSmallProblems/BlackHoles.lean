@@ -180,6 +180,14 @@ public import LeanSmallProblems.BlackHoles.RotationFloorCriticalCut
 public import LeanSmallProblems.BlackHoles.RotationFloorShells
 public import LeanSmallProblems.BlackHoles.RotationFloorShotCost
 public import LeanSmallProblems.BlackHoles.RotationFloorNeedle
+public import LeanSmallProblems.BlackHoles.RotationFloorTransverse
+public import LeanSmallProblems.BlackHoles.RotationFloorGuard
+public import LeanSmallProblems.BlackHoles.RotationFloorFirstTouch
+public import LeanSmallProblems.BlackHoles.RotationFloorThinTime
+public import LeanSmallProblems.BlackHoles.RotationFloorCatch
+public import LeanSmallProblems.BlackHoles.RotationFloorNarrow
+public import LeanSmallProblems.BlackHoles.RotationFloorTerminal
+public import LeanSmallProblems.BlackHoles.RotationFloorBatch
 public import LeanSmallProblems.BlackHoles.RotationFloorRadial
 public import LeanSmallProblems.BlackHoles.RotationFloorGrowth
 public import LeanSmallProblems.BlackHoles.RotationFloorInner
