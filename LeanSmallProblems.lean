@@ -279,6 +279,7 @@ public import LeanSmallProblems.FairLiftMain
 public import LeanSmallProblems.FairMarginMain
 public import LeanSmallProblems.FairWalkLocal
 public import LeanSmallProblems.FairAxisMain
+public import LeanSmallProblems.FairSpaceMain
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
