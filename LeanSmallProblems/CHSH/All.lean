@@ -155,3 +155,4 @@ public import LeanSmallProblems.CHSH.SharedFlags
 public import LeanSmallProblems.CHSH.SharedBoundary
 public import LeanSmallProblems.CHSH.SharedMarginal
 public import LeanSmallProblems.CHSH.SharedExactMenu
+public import LeanSmallProblems.CHSH.SharedBinaryMenu

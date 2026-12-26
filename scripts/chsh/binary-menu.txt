@@ -1,0 +1,71 @@
+@CHSH.Quantum.Shared.BinaryMenu.allocate : ∀ {a t r u v z : ℝ},
+  LE.le.{0} r a →
+    LE.le.{0} r t →
+      LE.le.{0} 0 r →
+        LE.le.{0} u 1 →
+          LE.le.{0} z 1 →
+            LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} u v) z) 2 →
+              LE.le.{0}
+                (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a u) (HMul.hMul.{0, 0, 0} r v))
+                  (HMul.hMul.{0, 0, 0} t z))
+                (HAdd.hAdd.{0, 0, 0} a t)
+'CHSH.Quantum.Shared.BinaryMenu.allocate' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.BinaryMenu.cap_submod : ∀ (a x y z : ℝ),
+  LE.le.{0} 0 y →
+    LE.le.{0} 0 z →
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (min.{0} a x) (min.{0} a (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} x y) z)))
+        (HAdd.hAdd.{0, 0, 0} (min.{0} a (HAdd.hAdd.{0, 0, 0} x y)) (min.{0} a (HAdd.hAdd.{0, 0, 0} x z)))
+'CHSH.Quantum.Shared.BinaryMenu.cap_submod' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BinaryMenu.tight_cuts : ∀ {i u s t e : ℝ},
+  LE.le.{0} i e →
+    LE.le.{0} u e →
+      Eq.{1} s e →
+        Eq.{1} t e →
+          LE.le.{0} (HAdd.hAdd.{0, 0, 0} s t) (HAdd.hAdd.{0, 0, 0} i u) →
+            Eq.{1} i e ∧ Eq.{1} u e ∧ Eq.{1} (HAdd.hAdd.{0, 0, 0} s t) (HAdd.hAdd.{0, 0, 0} i u)
+'CHSH.Quantum.Shared.BinaryMenu.tight_cuts' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.BinaryMenu.peel : ∀ (a t x l : ℝ),
+  LE.le.{0} 0 l →
+    LE.le.{0} (HMul.hMul.{0, 0, 0} 2 l) (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a t) x) →
+      ∀ (s : ℝ),
+        Eq.{1} s 1 ∨ Eq.{1} s (-1) →
+          Eq.{1} (abs.{0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a (HMul.hMul.{0, 0, 0} t s)) x))
+            (HAdd.hAdd.{0, 0, 0}
+              (abs.{0}
+                (HAdd.hAdd.{0, 0, 0}
+                  (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} a l) (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} t l) s)) x))
+              (HMul.hMul.{0, 0, 0} l (HAdd.hAdd.{0, 0, 0} 1 s)))
+'CHSH.Quantum.Shared.BinaryMenu.peel' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BinaryMenu.peel_capacity : ∀ {a t l : ℝ} (r : ℝ),
+  LE.le.{0} r l →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} (min.{0} a t) l) (min.{0} (HSub.hSub.{0, 0, 0} a l) (HSub.hSub.{0, 0, 0} t r))
+'CHSH.Quantum.Shared.BinaryMenu.peel_capacity' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BinaryMenu.peel_cost : ∀ {l b b' c c' e : ℝ},
+  LE.le.{0} b' (HAdd.hAdd.{0, 0, 0} b l) →
+    LE.le.{0} (HSub.hSub.{0, 0, 0} c l) c' →
+      LE.le.{0} (HSub.hSub.{0, 0, 0} b c) e →
+        LE.le.{0} (HSub.hSub.{0, 0, 0} b' c') (HAdd.hAdd.{0, 0, 0} e (HMul.hMul.{0, 0, 0} 2 l))
+'CHSH.Quantum.Shared.BinaryMenu.peel_cost' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BinaryMenu.two_largest : ∀ {a p q rest : ℝ},
+  LE.le.{0} (HAdd.hAdd.{0, 0, 0} a p) (HAdd.hAdd.{0, 0, 0} q rest) →
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} a q) (HAdd.hAdd.{0, 0, 0} p rest) → LE.le.{0} a rest
+'CHSH.Quantum.Shared.BinaryMenu.two_largest' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.BinaryMenu.opposite_bound : ∀ (a u v : ℝ),
+  LE.le.{0}
+    (HSub.hSub.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0} (abs.{0} (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a u) v))
+        (abs.{0} (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} a u) v)))
+      (HAdd.hAdd.{0, 0, 0} (abs.{0} (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} a u) v))
+        (abs.{0} (HSub.hSub.{0, 0, 0} (HSub.hSub.{0, 0, 0} a u) v))))
+    (HMul.hMul.{0, 0, 0} 4 (min.{0} (abs.{0} a) (abs.{0} u)))
+'CHSH.Quantum.Shared.BinaryMenu.opposite_bound' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+CHSH.Quantum.Shared.BinaryMenu.rank_budget : ∀ (d : ℕ),
+  LE.le.{0} 3 d → LE.le.{0} (HAdd.hAdd.{0, 0, 0} d 1) (HPow.hPow.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} d 1))
+'CHSH.Quantum.Shared.BinaryMenu.rank_budget' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@CHSH.Quantum.Shared.BinaryMenu.tilt : ∀ {u c : ℝ},
+  LE.le.{0} 0 c →
+    (∀ (t : ℝ),
+        LE.le.{0} (abs.{0} t) 1 →
+          LE.le.{0} (HMul.hMul.{0, 0, 0} t u) (HMul.hMul.{0, 0, 0} c (HPow.hPow.{0, 0, 0} t 2))) →
+      Eq.{1} u 0
+'CHSH.Quantum.Shared.BinaryMenu.tilt' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]

@@ -250,7 +250,9 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 CHSH 按 RingPatterns 的结构整理。基础模块仍在 [CHSH.lean](../LeanSmallProblems/CHSH.lean)，其余 150 个模块迁到 [CHSH/](../LeanSmallProblems/CHSH/)，总入口 [All](../LeanSmallProblems/CHSH/All.lean)。旧名 CHSHSharedPathBound 对应 CHSH.SharedPathBound，声明名称不变。33 个旧审计脚本已更新并重新运行，定向构建通过。旧 PDF 及对应 TeX 按当时的固定提交复现。
 
-[精确保留原始最优 TV 的最小设置数](chsh-exact-menu.md)（[14 页 PDF](chsh-exact-menu.pdf)）。Alice 固定、无额外旧题。任意有限伙伴菜单，删去单答案输入后 n≥2，允许任意有限旁观答案或统一上限 B≥n。无信号和有限维量子的最小上限都为答案数之积，唯一例外族 (2,m) 在 m=2,3 时为 m，在 m≥4 时为 m+1。证明用命中坐标、随机活动对与 CHSH，例外用有符号质量及最大流。乘积例有显式删行降幅，任意旁观族用上确界。三个二元伙伴输入时 B≥3 恰需 8，B=2 只得 5 到 7，不可混用。后续优先解 B<n，尤其双方二元时隐藏串未全部取顶的证书。SharedExactMenu 经 MCP 诊断、CHSH 总入口构建、内核重放及十项标准公理审计，形式化等分刚性、符号单纯形和部分质量转移，完整分类及稳定性纸笔。未枚举，未做专项优先权核查或独立复核。
+[二元伙伴设置数分界](chsh-binary-menu.md)（[16 页 PDF](chsh-binary-menu.pdf)）。固定 Alice、无额外旧题、n≥3 个二元伙伴输入，最坏情境原始 TV 的最小保留行数在 B=2 为 2^n−n，在 B≥3 为 2^n。无信号与有限维量子一致。二元上界用精确对偶代价、去除非负性项与紧割微分秩，量子下界引 Yang–Qian。三答案用平局连通、实 Bell 对扰动给出显式有理内球。n=3 见前稿，n≥6 解析，用户同意仅对 n=4,5 每种不超过 10 万组小构造的枚举核验。两个规模各用不到 5000 组 LP 尝试，最终两份证书由 [verify.py](../scripts/chsh/binary/verify.py) 纯整数复核，[tables.py](../scripts/chsh/binary/tables.py) 生成有理表并核验距离。SharedBinaryMenu 经 MCP 诊断、总入口构建、内核重放和十项标准公理审计。Lean 只涵盖标量引理。完整分类尚待独立复核及专项查重。下一步是伙伴有非二元输入且 2≤B<n 的异构菜单。
+
+[精确保留原始最优 TV 的最小设置数](chsh-exact-menu.md)（[14 页 PDF](chsh-exact-menu.pdf)）。Alice 固定、无额外旧题。任意有限伙伴菜单，删去单答案输入后 n≥2，允许任意有限旁观答案或统一上限 B≥n。无信号和有限维量子的最小上限都为答案数之积，唯一例外族 (2,m) 在 m=2,3 时为 m，在 m≥4 时为 m+1。证明用命中坐标、随机活动对与 CHSH，例外用有符号质量及最大流。乘积例有显式删行降幅，任意旁观族用上确界。三个二元伙伴输入时 B≥3 恰需 8，B=2 的缺口后续见上条。SharedExactMenu 经 MCP 诊断、CHSH 总入口构建、内核重放及十项标准公理审计，形式化等分刚性、符号单纯形和部分质量转移，完整分类及稳定性纸笔。未枚举，未做专项优先权核查或独立复核。
 
 [固定一侧边缘的最优局域距离](chsh-marginal.md)（[九页 PDF](chsh-marginal.pdf)）。独立 Alice、无额外旧题、最坏输入 TV。使用 Zambrini Cruzeiro–Gisin 式 (69) 与 Yang–Qian §2.2 的正方形违反，奇数维平衡划分给出三对五设置固定五设置侧时 7/6，拼接独立 CHSH 后有限维二元量子表的 Dfix/D 恰取 [1,2)。修正边缘时扣去已移除的超额得到严格上界。沿用 Steffinlongo–Renner §VI 的边缘纤维和旧稿对偶合并，固定伙伴菜单下无信号最坏比值是可有限求解的有理数，严格小于 2。保留 D 的设置数后续见上条。SharedMarginal 经 MCP 诊断、CHSH 总入口构建、单模块重放和 8 项公理审计。仅修正估计、抽象切片、射线及标量部分已形式化。具体面、量子、拼接及截断仍为纸笔，未运行枚举，未确认首创。
 
