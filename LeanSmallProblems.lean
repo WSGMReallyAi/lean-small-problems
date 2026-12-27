@@ -289,6 +289,7 @@ public import LeanSmallProblems.FairOfferMain
 public import LeanSmallProblems.FairFacePools
 public import LeanSmallProblems.FairStockFinal
 public import LeanSmallProblems.FairLaunchFinal
+public import LeanSmallProblems.FairLatchFinal
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
