@@ -59,7 +59,7 @@ $$
 $$
              \sigma=e\varphi,\qquad F_i=(Q_i/q)F .                 \tag{2}
 $$
-开外区假设同属[重建稿](rotation-spacetime.md)的圆性约化类，$X>0$ 且轨道基为正定。规范势只在规范变换意义下确定。若只在远端有同一度规，结论只需在远端理解。若种子为带电 Kerr–Newman，替换 $\beta=0$，相应条件为 $\sum_i Q_i^2\alpha_i=0$，此时 $\sigma=0$，场强仍由 (2) 给出。
+开外区假设同属[重建稿](rotation-spacetime.md)的圆性约化类，$X>0$ 且轨道基为正定。规范势只在规范变换意义下确定。若只在远端有同一度规，结论只需在远端理解。若种子为带电 Kerr–Newman，替换 $\beta=0$，相应条件为 $\sum_iQ_i^2=q^2$ 和 $\sum_i Q_i^2\alpha_i=0$，此时 $\sigma=0$，场强仍由 (2) 给出。
 
 **充分性。** 由 (1) 加权求和得 $|\sum p_i\alpha_i|^2=\beta^2$。活跃行满足 $\alpha_i\cdot e=\beta$。代入 (2) 后应力的系数之和为一，标量源方向和大小均正确，Maxwell 方程逐行成立。常标量情形同理。这里复用了原有的单轮廓构造。必要性和物质场唯一性见 §§4–8。
 
@@ -101,8 +101,8 @@ $$
 \begin{aligned}
  &\sum_i(E_i+M_i)=E_0+M_0,\qquad
  \sum_i d\psi_i\wedge d\chi_i=d\psi_0\wedge d\chi_0,\\
- &|\sigma_s|^2+S|\sigma_y|^2=\varphi_s^2+S\varphi_y^2.               \tag{4}
-\end{aligned}
+ &|\sigma_s|^2+S|\sigma_y|^2=\varphi_s^2+S\varphi_y^2.
+\end{aligned}\tag{4}
 $$
 楔积等式见[重建稿 §7](rotation-spacetime.md)的 $R^\tau{}_\phi$。由 (3) 与迹得 $|\Sigma|=|s_0|$，令 $e=\Sigma/s_0$，$\tau=\sigma-e\varphi$，$u=e\cdot\tau$。特别地
 $$
@@ -181,7 +181,7 @@ $$
  |D\delta U_i|+|D\delta V_i|
  \le Ct\left(|\mathcal D(a_i)|+|\mathcal D(b_i)|+|\tau|\right).
 $$
-也可由[附录 §3](rotation-seed-proof.md)的势微分式及其对偶直接核对。故 $DZ$ 在每张球面上的 $L^2$ 范数为 $O(t^{k+3/8})$，沿 $s$ 积分对 $Z$ 同样成立。
+确切地，令 $l=(SL)^{-1/2}\partial_\phi$，则 $|\iota_lF_i|=|\mathcal D(\psi_i)|/C$，$|\iota_l(k_i *_4F_i)|=|\mathcal D(\chi_i)|/C$。时间 Killing 场的正交分量有界，换成柱面导数乘 $C/\sqrt L$，总因子为 $L^{-1/2}=O(t)$。改变权重只多出 $O(t|\tau|)$。也可由[附录 §3](rotation-seed-proof.md)的势微分式及其对偶直接核对。故 $DZ$ 在每张球面上的 $L^2$ 范数为 $O(t^{k+3/8})$，沿 $s$ 积分对 $Z$ 同样成立。
 
 由 §4 同度规下的差方程，写 $\mathcal P=\partial_s^2+\partial_s+\Delta_{S^2}$，则
 $$

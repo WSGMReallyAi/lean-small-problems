@@ -40,7 +40,10 @@ $O_j$ 表示函数及至多 $j$ 阶的 $r\partial_r,\partial_y$ 导数均按所�
 沿用[统一稿 §7](rotation-unified.md)中 [Kunz 等的电种子](https://arxiv.org/abs/hep-th/0606005)，将原径向坐标写成 $R$，旋转长度写成 $a$，质量参数为 $m>2|a|$，快度为 $u$。设
 $$
  R_\pm=\tfrac12(m\pm\sqrt{m^2-4a^2}),\quad
- h=R_+-R_-,\quad r=R-R_-,\quad b=m\sinh^2u,
+ h=R_+-R_-,\quad r=R-R_-,
+$$
+$$
+ b=m\sinh^2u,
  \quad H=1+\frac{b R}{R^2+a^2y^2}.
 $$
 有 $R^2-mR+a^2=\Delta$。原度规的 Killing 块行列式为 $-\Delta S$，轨道部分为 $\sqrt H(R^2+a^2y^2)(dR^2/\Delta+d\theta^2)$。因此 $\rho=\sqrt{\Delta S}$，$z=(R-m/2)y=(r-h/2)y$，这正是以视界杆中点居中的坐标。令 $Z=mR/(R^2+a^2 y^2)$，直接取轴向分量得

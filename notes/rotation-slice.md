@@ -12,7 +12,9 @@ $$
 靶度规见[中心稿 §2](rotation-central.md)，以 $|\cdot|_G$ 表示。记完整拉回张量为 $\mathcal G$，只把其中的 $dL^2$ 换成 $dU^2$ 得 $B$，故 $B_{zz}=|\partial_z\Phi|_G^2$。记电、磁及扭转能量密度分别为 $E_i,M_i,J_0$，置
 $$
  K=\sum_i(E_i+M_i)+2J_0,\qquad
- G_T=\sum_i\alpha_i(E_i-M_i),\qquad
+ G_T=\sum_i\alpha_i(E_i-M_i),
+$$
+$$
  C_A=\operatorname{conv}\{0,\pm\alpha_i\},\quad B_*=\max_i|\alpha_i|
 $$
 （空行集取 $B_*=0$）。于是 $G_T\in K C_A$。记 $\mu$ 为[轨道稿 §2](rotation-orbit.md)的度规函数。
