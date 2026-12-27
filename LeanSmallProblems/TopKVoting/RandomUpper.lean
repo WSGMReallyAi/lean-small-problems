@@ -122,17 +122,15 @@ lemma prefix_le (b : Report k n) (d : Fin n) (s : Finset (Attack n)) (z : Attack
   apply le_add_of_nonneg_right
   split <;> norm_num
 
-/-- A dimension-free sufficient condition. The parameters t,c are free. -/
-theorem upper (hk : 1 ≤ k) (hkn : k ≤ n) {u t c : ℝ}
-    (hu : 0 < u) (hu' : u < 1) (hl : 1 ≤ -log u)
-    (ht : 0 < t) (hc : 0 ≤ c) (htc : -log t ≤ 1 + c)
-    (h : 1 + c + (n : ℝ) * (t / k) ≤ (1 - u) * (-log u)) :
-    optimal k n ≤ 3 - 2 * u := by
-  have hd : 1 ≤ 3-2*u := by linarith
-  apply (attained hk hkn).2
-  refine ⟨hd,?_⟩
-  intro σ
-  by_contra bad
+/-- A failed lottery bound yields attacks with minimum column sum one.
+All columns have strictly positive gain against the very same mixture. -/
+lemma normalized (σ : Profile k n) {u : ℝ} (hd : 1 ≤ 3 - 2 * u)
+    (bad : ¬solves σ.report (fun _ => 1) (3-2*u)) :
+    ∃ (s : Finset (Attack n)) (z : Attack n → ℝ) (d : Fin n),
+      (∀ x ∈ s, 0 ≤ z x) ∧ (∀ a, 1 ≤ ∑ x ∈ s, z x * x.val a) ∧
+      (∑ x ∈ s, z x * x.val d) = 1 ∧
+      ∀ a, (1-u) * share σ (fun i => ∑ x ∈ s, z x * inversion (σ.report i) x.val) <
+        share σ (fun i => ∑ x ∈ s, z x * suffix (σ.report i) x.val a) := by
   obtain ⟨s,_,z₀,hz₀,hg⟩ := (failure _ _ (fun _ => zero_le_one) hd).mp bad
   let X₀ (a) := ∑ x ∈ s, z₀ x * x.val a
   have hh (a) : 0 < X₀ a := by
@@ -158,6 +156,34 @@ theorem upper (hk : 1 ≤ k) (hkn : k ≤ n) {u t c : ℝ}
     rw [he,le_div_iff₀ (hh d),one_mul]
     exact hmin a (mem_univ _)
   have hXd : X d = 1 := by rw [he,div_self (hh d).ne']
+  refine ⟨s,z,d,hz,hX,hXd,?_⟩
+  intro a
+  have eq (i) : Z i a - (1 - u)*B i = (1 * blend (3-2*u) s z₀ (σ.report i) a) / X₀ d := by
+    unfold blend test Z B z
+    rw [one_mul,mul_sum,← sum_sub_distrib,sum_div]
+    exact sum_congr rfl fun x _ => by ring
+  have ht' : 0 < share σ (fun i => Z i a - (1 - u)*B i) := by
+    unfold share
+    simp only [eq,← sum_div]
+    exact div_pos (div_pos (hg a) (hh d)) (by positivity)
+  rw [avg_sub,avg_mul] at ht'
+  exact sub_pos.mp ht'
+
+/-- A dimension-free sufficient condition. The parameters t,c are free. -/
+theorem upper (hk : 1 ≤ k) (hkn : k ≤ n) {u t c : ℝ}
+    (hu : 0 < u) (hu' : u < 1) (hl : 1 ≤ -log u)
+    (ht : 0 < t) (hc : 0 ≤ c) (htc : -log t ≤ 1 + c)
+    (h : 1 + c + (n : ℝ) * (t / k) ≤ (1 - u) * (-log u)) :
+    optimal k n ≤ 3 - 2 * u := by
+  have hd : 1 ≤ 3-2*u := by linarith
+  apply (attained hk hkn).2
+  refine ⟨hd,?_⟩
+  intro σ
+  by_contra bad
+  obtain ⟨s,z,d,hz,hX,hXd,hgain⟩ := normalized σ hd bad
+  let X (a) := ∑ x ∈ s, z x * x.val a
+  let Z (i) (a) := ∑ x ∈ s, z x * suffix (σ.report i) x.val a
+  let B (i) := ∑ x ∈ s, z x * inversion (σ.report i) x.val
   have hp (a) : 0 ≤ mass s z d a := by
     apply sum_nonneg
     intro x hx
@@ -176,16 +202,6 @@ theorem upper (hk : 1 ≤ k) (hkn : k ≤ n) {u t c : ℝ}
       rw [← mul_sub]
       exact mul_le_mul_of_nonneg_left (suffix_gap _) (hz x hx)
   · exact fun i j => prefix_le (σ.report i) d s z hz j
-  · intro a
-    have eq (i) : Z i a - (1 - u)*B i = (1 * blend (3-2*u) s z₀ (σ.report i) a) / X₀ d := by
-      unfold blend test Z B z
-      rw [one_mul,mul_sum,← sum_sub_distrib,sum_div]
-      exact sum_congr rfl fun x _ => by ring
-    have ht' : 0 < share σ (fun i => Z i a - (1 - u)*B i) := by
-      unfold share
-      simp only [eq,← sum_div]
-      exact div_pos (div_pos (hg a) (hh d)) (by positivity)
-    rw [avg_sub,avg_mul] at ht'
-    exact sub_pos.mp ht'
+  · exact hgain
 
 end TopKVoting.RandomUpper
