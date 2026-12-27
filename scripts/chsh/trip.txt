@@ -1,0 +1,2226 @@
+structure CHSH.Trip.Bounded.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+  (P : CHSH.Quantum.Op.{u_1} H) : Prop
+number of parameters: 4
+fields:
+  CHSH.Trip.Bounded.symm.{u_1} : ∀ (v w : H), Eq.{1} (inner.{0, u_1} ℝ (P v) w) (inner.{0, u_1} ℝ v (P w))
+  CHSH.Trip.Bounded.square.{u_1} : ∀ (v : H),
+      LE.le.{0} (inner.{0, u_1} ℝ (P v) (P v)) (HMul.hMul.{0, 0, 0} 3 (inner.{0, u_1} ℝ v (P v)))
+constructor:
+  CHSH.Trip.Bounded.mk.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+    {P : CHSH.Quantum.Op.{u_1} H} (symm : ∀ (v w : H), Eq.{1} (inner.{0, u_1} ℝ (P v) w) (inner.{0, u_1} ℝ v (P w)))
+    (square : ∀ (v : H), LE.le.{0} (inner.{0, u_1} ℝ (P v) (P v)) (HMul.hMul.{0, 0, 0} 3 (inner.{0, u_1} ℝ v (P v)))) :
+    CHSH.Trip.Bounded.{u_1} P
+def CHSH.Trip.loss : ℝ → ℝ → ℝ :=
+fun m n => HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} m n) √(HMul.hMul.{0, 0, 0} m n)
+def CHSH.Trip.floorAt : ℝ → ℝ :=
+fun δ => HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} 21 √(HAdd.hAdd.{0, 0, 0} 225 (HMul.hMul.{0, 0, 0} 144 δ))) 4
+structure CHSH.Trip.Certificate.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+  (M N : CHSH.Quantum.Op.{u_1} H) (δ : ℝ) : Prop
+number of parameters: 6
+fields:
+  CHSH.Trip.Certificate.left.{u_1} : CHSH.Trip.Bounded.{u_1} M
+  CHSH.Trip.Certificate.right.{u_1} : CHSH.Trip.Bounded.{u_1} N
+  CHSH.Trip.Certificate.defect.{u_1} : LE.le.{0} 0 δ
+  CHSH.Trip.Certificate.test.{u_1} : ∀ (v : H),
+      Eq.{1} (inner.{0, u_1} ℝ v v) 1 →
+        ∃ z,
+          LE.le.{0} 0 z ∧
+            LE.le.{0} (HPow.hPow.{0, 0, 0} z 2)
+                (HMul.hMul.{0, 0, 0} (inner.{0, u_1} ℝ v (M v)) (inner.{0, u_1} ℝ v (N v))) ∧
+              LE.le.{0} (inner.{0, u_1} ℝ (M v) (N v))
+                  (HAdd.hAdd.{0, 0, 0}
+                    (HAdd.hAdd.{0, 0, 0}
+                      (HAdd.hAdd.{0, 0, 0}
+                        (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (inner.{0, u_1} ℝ v (M v)) (inner.{0, u_1} ℝ v (N v)))
+                          (3 / 2))
+                        z)
+                      δ)
+                    (CHSH.Trip.extra (inner.{0, u_1} ℝ v (M v)) (inner.{0, u_1} ℝ v (N v)))) ∧
+                ∀ (t : ℝ),
+                  LT.lt.{0} 0 t →
+                    LE.le.{0}
+                      (inner.{0, u_1} ℝ (HSub.hSub.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} t (M v)) (N v))
+                        (HSub.hSub.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} t (M v)) (N v)))
+                      (HMul.hMul.{0, 0, 0} 3
+                        (HSub.hSub.{0, 0, 0}
+                          (HAdd.hAdd.{0, 0, 0}
+                            (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) (inner.{0, u_1} ℝ v (M v)))
+                            (inner.{0, u_1} ℝ v (N v)))
+                          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t) z)))
+constructor:
+  CHSH.Trip.Certificate.mk.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+    {M N : CHSH.Quantum.Op.{u_1} H} {δ : ℝ} (left : CHSH.Trip.Bounded.{u_1} M) (right : CHSH.Trip.Bounded.{u_1} N)
+    (defect : LE.le.{0} 0 δ)
+    (test :
+      ∀ (v : H),
+        Eq.{1} (inner.{0, u_1} ℝ v v) 1 →
+          ∃ z,
+            LE.le.{0} 0 z ∧
+              LE.le.{0} (HPow.hPow.{0, 0, 0} z 2)
+                  (HMul.hMul.{0, 0, 0} (inner.{0, u_1} ℝ v (M v)) (inner.{0, u_1} ℝ v (N v))) ∧
+                LE.le.{0} (inner.{0, u_1} ℝ (M v) (N v))
+                    (HAdd.hAdd.{0, 0, 0}
+                      (HAdd.hAdd.{0, 0, 0}
+                        (HAdd.hAdd.{0, 0, 0}
+                          (HSub.hSub.{0, 0, 0}
+                            (HAdd.hAdd.{0, 0, 0} (inner.{0, u_1} ℝ v (M v)) (inner.{0, u_1} ℝ v (N v))) (3 / 2))
+                          z)
+                        δ)
+                      (CHSH.Trip.extra (inner.{0, u_1} ℝ v (M v)) (inner.{0, u_1} ℝ v (N v)))) ∧
+                  ∀ (t : ℝ),
+                    LT.lt.{0} 0 t →
+                      LE.le.{0}
+                        (inner.{0, u_1} ℝ (HSub.hSub.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} t (M v)) (N v))
+                          (HSub.hSub.{u_1, u_1, u_1} (HSMul.hSMul.{0, u_1, u_1} t (M v)) (N v)))
+                        (HMul.hMul.{0, 0, 0} 3
+                          (HSub.hSub.{0, 0, 0}
+                            (HAdd.hAdd.{0, 0, 0}
+                              (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) (inner.{0, u_1} ℝ v (M v)))
+                              (inner.{0, u_1} ℝ v (N v)))
+                            (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t) z)))) :
+    CHSH.Trip.Certificate.{u_1} M N δ
+structure CHSH.Trip.Effect.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+  (P : CHSH.Quantum.Op.{u_1} H) : Prop
+number of parameters: 4
+fields:
+  CHSH.Trip.Effect.symm.{u_1} : ∀ (v w : H), Eq.{1} (inner.{0, u_1} ℝ (P v) w) (inner.{0, u_1} ℝ v (P w))
+  CHSH.Trip.Effect.square.{u_1} : ∀ (v : H), LE.le.{0} (inner.{0, u_1} ℝ (P v) (P v)) (inner.{0, u_1} ℝ v (P v))
+constructor:
+  CHSH.Trip.Effect.mk.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+    {P : CHSH.Quantum.Op.{u_1} H} (symm : ∀ (v w : H), Eq.{1} (inner.{0, u_1} ℝ (P v) w) (inner.{0, u_1} ℝ v (P w)))
+    (square : ∀ (v : H), LE.le.{0} (inner.{0, u_1} ℝ (P v) (P v)) (inner.{0, u_1} ℝ v (P v))) : CHSH.Trip.Effect.{u_1} P
+structure CHSH.Trip.Weights.{u_2} {I : Type u_2} [Fintype.{u_2} I] (w : I → ℝ) : Prop
+number of parameters: 3
+fields:
+  CHSH.Trip.Weights.nonneg.{u_2} : ∀ (i : I), LE.le.{0} 0 (w i)
+  CHSH.Trip.Weights.mass.{u_2} : Eq.{1} (∑ i, w i) 3
+constructor:
+  CHSH.Trip.Weights.mk.{u_2} {I : Type u_2} [Fintype.{u_2} I] {w : I → ℝ} (nonneg : ∀ (i : I), LE.le.{0} 0 (w i))
+    (mass : Eq.{1} (∑ i, w i) 3) : CHSH.Trip.Weights.{u_2} w
+def CHSH.Trip.error.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} H] →
+    [inst_1 : InnerProductSpace.{0, u_1} ℝ H] → CHSH.Quantum.Op.{u_1} H → CHSH.Quantum.Op.{u_1} H :=
+fun {H} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] U =>
+  HSMul.hSMul.{0, u_1, u_1} (Inv.inv.{0} 2) (HSub.hSub.{u_1, u_1, u_1} LinearMap.id.{0, u_1} U)
+def CHSH.Trip.frameWeight.{u_2} : {I : Type u_2} →
+  [inst : Fintype.{u_2} I] → CHSH.Quantum.Tight.Design.{u_2} I → I → ℝ :=
+fun {I} [Fintype.{u_2} I] f i => HMul.hMul.{0, 0, 0} 3 (CHSH.Quantum.Tight.Design.μ.{u_2} f i)
+def CHSH.Trip.rad : ℝ → ℝ :=
+fun p => √(HSub.hSub.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 3 p) (HSub.hSub.{0, 0, 0} 1 p)))
+def CHSH.Trip.optimum : ℝ → ℝ :=
+fun p =>
+  HAdd.hAdd.{0, 0, 0} (2 / 3)
+    (HDiv.hDiv.{0, 0, 0}
+      (√(HAdd.hAdd.{0, 0, 0} 1
+          (HMul.hMul.{0, 0, 0} 3 (HPow.hPow.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 p) 1) 2))))
+      6)
+@[reducible] def CHSH.Trip.W.Vec : Type :=
+CHSH.Quantum.Spin.Next.{0} CHSH.Trip.W.Plane
+def CHSH.Trip.W.X : CHSH.Trip.W.Vec → ℝ :=
+fun n => WithLp.fst.{0, 0} (WithLp.snd.{0, 0} n)
+def CHSH.Trip.W.Y : CHSH.Trip.W.Vec → ℝ :=
+fun n => WithLp.snd.{0, 0} (WithLp.snd.{0, 0} n)
+def CHSH.Trip.W.Z : CHSH.Trip.W.Vec → ℝ :=
+fun n => WithLp.fst.{0, 0} n
+structure CHSH.Trip.W.Imag.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+  (J : CHSH.Quantum.Op.{u_1} H) : Prop
+number of parameters: 4
+fields:
+  CHSH.Trip.W.Imag.skew.{u_1} : ∀ (x y : H), Eq.{1} (inner.{0, u_1} ℝ (J x) y) (Neg.neg.{0} (inner.{0, u_1} ℝ x (J y)))
+  CHSH.Trip.W.Imag.sq.{u_1} : ∀ (x : H), Eq.{u_1 + 1} (J (J x)) (Neg.neg.{u_1} x)
+constructor:
+  CHSH.Trip.W.Imag.mk.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+    {J : CHSH.Quantum.Op.{u_1} H}
+    (skew : ∀ (x y : H), Eq.{1} (inner.{0, u_1} ℝ (J x) y) (Neg.neg.{0} (inner.{0, u_1} ℝ x (J y))))
+    (sq : ∀ (x : H), Eq.{u_1 + 1} (J (J x)) (Neg.neg.{u_1} x)) : CHSH.Trip.W.Imag.{u_1} J
+def CHSH.Trip.W.realKet : ℝ → CHSH.Trip.W.Plane :=
+fun u => CHSH.Quantum.Spin.pair.{0} u 0
+def CHSH.Trip.W.S : ℝ → ℝ → ℝ :=
+fun u v =>
+  HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HPow.hPow.{0, 0, 0} u 2) (HMul.hMul.{0, 0, 0} u v))
+    (HPow.hPow.{0, 0, 0} v 2)
+def CHSH.Trip.W.psi : ℝ → ℝ → ℝ → CHSH.Trip.W.Space :=
+fun u v k =>
+  HSMul.hSMul.{0, 0, 0}
+    (Inv.inv.{0} √(HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (CHSH.Trip.W.S u v)) (HPow.hPow.{0, 0, 0} k 2)))
+    (CHSH.Trip.W.raw u v k)
+structure CHSH.Trip.W.Choice (p u v : ℝ) : Prop
+number of parameters: 3
+fields:
+  CHSH.Trip.W.Choice.left : LE.le.{0} 0 u
+  CHSH.Trip.W.Choice.right : LE.le.{0} 0 v
+  CHSH.Trip.W.Choice.pos : LT.lt.{0} 0 (CHSH.Trip.W.S u v)
+  CHSH.Trip.W.Choice.budget : Eq.{1}
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} p (HPow.hPow.{0, 0, 0} u 2))
+        (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p) (HPow.hPow.{0, 0, 0} v 2)))
+      (HMul.hMul.{0, 0, 0} (CHSH.Trip.priceSlope p) (CHSH.Trip.W.S u v))
+constructor:
+  CHSH.Trip.W.Choice.mk {p u v : ℝ} (left : LE.le.{0} 0 u) (right : LE.le.{0} 0 v)
+    (pos : LT.lt.{0} 0 (CHSH.Trip.W.S u v))
+    (budget :
+      Eq.{1}
+        (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} p (HPow.hPow.{0, 0, 0} u 2))
+          (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p) (HPow.hPow.{0, 0, 0} v 2)))
+        (HMul.hMul.{0, 0, 0} (CHSH.Trip.priceSlope p) (CHSH.Trip.W.S u v))) :
+    CHSH.Trip.W.Choice p u v
+structure CHSH.Trip.W.Law.{u_1} {I : Type u_1} [Fintype.{u_1} I] (μ : I → ℝ) (d : I → CHSH.Trip.W.Vec) : Prop
+number of parameters: 4
+fields:
+  CHSH.Trip.W.Law.pos.{u_1} : ∀ (i : I), LE.le.{0} 0 (μ i)
+  CHSH.Trip.W.Law.total.{u_1} : Eq.{1} (∑ i, μ i) 1
+  CHSH.Trip.W.Law.unit.{u_1} : ∀ (i : I), Eq.{1} (inner.{0, 0} ℝ (d i) (d i)) 1
+constructor:
+  CHSH.Trip.W.Law.mk.{u_1} {I : Type u_1} [Fintype.{u_1} I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec}
+    (pos : ∀ (i : I), LE.le.{0} 0 (μ i)) (total : Eq.{1} (∑ i, μ i) 1)
+    (unit : ∀ (i : I), Eq.{1} (inner.{0, 0} ℝ (d i) (d i)) 1) : CHSH.Trip.W.Law.{u_1} μ d
+def CHSH.Trip.W.drift.{u_1} : {I : Type u_1} → [Fintype.{u_1} I] → (I → ℝ) → (I → CHSH.Trip.W.Vec) → ℝ :=
+fun {I} [Fintype.{u_1} I] μ d => ∑ i, HMul.hMul.{0, 0, 0} (μ i) (CHSH.Trip.W.spread (d i))
+def CHSH.Trip.W.E.{u_1} : {I : Type u_1} → [Fintype.{u_1} I] → (I → ℝ) → (I → ℝ) → ℝ :=
+fun {I} [Fintype.{u_1} I] μ f => ∑ i, HMul.hMul.{0, 0, 0} (μ i) (f i)
+def CHSH.Trip.W.EV.{u_1, u_2} : {I : Type u_1} →
+  {H : Type u_2} →
+    [Fintype.{u_1} I] →
+      [inst : NormedAddCommGroup.{u_2} H] → [InnerProductSpace.{0, u_2} ℝ H] → (I → ℝ) → (I → H) → H :=
+fun {I} {H} [Fintype.{u_1} I] [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H] μ f =>
+  ∑ i, HSMul.hSMul.{0, u_2, u_2} (μ i) (f i)
+def CHSH.Trip.W.EE.{u_1} : {I : Type u_1} → [Fintype.{u_1} I] → (I → ℝ) → (I → I → ℝ) → ℝ :=
+fun {I} [Fintype.{u_1} I] μ T => CHSH.Trip.W.E.{u_1} μ fun i => CHSH.Trip.W.E.{u_1} μ (T i)
+structure CHSH.Trip.W.Projection.{u_1} {I : Type u_1} [Fintype.{u_1} I] (μ : I → ℝ) (P : I → I → ℝ) : Prop
+number of parameters: 4
+fields:
+  CHSH.Trip.W.Projection.symm.{u_1} : ∀ (i j : I), Eq.{1} (P i j) (P j i)
+  CHSH.Trip.W.Projection.proj.{u_1} : ∀ (i j : I),
+      Eq.{1} (CHSH.Trip.W.E.{u_1} μ fun k => HMul.hMul.{0, 0, 0} (P i k) (P k j)) (P i j)
+constructor:
+  CHSH.Trip.W.Projection.mk.{u_1} {I : Type u_1} [Fintype.{u_1} I] {μ : I → ℝ} {P : I → I → ℝ}
+    (symm : ∀ (i j : I), Eq.{1} (P i j) (P j i))
+    (proj : ∀ (i j : I), Eq.{1} (CHSH.Trip.W.E.{u_1} μ fun k => HMul.hMul.{0, 0, 0} (P i k) (P k j)) (P i j)) :
+    CHSH.Trip.W.Projection.{u_1} μ P
+def CHSH.Trip.W.hSq.{u_1} : {I : Type u_1} → [Fintype.{u_1} I] → (I → ℝ) → (I → CHSH.Trip.W.Vec) → ℝ :=
+fun {I} [Fintype.{u_1} I] μ n =>
+  HSub.hSub.{0, 0, 0}
+    (HMul.hMul.{0, 0, 0} 9 (CHSH.Trip.W.EE.{u_1} μ fun i j => HPow.hPow.{0, 0, 0} (inner.{0, 0} ℝ (n i) (n j)) 2)) 3
+structure CHSH.Trip.W.SpaceProj.{u_1} {I : Type u_1} [Fintype.{u_1} I] (μ : I → ℝ) (n : I → CHSH.Trip.W.Vec)
+  (P : I → I → ℝ) : Prop
+number of parameters: 5
+parents:
+  CHSH.Trip.W.SpaceProj.toProjection.{u_1} : CHSH.Trip.W.Projection.{u_1} μ P
+fields:
+  CHSH.Trip.W.Projection.symm.{u_1} : ∀ (i j : I), Eq.{1} (P i j) (P j i)
+  CHSH.Trip.W.Projection.proj.{u_1} : ∀ (i j : I),
+      Eq.{1} (CHSH.Trip.W.E.{u_1} μ fun k => HMul.hMul.{0, 0, 0} (P i k) (P k j)) (P i j)
+  CHSH.Trip.W.SpaceProj.trace.{u_1} : LE.le.{0} (CHSH.Trip.W.diagSum.{u_1} μ P) 3
+  CHSH.Trip.W.SpaceProj.fixes.{u_1} : ∀ (i j : I),
+      LT.lt.{0} 0 (μ i) →
+        Eq.{1} (CHSH.Trip.W.E.{u_1} μ fun k => HMul.hMul.{0, 0, 0} (P i k) (inner.{0, 0} ℝ (n k) (n j)))
+          (inner.{0, 0} ℝ (n i) (n j))
+constructor:
+  CHSH.Trip.W.SpaceProj.mk.{u_1} {I : Type u_1} [Fintype.{u_1} I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {P : I → I → ℝ}
+    (toProjection : CHSH.Trip.W.Projection.{u_1} μ P) (trace : LE.le.{0} (CHSH.Trip.W.diagSum.{u_1} μ P) 3)
+    (fixes :
+      ∀ (i j : I),
+        LT.lt.{0} 0 (μ i) →
+          Eq.{1} (CHSH.Trip.W.E.{u_1} μ fun k => HMul.hMul.{0, 0, 0} (P i k) (inner.{0, 0} ℝ (n k) (n j)))
+            (inner.{0, 0} ℝ (n i) (n j))) :
+    CHSH.Trip.W.SpaceProj.{u_1} μ n P
+field notation resolution order:
+  CHSH.Trip.W.SpaceProj.{u_1}, CHSH.Trip.W.Projection.{u_1}
+def CHSH.Trip.W.Isotropic.{u_1} : {I : Type u_1} → [Fintype.{u_1} I] → (I → ℝ) → (I → CHSH.Trip.W.Vec) → Prop :=
+fun {I} [Fintype.{u_1} I] μ d =>
+  ∀ (v : CHSH.Trip.W.Vec),
+    Eq.{1} (∑ i, HMul.hMul.{0, 0, 0} (μ i) (HPow.hPow.{0, 0, 0} (inner.{0, 0} ℝ v (d i)) 2))
+      (HDiv.hDiv.{0, 0, 0} (inner.{0, 0} ℝ v v) 3)
+def CHSH.Trip.W.Congruent.{u_1} : {I : Type u_1} → (I → CHSH.Trip.W.Vec) → (I → CHSH.Trip.W.Vec) → Prop :=
+fun {I} d e => ∀ (i j : I), Eq.{1} (inner.{0, 0} ℝ (e i) (e j)) (inner.{0, 0} ℝ (d i) (d j))
+structure CHSH.Trip.W.Game.{u_1, u_2} {I : Type u_1} (H : Type u_2) [NormedAddCommGroup.{u_2} H]
+  [InnerProductSpace.{0, u_2} ℝ H] (d : I → CHSH.Trip.W.Vec) : Type (max u_1 u_2)
+number of parameters: 5
+fields:
+  CHSH.Trip.W.Game.A.{u_1, u_2} : I → CHSH.Quantum.Op.{u_2} H
+  CHSH.Trip.W.Game.B.{u_1, u_2} : I → CHSH.Quantum.Op.{u_2} H
+  CHSH.Trip.W.Game.C.{u_1, u_2} : I → CHSH.Quantum.Op.{u_2} H
+  CHSH.Trip.W.Game.pair.{u_1,
+    u_2} : ∀ (i j : I),
+      CHSH.Quantum.Spin.Pair.{u_2} (CHSH.Trip.W.Game.A.{u_1, u_2} self i) (CHSH.Trip.W.Game.A.{u_1, u_2} self j)
+        (CHSH.Trip.W.Game.B.{u_1, u_2} self i) (CHSH.Trip.W.Game.C.{u_1, u_2} self j) (inner.{0, 0} ℝ (d i) (d j))
+  CHSH.Trip.W.Game.state.{u_1, u_2} : H
+  CHSH.Trip.W.Game.unit.{u_1,
+    u_2} : Eq.{1} (inner.{0, u_2} ℝ (CHSH.Trip.W.Game.state.{u_1, u_2} self) (CHSH.Trip.W.Game.state.{u_1, u_2} self)) 1
+constructor:
+  CHSH.Trip.W.Game.mk.{u_1, u_2} {I : Type u_1} {H : Type u_2} [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] {d : I → CHSH.Trip.W.Vec} (A B C : I → CHSH.Quantum.Op.{u_2} H)
+    (pair : ∀ (i j : I), CHSH.Quantum.Spin.Pair.{u_2} (A i) (A j) (B i) (C j) (inner.{0, 0} ℝ (d i) (d j))) (state : H)
+    (unit : Eq.{1} (inner.{0, u_2} ℝ state state) 1) : CHSH.Trip.W.Game.{u_1, u_2} H d
+def CHSH.Trip.W.Game.value.{u_1, u_2} : {I : Type u_1} →
+  [Fintype.{u_1} I] →
+    {d : I → CHSH.Trip.W.Vec} →
+      {H : Type u_2} →
+        [inst : NormedAddCommGroup.{u_2} H] →
+          [inst_1 : InnerProductSpace.{0, u_2} ℝ H] → CHSH.Trip.W.Game.{u_1, u_2} H d → (I → ℝ) → ℝ → ℝ :=
+fun {I} [Fintype.{u_1} I] {d} {H} [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H] G μ p =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0} 1
+        (HMul.hMul.{0, 0, 0} p
+          (∑ i,
+            HMul.hMul.{0, 0, 0} (μ i)
+              (inner.{0, u_2} ℝ (CHSH.Trip.W.Game.state.{u_1, u_2} G)
+                ((CHSH.Trip.W.Game.A.{u_1, u_2} G i)
+                  ((CHSH.Trip.W.Game.B.{u_1, u_2} G i) (CHSH.Trip.W.Game.state.{u_1, u_2} G)))))))
+      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p)
+        (∑ i,
+          HMul.hMul.{0, 0, 0} (μ i)
+            (inner.{0, u_2} ℝ (CHSH.Trip.W.Game.state.{u_1, u_2} G)
+              ((CHSH.Trip.W.Game.A.{u_1, u_2} G i)
+                ((CHSH.Trip.W.Game.C.{u_1, u_2} G i) (CHSH.Trip.W.Game.state.{u_1, u_2} G)))))))
+    2
+def CHSH.Trip.W.Game.gapSq.{u_1, u_2} : {H : Type u_1} →
+  {I : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+        [Fintype.{u_2} I] → {n : I → CHSH.Trip.W.Vec} → CHSH.Trip.W.Game.{u_2, u_1} H n → (I → ℝ) → ℝ → H → H → ℝ :=
+fun {H} {I} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_2} I] {n} G μ t w ξ =>
+  CHSH.Trip.W.E.{u_2} μ fun i => HPow.hPow.{0, 0, 0} (CHSH.Trip.W.Game.rGap.{u_1, u_2} G t w ξ i) 2
+def CHSH.Trip.Block.Q.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} H] →
+    [inst_1 : InnerProductSpace.{0, u_1} ℝ H] → CHSH.Quantum.Op.{u_1} H → CHSH.Quantum.Op.{u_1} H → H → H → ℝ :=
+fun {H} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] X Y u v =>
+  HAdd.hAdd.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0}
+        (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (inner.{0, u_1} ℝ u u) (inner.{0, u_1} ℝ v v))
+          (inner.{0, u_1} ℝ (X u) (X u)))
+        (inner.{0, u_1} ℝ (Y v) (Y v)))
+      (inner.{0, u_1} ℝ (X u) (Y v)))
+    (HMul.hMul.{0, 0, 0} 3 (inner.{0, u_1} ℝ (Y u) (X v)))
+structure CHSH.Trip.Block.Law.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+  (X Y : CHSH.Quantum.Op.{u_1} H) : Prop
+number of parameters: 5
+fields:
+  CHSH.Trip.Block.Law.left.{u_1} : ∀ (w z : H), Eq.{1} (inner.{0, u_1} ℝ (X w) z) (inner.{0, u_1} ℝ w (X z))
+  CHSH.Trip.Block.Law.right.{u_1} : ∀ (w z : H), Eq.{1} (inner.{0, u_1} ℝ (Y w) z) (inner.{0, u_1} ℝ w (Y z))
+  CHSH.Trip.Block.Law.gram.{u_1} : ∀ (u v : H), LE.le.{0} 0 (CHSH.Trip.Block.Q.{u_1} X Y u v)
+constructor:
+  CHSH.Trip.Block.Law.mk.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+    {X Y : CHSH.Quantum.Op.{u_1} H} (left : ∀ (w z : H), Eq.{1} (inner.{0, u_1} ℝ (X w) z) (inner.{0, u_1} ℝ w (X z)))
+    (right : ∀ (w z : H), Eq.{1} (inner.{0, u_1} ℝ (Y w) z) (inner.{0, u_1} ℝ w (Y z)))
+    (gram : ∀ (u v : H), LE.le.{0} 0 (CHSH.Trip.Block.Q.{u_1} X Y u v)) : CHSH.Trip.Block.Law.{u_1} X Y
+def CHSH.Trip.Block.energy.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} H] →
+    [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+      CHSH.Quantum.Op.{u_1} H → CHSH.Quantum.Op.{u_1} H → ℝ → H → H → H → H → ℝ :=
+fun {H} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] X Y t u v w z =>
+  HAdd.hAdd.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0}
+      (HSub.hSub.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (CHSH.Trip.a t) (CHSH.Trip.Block.c t))
+            (CHSH.Trip.Block.Q.{u_1} X Y u 0))
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (CHSH.Trip.b t) (CHSH.Trip.Block.c t))
+            (CHSH.Trip.Block.Q.{u_1} X Y 0 v)))
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 t) (CHSH.Trip.a t))
+          (CHSH.Trip.Block.D.{u_1} X Y u 0 w z)))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (CHSH.Trip.b t)) (CHSH.Trip.Block.D.{u_1} X Y 0 v w z)))
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (HAdd.hAdd.{0, 0, 0} t 2)) (CHSH.Trip.b t))
+      (CHSH.Trip.Block.Q.{u_1} X Y w z))
+def CHSH.Trip.Block.charge.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} H] → [InnerProductSpace.{0, u_1} ℝ H] → ℝ → H → H → H → ℝ :=
+fun {H} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] t p q k =>
+  HAdd.hAdd.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (CHSH.Trip.a t) (CHSH.Trip.Block.c t)) (inner.{0, u_1} ℝ p p))
+        (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (CHSH.Trip.b t) (CHSH.Trip.Block.c t)) (inner.{0, u_1} ℝ q q)))
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (HSub.hSub.{0, 0, 0} t 1))
+        (inner.{0, u_1} ℝ (HSub.hSub.{u_1, u_1, u_1} q (HSMul.hSMul.{0, u_1, u_1} t p)) k)))
+    (HMul.hMul.{0, 0, 0} 4 (inner.{0, u_1} ℝ k k))
+structure CHSH.Trip.W.Envelope.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+  (M N : CHSH.Quantum.Op.{u_1} H) (h : ℝ) : Prop
+number of parameters: 6
+fields:
+  CHSH.Trip.W.Envelope.left.{u_1} : CHSH.Trip.Bounded.{u_1} M
+  CHSH.Trip.W.Envelope.right.{u_1} : CHSH.Trip.Bounded.{u_1} N
+  CHSH.Trip.W.Envelope.pos.{u_1} : LE.le.{0} 0 h
+  CHSH.Trip.W.Envelope.test.{u_1} : ∀ (t : ℝ),
+      LT.lt.{0} 0 t →
+        ∀ (w : H),
+          Eq.{1} (inner.{0, u_1} ℝ w w) 1 →
+            LE.le.{0}
+              (inner.{0, u_1} ℝ ((CHSH.Trip.add.{u_1} M N (CHSH.Trip.a t) (CHSH.Trip.b t)) w)
+                ((CHSH.Trip.add.{u_1} M N (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) (CHSH.Trip.b t))
+                    (CHSH.Trip.a t))
+                  w))
+              (CHSH.Trip.bound t (CHSH.Trip.W.fee t h) (inner.{0, u_1} ℝ w (M w)) (inner.{0, u_1} ℝ w (N w)))
+constructor:
+  CHSH.Trip.W.Envelope.mk.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+    {M N : CHSH.Quantum.Op.{u_1} H} {h : ℝ} (left : CHSH.Trip.Bounded.{u_1} M) (right : CHSH.Trip.Bounded.{u_1} N)
+    (pos : LE.le.{0} 0 h)
+    (test :
+      ∀ (t : ℝ),
+        LT.lt.{0} 0 t →
+          ∀ (w : H),
+            Eq.{1} (inner.{0, u_1} ℝ w w) 1 →
+              LE.le.{0}
+                (inner.{0, u_1} ℝ ((CHSH.Trip.add.{u_1} M N (CHSH.Trip.a t) (CHSH.Trip.b t)) w)
+                  ((CHSH.Trip.add.{u_1} M N (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} t 2) (CHSH.Trip.b t))
+                      (CHSH.Trip.a t))
+                    w))
+                (CHSH.Trip.bound t (CHSH.Trip.W.fee t h) (inner.{0, u_1} ℝ w (M w)) (inner.{0, u_1} ℝ w (N w)))) :
+    CHSH.Trip.W.Envelope.{u_1} M N h
+def CHSH.Trip.W.feature : CHSH.Trip.W.Vec → CHSH.Trip.W.Features :=
+fun v => WithLp.toLp.{0} 2 fun a => CHSH.Trip.W.spread (CHSH.Trip.W.axes v a)
+def CHSH.Trip.W.device : ℝ → ℝ → CHSH.Trip.W.Features → CHSH.Trip.W.Plan :=
+fun u v k => HSMul.hSMul.{0, 0, 0} (Inv.inv.{0} √(CHSH.Trip.W.cost u v k)) (CHSH.Trip.W.vector u v k)
+def CHSH.Trip.W.Meets.{u_1, u_2} : {I : Type u_1} →
+  {n : I → CHSH.Trip.W.Vec} →
+    {H : Type u_2} →
+      [inst : NormedAddCommGroup.{u_2} H] →
+        [inst_1 : InnerProductSpace.{0, u_2} ℝ H] → ℝ → ℝ → ℝ → (I → ℝ) → CHSH.Trip.W.Game.{u_1, u_2} H n → Prop :=
+fun {I} {n} {H} [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H] u v scale d G =>
+  ∀ (i : I),
+    LE.le.{0} (HAdd.hAdd.{0, 0, 0} (CHSH.Trip.W.left0 u v) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} u scale) (d i)))
+        (CHSH.Trip.W.Game.left.{u_2, u_1} G (CHSH.Trip.W.Game.state.{u_1, u_2} G) i) ∧
+      LE.le.{0} (HAdd.hAdd.{0, 0, 0} (CHSH.Trip.W.right0 u v) (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} v scale) (d i)))
+        (CHSH.Trip.W.Game.right.{u_2, u_1} G (CHSH.Trip.W.Game.state.{u_1, u_2} G) i)
+def CHSH.Trip.W.Both.{u_1} : {I : Type u_1} → (I → CHSH.Trip.W.Vec) → ℝ → ℝ → (I → ℝ) → Prop :=
+fun {I} n u v d => ∃ scale, LT.lt.{0} 0 scale ∧ ∃ G, CHSH.Trip.W.Meets.{u_1, 0} u v scale d G
+def CHSH.Trip.W.Supported.{u_1} : {I : Type u_1} → (I → CHSH.Trip.W.Vec) → (I → ℝ) → Prop :=
+fun {I} n d =>
+  ∃ c,
+    LT.lt.{0} 0 c ∧
+      ∃ h,
+        CHSH.Parabola.Witness.{u_1, 0} (Function.comp.{u_1 + 1, 1, 1} CHSH.Trip.W.feature n)
+          (fun i => HMul.hMul.{0, 0, 0} c (d i)) h
+def CHSH.Trip.W.Game.separate.{u_1, u_2} : {H : Type u_1} →
+  {I : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+        [Fintype.{u_2} I] → {n : I → CHSH.Trip.W.Vec} → CHSH.Trip.W.Game.{u_2, u_1} H n → (I → ℝ) → (I → ℝ) → ℝ → ℝ :=
+fun {H} {I} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] [Fintype.{u_2} I] {n} G μ ν p =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0} 1
+        (HMul.hMul.{0, 0, 0} p
+          (CHSH.Trip.W.E.{u_2} μ (CHSH.Trip.W.Game.left.{u_1, u_2} G (CHSH.Trip.W.Game.state.{u_2, u_1} G)))))
+      (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} 1 p)
+        (CHSH.Trip.W.E.{u_2} ν (CHSH.Trip.W.Game.right.{u_1, u_2} G (CHSH.Trip.W.Game.state.{u_2, u_1} G)))))
+    2
+def CHSH.Trip.W.prior : ℝ → ℝ :=
+fun t => HDiv.hDiv.{0, 0, 0} (CHSH.Trip.a t) (CHSH.Trip.W.denom t)
+def CHSH.Trip.W.MinAt.{u_1} : {I : Type u_1} →
+  [Fintype.{u_1} I] → (I → ℝ) → (I → ℝ) → (I → CHSH.Trip.W.Vec) → ℝ → Prop :=
+fun {I} [Fintype.{u_1} I] μ ν n p =>
+  ∀ (G : CHSH.Trip.W.Game.{u_1, 0} CHSH.Trip.W.Space n),
+    LE.le.{0} (CHSH.Trip.W.Game.separate.{0, u_1} G μ ν p) (CHSH.Trip.optimum p)
+def CHSH.Trip.Path.Flip.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} H] →
+    [inst_1 : InnerProductSpace.{0, u_1} ℝ H] → CHSH.Quantum.Op.{u_1} H → CHSH.Quantum.Op.{u_1} H → Prop :=
+fun {H} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] R T =>
+  ∀ (x : H), Eq.{u_1 + 1} (R (T x)) (Neg.neg.{u_1} (T (R x)))
+structure CHSH.Trip.Path.Law.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+  (R S T W : CHSH.Quantum.Op.{u_1} H) : Prop
+number of parameters: 7
+fields:
+  CHSH.Trip.Path.Law.first.{u_1} : CHSH.Quantum.Observable.{u_1} R
+  CHSH.Trip.Path.Law.second.{u_1} : CHSH.Quantum.Observable.{u_1} S
+  CHSH.Trip.Path.Law.third.{u_1} : CHSH.Quantum.Observable.{u_1} T
+  CHSH.Trip.Path.Law.fourth.{u_1} : CHSH.Quantum.Observable.{u_1} W
+  CHSH.Trip.Path.Law.st.{u_1} : Function.Commute.{u_1} ⇑S ⇑T
+  CHSH.Trip.Path.Law.rt.{u_1} : CHSH.Trip.Path.Flip.{u_1} R T
+  CHSH.Trip.Path.Law.rw.{u_1} : CHSH.Trip.Path.Flip.{u_1} R W
+  CHSH.Trip.Path.Law.sw.{u_1} : CHSH.Trip.Path.Flip.{u_1} S W
+constructor:
+  CHSH.Trip.Path.Law.mk.{u_1} {H : Type u_1} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H]
+    {R S T W : CHSH.Quantum.Op.{u_1} H} (first : CHSH.Quantum.Observable.{u_1} R)
+    (second : CHSH.Quantum.Observable.{u_1} S) (third : CHSH.Quantum.Observable.{u_1} T)
+    (fourth : CHSH.Quantum.Observable.{u_1} W) (st : Function.Commute.{u_1} ⇑S ⇑T) (rt : CHSH.Trip.Path.Flip.{u_1} R T)
+    (rw : CHSH.Trip.Path.Flip.{u_1} R W) (sw : CHSH.Trip.Path.Flip.{u_1} S W) : CHSH.Trip.Path.Law.{u_1} R S T W
+def CHSH.Trip.W.Balanced.{u_2} : {I : Type u_2} → (I → ℝ) → (I → ℝ) → ℝ → Prop :=
+fun {I} μ ν t =>
+  ∀ (i : I),
+    Eq.{1}
+      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} t 2) (μ i))
+        (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t) 1) (ν i)))
+      (HAdd.hAdd.{0, 0, 0} t 1)
+def CHSH.Trip.W.Axial.{u_2} : {I : Type u_2} → (I → CHSH.Trip.W.Vec) → Prop :=
+fun {I} n => ∀ (i j : I), Ne.{u_2 + 1} i j → Eq.{1} (inner.{0, 0} ℝ (n i) (n j)) 0
+def CHSH.Trip.W.blend.{u_2} : {I : Type u_2} → (I → ℝ) → (I → ℝ) → ℝ → I → ℝ :=
+fun {I} μ ν t i =>
+  HDiv.hDiv.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} t 2) (μ i))
+      (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 t) 1) (ν i)))
+    (HMul.hMul.{0, 0, 0} 3 (HAdd.hAdd.{0, 0, 0} t 1))
+def CHSH.Trip.W.AverageAt.{u_1, u_2} : {I : Type u_1} → (I → CHSH.Trip.W.Vec) → ℝ → (I → ℝ) → ℝ → Prop :=
+fun {I} n p d δ =>
+  ∀ (J : Type) [inst : Fintype.{0} J] (a : J → I) (w : J → ℝ),
+    (∀ (j : J), LE.le.{0} 0 (w j)) →
+      Eq.{1} (∑ j, w j) 1 →
+        ∀ (ε : ℝ),
+          LT.lt.{0} 0 ε →
+            ∃ H x x_1 G,
+              LE.le.{0}
+                (HAdd.hAdd.{0, 0, 0} (CHSH.Trip.optimum p)
+                  (HMul.hMul.{0, 0, 0} δ (CHSH.Trip.W.E.{0} w (Function.comp.{1, u_1 + 1, 1} d a))))
+                (HAdd.hAdd.{0, 0, 0} (CHSH.Trip.W.Game.value.{0, u_2} G w p) ε)
+@CHSH.Parabola.Witness.sum : ∀ {I : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {x : I → H} {y : I → ℝ} {h : H},
+  CHSH.Parabola.Witness x y h →
+    ∀ {J : Type u_3} [inst_2 : Fintype J] (u : J → I) (w : J → ℝ),
+      (∀ (j : J), 0 ≤ w j) → ∑ j, w j = 1 → ∑ j, w j * y (u j) ≤ inner ℝ (∑ j, w j • x (u j)) (∑ j, w j • x (u j))
+@CHSH.Parabola.above_convex : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H],
+  Convex ℝ (CHSH.Parabola.above H)
+@CHSH.Parabola.Tests.disjoint : ∀ {I : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {x : I → H} {y : I → ℝ},
+  CHSH.Parabola.Tests x y → Disjoint (CHSH.Parabola.above H) ((convexHull ℝ) (Set.range fun i => (x i, y i)))
+@CHSH.Parabola.Tests.exists_witness : ∀ {I : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {x : I → H} {y : I → ℝ} [CompleteSpace H],
+  CHSH.Parabola.Tests x y → ∃ h, CHSH.Parabola.Witness x y h
+@CHSH.Parabola.criterion : ∀ {I : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {x : I → H} {y : I → ℝ} [CompleteSpace H],
+  CHSH.Parabola.Tests x y ↔ ∃ h, CHSH.Parabola.Witness x y h
+@CHSH.Trip.Bounded.nonneg : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {P : CHSH.Quantum.Op H}, CHSH.Trip.Bounded P → ∀ (v : H), 0 ≤ inner ℝ v (P v)
+@CHSH.Trip.Bounded.le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {P : CHSH.Quantum.Op H}, CHSH.Trip.Bounded P → ∀ (v : H), inner ℝ v (P v) ≤ 3 * inner ℝ v v
+@CHSH.Trip.add_apply : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (M N : CHSH.Quantum.Op H) (a b : ℝ) (x : H), (CHSH.Trip.add M N a b) x = a • M x + b • N x
+@CHSH.Trip.score : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (M N : CHSH.Quantum.Op H) (a b : ℝ) (x : H),
+  inner ℝ x ((CHSH.Trip.add M N a b) x) = a * inner ℝ x (M x) + b * inner ℝ x (N x)
+@CHSH.Trip.box : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H},
+  CHSH.Trip.Bounded M → CHSH.Trip.Bounded N → closure (CHSH.Trip.joint M N) ⊆ Set.Icc 0 (3, 3)
+@CHSH.Trip.compact : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H}, CHSH.Trip.Bounded M → CHSH.Trip.Bounded N → IsCompact (closure (CHSH.Trip.joint M N))
+@CHSH.Trip.homogeneous : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H} {a b l : ℝ},
+  (∀ p ∈ closure (CHSH.Trip.joint M N), l ≤ a * p.1 + b * p.2) →
+    ∀ (x : H), l * inner ℝ x x ≤ inner ℝ x ((CHSH.Trip.add M N a b) x)
+@CHSH.Trip.add_symm : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H},
+  CHSH.Trip.Bounded M →
+    CHSH.Trip.Bounded N →
+      ∀ (a b : ℝ) (x y : H), inner ℝ ((CHSH.Trip.add M N a b) x) y = inner ℝ x ((CHSH.Trip.add M N a b) y)
+@CHSH.Trip.norm_D : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H},
+  CHSH.Trip.Bounded M →
+    CHSH.Trip.Bounded N →
+      ∀ (p q : ℝ) (v : H),
+        inner ℝ v v = 1 → inner ℝ ((CHSH.Trip.add M N p q) v) ((CHSH.Trip.add M N p q) v) ≤ 18 * (p ^ 2 + q ^ 2)
+@CHSH.Trip.perturb : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {T : CHSH.Quantum.Op H} {l C : ℝ},
+  (∀ (x y : H), inner ℝ (T x) y = inner ℝ x (T y)) →
+    (∀ (x : H), l * inner ℝ x x ≤ inner ℝ x (T x)) →
+      ∀ {v w : H},
+        inner ℝ v v = 1 →
+          inner ℝ w (T w) - l * inner ℝ w w ≤ C →
+            ∀ (r : ℝ), 2 * r * (l * inner ℝ v w - inner ℝ (T v) w) ≤ inner ℝ v (T v) - l + r ^ 2 * C
+@CHSH.Trip.tangent : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H},
+  CHSH.Trip.Bounded M →
+    CHSH.Trip.Bounded N →
+      ∀ {a b l : ℝ},
+        0 ≤ a →
+          0 ≤ b →
+            0 ≤ l →
+              ∀ {x y : ℝ},
+                (x, y) ∈ closure (CHSH.Trip.joint M N) →
+                  a * x + b * y = l →
+                    (∀ p ∈ closure (CHSH.Trip.joint M N), l ≤ a * p.1 + b * p.2) →
+                      ∀ (p q : ℝ) (U : ℝ × ℝ → ℝ),
+                        Continuous U →
+                          (∀ (v : H),
+                              inner ℝ v v = 1 →
+                                inner ℝ ((CHSH.Trip.add M N a b) v) ((CHSH.Trip.add M N p q) v) ≤
+                                  U (inner ℝ v (M v), inner ℝ v (N v))) →
+                            l * (p * x + q * y) ≤ U (x, y)
+@CHSH.Trip.floor_le : ∀ {δ : ℝ}, 0 ≤ δ → CHSH.Trip.floorAt δ ≤ 3 / 2
+@CHSH.Trip.floor_linear : ∀ {δ : ℝ}, 0 ≤ δ → 3 / 2 - 6 * δ / 5 ≤ CHSH.Trip.floorAt δ
+@CHSH.Trip.floor_end : ∀ {δ : ℝ}, 0 ≤ δ → CHSH.Trip.floorAt δ ≤ max (3 / 2 - δ) 0
+@CHSH.Trip.scaled_loss : ∀ {m t : ℝ}, 0 ≤ m → 0 < t → CHSH.Trip.loss m (t ^ 2 * m) = (1 + t + t ^ 2) * m
+@CHSH.Trip.price : ∀ {m n t : ℝ}, 0 ≤ m → 0 ≤ n → 2 * t * CHSH.Trip.loss m n ≤ CHSH.Trip.a t * m + CHSH.Trip.b t * n
+@CHSH.Trip.price_eq : ∀ {m t : ℝ},
+  0 ≤ m → 0 < t → 2 * t * CHSH.Trip.loss m (t ^ 2 * m) = CHSH.Trip.a t * m + CHSH.Trip.b t * (t ^ 2 * m)
+@CHSH.Trip.contact : ∀ {δ m t : ℝ},
+  0 ≤ δ →
+    0 ≤ m →
+      0 < t →
+        (CHSH.Trip.a t * m + CHSH.Trip.b t * (t ^ 2 * m)) * (t ^ 2 * CHSH.Trip.b t * m + CHSH.Trip.a t * (t ^ 2 * m)) ≤
+            CHSH.Trip.bound t δ m (t ^ 2 * m) →
+          CHSH.Trip.floorAt δ ≤ CHSH.Trip.loss m (t ^ 2 * m)
+@CHSH.Trip.Certificate.terminal : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H} {δ : ℝ},
+  CHSH.Trip.Certificate M N δ → ∀ p ∈ closure (CHSH.Trip.joint M N), 3 / 2 - δ ≤ p.1 + p.2 + 4 * √(p.1 * p.2)
+@CHSH.Trip.Certificate.upper : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H} {δ : ℝ},
+  CHSH.Trip.Certificate M N δ →
+    ∀ (v : H),
+      inner ℝ v v = 1 →
+        ∀ {t : ℝ},
+          0 < t →
+            inner ℝ ((CHSH.Trip.add M N (CHSH.Trip.a t) (CHSH.Trip.b t)) v)
+                ((CHSH.Trip.add M N (t ^ 2 * CHSH.Trip.b t) (CHSH.Trip.a t)) v) ≤
+              CHSH.Trip.bound t (δ + CHSH.Trip.extra (inner ℝ v (M v)) (inner ℝ v (N v))) (inner ℝ v (M v))
+                (inner ℝ v (N v))
+@CHSH.Trip.Certificate.minimum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H} {δ : ℝ},
+  CHSH.Trip.Certificate M N δ →
+    ∀ {x y : ℝ},
+      (x, y) ∈ closure (CHSH.Trip.joint M N) →
+        (∀ p ∈ closure (CHSH.Trip.joint M N), CHSH.Trip.loss x y ≤ CHSH.Trip.loss p.1 p.2) →
+          CHSH.Trip.floorAt δ ≤ CHSH.Trip.loss x y
+@CHSH.Trip.Certificate.result : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H} {δ : ℝ},
+  CHSH.Trip.Certificate M N δ →
+    ∀ (v : H), inner ℝ v v = 1 → CHSH.Trip.floorAt δ ≤ CHSH.Trip.loss (inner ℝ v (M v)) (inner ℝ v (N v))
+@CHSH.Trip.total_apply : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {w : I → ℝ} {P : I → CHSH.Quantum.Op H} (v : H), (CHSH.Trip.total w P) v = ∑ i, w i • (P i) v
+@CHSH.Trip.total_score : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {w : I → ℝ} {P : I → CHSH.Quantum.Op H} (v : H),
+  inner ℝ v ((CHSH.Trip.total w P) v) = ∑ i, w i * inner ℝ v ((P i) v)
+@CHSH.Trip.variance : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {w : I → ℝ},
+  CHSH.Trip.Weights w → ∀ (x : I → H) (y : H), y = ∑ i, w i • x i → inner ℝ y y ≤ 3 * ∑ i, w i * inner ℝ (x i) (x i)
+@CHSH.Trip.total_bounded : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {w : I → ℝ} {P : I → CHSH.Quantum.Op H},
+  CHSH.Trip.Weights w → (∀ (i : I), CHSH.Trip.Effect (P i)) → CHSH.Trip.Bounded (CHSH.Trip.total w P)
+@CHSH.Trip.variance_errors : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {w : I → ℝ} {P Q : I → CHSH.Quantum.Op H},
+  CHSH.Trip.Weights w →
+    (∀ (i : I), CHSH.Trip.Effect (P i)) →
+      (∀ (i : I), CHSH.Trip.Effect (Q i)) →
+        ∀ (v : H) (t : ℝ),
+          inner ℝ (t • (CHSH.Trip.total w P) v - (CHSH.Trip.total w Q) v)
+              (t • (CHSH.Trip.total w P) v - (CHSH.Trip.total w Q) v) ≤
+            3 *
+              (t ^ 2 * inner ℝ v ((CHSH.Trip.total w P) v) + inner ℝ v ((CHSH.Trip.total w Q) v) -
+                2 * t * CHSH.Trip.matched w P Q v)
+@CHSH.Trip.matched_sq : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {w : I → ℝ} {P Q : I → CHSH.Quantum.Op H},
+  CHSH.Trip.Weights w →
+    (∀ (i : I), CHSH.Trip.Effect (P i)) →
+      (∀ (i : I), CHSH.Trip.Effect (Q i)) →
+        ∀ (v : H),
+          CHSH.Trip.matched w P Q v ^ 2 ≤ inner ℝ v ((CHSH.Trip.total w P) v) * inner ℝ v ((CHSH.Trip.total w Q) v)
+@CHSH.Trip.of_comparison : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {w : I → ℝ} {P Q : I → CHSH.Quantum.Op H} {δ : ℝ},
+  0 ≤ δ →
+    CHSH.Trip.Weights w →
+      (∀ (i : I), CHSH.Trip.Effect (P i)) →
+        (∀ (i : I), CHSH.Trip.Effect (Q i)) →
+          (∀ (v : H), 0 ≤ CHSH.Trip.matched w P Q v) →
+            CHSH.Trip.Comparison w P Q δ → CHSH.Trip.Certificate (CHSH.Trip.total w P) (CHSH.Trip.total w Q) δ
+@CHSH.Trip.Effect.nonneg : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {P : CHSH.Quantum.Op H}, CHSH.Trip.Effect P → ∀ (v : H), 0 ≤ inner ℝ v (P v)
+@CHSH.Trip.Effect.le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {P : CHSH.Quantum.Op H}, CHSH.Trip.Effect P → ∀ (v : H), inner ℝ v (P v) ≤ inner ℝ v v
+@CHSH.Trip.Effect.decrease : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {P U : CHSH.Quantum.Op H},
+  CHSH.Trip.Effect P →
+    CHSH.Quantum.Observable U → Function.Commute ⇑P ⇑U → ∀ (v : H), inner ℝ (U v) (P (U v)) ≤ inner ℝ v (P v)
+@CHSH.Trip.Effect.joint_nonneg : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {P Q : CHSH.Quantum.Op H},
+  CHSH.Trip.Effect P → CHSH.Trip.Effect Q → Function.Commute ⇑P ⇑Q → ∀ (v : H), 0 ≤ inner ℝ (P v) (Q v)
+@CHSH.Trip.error_apply : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {U : CHSH.Quantum.Op H} (v : H), (CHSH.Trip.error U) v = 2⁻¹ • (v - U v)
+@CHSH.Trip.error_value : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {U : CHSH.Quantum.Op H} (v : H), inner ℝ v ((CHSH.Trip.error U) v) = (inner ℝ v v - inner ℝ v (U v)) / 2
+@CHSH.Trip.error_effect : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {U : CHSH.Quantum.Op H}, CHSH.Quantum.Observable U → CHSH.Trip.Effect (CHSH.Trip.error U)
+@CHSH.Trip.error_commute : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {U V : CHSH.Quantum.Op H}, Function.Commute ⇑U ⇑V → Function.Commute ⇑(CHSH.Trip.error U) ⇑(CHSH.Trip.error V)
+@CHSH.Trip.error_product : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {U V : CHSH.Quantum.Op H},
+  CHSH.Quantum.Observable U →
+    CHSH.Quantum.Observable V →
+      Function.Commute ⇑U ⇑V → ∀ (v : H), 0 ≤ inner ℝ ((CHSH.Trip.error U) v) ((CHSH.Trip.error V) v)
+@CHSH.Trip.error_pair : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {U V : CHSH.Quantum.Op H} (v : H),
+  inner ℝ ((CHSH.Trip.error U) v) ((CHSH.Trip.error V) v) =
+    (inner ℝ v ((CHSH.Trip.error U) v) + inner ℝ v ((CHSH.Trip.error V) v)) / 2 - inner ℝ v v / 4 +
+      inner ℝ (U v) (V v) / 4
+@CHSH.Trip.errors_apply : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {w : I → ℝ} {U : I → CHSH.Quantum.Op H},
+  CHSH.Trip.Weights w → ∀ (v : H), (CHSH.Trip.errors w U) v = 2⁻¹ • (3 • v - (CHSH.Trip.total w U) v)
+@CHSH.Trip.errors_score : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {w : I → ℝ} {U : I → CHSH.Quantum.Op H},
+  CHSH.Trip.Weights w →
+    ∀ {v : H}, inner ℝ v v = 1 → inner ℝ v ((CHSH.Trip.errors w U) v) = (3 - inner ℝ v ((CHSH.Trip.total w U) v)) / 2
+@CHSH.Trip.errors_diag : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {w : I → ℝ} {U V : I → CHSH.Quantum.Op H},
+  CHSH.Trip.Weights w →
+    ∀ {v : H},
+      inner ℝ v v = 1 →
+        CHSH.Trip.matched w (fun i => CHSH.Trip.error (U i)) (fun i => CHSH.Trip.error (V i)) v =
+          (inner ℝ v ((CHSH.Trip.errors w U) v) + inner ℝ v ((CHSH.Trip.errors w V) v)) / 2 - 3 / 4 +
+            CHSH.Trip.matched w U V v / 4
+@CHSH.Trip.errors_mix : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {w : I → ℝ} {U V : I → CHSH.Quantum.Op H},
+  CHSH.Trip.Weights w →
+    ∀ {v : H},
+      inner ℝ v v = 1 →
+        inner ℝ ((CHSH.Trip.errors w U) v) ((CHSH.Trip.errors w V) v) =
+          3 * (inner ℝ v ((CHSH.Trip.errors w U) v) + inner ℝ v ((CHSH.Trip.errors w V) v)) / 2 - 9 / 4 +
+            inner ℝ ((CHSH.Trip.total w U) v) ((CHSH.Trip.total w V) v) / 4
+@CHSH.Trip.compare_scalar : ∀ {δ m n c z r s : ℝ},
+  0 ≤ z →
+    z = (m + n) / 2 - 3 / 4 + r / 4 →
+      c = 3 * (m + n) / 2 - 9 / 4 + s / 4 → s ≤ max 0 r + 4 * δ → c ≤ m + n - 3 / 2 + z + δ + CHSH.Trip.extra m n
+@CHSH.Trip.overlap_certificate : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {w : I → ℝ} {U V : I → CHSH.Quantum.Op H} {δ : ℝ},
+  CHSH.Trip.Weights w →
+    (∀ (i : I), CHSH.Quantum.Observable (U i)) →
+      (∀ (i : I), CHSH.Quantum.Observable (V i)) →
+        (∀ (i : I), Function.Commute ⇑(U i) ⇑(V i)) →
+          0 ≤ δ → CHSH.Trip.Overlap w U V δ → CHSH.Trip.Certificate (CHSH.Trip.errors w U) (CHSH.Trip.errors w V) δ
+@CHSH.Trip.overlap_bound : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {w : I → ℝ} {U V : I → CHSH.Quantum.Op H} {δ : ℝ},
+  CHSH.Trip.Weights w →
+    (∀ (i : I), CHSH.Quantum.Observable (U i)) →
+      (∀ (i : I), CHSH.Quantum.Observable (V i)) →
+        (∀ (i : I), Function.Commute ⇑(U i) ⇑(V i)) →
+          0 ≤ δ →
+            CHSH.Trip.Overlap w U V δ →
+              ∀ {v : H},
+                inner ℝ v v = 1 →
+                  CHSH.Trip.floorAt δ ≤
+                    CHSH.Trip.loss ((3 - inner ℝ v ((CHSH.Trip.total w U) v)) / 2)
+                      ((3 - inner ℝ v ((CHSH.Trip.total w V) v)) / 2)
+@CHSH.Trip.budget_errors : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {w : I → ℝ} {U V : I → CHSH.Quantum.Op H} {δ : ℝ},
+  CHSH.Trip.Weights w →
+    CHSH.Trip.Budget w U V δ →
+      ∀ {v : H},
+        inner ℝ v v = 1 →
+          ∀ {t : ℝ},
+            0 < t →
+              inner ℝ (t • (CHSH.Trip.errors w U) v - (CHSH.Trip.errors w V) v)
+                  (t • (CHSH.Trip.errors w U) v - (CHSH.Trip.errors w V) v) ≤
+                3 *
+                  (t ^ 2 * inner ℝ v ((CHSH.Trip.errors w U) v) + inner ℝ v ((CHSH.Trip.errors w V) v) -
+                    2 * t *
+                      (inner ℝ ((CHSH.Trip.errors w U) v) ((CHSH.Trip.errors w V) v) -
+                              inner ℝ v ((CHSH.Trip.errors w U) v) -
+                            inner ℝ v ((CHSH.Trip.errors w V) v) +
+                          3 / 2 -
+                        δ))
+@CHSH.Trip.two_tests : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {δ : ℝ}
+  {M N : CHSH.Quantum.Op H},
+  CHSH.Trip.Bounded M →
+    CHSH.Trip.Bounded N →
+      0 ≤ δ →
+        (∀ (v : H),
+            inner ℝ v v = 1 →
+              ∀ (t : ℝ),
+                0 < t → inner ℝ (t • M v - N v) (t • M v - N v) ≤ 3 * (t ^ 2 * inner ℝ v (M v) + inner ℝ v (N v))) →
+          (∀ (v : H),
+              inner ℝ v v = 1 →
+                ∀ (t : ℝ),
+                  0 < t →
+                    inner ℝ (t • M v - N v) (t • M v - N v) ≤
+                      3 *
+                        (t ^ 2 * inner ℝ v (M v) + inner ℝ v (N v) -
+                          2 * t * (inner ℝ (M v) (N v) - inner ℝ v (M v) - inner ℝ v (N v) + 3 / 2 - δ))) →
+            CHSH.Trip.Certificate M N δ
+@CHSH.Trip.budget_certificate : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {w : I → ℝ} {U V : I → CHSH.Quantum.Op H} {δ : ℝ},
+  CHSH.Trip.Weights w →
+    (∀ (i : I), CHSH.Quantum.Observable (U i)) →
+      (∀ (i : I), CHSH.Quantum.Observable (V i)) →
+        (∀ (i : I), Function.Commute ⇑(U i) ⇑(V i)) →
+          0 ≤ δ → CHSH.Trip.Budget w U V δ → CHSH.Trip.Certificate (CHSH.Trip.errors w U) (CHSH.Trip.errors w V) δ
+@CHSH.Trip.budget_bound : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {w : I → ℝ} {U V : I → CHSH.Quantum.Op H} {δ : ℝ},
+  CHSH.Trip.Weights w →
+    (∀ (i : I), CHSH.Quantum.Observable (U i)) →
+      (∀ (i : I), CHSH.Quantum.Observable (V i)) →
+        (∀ (i : I), Function.Commute ⇑(U i) ⇑(V i)) →
+          0 ≤ δ →
+            CHSH.Trip.Budget w U V δ →
+              ∀ {v : H},
+                inner ℝ v v = 1 →
+                  CHSH.Trip.floorAt δ ≤
+                    CHSH.Trip.loss ((3 - inner ℝ v ((CHSH.Trip.total w U) v)) / 2)
+                      ((3 - inner ℝ v ((CHSH.Trip.total w V) v)) / 2)
+@CHSH.Trip.projection : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {A : I → CHSH.Quantum.Op H} (f : CHSH.Quantum.Tight.Design I),
+  (∀ (i : I), CHSH.Quantum.Observable (A i)) →
+    f.Reconstruct A →
+      f.c ≤ 1 / 3 →
+        ∀ (u v : I → H),
+          (∀ (i j : I), inner ℝ ((A i) (u i)) ((A j) (v j)) = f.c * f.T i j * inner ℝ (u i) (v j)) →
+            inner ℝ (f.avg A u) (f.avg A u) + inner ℝ (f.avg A v) (f.avg A v) + 4 * inner ℝ (f.avg A u) (f.avg A v) ≤
+              f.mass u + f.mass v
+@CHSH.Trip.mass_scaled : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {B : I → CHSH.Quantum.Op H} (f : CHSH.Quantum.Tight.Design I),
+  (∀ (i : I), CHSH.Quantum.Observable (B i)) →
+    ∀ (w : H), inner ℝ w w = 1 → ∀ (t : ℝ), (f.mass fun i => t • (B i) w) ≤ t ^ 2
+@CHSH.Trip.frame_weights : ∀ {I : Type u_1} [inst : Fintype I] (f : CHSH.Quantum.Tight.Design I),
+  CHSH.Trip.Weights (CHSH.Trip.frameWeight f)
+@CHSH.Trip.frame_total : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {A B : I → CHSH.Quantum.Op H} (f : CHSH.Quantum.Tight.Design I) (w : H),
+  (CHSH.Trip.total (CHSH.Trip.frameWeight f) (CHSH.Trip.product A B)) w = 3 • f.avg A fun i => (B i) w
+@CHSH.Trip.frame_budget : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {A B C : I → CHSH.Quantum.Op H} (f : CHSH.Quantum.Tight.Design I),
+  (∀ (i j : I), CHSH.Quantum.Spin.Pair (A i) (A j) (B i) (C j) (f.c * f.T i j)) →
+    f.c ≤ 1 / 3 → CHSH.Trip.Budget (CHSH.Trip.frameWeight f) (CHSH.Trip.product A B) (CHSH.Trip.product A C) 0
+@CHSH.Trip.frame_score : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {A B : I → CHSH.Quantum.Op H} (f : CHSH.Quantum.Tight.Design I) (w : H),
+  inner ℝ w ((CHSH.Trip.total (CHSH.Trip.frameWeight f) (CHSH.Trip.product A B)) w) = 3 * f.score A B w
+@CHSH.Trip.frame_certificate : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {A B C : I → CHSH.Quantum.Op H}
+  (f : CHSH.Quantum.Tight.Design I),
+  (∀ (i j : I), CHSH.Quantum.Spin.Pair (A i) (A j) (B i) (C j) (f.c * f.T i j)) →
+    f.c ≤ 1 / 3 →
+      CHSH.Trip.Certificate (CHSH.Trip.errors (CHSH.Trip.frameWeight f) (CHSH.Trip.product A B))
+        (CHSH.Trip.errors (CHSH.Trip.frameWeight f) (CHSH.Trip.product A C)) 0
+CHSH.Trip.floor_zero : CHSH.Trip.floorAt 0 = 3 / 2
+@CHSH.Trip.frame_bound : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {A B C : I → CHSH.Quantum.Op H} (f : CHSH.Quantum.Tight.Design I),
+  (∀ (i j : I), CHSH.Quantum.Spin.Pair (A i) (A j) (B i) (C j) (f.c * f.T i j)) →
+    f.c ≤ 1 / 3 →
+      ∀ (w : H), inner ℝ w w = 1 → 3 / 2 ≤ CHSH.Trip.loss ((3 - 3 * f.score A B w) / 2) ((3 - 3 * f.score A C w) / 2)
+CHSH.Trip.rad_sq : ∀ (p : ℝ), CHSH.Trip.rad p ^ 2 = 1 - 3 * p * (1 - p)
+CHSH.Trip.rad_eq : ∀ (p : ℝ), √(1 + 3 * (2 * p - 1) ^ 2) = 2 * CHSH.Trip.rad p
+@CHSH.Trip.slope : ∀ {p : ℝ},
+  0 ≤ p →
+    p ≤ 1 →
+      0 ≤ CHSH.Trip.priceSlope p ∧
+        CHSH.Trip.priceSlope p ≤ p ∧
+          CHSH.Trip.priceSlope p ≤ 1 - p ∧
+            4 * ((p - CHSH.Trip.priceSlope p) * (1 - p - CHSH.Trip.priceSlope p)) = CHSH.Trip.priceSlope p ^ 2
+@CHSH.Trip.supporting : ∀ {p m n : ℝ},
+  0 ≤ p → p ≤ 1 → 0 ≤ m → 0 ≤ n → CHSH.Trip.priceSlope p * CHSH.Trip.loss m n ≤ p * m + (1 - p) * n
+@CHSH.Trip.win_bound : ∀ {p x y : ℝ},
+  0 ≤ p →
+    p ≤ 1 →
+      x ≤ 1 →
+        y ≤ 1 →
+          3 / 2 ≤ CHSH.Trip.loss ((3 - 3 * x) / 2) ((3 - 3 * y) / 2) →
+            (1 + p * x + (1 - p) * y) / 2 ≤ CHSH.Trip.optimum p
+@CHSH.Trip.frame_win : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {A B C : I → CHSH.Quantum.Op H} (f : CHSH.Quantum.Tight.Design I),
+  (∀ (i j : I), CHSH.Quantum.Spin.Pair (A i) (A j) (B i) (C j) (f.c * f.T i j)) →
+    f.c ≤ 1 / 3 →
+      ∀ (w : H),
+        inner ℝ w w = 1 →
+          ∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → (1 + p * f.score A B w + (1 - p) * f.score A C w) / 2 ≤ CHSH.Trip.optimum p
+@CHSH.Trip.pauli_win : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {A B C : I → CHSH.Quantum.Op H} [inst_3 : DecidableEq I],
+  Fintype.card I = 3 →
+    (∀ (i j : I), CHSH.Quantum.Spin.Pair (A i) (A j) (B i) (C j) (if i = j then 1 else 0)) →
+      ∀ (w : H),
+        inner ℝ w w = 1 →
+          ∀ {p : ℝ},
+            0 ≤ p →
+              p ≤ 1 →
+                1 / 2 + (p * ∑ i, inner ℝ w ((A i) ((B i) w)) + (1 - p) * ∑ i, inner ℝ w ((A i) ((C i) w))) / 6 ≤
+                  CHSH.Trip.optimum p
+CHSH.Trip.W.dot_vec : ∀ (n m : CHSH.Trip.W.Vec),
+  inner ℝ n m =
+    CHSH.Trip.W.X n * CHSH.Trip.W.X m + CHSH.Trip.W.Y n * CHSH.Trip.W.Y m + CHSH.Trip.W.Z n * CHSH.Trip.W.Z m
+CHSH.Trip.W.imag_apply : ∀ (v : CHSH.Trip.W.Plane),
+  CHSH.Trip.W.imag v = CHSH.Quantum.Spin.pair (-WithLp.snd v) (WithLp.fst v)
+CHSH.Trip.W.base : CHSH.Trip.W.Imag CHSH.Trip.W.imag
+@CHSH.Trip.W.Imag.lifted : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {J : CHSH.Quantum.Op H}, CHSH.Trip.W.Imag J → CHSH.Trip.W.Imag (CHSH.Quantum.Spin.lift J)
+@CHSH.Trip.W.sigma_apply : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (J : CHSH.Quantum.Op H) (n : CHSH.Trip.W.Vec) (v : CHSH.Quantum.Spin.D H),
+  (CHSH.Trip.W.sigma J n) v =
+    CHSH.Quantum.Spin.pair
+      (CHSH.Trip.W.Z n • WithLp.fst v + CHSH.Trip.W.X n • WithLp.snd v - CHSH.Trip.W.Y n • J (WithLp.snd v))
+      (CHSH.Trip.W.X n • WithLp.fst v + CHSH.Trip.W.Y n • J (WithLp.fst v) - CHSH.Trip.W.Z n • WithLp.snd v)
+@CHSH.Trip.W.Imag.symm : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {J : CHSH.Quantum.Op H},
+  CHSH.Trip.W.Imag J →
+    ∀ (n : CHSH.Trip.W.Vec) (u v : CHSH.Quantum.Spin.D H),
+      inner ℝ ((CHSH.Trip.W.sigma J n) u) v = inner ℝ u ((CHSH.Trip.W.sigma J n) v)
+@CHSH.Trip.W.Imag.anti : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {J : CHSH.Quantum.Op H},
+  CHSH.Trip.W.Imag J →
+    ∀ (n m : CHSH.Trip.W.Vec) (v : CHSH.Quantum.Spin.D H),
+      (CHSH.Trip.W.sigma J n) ((CHSH.Trip.W.sigma J m) v) + (CHSH.Trip.W.sigma J m) ((CHSH.Trip.W.sigma J n) v) =
+        (2 * inner ℝ n m) • v
+@CHSH.Trip.W.Imag.obs : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {J : CHSH.Quantum.Op H},
+  CHSH.Trip.W.Imag J → ∀ {n : CHSH.Trip.W.Vec}, inner ℝ n n = 1 → CHSH.Quantum.Observable (CHSH.Trip.W.sigma J n)
+@CHSH.Trip.W.sigma_comm : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {J T : CHSH.Quantum.Op H},
+  Function.Commute ⇑J ⇑T →
+    ∀ (n : CHSH.Trip.W.Vec), Function.Commute ⇑(CHSH.Trip.W.sigma J n) ⇑(CHSH.Quantum.Spin.lift T)
+@CHSH.Trip.W.phase : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (J : CHSH.Quantum.Op H) (n : CHSH.Trip.W.Vec), Function.Commute ⇑(CHSH.Quantum.Spin.lift J) ⇑(CHSH.Trip.W.sigma J n)
+CHSH.Trip.W.obs_neg : ∀ (n : CHSH.Trip.W.Vec),
+  inner ℝ (CHSH.Trip.W.vec (CHSH.Trip.W.X n) (CHSH.Trip.W.Y n) (-CHSH.Trip.W.Z n))
+      (CHSH.Trip.W.vec (CHSH.Trip.W.X n) (CHSH.Trip.W.Y n) (-CHSH.Trip.W.Z n)) =
+    inner ℝ n n
+@CHSH.Trip.W.pair_law : ∀ {n m : CHSH.Trip.W.Vec},
+  inner ℝ n n = 1 →
+    inner ℝ m m = 1 →
+      CHSH.Quantum.Spin.Pair (CHSH.Trip.W.ref n) (CHSH.Trip.W.ref m) (CHSH.Trip.W.bob n) (CHSH.Trip.W.carol m)
+        (inner ℝ n m)
+CHSH.Trip.W.raw_norm : ∀ (u v k : ℝ),
+  inner ℝ (CHSH.Trip.W.raw u v k) (CHSH.Trip.W.raw u v k) = 2 * CHSH.Trip.W.S u v + k ^ 2
+CHSH.Trip.W.raw_left : ∀ (u v k : ℝ) (n : CHSH.Trip.W.Vec),
+  inner ℝ ((CHSH.Trip.W.ref n) (CHSH.Trip.W.raw u v k)) ((CHSH.Trip.W.bob n) (CHSH.Trip.W.raw u v k)) =
+    2 * v * (u + v) * inner ℝ n n + 2 * k * u * CHSH.Trip.W.spread n - k ^ 2 * CHSH.Trip.W.Z n ^ 2
+CHSH.Trip.W.raw_right : ∀ (u v k : ℝ) (n : CHSH.Trip.W.Vec),
+  inner ℝ ((CHSH.Trip.W.ref n) (CHSH.Trip.W.raw u v k)) ((CHSH.Trip.W.carol n) (CHSH.Trip.W.raw u v k)) =
+    2 * u * (u + v) * inner ℝ n n + 2 * k * v * CHSH.Trip.W.spread n - k ^ 2 * CHSH.Trip.W.Z n ^ 2
+@CHSH.Trip.W.psi_unit : ∀ {u v : ℝ},
+  0 < CHSH.Trip.W.S u v → ∀ (k : ℝ), inner ℝ (CHSH.Trip.W.psi u v k) (CHSH.Trip.W.psi u v k) = 1
+@CHSH.Trip.W.psi_left : ∀ {u v : ℝ},
+  0 < CHSH.Trip.W.S u v →
+    ∀ (k : ℝ) {n : CHSH.Trip.W.Vec},
+      inner ℝ n n = 1 →
+        inner ℝ (CHSH.Trip.W.psi u v k) ((CHSH.Trip.W.ref n) ((CHSH.Trip.W.bob n) (CHSH.Trip.W.psi u v k))) =
+          (2 * v * (u + v) + 2 * k * u * CHSH.Trip.W.spread n - k ^ 2 * CHSH.Trip.W.Z n ^ 2) /
+            (2 * CHSH.Trip.W.S u v + k ^ 2)
+@CHSH.Trip.W.psi_right : ∀ {u v : ℝ},
+  0 < CHSH.Trip.W.S u v →
+    ∀ (k : ℝ) {n : CHSH.Trip.W.Vec},
+      inner ℝ n n = 1 →
+        inner ℝ (CHSH.Trip.W.psi u v k) ((CHSH.Trip.W.ref n) ((CHSH.Trip.W.carol n) (CHSH.Trip.W.psi u v k))) =
+          (2 * u * (u + v) + 2 * k * v * CHSH.Trip.W.spread n - k ^ 2 * CHSH.Trip.W.Z n ^ 2) /
+            (2 * CHSH.Trip.W.S u v + k ^ 2)
+@CHSH.Trip.W.choose : ∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → ∃ u v, CHSH.Trip.W.Choice p u v
+@CHSH.Trip.W.Choice.gain_pos : ∀ {p u v : ℝ}, CHSH.Trip.W.Choice p u v → 0 < p → p < 1 → 0 < CHSH.Trip.W.gain p u v
+@CHSH.Trip.W.Choice.hit : ∀ {p u v : ℝ},
+  CHSH.Trip.W.Choice p u v →
+    p * (2 * v * (u + v)) + (1 - p) * (2 * u * (u + v)) = (2 * CHSH.Trip.optimum p - 1) * (2 * CHSH.Trip.W.S u v)
+@CHSH.Trip.W.opt_le : ∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → CHSH.Trip.optimum p ≤ 1
+@CHSH.Trip.W.Choice.diff : ∀ {p u v : ℝ},
+  CHSH.Trip.W.Choice p u v →
+    ∀ (k : ℝ) {n : CHSH.Trip.W.Vec},
+      inner ℝ n n = 1 →
+        2 * (2 * CHSH.Trip.W.S u v + k ^ 2) * (CHSH.Trip.W.win p (CHSH.Trip.W.psi u v k) n - CHSH.Trip.optimum p) =
+          2 * k * CHSH.Trip.W.gain p u v * CHSH.Trip.W.spread n -
+            k ^ 2 * (CHSH.Trip.W.Z n ^ 2 + (2 * CHSH.Trip.optimum p - 1))
+@CHSH.Trip.W.Choice.exact : ∀ {p u v : ℝ},
+  CHSH.Trip.W.Choice p u v →
+    ∀ {n : CHSH.Trip.W.Vec}, inner ℝ n n = 1 → CHSH.Trip.W.win p (CHSH.Trip.W.psi u v 0) n = CHSH.Trip.optimum p
+@CHSH.Trip.W.every_direction : ∀ {p : ℝ},
+  0 ≤ p →
+    p ≤ 1 →
+      ∃ w, inner ℝ w w = 1 ∧ ∀ (n : CHSH.Trip.W.Vec), inner ℝ n n = 1 → CHSH.Trip.W.win p w n = CHSH.Trip.optimum p
+@CHSH.Trip.W.Law.constant : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec} {p u v : ℝ},
+  CHSH.Trip.W.Law μ d → CHSH.Trip.W.Choice p u v → CHSH.Trip.W.mean μ d p (CHSH.Trip.W.psi u v 0) = CHSH.Trip.optimum p
+@CHSH.Trip.W.Law.perturbation : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec} {p u v : ℝ},
+  CHSH.Trip.W.Law μ d →
+    CHSH.Trip.W.Choice p u v →
+      0 ≤ p →
+        p ≤ 1 →
+          ∀ (k : ℝ),
+            2 * k * CHSH.Trip.W.gain p u v * CHSH.Trip.W.drift μ d - 2 * k ^ 2 ≤
+              2 * (2 * CHSH.Trip.W.S u v + k ^ 2) *
+                (CHSH.Trip.W.mean μ d p (CHSH.Trip.W.psi u v k) - CHSH.Trip.optimum p)
+@CHSH.Trip.W.Law.improve : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec} {p : ℝ},
+  CHSH.Trip.W.Law μ d →
+    0 < p → p < 1 → CHSH.Trip.W.drift μ d ≠ 0 → ∃ w, inner ℝ w w = 1 ∧ CHSH.Trip.optimum p < CHSH.Trip.W.mean μ d p w
+@CHSH.Trip.W.Law.move : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d e : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ d → (∀ (i j : I), inner ℝ (e i) (e j) = inner ℝ (d i) (d j)) → CHSH.Trip.W.Law μ e
+@CHSH.Trip.W.E_add : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} (f g : I → ℝ),
+  (CHSH.Trip.W.E μ fun i => f i + g i) = CHSH.Trip.W.E μ f + CHSH.Trip.W.E μ g
+@CHSH.Trip.W.E_sub : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} (f g : I → ℝ),
+  (CHSH.Trip.W.E μ fun i => f i - g i) = CHSH.Trip.W.E μ f - CHSH.Trip.W.E μ g
+@CHSH.Trip.W.E_neg : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} (f : I → ℝ),
+  (CHSH.Trip.W.E μ fun i => -f i) = -CHSH.Trip.W.E μ f
+@CHSH.Trip.W.E_l : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} (a : ℝ) (f : I → ℝ),
+  (CHSH.Trip.W.E μ fun i => a * f i) = a * CHSH.Trip.W.E μ f
+@CHSH.Trip.W.E_r : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} (f : I → ℝ) (a : ℝ),
+  (CHSH.Trip.W.E μ fun i => f i * a) = CHSH.Trip.W.E μ f * a
+@CHSH.Trip.W.E_div : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} (f : I → ℝ) (a : ℝ),
+  (CHSH.Trip.W.E μ fun i => f i / a) = CHSH.Trip.W.E μ f / a
+@CHSH.Trip.W.E_const : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → ∀ (a : ℝ), (CHSH.Trip.W.E μ fun x => a) = a
+@CHSH.Trip.W.E_congr : ∀ {I : Type u_1} [inst : Fintype I] {μ f g : I → ℝ},
+  (∀ (i : I), f i = g i) → CHSH.Trip.W.E μ f = CHSH.Trip.W.E μ g
+@CHSH.Trip.W.E_support : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → ∀ {f g : I → ℝ}, (∀ (i : I), 0 < μ i → f i = g i) → CHSH.Trip.W.E μ f = CHSH.Trip.W.E μ g
+@CHSH.Trip.W.E_mono : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → ∀ {f g : I → ℝ}, (∀ (i : I), f i ≤ g i) → CHSH.Trip.W.E μ f ≤ CHSH.Trip.W.E μ g
+@CHSH.Trip.W.E_nn : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → ∀ {f : I → ℝ}, (∀ (i : I), 0 ≤ f i) → 0 ≤ CHSH.Trip.W.E μ f
+@CHSH.Trip.W.E_eq_zero : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → ∀ {f : I → ℝ}, (∀ (i : I), 0 ≤ f i) → CHSH.Trip.W.E μ f = 0 → ∀ {i : I}, 0 < μ i → f i = 0
+@CHSH.Trip.W.E_swap : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} (T : I → I → ℝ),
+  (CHSH.Trip.W.E μ fun i => CHSH.Trip.W.E μ fun j => T i j) = CHSH.Trip.W.E μ fun j => CHSH.Trip.W.E μ fun i => T i j
+@CHSH.Trip.W.EE_mono : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → ∀ {f g : I → I → ℝ}, (∀ (i j : I), f i j ≤ g i j) → CHSH.Trip.W.EE μ f ≤ CHSH.Trip.W.EE μ g
+@CHSH.Trip.W.EV_left : ∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] {μ : I → ℝ} (f : I → H) (x : H),
+  inner ℝ (CHSH.Trip.W.EV μ f) x = CHSH.Trip.W.E μ fun i => inner ℝ (f i) x
+@CHSH.Trip.W.EV_right : ∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] {μ : I → ℝ} (f : I → H) (x : H),
+  inner ℝ x (CHSH.Trip.W.EV μ f) = CHSH.Trip.W.E μ fun i => inner ℝ x (f i)
+@CHSH.Trip.W.EV_bound : ∀ {I : Type u_1} {H : Type u_2} [inst : Fintype I] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → ∀ {f : I → H} {a : ℝ}, (∀ (i : I), ‖f i‖ ≤ a) → ‖CHSH.Trip.W.EV μ f‖ ≤ a
+@CHSH.Trip.W.Projection.move : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    ∀ (x y : I → ℝ),
+      (CHSH.Trip.W.E μ fun i => x i * CHSH.Trip.W.applyP μ P y i) =
+        CHSH.Trip.W.E μ fun i => CHSH.Trip.W.applyP μ P x i * y i
+@CHSH.Trip.W.Projection.idem : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    ∀ (x : I → ℝ) (i : I), CHSH.Trip.W.applyP μ P (CHSH.Trip.W.applyP μ P x) i = CHSH.Trip.W.applyP μ P x i
+@CHSH.Trip.W.Projection.residual : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    ∀ (x : I → ℝ) (i : I), (CHSH.Trip.W.E μ fun j => P i j * (x j - CHSH.Trip.W.applyP μ P x j)) = 0
+@CHSH.Trip.W.Projection.inner_residual : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    ∀ (x y : I → ℝ), (CHSH.Trip.W.E μ fun j => (x j - CHSH.Trip.W.applyP μ P x j) * CHSH.Trip.W.applyP μ P y j) = 0
+@CHSH.Trip.W.Projection.extend : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    CHSH.Trip.W.Law μ n →
+      ∀ (x : I → ℝ),
+        ∃ Q,
+          CHSH.Trip.W.Projection μ Q ∧
+            CHSH.Trip.W.Fixes μ Q x ∧
+              CHSH.Trip.W.diagSum μ Q ≤ CHSH.Trip.W.diagSum μ P + 1 ∧
+                ∀ (y : I → ℝ), CHSH.Trip.W.Fixes μ P y → CHSH.Trip.W.Fixes μ Q y
+@CHSH.Trip.W.project : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → ∃ P, CHSH.Trip.W.SpaceProj μ n P
+@CHSH.Trip.W.SpaceProj.paired : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  {P : I → I → ℝ},
+  CHSH.Trip.W.SpaceProj μ n P → CHSH.Trip.W.Law μ n → (CHSH.Trip.W.EE μ fun i j => P i j * inner ℝ (n i) (n j)) = 1
+@CHSH.Trip.W.SpaceProj.norm_id : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  {P : I → I → ℝ}, CHSH.Trip.W.SpaceProj μ n P → (CHSH.Trip.W.EE μ fun i j => P i j ^ 2) = CHSH.Trip.W.diagSum μ P
+@CHSH.Trip.W.SpaceProj.cost : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {P : I → I → ℝ},
+  CHSH.Trip.W.SpaceProj μ n P →
+    CHSH.Trip.W.Law μ n → (CHSH.Trip.W.EE μ fun i j => CHSH.Trip.W.remainder n P i j ^ 2) ≤ CHSH.Trip.W.hSq μ n
+@CHSH.Trip.W.SpaceProj.fee : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {P : I → I → ℝ},
+  CHSH.Trip.W.SpaceProj μ n P →
+    CHSH.Trip.W.Law μ n →
+      (CHSH.Trip.W.EE μ fun i j => CHSH.Trip.W.remainder n P i j * inner ℝ (n i) (n j)) = CHSH.Trip.W.hSq μ n / 3
+@CHSH.Trip.W.hSq_nn : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → 0 ≤ CHSH.Trip.W.hSq μ n
+@CHSH.Trip.W.equal_energy : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ d →
+    (∀ (e : I → CHSH.Trip.W.Vec), CHSH.Trip.W.Congruent d e → CHSH.Trip.W.drift μ e = 0) →
+      ∀ (e : I → CHSH.Trip.W.Vec), CHSH.Trip.W.Congruent d e → ∑ i, μ i * CHSH.Trip.W.X (e i) ^ 2 = 1 / 3
+@CHSH.Trip.W.of_flat : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ d →
+    (∀ (e : I → CHSH.Trip.W.Vec), CHSH.Trip.W.Congruent d e → CHSH.Trip.W.drift μ e = 0) → CHSH.Trip.W.Isotropic μ d
+@CHSH.Trip.W.Isotropic.polar : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Isotropic μ d →
+    ∀ (v w : CHSH.Trip.W.Vec), ∑ i, μ i * (inner ℝ v (d i) * inner ℝ (d i) w) = inner ℝ v w / 3
+@CHSH.Trip.W.upper : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec} {p : ℝ} {H : Type u_2}
+  [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H],
+  CHSH.Trip.W.Law μ d →
+    CHSH.Trip.W.Isotropic μ d → 0 ≤ p → p ≤ 1 → ∀ (G : CHSH.Trip.W.Game H d), G.value μ p ≤ CHSH.Trip.optimum p
+@CHSH.Trip.W.build_value : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec} {p : ℝ}
+  (L : CHSH.Trip.W.Law μ d) {e : I → CHSH.Trip.W.Vec} (r : CHSH.Trip.W.Congruent d e) (w : CHSH.Trip.W.Space)
+  (hw : inner ℝ w w = 1), (CHSH.Trip.W.build L r w hw).value μ p = CHSH.Trip.W.mean μ e p w
+@CHSH.Trip.W.baseline : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec} {p : ℝ},
+  CHSH.Trip.W.Law μ d → 0 ≤ p → p ≤ 1 → ∃ G, G.value μ p = CHSH.Trip.optimum p
+@CHSH.Trip.W.strict : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec} {p : ℝ},
+  CHSH.Trip.W.Law μ d → 0 < p → p < 1 → ¬CHSH.Trip.W.Isotropic μ d → ∃ G, CHSH.Trip.optimum p < G.value μ p
+@CHSH.Trip.W.finite_test : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec} {p : ℝ},
+  CHSH.Trip.W.Law μ d →
+    0 < p →
+      p < 1 →
+        ((∀ (G : CHSH.Trip.W.Game CHSH.Trip.W.Space d), G.value μ p ≤ CHSH.Trip.optimum p) ↔ CHSH.Trip.W.Isotropic μ d)
+@CHSH.Trip.W.classification : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {d : I → CHSH.Trip.W.Vec} {p : ℝ},
+  CHSH.Trip.W.Law μ d →
+    0 < p →
+      p < 1 →
+        ((∀ (K : Type) [inst_1 : NormedAddCommGroup K] [inst_2 : InnerProductSpace ℝ K] (G : CHSH.Trip.W.Game K d),
+            G.value μ p ≤ CHSH.Trip.optimum p) ↔
+          CHSH.Trip.W.Isotropic μ d)
+@CHSH.Trip.W.gap_row : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {T : CHSH.Quantum.Op H},
+  CHSH.Quantum.Observable T →
+    ∀ (d w : H) (r : ℝ),
+      have x := T d + r • (w - T (T w));
+      inner ℝ x x ≤ inner ℝ d d + r ^ 2 * (inner ℝ w w - inner ℝ (T w) (T w))
+@CHSH.Trip.W.combined_error : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {U V : CHSH.Quantum.Op H},
+  CHSH.Quantum.Observable U →
+    CHSH.Quantum.Observable V →
+      Function.Commute ⇑U ⇑V →
+        ∀ (w : H),
+          have x := U (V w) - (U w + V w) + w;
+          inner ℝ x x ≤ 4 * (inner ℝ w w - inner ℝ w (U w) - inner ℝ w (V w) + inner ℝ (U w) (V w))
+@CHSH.Trip.W.Game.ref_sq : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n), CHSH.Trip.W.Law μ n → ∀ (i : I) (v : H), (G.A i) ((G.A i) v) = v
+@CHSH.Trip.W.Game.ref_iso : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n), CHSH.Trip.W.Law μ n → ∀ (i : I) (v w : H), inner ℝ ((G.A i) v) ((G.A i) w) = inner ℝ v w
+@CHSH.Trip.W.Game.ref_norm : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n), CHSH.Trip.W.Law μ n → ∀ (i : I) (v : H), ‖(G.A i) v‖ = ‖v‖
+@CHSH.Trip.W.Game.both_bound : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n → ∀ (w : H) (i : I), ‖G.both w i‖ ^ 2 ≤ 4 * (inner ℝ w w - G.left w i - G.right w i + G.mix w i i)
+@CHSH.Trip.W.Game.rGap_pos : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (t : ℝ) (w ξ : H) (i : I),
+  0 ≤ G.rGap t w ξ i
+@CHSH.Trip.W.Game.rGap_sq : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (t : ℝ) (w ξ : H) (i : I),
+  G.rGap t w ξ i ^ 2 =
+    inner ℝ (G.vecGap t w ξ i) (G.vecGap t w ξ i) + t ^ 2 * (inner ℝ w w - inner ℝ ((G.B i) w) ((G.B i) w)) +
+      (inner ℝ w w - inner ℝ ((G.C i) w) ((G.C i) w))
+@CHSH.Trip.W.Game.vecGap_bound : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (t : ℝ) (w ξ : H) (i : I),
+  ‖G.vecGap t w ξ i‖ ≤ G.rGap t w ξ i
+@CHSH.Trip.W.Game.rGap_expand : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ (t : ℝ) (w ξ : H) (i : I),
+      G.rGap t w ξ i ^ 2 =
+        (t ^ 2 + 1) * inner ℝ w w - 2 * t * G.mix w i i + inner ℝ ξ ξ -
+          2 * inner ℝ (t • (G.B i) w - (G.C i) w) ((G.A i) ξ)
+@CHSH.Trip.W.Game.left_res : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ (t : ℝ) (w ξ : H) (i : I), ‖(G.B i) ξ - (t + 1) • (G.A i) w + G.plus w i‖ ≤ ‖G.both w i‖ + G.rGap t w ξ i
+@CHSH.Trip.W.Game.right_res : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ {t : ℝ},
+      0 < t →
+        ∀ (w ξ : H) (i : I), ‖(G.C i) ξ - t • G.plus w i + (t + 1) • (G.A i) w‖ ≤ t * ‖G.both w i‖ + G.rGap t w ξ i
+@CHSH.Trip.W.Game.mix_le : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (w : H),
+  inner ℝ w w = 1 → ∀ (i : I), |G.mix w i i| ≤ 1
+@CHSH.Trip.W.Game.diag : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ {t : ℝ},
+      0 < t →
+        ∀ {w ξ : H},
+          inner ℝ w w = 1 →
+            ‖ξ‖ ≤ t + 1 → ∀ (i : I), |G.mix w i i - (t ^ 2 + 1 - inner ℝ ξ ξ) / (2 * t)| ≤ (t + 1) / t * G.rGap t w ξ i
+@CHSH.Trip.W.unit_dot : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {v w : H}
+  {a : ℝ}, ‖v‖ ≤ 1 → ‖w‖ ≤ a → |inner ℝ v w| ≤ a
+@CHSH.Trip.W.Game.norm_actor : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {U : CHSH.Quantum.Op H}, CHSH.Quantum.Observable U → ∀ {w : H}, inner ℝ w w = 1 → ‖U w‖ ≤ 1
+@CHSH.Trip.W.Game.gram : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) {w : H},
+  inner ℝ w w = 1 → ∀ (i j : I), inner ℝ ((G.A i) w) ((G.A j) w) = inner ℝ (n i) (n j)
+@CHSH.Trip.W.Game.local_forced : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ {w : H},
+      inner ℝ w w = 1 →
+        ∀ (i j : I), |G.toB w i j + G.toC w i j - inner ℝ (n i) (n j) * (1 + G.mix w j j)| ≤ ‖G.both w j‖
+@CHSH.Trip.W.Game.mixed_identity : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (t : ℝ) (ξ : H) {w : H},
+  inner ℝ w w = 1 →
+    ∀ (i j : I),
+      G.balance t w i j =
+        inner ℝ (G.dB t w ξ i) ((G.C j) w) - inner ℝ ((G.B i) w) (G.dC t w ξ j) - inner ℝ ((G.A i) w) (G.dB t w ξ j) +
+              inner ℝ ((G.A i) w) (G.dC t w ξ j) -
+            inner ℝ (G.vecGap t w ξ i) ((G.B j) w) +
+          inner ℝ (G.vecGap t w ξ i) ((G.C j) w)
+@CHSH.Trip.W.Game.balance_bound : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ {t : ℝ},
+      0 < t →
+        ∀ (ξ : H) {w : H},
+          inner ℝ w w = 1 →
+            ∀ (i j : I),
+              |G.balance t w i j| ≤ ‖G.both w i‖ + (2 * t + 1) * ‖G.both w j‖ + 3 * G.rGap t w ξ i + 3 * G.rGap t w ξ j
+@CHSH.Trip.W.Game.near_diag : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ {t : ℝ},
+      0 < t →
+        ∀ (ξ : H) {w : H},
+          inner ℝ w w = 1 →
+            ∀ (i j : I),
+              |G.kernel w i j - inner ℝ (n i) (n j) * ((G.mix w i i + G.mix w j j) / 2)| ≤
+                ‖G.both w i‖ + ‖G.both w j‖ + 3 / (2 * (t + 1)) * (G.rGap t w ξ i + G.rGap t w ξ j)
+@CHSH.Trip.W.Game.near : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ {t : ℝ},
+      0 < t →
+        ∀ {w ξ : H},
+          inner ℝ w w = 1 →
+            ‖ξ‖ ≤ t + 1 →
+              ∀ (i j : I),
+                |G.kernel w i j - CHSH.Trip.W.Game.rho t ξ * inner ℝ (n i) (n j)| ≤
+                  ‖G.both w i‖ + ‖G.both w j‖ + (t + 1) / t * (G.rGap t w ξ i + G.rGap t w ξ j)
+@CHSH.Trip.W.form_id : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {μ : I → ℝ} {P : I → I → ℝ} (x y : I → H),
+  CHSH.Trip.W.form μ P x y = CHSH.Trip.W.innerW μ x (CHSH.Trip.W.action μ P y)
+@CHSH.Trip.W.left_expand : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {P : I → I → ℝ} (x y z : I → H) (t : ℝ),
+  CHSH.Trip.W.defect μ P (fun i => t • x i - y i) z = t * CHSH.Trip.W.defect μ P x z - CHSH.Trip.W.defect μ P y z
+@CHSH.Trip.W.Projection.swap : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P → ∀ (x y : I → H), CHSH.Trip.W.form μ P x y = CHSH.Trip.W.form μ P y x
+@CHSH.Trip.W.Projection.swapD : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P → ∀ (x y : I → H), CHSH.Trip.W.defect μ P x y = CHSH.Trip.W.defect μ P y x
+@CHSH.Trip.W.Projection.absorb : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    ∀ (x y : I → H), CHSH.Trip.W.form μ P x (CHSH.Trip.W.action μ P y) = CHSH.Trip.W.form μ P x y
+@CHSH.Trip.W.Projection.sq : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    ∀ (x : I → H), CHSH.Trip.W.innerW μ (CHSH.Trip.W.action μ P x) (CHSH.Trip.W.action μ P x) = CHSH.Trip.W.form μ P x x
+@CHSH.Trip.W.Projection.residual_sq : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    ∀ (x : I → H),
+      CHSH.Trip.W.defect μ P x x =
+        CHSH.Trip.W.innerW μ (fun i => x i - CHSH.Trip.W.action μ P x i) fun i => x i - CHSH.Trip.W.action μ P x i
+@CHSH.Trip.W.Projection.bounds : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    CHSH.Trip.W.Law μ n →
+      ∀ (x : I → H), 0 ≤ CHSH.Trip.W.defect μ P x x ∧ CHSH.Trip.W.defect μ P x x ≤ CHSH.Trip.W.innerW μ x x
+@CHSH.Trip.W.Projection.vanish : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    CHSH.Trip.W.Law μ n → ∀ {x : I → H}, CHSH.Trip.W.defect μ P x x = 0 → ∀ (y : I → H), CHSH.Trip.W.defect μ P y x = 0
+@CHSH.Trip.W.Projection.diff : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    ∀ (x y : I → H) (t : ℝ),
+      (CHSH.Trip.W.defect μ P (fun i => t • x i - y i) fun i => t • x i - y i) =
+        t ^ 2 * CHSH.Trip.W.defect μ P x x + CHSH.Trip.W.defect μ P y y - 2 * t * CHSH.Trip.W.defect μ P x y
+@CHSH.Trip.W.Projection.cross_le : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    CHSH.Trip.W.Law μ n →
+      ∀ (x y : I → H) (t : ℝ),
+        -(4 * t) * CHSH.Trip.W.defect μ P x y ≤ CHSH.Trip.W.defect μ P (fun i => t • x i - y i) fun i => t • x i - y i
+@CHSH.Trip.W.Game.gram_mul : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (v : H) (i j : I),
+  inner ℝ ((G.A i) v) ((G.A j) v) = inner ℝ (n i) (n j) * inner ℝ v v
+@CHSH.Trip.W.Game.vanish : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n)
+  {P : I → I → ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.SpaceProj μ n P → ∀ (v : H), (CHSH.Trip.W.defect μ P (fun i => (G.A i) v) fun i => (G.A i) v) = 0
+@CHSH.Trip.W.Game.complement : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n)
+  {P : I → I → ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.SpaceProj μ n P →
+      ∀ {t : ℝ},
+        0 < t → ∀ (w ξ : H), G.crossP μ P w - G.diagonal μ w ≤ (CHSH.Trip.W.E μ fun i => G.rGap t w ξ i ^ 2) / (4 * t)
+@CHSH.Trip.W.rate_four : ∀ {t : ℝ}, 0 < t → 4 ≤ CHSH.Trip.W.rate t
+@CHSH.Trip.W.young_one : ∀ {t : ℝ},
+  0 < t →
+    ∀ (a v d : ℝ), a * (v + (t + 1) / t * d) ≤ v ^ 2 / 24 + 5 * d ^ 2 / (24 * t) + 35 / 12 * CHSH.Trip.W.rate t * a ^ 2
+@CHSH.Trip.W.young_pair : ∀ {t : ℝ},
+  0 < t →
+    ∀ (a : ℝ) {x v w d e : ℝ},
+      |x| ≤ v + w + (t + 1) / t * (d + e) →
+        a * x ≤ (v ^ 2 + w ^ 2) / 24 + 5 / (24 * t) * (d ^ 2 + e ^ 2) + 35 / 6 * CHSH.Trip.W.rate t * a ^ 2
+@CHSH.Trip.W.Game.symm_sum : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n)
+  {P : I → I → ℝ},
+  CHSH.Trip.W.SpaceProj μ n P →
+    ∀ (w : H),
+      (CHSH.Trip.W.EE μ fun i j => CHSH.Trip.W.remainder n P i j * G.kernel w i j) =
+        3 * G.gramScore μ w - G.crossP μ P w
+@CHSH.Trip.W.Game.rho_le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {t : ℝ},
+  0 < t → ∀ (ξ : H), CHSH.Trip.W.Game.rho t ξ ≤ CHSH.Trip.W.rate t / 2
+@CHSH.Trip.W.Game.price : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) {P : I → I → ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.SpaceProj μ n P →
+      ∀ {t : ℝ},
+        0 < t →
+          ∀ {w ξ : H},
+            inner ℝ w w = 1 →
+              ‖ξ‖ ≤ t + 1 →
+                3 * G.gramScore μ w - G.crossP μ P w ≤
+                  G.jointSq μ w / 12 + 5 / (12 * t) * G.gapSq μ t w ξ + 6 * CHSH.Trip.W.rate t * CHSH.Trip.W.hSq μ n
+@CHSH.Trip.W.Game.energy : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ {t : ℝ},
+      0 < t →
+        ∀ {w ξ : H},
+          inner ℝ w w = 1 →
+            ‖ξ‖ ≤ t + 1 →
+              3 * G.gramScore μ w - G.diagonal μ w ≤
+                G.jointSq μ w / 12 + 2 / (3 * t) * G.gapSq μ t w ξ + 6 * CHSH.Trip.W.rate t * CHSH.Trip.W.hSq μ n
+@CHSH.Trip.W.weights : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → CHSH.Trip.Weights (CHSH.Trip.W.wt μ)
+@CHSH.Trip.W.Game.boundedM : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n), CHSH.Trip.W.Law μ n → CHSH.Trip.Bounded (G.M μ)
+@CHSH.Trip.W.Game.boundedN : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n), CHSH.Trip.W.Law μ n → CHSH.Trip.Bounded (G.N μ)
+@CHSH.Trip.W.Game.total_eq : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (μ : I → ℝ)
+  (B : I → CHSH.Quantum.Op H) (w : H),
+  (CHSH.Trip.total (CHSH.Trip.W.wt μ) (CHSH.Trip.product G.A B)) w = 3 • G.response μ B w
+@CHSH.Trip.W.Game.applyM : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n), CHSH.Trip.W.Law μ n → ∀ (w : H), (G.M μ) w = (3 / 2) • (w - G.response μ G.B w)
+@CHSH.Trip.W.Game.applyN : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n), CHSH.Trip.W.Law μ n → ∀ (w : H), (G.N μ) w = (3 / 2) • (w - G.response μ G.C w)
+@CHSH.Trip.W.Game.mix_resp : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (μ : I → ℝ)
+  (w : H), inner ℝ (G.response μ G.B w) (G.response μ G.C w) = G.gramScore μ w
+@CHSH.Trip.W.Game.average_eq : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (μ : I → ℝ)
+  (t : ℝ) (w : H), G.average μ t w = CHSH.Trip.W.EV μ fun i => (G.A i) (t • (G.B i) w - (G.C i) w)
+@CHSH.Trip.W.Game.average_norm : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n → ∀ {t : ℝ}, 0 < t → ∀ {w : H}, inner ℝ w w = 1 → ‖G.average μ t w‖ ≤ t + 1
+@CHSH.Trip.W.Game.joint_bound : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n), CHSH.Trip.W.Law μ n → ∀ {w : H}, inner ℝ w w = 1 → 3 * G.jointSq μ w ≤ 16 * G.z μ w
+@CHSH.Trip.W.Game.gap_identity : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ (t : ℝ) {w : H},
+      inner ℝ w w = 1 →
+        G.gapSq μ t w (G.average μ t w) =
+          t ^ 2 + 1 - 2 * t * G.diagonal μ w - inner ℝ (G.average μ t w) (G.average μ t w)
+@CHSH.Trip.W.Game.pair_account : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ {w : H},
+      inner ℝ w w = 1 →
+        inner ℝ ((G.M μ) w) ((G.N μ) w) - inner ℝ w ((G.M μ) w) - inner ℝ w ((G.N μ) w) + 3 / 2 - G.z μ w =
+          3 / 4 * (3 * G.gramScore μ w - G.diagonal μ w)
+@CHSH.Trip.W.Game.gap_account : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ (t : ℝ) {w : H},
+      inner ℝ w w = 1 →
+        3 * (t ^ 2 * inner ℝ w ((G.M μ) w) + inner ℝ w ((G.N μ) w) - 2 * t * G.z μ w) -
+            inner ℝ (t • (G.M μ) w - (G.N μ) w) (t • (G.M μ) w - (G.N μ) w) =
+          9 / 4 * G.gapSq μ t w (G.average μ t w)
+@CHSH.Trip.Block.shift : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (X Y : CHSH.Quantum.Op H) (u v w z : H) (s r : ℝ),
+  CHSH.Trip.Block.Q X Y (s • u + r • w) (s • v + r • z) =
+    s ^ 2 * CHSH.Trip.Block.Q X Y u v + 2 * s * r * CHSH.Trip.Block.D X Y u v w z + r ^ 2 * CHSH.Trip.Block.Q X Y w z
+@CHSH.Trip.Block.energy_bound : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {X Y : CHSH.Quantum.Op H} {t : ℝ},
+  CHSH.Trip.Block.Law X Y →
+    0 < t →
+      ∀ (u v w z : H),
+        4 * CHSH.Trip.Block.f t * (t ^ 2 + 4 * t + 1) * CHSH.Trip.Block.Q X Y w z ≤
+          CHSH.Trip.Block.c t * CHSH.Trip.Block.energy X Y t u v w z
+@CHSH.Trip.Block.scalar_charge : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {x r : ℝ}, x ^ 2 ≤ r → ∀ (p k : H), r / 2 * inner ℝ p p + 2 * x * inner ℝ p k + 2 * inner ℝ k k ≥ 0
+@CHSH.Trip.Block.charge_bound : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {t : ℝ},
+  0 < t →
+    ∀ (p q k : H),
+      CHSH.Trip.a t * CHSH.Trip.Block.c t / 2 * inner ℝ p p + CHSH.Trip.b t * CHSH.Trip.Block.c t / 2 * inner ℝ q q ≤
+        CHSH.Trip.Block.charge t p q k
+@CHSH.Trip.Block.polar_identity : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (X Y : CHSH.Quantum.Op H) (t : ℝ) (w h : H),
+  have p := CHSH.Trip.Block.residual X (w + h);
+  have q := CHSH.Trip.Block.residual Y (w - h);
+  have k := CHSH.Trip.Block.target X Y t w;
+  8 * CHSH.Trip.Block.f t * inner ℝ w k =
+    CHSH.Trip.Block.bill X Y t w h +
+        2 *
+          inner ℝ (t • X w - Y w - (t + 1) • h)
+            ((CHSH.Trip.a t * (t + 1)) • p - (CHSH.Trip.b t * (t + 1)) • q - (2 * (t - 1)) • k) +
+      6 * t * CHSH.Trip.Block.c t * (inner ℝ w (X h) - inner ℝ h (X w) - inner ℝ w (Y h) + inner ℝ h (Y w))
+@CHSH.Trip.Block.equality : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {X Y : CHSH.Quantum.Op H} {t : ℝ},
+  CHSH.Trip.Block.Law X Y →
+    0 < t →
+      ∀ (w : H),
+        8 * CHSH.Trip.Block.f t * inner ℝ w (CHSH.Trip.Block.target X Y t w) =
+          CHSH.Trip.Block.bill X Y t w (CHSH.Trip.Block.link X Y t w)
+@CHSH.Trip.Block.energy_nn : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {X Y : CHSH.Quantum.Op H} {t : ℝ},
+  CHSH.Trip.Block.Law X Y → 0 < t → ∀ (u v w z : H), 0 ≤ CHSH.Trip.Block.energy X Y t u v w z
+@CHSH.Trip.Block.charge_nn : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {t : ℝ},
+  0 < t → ∀ (p q k : H), 0 ≤ CHSH.Trip.Block.charge t p q k
+@CHSH.Trip.Block.support : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {X Y : CHSH.Quantum.Op H} {t : ℝ},
+  CHSH.Trip.Block.Law X Y →
+    0 < t →
+      ∀ (w : H), CHSH.Trip.a t * inner ℝ w (X w) + CHSH.Trip.b t * inner ℝ w (Y w) ≤ CHSH.Trip.Block.c t * inner ℝ w w
+@CHSH.Trip.W.E_interchange : ∀ {I : Type u_1} [inst : Fintype I] (μ ν : I → ℝ) (T : I → I → ℝ),
+  (CHSH.Trip.W.E μ fun i => CHSH.Trip.W.E ν fun j => T i j) = CHSH.Trip.W.E ν fun j => CHSH.Trip.W.E μ fun i => T i j
+@CHSH.Trip.W.action_flip : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    ∀ (ν : I → ℝ) (x y : I → H),
+      CHSH.Trip.W.innerW μ x (CHSH.Trip.W.action ν P y) = CHSH.Trip.W.innerW ν (CHSH.Trip.W.action μ P x) y
+@CHSH.Trip.W.action_absorb : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    ∀ (ν : I → ℝ) (x : I → H), CHSH.Trip.W.action μ P (CHSH.Trip.W.action ν P x) = CHSH.Trip.W.action ν P x
+@CHSH.Trip.W.action_bound : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {ν : I → ℝ}
+  {P : I → I → ℝ},
+  CHSH.Trip.W.Projection μ P →
+    CHSH.Trip.W.Projection ν P →
+      CHSH.Trip.W.Law ν n →
+        ∀ (x : I → H),
+          CHSH.Trip.W.innerW μ (CHSH.Trip.W.action ν P x) (CHSH.Trip.W.action ν P x) ≤ CHSH.Trip.W.innerW ν x x
+@CHSH.Trip.W.t_proj : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Isotropic μ n → CHSH.Trip.W.Projection μ (CHSH.Trip.W.T n)
+@CHSH.Trip.W.Game.reconstructA : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Isotropic μ n →
+      ∀ (w : H), (CHSH.Trip.W.action μ (CHSH.Trip.W.T n) fun i => (G.A i) w) = fun i => (G.A i) w
+@CHSH.Trip.W.Game.agg : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (μ : I → ℝ) (B : I → CHSH.Quantum.Op H)
+  (w : H), (G.aggregate μ B) w = CHSH.Trip.W.EV μ fun i => (G.A i) ((B i) w)
+@CHSH.Trip.W.Game.agg_symm : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (μ : I → ℝ)
+  {D : I → CHSH.Quantum.Op H},
+  (∀ (i : I), CHSH.Quantum.Observable (G.A i ∘ₗ D i)) →
+    ∀ (w z : H), inner ℝ ((G.aggregate μ D) w) z = inner ℝ w ((G.aggregate μ D) z)
+@CHSH.Trip.W.Game.agg_spin : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (μ : I → ℝ)
+  (D : I → CHSH.Quantum.Op H) (w z : H),
+  (CHSH.Trip.W.innerW μ (fun i => (G.A i) w) fun i => (D i) z) = inner ℝ w ((G.aggregate μ D) z)
+@CHSH.Trip.W.Game.polar_cross : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) (i j : I) (u v : H),
+  2 * inner ℝ (n i) (n j) * inner ℝ ((G.B i) u) ((G.C j) v) =
+    inner ℝ ((G.A i) ((G.B i) u)) ((G.A j) ((G.C j) v)) + inner ℝ ((G.A i) ((G.B i) v)) ((G.A j) ((G.C j) u))
+@CHSH.Trip.W.Game.paired_laws : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n)
+  (μ ν : I → ℝ) (u v : H),
+  2 * CHSH.Trip.W.innerW μ (fun i => (G.B i) u) (CHSH.Trip.W.action ν (CHSH.Trip.W.T n) fun j => (G.C j) v) =
+    3 *
+      (inner ℝ ((G.aggregate μ G.B) u) ((G.aggregate ν G.C) v) +
+        inner ℝ ((G.aggregate ν G.C) u) ((G.aggregate μ G.B) v))
+@CHSH.Trip.W.block_form : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n →
+    ∀ {x y z : I → H} {r s d a b : ℝ},
+      CHSH.Trip.W.innerW μ x x ≤ r →
+        CHSH.Trip.W.innerW μ y y ≤ s →
+          CHSH.Trip.W.innerW μ z z = d →
+            CHSH.Trip.W.innerW μ z x + CHSH.Trip.W.innerW μ z y = d →
+              2 * CHSH.Trip.W.innerW μ x y = 3 * (a + b) → d ≤ r + s + 3 * (a + b)
+@CHSH.Trip.W.Game.operator_block : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n)
+  {ν : I → ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Law ν n →
+      CHSH.Trip.W.Isotropic μ n →
+        CHSH.Trip.W.Isotropic ν n → CHSH.Trip.Block.Law (G.aggregate μ G.B) (G.aggregate ν G.C)
+@CHSH.Trip.W.accounting : ∀ {t m n s c z h r f d : ℝ},
+  0 < t →
+    r ≤ f / 12 + 2 / (3 * t) * d + 6 * CHSH.Trip.W.rate t * h →
+      3 * f ≤ 16 * z →
+        c - m - n + 3 / 2 - z = 3 / 4 * r →
+          3 * (t ^ 2 * m + n - 2 * t * z) - s = 9 / 4 * d →
+            CHSH.Trip.a t * CHSH.Trip.b t * s + (t * CHSH.Trip.b t + CHSH.Trip.a t) ^ 2 * c + 9 / 4 * t ^ 2 * d +
+                6 * t ^ 3 * z ≤
+              CHSH.Trip.bound t (CHSH.Trip.W.fee t h) m n
+@CHSH.Trip.W.Game.joint_nn : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n), CHSH.Trip.W.Law μ n → ∀ {w : H}, inner ℝ w w = 1 → 0 ≤ G.z μ w
+@CHSH.Trip.W.Game.gap_nn : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n), CHSH.Trip.W.Law μ n → ∀ (t : ℝ) (w ξ : H), 0 ≤ G.gapSq μ t w ξ
+@CHSH.Trip.W.Game.penalty : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec}
+  (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ {t : ℝ},
+      0 < t →
+        ∀ {w : H},
+          inner ℝ w w = 1 →
+            inner ℝ ((CHSH.Trip.add (G.M μ) (G.N μ) (CHSH.Trip.a t) (CHSH.Trip.b t)) w)
+                    ((CHSH.Trip.add (G.M μ) (G.N μ) (t ^ 2 * CHSH.Trip.b t) (CHSH.Trip.a t)) w) +
+                  9 / 4 * t ^ 2 * G.gapSq μ t w (G.average μ t w) +
+                6 * t ^ 3 * G.z μ w ≤
+              CHSH.Trip.bound t (CHSH.Trip.W.fee t (CHSH.Trip.W.hSq μ n)) (inner ℝ w ((G.M μ) w))
+                (inner ℝ w ((G.N μ) w))
+@CHSH.Trip.W.Game.mixed : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ {t : ℝ},
+      0 < t →
+        ∀ {w : H},
+          inner ℝ w w = 1 →
+            inner ℝ ((CHSH.Trip.add (G.M μ) (G.N μ) (CHSH.Trip.a t) (CHSH.Trip.b t)) w)
+                ((CHSH.Trip.add (G.M μ) (G.N μ) (t ^ 2 * CHSH.Trip.b t) (CHSH.Trip.a t)) w) ≤
+              CHSH.Trip.bound t (CHSH.Trip.W.fee t (CHSH.Trip.W.hSq μ n)) (inner ℝ w ((G.M μ) w))
+                (inner ℝ w ((G.N μ) w))
+@CHSH.Trip.W.slopeCost_bound : ∀ {t x : ℝ},
+  0 < t →
+    (1 + t + t ^ 2) * x ≤ 3 / 2 →
+      (t * CHSH.Trip.b t + CHSH.Trip.a t) ^ 2 * (CHSH.Trip.W.rate t / 2) ≤ CHSH.Trip.W.slopeCost t x
+CHSH.Trip.W.shift_account : ∀ (t h e x : ℝ),
+  CHSH.Trip.W.surplus t (CHSH.Trip.W.fee t h) (x - e) (t ^ 2 * x - e) =
+    CHSH.Trip.W.surplus t 0 x (t ^ 2 * x) + CHSH.Trip.W.slopeCost t x * e -
+        (t * CHSH.Trip.b t + CHSH.Trip.a t) ^ 2 * (CHSH.Trip.W.rate t / 2) * (9 * h) +
+      (CHSH.Trip.a t + CHSH.Trip.b t) * (t ^ 2 * CHSH.Trip.b t + CHSH.Trip.a t) * e ^ 2
+@CHSH.Trip.W.shifted_contact : ∀ {t h e x : ℝ},
+  0 < t →
+    0 ≤ x →
+      0 ≤ e →
+        9 * h ≤ e →
+          CHSH.Trip.W.surplus t (CHSH.Trip.W.fee t h) (x - e) (t ^ 2 * x - e) ≤ 0 → 3 / 2 ≤ CHSH.Trip.loss x (t ^ 2 * x)
+@CHSH.Trip.W.Envelope.boundary : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H} {h e : ℝ},
+  CHSH.Trip.W.Envelope M N h →
+    ∀ {x y : ℝ},
+      9 * h < e →
+        (x, y) ∈ closure (CHSH.Trip.joint M N) →
+          (∀ p ∈ closure (CHSH.Trip.joint M N), CHSH.Trip.loss (x + e) (y + e) ≤ CHSH.Trip.loss (p.1 + e) (p.2 + e)) →
+            3 / 2 ≤ CHSH.Trip.loss (x + e) (y + e)
+@CHSH.Trip.W.Envelope.result : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {M N : CHSH.Quantum.Op H} {h : ℝ},
+  CHSH.Trip.W.Envelope M N h →
+    ∀ (v : H), inner ℝ v v = 1 → 3 / 2 ≤ CHSH.Trip.loss (inner ℝ v (M v) + 9 * h) (inner ℝ v (N v) + 9 * h)
+@CHSH.Trip.W.Game.envelope : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {I : Type u_2} [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n → CHSH.Trip.W.Envelope (G.M μ) (G.N μ) (CHSH.Trip.W.hSq μ n)
+@CHSH.Trip.W.Game.value_loss : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {I : Type u_2} [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n →
+    ∀ (p : ℝ),
+      G.value μ p = 1 - (p * inner ℝ G.state ((G.M μ) G.state) + (1 - p) * inner ℝ G.state ((G.N μ) G.state)) / 3
+@CHSH.Trip.W.Game.stability : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {I : Type u_2} [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Law μ n → ∀ {p : ℝ}, 0 ≤ p → p ≤ 1 → G.value μ p ≤ CHSH.Trip.optimum p + 3 * CHSH.Trip.W.hSq μ n
+CHSH.Trip.W.feature_eval : ∀ (v : CHSH.Trip.W.Vec) (a : CHSH.Trip.W.Axis),
+  (CHSH.Trip.W.feature v).ofLp a = CHSH.Trip.W.spread (CHSH.Trip.W.axes v a)
+CHSH.Trip.W.turn_pair : ∀ (x y z a b c : ℝ),
+  inner ℝ (CHSH.Trip.W.turn x y z) (CHSH.Trip.W.turn a b c) = x * a + y * b + z * c
+CHSH.Trip.W.turn_entry : ∀ (x y z : ℝ), CHSH.Trip.W.spread (CHSH.Trip.W.turn x y z) = 2 * x * y
+CHSH.Trip.W.axes_gram : ∀ (v u : CHSH.Trip.W.Vec) (a : CHSH.Trip.W.Axis),
+  inner ℝ (CHSH.Trip.W.axes v a) (CHSH.Trip.W.axes u a) = inner ℝ v u
+CHSH.Trip.W.dot_five : ∀ (x y : CHSH.Trip.W.Features),
+  inner ℝ x y =
+    x.ofLp 0 * y.ofLp 0 + x.ofLp 1 * y.ofLp 1 + x.ofLp 2 * y.ofLp 2 + x.ofLp 3 * y.ofLp 3 + x.ofLp 4 * y.ofLp 4
+CHSH.Trip.W.entries : ∀ (v : CHSH.Trip.W.Vec),
+  (CHSH.Trip.W.feature v).ofLp 0 = CHSH.Trip.W.diff1 v ∧
+    (CHSH.Trip.W.feature v).ofLp 1 = CHSH.Trip.W.diff2 v ∧
+      (CHSH.Trip.W.feature v).ofLp 2 = 2 * CHSH.Trip.W.X v * CHSH.Trip.W.Y v ∧
+        (CHSH.Trip.W.feature v).ofLp 3 = 2 * CHSH.Trip.W.Y v * CHSH.Trip.W.Z v ∧
+          (CHSH.Trip.W.feature v).ofLp 4 = 2 * CHSH.Trip.W.Z v * CHSH.Trip.W.X v
+CHSH.Trip.W.coef_id : ∀ (u v : CHSH.Trip.W.Vec),
+  9 * inner ℝ u v ^ 2 - 3 * inner ℝ u u * inner ℝ v v = CHSH.Trip.W.coef (CHSH.Trip.W.feature u) (CHSH.Trip.W.feature v)
+CHSH.Trip.W.coef_bounds : ∀ (x : CHSH.Trip.W.Features),
+  3 * inner ℝ x x ≤ CHSH.Trip.W.coef x x ∧ CHSH.Trip.W.coef x x ≤ 9 * inner ℝ x x
+@CHSH.Trip.W.EV_apply : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} (f : I → CHSH.Trip.W.Features)
+  (a : CHSH.Trip.W.Axis), (CHSH.Trip.W.EV μ f).ofLp a = CHSH.Trip.W.E μ fun i => (f i).ofLp a
+@CHSH.Trip.W.coef_mean : ∀ {I : Type u_1} [inst : Fintype I] (μ : I → ℝ) (f : I → CHSH.Trip.W.Features),
+  (CHSH.Trip.W.EE μ fun i j => CHSH.Trip.W.coef (f i) (f j)) =
+    CHSH.Trip.W.coef (CHSH.Trip.W.EV μ f) (CHSH.Trip.W.EV μ f)
+@CHSH.Trip.W.moment_features : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.hSq μ n =
+      CHSH.Trip.W.coef (CHSH.Trip.W.EV μ (CHSH.Trip.W.feature ∘ n)) (CHSH.Trip.W.EV μ (CHSH.Trip.W.feature ∘ n))
+@CHSH.Trip.W.upper_features : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.hSq μ n ≤
+      9 * inner ℝ (CHSH.Trip.W.EV μ (CHSH.Trip.W.feature ∘ n)) (CHSH.Trip.W.EV μ (CHSH.Trip.W.feature ∘ n))
+@CHSH.Trip.W.drift_features : ∀ {I : Type u_1} [inst : Fintype I] (μ : I → ℝ) (n : I → CHSH.Trip.W.Vec)
+  (a : CHSH.Trip.W.Axis),
+  (CHSH.Trip.W.drift μ fun i => CHSH.Trip.W.axes (n i) a) = (CHSH.Trip.W.EV μ (CHSH.Trip.W.feature ∘ n)).ofLp a
+@CHSH.Trip.W.detector : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → ∃ e, CHSH.Trip.W.Congruent n e ∧ CHSH.Trip.W.hSq μ n ≤ 45 * CHSH.Trip.W.drift μ e ^ 2
+@CHSH.Trip.W.Choice.gain_sq : ∀ {p u v : ℝ},
+  CHSH.Trip.W.Choice p u v → 0 ≤ p → p ≤ 1 → CHSH.Trip.W.gain p u v ^ 2 ≤ CHSH.Trip.W.S u v
+@CHSH.Trip.W.spread_le : ∀ {v : CHSH.Trip.W.Vec}, inner ℝ v v = 1 → |CHSH.Trip.W.spread v| ≤ 1
+@CHSH.Trip.W.drift_le : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → CHSH.Trip.W.drift μ n ^ 2 ≤ 1
+@CHSH.Trip.W.reach : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Choice p u v →
+      0 ≤ p →
+        p ≤ 1 →
+          ∃ w,
+            inner ℝ w w = 1 ∧
+              CHSH.Trip.optimum p + CHSH.Trip.W.gain p u v ^ 2 * CHSH.Trip.W.drift μ n ^ 2 / (9 * CHSH.Trip.W.S u v) ≤
+                CHSH.Trip.W.mean μ n p w
+@CHSH.Trip.W.lower : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Choice p u v →
+      0 ≤ p →
+        p ≤ 1 →
+          ∃ G,
+            CHSH.Trip.optimum p + CHSH.Trip.W.gain p u v ^ 2 / (405 * CHSH.Trip.W.S u v) * CHSH.Trip.W.hSq μ n ≤
+              G.value μ p
+@CHSH.Trip.W.order : ∀ {p : ℝ},
+  0 < p →
+    p < 1 →
+      ∃ c,
+        0 < c ∧
+          ∀ {J : Type u_1} [inst : Fintype J] {ν : J → ℝ} {d : J → CHSH.Trip.W.Vec},
+            CHSH.Trip.W.Law ν d →
+              (∃ G, CHSH.Trip.optimum p + c * CHSH.Trip.W.hSq ν d ≤ G.value ν p) ∧
+                ∀ {K : Type u_2} [inst_1 : NormedAddCommGroup K] [inst_2 : InnerProductSpace ℝ K]
+                  (G : CHSH.Trip.W.Game K d), G.value ν p ≤ CHSH.Trip.optimum p + 3 * CHSH.Trip.W.hSq ν d
+@CHSH.Trip.W.act_obs : ∀ {H : Type u_1} {T : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype T] {U : T → CHSH.Quantum.Op H},
+  (∀ (i : T), CHSH.Quantum.Observable (U i)) → CHSH.Quantum.Observable (CHSH.Centered.Bundle.act U)
+@CHSH.Trip.W.act_comm : ∀ {H : Type u_1} {T : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {U V : T → CHSH.Quantum.Op H},
+  (∀ (i : T), Function.Commute ⇑(U i) ⇑(V i)) →
+    Function.Commute ⇑(CHSH.Centered.Bundle.act U) ⇑(CHSH.Centered.Bundle.act V)
+@CHSH.Trip.W.act_pair : ∀ {H : Type u_1} {T : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : Fintype T] {U V B C : T → CHSH.Quantum.Op H} {r : ℝ},
+  (∀ (i : T), CHSH.Quantum.Spin.Pair (U i) (V i) (B i) (C i) r) →
+    CHSH.Quantum.Spin.Pair (CHSH.Centered.Bundle.act U) (CHSH.Centered.Bundle.act V) (CHSH.Centered.Bundle.act B)
+      (CHSH.Centered.Bundle.act C) r
+@CHSH.Trip.W.pair_plan : ∀ {n m : CHSH.Trip.W.Vec},
+  inner ℝ n n = 1 →
+    inner ℝ m m = 1 →
+      CHSH.Quantum.Spin.Pair (CHSH.Trip.W.alice n) (CHSH.Trip.W.alice m) (CHSH.Trip.W.first n) (CHSH.Trip.W.second m)
+        (inner ℝ n m)
+@CHSH.Trip.W.cost_pos : ∀ {u v : ℝ}, 0 < CHSH.Trip.W.S u v → ∀ (k : CHSH.Trip.W.Features), 0 < CHSH.Trip.W.cost u v k
+CHSH.Trip.W.feature_dot : ∀ (k z : CHSH.Trip.W.Features), inner ℝ k z = ∑ i, k.ofLp i * z.ofLp i
+CHSH.Trip.W.vector_norm : ∀ (u v : ℝ) (k : CHSH.Trip.W.Features),
+  inner ℝ (CHSH.Trip.W.vector u v k) (CHSH.Trip.W.vector u v k) = CHSH.Trip.W.cost u v k
+@CHSH.Trip.W.device_unit : ∀ {u v : ℝ},
+  0 < CHSH.Trip.W.S u v →
+    ∀ (k : CHSH.Trip.W.Features), inner ℝ (CHSH.Trip.W.device u v k) (CHSH.Trip.W.device u v k) = 1
+@CHSH.Trip.W.left0_id : ∀ {u v : ℝ}, 0 < CHSH.Trip.W.S u v → CHSH.Trip.W.left0 u v * CHSH.Trip.W.S u v = v * (u + v)
+@CHSH.Trip.W.right0_id : ∀ {u v : ℝ}, 0 < CHSH.Trip.W.S u v → CHSH.Trip.W.right0 u v * CHSH.Trip.W.S u v = u * (u + v)
+@CHSH.Trip.W.readout : ∀ {u v : ℝ},
+  0 < CHSH.Trip.W.S u v →
+    ∀ {m : CHSH.Trip.W.Vec},
+      inner ℝ m m = 1 →
+        ∀ (k : CHSH.Trip.W.Features) (U : CHSH.Trip.W.Vec → CHSH.Quantum.Op CHSH.Trip.W.Space) (s l : ℝ),
+          l ≤ 1 →
+            (∀ (z : ℝ) (a : CHSH.Trip.W.Vec),
+                inner ℝ ((CHSH.Trip.W.ref a) (CHSH.Trip.W.raw u v z)) ((U a) (CHSH.Trip.W.raw u v z)) =
+                  2 * l * CHSH.Trip.W.S u v * inner ℝ a a + 2 * z * s * CHSH.Trip.W.spread a -
+                    z ^ 2 * CHSH.Trip.W.Z a ^ 2) →
+              l * CHSH.Trip.W.cost u v k + 2 * s * inner ℝ k (CHSH.Trip.W.feature m) - 2 * inner ℝ k k ≤
+                CHSH.Trip.W.cost u v k *
+                  inner ℝ (CHSH.Trip.W.device u v k)
+                    ((CHSH.Trip.W.alice m)
+                      ((CHSH.Centered.Bundle.act fun i => U (CHSH.Trip.W.axes m i)) (CHSH.Trip.W.device u v k)))
+@CHSH.Trip.W.supply : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {u v : ℝ} (h : 0 < CHSH.Trip.W.S u v)
+  (hn : ∀ (i : I), inner ℝ (n i) (n i) = 1) (k : CHSH.Trip.W.Features) (i : I),
+  have G := CHSH.Trip.W.model hn h k;
+  CHSH.Trip.W.left0 u v * CHSH.Trip.W.cost u v k + 2 * u * inner ℝ k (CHSH.Trip.W.feature (n i)) - 2 * inner ℝ k k ≤
+      CHSH.Trip.W.cost u v k * G.left G.state i ∧
+    CHSH.Trip.W.right0 u v * CHSH.Trip.W.cost u v k + 2 * v * inner ℝ k (CHSH.Trip.W.feature (n i)) - 2 * inner ℝ k k ≤
+      CHSH.Trip.W.cost u v k * G.right G.state i
+@CHSH.Trip.W.Choice.interior : ∀ {p u v : ℝ}, CHSH.Trip.W.Choice p u v → 0 < p → p < 1 → 0 < u ∧ 0 < v
+@CHSH.Trip.W.Choice.baseline_value : ∀ {p u v : ℝ},
+  CHSH.Trip.W.Choice p u v →
+    (1 + p * CHSH.Trip.W.left0 u v + (1 - p) * CHSH.Trip.W.right0 u v) / 2 = CHSH.Trip.optimum p
+@CHSH.Trip.W.Meets.gain : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ} {H : Type u_2}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {d : I → ℝ} {scale : ℝ} {G : CHSH.Trip.W.Game H n},
+  CHSH.Trip.W.Meets u v scale d G →
+    CHSH.Trip.W.Choice p u v →
+      0 ≤ p → p ≤ 1 → ∀ (i : I), CHSH.Trip.optimum p + CHSH.Trip.W.gain p u v * scale / 2 * d i ≤ G.success p i
+@CHSH.Trip.W.scale_lemma : ∀ {a r y c b w D : ℝ} {x z : CHSH.Trip.W.Features},
+  0 < r →
+    2 * r ≤ a →
+      0 < D →
+        c * y ≤ 2 * inner ℝ x z - inner ℝ x x →
+          b * D + 2 * a * inner ℝ (r • x) z - 2 * inner ℝ (r • x) (r • x) ≤ D * w → b + a * (r * c / D) * y ≤ w
+@CHSH.Trip.W.realizes : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {u v : ℝ} {d : I → ℝ}
+  (hn : ∀ (i : I), inner ℝ (n i) (n i) = 1),
+  0 < u →
+    0 < v →
+      CHSH.Trip.W.Supported n d →
+        ∃ (s : 0 < CHSH.Trip.W.S u v), ∃ k scale, 0 < scale ∧ CHSH.Trip.W.Meets u v scale d (CHSH.Trip.W.model hn s k)
+@CHSH.Trip.W.lower_loss : ∀ {m s : ℝ},
+  (∀ (t : ℝ), 0 < t → 3 * t ≤ CHSH.Trip.a t * m + CHSH.Trip.b t * s) → 3 / 2 ≤ CHSH.Trip.loss m s
+@CHSH.Trip.W.block_loss : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {U V : CHSH.Quantum.Op H},
+  CHSH.Trip.Block.Law U V →
+    ∀ {w : H}, inner ℝ w w = 1 → 3 / 2 ≤ CHSH.Trip.loss ((3 - 3 * inner ℝ w (U w)) / 2) ((3 - 3 * inner ℝ w (V w)) / 2)
+@CHSH.Trip.W.block_max : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {p : ℝ}
+  {U V : CHSH.Quantum.Op H},
+  CHSH.Trip.Block.Law U V →
+    ∀ {w : H},
+      inner ℝ w w = 1 → 0 ≤ p → p ≤ 1 → (1 + p * inner ℝ w (U w) + (1 - p) * inner ℝ w (V w)) / 2 ≤ CHSH.Trip.optimum p
+@CHSH.Trip.W.Game.split_upper : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n)
+  {ν : I → ℝ} {p : ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Law ν n →
+      CHSH.Trip.W.Isotropic μ n → CHSH.Trip.W.Isotropic ν n → 0 ≤ p → p ≤ 1 → G.separate μ ν p ≤ CHSH.Trip.optimum p
+@CHSH.Trip.W.split_baseline : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {ν : I → ℝ}
+  {p : ℝ}, CHSH.Trip.W.Law μ n → CHSH.Trip.W.Law ν n → 0 ≤ p → p ≤ 1 → ∃ G, G.separate μ ν p = CHSH.Trip.optimum p
+@CHSH.Trip.W.denom_pos : ∀ {t : ℝ}, 0 < t → 0 < CHSH.Trip.W.denom t
+@CHSH.Trip.W.prior_id : ∀ {t : ℝ}, 0 < t → CHSH.Trip.W.prior t * CHSH.Trip.W.denom t = CHSH.Trip.a t
+@CHSH.Trip.W.prior_other : ∀ {t : ℝ}, 0 < t → (1 - CHSH.Trip.W.prior t) * CHSH.Trip.W.denom t = CHSH.Trip.b t
+@CHSH.Trip.W.prior_range : ∀ {t : ℝ}, 0 < t → 0 < CHSH.Trip.W.prior t ∧ CHSH.Trip.W.prior t < 1
+@CHSH.Trip.W.prior_choice : ∀ {t : ℝ}, 0 < t → CHSH.Trip.W.Choice (CHSH.Trip.W.prior t) 1 t
+@CHSH.Trip.W.prior_opt : ∀ {t : ℝ},
+  0 < t → 2 * CHSH.Trip.optimum (CHSH.Trip.W.prior t) - 1 = CHSH.Trip.Block.c t / CHSH.Trip.W.denom t
+@CHSH.Trip.W.eliminate_prior : ∀ {x y q : ℝ},
+  0 < q → CHSH.Trip.W.prior q * x + (1 - CHSH.Trip.W.prior q) * q * y = 0 → (q + 2) * x + (2 * q + 1) * y = 0
+@CHSH.Trip.W.two_equations : ∀ {s t x y : ℝ},
+  0 < s →
+    0 < t →
+      s ≠ t →
+        CHSH.Trip.W.prior s * x + (1 - CHSH.Trip.W.prior s) * s * y = 0 →
+          CHSH.Trip.W.prior t * x + (1 - CHSH.Trip.W.prior t) * t * y = 0 → x = 0 ∧ y = 0
+@CHSH.Trip.W.split_perturb : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ} [inst : Fintype I] {μ ν : I → ℝ}
+  {e : I → CHSH.Trip.W.Vec} (L : CHSH.Trip.W.Law μ n),
+  CHSH.Trip.W.Law ν n →
+    ∀ (r : CHSH.Trip.W.Congruent n e),
+      0 ≤ p →
+        p ≤ 1 →
+          ∀ (h : CHSH.Trip.W.Choice p u v) (k : ℝ),
+            have G := CHSH.Trip.W.build L r (CHSH.Trip.W.psi u v k) ⋯;
+            have d := p * u * CHSH.Trip.W.drift μ e + (1 - p) * v * CHSH.Trip.W.drift ν e;
+            2 * k * d - 2 * k ^ 2 ≤ 2 * (2 * CHSH.Trip.W.S u v + k ^ 2) * (G.separate μ ν p - CHSH.Trip.optimum p)
+@CHSH.Trip.W.cancellation : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ} [inst : Fintype I] {μ ν : I → ℝ}
+  {e : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Law ν n →
+      CHSH.Trip.W.Congruent n e →
+        0 ≤ p →
+          p ≤ 1 →
+            CHSH.Trip.W.Choice p u v →
+              CHSH.Trip.W.MinAt μ ν n p → p * u * CHSH.Trip.W.drift μ e + (1 - p) * v * CHSH.Trip.W.drift ν e = 0
+@CHSH.Trip.W.two_priors : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} [inst : Fintype I] {μ ν : I → ℝ} {t s : ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Law ν n →
+      0 < s →
+        0 < t →
+          s ≠ t →
+            (CHSH.Trip.W.MinAt μ ν n (CHSH.Trip.W.prior s) ∧ CHSH.Trip.W.MinAt μ ν n (CHSH.Trip.W.prior t) ↔
+              CHSH.Trip.W.Isotropic μ n ∧ CHSH.Trip.W.Isotropic ν n)
+@CHSH.Trip.Path.Flip.symm : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {R T : CHSH.Quantum.Op H}, CHSH.Trip.Path.Flip R T → CHSH.Trip.Path.Flip T R
+@CHSH.Trip.Path.perpendicular : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {R T : CHSH.Quantum.Op H},
+  CHSH.Quantum.Observable R → CHSH.Quantum.Observable T → CHSH.Trip.Path.Flip R T → ∀ (x : H), inner ℝ (R x) (T x) = 0
+@CHSH.Trip.Path.two_term : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {R T : CHSH.Quantum.Op H},
+  CHSH.Quantum.Observable R →
+    CHSH.Quantum.Observable T →
+      CHSH.Trip.Path.Flip R T →
+        ∀ {w : H}, inner ℝ w w = 1 → ∀ (a c : ℝ), inner ℝ (a • R w + c • T w) (a • R w + c • T w) ≤ a ^ 2 + c ^ 2
+@CHSH.Trip.Path.three_term : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {u v w : H}
+  {a b c d : ℝ},
+  inner ℝ u u = 1 →
+    inner ℝ w w ≤ 1 →
+      inner ℝ v w = a →
+        inner ℝ v v ≤ c ^ 2 + d ^ 2 → (inner ℝ u v + b * inner ℝ u w) ^ 2 ≤ c ^ 2 + d ^ 2 + b ^ 2 + 2 * b * a
+@CHSH.Trip.Path.Law.reverse : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {R S T W : CHSH.Quantum.Op H}, CHSH.Trip.Path.Law R S T W → CHSH.Trip.Path.Law W T S R
+@CHSH.Trip.Path.Law.ordered : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {R S T W : CHSH.Quantum.Op H},
+  CHSH.Trip.Path.Law R S T W →
+    ∀ (w : H),
+      inner ℝ w w = 1 →
+        ∀ (a b c : ℝ),
+          (a * inner ℝ (R w) (S w) + b * inner ℝ (T w) (W w) + c * inner ℝ (S w) (T w)) ^ 2 ≤
+            a ^ 2 + b ^ 2 + c ^ 2 + 2 * a * b * inner ℝ (S (R w)) (W (T w))
+@CHSH.Trip.Path.Law.cancel : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {R S T W : CHSH.Quantum.Op H},
+  CHSH.Trip.Path.Law R S T W → ∀ (w : H), inner ℝ (S (R w)) (W (T w)) = -inner ℝ (T (W w)) (R (S w))
+@CHSH.Trip.Path.Law.ball_support : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {R S T W : CHSH.Quantum.Op H},
+  CHSH.Trip.Path.Law R S T W →
+    ∀ (w : H),
+      inner ℝ w w = 1 →
+        ∀ (a b c : ℝ),
+          (a * inner ℝ (R w) (S w) + b * inner ℝ (T w) (W w) + c * inner ℝ (S w) (T w)) ^ 2 ≤ a ^ 2 + b ^ 2 + c ^ 2
+@CHSH.Trip.Path.Law.ball : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {R S T W : CHSH.Quantum.Op H},
+  CHSH.Trip.Path.Law R S T W →
+    ∀ (w : H), inner ℝ w w = 1 → inner ℝ (R w) (S w) ^ 2 + inner ℝ (T w) (W w) ^ 2 + inner ℝ (S w) (T w) ^ 2 ≤ 1
+@CHSH.Trip.Path.Law.support : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {R S T W : CHSH.Quantum.Op H},
+  CHSH.Trip.Path.Law R S T W →
+    ∀ (w : H),
+      inner ℝ w w = 1 →
+        ∀ (x y z d : ℝ),
+          (x * inner ℝ w (R w) + y * inner ℝ w (S w) + z * inner ℝ w (T w) + d * inner ℝ w (W w)) ^ 2 ≤
+            x ^ 2 + y ^ 2 + z ^ 2 + d ^ 2 + 2 * √((x * y) ^ 2 + (z * d) ^ 2 + (y * z) ^ 2)
+@CHSH.Trip.Path.Law.vertex : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {R S T W : CHSH.Quantum.Op H},
+  CHSH.Trip.Path.Law R S T W →
+    ∀ (w : H),
+      inner ℝ w w = 1 →
+        ∀ {t : ℝ},
+          0 < t →
+            t * (t + 1) * inner ℝ w (R w) + t * inner ℝ w (S w) + t * inner ℝ w (T w) + (t + 1) * inner ℝ w (W w) ≤
+              (t + 1) ^ 2
+@CHSH.Trip.W.Game.flip : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n),
+  CHSH.Trip.W.Axial n →
+    ∀ {i j : I}, i ≠ j → CHSH.Trip.Path.Flip (CHSH.Trip.product G.A G.B i) (CHSH.Trip.product G.A G.C j)
+@CHSH.Trip.W.Game.axial_vertex : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n) {t : ℝ},
+  CHSH.Trip.W.Axial n →
+    0 < t →
+      ∀ {i j k : I},
+        i ≠ j →
+          i ≠ k →
+            j ≠ k →
+              t * (t + 1) * G.left G.state i + t * G.left G.state j + t * G.right G.state j +
+                  (t + 1) * G.right G.state k ≤
+                (t + 1) ^ 2
+@CHSH.Trip.W.sorted : ∀ {I : Type u_1} [inst : Fintype I],
+  Fintype.card I = 3 →
+    ∀ (f : I → ℝ), ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ f k ≤ f j ∧ f j ≤ f i ∧ ∀ (g : I → ℝ), ∑ a, g a = g i + g j + g k
+@CHSH.Trip.W.sort_bound : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {ν : I → ℝ} {t : ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Law ν n →
+      0 < t →
+        CHSH.Trip.W.Balanced μ ν t →
+          Fintype.card I = 3 →
+            ∀ (x y : I → ℝ),
+              (∀ (i j k : I),
+                  i ≠ j → i ≠ k → j ≠ k → t * (t + 1) * x i + t * x j + t * y j + (t + 1) * y k ≤ (t + 1) ^ 2) →
+                CHSH.Trip.a t * CHSH.Trip.W.E μ x + CHSH.Trip.b t * CHSH.Trip.W.E ν y ≤ CHSH.Trip.Block.c t
+@CHSH.Trip.W.blend_law : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {ν : I → ℝ} {t : ℝ},
+  CHSH.Trip.W.Law μ n → CHSH.Trip.W.Law ν n → 0 < t → CHSH.Trip.W.Law (CHSH.Trip.W.blend μ ν t) n
+@CHSH.Trip.W.MinAt.necessary : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {ν : I → ℝ}
+  {t : ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Law ν n →
+      0 < t → CHSH.Trip.W.MinAt μ ν n (CHSH.Trip.W.prior t) → CHSH.Trip.W.Isotropic (CHSH.Trip.W.blend μ ν t) n
+@CHSH.Trip.W.axis_mass : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec},
+  CHSH.Trip.W.Law μ n → CHSH.Trip.W.Axial n → CHSH.Trip.W.Isotropic μ n → ∀ (i : I), μ i = 1 / 3
+@CHSH.Trip.W.Game.axial_upper : ∀ {H : Type u_1} {I : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] [inst_2 : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} (G : CHSH.Trip.W.Game H n)
+  {ν : I → ℝ} {t : ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Law ν n →
+      0 < t →
+        Fintype.card I = 3 →
+          CHSH.Trip.W.Axial n →
+            CHSH.Trip.W.Balanced μ ν t → G.separate μ ν (CHSH.Trip.W.prior t) ≤ CHSH.Trip.optimum (CHSH.Trip.W.prior t)
+@CHSH.Trip.W.axial_iff : ∀ {I : Type u_1} [inst : Fintype I] {μ : I → ℝ} {n : I → CHSH.Trip.W.Vec} {ν : I → ℝ} {t : ℝ},
+  CHSH.Trip.W.Law μ n →
+    CHSH.Trip.W.Law ν n →
+      0 < t →
+        Fintype.card I = 3 →
+          CHSH.Trip.W.Axial n → (CHSH.Trip.W.MinAt μ ν n (CHSH.Trip.W.prior t) ↔ CHSH.Trip.W.Balanced μ ν t)
+@CHSH.Trip.W.common_of_average : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p : ℝ} {d : I → ℝ},
+  (∀ (i : I), inner ℝ (n i) (n i) = 1) →
+    0 ≤ p →
+      p ≤ 1 →
+        ∀ {δ : ℝ},
+          CHSH.Trip.W.AverageAt n p d δ → ∃ x, CHSH.Parabola.Witness (CHSH.Trip.W.feature ∘ n) (fun i => δ / 27 * d i) x
+@CHSH.Trip.W.Game.value_average : ∀ {I : Type u_2} {n : I → CHSH.Trip.W.Vec} {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] (G : CHSH.Trip.W.Game H n) {J : Type u_3}
+  [inst_2 : Fintype J] (a : J → I) (w : J → ℝ),
+  ∑ j, w j = 1 → ∀ (p : ℝ), (G.useLabels a).value w p = CHSH.Trip.W.E w fun j => G.success p (a j)
+@CHSH.Trip.W.Game.average_at : ∀ {I : Type u_2} {n : I → CHSH.Trip.W.Vec} {p : ℝ} {d : I → ℝ} {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] (G : CHSH.Trip.W.Game H n) {δ : ℝ},
+  (∀ (i : I), CHSH.Trip.optimum p + δ * d i ≤ G.success p i) → CHSH.Trip.W.AverageAt n p d δ
+@CHSH.Trip.W.convert_average : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ} {d : I → ℝ},
+  (∀ (i : I), inner ℝ (n i) (n i) = 1) →
+    0 < p →
+      p < 1 → CHSH.Trip.W.Choice p u v → ∀ {δ : ℝ}, 0 < δ → CHSH.Trip.W.AverageAt n p d δ → CHSH.Trip.W.Both n u v d
+@CHSH.Trip.W.of_both : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ} {d : I → ℝ},
+  0 < p → p < 1 → CHSH.Trip.W.Choice p u v → CHSH.Trip.W.Both n u v d → ∃ δ, 0 < δ ∧ CHSH.Trip.W.AverageAt n p d δ
+@CHSH.Trip.W.profile_iff : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ} {d : I → ℝ},
+  (∀ (i : I), inner ℝ (n i) (n i) = 1) →
+    0 < p → p < 1 → CHSH.Trip.W.Choice p u v → (CHSH.Trip.W.Both n u v d ↔ CHSH.Trip.W.Supported n d)
+@CHSH.Trip.W.compression : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ} {d : I → ℝ},
+  (∀ (i : I), inner ℝ (n i) (n i) = 1) →
+    0 < p → p < 1 → CHSH.Trip.W.Choice p u v → ((∃ δ, 0 < δ ∧ CHSH.Trip.W.AverageAt n p d δ) ↔ CHSH.Trip.W.Both n u v d)
+CHSH.Trip.W.Coherent.evaluate : ∀ (k : CHSH.Trip.W.Features) (n : CHSH.Trip.W.Vec),
+  inner ℝ n (CHSH.Trip.W.Coherent.action k n) = inner ℝ k (CHSH.Trip.W.feature n)
+CHSH.Trip.W.Coherent.power_range : ∀ (k : CHSH.Trip.W.Features),
+  0 ≤ CHSH.Trip.W.Coherent.power k ∧ 2 * CHSH.Trip.W.Coherent.power k ≤ 3 * inner ℝ k k
+CHSH.Trip.W.Coherent.ket_norm : ∀ (u v : ℝ) (k : CHSH.Trip.W.Features),
+  inner ℝ (CHSH.Trip.W.Coherent.ket u v k) (CHSH.Trip.W.Coherent.ket u v k) = CHSH.Trip.W.Coherent.normSq u v k
+CHSH.Trip.W.Coherent.ket_left : ∀ (u v : ℝ) (k : CHSH.Trip.W.Features) (n : CHSH.Trip.W.Vec),
+  inner ℝ ((CHSH.Trip.W.ref n) (CHSH.Trip.W.Coherent.ket u v k))
+      ((CHSH.Trip.W.bob n) (CHSH.Trip.W.Coherent.ket u v k)) =
+    2 * v * (u + v) * inner ℝ n n + 2 * u * inner ℝ n (CHSH.Trip.W.Coherent.action k n) +
+      CHSH.Trip.W.Coherent.second k n
+CHSH.Trip.W.Coherent.ket_right : ∀ (u v : ℝ) (k : CHSH.Trip.W.Features) (n : CHSH.Trip.W.Vec),
+  inner ℝ ((CHSH.Trip.W.ref n) (CHSH.Trip.W.Coherent.ket u v k))
+      ((CHSH.Trip.W.carol n) (CHSH.Trip.W.Coherent.ket u v k)) =
+    2 * u * (u + v) * inner ℝ n n + 2 * v * inner ℝ n (CHSH.Trip.W.Coherent.action k n) +
+      CHSH.Trip.W.Coherent.second k n
+@CHSH.Trip.W.Coherent.norm_pos : ∀ {u v : ℝ},
+  0 < CHSH.Trip.W.S u v → ∀ (k : CHSH.Trip.W.Features), 0 < CHSH.Trip.W.Coherent.normSq u v k
+@CHSH.Trip.W.Coherent.unit : ∀ {u v : ℝ},
+  0 < CHSH.Trip.W.S u v →
+    ∀ (k : CHSH.Trip.W.Features), inner ℝ (CHSH.Trip.W.Coherent.state u v k) (CHSH.Trip.W.Coherent.state u v k) = 1
+@CHSH.Trip.W.Coherent.play_left : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {u v : ℝ}
+  (hn : ∀ (i : I), inner ℝ (n i) (n i) = 1) (h : 0 < CHSH.Trip.W.S u v) (k : CHSH.Trip.W.Features) (i : I),
+  have G := CHSH.Trip.W.Coherent.play hn h k;
+  CHSH.Trip.W.Coherent.normSq u v k * G.left G.state i =
+    2 * v * (u + v) + 2 * u * inner ℝ k (CHSH.Trip.W.feature (n i)) + CHSH.Trip.W.Coherent.second k (n i)
+@CHSH.Trip.W.Coherent.play_right : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {u v : ℝ}
+  (hn : ∀ (i : I), inner ℝ (n i) (n i) = 1) (h : 0 < CHSH.Trip.W.S u v) (k : CHSH.Trip.W.Features) (i : I),
+  have G := CHSH.Trip.W.Coherent.play hn h k;
+  CHSH.Trip.W.Coherent.normSq u v k * G.right G.state i =
+    2 * u * (u + v) + 2 * v * inner ℝ k (CHSH.Trip.W.feature (n i)) + CHSH.Trip.W.Coherent.second k (n i)
+@CHSH.Trip.W.Coherent.difference : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {u v : ℝ}
+  (hn : ∀ (i : I), inner ℝ (n i) (n i) = 1) (h : 0 < CHSH.Trip.W.S u v) (k : CHSH.Trip.W.Features) (i : I),
+  have G := CHSH.Trip.W.Coherent.play hn h k;
+  CHSH.Trip.W.Coherent.normSq u v k * (G.left G.state i - G.right G.state i) =
+    2 * (v - u) * (u + v - inner ℝ k (CHSH.Trip.W.feature (n i)))
+@CHSH.Trip.W.Coherent.lower_pair : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {u v : ℝ}
+  (hn : ∀ (i : I), inner ℝ (n i) (n i) = 1) (h : 0 < CHSH.Trip.W.S u v) (k : CHSH.Trip.W.Features) (i : I),
+  have G := CHSH.Trip.W.Coherent.play hn h k;
+  have N := CHSH.Trip.W.Coherent.normSq u v k;
+  CHSH.Trip.W.left0 u v * N + 2 * u * inner ℝ k (CHSH.Trip.W.feature (n i)) - 3 * inner ℝ k k ≤ N * G.left G.state i ∧
+    CHSH.Trip.W.right0 u v * N + 2 * v * inner ℝ k (CHSH.Trip.W.feature (n i)) - 3 * inner ℝ k k ≤ N * G.right G.state i
+@CHSH.Trip.W.Coherent.translate : ∀ {a r c y b w N : ℝ} {x z : CHSH.Trip.W.Features},
+  0 < r →
+    3 * r ≤ a →
+      0 < N →
+        c * y ≤ 2 * inner ℝ x z - inner ℝ x x →
+          b * N + 2 * a * inner ℝ (r • x) z - 3 * inner ℝ (r • x) (r • x) ≤ N * w → b + a * (r * c / N) * y ≤ w
+@CHSH.Trip.W.Coherent.realize : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {u v : ℝ} {d : I → ℝ},
+  (∀ (i : I), inner ℝ (n i) (n i) = 1) → 0 < u → 0 < v → CHSH.Trip.W.Supported n d → CHSH.Trip.W.Coherent.Single n u v d
+@CHSH.Trip.W.Coherent.extract : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ} {d : I → ℝ},
+  (∀ (i : I), inner ℝ (n i) (n i) = 1) →
+    0 < p →
+      p < 1 →
+        CHSH.Trip.W.Choice p u v →
+          ∀ {δ : ℝ}, 0 < δ → CHSH.Trip.W.AverageAt n p d δ → CHSH.Trip.W.Coherent.Single n u v d
+@CHSH.Trip.W.Coherent.unflagged : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ} {d : I → ℝ},
+  (∀ (i : I), inner ℝ (n i) (n i) = 1) →
+    0 < p →
+      p < 1 →
+        CHSH.Trip.W.Choice p u v → ((∃ δ, 0 < δ ∧ CHSH.Trip.W.AverageAt n p d δ) ↔ CHSH.Trip.W.Coherent.Single n u v d)
+@CHSH.Trip.W.Coherent.single_iff : ∀ {I : Type u_1} {n : I → CHSH.Trip.W.Vec} {p u v : ℝ} {d : I → ℝ},
+  (∀ (i : I), inner ℝ (n i) (n i) = 1) →
+    0 < p → p < 1 → CHSH.Trip.W.Choice p u v → (CHSH.Trip.W.Coherent.Single n u v d ↔ CHSH.Trip.W.Supported n d)
+'CHSH.Parabola.Witness.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Parabola.above_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Parabola.Tests.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Parabola.Tests.exists_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Parabola.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Bounded.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Bounded.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.add_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.add_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.norm_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.floor_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.floor_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.floor_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.scaled_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Certificate.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Certificate.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Certificate.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Certificate.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.total_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.total_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.total_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.variance_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.matched_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Effect.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Effect.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Effect.decrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Effect.joint_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.error_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.error_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.error_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.error_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.error_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.error_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.errors_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.errors_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.errors_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.errors_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.compare_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.overlap_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.overlap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.budget_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.budget_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.mass_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.frame_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.frame_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.frame_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.frame_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.frame_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.floor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.frame_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.rad_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.rad_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.supporting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.win_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.frame_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.pauli_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.dot_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.imag_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Imag.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.sigma_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Imag.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Imag.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Imag.obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.sigma_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.obs_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.pair_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.raw_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.raw_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.raw_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.psi_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.psi_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.psi_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Choice.gain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Choice.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.opt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Choice.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Choice.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.every_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Law.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Law.perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Law.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Law.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.EE_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.EV_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.EV_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.EV_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.inner_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.SpaceProj.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.SpaceProj.norm_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.SpaceProj.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.SpaceProj.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.hSq_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.equal_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Isotropic.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.build_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.gap_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.combined_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.ref_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.ref_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.ref_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.both_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.rGap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.rGap_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.vecGap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.rGap_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.left_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.right_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.mix_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.unit_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.norm_actor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.local_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.mixed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.balance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.near_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.form_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.left_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.swapD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.residual_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Projection.cross_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.gram_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.rate_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.young_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.young_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.symm_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.rho_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.boundedM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.boundedN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.applyM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.applyN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.mix_resp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.average_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.average_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.pair_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.gap_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Block.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Block.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Block.scalar_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Block.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Block.polar_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Block.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Block.energy_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Block.charge_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Block.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.E_interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.action_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.action_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.action_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.t_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.reconstructA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.agg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.agg_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.agg_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.polar_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.paired_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.block_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.operator_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.joint_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.gap_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.slopeCost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.shift_account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.shifted_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Envelope.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Envelope.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.value_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.feature_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.turn_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.turn_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.axes_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.dot_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.coef_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.coef_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.EV_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.coef_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.moment_features' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.upper_features' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.drift_features' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Choice.gain_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.spread_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.drift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.act_obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.act_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.act_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.pair_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.feature_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.vector_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.device_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.left0_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.right0_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Choice.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Choice.baseline_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Meets.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.scale_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.lower_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.block_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.block_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.split_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.split_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.denom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.prior_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.prior_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.prior_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.prior_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.prior_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.eliminate_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.two_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.split_perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.two_priors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.Flip.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.two_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.three_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.Law.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.Law.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.Law.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.Law.ball_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.Law.ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.Law.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.Path.Law.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.axial_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.sort_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.blend_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.MinAt.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.axis_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.axial_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.axial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.common_of_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.value_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Game.average_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.convert_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.of_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.power_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.ket_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.ket_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.ket_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.norm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.play_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.play_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.lower_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.unflagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Trip.W.Coherent.single_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

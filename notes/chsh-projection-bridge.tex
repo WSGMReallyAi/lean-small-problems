@@ -1,0 +1,568 @@
+\documentclass[12pt,a4paper]{article}
+\linespread{1.1}
+\usepackage[margin=25mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,titlesec,tikz}
+\usetikzlibrary{calc,arrows.meta}
+\definecolor{teal}{HTML}{12675E}
+\definecolor{navy}{HTML}{16324D}
+\definecolor{grayink}{HTML}{46596E}
+\definecolor{pale}{HTML}{EDF6F4}
+\definecolor{ochre}{HTML}{BB571D}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={Research draft},
+pdftitle={Pairwise projection traces for joint Bell data}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{teal}\sffamily\small BELL TABLES AND TOTAL VARIATION}
+\rhead{\color{grayink}\sffamily\small Projection traces and their normalization}
+\lfoot{\color{grayink}\sffamily\footnotesize Research draft \quad December 2026}
+\rfoot{\color{teal}\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{navy}\Large\sffamily\bfseries}{\color{teal}\thesection}{.65em}{}
+\titleformat{\subsection}{\color{teal}\large\sffamily\bfseries}{\thesubsection}{.6em}{}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.45em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus .5pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheoremstyle{plainhead}{6pt}{4pt}{\itshape}{}{\bfseries\color{teal}}{.}{.55em}{}
+\theoremstyle{plainhead}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Loc}{\mathcal L}
+\newcommand{\RC}{\operatorname{RC}}
+\newcommand{\ncf}{\operatorname{NCF}}
+\newcommand{\Poly}{\mathcal K}
+\newcommand{\Body}{\mathcal R}
+\newcommand{\Fam}{\mathcal A}
+\newcommand{\Obs}{\mathcal H}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\sq}{\mathbin{\boxtimes}}
+\newcommand{\pw}[2]{{#1}^{[#2]}}
+\newcommand{\ipw}[2]{{#1}^{\boxtimes #2}}
+\newcommand{\state}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}%
+\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{navy}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\mix}{\operatorname{conv}}
+\newcommand{\off}{\mathrm{o}}
+\newcommand{\one}{\mathrm{s}}
+\newcommand{\full}{\mathrm{f}}
+\newcommand{\Dom}{\mathcal U}
+\newcommand{\Sig}{\mathcal S}
+\newcommand{\wgt}{\mathcal W}
+\newcommand{\eff}{\varepsilon}
+\newcommand{\mask}{\mathcal M}
+\newcommand{\pass}{\mathrm{pass}}
+\newcommand{\fail}{\mathrm{fail}}
+\newcommand{\pos}[1]{\left[#1\right]_{+}}
+\newcommand{\qb}{\frac{2+\sqrt2}{4}}
+\newcommand{\pay}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\prim}{\mathrm{q}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\act}{\mathrm{act}}
+\newcommand{\topline}[1]{\textcolor{teal}{\textsf{\bfseries #1}}\enskip}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\diagmat}{\operatorname{diag}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\good}{\mathsf G}
+\newcommand{\out}{\mathsf A}
+\newcommand{\ee}{\mathsf e}
+\newcommand{\simul}{\mathrm{sim}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\Id}{\mathrm{Id}}
+
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\suppf}{\operatorname{supp}}
+\newcommand{\cen}{\operatorname{cen}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\diagv}{\operatorname{diag}}
+
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\ang}{\mathcal T}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\ct}{\mathsf c}
+\newcommand{\vis}{\mathsf L}
+\newcommand{\sqbr}[1]{\left[#1\right]}
+\newcommand{\barF}{F^\perp}
+\newcommand{\barP}{P^\perp}
+
+\newcommand{\Err}{\mathsf D}
+\newcommand{\El}{\mathcal E}
+\newcommand{\LocSet}{\mathsf L}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\NSs}{\mathrm{NS}}
+\newcommand{\qmax}{\sqrt{2}-1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\gmax}{\gamma_*}
+\newcommand{\qgap}{\Gamma}
+
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cDens}{\mathfrak D}
+\newcommand{\MX}{\mathcal M}
+\newcommand{\sr}{\mathsf r}
+\newcommand{\qbnd}{\mathsf k}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\sC}{\mathcal C}
+\newcommand{\ox}{\operatorname{osc}}
+\newcommand{\qtr}{\operatorname{tr}}
+\newcommand{\sn}{\operatorname{sgn}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\vc}{\operatorname{vec}}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\idn}{\operatorname{id}}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
+\newcommand{\Pro}{\mathcal P}
+\newcommand{\lft}{\mathscr C}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\loss}{\mathcal E}
+\begin{document}
+\thispagestyle{empty}
+{\color{teal}\sffamily\bfseries RESEARCH DRAFT\hfill QUANTUM INFORMATION\quad / \quad 27 DEC 2026}
+\par\vspace{7mm}
+{\sffamily\bfseries\fontsize{25}{30}\selectfont\color{navy}
+Pairwise projection traces\\for joint Bell data\par}
+\vspace{3mm}
+{\color{grayink}\large A common representation for arbitrary menus and TV constraints\par}
+\vspace{6mm}
+
+Fix any two finite measurement menus. Each input can have its own output alphabet. We want the entire probability table and all the requested distances to local tables to come from one experiment. Varying the underlying experiment between objectives can change the answer.
+
+\state{A finite-dimensional realization is equivalent to one array of pairwise traces of projections satisfying linear constraints, followed by division by one positive entry. The number of projections is at most $4+8(1+N)$, where $N$ counts the outcomes across the two menus. A realization in dimension $d$ gives a lift in dimension $4d$. A lift of this size returns a realization in dimension at most $d$.}
+
+\topline{What the array encodes.} Two crossing decompositions recover positive operators and their Gram matrix. The squared distance between two sums enforces a common state. Finite linear tests then read all local TV budgets and row deletions from the very same array. Requiring a realizable array of projection traces is essential. An ordinary Euclidean Gram test loses information.
+
+\topline{Why the division matters.} For approximation, one must allow the denominator to approach zero. We give a rational table with four inputs on one side and six on the other. Its optimal logarithmic dimension cost at uniform TV tolerance $\epsilon$ is $\Theta(\epsilon^{-1/2})$. The lower bound holds also for a norm cost in arbitrary finite tracial von Neumann algebras. The table has no exact representation of that kind.
+
+\topline{Scope.} We distinguish finite matrices, normal spatial strategies, their finite-dimensional closure, and commuting strategies. The result reduces the general joint problem to a projection representation problem. It gives neither a general finite SDP nor a decision algorithm. The arguments are mathematical proofs for review. No external verification or priority is claimed.
+\clearpage
+
+\section{The joint problem}\label{sec:joint}
+In the Bell reduction of single-active-receiver simulation, Alice is constant, there are no prior tests, and shared randomness is free. The two remaining parties are called the row player and the partner. Every simulated table is local, by conditioning on the seed. All local tables are possible, by putting both deterministic assignments in that seed.
+
+For finite nonempty $X,Y$, let the answer sets be nonempty finite $A_x,B_y$. Set $N=\sum_x|A_x|+\sum_y|B_y|$. Write $P_{xy}(a,b)$ for the probabilities and $m_y$ for the partner marginal. The uniform metric on tables is
+\[
+ \dTV(P,Q)=\max_{x,y}\tfrac12\sum_{a,b}|P_{xy}(a,b)-Q_{xy}(a,b)|.
+\]
+For nonempty $F\subseteq X$ let $D_F(P)$ minimize this distance on $F$ over local $Q$. Let $D_F^{\rm fix}(P)$ additionally require $Q_B=m$. Also allow separate cell error budgets, one-party budgets, and arbitrary deletions. For instance $R_k=\max_{|F|\le k}D_F/D_X$ when $D_X>0$. Each fitted table is common to the cells in that fit. Different fits may use different optimizers. A requirement to share a fit is specified separately.
+
+\topline{Four choices of physical input.}
+We allow all positive operator-valued measures (POVMs).
+\begin{itemize}
+\item $C_q$ uses finite-dimensional tensor products. A cap $d$ below refers to a pure strategy with Schmidt rank at most $d$. In the absence of a dimension cap purification is harmless.
+\item $C_{qs}$ uses normal states on Hilbert tensor products. The support of a purification can be reduced to separable local spaces.
+\item $C_{qa}=\overline{C_q}$ uses one simultaneous limit on the given menu.
+\item $C_{qc}$ uses commuting local algebras and one state. The usual GNS construction gives a vector and normal functionals on the generated von Neumann algebras.
+\end{itemize}
+The physical question is whether a \emph{single} $P$ in the selected class gives all specified entries and statistics. First we remove the need for a separate physical model for each statistic. Then we prove what a pairwise representation must remember.
+\clearpage
+
+\section{The common sum in a positive Gram representation}\label{sec:gram}
+Write $\tau$ for a faithful tracial state, normal on a finite von Neumann algebra $\MX$. In a matrix algebra it is normalized trace unless specified otherwise. For positive elements $H_i$ let $G_{ij}=\tau(H_iH_j)$. Use an index $0$ and one index for every named outcome. Put
+\begin{equation}\label{eq:gram}
+ H_0=T,\qquad \sum_a H_{xa}=T=\sum_b H_{yb},\qquad
+ h=\tau(T^2)>0,\qquad P_{xy}(a,b)=G_{xa,yb}/h.
+\end{equation}
+The two sets of indices are disjoint. We may scale all elements to have $0\le T\le I$. All sum conditions are linear in $G$, by requiring the squared $L^2(\tau)$ norms of their differences to vanish.
+
+\begin{lemma}[Positive factors]\label{lem:factor}
+With $d$-by-$d$ matrices, \eqref{eq:gram} is equivalent to a pure tensor realization of Schmidt rank at most $d$. In a general finite tracial algebra it is equivalent to using a positive bounded vector $D$ in the tracial standard representation, with $\tau(D^2)=1$, one family of left and one of right POVMs. For $T\le I$ the vector has $\|D\|_\infty^2\le1/h$.
+\end{lemma}
+\begin{proof}
+A bounded tracial realization has $P=\tau(E_{xa}D F_{yb}D)$. Taking $T=D/\|D\|_\infty$, use $H_{xa}=\sqrt T E_{xa}\sqrt T$ and analogously for $F$. Conversely each $0\le H\le T$ defines a unique contraction on the support by
+$\langle\sqrt T u,E\sqrt T v\rangle=\langle u,Hv\rangle$.
+The form is bounded and positive, extends to the support, and is invariant under commutant unitaries, so $E$ belongs to the algebra. On each input these effects sum to the support. Complete arbitrarily on its complement. Set $D=T/\sqrt h$ and cycle the trace. For matrices use the normalized vector corresponding to $D/\sqrt d$ under vectorization, transposing the right POVMs. Conversely use Schmidt bases and $D=\sqrt d\,\diagmat(\sqrt{\lambda_i})$, padding by zeros.
+\end{proof}
+The finite case is the completely positive semidefinite representation of Bell correlations \cite{sv,psvw}. The sum constraint also explains the role of a variance. A zero squared norm is precisely an operator identity, including in a degenerate Gram representation.
+\clearpage
+
+\section{Recovering the factors from pairs of projections}\label{sec:lift}
+Let $\cG_n$ denote the arrays $W_{ij}=\tau(P_iP_j)$ for $n$ projections in a \emph{specified} class of tracial algebras. Diagonal entries give individual traces. Every inner product between fixed real linear combinations of the projections is linear in $W$. This includes squared norms. A zero inner product of projections gives orthogonal supports since $\|P_iP_j\|_2^2=W_{ij}$.
+
+\begin{theorem}[Four equal corners]\label{thm:lift}
+For $m$ positive contractions, their Gram matrices are exactly the images described below of an affine section of $\cG_{4+8m}$. From a matrix realization of size $d$ one obtains projections of size $4d$. Conversely projections in size $4d$ give the factors in size $d$. Both directions also hold for arbitrary finite tracial von Neumann algebras with the algebra allowed to change.
+\end{theorem}
+
+Take four orthogonal projections $e_0,\ldots,e_3$ of trace $1/4$ summing to $I$. Use the edges $01,23,02,13$. For each $i$ on each edge $rs$ take two projections supported in $e_r+e_s$, and denote their mean by $L_i^{rs}$. Support requires only a zero trace against the two omitted corners. Impose
+\[
+ \|L_i^{01}+L_i^{23}-L_i^{02}-L_i^{13}\|_2^2=0,\qquad
+ \boxed{G_{ij}=4\tau(L_i^{01}L_j^{02}).}
+\]
+These are linear constraints and readouts of $W$.
+
+\begin{proof}
+The common sum is block diagonal for the partitions $01|23$ and $02|13$. Their commuting block projections have the four $e_r$ as intersections. The sum therefore commutes with every $e_r$. Its $e_0$ block $H_i$ is a positive contraction. The two edge means in the box are restrictions of their respective sums, overlapping only on $e_0$. The normalized corner trace gives the formula even for $i=j$.
+
+For the other direction amplify by $M_4$. Use diagonal blocks
+$(H_i,I-H_i,I-H_i,H_i)$.
+On either edge the required diagonal pair is $(A,I-A)$. It is the mean of the two projections
+$\left(\begin{smallmatrix} A&\pm\sqrt{A(I-A)}\\ \pm\sqrt{A(I-A)}&I-A\end{smallmatrix}\right)$,
+extended by zero off the edge. Multiplication checks idempotence.
+\end{proof}
+\clearpage
+
+\section{Which limit belongs to which model?}\label{sec:models}
+Let $\mathcal P_d$ be the tables from \cref{thm:lift} with $m=N+1$, size $4d$, \eqref{eq:gram} and $h>0$. Let $\mathcal P_{\rm tr}$ use general finite tracial algebras. A lift carries a normalized spectrum, the eigenvalues of $T^2/\Tr(T^2)$ in decreasing order, with missing eigenvalues set to zero. Write $t_j(k)$ for the tail beyond $k$ in lift $j$.
+
+\begin{theorem}[One array, four resource conditions]\label{thm:models}
+For a finite menu, the exact physical tests are
+\begin{align*}
+ C_q&=\bigcup_{d\ge1}\mathcal P_d, &
+ C_{qa}&=\overline{\bigcup_{d\ge1}\mathcal P_d},\\
+ C_{qs}&=\{\lim P_j:P_j\in\mathcal P_{d_j},\
+                 \lim_{k\to\infty}\sup_j t_j(k)=0\},&
+ C_{qc}&=\overline{\mathcal P_{\rm tr}} .
+\end{align*}
+The normal spatial test quantifies over the witnessing lifts of $P_j$. All closures are taken \emph{after} division by $h$.
+\end{theorem}
+\begin{proof}
+The finite and approximation cases follow from the two factor constructions. For spatial necessity truncate a normalized Schmidt expansion and renormalize. The tails do not increase. For sufficiency choose ordered Schmidt bases in a common $\ell^2$. The square roots of the spectra converge in $\ell^2$ on a subsequence by the uniform tail bound. All effects are contractions and a further subsequence converges weakly in the operator topology, preserving the finite POVM equations. On every fixed finite truncation the products on the tensor factors converge in matrix entries. The omitted state norm is uniformly small, so all probabilities converge to the spatial ones.
+
+For commuting strategies use Lin \cite[Definition 3.1 and Theorem 3.2]{lin}. His tracially embeddable strategies have a bounded positive vector in the standard form of a finite tracial algebra. Their correlations are dense in $C_{qc}$. The commutant acts by right multiplication, so \cref{lem:factor} applies. Conversely these are commuting strategies, and the commuting set is closed by compactness of the state space on the maximal tensor product of the universal measurement algebras.
+\end{proof}
+
+In finite dimension the single corner has dimension exactly $d$ by its trace. Thus a fixed pure Schmidt-rank constraint makes no use of free classical mixing. A separate bound on the local dimension of a \emph{mixed} state can be different.
+\clearpage
+
+\section{Reading all the local budgets}\label{sec:budget}
+Let $Z=\prod_y B_y$ and $M_z(y,b)=\mathbf 1_{\{z_y=b\}}$. A local simulation chooses one $q\in\mathcal P(Z)$ and splits it separately in each row, using nonnegative $q_{xa,z}$ with $\sum_a q_{xa,z}=q_z$. Its probabilities are $\sum_z M_z(y,b)q_{xa,z}$. Write $p_{xa}(y,b)=P_{xy}(a,b)$. For a finite nonempty set $V$ of real scoring vectors put
+\[
+ H_x(V)=\sum_a\max_{v\in V}v\cdot p_{xa},\qquad
+ H_q(V)=\sum_z q_z\max_{v\in V}v\cdot M_z.
+\]
+Let $o_y(V)$ be the range of the numbers $v(y,b)$ over all $v,b$.
+
+\begin{proposition}[Common probability and common fit]\label{prop:fit}
+On $F$ the cell budgets $b_{xy}\ge0$ are feasible precisely if there is one $q$ such that for all $x\in F$ and $|V|\le |A_x|$,
+\begin{equation}\label{eq:TV}
+ H_x(V)\le H_q(V)+\sum_y b_{xy}o_y(V).
+\end{equation}
+Prescribing the partner marginal adds $\sum_z q_z M_z=m$. The entries $p_{xa}$ here are the cross block in \eqref{eq:gram} divided by $h$, or the single limit of that block.
+\end{proposition}
+\begin{proof}
+For necessity assign each answer the maximizing score for its target column. A cell shift of mass zero changes the score by at most its TV times the range. The best local response for each $z$ attains at most the maximum in $H_q$. Conversely test the compact convex response set of one row at fixed $q$, enlarged by the zero-mass TV balls. In a linear direction $(c_a)_a$ its support function is the right side with $V=\{c_a:a\in A_x\}$. The score of the candidate row is at most the left side. Separation gives a fit, independently for every row on this same $q$.
+\end{proof}
+Additional marginal budgets are linear after splitting absolute values. The arguments also allow fixing both one-party marginals by adding the row-player marginal as a one-answer partner input with zero tolerance. When several fits must agree, impose all their constraints on the same split variables.
+\clearpage
+
+\section{One joint test, including the signs and deletions}\label{sec:inverse}
+Use $b_{xy}=d$. The following equivalent support formula makes the selection of at most $k$ rows explicit. For each $x$ choose $V_x$ of size at most $|A_x|$, $\sum_y o_y(V_x)\le1$. Let $\pi$ be a probability on the rows with support of size at most $k$. Then
+\[
+ \max_{0<|F|\le k} D_F(P)
+ =\max_{\pi,(V_x)}
+ \left(\sum_x\pi_x H_x(V_x)-
+           \max_{z\in Z}\sum_x\pi_x\max_{v\in V_x}v\cdot M_z\right).
+\]
+For $D_F^{\rm fix}$ replace the inner maximum by a maximum of the same sum averaged over $q$ with the prescribed marginal. For a specified deletion restrict the support accordingly. An adversary choosing a subset requires an outer minimum.
+
+Indeed dualize the cell TV balls against linear scores indexed by the actual answer in each row. Total range cost across all cells is at most one. Separate the compact convex local set from a smaller open ball, or apply finite linear programming duality. Extract the row masses $\pi_x$ from the row costs, padding with zero scores as needed. Replacing each score by the best in that row at each answer increases its score on $P$ and cannot increase the local bound. Conversely each such assignment of best scores is a feasible dual test with local value at most the displayed penalty. This proves equality. Centering the scores in each input makes the domains compact.
+
+\topline{Inverse use.}
+For fixed finite menus each budget feasibility problem is a linear system in $P$, the split variables and the budgets. Elimination gives finitely many affine inequalities. Hence the optimal distances are piecewise affine functions of $P$, also for fixed marginals, since those marginals are linear in $P$. Specify a maximizing branch, include all rival inequalities, and cross-multiply any prescribed ratio only on its positive-denominator branch. Zero denominators need a separate convention. The resulting set of $P$ is a finite union of polyhedral pieces with possible strict faces. For simultaneous visible probabilities impose the named linear constraints.
+
+\state{Intersect this set with the appropriate line of \cref{thm:models}. For an exact lift multiply each affine constraint by $h>0$. It is now linear in the projection traces. For a closure test impose the branch on the limiting table. Intersecting the approximants with that branch before taking the limit could lose even exact equality cases.}
+\clearpage
+
+\section{What a Gram test can and cannot see}\label{sec:scope}
+\topline{Tail information.}
+A single lift contains an existence assertion about factors. Its displayed numbers need not give the spectrum in \cref{thm:models}. Each tail bound $t(k)\le\eta$ can itself be checked with auxiliary pair entries in the same matrix realization. Add one contraction $H$ to \cref{thm:lift} and add one projection $J$ supported on $e_0$ of trace at most $k/(4d)$. Require
+\[
+ 4\tau((e_0-J)L_H^{01})=0,\qquad
+ G_{00}-2G_{0H}+G_{HH}\le\eta G_{00}.
+\]
+Here $\tau$ is the amplified trace. Positivity gives $H=JHJ$. The best squared Hilbert--Schmidt rank-$k$ error of $T$ keeps its $k$ largest eigenvalues. Indeed projecting onto any candidate range retains at most their sum of squares by the spectral theorem. Thus these tests are exact. Use a common lift for all requested tails.
+
+\topline{What ordinary positive semidefiniteness misses.}
+For $1<\alpha<2$ put $u=\alpha/4$, $v=\alpha(\alpha-1)/12$. Take four binary inputs on each side. In order $11,10,01,00$ set the equal-input probabilities to $(u,0,0,1-u)$, the other probabilities to
+\[
+ (v,u-v,u-v,1-2u+v).
+\]
+These are nonnegative. Take a unit vector $w$ and four unit vectors $r_i$ forming a regular tetrahedron in $w^\perp$. On both sides take outcome vectors
+$h_i=uw+\sqrt{u(1-u)}\,r_i$ and $w-h_i$. Their Gram matrix has nonnegative entries, common sums, orthogonality within inputs, and exactly the displayed probabilities.
+
+Yet Gao, Ji and Liu \cite[Theorem 1]{gjl} prove this curve meets $C_q,C_{qa},C_{qc}$ precisely at $\alpha=2-2/m$ for integers $m\ge3$. The sandwich $C_q\subseteq C_{qs}\subseteq C_{qa}$ gives the same intersection. In particular $\alpha=6/5$ passes the vector tests but fails all four physical tests.
+
+No finite description by polynomial equalities and inequalities with finitely many quantified real variables can describe the full joint image on this menu. Otherwise forgetting the TV coordinates and intersecting with this curve would give a semialgebraic subset of the line with infinitely many isolated points. This argument uses the visible coordinates. It leaves open the projection onto distances alone.
+\clearpage
+
+\section{Variance and a uniform repair}\label{sec:repair}
+Here is a quantitative version of the common-sum step. It works on arbitrary finite menus, including the commuting approximation in \cref{thm:models}. In a finite tracial algebra take positive factors $S_{xa},T_{yb}$ with sums $H_x,K_y$. Let $D\ge0$, $\|D\|_2=1$ and put
+\[
+ R_{xy}(a,b)=\tau(S_{xa}T_{yb}),\qquad
+ \delta_{xy}^2=\|H_x-D\|_2^2+\|K_y-D\|_2^2 .
+\]
+All these quantities use only the factor Gram matrix. A common positive rescaling makes the factors contractions for the projection construction.
+\begin{proposition}[Same state in every cell]\label{prop:repair}
+There is one physical table $P$ on vector $D$, in the same tracial model, with
+\[
+ \tfrac12\sum_{a,b}|P_{xy}(a,b)-R_{xy}(a,b)|
+ \le \delta_{xy}(1+\delta_{xy}/2).
+\]
+If that cell of $R$ has mass one, the bound improves to $\delta_{xy}$.
+\end{proposition}
+\begin{proof}
+Normalize each row and column on its own support as in \cref{lem:factor}. The resulting POVMs read $R_{xy}$ on vector $V=\sqrt{H_x}\sqrt{K_y}$, in the sense that $\tau(V^*E_{xa}VF_{yb})=R_{xy}(a,b)$. Left multiplication by $\sqrt{H_x}$ and right multiplication by $\sqrt{K_y}$ are commuting positive operators on $L^2(\tau)$. Apply joint functional calculus to the identity vector and use $(s-t)^4\le(s^2-t^2)^2$ for $s,t\ge0$. This gives
+\[
+ \|V-(H_x+K_y)/2\|_2\le\|H_x-K_y\|_2/2.
+\]
+The triangle and parallelogram inequalities give $\|V-D\|_2\le\delta_{xy}$. For any POVM the sum of the absolute differences of two vector probabilities is at most $\|V-D\|_2(\|V\|_2+\|D\|_2)$ by Cauchy--Schwarz on the square roots of the effects. Use the commuting product POVM here.
+\end{proof}
+The estimate has no answer-count factor. In particular if the normalized Gram data approach a common sum, their visible limit is physical in the corresponding closed model. The same uniform error controls $D_F$ by the triangle inequality.
+\clearpage
+
+\section{A finite rational obstruction}\label{sec:table}
+Consider a row input $0$ with answers $k=1,2,3$, and inputs $i=1,2,3$ with answers $\alpha=\pm1$. The partner inputs are $(j,t)$ with $1\le j\le3$ and $t=\pm1$, each with answers $\beta=\pm1$. Define
+\[
+ c=17/19,\quad s=6\sqrt2/19,\quad z_j(k)=2\mathbf 1_{\{j=k\}}-1.
+\]
+For $0\le r\le1$ define the following table, writing $P_*=P(1)$.
+\begin{equation}\label{eq:table}
+ \begin{aligned}
+ P(r)(k,\beta\mid 0,jt)&=\tfrac16(1+\beta c z_j(k)),\\
+ P(r)(\alpha,\beta\mid i,jt)&=\tfrac14
+    \left(1-\tfrac{\beta c}3+\alpha\beta t\,\tfrac8{19}\,r\,\mathbf 1_{\{i=j\}}\right).
+ \end{aligned}
+\end{equation}
+It is nonnegative and nonsignalling. We measure approximation by the maximum cell TV on this entire menu. This is an approximation to $P_*$ itself, independently of fitting it by a local strategy.
+
+\begin{theorem}[The cost of normalization]\label{thm:cost}
+The rational table $P_*$ belongs to $C_{qa}$ but neither to $C_{qs}$ nor to $\mathcal P_{\rm tr}$. For any strategy of \cref{lem:factor} with normalized trace, let $M_0=\|D\|_\infty$. If its table is within $\epsilon$ of $P_*$ then
+\begin{equation}\label{eq:log}
+ 1\le1200\sqrt{23\epsilon}\,(1+\log(2M_0)).
+\end{equation}
+Consequently, as $\epsilon\downarrow0$,
+\[
+ \log d_{\min}(\epsilon)=\Theta(\epsilon^{-1/2}),\qquad
+ \log(1/h_{\max}(\epsilon))=\Theta(\epsilon^{-1/2}).
+\]
+Here $d_{\min}$ is the least pure Schmidt rank, and $h_{\max}$ is the supremum of the masses in \eqref{eq:gram} for $0\le T\le I$ among general finite tracial lifts within that tolerance. Natural logarithms are used.
+\end{theorem}
+For finite matrices $M_0^2\le d$. For a lift $M_0^2\le1/h$. In particular the normalized denominator must vanish even when one passes from matrices to arbitrary finite tracial algebras. The proof will use only the entries of \eqref{eq:table}.
+\clearpage
+
+\section{One finite strategy at every accuracy}\label{sec:finite}
+For $L\ge1$ let the basis be partitioned into three branches $k$. In each branch level $\ell=1,\ldots,L$ has $2^{\ell-1}$ elements. Both parties use this basis. On matching basis pairs take positive Schmidt amplitudes
+\[
+ d_\ell=\frac{u_\ell}{\sqrt{3\cdot2^{\ell-1}}},\qquad
+ u_\ell=\sqrt{\frac2{L+1}}\sin\frac{\pi\ell}{L+1}.
+\]
+Thus $\sum_\ell u_\ell^2=1$. Let $P_i$ be the projection onto branch $i$ and $Z_i=2P_i-I$.
+
+For each $i$ and each $\ell\ge2$, match all basis elements of branch $i$ at level $\ell$ bijectively to all elements outside that branch at level $\ell-1$. Let $T_i$ swap the matched elements and vanish on the unused ones. These are disjoint pairs for each $i$. An unordered edge in the matrix support determines $i$ by the higher endpoint, so different $T_i$ have disjoint supports. They need not commute.
+
+The row player uses the branch measurement at $0$ and the binary observable $X_i=T_i$ at $i$. The partner uses
+\[
+ C_{jt}=cZ_j+t s T_j .
+\]
+Indeed $Z_jT_j=-T_j Z_j$, $T_j^2\le I$ and $c^2+s^2=1$, so these are valid contractions. The binary POVM of $A$ is $(I\pm A)/2$.
+
+All one-body averages and the first line of \eqref{eq:table} follow by taking the diagonal. For the matching off-diagonal term, the two orientations of every edge give
+\[
+ \langle T_i\otimes T_j\rangle
+ =\mathbf1_{\{i=j\}}\sum_{\ell=2}^L 2^\ell d_\ell d_{\ell-1}
+ =\mathbf1_{\{i=j\}}\frac{2\sqrt2}3\cos\frac{\pi}{L+1}.
+\]
+The last identity follows by multiplying the path recurrence for $u$ by $u_\ell$ and summing, with zero boundary values. Since $s(2\sqrt2/3)=8/19$, this is exactly $P(\cos(\pi/(L+1)))$. Its dimension is $3(2^L-1)$ and its uniform TV error is
+\[
+ \frac4{19}\left(1-\cos\frac{\pi}{L+1}\right)
+ \le \frac{2\pi^2}{19(L+1)^2}.
+\]
+For these strategies $T=D/\|D\|_\infty$ gives $h\ge1/d$. This proves both upper estimates in \cref{thm:cost}.
+\clearpage
+
+\section{Two losses from a single score}\label{sec:loss}
+For the lower bound use the real part of the tracial $L^2$ inner product. In a tracial realization as in \cref{lem:factor} we may assume PVMs. Amplify the algebra by $M_4$ and replace the old vector by $D=2D_0\otimes e_{00}$ with the new normalized trace. For a POVM of at most three outcomes the column $V$ of its positive square roots, padded with zeros, is an isometry. The unitary
+$\left(\begin{smallmatrix}0&V^*\\ V&I-VV^*\end{smallmatrix}\right)$
+conjugates the coordinate projections on the last three slots to projections with the required compressions. Assign the extra slot to one outcome before conjugation. Use this construction separately for each input on both sides. The table is unchanged and $M=\|D\|_\infty=2M_0$.
+
+Let $P_i$ be the three outcome projections, $X_i,C_{i,\pm}$ the binary reflections. Fix $i$, drop it from the notation and set
+\[
+ P=P_i,\quad Q=I-P,\quad B=(C_++C_-)/2,\quad Y=(C_+-C_-)/2 .
+\]
+Then $BY=-YB$ and $B^2+Y^2=I$. Define
+\[
+ r_+=\sqrt2,\quad r_-=1/\sqrt2,\quad
+ \Lambda_\pm=r_\pm/s,\quad \lambda_\pm=c\Lambda_\pm .
+\]
+The two pairs of coefficients are $(19/6,19/12)$ and $(17/6,17/12)$. Set
+\begin{align*}
+ L_i &=\langle(\lambda_+P-\lambda_-Q)D,DB\rangle+
+                \langle XD,DY\rangle,\\
+ \delta_i&=\Lambda_+\|PD\|_2^2+\Lambda_-\|QD\|_2^2-L_i,\qquad
+ \delta=\sum_i\delta_i=19/3-\sum_i L_i.
+\end{align*}
+These are visible linear scores with a constant shift in the total. For $P(r)$ one gets $\delta=24(1-r)/19$ by substitution. In particular at uniform TV distance at most $\epsilon$ from $P_*$,
+\[
+ \delta\le 3(2\cdot17/6+2)\epsilon=23\epsilon .
+\]
+Each $L_i$ uses two averages of signed cell scores bounded in magnitude by $17/6$ and $1$ respectively. We next prove $\delta_i\ge0$ and quantify both losses.
+\clearpage
+
+\subsection{An identity on the positive and negative spectra}
+Let $E_+,E_-,E_0$ be the positive, negative and zero spectral projections of $B$. Put $R=|Y|=\sqrt{I-B^2}$ and $J=\sign(Y)$ with sign zero on the kernel. Then $J$ exchanges the two strict signs in the sense $JE_\pm=E_\mp J$. Also $JR=Y$ and $J^2R=R$. The exact loss on the nonzero part of $B$ is
+\begin{align}
+ W_i&=\left\|\sqrt{r_+}XDE_+\sqrt R-
+             \sqrt{r_-}DE_-J\sqrt R\right\|_2^2\notag\\
+ &=\sum_{\pm}r_\pm\|DE_\pm\sqrt R\|_2^2
+            -\langle XD,DY(E_++E_-)\rangle .\label{eq:Wi}
+\end{align}
+Indeed $r_+r_-=1$. The two mixed terms are real parts of conjugate traces, since $Y$ interchanges the two signs. The remaining term on $E_0$ is at most $\|DE_0\|_2^2$ by Cauchy--Schwarz.
+
+Write $P_+=P$, $P_-=Q$. For $a=\pm1$, integrate against the positive measure $\mu_a(S)=\|P_aD\mathbf1_S(B)\|_2^2$. Their total mass is one. The preceding identities give
+\[
+ \delta_i\ \ge\ W_i +\sum_a\int
+  \left[\Lambda_a-\lambda_a a b-r_{\sign b}\sqrt{1-b^2}\right]d\mu_a(b),
+ \qquad r_0=1 .
+\]
+For $ab>0$ the bracket is
+\[
+ \frac{\Lambda_a}{2}
+  \left((|b|-c)^2+(\sqrt{1-b^2}-s)^2\right).
+\]
+For $ab\le0$ it is at least $19/12-\sqrt2>1/6$. This proves nonnegativity and controls all mismatches, including $b=0$. No division by an observable with a possibly singular spectrum is used.
+
+\state{The scalar part fixes the two signs and the angle. The mixed square then fixes how much of the state moves between those sign subspaces. Both conclusions use the same vector $D$.}
+\clearpage
+
+\subsection{Transfer estimates}
+Since $P$ and $E_+$ act on opposite sides, the squared error of $PD-DE_+$ is the total mass of the two wrong assignments. The same holds for $Q$ and $E_-$. Thus
+\begin{equation}\label{eq:predict}
+ \|PD-DE_+\|_2,\quad \|QD-DE_-\|_2\ \le\ \sqrt{6\delta_i}.
+\end{equation}
+On the matched part,
+$(\sqrt r-\sqrt s)^2\le(r-s)^2/s$ for $r\ge0$. On the rest use the upper bound one for $0\le r\le1$. Hence
+\[
+ \|D(\sqrt R-\sqrt s\,I)\|_2^2
+ \le (6+2/(s\Lambda_-))\delta_i\le 9\delta_i.
+\]
+Substitute this bound in \eqref{eq:Wi}, using $W_i\le\delta_i$. Since $J$ is contractive and commutes with $\sqrt R$, we obtain, for $\theta=1/\sqrt2$,
+\[
+ \|DE_+ -\theta X DE_-J\|_2
+ \le \frac{1/\sqrt{r_+}+3(1+\theta)}{\sqrt s}\sqrt{\delta_i}.
+\]
+Here we multiplied on the left by $X$ and used $X^2=I$. Together with \eqref{eq:predict} this yields
+\begin{equation}\label{eq:switch}
+ \boxed{\|P_iD-\theta X_i(I-P_i)D J_i\|_2\le16\sqrt{\delta_i}.}
+\end{equation}
+For example the coefficient is at most
+$(1+\theta)\sqrt6+(1+3(1+\theta))/\sqrt s<16$.
+
+\topline{Exact obstruction.}
+If $\delta=0$, \eqref{eq:predict} implies $D^2$ commutes with all $P_i$ by taking adjoints. Thus $\|D\|_\infty=\max_i\|P_iD\|_\infty$. But \eqref{eq:switch} bounds each of these norms by $\theta\|D\|_\infty$, impossible.
+
+This last proof also works with a Hilbert--Schmidt Schmidt operator in a spatial realization, with ordinary trace and no vector rescaling when padding by zeros. All traces used in the estimates are well defined by the two Hilbert--Schmidt factors. The operator norm is finite and positive. This excludes $C_{qs}$ directly.
+\clearpage
+
+\section{Logarithmic cost from a power near two}\label{sec:power}
+Use normalized trace again. For $0<h'\le1$ write $p=2+h'$, $r=p/2$. For $0\le A,B\le M^2 I$,
+\[
+ |\tau(A^r)-\tau(B^r)|\le rM^{h'}\|A-B\|_1 .
+\]
+Indeed approximate the continuous derivative uniformly with polynomials, integrate them, and differentiate along the segment under the trace. Cyclicity gives the scalar derivative inside the trace. Also
+$\tau((P A P)^r)\le\tau(PA^r)$ for projections $P$. This follows from Jensen in the corner, or by applying scalar Jensen to the spectral measures of $A$ weighted by spectral projections of $PAP$ in the corner and refining the spectral partition.
+
+Put $A=P_iD$ and $B=\theta X_i(I-P_i)D J_i$. Since both $L^2$ norms are at most one, $\|AA^*-BB^*\|_1\le2\|A-B\|_2$. Applying the power bound and \eqref{eq:switch} gives
+\[
+ \|P_iD\|_p^p\le 2^{-p/2}\|(I-P_i)D\|_p^p
+                           +48M^{h'}\sqrt{\delta_i}.
+\]
+On the other hand each $P_iD^2(I-P_i)$ has trace norm at most $2\sqrt{6\delta_i}$. Insert $D E_+ D(I-P_i)$ and use \eqref{eq:predict} and its adjoint, with $E_+$ for that $i$. Comparing $D^2$ with $\sum_i P_iD^2P_i$ now yields
+\[
+ \sum_i\|P_iD\|_p^p\ge\tau(D^p)-3\sqrt6 M^{h'}\sum_i\sqrt{\delta_i}.
+\]
+The complementary sum is at most $2\tau(D^p)$ by the corner bound. Hence
+\[
+ (1-2^{-h'/2})\tau(D^p)
+ \le(48+3\sqrt6)\sqrt3 M^{h'}\sqrt\delta
+ \le100 M^{h'}\sqrt\delta.
+\]
+Use $\tau(D^p)\ge1$, $1-2^{-h'/2}\ge h'/4$ by concavity, and $h'=(1+\log M)^{-1}$ so $M^{h'}\le e<3$. This proves \eqref{eq:log} and finishes \cref{thm:cost}.
+\clearpage
+
+\section{What fails if normalization is suppressed}\label{sec:conflict}
+\begin{corollary}[Bounded tracial factors]\label{cor:nonclosed}
+Let $\mathcal K_n$ consist of Gram matrices $\tau(H_iH_j)$ of $n$ positive elements \emph{in} a finite von Neumann algebra, with no prescribed common norm bound across instances. Then $\mathcal K_{21}$ is not closed. Some limits of Gram matrices of positive real matrices have no such representation. The same example excludes representations by bounded positive elements of a tracial ultraproduct of matrices.
+\end{corollary}
+\begin{proof}
+Apply the construction of \cref{lem:factor} to the finite strategies of \cref{sec:finite}, this time taking $T=D$ so $\tau(T^2)=1$. Drop index $0$. There are $3+6+12=21$ remaining indices. All factors satisfy $\|H_i\|_2\le1$ by $0\le H_i\le T$ and trace monotonicity of squared norm. The Gram matrices have a converging subsequence.
+
+In any bounded positive tracial factorization of the limit, every pair of input sums has squared difference zero, because this is linear in the Gram matrix. The common sum has squared norm one. The cross block is $P_*$. If necessary pass to the faithful tracial GNS quotient. A real factorization can also be complexified. Thus \cref{lem:factor} would give a bounded tracial realization of $P_*$, contradicting \cref{thm:cost}.
+\end{proof}
+
+\topline{Two related questions.}
+This gives a negative answer to the exact closedness question in Lin \cite[Section 1, Exact tracially embeddable strategies]{lin}, under Definition 3.1 there. There is no conflict with the approximation theorem used in \cref{sec:models}. Paddock and Schmidt \cite[Theorem 4.4 and Corollary 4.6]{ps} also give an obstruction. Their optimal cyclic model contains a nonzero corner with two isometries having orthogonal ranges in a player's algebra. Restricting a tracial standard representation to the cyclic space of the joint representation gives a normal image of the player's generated finite von Neumann algebra, still finite. Such a corner is impossible by the trace identity. Our quantitative proof needs neither uniqueness nor that self-test.
+\clearpage
+
+\subsection{A discrepancy to check independently}
+Under the bounded-element definitions in Burgdorf, Laurent and Piovesan \cite{blp}, \cref{cor:nonclosed} conflicts with Theorems 5.6 and 5.8 of the journal version, numbered 4.6 and 4.7 in the arXiv version. We record the precise step for review.
+
+The ultraproduct in their Section 5 takes the quotient of the algebra of \emph{operator-norm bounded} sequences. In the argument of Lemma 5.5 boundedness of the Gram diagonals is used to place the factors in that algebra. With normalized traces the former only bounds the tracial $L^2$ norms. For instance $\sqrt k\,e_{11}$ in $M_k$ has tracial $L^2$ norm one and operator norm $\sqrt k$. This example alone identifies a gap in the implication. It would leave open the possibility of different factorizations. The common-sum argument of \cref{cor:nonclosed} excludes \emph{every} bounded tracial factorization of the limiting Gram matrix obtained there.
+
+This distinction concerns positive elements of an algebra. One cannot transfer the conclusion just by replacing them with vectors in an abstract cone, or by allowing limits outside the algebra. Our use of $\mathcal P_{\rm tr}$ keeps all individual factors bounded and takes a closure of the normalized tables. We have not used \cite{blp} as an input to any positive implication.
+
+\topline{Where the other methods stop.}
+A common refinement is appropriate for answers required to be read together. Replacing all inputs on one side by one jointly readable measurement would already give a local model. Indeed its outcome can be used as the hidden variable, with the other party responding by conditioning. Conversely any local table admits this form. Thus common refinements alone cannot cover the physical inputs, already for a CHSH violation. In \eqref{eq:gram} the sums agree but the decompositions may be incompatible.
+
+Likewise two binary partner inputs give only one free coupling coordinate after fixing their marginals. In a general menu the local variable is a distribution on all strings. Formula \eqref{eq:TV} retains the entire constraint on that distribution. The scalar width of an interval is no longer a substitute for it.
+\clearpage
+
+\section{Dependencies and checks}
+\topline{Reuse of earlier results.}
+The finite positive Gram reduction is classical \cite{sv,psvw}. For tracial approximation we use \cite{lin}, which also discusses the von Neumann algebra reduction of \cite{hjx}. For comparison, Gao, Yu and Zhi \cite[Lemma 4.2]{gyz} encode the overlaps of a POVM by the blocks of a projection. Our four-corner construction reads out arbitrary positive contractions through pairwise projection traces. The example in \cref{sec:table} draws on embezzlement and dimension witnesses \cite{col,ps}. We make no claim of a first separation.
+
+\topline{Verification boundary.}
+Sections~\ref{sec:lift}--\ref{sec:conflict} are paper arguments. The associated formal files verify earlier subproblems and the separate three-axis prediction results. They do not constitute a Lean proof of this paper. The projection witness and the obstruction concern a high-impact closure question and warrant independent scrutiny.
+
+\begin{thebibliography}{10}\small
+\bibitem{sv} J. Sikora and A. Varvitsiotis. \emph{Linear conic formulations for two-party correlations and values of nonlocal games}. \arxiv{1506.07297v3}.
+\bibitem{psvw} A. Prakash, J. Sikora, A. Varvitsiotis and Z. Wei. \emph{Completely positive semidefinite rank}. Theorem 2. \arxiv{1604.07199}.
+\bibitem{lin} J. Lin. \emph{Tracially embeddable strategies}. Definition 3.1 and Theorem 3.2. \arxiv{2304.01940v3}.
+\bibitem{hjx} U. Haagerup, M. Junge and Q. Xu. \emph{A reduction method for noncommutative $L_p$-spaces and applications}. Theorem 2.1 and Lemma 2.7. \arxiv{0806.3635v2}.
+\bibitem{gjl} M. Gao, Z. Ji and C. Liu. \emph{Quantum Behaviors Are Not Semialgebraic}. Theorem 1, equations (2)--(4). \arxiv{2609.18865v1}.
+\bibitem{gyz} M. Gao, T. Yu and L. Zhi. \emph{Separating Quantum Models in the Synchronous Tsirelson Problem}. \arxiv{2612.09484v1}.
+\bibitem{col} A. Coladangelo. \emph{A two-player dimension witness based on embezzlement, and an elementary proof of the non-closure of the set of quantum correlations}. Quantum 4, 282 (2020).
+\bibitem{ps} C. Paddock and S. Schmidt. \emph{A commuting operator self-test for exact entanglement embezzlement}. \arxiv{2609.38083v2}.
+\bibitem{blp} S. Burgdorf, M. Laurent and T. Piovesan. \emph{On the closure of the completely positive semidefinite cone and linear approximations to quantum colorings}. Electronic Journal of Linear Algebra 32 (2017), \doi{10.13001/1081-3810.3201}. Also \arxiv{1502.02842v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,505 @@
+structure CHSH.Gap.Row.{u_2} (A : Type u_2) [Fintype.{u_2} A] : Type u_2
+number of parameters: 2
+fields:
+  CHSH.Gap.Row.m.{u_2} : A → ℝ
+  CHSH.Gap.Row.r.{u_2} : A → ℝ
+  CHSH.Gap.Row.s.{u_2} : A → ℝ
+  CHSH.Gap.Row.total.{u_2} : Eq.{1} (∑ a, CHSH.Gap.Row.m.{u_2} self a) 1
+  CHSH.Gap.Row.r0.{u_2} : ∀ (a : A), LE.le.{0} 0 (CHSH.Gap.Row.r.{u_2} self a)
+  CHSH.Gap.Row.s0.{u_2} : ∀ (a : A), LE.le.{0} 0 (CHSH.Gap.Row.s.{u_2} self a)
+  CHSH.Gap.Row.r1.{u_2} : ∀ (a : A), LE.le.{0} (CHSH.Gap.Row.r.{u_2} self a) (CHSH.Gap.Row.m.{u_2} self a)
+  CHSH.Gap.Row.s1.{u_2} : ∀ (a : A), LE.le.{0} (CHSH.Gap.Row.s.{u_2} self a) (CHSH.Gap.Row.m.{u_2} self a)
+constructor:
+  CHSH.Gap.Row.mk.{u_2} {A : Type u_2} [Fintype.{u_2} A] (m r s : A → ℝ) (total : Eq.{1} (∑ a, m a) 1)
+    (r0 : ∀ (a : A), LE.le.{0} 0 (r a)) (s0 : ∀ (a : A), LE.le.{0} 0 (s a)) (r1 : ∀ (a : A), LE.le.{0} (r a) (m a))
+    (s1 : ∀ (a : A), LE.le.{0} (s a) (m a)) : CHSH.Gap.Row.{u_2} A
+def CHSH.Gap.tv.{u_1} : {A : Type u_1} → [Fintype.{u_1} A] → (A → Bool → ℝ) → (A → Bool → ℝ) → ℝ :=
+fun {A} [Fintype.{u_1} A] f g => HDiv.hDiv.{0, 0, 0} (∑ a, ∑ b, abs.{0} (HSub.hSub.{0, 0, 0} (f a b) (g a b))) 2
+def CHSH.Gap.Row.R.{u_1} : {A : Type u_1} → [inst : Fintype.{u_1} A] → CHSH.Gap.Row.{u_1} A → ℝ :=
+fun {A} [Fintype.{u_1} A] P => ∑ a, CHSH.Gap.Row.r.{u_1} P a
+def CHSH.Gap.Row.S.{u_1} : {A : Type u_1} → [inst : Fintype.{u_1} A] → CHSH.Gap.Row.{u_1} A → ℝ :=
+fun {A} [Fintype.{u_1} A] P => ∑ a, CHSH.Gap.Row.s.{u_1} P a
+def CHSH.Gap.Row.p.{u_1} : {A : Type u_1} → [inst : Fintype.{u_1} A] → CHSH.Gap.Row.{u_1} A → ℝ :=
+fun {A} [Fintype.{u_1} A] P =>
+  ∑ a,
+    abs.{0}
+      (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (CHSH.Gap.Row.r.{u_1} P a) (CHSH.Gap.Row.s.{u_1} P a))
+        (CHSH.Gap.Row.m.{u_1} P a))
+def CHSH.Gap.Row.q.{u_1} : {A : Type u_1} → [inst : Fintype.{u_1} A] → CHSH.Gap.Row.{u_1} A → ℝ :=
+fun {A} [Fintype.{u_1} A] P => ∑ a, abs.{0} (HSub.hSub.{0, 0, 0} (CHSH.Gap.Row.r.{u_1} P a) (CHSH.Gap.Row.s.{u_1} P a))
+def CHSH.Gap.Row.Fits.{u_1} : {A : Type u_1} → [inst : Fintype.{u_1} A] → CHSH.Gap.Row.{u_1} A → ℝ → Prop :=
+fun {A} [Fintype.{u_1} A] P t =>
+  ∃ u,
+    Eq.{1} (∑ a, u a) t ∧
+      ∀ (a : A),
+        LE.le.{0} 0 (u a) ∧
+          LE.le.{0}
+              (HSub.hSub.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (CHSH.Gap.Row.r.{u_1} P a) (CHSH.Gap.Row.s.{u_1} P a))
+                (CHSH.Gap.Row.m.{u_1} P a))
+              (u a) ∧
+            LE.le.{0} (u a) (CHSH.Gap.Row.r.{u_1} P a) ∧ LE.le.{0} (u a) (CHSH.Gap.Row.s.{u_1} P a)
+structure CHSH.Gap.Table.{u_3, u_4} (X : Type u_3) (A : X → Type u_4) [(i : X) → Fintype.{u_4} (A i)] :
+  Type (max u_3 u_4)
+number of parameters: 3
+fields:
+  CHSH.Gap.Table.row.{u_3, u_4} : (i : X) → CHSH.Gap.Row.{u_4} (A i)
+  CHSH.Gap.Table.r.{u_3, u_4} : ℝ
+  CHSH.Gap.Table.s.{u_3, u_4} : ℝ
+  CHSH.Gap.Table.left.{u_3,
+    u_4} : ∀ (i : X),
+      Eq.{1} (CHSH.Gap.Row.R.{u_4} (CHSH.Gap.Table.row.{u_3, u_4} self i)) (CHSH.Gap.Table.r.{u_3, u_4} self)
+  CHSH.Gap.Table.right.{u_3,
+    u_4} : ∀ (i : X),
+      Eq.{1} (CHSH.Gap.Row.S.{u_4} (CHSH.Gap.Table.row.{u_3, u_4} self i)) (CHSH.Gap.Table.s.{u_3, u_4} self)
+constructor:
+  CHSH.Gap.Table.mk.{u_3, u_4} {X : Type u_3} {A : X → Type u_4} [(i : X) → Fintype.{u_4} (A i)]
+    (row : (i : X) → CHSH.Gap.Row.{u_4} (A i)) (r s : ℝ) (left : ∀ (i : X), Eq.{1} (CHSH.Gap.Row.R.{u_4} (row i)) r)
+    (right : ∀ (i : X), Eq.{1} (CHSH.Gap.Row.S.{u_4} (row i)) s) : CHSH.Gap.Table.{u_3, u_4} X A
+def CHSH.Gap.Table.p.{u_1, u_2} : {X : Type u_1} →
+  {A : X → Type u_2} → [inst : (i : X) → Fintype.{u_2} (A i)] → CHSH.Gap.Table.{u_1, u_2} X A → X → ℝ :=
+fun {X} {A} [(i : X) → Fintype.{u_2} (A i)] P i => CHSH.Gap.Row.p.{u_2} (CHSH.Gap.Table.row.{u_1, u_2} P i)
+def CHSH.Gap.Table.q.{u_1, u_2} : {X : Type u_1} →
+  {A : X → Type u_2} → [inst : (i : X) → Fintype.{u_2} (A i)] → CHSH.Gap.Table.{u_1, u_2} X A → X → ℝ :=
+fun {X} {A} [(i : X) → Fintype.{u_2} (A i)] P i => CHSH.Gap.Row.q.{u_2} (CHSH.Gap.Table.row.{u_1, u_2} P i)
+def CHSH.Gap.Table.g.{u_1, u_2} : {X : Type u_1} →
+  {A : X → Type u_2} → [inst : (i : X) → Fintype.{u_2} (A i)] → CHSH.Gap.Table.{u_1, u_2} X A → X → X → ℝ :=
+fun {X} {A} [(i : X) → Fintype.{u_2} (A i)] P =>
+  CHSH.Gap.gap.{u_1} (CHSH.Gap.Table.p.{u_1, u_2} P) (CHSH.Gap.Table.q.{u_1, u_2} P)
+def CHSH.Gap.Table.Local.{u_1, u_2} : {X : Type u_1} →
+  {A : X → Type u_2} → [inst : (i : X) → Fintype.{u_2} (A i)] → CHSH.Gap.Table.{u_1, u_2} X A → Prop :=
+fun {X} {A} [(i : X) → Fintype.{u_2} (A i)] P =>
+  ∃ t, ∀ (i : X), CHSH.Gap.Row.Fits.{u_2} (CHSH.Gap.Table.row.{u_1, u_2} P i) t
+def CHSH.Gap.Table.Feasible.{u_1, u_2} : {X : Type u_1} →
+  {A : X → Type u_2} →
+    [inst : (i : X) → Fintype.{u_2} (A i)] → CHSH.Gap.Table.{u_1, u_2} X A → (X → ℝ) → (X → ℝ) → Prop :=
+fun {X} {A} [(i : X) → Fintype.{u_2} (A i)] P b c =>
+  ∃ Q,
+    CHSH.Gap.Table.Local.{u_1, u_2} Q ∧
+      ∀ (i : X),
+        CHSH.Gap.Row.Close.{u_2} (CHSH.Gap.Table.row.{u_1, u_2} P i) (CHSH.Gap.Table.row.{u_1, u_2} Q i) (b i) (c i)
+def CHSH.Gap.Table.Exact.{u_1, u_2} : {X : Type u_1} →
+  {A : X → Type u_2} →
+    [inst : (i : X) → Fintype.{u_2} (A i)] → CHSH.Gap.Table.{u_1, u_2} X A → (X → ℝ) → (X → ℝ) → Prop :=
+fun {X} {A} [(i : X) → Fintype.{u_2} (A i)] P b c =>
+  ∃ Q,
+    CHSH.Gap.Table.Local.{u_1, u_2} Q ∧
+      ∀ (i : X),
+        CHSH.Gap.Row.Fixed.{u_2} (CHSH.Gap.Table.row.{u_1, u_2} P i) (CHSH.Gap.Table.row.{u_1, u_2} Q i) ∧
+          CHSH.Gap.Row.Close.{u_2} (CHSH.Gap.Table.row.{u_1, u_2} P i) (CHSH.Gap.Table.row.{u_1, u_2} Q i) (b i) (c i)
+def CHSH.Gap.Table.Test.{u_1, u_2} : {X : Type u_1} →
+  {A : X → Type u_2} →
+    [inst : (i : X) → Fintype.{u_2} (A i)] → CHSH.Gap.Table.{u_1, u_2} X A → (X → ℝ) → (X → ℝ) → Prop :=
+fun {X} {A} [(i : X) → Fintype.{u_2} (A i)] P b c =>
+  ∀ (i j : X),
+    LE.le.{0} (CHSH.Gap.Table.g.{u_1, u_2} P i j)
+      (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (b i) (c i)) (HAdd.hAdd.{0, 0, 0} (b j) (c j)))
+def CHSH.Gap.Table.thresholds.{u_1, u_3} : {X : Type u_1} →
+  {A : X → Type u_3} → [inst : (i : X) → Fintype.{u_3} (A i)] → CHSH.Gap.Table.{u_1, u_3} X A → Set.{0} ℝ :=
+fun {X} {A} [(i : X) → Fintype.{u_3} (A i)] P =>
+  Set.ofPred.{0} fun t => LE.le.{0} 0 t ∧ CHSH.Gap.Table.Feasible.{u_1, u_3} P (fun x => t) fun x => t
+def CHSH.Gap.Table.fixedThresholds.{u_1, u_3} : {X : Type u_1} →
+  {A : X → Type u_3} → [inst : (i : X) → Fintype.{u_3} (A i)] → CHSH.Gap.Table.{u_1, u_3} X A → Set.{0} ℝ :=
+fun {X} {A} [(i : X) → Fintype.{u_3} (A i)] P =>
+  Set.ofPred.{0} fun t => LE.le.{0} 0 t ∧ CHSH.Gap.Table.Exact.{u_1, u_3} P (fun x => t) fun x => t
+def CHSH.Gap.Table.distance.{u_1, u_3} : {X : Type u_1} →
+  {A : X → Type u_3} → [inst : (i : X) → Fintype.{u_3} (A i)] → CHSH.Gap.Table.{u_1, u_3} X A → ℝ :=
+fun {X} {A} [(i : X) → Fintype.{u_3} (A i)] P => sInf.{0} (CHSH.Gap.Table.thresholds.{u_1, u_3} P)
+def CHSH.Gap.Table.fixedDistance.{u_1, u_3} : {X : Type u_1} →
+  {A : X → Type u_3} → [inst : (i : X) → Fintype.{u_3} (A i)] → CHSH.Gap.Table.{u_1, u_3} X A → ℝ :=
+fun {X} {A} [(i : X) → Fintype.{u_3} (A i)] P => sInf.{0} (CHSH.Gap.Table.fixedThresholds.{u_1, u_3} P)
+def CHSH.Gap.Table.pairRows.{u_1, u_3} : {X : Type u_1} →
+  {A : X → Type u_3} →
+    [inst : (i : X) → Fintype.{u_3} (A i)] →
+      CHSH.Gap.Table.{u_1, u_3} X A →
+        (i j : X) → CHSH.Gap.Table.{0, u_3} Bool fun i_1 => A (ite.{u_1 + 1} (Eq.{1} i_1 true) i j) :=
+fun {X} {A} [(i : X) → Fintype.{u_3} (A i)] P i j =>
+  CHSH.Gap.Table.pull.{u_1, 0, u_3} P fun b => ite.{u_1 + 1} (Eq.{1} b true) i j
+structure CHSH.Gap.Oval (c p q : ℝ) : Prop
+number of parameters: 3
+fields:
+  CHSH.Gap.Oval.c0 : LE.le.{0} 0 c
+  CHSH.Gap.Oval.c1 : LE.le.{0} c 1
+  CHSH.Gap.Oval.p0 : LE.le.{0} 0 p
+  CHSH.Gap.Oval.q0 : LE.le.{0} 0 q
+  CHSH.Gap.Oval.bound : ∀ (a b : ℝ),
+      LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a p) (HMul.hMul.{0, 0, 0} b q)))
+        (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) c))
+          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} b 2) (HSub.hSub.{0, 0, 0} 1 c)))
+constructor:
+  CHSH.Gap.Oval.mk {c p q : ℝ} (c0 : LE.le.{0} 0 c) (c1 : LE.le.{0} c 1) (p0 : LE.le.{0} 0 p) (q0 : LE.le.{0} 0 q)
+    (bound :
+      ∀ (a b : ℝ),
+        LE.le.{0} (HMul.hMul.{0, 0, 0} 2 (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} a p) (HMul.hMul.{0, 0, 0} b q)))
+          (HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} a 2) c))
+            (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} b 2) (HSub.hSub.{0, 0, 0} 1 c)))) :
+    CHSH.Gap.Oval c p q
+def CHSH.Gap.Born.param.{u_1, u_2, u_3} : {H : Type u_1} →
+  {X : Type u_2} →
+    [inst : NormedAddCommGroup.{u_1} H] →
+      [inst_1 : InnerProductSpace.{0, u_1} ℝ H] →
+        {A : X → Type u_3} →
+          [inst_2 : (i : X) → Fintype.{u_3} (A i)] → CHSH.Centered.Strategy.{0, u_1, u_2, u_3} Bool H X A → ℝ :=
+fun {H} {X} [NormedAddCommGroup.{u_1} H] [InnerProductSpace.{0, u_1} ℝ H] {A} [(i : X) → Fintype.{u_3} (A i)] S =>
+  HPow.hPow.{0, 0, 0}
+    (norm.{u_1}
+      (CHSH.Gap.Axes.U.{u_1} (CHSH.Centered.Strategy.B.{0, u_1, u_2, u_3} S)
+        (CHSH.Centered.Strategy.state.{0, u_1, u_2, u_3} S)))
+    2
+def CHSH.Gap.Device.root : ℝ → ℝ → Bool → CHSH.Quantum.Op.{0} CHSH.Quantum.Q :=
+fun x y j =>
+  HAdd.hAdd.{0, 0, 0} (HSMul.hSMul.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} (CHSH.Gap.Device.kappa x y) 2) LinearMap.id.{0, 0})
+    (HSMul.hSMul.{0, 0, 0}
+      (HDiv.hDiv.{0, 0, 0} (CHSH.Gap.Device.sign j) (HMul.hMul.{0, 0, 0} 2 (CHSH.Gap.Device.kappa x y)))
+      (CHSH.Quantum.bob x y))
+def CHSH.Gap.Possible.{u_1} : {X : Type u_1} → (X → X → ℝ) → Prop :=
+fun {X} g =>
+  ∃ c p q, (∀ (i : X), CHSH.Gap.Oval c (p i) (q i)) ∧ ∀ (i j : X), Eq.{1} (g i j) (CHSH.Gap.gap.{u_1} p q i j)
+def CHSH.Gap.Observed.{u_1, u_2, u_3} : {X : Type u_1} →
+  {H : Type u_2} →
+    [inst : NormedAddCommGroup.{u_2} H] →
+      [inst_1 : InnerProductSpace.{0, u_2} ℝ H] →
+        {A : X → Type u_3} →
+          [inst_2 : (x : X) → Fintype.{u_3} (A x)] →
+            CHSH.Centered.Strategy.{0, u_2, u_1, u_3} Bool H X A → (X → X → ℝ) → Prop :=
+fun {X} {H} [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H] {A} [(x : X) → Fintype.{u_3} (A x)] S g =>
+  ∀ (i j : X),
+    Eq.{1} (g i j)
+      (HMul.hMul.{0, 0, 0} 4
+        (CHSH.Gap.Table.distance.{0, u_3}
+          (CHSH.Gap.Table.pairRows.{u_1, u_3} (CHSH.Gap.Born.table.{u_2, u_1, u_3} S) i j)))
+def CHSH.Gap.Device.strategy.{u_1} : {X : Type u_1} →
+  {c : ℝ} →
+    {p q : X → ℝ} →
+      (∀ (i : X), CHSH.Gap.Oval c (p i) (q i)) →
+        LE.le.{0} 0 c → LE.le.{0} c 1 → CHSH.Centered.Strategy.{0, 0, u_1, 0} Bool CHSH.Quantum.Q X fun x => Bool :=
+fun {X} {c} {p q} h h0 h1 =>
+  CHSH.Centered.Strategy.mk.{0, 0, u_1, 0} (CHSH.Gap.Device.apparatus √c √(HSub.hSub.{0, 0, 0} 1 c) ⋯)
+    CHSH.Gap.Device.bell CHSH.Gap.Device.unit_bell
+    (fun i =>
+      CHSH.Gap.Device.root (HDiv.hDiv.{0, 0, 0} (p i) √c) (HDiv.hDiv.{0, 0, 0} (q i) √(HSub.hSub.{0, 0, 0} 1 c)))
+    ⋯ ⋯ ⋯
+def CHSH.Gap.TwoQubits.{u_1} : {X : Type u_1} → (X → X → ℝ) → Prop :=
+fun {X} g => ∃ S, CHSH.Centered.Strategy.Symmetric.{0, 0, u_1, 0} S ∧ CHSH.Gap.Observed.{u_1, 0, 0} S g
+@CHSH.Gap.Row.m0 : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A) (a : A), 0 ≤ P.m a
+@CHSH.Gap.Row.p0 : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), 0 ≤ P.p
+@CHSH.Gap.Row.q0 : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), 0 ≤ P.q
+@CHSH.Gap.Row.low_le_high : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), P.low ≤ P.high
+@CHSH.Gap.Row.low_eq : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), 2 * P.low = P.p + P.R + P.S - 1
+@CHSH.Gap.Row.high_eq : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), 2 * P.high = P.R + P.S - P.q
+@CHSH.Gap.Row.triangle : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), P.p + P.q ≤ 1
+@CHSH.Gap.Row.outer : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A),
+  0 ≤ P.low ∧ P.R + P.S - 1 ≤ P.low ∧ P.high ≤ P.R ∧ P.high ≤ P.S
+@CHSH.Gap.Row.flip_flip : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), P.flip.flip = P
+@CHSH.Gap.Row.flip_s : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), P.flip.S = 1 - P.S
+@CHSH.Gap.Row.flip_low : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), P.flip.low = P.R - P.high
+@CHSH.Gap.Row.flip_high : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), P.flip.high = P.R - P.low
+@CHSH.Gap.Row.valid_bounds : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A) {t : ℝ},
+  P.low ≤ t ∧ t ≤ P.high → P.Bounds t
+@CHSH.Gap.submass : ∀ {A : Type u_1} [inst : Fintype A] (f : A → ℝ),
+  (∀ (a : A), 0 ≤ f a) → ∀ {d : ℝ}, 0 ≤ d → d ≤ ∑ a, f a → ∃ g, ∑ a, g a = d ∧ ∀ (a : A), 0 ≤ g a ∧ g a ≤ f a
+@CHSH.Gap.Row.fits_iff : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A) (t : ℝ),
+  P.Fits t ↔ P.low ≤ t ∧ t ≤ P.high
+@CHSH.Gap.adjust : ∀ {m r s v w b : ℝ},
+  0 ≤ r →
+    0 ≤ s →
+      r ≤ m →
+        s ≤ m →
+          0 ≤ v ∧ v ≤ max 0 (r + s - m) →
+            0 ≤ w ∧ w ≤ max 0 (m - (r + s)) → 0 ≤ b → b ≤ 1 → 0 ≤ r - b * (v - w) ∧ r - b * (v - w) ≤ m
+@CHSH.Gap.moved : ∀ {m r s v w b : ℝ},
+  0 ≤ v ∧ v ≤ max 0 (r + s - m) →
+    0 ≤ w ∧ w ≤ max 0 (m - (r + s)) → max 0 (r - b * (v - w) + (s - (1 - b) * (v - w)) - m) = max 0 (r + s - m) - v
+@CHSH.Gap.half_cell : ∀ {A : Type u_1} [inst : Fintype A] (m r v : A → ℝ),
+  CHSH.Gap.tv (CHSH.Gap.cell m r) (CHSH.Gap.cell m v) = ∑ a, |r a - v a|
+@CHSH.Gap.move_tv : ∀ {A : Type u_1} [inst : Fintype A] {d b : ℝ} (m r v w : A → ℝ),
+  (∀ (a : A), 0 ≤ v a) →
+    (∀ (a : A), 0 ≤ w a) →
+      ∑ a, v a = d →
+        ∑ a, w a = d →
+          0 ≤ b → CHSH.Gap.tv (CHSH.Gap.cell m r) (CHSH.Gap.cell m fun a => r a - b * (v a - w a)) ≤ b * (2 * d)
+@CHSH.Gap.portion : ∀ {d b c : ℝ},
+  0 ≤ b → 0 ≤ c → 2 * d ≤ b + c → ∃ β, 0 ≤ β ∧ β ≤ 1 ∧ β * (2 * d) ≤ b ∧ (1 - β) * (2 * d) ≤ c
+@CHSH.Gap.Row.lower_move : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A) {t b c : ℝ},
+  0 ≤ b → 0 ≤ c → P.Bounds t → t ≤ P.low → 2 * (P.low - t) ≤ b + c → ∃ Q, P.Fixed Q ∧ P.Close Q b c ∧ Q.Fits t
+@CHSH.Gap.Row.flip_tv : ∀ {A : Type u_1} [inst : Fintype A] (P Q : CHSH.Gap.Row A),
+  CHSH.Gap.tv P.flip.right Q.flip.right = CHSH.Gap.tv P.right Q.right
+@CHSH.Gap.Row.restore : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A) {t b c : ℝ},
+  0 ≤ b →
+    0 ≤ c → P.Bounds t → 2 * (P.low - t) ≤ b + c → 2 * (t - P.high) ≤ b + c → ∃ Q, P.Fixed Q ∧ P.Close Q b c ∧ Q.Fits t
+@CHSH.Gap.Row.flip_q : ∀ {A : Type u_1} [inst : Fintype A] (P : CHSH.Gap.Row A), P.flip.p = P.q
+@CHSH.Gap.Row.variation_one : ∀ {A : Type u_1} [inst : Fintype A] (P Q : CHSH.Gap.Row A) (a : A),
+  2 * (|P.r a + P.s a - P.m a| - |Q.r a + Q.s a - Q.m a|) ≤
+    ∑ b, |P.left a b - Q.left a b| + ∑ b, |P.right a b - Q.right a b|
+@CHSH.Gap.Row.p_bound : ∀ {A : Type u_1} [inst : Fintype A] (P Q : CHSH.Gap.Row A) {b c : ℝ},
+  P.Close Q b c → P.p ≤ Q.p + (b + c)
+@CHSH.Gap.Row.q_bound : ∀ {A : Type u_1} [inst : Fintype A] (P Q : CHSH.Gap.Row A) {b c : ℝ},
+  P.Close Q b c → P.q ≤ Q.q + (b + c)
+@CHSH.Gap.gap_le : ∀ {X : Type u_1} {p q : X → ℝ} {i j : X} {B : ℝ},
+  0 ≤ B → (CHSH.Gap.gap p q i j ≤ B ↔ p i + q j ≤ B + 1 ∧ p j + q i ≤ B + 1)
+@CHSH.Gap.gap_comm : ∀ {X : Type u_1} (p q : X → ℝ) (i j : X), CHSH.Gap.gap p q i j = CHSH.Gap.gap p q j i
+@CHSH.Gap.gap_nonneg : ∀ {X : Type u_1} (p q : X → ℝ) (i j : X), 0 ≤ CHSH.Gap.gap p q i j
+@CHSH.Gap.Table.local_le : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A), P.Local → ∀ (i j : X), P.p i + P.q j ≤ 1
+@CHSH.Gap.Table.test_of_feasible : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A) {b c : X → ℝ}, (∀ (i : X), 0 ≤ b i) → (∀ (i : X), 0 ≤ c i) → P.Feasible b c → P.Test b c
+@CHSH.Gap.Table.intervals : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A) {b c : X → ℝ},
+  (∀ (i : X), 0 ≤ b i) →
+    (∀ (i : X), 0 ≤ c i) →
+      P.Test b c →
+        ∃ t, ∀ (i : X), (P.row i).Bounds t ∧ 2 * ((P.row i).low - t) ≤ b i + c i ∧ 2 * (t - (P.row i).high) ≤ b i + c i
+@CHSH.Gap.Table.exact_of_test : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A) {b c : X → ℝ}, (∀ (i : X), 0 ≤ b i) → (∀ (i : X), 0 ≤ c i) → P.Test b c → P.Exact b c
+@CHSH.Gap.Table.fixed_free : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A) {b c : X → ℝ}, P.Exact b c → P.Feasible b c
+@CHSH.Gap.Table.budgets : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)] (P : CHSH.Gap.Table X A)
+  {b c : X → ℝ}, (∀ (i : X), 0 ≤ b i) → (∀ (i : X), 0 ≤ c i) → (P.Feasible b c ↔ P.Test b c)
+@CHSH.Gap.Table.fixed_budgets : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A) {b c : X → ℝ}, (∀ (i : X), 0 ≤ b i) → (∀ (i : X), 0 ≤ c i) → (P.Exact b c ↔ P.Test b c)
+@CHSH.Gap.Table.thresholds_iff : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A) (t : ℝ), t ∈ P.thresholds ↔ 0 ≤ t ∧ ∀ (i j : X), P.g i j ≤ 4 * t
+@CHSH.Gap.Table.fixed_eq : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A), P.fixedThresholds = P.thresholds
+@CHSH.Gap.Table.fixed_distance : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A), P.fixedDistance = P.distance
+@CHSH.Gap.Table.g_self : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)] (P : CHSH.Gap.Table X A)
+  (i : X), P.g i i = 0
+@CHSH.Gap.Table.g_le_one : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)] (P : CHSH.Gap.Table X A)
+  (i j : X), P.g i j ≤ 1
+@CHSH.Gap.Table.small : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)] (P : CHSH.Gap.Table X A),
+  1 / 4 ∈ P.thresholds
+@CHSH.Gap.Table.least : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)] (P : CHSH.Gap.Table X A),
+  IsLeast P.thresholds P.distance
+@CHSH.Gap.Table.worst : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)] (P : CHSH.Gap.Table X A)
+  (t : ℝ), P.distance ≤ t ↔ 0 ≤ t ∧ ∀ (i j : X), P.g i j ≤ 4 * t
+@CHSH.Gap.Table.restriction : ∀ {X : Type u_1} {Y : Type u_2} {A : X → Type u_3} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A) (f : Y → X) (t : ℝ), (P.pull f).distance ≤ t ↔ 0 ≤ t ∧ ∀ (i j : Y), P.g (f i) (f j) ≤ 4 * t
+@CHSH.Gap.Table.distance_pair : ∀ {X : Type u_1} {A : X → Type u_2} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A) (i j : X), 4 * (P.pairRows i j).distance = P.g i j
+@CHSH.Gap.Table.by_pairs : ∀ {X : Type u_1} {Y : Type u_2} {A : X → Type u_3} [inst : (i : X) → Fintype (A i)]
+  (P : CHSH.Gap.Table X A) (f : Y → X) (t : ℝ),
+  (P.pull f).distance ≤ t ↔ 0 ≤ t ∧ ∀ (i j : Y), (P.pairRows (f i) (f j)).distance ≤ t
+@CHSH.Gap.Oval.triangle : ∀ {c p q : ℝ}, CHSH.Gap.Oval c p q → p + q ≤ 1
+@CHSH.Gap.Oval.flip : ∀ {c p q : ℝ}, CHSH.Gap.Oval c p q → CHSH.Gap.Oval (1 - c) q p
+@CHSH.Gap.Oval.first : ∀ {c p q : ℝ}, CHSH.Gap.Oval c p q → p ^ 2 ≤ c
+@CHSH.Gap.Oval.second : ∀ {c p q : ℝ}, CHSH.Gap.Oval c p q → q ^ 2 ≤ 1 - c
+@CHSH.Gap.Oval.budget : ∀ {c p q : ℝ}, CHSH.Gap.Oval c p q → p ^ 2 / c + q ^ 2 / (1 - c) ≤ 1
+@CHSH.Gap.Oval.ratio : ∀ {t v : ℝ}, 0 ≤ v → t ^ 2 ≤ v → √v * (t / √v) = t ∧ (t / √v) ^ 2 = t ^ 2 / v
+@CHSH.Gap.Oval.normalize : ∀ {c p q : ℝ},
+  CHSH.Gap.Oval c p q → √c * (p / √c) = p ∧ √(1 - c) * (q / √(1 - c)) = q ∧ (p / √c) ^ 2 + (q / √(1 - c)) ^ 2 ≤ 1
+@CHSH.Gap.Oval.drop : ∀ {c p q : ℝ},
+  CHSH.Gap.Oval c p q → ∀ {u v : ℝ}, 0 ≤ u → 0 ≤ v → u ≤ p → v ≤ q → CHSH.Gap.Oval c u v
+@CHSH.Gap.Oval.normalized : ∀ {c p q : ℝ},
+  0 ≤ c → c ≤ 1 → 0 ≤ p → 0 ≤ q → ∀ {u v : ℝ}, u ^ 2 + v ^ 2 ≤ 1 → √c * u = p → √(1 - c) * v = q → CHSH.Gap.Oval c p q
+@CHSH.Gap.Oval.iff_ratios : ∀ {c p q : ℝ},
+  0 ≤ c → c ≤ 1 → 0 ≤ p → 0 ≤ q → (CHSH.Gap.Oval c p q ↔ p ^ 2 ≤ c ∧ q ^ 2 ≤ 1 - c ∧ p ^ 2 / c + q ^ 2 / (1 - c) ≤ 1)
+@CHSH.Gap.Oval.interior : ∀ {c p q : ℝ},
+  0 < c → c < 1 → 0 ≤ p → 0 ≤ q → (CHSH.Gap.Oval c p q ↔ (1 - c) * p ^ 2 + c * q ^ 2 ≤ c * (1 - c))
+@CHSH.Gap.Oval.segment : ∀ {c p q d r s u v : ℝ},
+  CHSH.Gap.Oval c p q →
+    CHSH.Gap.Oval d r s → 0 ≤ u → 0 ≤ v → u + v = 1 → CHSH.Gap.Oval (u * c + v * d) (u * p + v * r) (u * q + v * s)
+@CHSH.Gap.Axes.second : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (B : CHSH.Centered.Probe Bool H) (v : H), inner ℝ v ((B.Q true) v) = ‖(B.Q true) v‖ ^ 2
+@CHSH.Gap.Axes.cross : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (B : CHSH.Centered.Probe Bool H) (v : H), inner ℝ (CHSH.Gap.Axes.U B v) (CHSH.Gap.Axes.V B v) = 0
+@CHSH.Gap.Axes.total : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (B : CHSH.Centered.Probe Bool H) (v : H), ‖CHSH.Gap.Axes.U B v‖ ^ 2 + ‖CHSH.Gap.Axes.V B v‖ ^ 2 = ‖v‖ ^ 2
+@CHSH.Gap.Axes.first_le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (B : CHSH.Centered.Probe Bool H) (v : H), ‖B.P v‖ ^ 2 ≤ ‖v‖ ^ 2
+@CHSH.Gap.Axes.second_le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (B : CHSH.Centered.Probe Bool H) (v : H), ‖(B.Q true) v‖ ^ 2 ≤ ‖v‖ ^ 2
+@CHSH.Gap.Axes.sos : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (B : CHSH.Centered.Probe Bool H) (v : H) (a b : ℝ),
+  2 * (a * inner ℝ v (CHSH.Gap.Axes.U B v) + b * inner ℝ v (CHSH.Gap.Axes.V B v)) ≤
+    ‖v‖ ^ 2 + a ^ 2 * ‖CHSH.Gap.Axes.U B v‖ ^ 2 + b ^ 2 * ‖CHSH.Gap.Axes.V B v‖ ^ 2
+@CHSH.Gap.Axes.point_bound : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  (B : CHSH.Centered.Probe Bool H) (v : H) (a b : ℝ),
+  2 * (a * |‖B.P v‖ ^ 2 + ‖(B.Q true) v‖ ^ 2 - ‖v‖ ^ 2| + b * |‖B.P v‖ ^ 2 - ‖(B.Q true) v‖ ^ 2|) ≤
+    ‖v‖ ^ 2 + a ^ 2 * ‖CHSH.Gap.Axes.U B v‖ ^ 2 + b ^ 2 * ‖CHSH.Gap.Axes.V B v‖ ^ 2
+@CHSH.Gap.Born.bounds : ∀ {H : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {A : X → Type u_3} [inst_2 : (i : X) → Fintype (A i)] (S : CHSH.Centered.Strategy Bool H X A),
+  0 ≤ CHSH.Gap.Born.param S ∧ CHSH.Gap.Born.param S ≤ 1
+@CHSH.Gap.Born.necessary : ∀ {H : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℝ H] {A : X → Type u_3} [inst_2 : (i : X) → Fintype (A i)]
+  (S : CHSH.Centered.Strategy Bool H X A) (i : X),
+  CHSH.Gap.Oval (CHSH.Gap.Born.param S) ((CHSH.Gap.Born.table S).p i) ((CHSH.Gap.Born.table S).q i)
+CHSH.Gap.Device.sign_sq : ∀ (b : Bool), CHSH.Gap.Device.sign b ^ 2 = 1
+CHSH.Gap.Device.norm_bell : inner ℝ CHSH.Gap.Device.bell CHSH.Gap.Device.bell = 1
+CHSH.Gap.Device.unit_bell : ‖CHSH.Gap.Device.bell‖ ^ 2 = 1
+CHSH.Gap.Device.fair_first : ∀ (a b : ℝ),
+  inner ℝ CHSH.Gap.Device.bell ((CHSH.Quantum.alice a b) CHSH.Gap.Device.bell) = 0
+CHSH.Gap.Device.fair_second : ∀ (x y : ℝ),
+  inner ℝ CHSH.Gap.Device.bell ((CHSH.Quantum.bob x y) CHSH.Gap.Device.bell) = 0
+CHSH.Gap.Device.cross_bell : ∀ (a b x y : ℝ),
+  inner ℝ CHSH.Gap.Device.bell ((CHSH.Quantum.bob x y) ((CHSH.Quantum.alice a b) CHSH.Gap.Device.bell)) = a * x + b * y
+CHSH.Gap.Device.test_apply : ∀ (a b : ℝ) (w : CHSH.Quantum.Q),
+  (CHSH.Gap.Device.test a b) w = 2⁻¹ • (w + (CHSH.Quantum.alice a b) w)
+@CHSH.Gap.Device.test_idem : ∀ {a b : ℝ},
+  a ^ 2 + b ^ 2 = 1 →
+    ∀ (v : CHSH.Quantum.Q), (CHSH.Gap.Device.test a b) ((CHSH.Gap.Device.test a b) v) = (CHSH.Gap.Device.test a b) v
+@CHSH.Gap.Device.test_symm : ∀ {a b : ℝ},
+  a ^ 2 + b ^ 2 = 1 →
+    ∀ (v w : CHSH.Quantum.Q), inner ℝ ((CHSH.Gap.Device.test a b) v) w = inner ℝ v ((CHSH.Gap.Device.test a b) w)
+CHSH.Gap.Device.opposite : ∀ (a b : ℝ) (v : CHSH.Quantum.Q),
+  (CHSH.Gap.Device.test a b) v + (CHSH.Gap.Device.test (-a) (-b)) v = v
+CHSH.Gap.Device.kappa_pos : ∀ (x y : ℝ), 0 < CHSH.Gap.Device.kappa x y
+@CHSH.Gap.Device.coefficients : ∀ {x y : ℝ},
+  x ^ 2 + y ^ 2 ≤ 1 →
+    ∀ (j : Bool),
+      (CHSH.Gap.Device.kappa x y / 2) ^ 2 +
+            (CHSH.Gap.Device.sign j / (2 * CHSH.Gap.Device.kappa x y)) ^ 2 * (x ^ 2 + y ^ 2) =
+          1 / 2 ∧
+        2 * (CHSH.Gap.Device.kappa x y / 2) * (CHSH.Gap.Device.sign j / (2 * CHSH.Gap.Device.kappa x y)) =
+          CHSH.Gap.Device.sign j / 2
+CHSH.Gap.Device.root_apply : ∀ (x y : ℝ) (j : Bool) (v : CHSH.Quantum.Q),
+  (CHSH.Gap.Device.root x y j) v =
+    (CHSH.Gap.Device.kappa x y / 2) • v +
+      (CHSH.Gap.Device.sign j / (2 * CHSH.Gap.Device.kappa x y)) • (CHSH.Quantum.bob x y) v
+CHSH.Gap.Device.root_comm : ∀ (x y a b : ℝ) (j : Bool) (v : CHSH.Quantum.Q),
+  (CHSH.Gap.Device.root x y j) ((CHSH.Gap.Device.test a b) v) =
+    (CHSH.Gap.Device.test a b) ((CHSH.Gap.Device.root x y j) v)
+@CHSH.Gap.Device.root_symm : ∀ {x y : ℝ},
+  x ^ 2 + y ^ 2 ≤ 1 →
+    ∀ (j : Bool) (v w : CHSH.Quantum.Q),
+      inner ℝ ((CHSH.Gap.Device.root x y j) v) w = inner ℝ v ((CHSH.Gap.Device.root x y j) w)
+CHSH.Gap.Device.bob_square : ∀ (x y : ℝ) (v : CHSH.Quantum.Q),
+  (CHSH.Quantum.bob x y) ((CHSH.Quantum.bob x y) v) = (x ^ 2 + y ^ 2) • v
+@CHSH.Gap.Device.root_square : ∀ {x y : ℝ},
+  x ^ 2 + y ^ 2 ≤ 1 →
+    ∀ (j : Bool) (v : CHSH.Quantum.Q),
+      (CHSH.Gap.Device.root x y j) ((CHSH.Gap.Device.root x y j) v) =
+        (1 / 2) • v + (CHSH.Gap.Device.sign j / 2) • (CHSH.Quantum.bob x y) v
+@CHSH.Gap.Device.inner_root : ∀ {x y : ℝ},
+  x ^ 2 + y ^ 2 ≤ 1 →
+    ∀ (j : Bool) (v w : CHSH.Quantum.Q),
+      inner ℝ ((CHSH.Gap.Device.root x y j) v) ((CHSH.Gap.Device.root x y j) w) =
+        inner ℝ v w / 2 + CHSH.Gap.Device.sign j / 2 * inner ℝ v ((CHSH.Quantum.bob x y) w)
+@CHSH.Gap.Device.complete : ∀ {x y : ℝ},
+  x ^ 2 + y ^ 2 ≤ 1 →
+    ∀ (v w : CHSH.Quantum.Q),
+      ∑ j, inner ℝ ((CHSH.Gap.Device.root x y j) v) ((CHSH.Gap.Device.root x y j) w) = inner ℝ v w
+@CHSH.Gap.Device.mass : ∀ {x y : ℝ},
+  x ^ 2 + y ^ 2 ≤ 1 → ∀ (j : Bool), ‖(CHSH.Gap.Device.root x y j) CHSH.Gap.Device.bell‖ ^ 2 = 1 / 2
+@CHSH.Gap.Device.prob : ∀ {x y : ℝ},
+  x ^ 2 + y ^ 2 ≤ 1 →
+    ∀ {a b : ℝ},
+      a ^ 2 + b ^ 2 = 1 →
+        ∀ (j : Bool),
+          ‖(CHSH.Gap.Device.test a b) ((CHSH.Gap.Device.root x y j) CHSH.Gap.Device.bell)‖ ^ 2 =
+            (1 + CHSH.Gap.Device.sign j * (a * x + b * y)) / 4
+@CHSH.Gap.necessary : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {A : X → Type u_3} [inst_2 : (x : X) → Fintype (A x)] {S : CHSH.Centered.Strategy Bool H X A} {g : X → X → ℝ},
+  CHSH.Gap.Observed S g → CHSH.Gap.Possible g
+@CHSH.Gap.Device.angles : ∀ {c : ℝ}, 0 ≤ c → c ≤ 1 → √c ^ 2 + √(1 - c) ^ 2 = 1
+@CHSH.Gap.Device.symm : ∀ {X : Type u_1} {c : ℝ} {p q : X → ℝ} (h : ∀ (i : X), CHSH.Gap.Oval c (p i) (q i)) (h0 : 0 ≤ c)
+  (h1 : c ≤ 1), (CHSH.Gap.Device.strategy h h0 h1).Symmetric
+@CHSH.Gap.Device.answer : ∀ {X : Type u_1} {c : ℝ} {p q : X → ℝ} (h : ∀ (i : X), CHSH.Gap.Oval c (p i) (q i))
+  (h0 : 0 ≤ c) (h1 : c ≤ 1) (i : X) (j : Bool),
+  have T := (CHSH.Gap.Born.table (CHSH.Gap.Device.strategy h h0 h1)).row i;
+  T.m j = 1 / 2 ∧
+    T.r j = (1 + CHSH.Gap.Device.sign j * (p i + q i)) / 4 ∧ T.s j = (1 + CHSH.Gap.Device.sign j * (p i - q i)) / 4
+@CHSH.Gap.Device.recover : ∀ {X : Type u_1} {c : ℝ} {p q : X → ℝ} (h : ∀ (i : X), CHSH.Gap.Oval c (p i) (q i))
+  (h0 : 0 ≤ c) (h1 : c ≤ 1) (i : X),
+  (CHSH.Gap.Born.table (CHSH.Gap.Device.strategy h h0 h1)).p i = p i ∧
+    (CHSH.Gap.Born.table (CHSH.Gap.Device.strategy h h0 h1)).q i = q i
+@CHSH.Gap.Device.realization : ∀ {X : Type u_1} {c : ℝ} {p q : X → ℝ} (h : ∀ (i : X), CHSH.Gap.Oval c (p i) (q i))
+  (h0 : 0 ≤ c) (h1 : c ≤ 1) (g : X → X → ℝ),
+  (∀ (i j : X), g i j = CHSH.Gap.gap p q i j) → CHSH.Gap.Observed (CHSH.Gap.Device.strategy h h0 h1) g
+@CHSH.Gap.two_qubits : ∀ {X : Type u_1} [Nonempty X] (g : X → X → ℝ), CHSH.Gap.Possible g ↔ CHSH.Gap.TwoQubits g
+'CHSH.Gap.Row.m0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.q0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.low_le_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.low_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.high_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.flip_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.flip_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.flip_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.flip_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.valid_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.submass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.half_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.move_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.portion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.lower_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.flip_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.flip_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.variation_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.p_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Row.q_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.gap_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.gap_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.local_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.test_of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.exact_of_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.fixed_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.fixed_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.thresholds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.fixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.fixed_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.g_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.g_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.distance_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Table.by_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.iff_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Oval.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Axes.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Axes.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Axes.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Axes.first_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Axes.second_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Axes.sos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Axes.point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Born.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Born.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.sign_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.norm_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.unit_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.fair_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.fair_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.cross_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.test_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.test_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.test_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.kappa_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.root_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.root_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.root_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.bob_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.root_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.inner_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.Device.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Gap.two_qubits' depends on axioms: [propext, Classical.choice, Quot.sound]

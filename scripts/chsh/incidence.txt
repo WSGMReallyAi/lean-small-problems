@@ -1,0 +1,306 @@
+def CHSH.Incidence.rankOne.{u_1} : {J : Type u_1} →
+  LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) (J → ℝ) ℝ → CHSH.Incidence.Form.{u_1} J :=
+fun {J} f => QuadraticMap.linMulLin.{0, u_1, 0} f f
+def CHSH.Incidence.coord.{u_1} : {J : Type u_1} → J → LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) (J → ℝ) ℝ :=
+fun {J} j => LinearMap.proj.{0, u_1, 0} j
+def CHSH.Incidence.energy.{u_1} : {J : Type u_1} → Finset.{u_1} J → CHSH.Incidence.Form.{u_1} J :=
+fun {J} G =>
+  ∑ u ∈ G,
+    ∑ v ∈ G,
+      CHSH.Incidence.rankOne.{u_1}
+        (HSub.hSub.{u_1, u_1, u_1} (CHSH.Incidence.coord.{u_1} u) (CHSH.Incidence.coord.{u_1} v))
+def CHSH.Incidence.block.{u_1} : {J : Type u_1} → ℝ → Finset.{u_1} J → CHSH.Incidence.Form.{u_1} J :=
+fun {J} e G =>
+  HSMul.hSMul.{0, u_1, u_1} (Inv.inv.{0} ↑(Finset.card.{u_1} G))
+    (HAdd.hAdd.{u_1, u_1, u_1} (∑ l ∈ G, CHSH.Incidence.rankOne.{u_1} (CHSH.Incidence.coord.{u_1} l))
+      (HSMul.hSMul.{0, u_1, u_1} (HSub.hSub.{0, 0, 0} (Inv.inv.{0} e) 1) (CHSH.Incidence.energy.{u_1} G)))
+def CHSH.Incidence.atom.{u_1} : {J : Type u_1} → ℝ → J → CHSH.Incidence.Seed.{u_1} J → CHSH.Incidence.Form.{u_1} J :=
+fun {J} e j x =>
+  match x with
+  | Sum.inl.{0, u_1} val =>
+    HSMul.hSMul.{0, u_1, u_1} (HSub.hSub.{0, 0, 0} 1 e) (CHSH.Incidence.rankOne.{u_1} (CHSH.Incidence.coord.{u_1} j))
+  | Sum.inr.{0, u_1} (Sum.inl.{u_1, u_1} l) =>
+    HSMul.hSMul.{0, u_1, u_1} e
+      (CHSH.Incidence.rankOne.{u_1}
+        (HAdd.hAdd.{u_1, u_1, u_1} (CHSH.Incidence.coord.{u_1} j)
+          (HSMul.hSMul.{0, u_1, u_1} (Inv.inv.{0} e)
+            (HSub.hSub.{u_1, u_1, u_1} (CHSH.Incidence.coord.{u_1} l) (CHSH.Incidence.coord.{u_1} j)))))
+  | Sum.inr.{0, u_1} (Sum.inr.{u_1, u_1} (Prod.mk.{u_1, u_1} u v)) =>
+    HSMul.hSMul.{0, u_1, u_1} (HSub.hSub.{0, 0, 0} (Inv.inv.{0} e) 1)
+      (CHSH.Incidence.rankOne.{u_1}
+        (HSub.hSub.{u_1, u_1, u_1} (CHSH.Incidence.coord.{u_1} u) (CHSH.Incidence.coord.{u_1} v)))
+def CHSH.Incidence.coef.{u_1} : {J : Type u_1} →
+  [DecidableEq.{u_1 + 1} J] → J → Finset.{u_1} J → CHSH.Incidence.Seed.{u_1} J → ℝ :=
+fun {J} [DecidableEq.{u_1 + 1} J] j G x =>
+  match x with
+  | Sum.inl.{0, u_1} val => 1
+  | Sum.inr.{0, u_1} (Sum.inl.{u_1, u_1} l) =>
+    ite.{1} (Membership.mem.{u_1, u_1} G l) (Inv.inv.{0} ↑(Finset.card.{u_1} G)) 0
+  | Sum.inr.{0, u_1} (Sum.inr.{u_1, u_1} (Prod.mk.{u_1, u_1} u v)) =>
+    ite.{1} (Membership.mem.{u_1, u_1} (Finset.erase.{u_1} G j) u)
+      (ite.{1} (Membership.mem.{u_1, u_1} G v) (Inv.inv.{0} ↑(Finset.card.{u_1} G)) 0) 0
+def CHSH.Incidence.d.{u_2} : (J : Type u_2) → [Fintype.{u_2} J] → ℝ :=
+fun J [Fintype.{u_2} J] => ↑(Fintype.card.{u_2} J)
+def CHSH.Incidence.average.{u_2} : (J : Type u_2) → [Fintype.{u_2} J] → CHSH.Incidence.Form.{u_2} J :=
+fun J [Fintype.{u_2} J] =>
+  HSMul.hSMul.{0, u_2, u_2} (Inv.inv.{0} (CHSH.Incidence.d.{u_2} J))
+    (∑ l, CHSH.Incidence.rankOne.{u_2} (CHSH.Incidence.coord.{u_2} l))
+def CHSH.Incidence.envelope.{u_2} : (J : Type u_2) → [Fintype.{u_2} J] → ℝ → CHSH.Incidence.Form.{u_2} J :=
+fun J [Fintype.{u_2} J] K =>
+  HAdd.hAdd.{u_2, u_2, u_2} (CHSH.Incidence.average.{u_2} J)
+    (HSMul.hSMul.{0, u_2, u_2} K (CHSH.Incidence.energy.{u_2} Finset.univ.{u_2}))
+structure CHSH.Incidence.Scale.{u_2} (J : Type u_2) [Fintype.{u_2} J] : Type
+number of parameters: 2
+fields:
+  CHSH.Incidence.Scale.e.{u_2} : ℝ
+  CHSH.Incidence.Scale.K.{u_2} : ℝ
+  CHSH.Incidence.Scale.two.{u_2} : LE.le.{0} 2 (CHSH.Incidence.d.{u_2} J)
+  CHSH.Incidence.Scale.pos.{u_2} : LT.lt.{0} 0 (CHSH.Incidence.Scale.e.{u_2} self)
+  CHSH.Incidence.Scale.small.{u_2} : LE.le.{0}
+      (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (CHSH.Incidence.d.{u_2} J)) (CHSH.Incidence.Scale.e.{u_2} self)) 1
+  CHSH.Incidence.Scale.large.{u_2} : LE.le.{0} (HMul.hMul.{0, 0, 0} 5 (Inv.inv.{0} (CHSH.Incidence.Scale.e.{u_2} self)))
+      (CHSH.Incidence.Scale.K.{u_2} self)
+constructor:
+  CHSH.Incidence.Scale.mk.{u_2} {J : Type u_2} [Fintype.{u_2} J] (e K : ℝ)
+    (two : LE.le.{0} 2 (CHSH.Incidence.d.{u_2} J)) (pos : LT.lt.{0} 0 e)
+    (small : LE.le.{0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (CHSH.Incidence.d.{u_2} J)) e) 1)
+    (large : LE.le.{0} (HMul.hMul.{0, 0, 0} 5 (Inv.inv.{0} e)) K) : CHSH.Incidence.Scale.{u_2} J
+def CHSH.Incidence.Scale.scale.{u_1} : {J : Type u_1} → [inst : Fintype.{u_1} J] → CHSH.Incidence.Scale.{u_1} J → ℝ :=
+fun {J} [Fintype.{u_1} J] s =>
+  HAdd.hAdd.{0, 0, 0} 1
+    (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 4 (CHSH.Incidence.d.{u_1} J)) (CHSH.Incidence.Scale.e.{u_1} s))
+def CHSH.Incidence.plus.{u_1} : {J : Type u_1} → [Fintype.{u_1} J] → CHSH.Incidence.Form.{u_1} J → ℝ :=
+fun {J} [Fintype.{u_1} J] Q => HMul.hMul.{0, 0, 0} (Inv.inv.{0} (CHSH.Incidence.d.{u_1} J)) (Q fun x => 1)
+def CHSH.Incidence.axis.{u_1} : {J : Type u_1} → [DecidableEq.{u_1 + 1} J] → J → J → ℝ :=
+fun {J} [DecidableEq.{u_1 + 1} J] j u => ite.{1} (Eq.{u_1 + 1} u j) 1 0
+def CHSH.Incidence.weight.{u_1} : {J : Type u_1} →
+  [Fintype.{u_1} J] → [DecidableEq.{u_1 + 1} J] → CHSH.Incidence.Form.{u_1} J → ℝ :=
+fun {J} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] Q => ∑ j, Q (CHSH.Incidence.axis.{u_1} j)
+structure CHSH.Incidence.Source.{u_2} (J : Type u_2) [Fintype.{u_2} J] [DecidableEq.{u_2 + 1} J] : Type u_2
+number of parameters: 3
+fields:
+  CHSH.Incidence.Source.gram.{u_2} : CHSH.Incidence.Form.{u_2} J
+  CHSH.Incidence.Source.positive.{u_2} : ∀ (z : J → ℝ),
+      Ne.{u_2 + 1} z 0 → LT.lt.{0} 0 ((CHSH.Incidence.Source.gram.{u_2} self) z)
+  CHSH.Incidence.Source.unit.{u_2} : Eq.{1} (CHSH.Incidence.weight.{u_2} (CHSH.Incidence.Source.gram.{u_2} self)) 1
+constructor:
+  CHSH.Incidence.Source.mk.{u_2} {J : Type u_2} [Fintype.{u_2} J] [DecidableEq.{u_2 + 1} J]
+    (gram : CHSH.Incidence.Form.{u_2} J) (positive : ∀ (z : J → ℝ), Ne.{u_2 + 1} z 0 → LT.lt.{0} 0 (gram z))
+    (unit : Eq.{1} (CHSH.Incidence.weight.{u_2} gram) 1) : CHSH.Incidence.Source.{u_2} J
+def CHSH.Incidence.Scale.p.{u_1} : {J : Type u_1} → [inst : Fintype.{u_1} J] → CHSH.Incidence.Scale.{u_1} J → ℝ :=
+fun {J} [Fintype.{u_1} J] s =>
+  Inv.inv.{0}
+    (HMul.hMul.{0, 0, 0} (CHSH.Incidence.d.{u_1} J)
+      (HAdd.hAdd.{0, 0, 0} 1
+        (HMul.hMul.{0, 0, 0}
+          (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (CHSH.Incidence.Scale.K.{u_1} s)) (CHSH.Incidence.d.{u_1} J))
+          (HSub.hSub.{0, 0, 0} (CHSH.Incidence.d.{u_1} J) 1))))
+def CHSH.Incidence.Scale.mass.{u_1} : {J : Type u_1} → [inst : Fintype.{u_1} J] → CHSH.Incidence.Scale.{u_1} J → ℝ :=
+fun {J} [Fintype.{u_1} J] s => HMul.hMul.{0, 0, 0} (CHSH.Incidence.Scale.p.{u_1} s) (CHSH.Incidence.d.{u_1} J)
+def CHSH.Incidence.Scale.gram.{u_1} : {J : Type u_1} →
+  [inst : Fintype.{u_1} J] → CHSH.Incidence.Scale.{u_1} J → CHSH.Incidence.Form.{u_1} J :=
+fun {J} [Fintype.{u_1} J] s =>
+  HSMul.hSMul.{0, u_1, u_1} (CHSH.Incidence.Scale.mass.{u_1} s)
+    (CHSH.Incidence.envelope.{u_1} J (CHSH.Incidence.Scale.K.{u_1} s))
+def CHSH.Incidence.Scale.source.{u_1} : {J : Type u_1} →
+  [inst : DecidableEq.{u_1 + 1} J] →
+    [inst_1 : Fintype.{u_1} J] → CHSH.Incidence.Scale.{u_1} J → CHSH.Incidence.Source.{u_1} J :=
+fun {J} [DecidableEq.{u_1 + 1} J] [Fintype.{u_1} J] s =>
+  CHSH.Incidence.Source.mk.{u_1} (CHSH.Incidence.Scale.gram.{u_1} s) ⋯ ⋯
+def CHSH.Incidence.Scale.effect.{u_1} : {J : Type u_1} →
+  [inst : Fintype.{u_1} J] → CHSH.Incidence.Scale.{u_1} J → ℝ → Finset.{u_1} J → CHSH.Incidence.Form.{u_1} J :=
+fun {J} [Fintype.{u_1} J] s t G =>
+  HSMul.hSMul.{0, u_1, u_1} (HMul.hMul.{0, 0, 0} (CHSH.Incidence.Scale.mass.{u_1} s) t)
+    (CHSH.Incidence.block.{u_1} (CHSH.Incidence.Scale.e.{u_1} s) G)
+@CHSH.Incidence.rankOne_apply : ∀ {J : Type u_1} (f : (J → ℝ) →ₗ[ℝ] ℝ) (z : J → ℝ),
+  (CHSH.Incidence.rankOne f) z = f z ^ 2
+@CHSH.Incidence.coord_apply : ∀ {J : Type u_1} (j : J) (z : J → ℝ), (CHSH.Incidence.coord j) z = z j
+@CHSH.Incidence.energy_apply : ∀ {J : Type u_1} (G : Finset J) (z : J → ℝ),
+  (CHSH.Incidence.energy G) z = ∑ u ∈ G, ∑ v ∈ G, (z u - z v) ^ 2
+@CHSH.Incidence.energy_nonneg : ∀ {J : Type u_1} (G : Finset J) (z : J → ℝ), 0 ≤ (CHSH.Incidence.energy G) z
+@CHSH.Incidence.block_apply : ∀ {J : Type u_1} (e : ℝ) (G : Finset J) (z : J → ℝ),
+  (CHSH.Incidence.block e G) z = (↑G.card)⁻¹ * (∑ l ∈ G, z l ^ 2 + (e⁻¹ - 1) * (CHSH.Incidence.energy G) z)
+@CHSH.Incidence.block_nonneg : ∀ {J : Type u_1} {e : ℝ},
+  0 < e → e ≤ 1 → ∀ (G : Finset J) (z : J → ℝ), 0 ≤ (CHSH.Incidence.block e G) z
+@CHSH.Incidence.atom_nonneg : ∀ {J : Type u_1} {e : ℝ},
+  0 < e → e ≤ 1 → ∀ (j : J) (h : CHSH.Incidence.Seed J) (z : J → ℝ), 0 ≤ (CHSH.Incidence.atom e j h) z
+@CHSH.Incidence.atom_identity : ∀ {e : ℝ},
+  0 < e → ∀ (x y : ℝ), (1 - e) * x ^ 2 + e * (x + e⁻¹ * (y - x)) ^ 2 = y ^ 2 + (e⁻¹ - 1) * (x - y) ^ 2
+@CHSH.Incidence.coef_bounds : ∀ {J : Type u_1} [inst : DecidableEq J] {j : J} {G : Finset J},
+  j ∈ G → ∀ (h : CHSH.Incidence.Seed J), 0 ≤ CHSH.Incidence.coef j G h ∧ CHSH.Incidence.coef j G h ≤ 1
+@CHSH.Incidence.split_energy : ∀ {J : Type u_1} [inst : DecidableEq J] {j : J} {G : Finset J},
+  j ∈ G →
+    ∀ (z : J → ℝ), (CHSH.Incidence.energy G) z = ∑ v ∈ G, (z j - z v) ^ 2 + ∑ u ∈ G.erase j, ∑ v ∈ G, (z u - z v) ^ 2
+@CHSH.Incidence.filter_seed : ∀ {J : Type u_1} [inst : DecidableEq J] [inst_1 : Fintype J] (j : J) (G : Finset J)
+  (e : ℝ) (z : J → ℝ),
+  ∑ h, CHSH.Incidence.coef j G h * (CHSH.Incidence.atom e j h) z =
+    (1 - e) * z j ^ 2 +
+      ((↑G.card)⁻¹ * ∑ l ∈ G, e * (z j + e⁻¹ * (z l - z j)) ^ 2 +
+        (↑G.card)⁻¹ * ((e⁻¹ - 1) * ∑ u ∈ G.erase j, ∑ v ∈ G, (z u - z v) ^ 2))
+@CHSH.Incidence.decompose : ∀ {J : Type u_1} [inst : DecidableEq J] [inst_1 : Fintype J] {e : ℝ},
+  0 < e →
+    ∀ {j : J} {G : Finset J},
+      j ∈ G →
+        ∀ (z : J → ℝ), ∑ h, CHSH.Incidence.coef j G h * (CHSH.Incidence.atom e j h) z = (CHSH.Incidence.block e G) z
+@CHSH.Incidence.frame_apply : ∀ {J : Type u_1} [inst : Fintype J] (e : ℝ) (j : J) (z : J → ℝ),
+  ∑ h, (CHSH.Incidence.atom e j h) z =
+    (1 - e) * z j ^ 2 + (∑ l, e * (z j + e⁻¹ * (z l - z j)) ^ 2 + (e⁻¹ - 1) * (CHSH.Incidence.energy Finset.univ) z)
+@CHSH.Incidence.average_apply : ∀ {J : Type u_1} [inst : Fintype J] (z : J → ℝ),
+  (CHSH.Incidence.average J) z = (CHSH.Incidence.d J)⁻¹ * ∑ l, z l ^ 2
+@CHSH.Incidence.average_nonneg : ∀ {J : Type u_1} [inst : Fintype J] (z : J → ℝ), 0 ≤ (CHSH.Incidence.average J) z
+@CHSH.Incidence.envelope_apply : ∀ {J : Type u_1} [inst : Fintype J] (K : ℝ) (z : J → ℝ),
+  (CHSH.Incidence.envelope J K) z = (CHSH.Incidence.average J) z + K * (CHSH.Incidence.energy Finset.univ) z
+@CHSH.Incidence.envelope_nonneg : ∀ {J : Type u_1} [inst : Fintype J] {K : ℝ},
+  0 ≤ K → ∀ (z : J → ℝ), 0 ≤ (CHSH.Incidence.envelope J K) z
+@CHSH.Incidence.star_le : ∀ {J : Type u_1} [inst : Fintype J] (j : J) (z : J → ℝ),
+  ∑ l, (z j - z l) ^ 2 ≤ (CHSH.Incidence.energy Finset.univ) z
+@CHSH.Incidence.second_group : ∀ {e : ℝ},
+  0 < e → ∀ (x y : ℝ), e * (x + e⁻¹ * (y - x)) ^ 2 ≤ 2 * e * x ^ 2 + 2 * e⁻¹ * (x - y) ^ 2
+@CHSH.Incidence.list_le : ∀ {J : Type u_1} [inst : Fintype J] {e : ℝ},
+  0 < e →
+    ∀ (j : J) (z : J → ℝ),
+      ∑ h, (CHSH.Incidence.atom e j h) z ≤
+        (1 + 2 * CHSH.Incidence.d J * e) * z j ^ 2 + 3 * e⁻¹ * (CHSH.Incidence.energy Finset.univ) z
+@CHSH.Incidence.young : ∀ {e : ℝ}, 0 < e → ∀ (x y : ℝ), x ^ 2 ≤ (1 + e) * y ^ 2 + (1 + e⁻¹) * (x - y) ^ 2
+@CHSH.Incidence.coord_le : ∀ {J : Type u_1} [inst : Fintype J] {e : ℝ},
+  0 < e →
+    2 ≤ CHSH.Incidence.d J →
+      ∀ (j : J) (z : J → ℝ),
+        z j ^ 2 ≤
+          (1 + e) * (CHSH.Incidence.average J) z +
+            (1 + e⁻¹) * (CHSH.Incidence.d J)⁻¹ * (CHSH.Incidence.energy Finset.univ) z
+@CHSH.Incidence.Scale.d_pos : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J), 0 < CHSH.Incidence.d J
+@CHSH.Incidence.Scale.e_le : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J), s.e ≤ 1
+@CHSH.Incidence.Scale.K_pos : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J), 0 < s.K
+@CHSH.Incidence.Scale.one_le : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J), 1 ≤ s.scale
+@CHSH.Incidence.Scale.scale_le : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J), s.scale ≤ 2
+@CHSH.Incidence.Scale.factor : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J),
+  (1 + 2 * CHSH.Incidence.d J * s.e) * (1 + s.e) ≤ s.scale
+@CHSH.Incidence.Scale.tail_factor : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J),
+  (1 + 2 * CHSH.Incidence.d J * s.e) * ((1 + s.e⁻¹) * (CHSH.Incidence.d J)⁻¹) + 3 * s.e⁻¹ ≤ s.scale * s.K
+@CHSH.Incidence.Scale.frame_le : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J) (j : J) (z : J → ℝ),
+  ∑ h, (CHSH.Incidence.atom s.e j h) z ≤ s.scale * (CHSH.Incidence.envelope J s.K) z
+@CHSH.Incidence.Scale.block_le : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J) {G : Finset J},
+  G.Nonempty → ∀ (z : J → ℝ), (CHSH.Incidence.block s.e G) z ≤ s.scale * (CHSH.Incidence.envelope J s.K) z
+@CHSH.Incidence.plus_eq : ∀ {J : Type u_1} [inst : Fintype J] (Q : CHSH.Incidence.Form J),
+  CHSH.Incidence.plus Q = Q fun x => (√(CHSH.Incidence.d J))⁻¹
+@CHSH.Incidence.plus_nonneg : ∀ {J : Type u_1} [inst : Fintype J] {Q : CHSH.Incidence.Form J},
+  (∀ (z : J → ℝ), 0 ≤ Q z) → 0 ≤ CHSH.Incidence.plus Q
+@CHSH.Incidence.plus_of_sum : ∀ {J : Type u_1} [inst : Fintype J] {A : Type u_2} [inst_1 : Fintype A]
+  {f : A → CHSH.Incidence.Form J} {q : CHSH.Incidence.Form J},
+  (∀ (z : J → ℝ), ∑ a, (f a) z = q z) → ∑ a, CHSH.Incidence.plus (f a) = CHSH.Incidence.plus q
+@CHSH.Incidence.sum_axis : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J],
+  ∑ j, CHSH.Incidence.axis j = fun x => 1
+@CHSH.Incidence.weight_sub : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] (Q P : CHSH.Incidence.Form J),
+  CHSH.Incidence.weight (Q - P) = CHSH.Incidence.weight Q - CHSH.Incidence.weight P
+@CHSH.Incidence.weight_nonneg : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {Q : CHSH.Incidence.Form J}, (∀ (z : J → ℝ), 0 ≤ Q z) → 0 ≤ CHSH.Incidence.weight Q
+@CHSH.Incidence.cross_le : ∀ {J : Type u_1} {Q : CHSH.Incidence.Form J},
+  (∀ (z : J → ℝ), 0 ≤ Q z) → ∀ (x y : J → ℝ), 2 * ((QuadraticMap.associated Q) x) y ≤ Q x + Q y
+@CHSH.Incidence.plus_le_weight : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {Q : CHSH.Incidence.Form J},
+  (∀ (z : J → ℝ), 0 ≤ Q z) → 0 < CHSH.Incidence.d J → CHSH.Incidence.plus Q ≤ CHSH.Incidence.weight Q
+@CHSH.Incidence.Source.nonneg : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  (S : CHSH.Incidence.Source J) (z : J → ℝ), 0 ≤ S.gram z
+@CHSH.Incidence.variance : ∀ {J : Type u_1} (G : Finset J) (z : J → ℝ),
+  (CHSH.Incidence.energy G) z = 2 * (↑G.card * ∑ u ∈ G, z u ^ 2 - (∑ u ∈ G, z u) ^ 2)
+@CHSH.Incidence.block_one : ∀ {J : Type u_1} {G : Finset J} (e : ℝ),
+  G.Nonempty → ((CHSH.Incidence.block e G) fun x => 1) = 1
+@CHSH.Incidence.sum_sq_axis : ∀ {J : Type u_1} [inst : DecidableEq J] (G : Finset J) (j : J),
+  ∑ l ∈ G, CHSH.Incidence.axis j l ^ 2 = if j ∈ G then 1 else 0
+@CHSH.Incidence.energy_axis : ∀ {J : Type u_1} [inst : DecidableEq J] (G : Finset J) (j : J),
+  (CHSH.Incidence.energy G) (CHSH.Incidence.axis j) = if j ∈ G then 2 * (↑G.card - 1) else 0
+@CHSH.Incidence.block_axis : ∀ {J : Type u_1} [inst : DecidableEq J] (e : ℝ) (G : Finset J) (j : J),
+  (CHSH.Incidence.block e G) (CHSH.Incidence.axis j) =
+    if j ∈ G then (↑G.card)⁻¹ * (1 + 2 * (↑G.card - 1) * (e⁻¹ - 1)) else 0
+@CHSH.Incidence.envelope_axis : ∀ {J : Type u_1} [inst : DecidableEq J] [inst_1 : Fintype J] (K : ℝ) (j : J),
+  (CHSH.Incidence.envelope J K) (CHSH.Incidence.axis j) = (CHSH.Incidence.d J)⁻¹ + 2 * K * (CHSH.Incidence.d J - 1)
+@CHSH.Incidence.envelope_one : ∀ {J : Type u_1} [inst : Fintype J] (K : ℝ),
+  0 < CHSH.Incidence.d J → ((CHSH.Incidence.envelope J K) fun x => 1) = 1
+@CHSH.Incidence.envelope_pos : ∀ {J : Type u_1} [inst : Fintype J] {K : ℝ},
+  0 ≤ K → 0 < CHSH.Incidence.d J → ∀ (z : J → ℝ), z ≠ 0 → 0 < (CHSH.Incidence.envelope J K) z
+@CHSH.Incidence.Scale.p_pos : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J), 0 < s.p
+@CHSH.Incidence.Scale.mass_pos : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J), 0 < s.mass
+@CHSH.Incidence.Scale.gram_apply : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J) (z : J → ℝ),
+  s.gram z = s.mass * (CHSH.Incidence.envelope J s.K) z
+@CHSH.Incidence.Scale.gram_axis : ∀ {J : Type u_1} [inst : DecidableEq J] [inst_1 : Fintype J]
+  (s : CHSH.Incidence.Scale J) (j : J), s.gram (CHSH.Incidence.axis j) = (CHSH.Incidence.d J)⁻¹
+@CHSH.Incidence.Scale.gram_plus : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J),
+  CHSH.Incidence.plus s.gram = s.p
+@CHSH.Incidence.Scale.gram_unit : ∀ {J : Type u_1} [inst : DecidableEq J] [inst_1 : Fintype J]
+  (s : CHSH.Incidence.Scale J), CHSH.Incidence.weight s.gram = 1
+@CHSH.Incidence.Scale.effect_apply : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J) (t : ℝ)
+  (G : Finset J) (z : J → ℝ), (s.effect t G) z = s.mass * t * (CHSH.Incidence.block s.e G) z
+@CHSH.Incidence.Scale.effect_nonneg : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J) {t : ℝ},
+  0 ≤ t → ∀ (G : Finset J) (z : J → ℝ), 0 ≤ (s.effect t G) z
+@CHSH.Incidence.Scale.effect_plus : ∀ {J : Type u_1} [inst : Fintype J] (s : CHSH.Incidence.Scale J) (t : ℝ)
+  {G : Finset J}, G.Nonempty → CHSH.Incidence.plus (s.effect t G) = s.p * t
+@CHSH.Incidence.Scale.effect_axis : ∀ {J : Type u_1} [inst : DecidableEq J] [inst_1 : Fintype J]
+  (s : CHSH.Incidence.Scale J) (t : ℝ) (G : Finset J) (j : J),
+  (s.effect t G) (CHSH.Incidence.axis j) =
+    if j ∈ G then s.mass * t * ((↑G.card)⁻¹ * (1 + 2 * (↑G.card - 1) * (s.e⁻¹ - 1))) else 0
+@CHSH.Incidence.Scale.effect_off : ∀ {J : Type u_1} [inst : DecidableEq J] [inst_1 : Fintype J]
+  (s : CHSH.Incidence.Scale J) {G : Finset J} {j : J}, j ∉ G → ∀ (t : ℝ), (s.effect t G) (CHSH.Incidence.axis j) = 0
+@CHSH.Incidence.Scale.effect_on : ∀ {J : Type u_1} [inst : DecidableEq J] [inst_1 : Fintype J]
+  (s : CHSH.Incidence.Scale J) {G : Finset J} {j : J},
+  j ∈ G → ∀ {t : ℝ}, 0 ≤ t → s.p * t ≤ (s.effect t G) (CHSH.Incidence.axis j)
+'CHSH.Incidence.rankOne_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.coord_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.energy_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.block_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.block_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.atom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.atom_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.coef_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.split_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.filter_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.frame_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.average_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.average_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.envelope_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.envelope_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.star_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.second_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.list_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.coord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.d_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.e_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.K_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.scale_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.tail_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.frame_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.block_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.plus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.plus_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.plus_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.sum_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.weight_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.cross_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.plus_le_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Source.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.block_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.sum_sq_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.energy_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.block_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.envelope_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.envelope_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.envelope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.p_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.gram_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.gram_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.gram_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.gram_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.effect_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.effect_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.effect_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.effect_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.effect_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Incidence.Scale.effect_on' depends on axioms: [propext, Classical.choice, Quot.sound]

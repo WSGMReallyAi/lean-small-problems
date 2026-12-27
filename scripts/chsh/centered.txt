@@ -1,0 +1,1256 @@
+structure CHSH.Centered.Column.{u_1} (J : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  CHSH.Centered.Column.u.{u_1} : ℝ
+  CHSH.Centered.Column.w.{u_1} : J → ℝ
+  CHSH.Centered.Column.z.{u_1} : J → ℝ
+constructor:
+  CHSH.Centered.Column.mk.{u_1} {J : Type u_1} (u : ℝ) (w z : J → ℝ) : CHSH.Centered.Column.{u_1} J
+def CHSH.Centered.Column.Valid.{u_1} : {J : Type u_1} → [Fintype.{u_1} J] → CHSH.Centered.Column.{u_1} J → Prop :=
+fun {J} [Fintype.{u_1} J] A =>
+  (∀ (j : J), LE.le.{0} 0 (CHSH.Centered.Column.w.{u_1} A j)) ∧
+    Eq.{1} (∑ j, CHSH.Centered.Column.z.{u_1} A j) (CHSH.Centered.Column.u.{u_1} A) ∧
+      ∃ b,
+        (∀ (j : J), LE.le.{0} 0 (b j)) ∧
+          Eq.{1} (∑ j, b j) (CHSH.Centered.Column.u.{u_1} A) ∧
+            ∀ (j : J),
+              LE.le.{0} (HPow.hPow.{0, 0, 0} (CHSH.Centered.Column.z.{u_1} A j) 2)
+                (HMul.hMul.{0, 0, 0} (CHSH.Centered.Column.w.{u_1} A j) (b j))
+def CHSH.Centered.profile.{u_1, u_2} : {J : Type u_1} →
+  {I : Type u_2} →
+    [Fintype.{u_1} J] →
+      [DecidableEq.{u_1 + 1} J] → [Fintype.{u_2} I] → (I → CHSH.Centered.Column.{u_1} J) → Finset.{u_1} J → ℝ :=
+fun {J} {I} [Fintype.{u_1} J] [DecidableEq.{u_1 + 1} J] [Fintype.{u_2} I] A U =>
+  ∑ i, CHSH.Centered.Column.score.{u_1} (A i) U
+structure CHSH.Centered.Probe.{u_1, u_2} (J : Type u_1) (H : Type u_2) [Fintype.{u_1} J] [NormedAddCommGroup.{u_2} H]
+  [InnerProductSpace.{0, u_2} ℝ H] : Type (max u_1 u_2)
+number of parameters: 5
+fields:
+  CHSH.Centered.Probe.P.{u_1, u_2} : LinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℝ) H H
+  CHSH.Centered.Probe.Q.{u_1, u_2} : J → LinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℝ) H H
+  CHSH.Centered.Probe.idem.{u_1,
+    u_2} : ∀ (v : H),
+      Eq.{u_2 + 1} ((CHSH.Centered.Probe.P.{u_1, u_2} self) ((CHSH.Centered.Probe.P.{u_1, u_2} self) v))
+        ((CHSH.Centered.Probe.P.{u_1, u_2} self) v)
+  CHSH.Centered.Probe.symm.{u_1,
+    u_2} : ∀ (v w : H),
+      Eq.{1} (inner.{0, u_2} ℝ ((CHSH.Centered.Probe.P.{u_1, u_2} self) v) w)
+        (inner.{0, u_2} ℝ v ((CHSH.Centered.Probe.P.{u_1, u_2} self) w))
+  CHSH.Centered.Probe.idemQ.{u_1,
+    u_2} : ∀ (j : J) (v : H),
+      Eq.{u_2 + 1} ((CHSH.Centered.Probe.Q.{u_1, u_2} self j) ((CHSH.Centered.Probe.Q.{u_1, u_2} self j) v))
+        ((CHSH.Centered.Probe.Q.{u_1, u_2} self j) v)
+  CHSH.Centered.Probe.symmQ.{u_1,
+    u_2} : ∀ (j : J) (v w : H),
+      Eq.{1} (inner.{0, u_2} ℝ ((CHSH.Centered.Probe.Q.{u_1, u_2} self j) v) w)
+        (inner.{0, u_2} ℝ v ((CHSH.Centered.Probe.Q.{u_1, u_2} self j) w))
+  CHSH.Centered.Probe.total.{u_1, u_2} : ∀ (v : H), Eq.{u_2 + 1} (∑ j, (CHSH.Centered.Probe.Q.{u_1, u_2} self j) v) v
+constructor:
+  CHSH.Centered.Probe.mk.{u_1, u_2} {J : Type u_1} {H : Type u_2} [Fintype.{u_1} J] [NormedAddCommGroup.{u_2} H]
+    [InnerProductSpace.{0, u_2} ℝ H] (P : LinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℝ) H H)
+    (Q : J → LinearMap.{0, 0, u_2, u_2} (RingHom.id.{0} ℝ) H H) (idem : ∀ (v : H), Eq.{u_2 + 1} (P (P v)) (P v))
+    (symm : ∀ (v w : H), Eq.{1} (inner.{0, u_2} ℝ (P v) w) (inner.{0, u_2} ℝ v (P w)))
+    (idemQ : ∀ (j : J) (v : H), Eq.{u_2 + 1} ((Q j) ((Q j) v)) ((Q j) v))
+    (symmQ : ∀ (j : J) (v w : H), Eq.{1} (inner.{0, u_2} ℝ ((Q j) v) w) (inner.{0, u_2} ℝ v ((Q j) w)))
+    (total : ∀ (v : H), Eq.{u_2 + 1} (∑ j, (Q j) v) v) : CHSH.Centered.Probe.{u_1, u_2} J H
+structure CHSH.Centered.Strategy.{u_3, u_4, u_5, u_6} (J : Type u_3) (H : Type u_4) (X : Type u_5) (A : X → Type u_6)
+  [Fintype.{u_3} J] [NormedAddCommGroup.{u_4} H] [InnerProductSpace.{0, u_4} ℝ H] [(x : X) → Fintype.{u_6} (A x)] :
+  Type (max (max (max u_3 u_4) u_5) u_6)
+number of parameters: 8
+fields:
+  CHSH.Centered.Strategy.B.{u_3, u_4, u_5, u_6} : CHSH.Centered.Probe.{u_3, u_4} J H
+  CHSH.Centered.Strategy.state.{u_3, u_4, u_5, u_6} : H
+  CHSH.Centered.Strategy.unit.{u_3, u_4, u_5,
+    u_6} : Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_4} (CHSH.Centered.Strategy.state.{u_3, u_4, u_5, u_6} self)) 2) 1
+  CHSH.Centered.Strategy.op.{u_3, u_4, u_5, u_6} : (x : X) → A x → LinearMap.{0, 0, u_4, u_4} (RingHom.id.{0} ℝ) H H
+  CHSH.Centered.Strategy.complete.{u_3, u_4, u_5,
+    u_6} : ∀ (x : X) (v w : H),
+      Eq.{1}
+        (∑ a,
+          inner.{0, u_4} ℝ ((CHSH.Centered.Strategy.op.{u_3, u_4, u_5, u_6} self x a) v)
+            ((CHSH.Centered.Strategy.op.{u_3, u_4, u_5, u_6} self x a) w))
+        (inner.{0, u_4} ℝ v w)
+  CHSH.Centered.Strategy.commP.{u_3, u_4, u_5,
+    u_6} : ∀ (x : X) (a : A x) (v : H),
+      Eq.{u_4 + 1}
+        ((CHSH.Centered.Strategy.op.{u_3, u_4, u_5, u_6} self x a)
+          ((CHSH.Centered.Probe.P.{u_3, u_4} (CHSH.Centered.Strategy.B.{u_3, u_4, u_5, u_6} self)) v))
+        ((CHSH.Centered.Probe.P.{u_3, u_4} (CHSH.Centered.Strategy.B.{u_3, u_4, u_5, u_6} self))
+          ((CHSH.Centered.Strategy.op.{u_3, u_4, u_5, u_6} self x a) v))
+  CHSH.Centered.Strategy.commQ.{u_3, u_4, u_5,
+    u_6} : ∀ (x : X) (a : A x) (j : J) (v : H),
+      Eq.{u_4 + 1}
+        ((CHSH.Centered.Strategy.op.{u_3, u_4, u_5, u_6} self x a)
+          ((CHSH.Centered.Probe.Q.{u_3, u_4} (CHSH.Centered.Strategy.B.{u_3, u_4, u_5, u_6} self) j) v))
+        ((CHSH.Centered.Probe.Q.{u_3, u_4} (CHSH.Centered.Strategy.B.{u_3, u_4, u_5, u_6} self) j)
+          ((CHSH.Centered.Strategy.op.{u_3, u_4, u_5, u_6} self x a) v))
+constructor:
+  CHSH.Centered.Strategy.mk.{u_3, u_4, u_5, u_6} {J : Type u_3} {H : Type u_4} {X : Type u_5} {A : X → Type u_6}
+    [Fintype.{u_3} J] [NormedAddCommGroup.{u_4} H] [InnerProductSpace.{0, u_4} ℝ H] [(x : X) → Fintype.{u_6} (A x)]
+    (B : CHSH.Centered.Probe.{u_3, u_4} J H) (state : H) (unit : Eq.{1} (HPow.hPow.{0, 0, 0} (norm.{u_4} state) 2) 1)
+    (op : (x : X) → A x → LinearMap.{0, 0, u_4, u_4} (RingHom.id.{0} ℝ) H H)
+    (complete : ∀ (x : X) (v w : H), Eq.{1} (∑ a, inner.{0, u_4} ℝ ((op x a) v) ((op x a) w)) (inner.{0, u_4} ℝ v w))
+    (commP :
+      ∀ (x : X) (a : A x) (v : H),
+        Eq.{u_4 + 1} ((op x a) ((CHSH.Centered.Probe.P.{u_3, u_4} B) v))
+          ((CHSH.Centered.Probe.P.{u_3, u_4} B) ((op x a) v)))
+    (commQ :
+      ∀ (x : X) (a : A x) (j : J) (v : H),
+        Eq.{u_4 + 1} ((op x a) ((CHSH.Centered.Probe.Q.{u_3, u_4} B j) v))
+          ((CHSH.Centered.Probe.Q.{u_3, u_4} B j) ((op x a) v))) :
+    CHSH.Centered.Strategy.{u_3, u_4, u_5, u_6} J H X A
+def CHSH.Centered.Column.Active.{u_1} : {J : Type u_1} → [Fintype.{u_1} J] → CHSH.Centered.Column.{u_1} J → Prop :=
+fun {J} [Fintype.{u_1} J] A =>
+  LT.lt.{0} 0 (CHSH.Centered.Column.u.{u_1} A) ∧
+    LT.lt.{0} (CHSH.Centered.Column.u.{u_1} A) (CHSH.Centered.Column.mass.{u_1} A) ∧
+      ∀ (j : J), ∃ k, Ne.{u_1 + 1} k j ∧ LT.lt.{0} 0 (CHSH.Centered.Column.w.{u_1} A k)
+structure CHSH.Centered.Edge.{u_4} (J : Type u_4) [Fintype.{u_4} J] : Type u_4
+number of parameters: 2
+fields:
+  CHSH.Centered.Edge.target.{u_4} : CHSH.Centered.Column.{u_4} J
+  CHSH.Centered.Edge.ratio.{u_4} : J → ℝ
+  CHSH.Centered.Edge.weights.{u_4} : ∀ (j : J),
+      LE.le.{0} 0 (CHSH.Centered.Column.w.{u_4} (CHSH.Centered.Edge.target.{u_4} self) j)
+  CHSH.Centered.Edge.center.{u_4} : ∀ (j : J),
+      Eq.{1} (CHSH.Centered.Column.z.{u_4} (CHSH.Centered.Edge.target.{u_4} self) j)
+        (HMul.hMul.{0, 0, 0} (CHSH.Centered.Edge.ratio.{u_4} self j)
+          (CHSH.Centered.Column.w.{u_4} (CHSH.Centered.Edge.target.{u_4} self) j))
+  CHSH.Centered.Edge.total.{u_4} : Eq.{1} (∑ j, CHSH.Centered.Column.z.{u_4} (CHSH.Centered.Edge.target.{u_4} self) j)
+      (CHSH.Centered.Column.u.{u_4} (CHSH.Centered.Edge.target.{u_4} self))
+  CHSH.Centered.Edge.energy.{u_4} : Eq.{1}
+      (∑ j,
+        HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (CHSH.Centered.Edge.ratio.{u_4} self j) 2)
+          (CHSH.Centered.Column.w.{u_4} (CHSH.Centered.Edge.target.{u_4} self) j))
+      (CHSH.Centered.Column.u.{u_4} (CHSH.Centered.Edge.target.{u_4} self))
+  CHSH.Centered.Edge.inner.{u_4} : CHSH.Centered.Column.InnerRow.{u_4} (CHSH.Centered.Edge.target.{u_4} self)
+constructor:
+  CHSH.Centered.Edge.mk.{u_4} {J : Type u_4} [Fintype.{u_4} J] (target : CHSH.Centered.Column.{u_4} J) (ratio : J → ℝ)
+    (weights : ∀ (j : J), LE.le.{0} 0 (CHSH.Centered.Column.w.{u_4} target j))
+    (center :
+      ∀ (j : J),
+        Eq.{1} (CHSH.Centered.Column.z.{u_4} target j)
+          (HMul.hMul.{0, 0, 0} (ratio j) (CHSH.Centered.Column.w.{u_4} target j)))
+    (total : Eq.{1} (∑ j, CHSH.Centered.Column.z.{u_4} target j) (CHSH.Centered.Column.u.{u_4} target))
+    (energy :
+      Eq.{1} (∑ j, HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} (ratio j) 2) (CHSH.Centered.Column.w.{u_4} target j))
+        (CHSH.Centered.Column.u.{u_4} target))
+    (inner : CHSH.Centered.Column.InnerRow.{u_4} target) : CHSH.Centered.Edge.{u_4} J
+inductive CHSH.Centered.Axis : Type
+number of parameters: 0
+constructors:
+CHSH.Centered.Axis.m : CHSH.Centered.Axis
+CHSH.Centered.Axis.x : CHSH.Centered.Axis
+CHSH.Centered.Axis.y : CHSH.Centered.Axis
+def CHSH.Centered.point : ℝ → ℝ → ℝ → CHSH.Centered.Point :=
+fun a b c x =>
+  match x with
+  | CHSH.Centered.Axis.m => a
+  | CHSH.Centered.Axis.x => b
+  | CHSH.Centered.Axis.y => c
+structure CHSH.Centered.Square (p : CHSH.Centered.Point) : Prop
+number of parameters: 1
+fields:
+  CHSH.Centered.Square.x0 : LE.le.{0} 0 (p CHSH.Centered.Axis.x)
+  CHSH.Centered.Square.y0 : LE.le.{0} 0 (p CHSH.Centered.Axis.y)
+  CHSH.Centered.Square.x1 : LE.le.{0} (p CHSH.Centered.Axis.x) (p CHSH.Centered.Axis.m)
+  CHSH.Centered.Square.y1 : LE.le.{0} (p CHSH.Centered.Axis.y) (p CHSH.Centered.Axis.m)
+constructor:
+  CHSH.Centered.Square.mk {p : CHSH.Centered.Point} (x0 : LE.le.{0} 0 (p CHSH.Centered.Axis.x))
+    (y0 : LE.le.{0} 0 (p CHSH.Centered.Axis.y)) (x1 : LE.le.{0} (p CHSH.Centered.Axis.x) (p CHSH.Centered.Axis.m))
+    (y1 : LE.le.{0} (p CHSH.Centered.Axis.y) (p CHSH.Centered.Axis.m)) : CHSH.Centered.Square p
+def CHSH.Centered.cost.{u_1} : {I : Type u_1} → [Fintype.{u_1} I] → (I → CHSH.Centered.Point) → ℝ :=
+fun {I} [Fintype.{u_1} I] d =>
+  max.{0}
+    (HAdd.hAdd.{0, 0, 0} (CHSH.Centered.peak.{u_1} fun i => d i CHSH.Centered.Axis.x)
+      (CHSH.Centered.peak.{u_1} fun i => HSub.hSub.{0, 0, 0} (d i CHSH.Centered.Axis.m) (d i CHSH.Centered.Axis.x)))
+    (HAdd.hAdd.{0, 0, 0} (CHSH.Centered.peak.{u_1} fun i => d i CHSH.Centered.Axis.y)
+      (CHSH.Centered.peak.{u_1} fun i => HSub.hSub.{0, 0, 0} (d i CHSH.Centered.Axis.m) (d i CHSH.Centered.Axis.y)))
+def CHSH.Centered.Covers.{u_1} : {I : Type u_1} → (I → CHSH.Centered.Point) → CHSH.Centered.Point → Prop :=
+fun {I} d q => CHSH.Centered.Square q ∧ ∀ (i : I), CHSH.Centered.Square (HSub.hSub.{0, 0, 0} q (d i))
+def CHSH.Centered.reservoir.{u_1} : {I : Type u_1} →
+  [Fintype.{u_1} I] → (I → CHSH.Centered.Point) → ℝ → CHSH.Centered.Point :=
+fun {I} [Fintype.{u_1} I] d t =>
+  CHSH.Centered.point t (CHSH.Centered.peak.{u_1} fun i => d i CHSH.Centered.Axis.x)
+    (CHSH.Centered.peak.{u_1} fun i => d i CHSH.Centered.Axis.y)
+structure CHSH.Centered.Demand.{u_2} {J : Type u_2} [Fintype.{u_2} J] (l : J) : Type u_2
+number of parameters: 3
+fields:
+  CHSH.Centered.Demand.edge.{u_2} : CHSH.Centered.Edge.{u_2} J
+  CHSH.Centered.Demand.r.{u_2} : ℝ
+  CHSH.Centered.Demand.s.{u_2} : ℝ
+  CHSH.Centered.Demand.ne.{u_2} : Ne.{1} (CHSH.Centered.Demand.r.{u_2} self) (CHSH.Centered.Demand.s.{u_2} self)
+  CHSH.Centered.Demand.head.{u_2} : Eq.{1} (CHSH.Centered.Edge.ratio.{u_2} (CHSH.Centered.Demand.edge.{u_2} self) l)
+      (CHSH.Centered.Demand.r.{u_2} self)
+  CHSH.Centered.Demand.tail.{u_2} : ∀ (k : J),
+      Ne.{u_2 + 1} k l →
+        Eq.{1} (CHSH.Centered.Edge.ratio.{u_2} (CHSH.Centered.Demand.edge.{u_2} self) k)
+          (CHSH.Centered.Demand.s.{u_2} self)
+  CHSH.Centered.Demand.pos.{u_2} : LT.lt.{0} 0
+      (HDiv.hDiv.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (CHSH.Centered.Demand.r.{u_2} self)
+          (HSub.hSub.{0, 0, 0} 1 (CHSH.Centered.Demand.s.{u_2} self)))
+        (HSub.hSub.{0, 0, 0} (CHSH.Centered.Demand.r.{u_2} self) (CHSH.Centered.Demand.s.{u_2} self)))
+  CHSH.Centered.Demand.lt.{u_2} : LT.lt.{0}
+      (HDiv.hDiv.{0, 0, 0}
+        (HMul.hMul.{0, 0, 0} (CHSH.Centered.Demand.r.{u_2} self)
+          (HSub.hSub.{0, 0, 0} 1 (CHSH.Centered.Demand.s.{u_2} self)))
+        (HSub.hSub.{0, 0, 0} (CHSH.Centered.Demand.r.{u_2} self) (CHSH.Centered.Demand.s.{u_2} self)))
+      1
+constructor:
+  CHSH.Centered.Demand.mk.{u_2} {J : Type u_2} [Fintype.{u_2} J] {l : J} (edge : CHSH.Centered.Edge.{u_2} J) (r s : ℝ)
+    (ne : Ne.{1} r s) (head : Eq.{1} (CHSH.Centered.Edge.ratio.{u_2} edge l) r)
+    (tail : ∀ (k : J), Ne.{u_2 + 1} k l → Eq.{1} (CHSH.Centered.Edge.ratio.{u_2} edge k) s)
+    (pos :
+      LT.lt.{0} 0 (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} r (HSub.hSub.{0, 0, 0} 1 s)) (HSub.hSub.{0, 0, 0} r s)))
+    (lt :
+      LT.lt.{0} (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} r (HSub.hSub.{0, 0, 0} 1 s)) (HSub.hSub.{0, 0, 0} r s)) 1) :
+    CHSH.Centered.Demand.{u_2} l
+def CHSH.Centered.Demand.angle.{u_1} : {J : Type u_1} →
+  [inst : Fintype.{u_1} J] → {l : J} → CHSH.Centered.Demand.{u_1} l → ℝ :=
+fun {J} [Fintype.{u_1} J] {l} d =>
+  HDiv.hDiv.{0, 0, 0}
+    (HMul.hMul.{0, 0, 0} (CHSH.Centered.Demand.r.{u_1} d) (HSub.hSub.{0, 0, 0} 1 (CHSH.Centered.Demand.s.{u_1} d)))
+    (HSub.hSub.{0, 0, 0} (CHSH.Centered.Demand.r.{u_1} d) (CHSH.Centered.Demand.s.{u_1} d))
+def CHSH.Centered.Demand.need.{u_1} : {J : Type u_1} →
+  [inst : Fintype.{u_1} J] → {l : J} → CHSH.Centered.Demand.{u_1} l → ℝ → J → CHSH.Centered.Point :=
+fun {J} [Fintype.{u_1} J] {l} d c j =>
+  ite.{1} (Eq.{1} (CHSH.Centered.Demand.angle.{u_1} d) c)
+    (CHSH.Centered.ray c (CHSH.Centered.Demand.s.{u_1} d)
+      (CHSH.Centered.Column.w.{u_1} (CHSH.Centered.Edge.target.{u_1} (CHSH.Centered.Demand.edge.{u_1} d)) j))
+    0
+def CHSH.Centered.Strategy.Fits.{u_1, u_2, u_3, u_4} : {J : Type u_1} →
+  [inst : Fintype.{u_1} J] →
+    {H : Type u_2} →
+      {X : Type u_3} →
+        [inst_1 : NormedAddCommGroup.{u_2} H] →
+          [inst_2 : InnerProductSpace.{0, u_2} ℝ H] →
+            {A : X → Type u_4} →
+              [inst_3 : (x : X) → Fintype.{u_4} (A x)] →
+                {l : J} →
+                  CHSH.Centered.Strategy.{u_1, u_2, u_3, u_4} J H X A →
+                    [DecidableEq.{u_1 + 1} J] → X → X → CHSH.Centered.Demand.{u_1} l → Prop :=
+fun {J} [Fintype.{u_1} J] {H} {X} [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H] {A}
+    [(x : X) → Fintype.{u_4} (A x)] {l} S [DecidableEq.{u_1 + 1} J] o i d =>
+  ∀ (U : Finset.{u_1} J),
+    Eq.{1}
+      (HSub.hSub.{0, 0, 0} (CHSH.Centered.visible.{u_1, u_4} (CHSH.Centered.Strategy.col.{u_1, u_2, u_3, u_4} S i) U)
+        (CHSH.Centered.visible.{u_1, u_4} (CHSH.Centered.Strategy.col.{u_1, u_2, u_3, u_4} S o) U))
+      (CHSH.Centered.Column.score.{u_1} (CHSH.Centered.Edge.target.{u_1} (CHSH.Centered.Demand.edge.{u_1} d)) U)
+def CHSH.Centered.Strategy.Calibrates.{u_1, u_2, u_3, u_4} : {J : Type u_1} →
+  [inst : Fintype.{u_1} J] →
+    {H : Type u_2} →
+      {X : Type u_3} →
+        [inst_1 : NormedAddCommGroup.{u_2} H] →
+          [inst_2 : InnerProductSpace.{0, u_2} ℝ H] →
+            {A : X → Type u_4} →
+              [inst_3 : (x : X) → Fintype.{u_4} (A x)] →
+                CHSH.Centered.Strategy.{u_1, u_2, u_3, u_4} J H X A → [DecidableEq.{u_1 + 1} J] → X → Prop :=
+fun {J} [Fintype.{u_1} J] {H} {X} [NormedAddCommGroup.{u_2} H] [InnerProductSpace.{0, u_2} ℝ H] {A}
+    [(x : X) → Fintype.{u_4} (A x)] S [DecidableEq.{u_1 + 1} J] o =>
+  ∀ (j : J),
+    Eq.{1}
+      (HAdd.hAdd.{0, 0, 0}
+        (CHSH.Centered.visible.{u_1, u_4} (CHSH.Centered.Strategy.col.{u_1, u_2, u_3, u_4} S o)
+          (singleton.{u_1, u_1} j))
+        (CHSH.Centered.visible.{u_1, u_4} (CHSH.Centered.Strategy.col.{u_1, u_2, u_3, u_4} S o)
+          (compl.{u_1} (singleton.{u_1, u_1} j))))
+      (CHSH.Centered.Column.u.{u_1}
+        (CHSH.Centered.Column.whole.{u_1, u_4} (CHSH.Centered.Strategy.col.{u_1, u_2, u_3, u_4} S o)))
+def CHSH.Centered.angles.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} →
+    [inst : Fintype.{u_2} J] → [Fintype.{u_1} I] → {l : J} → (I → CHSH.Centered.Demand.{u_2} l) → Finset.{0} ℝ :=
+fun {I} {J} [Fintype.{u_2} J] [Fintype.{u_1} I] {l} d =>
+  Finset.image.{u_1, 0} (fun i => CHSH.Centered.Demand.angle.{u_2} (d i)) Finset.univ.{u_1}
+def CHSH.Centered.totalCost.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} →
+    [inst : Fintype.{u_2} J] →
+      [Fintype.{u_1} I] → {l : J} → (I → CHSH.Centered.Demand.{u_2} l) → [DecidableEq.{u_2 + 1} J] → ℝ :=
+fun {I} {J} [Fintype.{u_2} J] [Fintype.{u_1} I] {l} d [DecidableEq.{u_2 + 1} J] =>
+  ∑ c ∈ CHSH.Centered.angles.{u_1, u_2} d,
+    ∑ j ∈ Finset.erase.{u_2} Finset.univ.{u_2} l,
+      CHSH.Centered.cost.{u_1} fun i => CHSH.Centered.Demand.need.{u_2} (d i) c j
+def CHSH.Centered.Allocation.{u_1, u_2} : {I : Type u_1} →
+  {J : Type u_2} →
+    [inst : Fintype.{u_2} J] →
+      [Fintype.{u_1} I] →
+        {l : J} →
+          (I → CHSH.Centered.Demand.{u_2} l) → [DecidableEq.{u_2 + 1} J] → (ℝ → J → CHSH.Centered.Point) → Prop :=
+fun {I} {J} [Fintype.{u_2} J] [Fintype.{u_1} I] {l} d [DecidableEq.{u_2 + 1} J] q =>
+  LE.le.{0}
+      (∑ c ∈ CHSH.Centered.angles.{u_1, u_2} d,
+        ∑ j ∈ Finset.erase.{u_2} Finset.univ.{u_2} l, q c j CHSH.Centered.Axis.m)
+      1 ∧
+    ∀ (c : ℝ),
+      Membership.mem.{0, 0} (CHSH.Centered.angles.{u_1, u_2} d) c →
+        ∀ (j : J),
+          Ne.{u_2 + 1} j l → CHSH.Centered.Covers.{u_1} (fun i => CHSH.Centered.Demand.need.{u_2} (d i) c j) (q c j)
+structure CHSH.Centered.Frames.{u_1, u_2, u_3, u_4, u_5, u_6} (J : Type u_1) (K : Type u_2) (A : Type u_3)
+  (T : Type u_4) (X : Type u_5) (R : Type u_6) [Fintype.{u_1} J] [Fintype.{u_2} K] [Fintype.{u_3} A] [Fintype.{u_4} T] :
+  Type (max (max (max (max (max u_1 u_2) u_3) u_4) u_5) u_6)
+number of parameters: 10
+fields:
+  CHSH.Centered.Frames.ref.{u_1, u_2, u_3, u_4, u_5, u_6} : X
+  CHSH.Centered.Frames.partner.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : K → CHSH.Centered.Probe.{u_1, u_4} J (CHSH.Centered.Space.{u_4} T)
+  CHSH.Centered.Frames.vec.{u_1, u_2, u_3, u_4, u_5, u_6} : K → X → CHSH.Centered.Bundle.Plane.{u_3, u_4} A T
+  CHSH.Centered.Frames.lab.{u_1, u_2, u_3, u_4, u_5, u_6} : K → X → A → R
+  CHSH.Centered.Frames.gram.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : ∀ (k : K) (x : X) (s t : T),
+      Eq.{1}
+        (inner.{0, u_3} ℝ
+          (CHSH.Centered.Bundle.col.{u_3, u_4}
+            (CHSH.Centered.Frames.vec.{u_1, u_2, u_3, u_4, u_5, u_6} self k
+              (CHSH.Centered.Frames.ref.{u_1, u_2, u_3, u_4, u_5, u_6} self))
+            s)
+          (CHSH.Centered.Bundle.col.{u_3, u_4}
+            (CHSH.Centered.Frames.vec.{u_1, u_2, u_3, u_4, u_5, u_6} self k
+              (CHSH.Centered.Frames.ref.{u_1, u_2, u_3, u_4, u_5, u_6} self))
+            t))
+        (inner.{0, u_3} ℝ
+          (CHSH.Centered.Bundle.col.{u_3, u_4} (CHSH.Centered.Frames.vec.{u_1, u_2, u_3, u_4, u_5, u_6} self k x) s)
+          (CHSH.Centered.Bundle.col.{u_3, u_4} (CHSH.Centered.Frames.vec.{u_1, u_2, u_3, u_4, u_5, u_6} self k x) t))
+  CHSH.Centered.Frames.unit.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : Eq.{1}
+      (∑ k,
+        HPow.hPow.{0, 0, 0}
+          (norm.{max u_3 u_4}
+            (CHSH.Centered.Frames.vec.{u_1, u_2, u_3, u_4, u_5, u_6} self k
+              (CHSH.Centered.Frames.ref.{u_1, u_2, u_3, u_4, u_5, u_6} self)))
+          2)
+      1
+constructor:
+  CHSH.Centered.Frames.mk.{u_1, u_2, u_3, u_4, u_5, u_6} {J : Type u_1} {K : Type u_2} {A : Type u_3} {T : Type u_4}
+    {X : Type u_5} {R : Type u_6} [Fintype.{u_1} J] [Fintype.{u_2} K] [Fintype.{u_3} A] [Fintype.{u_4} T] (ref : X)
+    (partner : K → CHSH.Centered.Probe.{u_1, u_4} J (CHSH.Centered.Space.{u_4} T))
+    (vec : K → X → CHSH.Centered.Bundle.Plane.{u_3, u_4} A T) (lab : K → X → A → R)
+    (gram :
+      ∀ (k : K) (x : X) (s t : T),
+        Eq.{1}
+          (inner.{0, u_3} ℝ (CHSH.Centered.Bundle.col.{u_3, u_4} (vec k ref) s)
+            (CHSH.Centered.Bundle.col.{u_3, u_4} (vec k ref) t))
+          (inner.{0, u_3} ℝ (CHSH.Centered.Bundle.col.{u_3, u_4} (vec k x) s)
+            (CHSH.Centered.Bundle.col.{u_3, u_4} (vec k x) t)))
+    (unit : Eq.{1} (∑ k, HPow.hPow.{0, 0, 0} (norm.{max u_3 u_4} (vec k ref)) 2) 1) :
+    CHSH.Centered.Frames.{u_1, u_2, u_3, u_4, u_5, u_6} J K A T X R
+def CHSH.Centered.Frames.U.{u_1, u_2, u_3, u_4, u_5, u_6} : {J : Type u_1} →
+  {K : Type u_2} →
+    {A : Type u_3} →
+      {T : Type u_4} →
+        {X : Type u_5} →
+          {R : Type u_6} →
+            [inst : Fintype.{u_1} J] →
+              [inst_1 : Fintype.{u_2} K] →
+                [inst_2 : Fintype.{u_3} A] →
+                  [inst_3 : Fintype.{u_4} T] →
+                    CHSH.Centered.Frames.{u_1, u_2, u_3, u_4, u_5, u_6} J K A T X R →
+                      K → X → CHSH.Centered.Bundle.Rotation.{u_3} A :=
+fun {J} {K} {A} {T} {X} {R} [Fintype.{u_1} J] [Fintype.{u_2} K] [Fintype.{u_3} A] [Fintype.{u_4} T] f k x =>
+  Exists.choose.{u_3 + 1} ⋯
+structure CHSH.Centered.Tilt (c : ℝ) : Type
+number of parameters: 1
+fields:
+  CHSH.Centered.Tilt.a : ℝ
+  CHSH.Centered.Tilt.b : ℝ
+  CHSH.Centered.Tilt.apos : LT.lt.{0} 0 self.a
+  CHSH.Centered.Tilt.bpos : LT.lt.{0} 0 self.b
+  CHSH.Centered.Tilt.aa : Eq.{1} (HPow.hPow.{0, 0, 0} self.a 2) c
+  CHSH.Centered.Tilt.bb : Eq.{1} (HPow.hPow.{0, 0, 0} self.b 2) (HSub.hSub.{0, 0, 0} 1 c)
+constructor:
+  CHSH.Centered.Tilt.mk {c : ℝ} (a b : ℝ) (apos : LT.lt.{0} 0 a) (bpos : LT.lt.{0} 0 b)
+    (aa : Eq.{1} (HPow.hPow.{0, 0, 0} a 2) c) (bb : Eq.{1} (HPow.hPow.{0, 0, 0} b 2) (HSub.hSub.{0, 0, 0} 1 c)) :
+    CHSH.Centered.Tilt c
+structure CHSH.Centered.Band : Type
+number of parameters: 0
+fields:
+  CHSH.Centered.Band.l : ℝ
+  CHSH.Centered.Band.r : ℝ
+  CHSH.Centered.Band.ok : LE.le.{0} self.l self.r
+constructor:
+  CHSH.Centered.Band.mk (l r : ℝ) (ok : LE.le.{0} l r) : CHSH.Centered.Band
+def CHSH.Centered.Band.Pinned : CHSH.Centered.Band → Prop :=
+fun I => LE.le.{0} (HPow.hPow.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 I.mid) 2) I.width
+@CHSH.Centered.Column.valid_zero : ∀ {J : Type u_1} [inst : Fintype J], (CHSH.Centered.Column.zero J).Valid
+@CHSH.Centered.Column.Valid.nonneg : ∀ {J : Type u_1} [inst : Fintype J] {A : CHSH.Centered.Column J}, A.Valid → 0 ≤ A.u
+@CHSH.Centered.Column.Valid.bound : ∀ {J : Type u_1} [inst : Fintype J] {A : CHSH.Centered.Column J},
+  A.Valid → A.u ≤ A.mass
+@CHSH.Centered.Column.Valid.merge : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : Fintype I]
+  {A : I → CHSH.Centered.Column J}, (∀ (i : I), (A i).Valid) → (CHSH.Centered.Column.whole A).Valid
+@CHSH.Centered.Column.Valid.scale : ∀ {J : Type u_1} [inst : Fintype J] {A : CHSH.Centered.Column J},
+  A.Valid → ∀ {t : ℝ}, 0 ≤ t → (A.scale t).Valid
+@CHSH.Centered.Column.Valid.off : ∀ {J : Type u_1} [inst : Fintype J] {A : CHSH.Centered.Column J},
+  A.Valid → ∀ {j : J}, A.w j = 0 → A.z j = 0
+@CHSH.Centered.Column.Valid.zero_z : ∀ {J : Type u_1} [inst : Fintype J] {A : CHSH.Centered.Column J},
+  A.Valid → A.u = 0 → ∀ (j : J), A.z j = 0
+@CHSH.Centered.Column.aux_slack : ∀ {w z b : ℝ}, 0 ≤ w → 0 ≤ b → z ^ 2 ≤ w * b → 0 ≤ w - 2 * z + b
+@CHSH.Centered.Column.Valid.flip : ∀ {J : Type u_1} [inst : Fintype J] {A : CHSH.Centered.Column J},
+  A.Valid → A.flip.Valid
+@CHSH.Centered.Column.score_scale : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  (A : CHSH.Centered.Column J) {t : ℝ}, 0 ≤ t → ∀ (U : Finset J), (A.scale t).score U = t * A.score U
+@CHSH.Centered.Column.score_zero : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] (U : Finset J),
+  (CHSH.Centered.Column.zero J).score U = 0
+@CHSH.Centered.diff_bound : ∀ {a b x y t : ℝ},
+  0 < a → 0 < b → b * x ^ 2 + a * y ^ 2 ≤ a * b * t → (x - y) ^ 2 ≤ (a + b) * t
+@CHSH.Centered.half_pin : ∀ {a b u c k : ℝ},
+  0 ≤ a →
+    0 ≤ u →
+      u ≤ b →
+        0 ≤ k →
+          k ≤ u →
+            c ^ 2 ≤ a * k →
+              (u - c) ^ 2 ≤ b * (u - k) →
+                (-c - (max 0 (u - a) - (u - c))) ^ 2 ≤ (a + b) * (c - (max 0 (u - a) - (u - c)))
+@CHSH.Centered.paired_pin : ∀ {a b u c k : ℝ},
+  0 ≤ a →
+    0 ≤ b →
+      0 ≤ u →
+        u ≤ a + b →
+          0 ≤ k →
+            k ≤ u →
+              c ^ 2 ≤ a * k →
+                (u - c) ^ 2 ≤ b * (u - k) →
+                  have l := max 0 (u - b) - c;
+                  have r := max 0 (u - a) - (u - c);
+                  (l - r) ^ 2 ≤ (a + b) * (-l - r)
+@CHSH.Centered.Column.Valid.cut : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J},
+  A.Valid →
+    ∀ (U : Finset J),
+      A.score U = max 0 (A.u - ∑ j ∈ Uᶜ, A.w j) - ∑ j ∈ U, A.z j ∧
+        A.score Uᶜ = max 0 (A.u - ∑ j ∈ U, A.w j) - (A.u - ∑ j ∈ U, A.z j)
+@CHSH.Centered.Column.Valid.width : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J},
+  A.Valid →
+    ∀ (U : Finset J), -A.score U - A.score Uᶜ = min (min A.u (A.mass - A.u)) (min (∑ j ∈ U, A.w j) (∑ j ∈ Uᶜ, A.w j))
+@CHSH.Centered.Column.Valid.width_nonneg : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J}, A.Valid → ∀ (U : Finset J), 0 ≤ -A.score U - A.score Uᶜ
+@CHSH.Centered.Column.Valid.pin : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J},
+  A.Valid → ∀ (U : Finset J), (A.score U - A.score Uᶜ) ^ 2 ≤ A.mass * (-A.score U - A.score Uᶜ)
+@CHSH.Centered.aggregate_pin : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : Fintype I] {A : I → CHSH.Centered.Column J},
+  (∀ (i : I), (A i).Valid) →
+    ∀ (U : Finset J),
+      (CHSH.Centered.profile A U - CHSH.Centered.profile A Uᶜ) ^ 2 ≤
+        (∑ i, (A i).mass) * (-CHSH.Centered.profile A U - CHSH.Centered.profile A Uᶜ)
+@CHSH.Centered.normalized_pin : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : Fintype I] {A : I → CHSH.Centered.Column J},
+  (∀ (i : I), (A i).Valid) →
+    ∑ i, (A i).mass = 1 →
+      ∀ (U : Finset J),
+        (CHSH.Centered.profile A U - CHSH.Centered.profile A Uᶜ) ^ 2 ≤
+          -CHSH.Centered.profile A U - CHSH.Centered.profile A Uᶜ
+@CHSH.Centered.Probe.cross : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (v w : H),
+  ∑ j, inner ℝ ((B.Q j) v) ((B.Q j) w) = inner ℝ v w
+@CHSH.Centered.Probe.squares : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (v : H), ∑ j, ‖(B.Q j) v‖ ^ 2 = ‖v‖ ^ 2
+@CHSH.Centered.Probe.mass : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (v : H), (B.read v).mass = ‖v‖ ^ 2
+@CHSH.Centered.Probe.expect : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (v : H), inner ℝ v (B.P v) = ‖B.P v‖ ^ 2
+@CHSH.Centered.Probe.read_valid : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (v : H), (B.read v).Valid
+@CHSH.Centered.Probe.total_defect : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (v : H) (r : J → ℝ),
+  ∑ j, ‖(B.Q j) (B.P v) - r j • (B.Q j) v‖ ^ 2 =
+    (B.read v).u - 2 * ∑ j, r j * (B.read v).z j + ∑ j, r j ^ 2 * (B.read v).w j
+@CHSH.Centered.Strategy.valid : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] {X : Type u_3} {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  (S : CHSH.Centered.Strategy J H X A) (x : X) (a : A x), (S.col x a).Valid
+@CHSH.Centered.Strategy.norm_id : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] {X : Type u_3} {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  (S : CHSH.Centered.Strategy J H X A) (x : X) (v : H), ∑ a, ‖(S.op x a) v‖ ^ 2 = ‖v‖ ^ 2
+@CHSH.Centered.Strategy.mass : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] {X : Type u_3} {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  (S : CHSH.Centered.Strategy J H X A) (x : X), ∑ a, (S.col x a).mass = 1
+@CHSH.Centered.Strategy.common : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] {X : Type u_3} {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  (S : CHSH.Centered.Strategy J H X A) (x : X), CHSH.Centered.Column.whole (S.col x) = S.B.read S.state
+@CHSH.Centered.Strategy.pin : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] {X : Type u_3} {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  (S : CHSH.Centered.Strategy J H X A) [inst_4 : DecidableEq J] (x : X) (U : Finset J),
+  (CHSH.Centered.profile (S.col x) U - CHSH.Centered.profile (S.col x) Uᶜ) ^ 2 ≤
+    -CHSH.Centered.profile (S.col x) U - CHSH.Centered.profile (S.col x) Uᶜ
+@CHSH.Centered.Column.Valid.neutral : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J}, A.Valid → ¬A.Active → ∀ (U : Finset J), A.score U = 0
+@CHSH.Centered.Column.Valid.exists_width : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J}, A.Valid → A.Active → ∃ j, 0 < -A.score {j} - A.score {j}ᶜ
+@CHSH.Centered.Column.score_eq : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  (A : CHSH.Centered.Column J) (U : Finset J), A.score U = max 0 (∑ j ∈ U, A.w j - (A.mass - A.u)) - ∑ j ∈ U, A.z j
+@CHSH.Centered.Column.Valid.flip_score : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J}, A.Valid → ∀ (U : Finset J), A.flip.score U = A.score Uᶜ
+@CHSH.Centered.profile_eq : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : Fintype I] (f : I → CHSH.Centered.Column J) (U : Finset J),
+  CHSH.Centered.profile f U = CHSH.Centered.visible f U - ∑ j ∈ U, (CHSH.Centered.Column.whole f).z j
+@CHSH.Centered.calibration : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : Fintype I] {f : I → CHSH.Centered.Column J},
+  (∀ (i : I), (f i).Valid) →
+    (∀ (j : J), CHSH.Centered.visible f {j} + CHSH.Centered.visible f {j}ᶜ = (CHSH.Centered.Column.whole f).u) →
+      ∀ (i : I), ¬(f i).Active
+@CHSH.Centered.calibrated_profile : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : Fintype I] {I' : Type u_3} [inst_3 : Fintype I'] {f : I → CHSH.Centered.Column J},
+  (∀ (i : I), (f i).Valid) →
+    (∀ (j : J), CHSH.Centered.visible f {j} + CHSH.Centered.visible f {j}ᶜ = (CHSH.Centered.Column.whole f).u) →
+      ∀ {g : I' → CHSH.Centered.Column J},
+        CHSH.Centered.Column.whole g = CHSH.Centered.Column.whole f →
+          ∀ (U : Finset J), CHSH.Centered.profile g U = CHSH.Centered.visible g U - CHSH.Centered.visible f U
+@CHSH.Centered.Column.inner_flip : ∀ {J : Type u_1} [inst : Fintype J] {A : CHSH.Centered.Column J},
+  A.InnerRow → A.flip.InnerRow
+@CHSH.Centered.Column.active_flip : ∀ {J : Type u_1} [inst : Fintype J] {A : CHSH.Centered.Column J},
+  A.Active → A.flip.Active
+@CHSH.Centered.Column.curve_eq : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  (A : CHSH.Centered.Column J) {j k : J},
+  j ≠ k →
+    A.curve j k =
+      max 0 (A.w j + A.w k - (A.mass - A.u)) - max 0 (A.w j - (A.mass - A.u)) - max 0 (A.w k - (A.mass - A.u))
+@CHSH.Centered.Column.curve_nonneg : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J}, A.Valid → ∀ {j k : J}, j ≠ k → 0 ≤ A.curve j k
+@CHSH.Centered.Column.InnerRow.curve_zero : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J}, A.InnerRow → A.Valid → ∀ {j k : J}, j ≠ k → A.curve j k = 0
+@CHSH.Centered.Column.active_small : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J}, A.Active → (∀ (j k : J), j ≠ k → A.curve j k = 0) → ∀ (j : J), A.w j ≤ A.mass - A.u
+@CHSH.Centered.Column.singleton : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J} {j : J}, A.w j ≤ A.mass - A.u → A.score {j} = -A.z j
+@CHSH.Centered.Column.compl_singleton : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J]
+  {A : CHSH.Centered.Column J} {j : J}, A.Valid → A.w j ≤ A.u → A.score {j}ᶜ = A.z j - A.w j
+@CHSH.Centered.Column.InnerRow.single : ∀ {J : Type u_1} [inst : Fintype J] {A : CHSH.Centered.Column J} [Nontrivial J],
+  A.InnerRow → A.Valid → ∀ (j : J), A.w j ≤ A.u ∧ A.w j ≤ A.mass - A.u
+@CHSH.Centered.flat_below : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : Fintype I] {A : CHSH.Centered.Column J} {f : I → CHSH.Centered.Column J},
+  (∀ (i : I), (f i).Valid) →
+    A.Valid →
+      A.InnerRow →
+        (∀ (U : Finset J), CHSH.Centered.profile f U = A.score U) →
+          ∀ (i : I), (f i).Active → ∀ (j : J), (f i).w j ≤ (f i).mass - (f i).u
+@CHSH.Centered.flat_above : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : Fintype I] {A : CHSH.Centered.Column J} {f : I → CHSH.Centered.Column J},
+  (∀ (i : I), (f i).Valid) →
+    A.Valid →
+      A.InnerRow →
+        (∀ (U : Finset J), CHSH.Centered.profile f U = A.score U) →
+          ∀ (i : I), (f i).Active → ∀ (j : J), (f i).w j ≤ (f i).u
+@CHSH.Centered.active_mem : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : Fintype I]
+  {f : I → CHSH.Centered.Column J} {i : I}, i ∈ CHSH.Centered.active f ↔ (f i).Active
+@CHSH.Centered.active_sum : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : Fintype I] {f : I → CHSH.Centered.Column J},
+  (∀ (i : I), (f i).Valid) → ∀ (U : Finset J), ∑ i ∈ CHSH.Centered.active f, (f i).score U = CHSH.Centered.profile f U
+@CHSH.Centered.recover : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : Fintype I] [Nontrivial J] {A : CHSH.Centered.Column J} {f : I → CHSH.Centered.Column J},
+  (∀ (i : I), (f i).Valid) →
+    A.Valid →
+      A.InnerRow →
+        (∀ (U : Finset J), CHSH.Centered.profile f U = A.score U) →
+          ∑ i ∈ CHSH.Centered.active f, (f i).u = A.u ∧
+            (∀ (j : J), ∑ i ∈ CHSH.Centered.active f, (f i).w j = A.w j) ∧
+              ∀ (j : J), ∑ i ∈ CHSH.Centered.active f, (f i).z j = A.z j
+@CHSH.Centered.Edge.valid : ∀ {J : Type u_1} [inst : Fintype J] (L : CHSH.Centered.Edge J), L.target.Valid
+@CHSH.Centered.Probe.K_apply : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (j : J) (v : H),
+  (B.K j) v = v - B.P v - (B.Q j) v + B.P ((B.Q j) v) + (B.Q j) (B.P v)
+@CHSH.Centered.Probe.K_symm : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (j : J) (v w : H),
+  inner ℝ ((B.K j) v) w = inner ℝ v ((B.K j) w)
+@CHSH.Centered.Probe.K_commP : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (j : J) (v : H), (B.K j) (B.P v) = B.P ((B.K j) v)
+@CHSH.Centered.Probe.K_commF : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (j : J) (v : H),
+  (B.K j) ((B.Q j) v) = (B.Q j) ((B.K j) v)
+@CHSH.Centered.Probe.eig_orth : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) {c d : ℝ} {v w : H} {j : J},
+  c ≠ d → (B.K j) v = c • v → (B.K j) w = d • w → inner ℝ v w = 0
+@CHSH.Centered.Probe.eigenvalue : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) {v : H} {j : J} {r s : ℝ},
+  r ≠ s → B.P v = r • (B.Q j) v + s • (v - (B.Q j) v) → (B.K j) v = (r * (1 - s) / (r - s)) • v
+@CHSH.Centered.Probe.force : ∀ {J : Type u_1} {I : Type u_2} {H : Type u_3} [inst : Fintype J] [inst_1 : Fintype I]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H)
+  [inst_4 : DecidableEq J] [Nontrivial J] (x : I → H) (L : CHSH.Centered.Edge J),
+  (∀ (U : Finset J), CHSH.Centered.profile (fun i => B.read (x i)) U = L.target.score U) →
+    ∀ (i : I), (B.read (x i)).Active → ∀ (j : J), (B.Q j) (B.P (x i)) = L.ratio j • (B.Q j) (x i)
+@CHSH.Centered.Probe.forced_eigenvalue : ∀ {J : Type u_1} {I : Type u_2} {H : Type u_3} [inst : Fintype J]
+  [inst_1 : Fintype I] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H)
+  [inst_4 : DecidableEq J] [Nontrivial J] (x : I → H) (L : CHSH.Centered.Edge J) (j : J) (r s : ℝ),
+  r ≠ s →
+    L.ratio j = r →
+      (∀ (k : J), k ≠ j → L.ratio k = s) →
+        (∀ (U : Finset J), CHSH.Centered.profile (fun i => B.read (x i)) U = L.target.score U) →
+          ∀ (i : I), (B.read (x i)).Active → (B.K j) (x i) = (r * (1 - s) / (r - s)) • x i
+@CHSH.Centered.Probe.level_iff : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (j : J) (c : ℝ) (v : H),
+  v ∈ B.level j c ↔ (B.K j) v = c • v
+@CHSH.Centered.Probe.slice_eig : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) [inst_3 : CompleteSpace H] (j : J) (c : ℝ) (v : H),
+  (B.K j) ((B.slice j c) v) = c • (B.slice j c) v
+@CHSH.Centered.Probe.slice_of : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) [inst_3 : CompleteSpace H] {j : J} {c : ℝ} {v : H},
+  (B.K j) v = c • v → (B.slice j c) v = v
+@CHSH.Centered.Probe.slice_away : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) [inst_3 : CompleteSpace H] {j : J} {c d : ℝ} {v : H},
+  (B.K j) v = c • v → c ≠ d → (B.slice j d) v = 0
+@CHSH.Centered.Probe.slice_comm : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) [inst_3 : CompleteSpace H] (j : J) (c : ℝ)
+  (T : H →ₗ[ℝ] H),
+  (∀ (v w : H), inner ℝ (T v) w = inner ℝ v (T w)) →
+    (∀ (v : H), (B.K j) (T v) = T ((B.K j) v)) → ∀ (v : H), (B.slice j c) (T v) = T ((B.slice j c) v)
+@CHSH.Centered.Probe.slice_P : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) [inst_3 : CompleteSpace H] (j : J) (c : ℝ) (v : H),
+  (B.slice j c) (B.P v) = B.P ((B.slice j c) v)
+@CHSH.Centered.Probe.slice_F : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) [inst_3 : CompleteSpace H] (j : J) (c : ℝ) (v : H),
+  (B.slice j c) ((B.Q j) v) = (B.Q j) ((B.slice j c) v)
+@CHSH.Centered.Probe.slice_sum : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) [inst_3 : CompleteSpace H] (j : J) (C : Finset ℝ)
+  (v : H), ∑ c ∈ C, ‖(B.slice j c) v‖ ^ 2 ≤ ‖v‖ ^ 2
+@CHSH.Centered.Strategy.commK : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] {X : Type u_3} {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  (S : CHSH.Centered.Strategy J H X A) (j : J) (x : X) (a : A x) (v : H),
+  (S.B.K j) ((S.op x a) v) = (S.op x a) ((S.B.K j) v)
+@CHSH.Centered.Strategy.commSlice : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] {X : Type u_3} {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  (S : CHSH.Centered.Strategy J H X A) [inst_4 : CompleteSpace H],
+  S.Symmetric →
+    ∀ (j : J) (c : ℝ) (x : X) (a : A x) (v : H), (S.B.slice j c) ((S.op x a) v) = (S.op x a) ((S.B.slice j c) v)
+@CHSH.Centered.Square.nonneg : ∀ {p : CHSH.Centered.Point}, CHSH.Centered.Square p → 0 ≤ p CHSH.Centered.Axis.m
+@CHSH.Centered.Square.add : ∀ {p q : CHSH.Centered.Point},
+  CHSH.Centered.Square p → CHSH.Centered.Square q → CHSH.Centered.Square (p + q)
+CHSH.Centered.square_zero : CHSH.Centered.Square 0
+@CHSH.Centered.square_sum : ∀ {I : Type u_1} (s : Finset I) (p : I → CHSH.Centered.Point),
+  (∀ i ∈ s, CHSH.Centered.Square (p i)) → CHSH.Centered.Square (∑ i ∈ s, p i)
+CHSH.Centered.corners_iff : ∀ (q : CHSH.Centered.Point),
+  CHSH.Centered.Square q ↔ ∃ p n f g, 0 ≤ p ∧ 0 ≤ n ∧ 0 ≤ f ∧ 0 ≤ g ∧ CHSH.Centered.corners p n f g = q
+@CHSH.Centered.peak_le : ∀ {I : Type u_1} [inst : Fintype I] (g : I → ℝ) {b : ℝ},
+  0 ≤ b → (∀ (i : I), g i ≤ b) → CHSH.Centered.peak g ≤ b
+@CHSH.Centered.peak_nonneg : ∀ {I : Type u_1} [inst : Fintype I] (g : I → ℝ), 0 ≤ CHSH.Centered.peak g
+@CHSH.Centered.le_peak : ∀ {I : Type u_1} [inst : Fintype I] (g : I → ℝ) (i : I), g i ≤ CHSH.Centered.peak g
+@CHSH.Centered.cost_nonneg : ∀ {I : Type u_1} [inst : Fintype I] (d : I → CHSH.Centered.Point), 0 ≤ CHSH.Centered.cost d
+@CHSH.Centered.Covers.lower : ∀ {I : Type u_1} [inst : Fintype I] {d : I → CHSH.Centered.Point}
+  {q : CHSH.Centered.Point}, CHSH.Centered.Covers d q → CHSH.Centered.cost d ≤ q CHSH.Centered.Axis.m
+@CHSH.Centered.reservoir_covers : ∀ {I : Type u_1} [inst : Fintype I] (d : I → CHSH.Centered.Point) {t : ℝ},
+  CHSH.Centered.cost d ≤ t → CHSH.Centered.Covers d (CHSH.Centered.reservoir d t)
+@CHSH.Centered.cost_iff : ∀ {I : Type u_1} [inst : Fintype I] (d : I → CHSH.Centered.Point) (t : ℝ),
+  CHSH.Centered.cost d ≤ t ↔ ∃ q, q CHSH.Centered.Axis.m = t ∧ CHSH.Centered.Covers d q
+CHSH.Centered.ray_smul : ∀ (c s w : ℝ), CHSH.Centered.ray c s w = w • CHSH.Centered.ray c s 1
+@CHSH.Centered.ray_sum : ∀ {I : Type u_1} (T : Finset I) (c s : ℝ) (w : I → ℝ),
+  ∑ i ∈ T, CHSH.Centered.ray c s (w i) = CHSH.Centered.ray c s (∑ i ∈ T, w i)
+@CHSH.Centered.coords_smul : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] (c s : ℝ)
+  (a : H), CHSH.Centered.coords c a (s • a) = CHSH.Centered.ray c s (‖a‖ ^ 2)
+@CHSH.Centered.coords_zero : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] (c : ℝ),
+  CHSH.Centered.coords c 0 0 = 0
+@CHSH.Centered.neutral_coords : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] {c : ℝ},
+  0 < c →
+    c < 1 → ∀ (a b : H), b = 0 ∨ b = a ∨ a = 0 ∨ b = (1 - c) • a → CHSH.Centered.Square (CHSH.Centered.coords c a b)
+@CHSH.Centered.coords_sum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {I : Type u_2} [inst_2 : Fintype I] (T : I → H →ₗ[ℝ] H),
+  (∀ (v w : H), ∑ i, inner ℝ ((T i) v) ((T i) w) = inner ℝ v w) →
+    ∀ (c : ℝ) (a b : H), ∑ i, CHSH.Centered.coords c ((T i) a) ((T i) b) = CHSH.Centered.coords c a b
+@CHSH.Centered.Probe.expectQ : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (j : J) (v : H),
+  inner ℝ v ((B.Q j) v) = ‖(B.Q j) v‖ ^ 2
+@CHSH.Centered.Probe.rest : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (l : J) (v : H),
+  ∑ j ∈ Finset.univ.erase l, ‖(B.Q j) v‖ ^ 2 = ‖v‖ ^ 2 - ‖(B.Q l) v‖ ^ 2
+@CHSH.Centered.Probe.off : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) {l j : J}, j ≠ l → ∀ (v : H), (B.Q j) ((B.Q l) v) = 0
+@CHSH.Centered.Probe.pythag : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) (v : H), ‖B.P v‖ ^ 2 + ‖v - B.P v‖ ^ 2 = ‖v‖ ^ 2
+@CHSH.Centered.Probe.first_mass : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) {v : H} {l : J} {c : ℝ},
+  (B.K l) v = c • v → B.P v = v → ‖(B.Q l) v‖ ^ 2 = c * ‖v‖ ^ 2
+@CHSH.Centered.Probe.second_mass : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) {v : H} {l : J} {c : ℝ},
+  (B.K l) v = c • v → B.P v = 0 → ‖(B.Q l) v‖ ^ 2 = (1 - c) * ‖v‖ ^ 2
+@CHSH.Centered.Probe.all_coords : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) {v : H} {l : J}
+  {c : ℝ},
+  (B.K l) v = c • v →
+    0 < c →
+      c < 1 →
+        ∑ j ∈ Finset.univ.erase l, CHSH.Centered.coords c ((B.Q j) v) ((B.Q j) (B.P v)) CHSH.Centered.Axis.m = ‖v‖ ^ 2
+@CHSH.Centered.Probe.neutral_type : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) {v : H} (l : J),
+  ¬(B.read v).Active → B.P v = 0 ∨ B.P v = v ∨ (B.Q l) v = v ∨ (B.Q l) v = 0
+@CHSH.Centered.Probe.sum_piece : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : DecidableEq J]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H)
+  [inst_4 : CompleteSpace H] (l : J) {c : ℝ},
+  0 < c → c < 1 → ∀ (v : H), ∑ j ∈ Finset.univ.erase l, B.piece l c j v CHSH.Centered.Axis.m = ‖(B.slice l c) v‖ ^ 2
+@CHSH.Centered.Probe.neutral_piece : ∀ {J : Type u_1} {H : Type u_2} [inst : Fintype J] [inst_1 : NormedAddCommGroup H]
+  [inst_2 : InnerProductSpace ℝ H] (B : CHSH.Centered.Probe J H) [inst_3 : CompleteSpace H] {l j : J} {c : ℝ},
+  j ≠ l → 0 < c → c < 1 → ∀ {v : H}, ¬(B.read v).Active → CHSH.Centered.Square (B.piece l c j v)
+@CHSH.Centered.Strategy.common_piece : ∀ {J : Type u_1} [inst : Fintype J] {H : Type u_2} {X : Type u_3}
+  [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  (S : CHSH.Centered.Strategy J H X A) [inst_4 : CompleteSpace H],
+  S.Symmetric → ∀ (i : X) (c : ℝ) (l j : J), ∑ a, S.B.piece l c j ((S.op i a) S.state) = S.B.piece l c j S.state
+@CHSH.Centered.Strategy.fit_profile : ∀ {J : Type u_1} [inst : Fintype J] {H : Type u_2} {X : Type u_3}
+  [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  {l : J} (S : CHSH.Centered.Strategy J H X A) [inst_4 : DecidableEq J] {o i : X},
+  S.Calibrates o →
+    ∀ (d : CHSH.Centered.Demand l),
+      S.Fits o i d → ∀ (U : Finset J), CHSH.Centered.profile (S.col i) U = d.edge.target.score U
+@CHSH.Centered.Strategy.base_square : ∀ {J : Type u_1} [inst : Fintype J] {H : Type u_2} {X : Type u_3}
+  [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  {l : J} (S : CHSH.Centered.Strategy J H X A) [inst_4 : CompleteSpace H] [inst_5 : DecidableEq J] {o : X},
+  S.Symmetric →
+    S.Calibrates o → ∀ {c : ℝ}, 0 < c → c < 1 → ∀ {j : J}, j ≠ l → CHSH.Centered.Square (S.B.piece l c j S.state)
+@CHSH.Centered.Strategy.active_piece : ∀ {J : Type u_1} [inst : Fintype J] {H : Type u_2} {X : Type u_3}
+  [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  {l : J} (S : CHSH.Centered.Strategy J H X A) [inst_4 : CompleteSpace H] [inst_5 : DecidableEq J] {o i : X}
+  [Nontrivial J],
+  S.Calibrates o →
+    ∀ (d : CHSH.Centered.Demand l),
+      S.Fits o i d →
+        ∀ (c : ℝ) {j : J},
+          j ≠ l → ∑ a ∈ CHSH.Centered.active (S.col i), S.B.piece l c j ((S.op i a) S.state) = d.need c j
+@CHSH.Centered.Strategy.remainder_square : ∀ {J : Type u_1} [inst : Fintype J] {H : Type u_2} {X : Type u_3}
+  [inst_1 : NormedAddCommGroup H] [inst_2 : InnerProductSpace ℝ H] {A : X → Type u_4} [inst_3 : (x : X) → Fintype (A x)]
+  {l : J} (S : CHSH.Centered.Strategy J H X A) [inst_4 : CompleteSpace H] [inst_5 : DecidableEq J] {o i : X}
+  [Nontrivial J],
+  S.Symmetric →
+    S.Calibrates o →
+      ∀ (d : CHSH.Centered.Demand l),
+        S.Fits o i d →
+          ∀ {c : ℝ}, 0 < c → c < 1 → ∀ {j : J}, j ≠ l → CHSH.Centered.Square (S.B.piece l c j S.state - d.need c j)
+@CHSH.Centered.mem_angles : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype J] [inst_1 : Fintype I] {l : J}
+  (d : I → CHSH.Centered.Demand l) (i : I), (d i).angle ∈ CHSH.Centered.angles d
+@CHSH.Centered.angles_range : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype J] [inst_1 : Fintype I] {l : J}
+  (d : I → CHSH.Centered.Demand l) {c : ℝ}, c ∈ CHSH.Centered.angles d → 0 < c ∧ c < 1
+@CHSH.Centered.cost_allocation : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype J] [inst_1 : Fintype I] {l : J}
+  (d : I → CHSH.Centered.Demand l) [inst_2 : DecidableEq J],
+  CHSH.Centered.totalCost d ≤ 1 ↔ ∃ q, CHSH.Centered.Allocation d q
+@CHSH.Centered.Strategy.allocation : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype J] [inst_1 : Fintype I] {l : J}
+  (d : I → CHSH.Centered.Demand l) [inst_2 : DecidableEq J] {H : Type u_3} {X : Type u_4}
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] {A : X → Type u_5} [inst_5 : (x : X) → Fintype (A x)]
+  [inst_6 : CompleteSpace H] [Nontrivial J] (S : CHSH.Centered.Strategy J H X A) {o : X},
+  S.Symmetric →
+    S.Calibrates o →
+      ∀ (row : I → X),
+        (∀ (i : I), S.Fits o (row i) (d i)) → CHSH.Centered.Allocation d fun c j => S.B.piece l c j S.state
+@CHSH.Centered.Strategy.necessary : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype J] [inst_1 : Fintype I] {l : J}
+  (d : I → CHSH.Centered.Demand l) [inst_2 : DecidableEq J] {H : Type u_3} {X : Type u_4}
+  [inst_3 : NormedAddCommGroup H] [inst_4 : InnerProductSpace ℝ H] {A : X → Type u_5} [inst_5 : (x : X) → Fintype (A x)]
+  [CompleteSpace H] [Nontrivial J] (S : CHSH.Centered.Strategy J H X A) {o : X},
+  S.Symmetric → S.Calibrates o → ∀ (row : I → X), (∀ (i : I), S.Fits o (row i) (d i)) → CHSH.Centered.totalCost d ≤ 1
+@CHSH.Centered.rotate_on : ∀ {T : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (v w : T → E),
+  (∀ (i j : T), inner ℝ (v i) (v j) = inner ℝ (w i) (w j)) → ∀ (s : Finset T), ∃ U, ∀ i ∈ s, U (v i) = w i
+@CHSH.Centered.rotate : ∀ {T : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  [Finite T] (v w : T → E), (∀ (i j : T), inner ℝ (v i) (v j) = inner ℝ (w i) (w j)) → ∃ U, ∀ (i : T), U (v i) = w i
+@CHSH.Centered.Bundle.act_apply : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Type u_2} (L : A → E →ₗ[ℝ] E) (v : CHSH.Centered.Bundle A E) (a : A),
+  ((CHSH.Centered.Bundle.act L) v).ofLp a = (L a) (v.ofLp a)
+@CHSH.Centered.Bundle.symm : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Type u_2} [inst_2 : Fintype A] (L : A → E →ₗ[ℝ] E),
+  (∀ (a : A) (v w : E), inner ℝ ((L a) v) w = inner ℝ v ((L a) w)) →
+    ∀ (v w : CHSH.Centered.Bundle A E),
+      inner ℝ ((CHSH.Centered.Bundle.act L) v) w = inner ℝ v ((CHSH.Centered.Bundle.act L) w)
+@CHSH.Centered.Bundle.norm_sq : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [InnerProductSpace ℝ E] {A : Type u_2}
+  [inst_2 : Fintype A] (v : CHSH.Centered.Bundle A E), ‖v‖ ^ 2 = ∑ a, ‖v.ofLp a‖ ^ 2
+@CHSH.Centered.Bundle.direct_read : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {A : Type u_2} {J : Type u_3} [inst_2 : Fintype A] [inst_3 : Fintype J] (B : A → CHSH.Centered.Probe J E)
+  (v : CHSH.Centered.Bundle A E),
+  (CHSH.Centered.Bundle.direct B).read v = CHSH.Centered.Column.whole fun a => (B a).read (v.ofLp a)
+@CHSH.Centered.Bundle.col_ext : ∀ {A : Type u_1} {T : Type u_2} {v w : CHSH.Centered.Bundle.Plane A T},
+  (∀ (t : T), CHSH.Centered.Bundle.col v t = CHSH.Centered.Bundle.col w t) → v = w
+@CHSH.Centered.Bundle.inner_col : ∀ {A : Type u_1} {T : Type u_2} [inst : Fintype A] [inst_1 : Fintype T]
+  (v w : CHSH.Centered.Bundle.Plane A T),
+  inner ℝ v w = ∑ t, inner ℝ (CHSH.Centered.Bundle.col v t) (CHSH.Centered.Bundle.col w t)
+@CHSH.Centered.Bundle.col_lift : ∀ {A : Type u_1} {T : Type u_2} [inst : Fintype A]
+  (U : CHSH.Centered.Bundle.Rotation A) (v : CHSH.Centered.Bundle.Plane A T) (t : T),
+  CHSH.Centered.Bundle.col ((CHSH.Centered.Bundle.lift U) v) t = U (CHSH.Centered.Bundle.col v t)
+@CHSH.Centered.Bundle.cancel : ∀ {A : Type u_1} {T : Type u_2} [inst : Fintype A] (U : CHSH.Centered.Bundle.Rotation A)
+  (v : CHSH.Centered.Bundle.Plane A T),
+  (CHSH.Centered.Bundle.lift (LinearIsometryEquiv.symm U)) ((CHSH.Centered.Bundle.lift U) v) = v
+@CHSH.Centered.Bundle.preserve : ∀ {A : Type u_1} {T : Type u_2} [inst : Fintype A] [inst_1 : Fintype T]
+  (U : CHSH.Centered.Bundle.Rotation A) (v w : CHSH.Centered.Bundle.Plane A T),
+  inner ℝ ((CHSH.Centered.Bundle.lift U) v) ((CHSH.Centered.Bundle.lift U) w) = inner ℝ v w
+@CHSH.Centered.Bundle.expand : ∀ {A : Type u_1} [inst : Fintype A] [inst_1 : DecidableEq A] (v : CHSH.Centered.Space A),
+  ∑ a, v.ofLp a • EuclideanSpace.single a 1 = v
+@CHSH.Centered.Bundle.lift_sum : ∀ {A : Type u_1} {T : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A]
+  (U : CHSH.Centered.Bundle.Rotation A) (v : CHSH.Centered.Bundle.Plane A T) (a : A),
+  ((CHSH.Centered.Bundle.lift U) v).ofLp a = ∑ b, (U (EuclideanSpace.single b 1)).ofLp a • v.ofLp b
+@CHSH.Centered.Bundle.lift_comm : ∀ {A : Type u_1} {T : Type u_2} [inst : Fintype A] [inst_1 : Fintype T]
+  (U : CHSH.Centered.Bundle.Rotation A) (L : CHSH.Centered.Space T →ₗ[ℝ] CHSH.Centered.Space T)
+  (v : CHSH.Centered.Bundle.Plane A T),
+  (CHSH.Centered.Bundle.lift U) ((CHSH.Centered.Bundle.act fun x => L) v) =
+    (CHSH.Centered.Bundle.act fun x => L) ((CHSH.Centered.Bundle.lift U) v)
+@CHSH.Centered.Bundle.keep_apply : ∀ {A : Type u_1} {T : Type u_2} {R : Type u_3} [inst : Fintype T]
+  [inst_1 : DecidableEq R] (lab : A → R) (r : R) (v : CHSH.Centered.Bundle.Plane A T) (a : A),
+  ((CHSH.Centered.Bundle.keep lab r) v).ofLp a = if lab a = r then v.ofLp a else 0
+@CHSH.Centered.Bundle.measure_apply : ∀ {A : Type u_1} {T : Type u_2} {R : Type u_3} [inst : Fintype A]
+  [inst_1 : Fintype T] [inst_2 : DecidableEq R] (lab : A → R) (U : CHSH.Centered.Bundle.Rotation A) (r : R)
+  (v : CHSH.Centered.Bundle.Plane A T),
+  (CHSH.Centered.Bundle.measure lab U r) v =
+    (CHSH.Centered.Bundle.lift (LinearIsometryEquiv.symm U))
+      ((CHSH.Centered.Bundle.keep lab r) ((CHSH.Centered.Bundle.lift U) v))
+@CHSH.Centered.Bundle.measure_idem : ∀ {A : Type u_1} {T : Type u_2} {R : Type u_3} [inst : Fintype A]
+  [inst_1 : Fintype T] [inst_2 : DecidableEq R] (lab : A → R) (U : CHSH.Centered.Bundle.Rotation A) (r : R)
+  (v : CHSH.Centered.Bundle.Plane A T),
+  (CHSH.Centered.Bundle.measure lab U r) ((CHSH.Centered.Bundle.measure lab U r) v) =
+    (CHSH.Centered.Bundle.measure lab U r) v
+@CHSH.Centered.Bundle.measure_symm : ∀ {A : Type u_1} {T : Type u_2} {R : Type u_3} [inst : Fintype A]
+  [inst_1 : Fintype T] [inst_2 : DecidableEq R] (lab : A → R) (U : CHSH.Centered.Bundle.Rotation A) (r : R)
+  (v w : CHSH.Centered.Bundle.Plane A T),
+  inner ℝ ((CHSH.Centered.Bundle.measure lab U r) v) w = inner ℝ v ((CHSH.Centered.Bundle.measure lab U r) w)
+@CHSH.Centered.Bundle.measure_sum : ∀ {A : Type u_1} {T : Type u_2} {R : Type u_3} [inst : Fintype A]
+  [inst_1 : Fintype T] [inst_2 : Fintype R] [inst_3 : DecidableEq R] (lab : A → R) (U : CHSH.Centered.Bundle.Rotation A)
+  (v w : CHSH.Centered.Bundle.Plane A T),
+  ∑ r, inner ℝ ((CHSH.Centered.Bundle.measure lab U r) v) ((CHSH.Centered.Bundle.measure lab U r) w) = inner ℝ v w
+@CHSH.Centered.Bundle.measure_comm : ∀ {A : Type u_1} {T : Type u_2} {R : Type u_3} [inst : Fintype A]
+  [inst_1 : Fintype T] [inst_2 : DecidableEq R] (lab : A → R) (U : CHSH.Centered.Bundle.Rotation A) (r : R)
+  (L : CHSH.Centered.Space T →ₗ[ℝ] CHSH.Centered.Space T) (v : CHSH.Centered.Bundle.Plane A T),
+  (CHSH.Centered.Bundle.measure lab U r) ((CHSH.Centered.Bundle.act fun x => L) v) =
+    (CHSH.Centered.Bundle.act fun x => L) ((CHSH.Centered.Bundle.measure lab U r) v)
+@CHSH.Centered.Bundle.read_lift : ∀ {A : Type u_1} {T : Type u_2} {J : Type u_3} [inst : Fintype A] [inst_1 : Fintype T]
+  [inst_2 : Fintype J] (B : CHSH.Centered.Probe J (CHSH.Centered.Space T)) (U : CHSH.Centered.Bundle.Rotation A)
+  (v : CHSH.Centered.Bundle.Plane A T),
+  (CHSH.Centered.Bundle.direct fun x => B).read ((CHSH.Centered.Bundle.lift U) v) =
+    (CHSH.Centered.Bundle.direct fun x => B).read v
+@CHSH.Centered.Bundle.read_measure : ∀ {A : Type u_1} {T : Type u_2} {R : Type u_3} {J : Type u_4} [inst : Fintype A]
+  [inst_1 : Fintype T] [inst_2 : DecidableEq R] (lab : A → R) [inst_3 : Fintype J]
+  (B : CHSH.Centered.Probe J (CHSH.Centered.Space T)) (U : CHSH.Centered.Bundle.Rotation A) (r : R)
+  (v : CHSH.Centered.Bundle.Plane A T),
+  (CHSH.Centered.Bundle.direct fun x => B).read ((CHSH.Centered.Bundle.measure lab U r) v) =
+    CHSH.Centered.Column.whole fun a =>
+      if lab a = r then B.read (((CHSH.Centered.Bundle.lift U) v).ofLp a) else CHSH.Centered.Column.zero J
+@CHSH.Centered.Frames.lift_ref : ∀ {J : Type u_1} {K : Type u_2} {A : Type u_3} {T : Type u_4} {X : Type u_5}
+  {R : Type u_6} [inst : Fintype J] [inst_1 : Fintype K] [inst_2 : Fintype A] [inst_3 : Fintype T]
+  (f : CHSH.Centered.Frames J K A T X R) (k : K) (x : X),
+  (CHSH.Centered.Bundle.lift (f.U k x)) (f.vec k f.ref) = f.vec k x
+@CHSH.Centered.Frames.symmetric : ∀ {J : Type u_1} {K : Type u_2} {A : Type u_3} {T : Type u_4} {X : Type u_5}
+  {R : Type u_6} [inst : Fintype J] [inst_1 : Fintype K] [inst_2 : Fintype A] [inst_3 : Fintype T]
+  (f : CHSH.Centered.Frames J K A T X R) [inst_4 : Fintype R] [inst_5 : DecidableEq R], f.strategy.Symmetric
+@CHSH.Centered.Frames.projective : ∀ {J : Type u_1} {K : Type u_2} {A : Type u_3} {T : Type u_4} {X : Type u_5}
+  {R : Type u_6} [inst : Fintype J] [inst_1 : Fintype K] [inst_2 : Fintype A] [inst_3 : Fintype T]
+  (f : CHSH.Centered.Frames J K A T X R) [inst_4 : Fintype R] [inst_5 : DecidableEq R] (x : X) (r : R)
+  (v : CHSH.Centered.Bundle K (CHSH.Centered.Bundle.Plane A T)),
+  (f.strategy.op x r) ((f.strategy.op x r) v) = (f.strategy.op x r) v
+@CHSH.Centered.Frames.observed : ∀ {J : Type u_1} {K : Type u_2} {A : Type u_3} {T : Type u_4} {X : Type u_5}
+  {R : Type u_6} [inst : Fintype J] [inst_1 : Fintype K] [inst_2 : Fintype A] [inst_3 : Fintype T]
+  (f : CHSH.Centered.Frames J K A T X R) [inst_4 : Fintype R] [inst_5 : DecidableEq R] (x : X) (r : R),
+  f.strategy.col x r = f.data x r
+@CHSH.Centered.identity_label : ∀ {J : Type u_1} {A : Type u_2} [inst : Fintype A] [inst_1 : DecidableEq A] (r : A)
+  (v : A → CHSH.Centered.Column J),
+  (CHSH.Centered.Column.whole fun a => if a = r then v a else CHSH.Centered.Column.zero J) = v r
+@CHSH.Centered.Pure.select_apply : ∀ {T : Type u_1} {J : Type u_2} [inst : DecidableEq J] (lab : T → J) (j : J)
+  (x : CHSH.Centered.Space T) (t : T), ((CHSH.Centered.Pure.select lab j) x).ofLp t = if lab t = j then x.ofLp t else 0
+@CHSH.Centered.Pure.axis_apply : ∀ {T : Type u_1} [inst : Fintype T] (v x : CHSH.Centered.Space T),
+  (CHSH.Centered.Pure.axis v) x = inner ℝ v x • v
+@CHSH.Centered.Pure.plus : ∀ {T : Type u_1} {J : Type u_2} [inst : Fintype T] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] (v : CHSH.Centered.Space T) (hv : inner ℝ v v = 1) (lab : T → J) (x : CHSH.Centered.Space T),
+  ((CHSH.Centered.Pure.probe v hv lab).read x).u = inner ℝ v x ^ 2
+@CHSH.Centered.Pure.weight : ∀ {T : Type u_1} {J : Type u_2} [inst : Fintype T] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] (v : CHSH.Centered.Space T) (hv : inner ℝ v v = 1) (lab : T → J) (x : CHSH.Centered.Space T)
+  (j : J), ((CHSH.Centered.Pure.probe v hv lab).read x).w j = ∑ t, if lab t = j then x.ofLp t ^ 2 else 0
+@CHSH.Centered.Pure.entry : ∀ {T : Type u_1} {J : Type u_2} [inst : Fintype T] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] (v : CHSH.Centered.Space T) (hv : inner ℝ v v = 1) (lab : T → J) (x : CHSH.Centered.Space T)
+  (j : J),
+  ((CHSH.Centered.Pure.probe v hv lab).read x).z j = ∑ t, if lab t = j then x.ofLp t * (inner ℝ v x * v.ofLp t) else 0
+CHSH.Centered.high : ∀ (h k : ℝ), (CHSH.Centered.pair h k).ofLp true = h
+CHSH.Centered.low : ∀ (h k : ℝ), (CHSH.Centered.pair h k).ofLp false = k
+CHSH.Centered.dot : ∀ (v w : CHSH.Centered.Space Bool),
+  inner ℝ v w = v.ofLp true * w.ofLp true + v.ofLp false * w.ofLp false
+@CHSH.Centered.Tilt.unit : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c), t.a ^ 2 + t.b ^ 2 = 1
+@CHSH.Centered.Tilt.normal : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c), inner ℝ t.plus t.plus = 1
+@CHSH.Centered.Tilt.mass : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (v : CHSH.Centered.Space Bool),
+  t.value v CHSH.Centered.Axis.m = ‖v‖ ^ 2
+@CHSH.Centered.Tilt.cross : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (v : CHSH.Centered.Space Bool),
+  v.ofLp true * v.ofLp false =
+    t.a * t.b * (t.value v CHSH.Centered.Axis.x + t.value v CHSH.Centered.Axis.y - t.value v CHSH.Centered.Axis.m)
+@CHSH.Centered.Tilt.diag : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (v : CHSH.Centered.Space Bool) (i : Bool),
+  v.ofLp i * v.ofLp i =
+    (if i = true then t.value v CHSH.Centered.Axis.y else t.value v CHSH.Centered.Axis.x) -
+      (if i = true then t.b / t.a else t.a / t.b) * (v.ofLp true * v.ofLp false)
+@CHSH.Centered.Tilt.trace : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) {A : Type u_1} [inst : Fintype A]
+  (v : CHSH.Centered.Bundle.Plane A Bool), t.values v CHSH.Centered.Axis.m = ‖v‖ ^ 2
+@CHSH.Centered.Tilt.cross_sum : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) {A : Type u_1} [inst : Fintype A]
+  (v : CHSH.Centered.Bundle.Plane A Bool),
+  ∑ a, (v.ofLp a).ofLp true * (v.ofLp a).ofLp false =
+    t.a * t.b * (t.values v CHSH.Centered.Axis.x + t.values v CHSH.Centered.Axis.y - t.values v CHSH.Centered.Axis.m)
+@CHSH.Centered.Tilt.gram : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) {A : Type u_1} [inst : Fintype A]
+  {v w : CHSH.Centered.Bundle.Plane A Bool},
+  t.values v = t.values w →
+    ∀ (i j : Bool),
+      inner ℝ (CHSH.Centered.Bundle.col v i) (CHSH.Centered.Bundle.col v j) =
+        inner ℝ (CHSH.Centered.Bundle.col w i) (CHSH.Centered.Bundle.col w j)
+@CHSH.Centered.Tilt.dot_star : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (s w : ℝ),
+  inner ℝ t.plus (t.star s w) = s / t.b * √w
+@CHSH.Centered.Tilt.norm_star : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (s w : ℝ),
+  0 ≤ w → (t.star s w).ofLp true ^ 2 + (t.star s w).ofLp false ^ 2 = (s ^ 2 / (1 - c) + (1 - s) ^ 2 / c) * w
+@CHSH.Centered.Tilt.value_star : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (s w : ℝ),
+  0 ≤ w → t.value (t.star s w) = CHSH.Centered.ray c s w
+@CHSH.Centered.Tilt.dot_pos : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (p : ℝ), inner ℝ t.plus (t.pos p) = √p
+@CHSH.Centered.Tilt.dot_neg : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (n : ℝ), inner ℝ t.plus (t.neg n) = 0
+@CHSH.Centered.Tilt.mass_pos : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (p : ℝ),
+  0 ≤ p → t.value (t.pos p) CHSH.Centered.Axis.m = p
+@CHSH.Centered.Tilt.mass_neg : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (n : ℝ),
+  0 ≤ n → t.value (t.neg n) CHSH.Centered.Axis.m = n
+@CHSH.Centered.Tilt.four : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c) (p n f g : ℝ),
+  0 ≤ p →
+    0 ≤ n →
+      0 ≤ f →
+        0 ≤ g →
+          t.value (t.pos p) + t.value (t.neg n) + t.value (CHSH.Centered.Tilt.up f) +
+              t.value (CHSH.Centered.Tilt.down g) =
+            CHSH.Centered.corners p n f g
+@CHSH.Centered.Tilt.zero : ∀ {c : ℝ} (t : CHSH.Centered.Tilt c), t.value 0 = 0
+@CHSH.Centered.Clear.inactive : ∀ {J : Type u_1} [inst : Fintype J] {role : CHSH.Centered.Role J}
+  {v : CHSH.Centered.Column J}, CHSH.Centered.Clear role v → ¬v.Active
+@CHSH.Centered.Clear.whole : ∀ {J : Type u_1} {I : Type u_2} [inst : Fintype J] [inst_1 : Fintype I]
+  {role : CHSH.Centered.Role J} {v : I → CHSH.Centered.Column J},
+  (∀ (i : I), CHSH.Centered.Clear role (v i)) → CHSH.Centered.Clear role (CHSH.Centered.Column.whole v)
+CHSH.Centered.answer_count : ∀ (J : Type u_1) [inst : Fintype J],
+  Fintype.card (CHSH.Centered.Answer J) = Fintype.card J + 3
+@CHSH.Centered.Tilt.weight : ∀ {J : Type u_1} [inst : Fintype J] {c : ℝ} (t : CHSH.Centered.Tilt c)
+  [inst_1 : DecidableEq J] (l j : J) (v : CHSH.Centered.Space Bool) (k : J),
+  ((t.device l j).read v).w k = (if l = k then v.ofLp true ^ 2 else 0) + if j = k then v.ofLp false ^ 2 else 0
+@CHSH.Centered.Tilt.other : ∀ {J : Type u_1} [inst : Fintype J] {c : ℝ} (t : CHSH.Centered.Tilt c)
+  [inst_1 : DecidableEq J] (l j : J) (v : CHSH.Centered.Space Bool) (k : J),
+  k ≠ l →
+    (((t.device l j).read v).w k = if j = k then v.ofLp false ^ 2 else 0) ∧
+      ((t.device l j).read v).z k = if j = k then v.ofLp false * (inner ℝ t.plus v * t.b) else 0
+@CHSH.Centered.Tilt.clear : ∀ {J : Type u_1} [inst : Fintype J] {c : ℝ} (t : CHSH.Centered.Tilt c)
+  [inst_1 : DecidableEq J] (l j : J) (p n f g : ℝ) (r : CHSH.Centered.Role J),
+  CHSH.Centered.Clear r ((t.device l j).read (t.neutral l j p n f g r))
+@CHSH.Centered.Tilt.neutral_sum : ∀ {J : Type u_1} [inst : Fintype J] {c : ℝ} (t : CHSH.Centered.Tilt c)
+  [inst_1 : DecidableEq J] (l j : J),
+  j ≠ l →
+    ∀ (p n f g : ℝ),
+      0 ≤ p → 0 ≤ n → 0 ≤ f → 0 ≤ g → ∑ r, t.value (t.neutral l j p n f g r) = CHSH.Centered.corners p n f g
+@CHSH.Centered.Demand.mass_eq : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {l : J}
+  (d : CHSH.Centered.Demand l), d.edge.target.w l + d.rest = d.edge.target.mass
+@CHSH.Centered.Demand.coeff : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {l : J}
+  (d : CHSH.Centered.Demand l) (f : ℝ → ℝ),
+  f d.r * d.edge.target.w l + f d.s * d.rest = ∑ j, f (d.edge.ratio j) * d.edge.target.w j
+@CHSH.Centered.Demand.first : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {l : J}
+  (d : CHSH.Centered.Demand l), d.r * d.edge.target.w l + d.s * d.rest = d.edge.target.u
+@CHSH.Centered.Demand.second : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {l : J}
+  (d : CHSH.Centered.Demand l), d.r ^ 2 * d.edge.target.w l + d.s ^ 2 * d.rest = d.edge.target.u
+@CHSH.Centered.Demand.sign : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {l : J}
+  (d : CHSH.Centered.Demand l), d.s ^ 2 / (1 - d.angle) * d.rest = d.edge.target.u
+@CHSH.Centered.Demand.neg : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {l : J}
+  (d : CHSH.Centered.Demand l), (1 - d.s) ^ 2 / d.angle * d.rest = d.edge.target.mass - d.edge.target.u
+@CHSH.Centered.Demand.norm : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {l : J}
+  (d : CHSH.Centered.Demand l), CHSH.Centered.ray d.angle d.s d.rest CHSH.Centered.Axis.m = d.edge.target.mass
+@CHSH.Centered.Demand.vol_nonneg : ∀ {J : Type u_1} [inst : Fintype J] {l : J} (d : CHSH.Centered.Demand l) (c : ℝ)
+  (j : J), 0 ≤ d.vol c j
+@CHSH.Centered.Demand.need_ray : ∀ {J : Type u_1} [inst : Fintype J] {l : J} (d : CHSH.Centered.Demand l) (c : ℝ)
+  (j : J), d.need c j = CHSH.Centered.ray c d.s (d.vol c j)
+@CHSH.Centered.Slot.away : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} {d : I → CHSH.Centered.Demand l} (k : CHSH.Centered.Slot d), k.letter ≠ l
+@CHSH.Centered.Slot.sum : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l) (f : ℝ → J → ℝ),
+  ∑ k, f k.theta k.letter = ∑ c ∈ CHSH.Centered.angles d, ∑ j ∈ Finset.univ.erase l, f c j
+@CHSH.Centered.Slot.dispatch : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} {d : I → CHSH.Centered.Demand l} (i : I) (f : ℝ → J → ℝ),
+  (∀ (c : ℝ) (j : J), (d i).angle ≠ c → f c j = 0) →
+    ∑ k, f k.theta k.letter = ∑ j ∈ Finset.univ.erase l, f (d i).angle j
+@CHSH.Centered.Slot.cost_sum : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l),
+  ∑ k, CHSH.Centered.cost k.ask = CHSH.Centered.totalCost d
+@CHSH.Centered.Slot.enough : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} {d : I → CHSH.Centered.Demand l} [Nonempty I] [Nontrivial J],
+  CHSH.Centered.totalCost d ≤ 1 →
+    ∃ q, ∑ k, q k CHSH.Centered.Axis.m = 1 ∧ ∀ (k : CHSH.Centered.Slot d), CHSH.Centered.Covers k.ask (q k)
+@CHSH.Centered.Slot.signal_value : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} {d : I → CHSH.Centered.Demand l} (k : CHSH.Centered.Slot d) (i : I),
+  k.tilt.value (k.signal i) = k.ask i
+@CHSH.Centered.Slot.mass : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} {d : I → CHSH.Centered.Demand l} (k : CHSH.Centered.Slot d) (i : I),
+  (k.signed i).mass = k.ask i CHSH.Centered.Axis.m
+@CHSH.Centered.Slot.sign : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} {d : I → CHSH.Centered.Demand l} (k : CHSH.Centered.Slot d) (i : I),
+  (k.signed i).u = (d i).s ^ 2 / (1 - k.theta) * (d i).vol k.theta k.letter
+@CHSH.Centered.Slot.tail : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} {d : I → CHSH.Centered.Demand l} (k : CHSH.Centered.Slot d) (i : I) {j : J},
+  j ≠ l →
+    ((k.signed i).w j = if k.letter = j then (d i).vol k.theta k.letter else 0) ∧
+      (k.signed i).z j = if k.letter = j then (d i).s * (d i).vol k.theta k.letter else 0
+@CHSH.Centered.Slot.combined_mass : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l) (i : I),
+  (CHSH.Centered.Slot.combined d i).mass = (d i).edge.target.mass
+@CHSH.Centered.Slot.combined_plus : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l) (i : I),
+  (CHSH.Centered.Slot.combined d i).u = (d i).edge.target.u
+@CHSH.Centered.Slot.combined_tail : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l) (i : I) (j : J),
+  j ≠ l →
+    (CHSH.Centered.Slot.combined d i).w j = (d i).edge.target.w j ∧
+      (CHSH.Centered.Slot.combined d i).z j = (d i).edge.target.z j
+@CHSH.Centered.Slot.exact_column : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l) (i : I),
+  CHSH.Centered.Slot.combined d i = (d i).edge.target
+@CHSH.Centered.Slot.assemble : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} {d : I → CHSH.Centered.Demand l} (k : CHSH.Centered.Slot d)
+  (q : CHSH.Centered.Point),
+  CHSH.Centered.Covers k.ask q →
+    ∀ (x : Option I),
+      ∃ v,
+        k.tilt.values v = q ∧
+          v.ofLp none = k.named x ∧
+            ∀ (r : CHSH.Centered.Role J), CHSH.Centered.Clear r (k.device.read (v.ofLp (some r)))
+@CHSH.Centered.calibrated_of_zero : ∀ {J : Type u_1} [inst : Fintype J] [inst_1 : DecidableEq J] {A : Type u_2}
+  [inst_2 : Fintype A] {f : A → CHSH.Centered.Column J},
+  (∀ (a : A), (f a).Valid) →
+    (∀ (U : Finset J), CHSH.Centered.profile f U = 0) →
+      ∀ (j : J), CHSH.Centered.visible f {j} + CHSH.Centered.visible f {j}ᶜ = (CHSH.Centered.Column.whole f).u
+@CHSH.Centered.inverse : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} {d : I → CHSH.Centered.Demand l} [Nonempty I] [Nontrivial J],
+  CHSH.Centered.totalCost d ≤ 1 → ∃ f, f.strategy.Calibrates none ∧ ∀ (i : I), f.strategy.Fits none (some i) (d i)
+@CHSH.Centered.framed_joint : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l), CHSH.Centered.Framed d → CHSH.Centered.Joint d
+@CHSH.Centered.slots_count : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l),
+  Fintype.card (CHSH.Centered.Slot d) = (CHSH.Centered.angles d).card * (Fintype.card J - 1)
+CHSH.Centered.bundle_dimension : ∀ (B : Type u_1) (E : Type u_2) [inst : Fintype B] [inst_1 : NormedAddCommGroup E]
+  [inst_2 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E],
+  Module.finrank ℝ (CHSH.Centered.Bundle B E) = Fintype.card B * Module.finrank ℝ E
+@CHSH.Centered.room_dimension : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l),
+  Module.finrank ℝ (CHSH.Centered.Room d) =
+    (CHSH.Centered.angles d).card * (Fintype.card J - 1) * ((Fintype.card J + 3) * 2)
+@CHSH.Centered.classification : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l) [Nonempty I] [Nontrivial J],
+  CHSH.Centered.Joint d ↔ CHSH.Centered.totalCost d ≤ 1
+@CHSH.Centered.frame_iff : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l) [Nonempty I] [Nontrivial J],
+  CHSH.Centered.Framed d ↔ CHSH.Centered.totalCost d ≤ 1
+@CHSH.Centered.Strategy.compress : ∀ {I : Type u_1} {J : Type u_2} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] {l : J} (d : I → CHSH.Centered.Demand l) [Nonempty I] [Nontrivial J] {H : Type u_3}
+  {X : Type u_4} [inst_5 : NormedAddCommGroup H] [inst_6 : InnerProductSpace ℝ H] [CompleteSpace H] {A : X → Type u_5}
+  [inst_8 : (x : X) → Fintype (A x)] (S : CHSH.Centered.Strategy J H X A) {o : X},
+  S.Symmetric → S.Calibrates o → ∀ (row : I → X), (∀ (i : I), S.Fits o (row i) (d i)) → CHSH.Centered.Framed d
+@CHSH.Centered.Band.fromRow_pinned : ∀ {A : Type u_1} {J : Type u_2} [inst : Fintype A] [inst_1 : Fintype J]
+  [inst_2 : DecidableEq J] (f : A → CHSH.Centered.Column J) (h : ∀ (i : A), (f i).Valid),
+  ∑ i, (f i).mass = 1 → ∀ (U : Finset J), (CHSH.Centered.Band.fromRow f h U).Pinned
+@CHSH.Centered.Band.Pinned.singleton : ∀ {I : CHSH.Centered.Band}, I.Pinned → I.width = 0 → I.l = 0 ∧ I.r = 0
+CHSH.Centered.Band.touching : ∀ (I J : CHSH.Centered.Band) (x y : ℝ),
+  0 ≤ x → 0 ≤ y → ((∃ t, I.l - x ≤ t ∧ t ≤ I.r + x ∧ J.l - y ≤ t ∧ t ≤ J.r + y) ↔ I.gap J ≤ x + y)
+CHSH.Centered.Band.pair_le : ∀ (I J : CHSH.Centered.Band) {t : ℝ},
+  0 ≤ t → (I.pair J ≤ t ↔ ∃ v, I.l - t ≤ v ∧ v ≤ I.r + t ∧ J.l - t ≤ v ∧ v ≤ J.r + t)
+@CHSH.Centered.Band.middle_width : ∀ {I J K : CHSH.Centered.Band},
+  0 < I.gap J → 0 < J.gap K → I.gap J < I.gap K → J.gap K < I.gap K → J.width = I.gap K - I.gap J - J.gap K
+@CHSH.Centered.Band.gap_le_sq : ∀ {I J : CHSH.Centered.Band} {r : ℝ},
+  I.Pinned → J.Pinned → I.width ≤ r → J.width ≤ r → I.gap J ^ 2 ≤ r
+@CHSH.Centered.Band.small_middle : ∀ {I J K : CHSH.Centered.Band} {s err : ℝ},
+  0 < s →
+    err < 1 / 24 → I.Close J s err (1 / 12) → J.Close K s err (1 / 12) → I.Close K s err (1 / 6) → J.width ≤ 6 * s * err
+@CHSH.Centered.Band.five_distances : ∀ {A B C D : CHSH.Centered.Band} {s err : ℝ},
+  0 < s →
+    err < 1 / 24 →
+      B.Pinned →
+        C.Pinned →
+          A.Close B s err (1 / 12) →
+            B.Close C s err (1 / 12) →
+              C.Close D s err (1 / 12) →
+                A.Close C s err (1 / 6) → B.Close D s err (1 / 6) → s * (1 / 6 - 2 * err) ^ 2 ≤ 6 * err
+@CHSH.Centered.Band.four_impossible : ∀ {A B C D : CHSH.Centered.Band} {s : ℝ},
+  0 < s →
+    B.Pinned →
+      C.Pinned → A.pair B = s / 12 → B.pair C = s / 12 → C.pair D = s / 12 → A.pair C = s / 6 → B.pair D = s / 6 → False
+'CHSH.Centered.Column.valid_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.zero_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.aux_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.score_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.score_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.diff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.half_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.paired_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.width_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.aggregate_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.normalized_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.expect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.read_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.total_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.norm_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.exists_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.Valid.flip_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.profile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.calibrated_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.inner_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.active_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.curve_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.curve_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.InnerRow.curve_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.active_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.compl_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Column.InnerRow.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.flat_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.flat_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.active_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.active_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Edge.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.K_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.K_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.K_commP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.K_commF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.eig_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.forced_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.level_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.slice_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.slice_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.slice_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.slice_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.slice_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.slice_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.slice_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.commK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.commSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Square.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Square.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.corners_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.peak_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.peak_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.le_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Covers.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.reservoir_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.ray_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.ray_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.coords_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.coords_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.neutral_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.coords_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.expectQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.pythag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.first_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.second_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.all_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.neutral_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.sum_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Probe.neutral_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.common_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.fit_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.base_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.active_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.remainder_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.mem_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.angles_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.cost_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.rotate_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.act_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.direct_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.col_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.inner_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.col_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.lift_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.lift_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.keep_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.measure_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.measure_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.measure_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.measure_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.measure_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.read_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Bundle.read_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Frames.lift_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Frames.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Frames.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Frames.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.identity_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Pure.select_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Pure.axis_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Pure.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Pure.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Pure.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.cross_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.dot_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.norm_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.value_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.dot_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.dot_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.mass_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Clear.inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Clear.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.answer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Tilt.neutral_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Demand.mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Demand.coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Demand.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Demand.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Demand.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Demand.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Demand.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Demand.vol_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Demand.need_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.cost_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.signal_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.combined_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.combined_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.combined_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.exact_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Slot.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.calibrated_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.framed_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.slots_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.bundle_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.room_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.frame_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Strategy.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Band.fromRow_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Band.Pinned.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Band.touching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Band.pair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Band.middle_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Band.gap_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Band.small_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Band.five_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CHSH.Centered.Band.four_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
