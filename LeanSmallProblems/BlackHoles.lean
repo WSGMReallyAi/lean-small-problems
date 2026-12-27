@@ -218,6 +218,14 @@ public import LeanSmallProblems.BlackHoles.RotationFloorPressureWord
 public import LeanSmallProblems.BlackHoles.RotationFloorCapacity
 public import LeanSmallProblems.BlackHoles.RotationFloorSpectrum
 public import LeanSmallProblems.BlackHoles.RotationFloorChargeFamily
+public import LeanSmallProblems.BlackHoles.RotationFloorMix
+public import LeanSmallProblems.BlackHoles.RotationFloorActivation
+public import LeanSmallProblems.BlackHoles.RotationFloorWeakGate
+public import LeanSmallProblems.BlackHoles.RotationFloorSpine
+public import LeanSmallProblems.BlackHoles.RotationFloorStack
+public import LeanSmallProblems.BlackHoles.RotationFloorRatioDrift
+public import LeanSmallProblems.BlackHoles.RotationFloorChargePressure
+public import LeanSmallProblems.BlackHoles.RotationFloorRestart
 public import LeanSmallProblems.BlackHoles.RotationFloorRadial
 public import LeanSmallProblems.BlackHoles.RotationFloorGrowth
 public import LeanSmallProblems.BlackHoles.RotationFloorInner
@@ -273,6 +281,7 @@ public import LeanSmallProblems.BlackHoles.RotationFaceProbe
 public import LeanSmallProblems.BlackHoles.RotationFaceSlope
 public import LeanSmallProblems.BlackHoles.RotationFaceCone
 public import LeanSmallProblems.BlackHoles.RotationFacePool
+public import LeanSmallProblems.BlackHoles.RotationVectorBridge
 public import LeanSmallProblems.BlackHoles.RotationDropGram
 public import LeanSmallProblems.BlackHoles.RotationDropMetric
 public import LeanSmallProblems.BlackHoles.RotationDropPhase
