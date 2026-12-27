@@ -20,6 +20,11 @@ public import LeanSmallProblems.TopKVoting.Committee
 public import LeanSmallProblems.TopKVoting.Continuous
 public import LeanSmallProblems.TopKVoting.CopyBound
 public import LeanSmallProblems.TopKVoting.Cut
+public import LeanSmallProblems.TopKVoting.CutElection
+public import LeanSmallProblems.TopKVoting.CutFloor
+public import LeanSmallProblems.TopKVoting.CutGame
+public import LeanSmallProblems.TopKVoting.CutLayer
+public import LeanSmallProblems.TopKVoting.CutSparse
 public import LeanSmallProblems.TopKVoting.Cycles
 public import LeanSmallProblems.TopKVoting.Decision
 public import LeanSmallProblems.TopKVoting.Donate
@@ -99,6 +104,7 @@ public import LeanSmallProblems.TopKVoting.SparseCone
 public import LeanSmallProblems.TopKVoting.SparseContact
 public import LeanSmallProblems.TopKVoting.SparseCover
 public import LeanSmallProblems.TopKVoting.SparseDegree
+public import LeanSmallProblems.TopKVoting.SparseDenominator
 public import LeanSmallProblems.TopKVoting.SparseDual
 public import LeanSmallProblems.TopKVoting.SparseEdges
 public import LeanSmallProblems.TopKVoting.SparseEnvelope
@@ -108,6 +114,7 @@ public import LeanSmallProblems.TopKVoting.SparseFine
 public import LeanSmallProblems.TopKVoting.SparseFiveSixths
 public import LeanSmallProblems.TopKVoting.SparseGate
 public import LeanSmallProblems.TopKVoting.SparseGreedy
+public import LeanSmallProblems.TopKVoting.SparseHeights
 public import LeanSmallProblems.TopKVoting.SparseIntegral
 public import LeanSmallProblems.TopKVoting.SparseLines
 public import LeanSmallProblems.TopKVoting.SparseLocal
@@ -120,6 +127,7 @@ public import LeanSmallProblems.TopKVoting.SparsePositions
 public import LeanSmallProblems.TopKVoting.SparsePotential
 public import LeanSmallProblems.TopKVoting.SparsePrices
 public import LeanSmallProblems.TopKVoting.SparsePricing
+public import LeanSmallProblems.TopKVoting.SparseProjection
 public import LeanSmallProblems.TopKVoting.SparseRate
 public import LeanSmallProblems.TopKVoting.SparseRectangles
 public import LeanSmallProblems.TopKVoting.SparseRedistribute
@@ -137,6 +145,7 @@ public import LeanSmallProblems.TopKVoting.SparseSigned
 public import LeanSmallProblems.TopKVoting.SparseSlope
 public import LeanSmallProblems.TopKVoting.SparseSpread
 public import LeanSmallProblems.TopKVoting.SparseStages
+public import LeanSmallProblems.TopKVoting.SparseStairs
 public import LeanSmallProblems.TopKVoting.SparseStation
 public import LeanSmallProblems.TopKVoting.SparseSwitch
 public import LeanSmallProblems.TopKVoting.SparseTangent
@@ -147,6 +156,7 @@ public import LeanSmallProblems.TopKVoting.SparseTransport
 public import LeanSmallProblems.TopKVoting.SparseTree
 public import LeanSmallProblems.TopKVoting.SparseTreeSharp
 public import LeanSmallProblems.TopKVoting.SparseTruncate
+public import LeanSmallProblems.TopKVoting.SparseUnit
 public import LeanSmallProblems.TopKVoting.Split
 public import LeanSmallProblems.TopKVoting.Square
 public import LeanSmallProblems.TopKVoting.Stride

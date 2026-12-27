@@ -278,6 +278,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [四人查重、最远委员转移](top-k-literature.md)及[偏序名单压缩](top-k-tail.md)。获准复跑 nicholsl 的四人完整排名 Python 证书，469 个面、123453356 条整数检查通过，未重编外部 Lean。LastReport 把 R(4,4) 转给 R(4,3)，R(4,2) 的二值化归 Sun–Zhu v1 定理 6。Farthest 对两类规则证明补位等价。沿用 Zheng 定理 1 证明和引理 3，TailOrder 形式化着色、比较和尾段夹逼。三模块构建、32 项公理检查、MCP 9 项核验通过，MCP 答复后有清理警告。跳幅等式和遗漏数二阶矩控制的抽样界仍为纸笔推论。后续优先复核链族并界、形式化三原子构造并推进一般偏置上界。
 
+[同时满足所有集合的分配](top-k-cut-game.md)。CutLayer.exact_iff 同时导出 CutElection.exact 和 CutFloor.target，分别对应任意选举的安全分布和首阶 5/6 的表族门槛。SparseUnit 证明只直送或满列时整数价格仅需 0 和 1；SparseDenominator.unbounded 构造两票固定 g 需要任意多层。十模块 105 项公理检查通过。要另查重选 g 后的最优得分和目标余量。
+
 [共同列价格、零点改派和转送](top-k-sparse-unified.md)。SparseFine.target 无须先求最坏矩阵。5/6 等价于所有报告上存在同一列价格及逐零点净流，得分至少 7W/2−15τ/4。SparseExchange.fixed_iff 精确刻画费用何时仅依赖边际，SparseTreeSharp.sharp 在树上给转送收益 δ(2L−6)。十三模块独立构建、184 项公理检查通过。原始数值尚未闭合，下一步比较多层割和后缀损失。
 
 [零点预算和跨组改派](top-k-sparse-axes.md)。任意局部分组证书在坐标线例至多 621W/280，跨组对每个零点独立改派且保持两边际可得 E+b≥7W/3，严格跨过目标 9W/4。十模块构建、103 项标准公理检查及 16 项 Lean MCP 核验通过。2/e 是该分组方法的纸笔精确上限，未给出一般系数的上界。下一步优先打通原始比例极限的双向传递，再检验任意票图上的交换。
