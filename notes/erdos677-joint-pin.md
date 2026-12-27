@@ -174,11 +174,102 @@ $$
 
 由对称性可知两侧指数相同。若 $a=1$，二项式直接缩为 $\lfloor m/\lambda^d\rfloor+1$ 和 $\lfloor n/\lambda^d\rfloor+1$。选择最接近 $k$ 的整块可缩短尾段。对于固定很小的模数或过长的尾段，这个检验可能没有节省。
 
-## 6. 复盘与查重
+## 6. 不指定素数整除哪一侧的比例
+
+[RaySquare](../LeanSmallProblems/Erdos677/RaySquare.lean) 在 $k\ge3,\ m\ge n+k$ 下证明以下检验。保持第 2 节的真实系数与中心表示。这里 $D$ 无平方因子，且对所有不同位置 $i,j$ 有 $D\mid c_i c_j$。另要求 $\gcd(D,v)=1$，无需假定 $D$ 与 $K$ 互素。此处的 $v$ 依赖实际尺度，稍后用固定高度带的条件替代这一假设。
+
+### 同一个平方根处理不同素数的不同位置
+
+对任一素数 $\lambda$，至少存在一个 $c_i$ 不被 $\lambda$ 整除，否则 $L_*/\lambda$ 仍是所有偏移的公倍数。对 $\lambda\mid D$，这样的位置又至多有一个。所以 $H$ 与 $D$ 互素。记 $H_3=\sum_i c_i^3$，由于混合项都含两个不同位置的平方，得到
+
+$$
+ H^3\equiv\sum_i c_i^6\equiv H_3^2\pmod {D^2},\qquad
+ H\equiv(H_3 H^{-1})^2\pmod {D^2}.
+$$
+
+`moment_square` 给出了显式平方根，不需要按素数分别寻找位置再拼接。
+
+写 $\gamma=Jq^2-E$。由 $\gcd(v,wD)=1$，在 (2) 中先消掉外侧的 $v^2$，再把已知的 $w^2\mid J$ 约去，得到
+
+$$
+ j=J/w^2,\qquad v^2 j\equiv\gamma H\pmod{D^2}.
+$$
+
+若某个 $\lambda\mid D$ 整除 $\gamma$，它也整除 $j$ 和 $J$，与 $\gcd(J,E)=1$ 矛盾。故 $\gamma,j$ 都可逆。这给出 `collision_unit_square` 和 `collision_square` 的必要条件
+
+$$
+ \boxed{\gcd(j\gamma,D)=1,\qquad
+ j\gamma\equiv(\gamma H_3 H^{-1}v^{-1})^2\pmod{D^2},\qquad
+ J\gamma\text{ 是模 }D^2\text{ 的平方。}} \tag{4}
+$$
+
+特别地 $\nu_\lambda(J)=2\nu_\lambda(w)$ 对每个 $\lambda\mid D$ 同时成立。最后一个平方检验不含 $g$，但它允许零平方，单独使用会丢失前两项的限制。
+
+### 长度区间和反向整除
+
+取奇素数 $\lambda$，$Q=\lambda^e$，$b=1+(k\bmod2)$。`single_band` 适用于
+
+$$
+ bQ<k\le(b+2)Q.
+$$
+
+确实，正偏移中唯一的 $Q$ 倍数是 $bQ$，且它不被 $\lambda Q$ 整除。于是 $D=\lambda$ 满足两两条件，若 $Q\mid g$，则 $\lambda\nmid v$。因此只要下列两项中有一项失败，
+
+$$
+ \lambda\nmid\gamma,\qquad J\gamma\text{ 是模 }\lambda^2\text{ 的平方},
+$$
+
+就有 `band_obstruction` 给出的
+
+$$
+ \boxed{Q\nmid g,\qquad \lambda^{\max(0,\nu_\lambda(G)+1-e)}\mid t.} \tag{5}
+$$
+
+这里 $gt=G$，对任何正的整除上界均成立。当 $\lambda\nmid pq$ 时也可用。若周期条件又强迫 $Q\mid g$，整方向排除。否则仍须处理 $Q\nmid g$ 的尺度。
+
+### 所有失败条件和所有模数共用一次判定
+
+在 `joint_band_hits` 中取第 2 节的 $G$，对任意有限组失败的带，将 (5) 右式的因子取最小公倍数 $T_0$。同一个 $t$ 必须满足 $T_0\mid t$，$T_0^2\le t^2\le U$ 及 (3) 中全部条件。故 $T_0^2>U$ 即矛盾。
+
+进一步取任意有限组可用模数，令 $S_0$ 为其最小公倍数。若 $x<y$ 是两个正候选，$C$ 是它们的任何公因数，则每个 $S_D$ 都整除
+
+$$
+ (x/C)y(y-R_D)-(y/C)x(x-R_D)=xy(y-x)/C.
+$$
+
+`joint_separation` 证明 $C S_0\mid xy(y-x)$，从而 $4C S_0\le y^3$。特别可取 $C=T_0^2$，所以
+
+$$
+ \boxed{U^3<4T_0^2 S_0\quad\Longrightarrow\quad\text{至多一个正候选。}} \tag{6}
+$$
+
+即使 $T_0$ 与 $S_0$ 不互素，乘积仍有效。若没有失败的带或没有足够大的模数，(6) 可能没有节省。唯一性本身也不能推出候选失败。
+
+### 多个素数同时限制真实方向（纸笔）
+
+取任意大于 $4$ 且不是二幂的偶数 $k$，保留第 1 节中 $P,n_0,g=L_*,p=q+P$ 与模 $2P$ 的条件。对于任意一组不同的素数 $\lambda\ge5$，各有 $Q=\lambda^e$ 满足 $Q<k\le3Q$，以下改用新的模 $\lambda$ 条件。
+
+在 $\mathbb F_\lambda$ 上令 $\chi$ 为二次特征，取 $\chi(0)=0$。计数 $(u-y)(u+y)=2$ 得 $\sum_u\chi(u^2-2)=-1$，故 $\sum_u\chi(2-u^2)=-\chi(-1)$。扣除 $1+\chi(2)$ 个零点和 $u=0$ 的贡献，恰有
+
+$$
+ (\lambda-2+\chi(-1))/2>0
+$$
+
+个非零 $u$ 使 $2-u^2$ 为非平方。它们均不是 $\pm1$。对每个 $\lambda$ 选一个这样的 $u$，指定 $q\equiv P/(u-1)\pmod\lambda$。中国剩余定理给出任意大的奇数 $q$，且 $p/q\equiv u\pmod\lambda$，$\lambda\nmid pq$。
+
+仍有真实 $A=1,B=2$，因为第 1 节的命中数计算只用了 $g=L_*$ 和二进制条件。于是 $J=1$，$\gamma=2q^2-p^2$ 对指定的所有素数都是非平方。这就排除了 $g=L_*$。对同方向、同系数的任何可能碰撞，$w^2\mid J$ 给出 $g\mid L_*$。每个 $\lambda$ 在 $L_*$ 中的指数恰为 $e$，由 (5) 进一步得到
+
+$$
+ g\ \bigg|\ \frac{L_*}{\prod_\lambda\lambda}.
+$$
+
+**确实可以排除所有尺度的一个方向族。** 取 $k=6$，$p=q+4$，$q\equiv1\pmod8,\ q\equiv4\pmod5$，取充分大的 $q$。在 $g=15$ 时上述构造给出真实 $1:2$。因 $\gamma\equiv3\pmod5$，保持方向与系数的碰撞必须有 $g\mid3$，又 $2g=m-n\ge6$，故 $g=3$。此时 $n=(3q-7)/2\equiv2\pmod4$，$m\equiv0\pmod4$。长度 $6$ 的二进制最高层在 $n$ 段比 $m$ 段多命中一次，较低层两侧相同，违背 $A:B=1:2$。这个例子说明如何用真实周期条件排掉余下尺度，未覆盖一般方向。
+
+## 7. 复盘与查重
 
 * **共同尺度。** `joint_hits` 量化所有可用 $D$，只有一个共同未知量。若 $U$ 太大，(3) 可能仍允许许多互补平方。尤其 $x$ 和 $S_D$ 不互素时不能约去 $x$。[周期命中数与短余段](erdos677-hit-profile.md)给出强迫某些因子整除 $g$ 的方法，可将部分二次同余化为一次同余。这条路线解释了第 1 节为什么能排掉真实的无限方向族。
 * **独立方向。** [直线截面与强制下界](erdos677-ray-obstruction.md)用商环的秩控制整系数辅助多项式。其纸笔结论在 $\log m>Ck^4\log k$ 时强迫每格有不同的共同素数幂，明确阈值见该页式 (6)。这仍容许所有方向都承载足够多的素数。
-* **下一步。** 对 $k=\lambda^d a+v$ 或 $k=\lambda^d a-u$，同时对较短尾段使用命中数和 `collision_block`，检验周期强迫的整除是否能消去 (3) 中的 $x$，或给出与平方条件直接相斥的余数。若 $\lambda\nmid pq$ 或最高层有多个位置，(1) 本身不能给出统一矛盾。
+* **下一步。** 对 $k=\lambda^d a+v$ 或 $k=\lambda^d a-u$，同时对较短尾段使用命中数和 `collision_block`，检验周期强迫的整除是否能消去 (3) 中的 $x$，或给出与平方条件直接相斥的余数。第 6 节已处理单个最高位置、$\lambda\nmid pq$ 且 $Q\mid g$ 时的平方限制。仍需控制 $Q\nmid g$ 或最高层有多个位置时的短段取值，特别是用同一组 $p,q$ 和同一 $t$ 把这些限制合并。
 * **已有工作。** 核对本地题库、仓库已有的 [Period](../LeanSmallProblems/Erdos677/Period.lean)、[RayCap](../LeanSmallProblems/Erdos677/RayCap.lean)、[RayLayers](../LeanSmallProblems/Erdos677/RayLayers.lean) 和 Mathlib 的 Lucas 定理、狄利克雷逼近、二次互反律。Lucas 的普通模素数同余在两边都为零时无法直接给出第 5 节的约分精度。另对照 Danesh–Bianchetti [原文](https://doi.org/10.14445/22315373/IJMTT-V72I9P101) 的层计数、两位置分离和平方多项式，适用条件见两篇配套笔记。以上查重不构成首创性判断。
 
-**验证。** 代码提交 [9817ed8](https://github.com/WSGMReallyAi/lean-small-problems/commit/9817ed857a152ffff706f8a43b84b189202c35b7)。`lake build LeanSmallProblems.Erdos677.All` 通过。`lake env lean` 核查 55 项公开定理，仅见 `propext`、`Classical.choice`、`Quot.sound`。经 `lmcp` 调用 `lean_diagnostic_messages`，9 个改动文件全部成功、零诊断、无超时和部分结果。完整回复后客户端在清理子进程时报 `Event loop is closed`。独立代理只读复核了八个新模块的数学条件和配套纸笔推导，无独立重建。第 1 节无限族的构造与两篇配套笔记的新推导仍属纸笔。未做数值枚举。[原猜想](../LeanSmallProblems/Erdos677.lean) 保留 `sorry`。
+**验证。** 第 6 节见 [987b247](https://github.com/WSGMReallyAi/lean-small-problems/commit/987b247aca64b33c96cb97d95e23d8b47f14dcac)，前五节见 [9817ed8](https://github.com/WSGMReallyAi/lean-small-problems/commit/9817ed857a152ffff706f8a43b84b189202c35b7)。`lake build LeanSmallProblems.Erdos677.All` 通过。`lake env lean` 核查 64 项公开定理，仅见 `propext`、`Classical.choice`、`Quot.sound`。经 `lmcp` 调用 `lean_diagnostic_messages`，10 个改动文件全部成功、零诊断、无超时和部分结果。完整回复后客户端在清理子进程时报 `Event loop is closed`。独立代理只读复核了八个新模块的数学条件和配套纸笔推导，以及第九个模块中至 `band_obstruction` 为止的数学结论，未另行重建。最后两条 `joint_separation`、`joint_band_hits` 由主代理补入并经上述 Lean 检查。第 1、6 节无限族的构造与两篇配套笔记的新推导仍属纸笔。未做数值枚举。[原猜想](../LeanSmallProblems/Erdos677.lean) 保留 `sorry`。
