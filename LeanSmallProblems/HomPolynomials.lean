@@ -75,6 +75,13 @@ public import LeanSmallProblems.HomPolynomials.ClusterRead
 public import LeanSmallProblems.HomPolynomials.AvoidDegree
 public import LeanSmallProblems.HomPolynomials.StarPacking
 public import LeanSmallProblems.HomPolynomials.PinGrid
+public import LeanSmallProblems.HomPolynomials.RigidPeel
+public import LeanSmallProblems.HomPolynomials.RigidCross
+public import LeanSmallProblems.HomPolynomials.RigidWord
+public import LeanSmallProblems.HomPolynomials.RigidBudget
+public import LeanSmallProblems.HomPolynomials.RigidStage
+public import LeanSmallProblems.HomPolynomials.RigidGlue
+public import LeanSmallProblems.HomPolynomials.RigidPin
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
