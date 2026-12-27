@@ -29,7 +29,7 @@ $C_k$ 是只含长度的正整数。碰撞 $M_m=M_n$ 要求 $g\mid G$。置 $t=G
    因而 $gD$ 必整除 $\prod_{\ell\mid C_k}\ell^{\lfloor \nu_\ell(C_k)/2\rfloor}$。固定长度后这部分的尺度上界与方向和起点都无关，且当 $U<S$ 时整个分支消失。等价和四次幂结论在碰撞假设下由 [joint_zero_iff、zero_fourth](../LeanSmallProblems/Erdos677/RayZeroScale.lean) 核验。
 2. **单位分支非空**时，存在一个 $\ell\mid S$、$\ell\nmid R$ 的素数，从 $R\bmod\ell$ 对下文的本原多项式 $P$ 作提升，就能直接恢复 $x$。取任意 $j\ge0$ 满足 $2^{2^j}>U$，只须取第 $j$ 步的最小非负代表。这至多给出 $\omega(S)$ 个值，实际可有重复。不同素数若同时属于同一候选的单位侧，恢复结果必须完全相同。
 
-[RayZeroScale.length_or_prime](../LeanSmallProblems/Erdos677/RayZeroScale.lean) 形式化了这一二分，第二部分带显式系数恒等式假设 $linearTail$。其对本题本原多项式的一般证明在[本原多项式 §2](erdos677-primitive-link.md) 中，仍为纸笔。无该假设时 [rootSplit.one_prime](../LeanSmallProblems/Erdos677/RayRecover.lean) 保留 $\ell\mid P'(R)$ 这一例外。$S=1$ 时只剩第一种。恢复一个值后仍须核对正平方、$t\mid G$、中心给出的真实起点、周期比、分离和精确的乘积方程。
+[RayZeroScale.length_or_prime](../LeanSmallProblems/Erdos677/RayZeroScale.lean) 形式化了这一二分，第二部分带显式系数恒等式假设 $linearTail$。该假设已由 [scaled_linearTail](../LeanSmallProblems/Erdos677/RayTailScale.lean) 补齐。对真实碰撞还可用[长度分母](erdos677-unified.md)指定所有必须恢复成功的约数。无该假设时 [rootSplit.one_prime](../LeanSmallProblems/Erdos677/RayRecover.lean) 保留 $\ell\mid P'(R)$ 这一例外。$S=1$ 时只剩第一种。恢复一个值后仍须核对正平方、$t\mid G$、中心给出的真实起点、周期比、分离和精确的乘积方程。
 
 **式 (1) 的消去。** 记 $C=\gcd(G,L_*)$，$N=(G/C)^2$，$V=L_*/C$。已知 $\delta=\gcd(K,N)=\gcd(H,N)$，$S=ND^2/\delta$，$D$ 与 $H,V$ 互素。于是
 
@@ -141,7 +141,7 @@ $$
 $$
 就至多有一个尺度。可从 $a=\max(\lfloor k/q\rfloor+1,1+\lfloor\sqrt{\max(b-1,0)}\rfloor)$ 及其后继按奇偶性直接读出。此时对同一基础集合，任何非空族关于 $g$ 的附加条件逐项可行当且仅当同时可行。真实碰撞有 $q<p\le4q$，任一 $d\ge k$ 整除 $p-q$ 或 $p+q$ 已经足够启动这一结论。
 
-更弱的门槛是 $(k-1)(k-2)\le6q^2a$。若连这个门槛也未达到，[跨素数尺度 §5](erdos677-linked-scales.md) 纸笔推出 $q<k/6,\ n<k^2/(12q),\ m<k^2/(3q)+k/6$。直接读出 $g$ 与排除该 $g$ 仍是两个不同的目标。
+更弱的门槛是 $(k-1)(k-2)\le6q^2a$。若连这个门槛也未达到，[跨素数尺度 §5](erdos677-linked-scales.md) 纸笔推出 $q<k/6,\ n<k^2/(12q),\ m<k^2/(3q)+k/6$。[高度下界](erdos677-low-gap.md)已在纸笔上排除这个缺口。直接读出 $g$ 与排除该 $g$ 仍是两个不同的目标。
 
 ## 5. 剩余难点和查重
 

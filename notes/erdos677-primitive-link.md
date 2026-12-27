@@ -1,6 +1,6 @@
 # Erdős 677 的本原多项式、整块分解与外部素数
 
-接[固定模数](erdos677-joint-pin.md)、[跨素数尺度](erdos677-linked-scales.md)和[逐位提升](erdos677-next-unit.md)。下文的交叉推论为纸笔证明。用到的 Lean 接口分别见 [RayScaledPoly](../LeanSmallProblems/Erdos677/RayScaledPoly.lean)、[RaySplit](../LeanSmallProblems/Erdos677/RaySplit.lean)、[RayBranches](../LeanSmallProblems/Erdos677/RayBranches.lean)。
+接[固定模数](erdos677-joint-pin.md)、[跨素数尺度](erdos677-linked-scales.md)和[逐位提升](erdos677-next-unit.md)。§2 中用于单根提升的系数存在式 linearTail 已由 [RayTailScale](../LeanSmallProblems/Erdos677/RayTailScale.lean) 证明，见[统一推导](erdos677-unified.md)。指定指数和更强逐项界、其余交叉推论仍按纸笔证明阅读。用到的 Lean 接口分别见 [RayScaledPoly](../LeanSmallProblems/Erdos677/RayScaledPoly.lean)、[RaySplit](../LeanSmallProblems/Erdos677/RaySplit.lean)、[RayBranches](../LeanSmallProblems/Erdos677/RayBranches.lean)。
 
 核心结论是，在 $k\ge4$ 时，本原多项式在原联合模数上自动通过。可继续利用的信息有两类。一类是同一素数的更高精度，另一类是原模数之外的素数。§3 给出前者的统一提升，§4–5 说明两类外部素数如何与之结合。
 
