@@ -1,6 +1,8 @@
 # 同时支付个人下限与单件换手的公平分配判据
 
 [Teh 多人问题](https://arxiv.org/abs/2607.23367v1) · [原定义](../LeanSmallProblems/FairMany.lean) · [前沿与重组](fair-switch.md) · [三人定理](fair-triad.md) · [Lean 公理清单](../scripts/fair/CheckCeiling.lean)
+**后续进展**　[全组件数等号与换包环](fair-leaf.md) 已在 $m≤n+2k$ 内封闭全员价格等号，并允许只对全员同时达标的分配计费。
+
 
 ## 1. 可以直接使用的结论
 
