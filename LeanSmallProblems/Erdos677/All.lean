@@ -187,6 +187,11 @@ public import LeanSmallProblems.Erdos677.RayHigh
 public import LeanSmallProblems.Erdos677.RayCount
 public import LeanSmallProblems.Erdos677.RayConvergent
 public import LeanSmallProblems.Erdos677.RayShift
+public import LeanSmallProblems.Erdos677.PairElimination
+public import LeanSmallProblems.Erdos677.PellOrder
+public import LeanSmallProblems.Erdos677.PellPlane
+public import LeanSmallProblems.Erdos677.PellTangent
+public import LeanSmallProblems.Erdos677.PairMoments
 public import LeanSmallProblems.Erdos677.PellRunge
 public import LeanSmallProblems.Erdos677.PellJoint
 public import LeanSmallProblems.Erdos677.PellConic
