@@ -295,6 +295,10 @@ public import LeanSmallProblems.BlackHoles.RotationWorkError
 public import LeanSmallProblems.BlackHoles.RotationWorkTail
 public import LeanSmallProblems.BlackHoles.RotationWorkSplit
 public import LeanSmallProblems.BlackHoles.RotationWorkScale
+public import LeanSmallProblems.BlackHoles.RotationEnvelopeAxis
+public import LeanSmallProblems.BlackHoles.RotationEnvelopeRead
+public import LeanSmallProblems.BlackHoles.RotationEnvelopeLimit
+public import LeanSmallProblems.BlackHoles.RotationEnvelopeWork
 public import LeanSmallProblems.BlackHoles.RotationSliceSpeed
 public import LeanSmallProblems.BlackHoles.RotationDropGram
 public import LeanSmallProblems.BlackHoles.RotationDropMetric
