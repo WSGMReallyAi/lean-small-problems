@@ -101,15 +101,18 @@ lemma price_nonneg {p : Fin n → ℝ} (hp : ∀ a, 0 ≤ p a)
     0 ≤ price p d u a := by
   exact add_nonneg (hp a) (by split <;> [exact mul_nonneg hu.le (by linarith);exact le_rfl])
 
-lemma row (b : Report k n) (hk : 1 ≤ k) (d : Fin n) (X Z p : Fin n → ℝ)
-    (u t c B g : ℝ) (hu : 0 < u) (hl : 1 ≤ -log u)
-    (ht : 0 < t) (hc : 0 ≤ c) (htc : -log t ≤ 1 + c)
+/-- The log increase and the pointwise payments before adding the final reserve. -/
+lemma ledger (b : Report k n) (d : Fin n) (X Z p : Fin n → ℝ)
+    (u B g : ℝ) (hu : 0 < u) (hl : 1 ≤ -log u)
     (hb : 1 ≤ B) (hg : 0 ≤ g) (hg' : g < 1) (hu' : 1 - g ≤ u)
     (hp : ∀ a, 0 ≤ p a) (hx : ∀ a, 1 ≤ X a) (hd : X d = 1)
     (hz : ∀ a, Z a ≤ X a) (hi : ∀ a, X a - Z a ≤ B)
     (hpre : ∀ j : Fin k, ¬Slots.early b j d →
       Z (b j) ≤ before b (weight p d) j.val) :
-    -log (1-g/B) ≤ c + ∑ a, (price p d u a + t/k) * ((X a - Z a)/(X a-g)) := by
+    let v := fun j => 1-g/B + before b (weight p d) j
+    let r := fun a => (X a-Z a)/(X a-g)
+    log (min 1 (v k)) - log (1-g/B) ≤ ∑ a, price p d u a * r a ∧
+      ∀ j : Fin k, v j.val < 1 → 1 ≤ v j.val * r (b j) := by
   let r (a) := (X a-Z a)/(X a-g)
   have hr (a) : 0 ≤ r a := div_nonneg (sub_nonneg.mpr (hz a)) (by linarith [hx a])
   have hb' : 0 < B := by linarith
@@ -168,6 +171,35 @@ lemma row (b : Report k n) (hk : 1 ≤ k) (d : Fin n) (X Z p : Fin n → ℝ)
     · have hj' := (le_of_not_gt hj).trans (hm (Nat.le_succ _))
       simp only [f,min_eq_left (le_of_not_gt hj),min_eq_left hj',sub_self]
       exact hn _
+  have hstart : f 0 = log (1-g/B) := by
+    simp only [f,h0,min_eq_right (by linarith [div_nonneg hg hb'.le] : 1-g/B ≤ 1)]
+  rw [hstart] at tel
+  exact ⟨tel,pay⟩
+
+lemma row (b : Report k n) (hk : 1 ≤ k) (d : Fin n) (X Z p : Fin n → ℝ)
+    (u t c B g : ℝ) (hu : 0 < u) (hl : 1 ≤ -log u)
+    (ht : 0 < t) (hc : 0 ≤ c) (htc : -log t ≤ 1 + c)
+    (hb : 1 ≤ B) (hg : 0 ≤ g) (hg' : g < 1) (hu' : 1 - g ≤ u)
+    (hp : ∀ a, 0 ≤ p a) (hx : ∀ a, 1 ≤ X a) (hd : X d = 1)
+    (hz : ∀ a, Z a ≤ X a) (hi : ∀ a, X a - Z a ≤ B)
+    (hpre : ∀ j : Fin k, ¬Slots.early b j d →
+      Z (b j) ≤ before b (weight p d) j.val) :
+    -log (1-g/B) ≤ c + ∑ a, (price p d u a + t/k) * ((X a - Z a)/(X a-g)) := by
+  let r (a) := (X a-Z a)/(X a-g)
+  have hr (a) : 0 ≤ r a := div_nonneg (sub_nonneg.mpr (hz a)) (by linarith [hx a])
+  have hb' : 0 < B := by linarith
+  have hτ : 1-g ≤ 1-g/B := by
+    have h := (div_le_iff₀ hb').mpr (show g ≤ g*B by nlinarith)
+    linarith
+  let w := weight p d
+  have hw := weight_nonneg hp d
+  let v j := 1-g/B + before b w j
+  have h0 : v 0 = 1-g/B := by simp [v,before]
+  have hm : Monotone v := fun _ _ h => add_le_add le_rfl (grows b hw h)
+  have hv (j) : 0 < v j := by linarith [hm (Nat.zero_le j)]
+  let f j := log (min 1 (v j))
+  obtain ⟨tel,pay⟩ := ledger b d X Z p u B g hu hl hb hg hg' hu' hp hx hd hz hi hpre
+  change f k - log (1-g/B) ≤ ∑ a, price p d u a * r a at tel
   have hk' : 0 < (k:ℝ) := by exact_mod_cast hk
   have endpay : -f k ≤ c + ∑ a, (t/k)*r a := by
     have ht' : 0 ≤ t/k := by positivity
@@ -191,10 +223,7 @@ lemma row (b : Report k n) (hk : 1 ≤ k) (d : Fin n) (X Z p : Fin n → ℝ)
         mul_le_mul_of_nonneg_left hd' ht.le]
     · simp only [f,min_eq_left (le_of_not_gt h),log_one,neg_zero]
       exact add_nonneg hc (sum_nonneg fun a _ => mul_nonneg ht' (hr a))
-  have hstart : f 0 = log (1-g/B) := by
-    simp only [f,h0,min_eq_right (by linarith [div_nonneg hg hb'.le] : 1-g/B ≤ 1)]
   simp only [add_mul,sum_add_distrib]
-  rw [hstart] at tel
   change _ ≤ c + ((∑ a, price p d u a * r a) + ∑ a, t/(k:ℝ) * r a)
   linarith
 

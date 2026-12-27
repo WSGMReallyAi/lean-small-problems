@@ -100,8 +100,10 @@ public import LeanSmallProblems.TopKVoting.SparseBatch
 public import LeanSmallProblems.TopKVoting.SparseBlock
 public import LeanSmallProblems.TopKVoting.SparseCeiling
 public import LeanSmallProblems.TopKVoting.SparseCoalitions
+public import LeanSmallProblems.TopKVoting.SparseCoefficient
 public import LeanSmallProblems.TopKVoting.SparseCone
 public import LeanSmallProblems.TopKVoting.SparseContact
+public import LeanSmallProblems.TopKVoting.SparseCopyRate
 public import LeanSmallProblems.TopKVoting.SparseCover
 public import LeanSmallProblems.TopKVoting.SparseDegree
 public import LeanSmallProblems.TopKVoting.SparseDenominator
@@ -110,6 +112,8 @@ public import LeanSmallProblems.TopKVoting.SparseEdges
 public import LeanSmallProblems.TopKVoting.SparseEnvelope
 public import LeanSmallProblems.TopKVoting.SparseEquilibrium
 public import LeanSmallProblems.TopKVoting.SparseExchange
+public import LeanSmallProblems.TopKVoting.SparseExtract
+public import LeanSmallProblems.TopKVoting.SparseFailure
 public import LeanSmallProblems.TopKVoting.SparseFine
 public import LeanSmallProblems.TopKVoting.SparseFiveSixths
 public import LeanSmallProblems.TopKVoting.SparseGate
@@ -135,8 +139,11 @@ public import LeanSmallProblems.TopKVoting.SparseRegions
 public import LeanSmallProblems.TopKVoting.SparseRegroup
 public import LeanSmallProblems.TopKVoting.SparseRelay
 public import LeanSmallProblems.TopKVoting.SparseReplicas
+public import LeanSmallProblems.TopKVoting.SparseReplication
 public import LeanSmallProblems.TopKVoting.SparseReserve
 public import LeanSmallProblems.TopKVoting.SparseResponses
+public import LeanSmallProblems.TopKVoting.SparseRetention
+public import LeanSmallProblems.TopKVoting.SparseReturn
 public import LeanSmallProblems.TopKVoting.SparseRows
 public import LeanSmallProblems.TopKVoting.SparseScalar
 public import LeanSmallProblems.TopKVoting.SparseSeparation
