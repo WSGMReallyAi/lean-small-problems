@@ -159,6 +159,13 @@ public import LeanSmallProblems.TopKVoting.SparseTruncate
 public import LeanSmallProblems.TopKVoting.SparseUnit
 public import LeanSmallProblems.TopKVoting.Split
 public import LeanSmallProblems.TopKVoting.Square
+public import LeanSmallProblems.TopKVoting.StairLevel
+public import LeanSmallProblems.TopKVoting.StairMargin
+public import LeanSmallProblems.TopKVoting.StairNecessary
+public import LeanSmallProblems.TopKVoting.StairNumbers
+public import LeanSmallProblems.TopKVoting.StairOpt
+public import LeanSmallProblems.TopKVoting.StairReports
+public import LeanSmallProblems.TopKVoting.StairSufficient
 public import LeanSmallProblems.TopKVoting.Stride
 public import LeanSmallProblems.TopKVoting.Subset
 public import LeanSmallProblems.TopKVoting.TailOrder
