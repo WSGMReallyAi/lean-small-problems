@@ -187,6 +187,9 @@ public import LeanSmallProblems.Erdos677.RayHigh
 public import LeanSmallProblems.Erdos677.RayCount
 public import LeanSmallProblems.Erdos677.RayConvergent
 public import LeanSmallProblems.Erdos677.RayShift
+public import LeanSmallProblems.Erdos677.MovingRadical
+public import LeanSmallProblems.Erdos677.MovingForms
+public import LeanSmallProblems.Erdos677.MovingTrace
 public import LeanSmallProblems.Erdos677.PacketCapacity
 public import LeanSmallProblems.Erdos677.DualDiagonal
 public import LeanSmallProblems.Erdos677.DualDegenerate
