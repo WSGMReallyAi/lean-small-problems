@@ -84,6 +84,14 @@ def weights(T, S, N, low):
     return "sector", w, tail
 
 
+def exact_string(x):
+    """Keep exact output even when a decimal exceeds Python's digit limit."""
+    try:
+        return str(x)
+    except ValueError:
+        return f"{x.numerator:#x}/{x.denominator:#x}"
+
+
 def solve(data):
     allowed = {"charges", "h", "J", "order", "gram", "A"}
     if set(data)-allowed:
@@ -102,7 +110,7 @@ def solve(data):
     C = [[1+x for x in row] for row in G]
     proj = [sum(x*y for x, y in zip(row, p)) for row in C]
     if len({x for x, pi in zip(proj, p) if pi}) == 1:
-        return {"method": "balanced", "certified": True, "lambda": list(map(str, p)), "l1_bound": "0"}
+        return {"method": "balanced", "certified": True, "lambda": list(map(exact_string, p)), "l1_bound": "0"}
     T = 2*sum(q2)/h**2
     S = max(C[i][i] for i in range(len(p)) if p[i])
     low = 1/(1+S*T/2)
@@ -116,7 +124,7 @@ def solve(data):
     approx = [max(F(), a) for a in approx]
     normalized = [a/sum(approx) for a in approx]
     return {"method": method, "order": N, "certified": True,
-            "lambda": list(map(str, normalized)), "l1_bound": str(2*error/low)}
+            "lambda": list(map(exact_string, normalized)), "l1_bound": exact_string(2*error/low)}
 
 
 if __name__ == "__main__":
