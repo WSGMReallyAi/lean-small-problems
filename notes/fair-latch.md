@@ -1,6 +1,8 @@
 # 可共同命中的小包、单件换手与双系数界
 
 [Teh 原问题](https://arxiv.org/abs/2607.23367v1) · [上一轮指定组的用量差](fair-launch.md) · [先前单件条件](fair-ceiling.md) · [主结论](../LeanSmallProblems/FairLatchFinal.lean) · [公理检查](../scripts/fair/CheckLatch.lean)
+**后续进展**　[全组命中集等号与交换闭合类](fair-hot.md) 在 $m≤n+2k$ 内补齐全组等号。
+
 
 有限非空人群 $I$ 与有限物品集 $G$，记 $n=|I|,m=|G|$。每人的估值随真包含严格增加，可以各不相同，不可比包可以同价。预算 $k\ge1$。求完整分配、全局 PO、每个目标包共用一个至多 $k$ 件的删除集，三者同时满足。下文的组是**事先指定**的，不要求偏好相同。
 
