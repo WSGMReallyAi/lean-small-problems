@@ -187,6 +187,7 @@ public import LeanSmallProblems.Erdos677.RayHigh
 public import LeanSmallProblems.Erdos677.RayCount
 public import LeanSmallProblems.Erdos677.RayConvergent
 public import LeanSmallProblems.Erdos677.RayShift
+public import LeanSmallProblems.Erdos677.RaySquare
 public import LeanSmallProblems.Erdos677.RayUnitCap
 public import LeanSmallProblems.Erdos677.RayComplement
 public import LeanSmallProblems.Erdos677.RayResidue
