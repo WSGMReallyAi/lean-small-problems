@@ -86,6 +86,8 @@ public import LeanSmallProblems.HomPolynomials.ModelLift
 public import LeanSmallProblems.HomPolynomials.LinearScale
 public import LeanSmallProblems.HomPolynomials.SpanRecord
 public import LeanSmallProblems.HomPolynomials.SpanPeel
+public import LeanSmallProblems.HomPolynomials.ForestTable
+public import LeanSmallProblems.HomPolynomials.ColorSpread
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 

@@ -1,0 +1,682 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=23mm,headheight=16pt,headsep=8mm]{geometry}
+\linespread{1.06}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amsthm,amssymb,mathtools,booktabs,array,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr,titlesec,tikz}
+\usetikzlibrary{calc,arrows.meta}
+\definecolor{teal}{HTML}{12675E}
+\definecolor{navy}{HTML}{16324D}
+\definecolor{grayink}{HTML}{46596E}
+\definecolor{pale}{HTML}{EDF6F4}
+\definecolor{ochre}{HTML}{BB571D}
+\usepackage[colorlinks=true,allcolors=teal,pdfauthor={Research draft},
+pdftitle={Which spin distributions are hardest to predict?}]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{teal}\sffamily\small TWO RECEIVERS}
+\rhead{\color{grayink}\sffamily\small Isotropy, stability and simultaneous prediction}
+\lfoot{\color{grayink}\sffamily\footnotesize Research draft \quad December 2026}
+\rfoot{\color{teal}\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{navy}\Large\sffamily\bfseries}{\color{teal}\thesection}{.65em}{}
+\titleformat{\subsection}{\color{teal}\large\sffamily\bfseries}{\thesubsection}{.6em}{}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.45em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus .5pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheoremstyle{plainhead}{6pt}{4pt}{\itshape}{}{\bfseries\color{teal}}{.}{.55em}{}
+\theoremstyle{plainhead}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Loc}{\mathcal L}
+\newcommand{\RC}{\operatorname{RC}}
+\newcommand{\ncf}{\operatorname{NCF}}
+\newcommand{\Poly}{\mathcal K}
+\newcommand{\Body}{\mathcal R}
+\newcommand{\Fam}{\mathcal A}
+\newcommand{\Obs}{\mathcal H}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\sq}{\mathbin{\boxtimes}}
+\newcommand{\pw}[2]{{#1}^{[#2]}}
+\newcommand{\ipw}[2]{{#1}^{\boxtimes #2}}
+\newcommand{\state}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}%
+\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{navy}#1\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\mix}{\operatorname{conv}}
+\newcommand{\off}{\mathrm{o}}
+\newcommand{\one}{\mathrm{s}}
+\newcommand{\full}{\mathrm{f}}
+\newcommand{\Dom}{\mathcal U}
+\newcommand{\Sig}{\mathcal S}
+\newcommand{\wgt}{\mathcal W}
+\newcommand{\eff}{\varepsilon}
+\newcommand{\mask}{\mathcal M}
+\newcommand{\pass}{\mathrm{pass}}
+\newcommand{\fail}{\mathrm{fail}}
+\newcommand{\pos}[1]{\left[#1\right]_{+}}
+\newcommand{\qb}{\frac{2+\sqrt2}{4}}
+\newcommand{\pay}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\prim}{\mathrm{q}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\act}{\mathrm{act}}
+\newcommand{\topline}[1]{\textcolor{teal}{\textsf{\bfseries #1}}\enskip}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\diagmat}{\operatorname{diag}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\good}{\mathsf G}
+\newcommand{\out}{\mathsf A}
+\newcommand{\ee}{\mathsf e}
+\newcommand{\simul}{\mathrm{sim}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\Id}{\mathrm{Id}}
+
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\suppf}{\operatorname{supp}}
+\newcommand{\cen}{\operatorname{cen}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\diagv}{\operatorname{diag}}
+
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\ang}{\mathcal T}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\ct}{\mathsf c}
+\newcommand{\vis}{\mathsf L}
+\newcommand{\sqbr}[1]{\left[#1\right]}
+\newcommand{\barF}{F^\perp}
+\newcommand{\barP}{P^\perp}
+
+\newcommand{\Err}{\mathsf D}
+\newcommand{\El}{\mathcal E}
+\newcommand{\LocSet}{\mathsf L}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\NSs}{\mathrm{NS}}
+\newcommand{\qmax}{\sqrt{2}-1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\gmax}{\gamma_*}
+\newcommand{\qgap}{\Gamma}
+
+\newcommand{\base}{\omega_0}
+\newcommand{\gapD}{\Delta}
+\newcommand{\trace}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\err}{\mathcal E}
+\newcommand{\range}{\operatorname{ran}}
+\newcommand{\clos}{\operatorname{cl}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\labeltext}[1]{\textsf{\textbf{\color{teal}#1}}}
+\begin{document}
+\thispagestyle{empty}
+{\color{teal}\sffamily\bfseries RESEARCH DRAFT\hfill QUANTUM INFORMATION\quad / \quad 27 DEC 2026}
+\par\vspace{7mm}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{navy}
+Which spin distributions\\are hardest to predict?\par}
+\vspace{2mm}
+{\color{grayink}\large Two receivers, unequal priors and quadratic stability\par}
+\vspace{5mm}
+
+Alice measures a spin in a random direction $n\in S^2$. Bob and Carol know the direction and try to predict Alice's bit. Only one answer is scored, Bob's with probability $p$, independently of $n$. States and local responses can be chosen jointly before the inputs arrive. Let $\omega_p(\mu)$ be the best success probability for direction law $\mu$.
+
+\state{Write $\Sigma=\int nn^{\mathsf T}\,d\mu$ and let $\Delta$ be its largest eigenvalue minus its smallest. For every $0<p<1$,
+\[
+ \omega_p(\mu)=\frac23+\frac{\sqrt{1+3(2p-1)^2}}6
+        +\Theta_p(\Delta^2).
+\]
+The constants are independent of the number of directions. In particular, the minimizers are \emph{exactly} the laws with $\Sigma=I/3$. The lower bound needs only three qubits and the upper bound allows commuting operators.}
+
+\medskip
+\topline{Prescribed directions.} One can ask for improvement for \emph{both} receivers on \emph{every} direction in a given family. At each interior point of the universal cloning tradeoff, uniform strict improvement is possible precisely when $I/3$ lies outside the closed convex hull of the direction projectors. A mixture of at most two explicit three-qubit experiments suffices. The optimal common improvement has quadratic order in the distance to that hull.
+
+\topline{Why the proofs meet.} Guessing from a joint readout, projection onto a tight frame, and minimization of an error price give different constraints. The first two bound the same variance of a difference. The third uses that bound on a supporting line of the joint range. Keeping the lost squared norms gives stability.
+
+{\small\color{grayink}Schleppy and Soljanin already state the Pauli value above and give its attaining states \cite{ss}. The present analysis concerns the upper certificate, general ensembles, strictness, and stability. Section~\ref{sec:review} distinguishes the formal statements from the paper arguments. No priority or independent review is claimed.}
+\clearpage
+
+\section{One state, two scores}\label{sec:model}
+Let $(i,\mu_i)$ denote a finite probability law and take unit vectors $n_i$. Repetitions and zero weights are allowed. The index can be revealed even in case of repetitions. We use complex Hilbert spaces with real parts of inner products throughout, or real inner product spaces. Write
+\[
+ A_i=\Gamma(n_i),\qquad \Gamma(x)\Gamma(y)+\Gamma(y)\Gamma(x)=2\langle x,y\rangle I .
+\]
+The map is real linear and its values are self-adjoint. Bob and Carol have self-adjoint contractions $B_i,C_i$. They commute across players and with all $\Gamma(x)$. Each receiver is free to use incompatible measurements. With a common unit vector $\psi$ let
+\[
+ x_i=\langle A_i\psi,B_i\psi\rangle,\quad y_i=\langle A_i\psi,C_i\psi\rangle,\quad
+ x=\av_i x_i,\qquad y=\av_i y_i .
+\]
+The success probability is $(1+px+(1-p)y)/2$. Ancillas and purification allow general states and binary measurements. A receiver with more outputs can use any binary decision on its output. In three directions of space, the lower constructions use the ordinary complex Pauli matrices with a single qubit for each party.
+
+\begin{theorem}[Average performance]\label{thm:main}
+In dimension three, put
+\[
+ \base(p)=\frac{2+\sqrt{1-3p(1-p)}}{3},\quad
+ h^2=\trace\big((3\Sigma-I)^2\big),\quad
+ \Sigma=\av_i n_i n_i^{\mathsf T}.
+\]
+For $0<p<1$ let $t>0$ satisfy
+\[
+ p=\frac{t(t+2)}{t^2+4t+1},\qquad D_t=1+t+t^2,\qquad g=p+(1-p)t .
+\]
+For each of the finite tensor, spatial tensor, finite tensor closure and commuting models,
+\[
+ \frac{g^2}{9D_t}\Delta^2\ \le\ \omega_p(\mu)-\base(p)
+ \ \le\ 3h^2\ \le\ 18\Delta^2.
+\]
+At $p=0,1$ all laws have value one. The bounds also hold for measurable strategies as specified in Section~\ref{sec:infinite}.
+\end{theorem}
+
+The parametrization increases continuously from zero to one. We call the four values by the same name in a statement valid for each. The sandwich determines a common optimum for isotropic laws. It leaves room for distinct values away from isotropy. All lower constructions work with a fixed Pauli referee, and hence the same bounds hold with that restriction. Joint output probabilities are not determined by this game value.
+\clearpage
+
+\section{The shared variance}\label{sec:variance}
+Here the number of directions and the ambient dimension are unrestricted. More generally take two lists of self-adjoint contractions $U_i,V_i$ with $[U_i,V_i]=0$. The spin application has $U_i=A_i B_i,\ V_i=A_i C_i$. All vector tests in this section are for every unit vector $w$. Write
+\[
+ \begin{aligned}
+ X&=\av U_i,& Y&=\av V_i,& R&=\av\langle U_i w,V_i w\rangle,\\
+ x&=\langle w,Xw\rangle,& y&=\langle w,Yw\rangle,& r&=\langle Xw,Yw\rangle.
+ \end{aligned}
+\]
+These variables depend on $w$ when appropriate. A list can be a coupling of two input laws. Only the marginals enter $X,Y$.
+
+\begin{theorem}[Two tests for one bound]\label{thm:cert}
+Assume that $\delta\ge0$ and the following two tests hold for all $w$ and all $t>0$:
+\begin{align}
+ \|tXw-Yw\|^2&\le t^2+1-2t(x+y-1),\label{testA}\\
+ t^2\|Xw\|^2+\|Yw\|^2+4tr&\le t^2+1+\tfrac83t\delta.\label{testB}
+\end{align}
+Let $m=\frac32(1-x),\ n=\frac32(1-y)$. Then
+\begin{equation}\label{eq:loss}
+ m+n+\sqrt{mn}\ \ge\ \frac{21-\sqrt{225+144\delta}}4
+ \ \ge\ \frac32-\frac65\delta .
+\end{equation}
+For $\delta=0$ this gives $x+y-1\le\sqrt{(1-x)(1-y)}$. For $x,y\in[0,1]$ this is equivalent to $x^2+xy+y^2\le x+y$.
+\end{theorem}
+
+\topline{First mechanism.} Jensen gives $\|tXw-Yw\|^2\le t^2+1-2tR$. Matched commutation gives $R\ge x+y-1$ by positivity of $(I-U_i)(I-V_i)$. This proves \eqref{testA}. It is enough that the matched products be positive in aggregate. Incomplete spaces pose no problem. One can pass to the completion, or apply the elementary contraction argument in the formal proof.
+
+\topline{When matching alone suffices.} At $\delta=0$ the scalar comparison
+\[
+ 3r\le\max(0,R)
+\]
+implies \eqref{testB}. For $r\le0$ use contractivity, and for $r>0$ add $6tr$ to Jensen's inequality. For the uniform Pauli triple $3r=R$ by anticommutation off the diagonal. More generally $dr=R$ on $d$ uniformly weighted mutually orthogonal axes. This explains the role of the number three in this argument.
+\clearpage
+
+\section{The frame route and what it retains}\label{sec:frame}
+Suppose now $\av n_i n_i^{\mathsf T}=I/d$ in a $d$-dimensional space, $d\ge3$. Use the weighted list space with squared norm $\sum\mu_i\|u_i\|^2$, ignoring zero weights. Define
+\[
+ K_{ij}=\langle n_i,n_j\rangle,\quad
+ (Ku)_i=\sum_j\mu_jK_{ij}u_j,\quad
+ F u=\av_i A_i u_i,\qquad \Pi=dK.
+\]
+Then $\Pi^2=\Pi=\Pi^*$, $F^*w=(A_i w)_i$, $FF^*=I$, and $F\Pi=F$. In particular $\|Fu\|\le\|\Pi u\|$. With $b_i=B_i w,\ c_i=C_i w$ we have
+\begin{equation}\label{eq:cross}
+ \langle A_i b_i,A_j c_j\rangle=K_{ij}\langle b_i,c_j\rangle,\qquad
+ r=\langle b,Kc\rangle .
+\end{equation}
+Indeed $B_i C_j$ is symmetric and commutes with $A_i,A_j$. Averaging the two orders of the latter gives the formula. There is no same-receiver identity for distinct labels.
+
+\begin{lemma}[Projection budget]\label{lem:frame}
+Every such common tight frame satisfies \eqref{testB} with $\delta=0$.
+\end{lemma}
+\begin{proof}
+For $r\le0$ this follows from contractivity. Otherwise
+\[
+ \|tXw-Yw\|^2
+ \le\|\Pi(tb-c)\|^2
+ \le t^2+1-2tdr .
+\]
+Add $6tr$ and use $d\ge3$. The paired readout test \eqref{testA} still uses the original lists before projection.
+\end{proof}
+
+\topline{Strict gain over matching.}
+In three dimensions repeat each coordinate axis with four equiprobable labels. Use scalar replies $(B_i,C_i)$ on each axis. Give $(1,1)$ half the labels and give $(1,-1)$ and $(-1,1)$ one label each. Then $R=0$ and $r=1/12$ on every vector. Thus matching alone misses even this elementary example. The projection removes components invisible to the average operators.
+
+\topline{What a scalar projection loses.}
+A direct bound from the earlier frame proof \cite{tight} at $d=3$ is
+\[
+ (ax+by)^2\le a^2+b^2-\tfrac23 ab(x+y-1),\qquad a,b\ge0 .
+\]
+It already gives $5/6$ at equal priors. Take $x=6/7,\ y=43/100$. The residual matrix has positive diagonal and determinant
+$(1-x^2)(1-y^2)-(xy+(x+y-1)/3)^2=169/245000$,
+yet $x^2+xy+y^2-x-y=501/490000>0$. Keeping the variance on all test vectors is essential to our stronger proof.
+\clearpage
+
+\section{Eliminating the second moments}\label{sec:contact}
+Set
+\[
+ M=\tfrac32(I-X),\qquad N=\tfrac32(I-Y),\qquad c=\langle Mw,Nw\rangle .
+\]
+Both operators are between $0$ and $3I$ and their expectations are $m,n$. In these coordinates \eqref{testA} and \eqref{testB} bound the very same quantity. Expanding both gives
+\begin{align}
+ \|tMw-Nw\|^2&\le3(t^2m+n-2tz),\label{eq:variance}\\
+ z&=\max(0,c-m-n+3/2-\delta).\nonumber
+\end{align}
+The first test supplies zero, the second the other entry of the maximum. In particular $z^2\le mn$ by nonnegativity of the quadratic in $t$. Only the upper bound $c\le m+n-3/2+z+\delta$ will be used. Thus any nonnegative $z$ with that property and \eqref{eq:variance} works.
+
+For $t>0$ write
+\[
+ a=t(t+2),\quad b=2t+1,\quad G=(tb+a)^2=9t^2(t+1)^2,
+\]
+\[
+ L=aM+bN,\qquad D=t^2 b M+aN .
+\]
+Define the quantity
+\[
+ J=\langle Lw,Dw\rangle-3ab(t^2m+n)-G(m+n-3/2).
+\]
+Expanding the product gives exactly
+\[
+ \langle Lw,Dw\rangle=ab\|tMw-Nw\|^2+G c .
+\]
+As $6tab-G=3t^2(t^2+4t+1)>0$, we obtain $J\le G\delta$. The sign of the coefficient of $z$ is what lets us use the two mechanisms together.
+
+\begin{lemma}[Contact on a closed range]\label{lem:contact}
+Let $(m,n)$ minimize $am+bn$ in the closure of the joint expectation range on unit vectors. For any realizing sequence $w_j$, the first term of $J$ tends to
+\[
+ (am+bn)(t^2 b m+an).
+\]
+\end{lemma}
+\begin{proof}
+Put $\ell=am+bn$. The positive form $L-\ell I$ is bounded and its expectation tends to zero. By Cauchy--Schwarz for that form, $\langle (L-\ell I)w_j,Dw_j\rangle\to0$. Equivalently apply the lower bound for $L$ to $w_j+sDw_j$, take the limit and let $s\to0$ from both sides. This requires neither compactness of the state space nor an eigenvector at the infimum.
+\end{proof}
+\clearpage
+
+\section{Two ways to choose the supporting line}\label{sec:choose}
+\begin{proof}[Proof of \cref{thm:cert}]
+Minimize $\ell_0=m+n+\sqrt{mn}$ on the compact closed joint range. If $mn=0$, then $z\to0$ and $c\to0$ along every realizing sequence, since $|c|\le3\sqrt{mn}$. Thus $\ell_0\ge\max(0,3/2-\delta)$, sufficient for \eqref{eq:loss}.
+
+Otherwise choose $t=\sqrt{n/m}$. For every $m',n'\ge0$,
+\[
+ am'+bn'-2t(m'+n'+\sqrt{m'n'})=(t\sqrt{m'}-\sqrt{n'})^2.
+\]
+There is equality at $(m,n)$, so the chosen point also minimizes the linear price $am+bn$. Apply \cref{lem:contact} and substitute $n=t^2m$. The resulting limit $J_*$ factors as
+\begin{equation}\label{eq:factor}
+ J_*=\frac{t^2}{2}(3-2\ell_0)
+      \big[9(t+1)^2-2mt(t^2+4t+1)\big].
+\end{equation}
+For $\ell_0\ge3/2$ we are done. Otherwise the bracket is at least $(t+1)^2(9-\ell_0)$, because
+\[
+ (1+t+t^2)(t+1)^2-2t(t^2+4t+1)=(t-1)^2(t^2+3t+1).
+\]
+Consequently $(3-2\ell_0)(9-\ell_0)\le18\delta$. Taking the smaller root proves the first inequality. The second follows by concavity of the square root.
+\end{proof}
+
+\topline{The direct price.} For $p=a/(a+b)$ and $s(p)=\sqrt{1-3p(1-p)}$ one has
+\[
+ 1-s(p)=\frac{3t}{a+b},\qquad
+ \base(p)=1-\frac{1-s(p)}3 .
+\]
+Thus at $\delta=0$ the supporting inequality gives $pm+(1-p)n\ge1-s(p)$, exactly the claimed upper bound on success. The contact errors are
+\begin{equation}\label{eq:contact-errors}
+ m_0=\frac{3}{2D_t},\qquad n_0=\frac{3t^2}{2D_t}.
+\end{equation}
+The endpoint prices follow directly. A different choice of $t$, maximizing the excess over all priors, will give the uniform stability constant in Section~\ref{sec:uniform}. Choosing a price first and dropping the remaining variance would lose the factorization \eqref{eq:factor}.
+\clearpage
+
+\section{One extra amplitude}\label{sec:lower}
+Write $n=(n_x,n_y,n_z)$ in a right-handed orthonormal basis. Alice uses $n\cdot\sigma$ and each receiver uses $(n_x,n_y,-n_z)\cdot\sigma$, with $\sigma=(X_{\rm P},Y_{\rm P},Z_{\rm P})$ the Pauli triple. The change of basis can be implemented by local unitary conjugation, so Alice's physical spin measurements can be fixed in advance. In the order Alice, Bob, Carol take
+\[
+ \psi_k=\frac{|001\rangle+t|010\rangle+(1+t)|100\rangle+k|111\rangle}
+                 {\sqrt{2D_t+k^2}}, \qquad k\in\R .
+\]
+The state at zero is the W family of \cite[Theorem IV.2]{ss}, in a ratio parametrization. Define $d(n)=n_x^2-n_y^2$. Direct multiplication gives the two correlations at this same direction,
+\begin{align}
+ x_k(n)&=\frac{2t(1+t)+2k\,d(n)-k^2n_z^2}{2D_t+k^2},\label{eq:W1}\\
+ y_k(n)&=\frac{2(1+t)+2kt\,d(n)-k^2n_z^2}{2D_t+k^2}.\label{eq:W2}
+\end{align}
+For instance on Alice and Bob the $XX,YY$ terms join the second and third amplitudes with the same sign, and the first and fourth with opposite signs. The $-ZZ$ term has numerator $t^2+(1+t)^2-1-k^2$. Mixed terms either change parity or have purely imaginary expectation. Exchanging the first two amplitudes gives the second formula.
+
+At zero we get \eqref{eq:contact-errors} on \emph{every} direction. Choose the first and second axes to be eigenvectors for the extreme eigenvalues of $\Sigma$, so $\av d(n)=\Delta$. Write $s_0=2\base(p)-1$. The gain in success over $\base(p)$ is exactly
+\begin{equation}\label{eq:gain}
+ \frac{2kg\Delta-k^2(\av n_z^2+s_0)}{2(2D_t+k^2)}.
+\end{equation}
+Choose $k=g\Delta/2$. Since $g^2\le D_t$, $\Delta\le1$ and $s_0\le1$, the numerator is at least $g^2\Delta^2/2$ and the denominator is at most $9D_t/2$. This proves the lower bound of \cref{thm:main}.
+
+\state{The curve comes from a state whose two scores are independent of the direction. The converse uses the unused amplitude to test a traceless quadratic form. Any anisotropy gives a strictly positive derivative in a suitable frame.}
+\clearpage
+
+\section{The two residuals}\label{sec:residual}
+We now prove quadratic stability. We may assume all receiver observables are reflections. For a self-adjoint contraction $B$ use the block reflection
+\[
+ \begin{pmatrix}B&\sqrt{I-B^2}\\ \sqrt{I-B^2}&-B\end{pmatrix}.
+\]
+Use a common ancillary bit for Bob's labels and a separate one for Carol's, initially zero. Functional calculus preserves all required commutations. These dilations preserve each $x_i,y_i$. This proof can take place on the Hilbert completion.
+
+Fix $t>0$ and a unit vector $w$. Retain the notation of Sections~\ref{sec:variance}--\ref{sec:contact} and put
+\[
+ b_i=B_iw,\quad c_i=C_iw,\quad s_i=b_i+c_i,\quad
+ R_{ij}=\langle b_i,c_j\rangle,\quad R=\av R_{ii},\quad
+ r=\av_{i,j}K_{ij}R_{ij}
+\]
+with independent draws in the last expectation. Let
+\begin{align*}
+ \xi&=F(tb-c),& d_i&=tb_i-c_i-A_i\xi,& d^2&=\av\|d_i\|^2,\\
+ && f_i&=B_i C_i w-A_i s_i+w,& f^2&=\av\|f_i\|^2 .
+\end{align*}
+Here $d$ and $f$ denote nonnegative sizes. Since $F^*F$ is an orthogonal projection, $d^2=\|tb-c\|^2-\|\xi\|^2$. With $P_i=(I-U_i)/2,\ Q_i=(I-V_i)/2$, one has $f_i=4P_iQ_iw$. Set $z=3\av\langle P_iw,Q_iw\rangle=3f^2/16$. Direct expansion shows
+\[
+ c_{\rm mix}-m-n+3/2-z=\tfrac34(3r-R),\qquad
+ 3(t^2m+n-2tz)-\|tMw-Nw\|^2=\tfrac94 d^2,
+\]
+where $c_{\rm mix}=\langle Mw,Nw\rangle$. Substituting into $J$ gives the exact identity
+\begin{equation}\label{eq:account}
+ \frac{4J}{3G}=(3r-R)
+ -\frac{(t+2)(2t+1)}{3t(t+1)^2}d^2
+ -\frac{t^2+4t+1}{12(t+1)^2}f^2 .
+\end{equation}
+The issue is that $3r-R$ can be positive even at isotropy. The two residuals will bound its positive part. In particular, replacing them at once by zero on the right would discard the term needed for stability.
+\clearpage
+
+\section{What near equality forces}\label{sec:rigid}
+For a scalar kernel use $\|T\|_{\HS}^2=\av_{i,j}|T_{ij}|^2$ and $(\sym T)_{ij}=(T_{ij}+T_{ji})/2$. In this section $K$ is the Gram kernel, with no tightness assumption.
+\begin{lemma}[Symmetric mixed Gram estimate]\label{lem:rigid}
+For the two residuals above,
+\[
+ \|\sym R_{\bullet\bullet}-R K\|_{\HS}
+       \le 2f+\frac{2(t+1)}t\,d .
+\]
+\end{lemma}
+\begin{proof}
+Let $H_{ij}=\langle A_i w,s_j\rangle$, $U_{ij}'=\langle b_i,b_j\rangle$, $V_{ij}'=\langle c_i,c_j\rangle$. Put $e_i=\|f_i\|$, $a_i'=\|d_i\|$, and denote the average of two entries by a bar, e.g. $\bar e_{ij}=(e_i+e_j)/2$. In formulas below $L\simeq_\eta H$ means $|L_{ij}-H_{ij}|\le\eta_{ij}$ pointwise. First,
+\[
+ |H_{ij}-(1+R_{jj})K_{ij}|\le e_j .
+\]
+Indeed $s_j=A_j(w+B_jC_jw-f_j)$, and $B_jC_j$ is symmetric and commutes with Alice. Next the definition of $d_i$ gives
+\[
+ \|B_i\xi-(t+1)A_iw+s_i\|\le e_i+a_i',\quad
+ \|C_i\xi-t s_i+(t+1)A_iw\|\le te_i+a_i'.
+\]
+For example multiply $A_i\xi=tb_i-c_i-d_i$ by $A_iB_i$ and substitute $B_i C_iw=A_i s_i-w+f_i$.
+
+In $\langle B_i\xi,c_j\rangle=\langle b_i,C_j\xi\rangle$ substitute both approximations and symmetrize. This gives
+\[
+ (1+t)\sym H\simeq_{(1+t)\bar e+2\bar a'}
+      (1+t)\sym R_{\bullet\bullet}+tU'+V'.
+\]
+On the other hand, pairing $tb_i-c_i=A_i\xi+d_i$ with $b_j$ and $c_j$ gives
+\[
+ tU'_{ij}-R_{ji}=\langle A_iw,B_j\xi\rangle+\langle d_i,b_j\rangle,\qquad
+ tR_{ij}-V'_{ij}=\langle A_iw,C_j\xi\rangle+\langle d_i,c_j\rangle .
+\]
+Subtract, substitute and symmetrize to find
+\[
+ tU'+V'\simeq_{(1+t)\bar e+4\bar a'}
+ (1+t)(\sym R_{\bullet\bullet}+K-\sym H).
+\]
+Combining, the error in replacing $(\sym R_{\bullet\bullet})_{ij}$ by $K_{ij}(R_{ii}+R_{jj})/2$ is at most $2\bar e_{ij}+3\bar a'_{ij}/(1+t)$.
+Finally $\|tb_i-c_i\|^2=t^2+1-2tR_{ii}$. Both $\|tb_i-c_i\|$ and $\|A_i\xi\|$ are at most $t+1$. Comparing their squares gives
+\[
+ \left|R_{ii}-\frac{t^2+1-\|\xi\|^2}{2t}\right|\le \frac{t+1}t\,a_i'.
+\]
+The mean $R$ minimizes mean squared deviations from a constant. Thus the standard deviation of $R_{ii}$ is at most $(t+1)d/t$. Averaging two entries does not increase the root mean square. Use $|K_{ij}|\le1$ and $3t\le(t+1)^2$ to conclude.
+\end{proof}
+
+\clearpage
+\subsection{Absorbing the anisotropy}
+Let $\Pi$ be the orthogonal projection onto the range of $K$ in the weighted list space, acting on each vector coordinate. The nonzero eigenvalues of $K$ are precisely the nonzero eigenvalues of $\Sigma$, with multiplicities, by the two orders of multiplying the analysis map and its adjoint. As $\rank K\le3$ and $\trace K=1$,
+\[
+ \|3K-\Pi\|_{\HS}^2=9\trace(\Sigma^2)-6+\rank K\le h^2,\qquad
+ \langle3K-\Pi,K\rangle_{\HS}=h^2/3 .
+\]
+Since $A_i$ is linear in $n_i$, $\Pi F^*=F^*$. Put $b_\perp=(I-\Pi)b$, $c_\perp=(I-\Pi)c$. The difference $tb_\perp-c_\perp$ has norm at most $d$. Therefore
+\begin{align*}
+ 3r-R&=\langle 3K-\Pi,\sym R_{\bullet\bullet}\rangle_{\HS}
+                 -\langle b_\perp,c_\perp\rangle\\
+ &\le h^2/3+h\big(2f+2(t+1)d/t\big)+d^2/(4t).
+\end{align*}
+Here $-4t\langle b_\perp,c_\perp\rangle\le\|tb_\perp-c_\perp\|^2$. Insert this into \eqref{eq:account} to obtain
+\begin{align}
+ \frac{4J}{3G}
+ &\le h^2/3 + 2hf+2h(t+1)d/t-f^2/12-5d^2/(12t)\label{eq:stable}\\
+ &\le \left(\frac13+12+\frac{12(t+1)^2}{5t}\right)h^2
+ \le \frac{6(t+1)^2}{t}\,h^2 .\nonumber
+\end{align}
+The last two inequalities complete two real squares and use $(1+t)^2\ge4t$. No lower bound on any individual directional mass is involved.
+
+\topline{Rigidity at zero.} For a maximizer at an interior prior and $h=0$, the contact argument below gives $J=0$. Thus $f=d=0$. In particular there are no joint errors, both directional correlations are constant on the support, and the symmetric mixed Gram matrix is a multiple of the directional Gram matrix. For constancy, use $R_{ii}$ above, $x_i+y_i=1+R_{ii}$ and $tx_i-y_i=\langle w,\xi\rangle$. This conclusion is about moments and does not assert uniqueness of a physical state.
+\clearpage
+
+\section{A constant uniform in the prior}\label{sec:uniform}
+\begin{proof}[Completion of \cref{thm:main}]
+For a fixed list of operators, maximize
+\[
+ e=1-s(p)-pm-(1-p)n
+\]
+over $0\le p\le1$ and the compact closed joint range of $M,N$. This is three times the excess in success probability. When $e>0$ the maximizing prior is interior. If $e=0$ is attained at an interior prior the same argument applies. For this prior, $(m,n)$ minimizes the linear price. For this pair, differentiation with respect to $p$ gives $m-n=-s'(p)$. The contact errors \eqref{eq:contact-errors} satisfy this difference and $pm_0+(1-p)n_0=1-s(p)$, so
+\[
+ m=m_0-e,\qquad n=n_0-e.
+\]
+In particular this use of derivatives does not require differentiability of an optimized score or of an eigenvalue.
+
+Take a sequence realizing the joint point. By \cref{lem:contact},
+\[
+ J_*=(am+bn)(t^2bm+an)-3ab(t^2m+n)-G(m+n-3/2).
+\]
+At $(m_0,n_0)$ this is zero by \eqref{eq:factor}. The shift gives
+\[
+ \frac{J_*}{G}=F(t)e+\frac{(a+b)(t^2b+a)}G\, e^2 ,
+\qquad
+ F(t)=\frac{4t^6+21t^5+42t^4+46t^3+42t^2+21t+4}{6t(t+1)^2D_t}.
+\]
+Coefficient comparison with $3(t+1)^4 D_t$ in the numerator gives $F(t)\ge (t+1)^2/(2t)$. This is the same factor that appeared in \eqref{eq:stable}. Consequently $e\le9h^2$ and the gain in probability is at most $3h^2$. If the maximum was nonpositive the conclusion already held.
+
+For eigenvalues $\lambda_1\ge\lambda_2\ge\lambda_3$ with sum one,
+\[
+ h^2=3\big((\lambda_1-\lambda_2)^2+
+       (\lambda_2-\lambda_3)^2+(\lambda_1-\lambda_3)^2\big)
+ \le6\Delta^2.
+\]
+Together with \eqref{eq:gain} this proves both bounds.
+\end{proof}
+
+For an isotropic law and an attaining strategy the previous proof has $e=0$ at the specified prior, because the same operators satisfy the upper bound at every prior. Taking the constant sequence justifies the claim of rigidity in Section~\ref{sec:rigid}. The estimates control a deviation of a table of moments. No extraction of a qubit subsystem from arbitrary optimal devices is needed.
+\clearpage
+
+\section{Improvement on every question}\label{sec:all}
+Let $S$ be a nonempty, possibly infinite family of unit vectors in $\R^3$. The widths available here are correlations with one chosen binary decision per receiver and direction. Define
+\[
+ \mathcal K_S=\clos\conv\{nn^{\mathsf T}:n\in S\},\qquad
+ \Delta_*=\min_{H\in\mathcal K_S}
+             \big(\lambda_{\max}(H)-\lambda_{\min}(H)\big).
+\]
+For $0<t<\infty$ define $x_0=1-1/D_t,\ y_0=1-t^2/D_t$ and let $\eta_t(S)$ be the supremum of $\eta$ such that a single strategy has $x_n\ge x_0+\eta$ and $y_n\ge y_0+\eta$ for every $n\in S$.
+
+\begin{theorem}[Common improvement]\label{thm:all}
+For each of the four models,
+\[
+ \frac{2\min(1,t)^2}{9D_t}\Delta_*^2
+ \le \eta_t(S)\le36\Delta_*^2.
+\]
+When $\Delta_*=0$, the entire nonnegative region of constant pairs is
+\begin{equation}\label{eq:region}
+ 0\le x,y\le1,\qquad x^2+xy+y^2\le x+y .
+\end{equation}
+When $\Delta_*>0$, every positive curved boundary pair can be strictly improved in both coordinates, uniformly over $S$.
+\end{theorem}
+
+\begin{proof}
+The upper bound follows by averaging over any finite list drawn from $S$ and applying \cref{thm:main} at the prior associated to $t$. The gain in success is at least $\eta/2$. Approach the minimum by finite mixtures. In case $\Delta_*=0$ this applies to each prior, giving the supporting half-planes of \eqref{eq:region}. Conversely the states $\psi_0$ realize the curved boundary, including the limiting endpoints by continuity of the normalized amplitudes. Independent local random flips give every smaller nonnegative pair.
+
+For the lower bound put
+\[
+ \mathcal T=\{T=T^{\mathsf T}\in\R^{3\times3}:\trace T=0,\ \|T\|_{\op}\le1\}.
+\]
+For every symmetric $H$, $\max_{T\in\mathcal T}\trace(TH)=\lambda_{\max}(H)-\lambda_{\min}(H)$. In an eigenbasis of $H$ the diagonal of $T$ lies in the sum-zero slice of the unit cube, and the maximum is attained by $(1,0,-1)$ in decreasing eigenvalue order. Compact convex minimax gives
+\begin{equation}\label{eq:sep}
+ \Delta_*=\max_{T\in\mathcal T}\inf_{n\in S} n^{\mathsf T}Tn .
+\end{equation}
+\clearpage
+
+If $\Delta_*>0$, a maximizing $T$ has norm one. It is a convex combination of at most two matrices $aa^{\mathsf T}-bb^{\mathsf T}$ with $a,b$ orthonormal. Indeed one extreme eigenvalue of $T$ is $1$ or $-1$. The remaining ones have the opposite weak sign and their absolute values sum to one. Use the eigenvectors and those absolute values.
+
+Choose a common classical flag to implement this mixture. In each branch take its axes $a,b$ as the first two axes of \eqref{eq:W1}--\eqref{eq:W2}. Put $q=\min(1,t)$ and use the \emph{same} perturbation $k=q\Delta_*/2$ in both branches. On direction $n$, the mean of $d(n)$ is exactly $n^{\mathsf T}Tn$. For either receiver the gain in correlation is at least
+\[
+ \frac{2kq\Delta_*-2k^2}{2D_t+k^2}
+ \ge \frac{2q^2\Delta_*^2}{9D_t}.
+\]
+One can realize the flag on finite ancillary registers, holding Alice's physical axes fixed by rotating the state and local operators in each branch. Independent attenuation on each label converts inequalities to exact smaller targets. This is one realization for the full family.
+\end{proof}
+
+\subsection{Which part of the geometry is retained?}
+The norm in \eqref{eq:sep} is important. On trace-one symmetric $3$ by $3$ matrices the spectral spread is the distance to $I/3$ in the corresponding norm on the traceless subspace. The affine dimension is five. If $S$ is compact, Carathéodory gives a minimizing mixture of at most six questions. For nonclosed $S$ the same statement holds on the closure, and arbitrary accuracy with at most six original questions is enough. Zero spread need not be attained on $S$. For example, take sequences approaching all three coordinate axes from the strictly positive octant. Every finite mixture has positive off-diagonal entries.
+
+A common $45^\circ$ signed cap forces $\lambda_{\max}\ge1/2$ for every mixture. Hence it forces $\Delta_*\ge1/4$. The reverse implication with positive spread fails. Three unit directions with pairwise inner product $1/8$ cannot be in the cap since the largest eigenvalue of their unweighted frame sum is $5/4<3/2$. Yet no weights give $I/3$, because a three-vector tight unit frame in dimension three must be orthogonal. Thus the criterion here detects an obstruction different from universal single-receiver compression. It concerns simultaneous prediction by two receivers in the original device.
+\clearpage
+
+\section{A common quadratic form for entire profiles}\label{sec:profiles}
+
+The gain need not be constant. Fix an interior prior $p$ and its parameter $t$. Set $Q_i=n_i n_i^{\mathsf T}-I/3$, in the five-dimensional space of traceless symmetric matrices with the Frobenius inner product. For a bounded signed list $v_i$ with at least one positive entry define
+\[
+ \Lambda(v)=\inf_{\mu:\ \av_\mu v>0}
+      \frac{\|\av_\mu Q\|_{\HS}^2}{\av_\mu v}.
+\]
+Here $\mu$ ranges over probability laws on finite sublists. The indices can be of arbitrary cardinality, including repetitions of one direction. Let $L(v)$ be the supremum of $\lambda\ge0$ such that one strategy satisfies
+\begin{equation}\label{eq:demand}
+  x_i\ge x_0+\lambda v_i,\qquad y_i\ge y_0+t\lambda v_i
+       \quad\text{for every }i .
+\end{equation}
+The proportional slopes keep track of both receivers separately. Arbitrary unrelated pairs of demand lists are a different problem.
+
+\begin{theorem}[Signed demands]\label{thm:demand}
+Write $q=\min(1,t)$. In each of the four models,
+\[
+ \frac{q}{6D_t}\Lambda(v)\ \le\ L(v)\ \le\ \frac{54}{g}\Lambda(v).
+\]
+In particular, positive scale has the same answer in all four models. The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+ \item There is a positive scale in \eqref{eq:demand}.
+ \item Some traceless symmetric $H$ and some $\alpha>0$ satisfy $v_i\le n_i^{\mathsf T}Hn_i-\alpha$ for every $i$.
+ \item The closed convex hull of $(Q_i,v_i)$ avoids the ray $\{(0,s):s\ge0\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[Moment duality]\label{lem:profile}
+For any bounded real list $w_i$, one has $\av w\le27\|\av Q\|_{\HS}^2$ on every finite probability law if and only if there is a single traceless symmetric matrix $H$ with
+\begin{equation}\label{eq:envelope}
+ w_i\le n_i^{\mathsf T}Hn_i-\|H\|_{\HS}^2/108\quad\text{for all }i.
+\end{equation}
+\end{lemma}
+\begin{proof}
+One direction completes the square. Conversely maximize $s-27\|Q\|_{\HS}^2$ on the compact closed convex hull of $(Q_i,w_i)$. The maximum is nonpositive. At a maximizer $(Q_*,s_*)$ the derivative towards each listed point is nonpositive, giving \eqref{eq:envelope} with $H=54Q_*$.
+\end{proof}
+\clearpage
+
+\begin{proof}[Proof of \cref{thm:demand}]
+Under \eqref{eq:demand}, every finite mixture gives success at least $\base(p)+\lambda g\,\av v/2$. The upper bound of \cref{thm:main} is $27\|\av Q\|_{\HS}^2$ above baseline. This proves the upper bound.
+
+Suppose $\Lambda(v)>0$ and apply \cref{lem:profile} to $w_i=27\Lambda(v)v_i$. The inequality also holds on laws with nonpositive mean demand. Let $H$ be the one matrix in \eqref{eq:envelope}. Since some $w_i>0$,
+\[
+ 0<r=\|H\|_{\op}\le\|H\|_{\HS}<108 .
+\]
+Realize $H/r$ by the two-branch construction of \cref{thm:all}. With $k=qr/108$ one has $k^2\le D_t$ and $k r\le q\|H\|_{\HS}^2/108$. From \eqref{eq:W1} and \eqref{eq:W2}, simultaneously,
+\begin{align*}
+ x_i-x_0&\ge\frac{2k/r}{2D_t+k^2}
+    \big(n_i^{\mathsf T}Hn_i-kr\big)
+       \ge\frac{2q/108}{2D_t+k^2}\,w_i,\\
+ y_i-y_0&\ge\frac{2kt/r}{2D_t+k^2}
+    \big(n_i^{\mathsf T}Hn_i-kr/t\big)
+       \ge t\frac{2q/108}{2D_t+k^2}\,w_i.
+\end{align*}
+These display one feasible scale, at least $q\Lambda(v)/(6D_t)$. For a smaller scale, mix this strategy with the unperturbed one. This step matters on negative entries. It is invalid just to decrease the coefficient on a signed list of lower bounds.
+
+Positive scale implies (ii) by applying \cref{lem:profile} to the scaled success demands and dividing by the positive factor. The matrix is nonzero. Clearly (ii) implies (iii). For the converse, strictly separate the compact convex hull from the closed ray. With the functional smaller on the hull, its last coefficient must be nonnegative. If zero, add a sufficiently small positive coefficient using boundedness of the list. Normalizing that coefficient to one yields (ii). Finally (ii) implies \eqref{eq:envelope} for $w_i=c v_i$ with matrix $cH$ and $c>0$ small. Hence $\Lambda(v)>0$.
+\end{proof}
+
+\topline{The joint constraint.}
+The same feasibility test for positive scale applies if one asks only for a positive multiple of $v_i$ as a lower bound on the gain in \emph{weighted success}. Necessity uses just the average. Sufficiency recovers two separate lists with the same physical strategy. For fixed scale the displayed bounds need not coincide.
+\clearpage
+
+\subsection{Individual improvements and finite certificates}
+Suppose $\Delta_*=0$. A device whose weighted success on every label is at least $\base(p)$ must have success exactly $\base(p)$ on each label. Indeed if the gain at $j$ were $\beta>0$, mix weight $\varepsilon$ of $j$ with a law having $\|\av Q\|_{\HS}\le\varepsilon$ on the original labels. The gain would be at least $\varepsilon\beta$ and at most $108\varepsilon^2$. This works even if no finite subfamily is isotropic. In contrast, mere inspection of the supports of exactly isotropic laws would miss this implication.
+
+The same argument with losses at most $\tau\ge0$, taking the infimum over the moment defects of the other laws, gives
+\[
+ \varepsilon\beta-(1-\varepsilon)\tau
+ \le 27\varepsilon^2\|Q_j\|_{\HS}^2=18\varepsilon^2.
+\]
+Hence $\beta\le2\sqrt{18\tau}$ for $0<\tau\le1$ by setting $\varepsilon=\sqrt{\tau/18}$. The square-root order cannot be improved in general. On the three coordinate axes add $j=(e_1+e_2)/\sqrt2$. Use $a=(e_1+e_2)/\sqrt2$ and $b=(e_1-e_2)/\sqrt2$ as the first two axes in \eqref{eq:W1}--\eqref{eq:W2}. The form $aa^{\mathsf T}-bb^{\mathsf T}$ vanishes on all three old directions and takes value one at $j$. For fixed interior prior, the old losses are $O_p(k^2)$ and the new gain is $\Omega_p(k)$ as $k\downarrow0$.
+
+\topline{How many questions certify a failure?}
+In the finite case (iii) fails exactly when some isotropic weighting has nonnegative average demand. A maximizing weighting under the isotropy constraint can be taken with support at most six. Indeed the equations are normalization and five traceless entries, and a linear dependence among more than six supported columns would give a two-sided perturbation at an extreme point. For infinite families take the closure of the lifted points before forming finite combinations. The same reduction applies to a representation of a maximizing point by Carathéodory. This distinction is necessary. A positive local scale on every finite subfamily can decay to zero.
+
+\state{The quadratic moment law and the uniform improvement construction thus answer an exact question even though the constants in the two-sided estimate differ. One five-dimensional separator determines which signed directions of change can be realized at positive scale.}
+\clearpage
+
+\section{Limits, and a limitation of the scalar methods}\label{sec:infinite}
+
+\topline{Infinite families.}
+For the averaged game it suffices that unit directions are measurable and the two target correlations are measurable. The upper bound can be obtained by approximating the finite list of integrals of $nn^{\mathsf T},x_n,y_n$ by finite convex combinations of their values. Indeed the integral lies in the closed convex hull of the range by separation. Restrict the \emph{same} strategy to the sampled labels. This argument assumes the commutation and Clifford relations wherever the sampled labels are chosen, for example on a common conull set. A version imposing them just on almost every independent pair would not in general retain the same-label identity. The lower constructions are continuous in the input direction. The estimates pass to limits of finite experiments by continuity of their finitely many entries. For infinite tables in the product closure, any required finite list of entries can be approximated jointly, which is sufficient.
+
+The all-questions statement requires no measure or continuity on $S$. It uses finite restrictions for necessity and one fixed finite device for sufficiency. The profile result in Section~\ref{sec:profiles} rules out even a gain on one label without losses elsewhere if $\Delta_*=0$. Its proof applies to infinite families with no attained minimizing mixture.
+
+\topline{Why a direct substitution is dangerous.}
+The projection estimate \eqref{testB} can be applied even to different isotropic lists in the same space, by taking their separate analysis maps into the common coordinate space. In an orthonormal basis put
+\[
+ u_k=\sqrt d\,\av_i (n_i)_k B_iw,\qquad
+ v_k=\sqrt d\,\av_j (m_j)_k C_jw .
+\]
+Their sums of squared norms are at most one by Bessel, and
+$Xw=\sum_k\Gamma(e_k)u_k/\sqrt d$ with the corresponding formula for $Yw$. The mixed inner product is $\sum_k\langle u_k,v_k\rangle/d$. The same difference estimate follows. A matched pair of responses at distinct directions, however, need not yield commuting products. The proof of \eqref{testA} by a common label then needs a separate justification.
+
+\topline{A one-test counterexample.}
+Take $X,Z$ to be two anticommuting reflections, put $Y=Z$, and choose a unit vector with $\langle X\rangle=\langle Y\rangle=1/\sqrt2$ in the two-dimensional Pauli realization. Test \eqref{testB} holds at zero defect on every vector. Yet \eqref{eq:loss} fails. Conversely $X=Y=I$ satisfies \eqref{testA} and fails \eqref{eq:loss}. These examples concern the logical strength of the tests. They do not construct a violation with two distinct isotropic spin ensembles.
+\clearpage
+
+\section{Relation to earlier work and verification}\label{sec:review}
+\topline{Numerical value and attaining strategy.}
+Schleppy and Soljanin \cite[Theorems IV.1--2]{ss} give the value for the uniform Pauli triple, the qubit strategy and the unequal-prior formula. Their discussion of Figure~3 in version~1 reports agreement with the second-level semidefinite relaxation up to numerical precision. This draft supplies an analytic upper argument independent of that computation. We credit their stated value and unperturbed strategy.
+
+\topline{Cloning.}
+The same boundary occurs for the two single-clone shrinkage factors of the asymmetric universal qubit cloner \cite{cerf,hash,npr}. For example, the parameters $\alpha,\beta\ge0$ with $\alpha^2+\alpha\beta+\beta^2=1$ give $x=1-\alpha^2$, $y=1-\beta^2$. The channel construction with half of a maximally entangled state gives a strategy at that boundary. The single-qubit pure-input fidelity is $(1+x)/2$ whereas a maximally entangled Choi overlap is $(1+3x)/4$. An upper bound for channels with prescribed quantum clones does not on its own constrain arbitrary input-dependent decisions on receivers of unrestricted dimension. The two tests bridge this gap for the common tight frames considered here.
+
+\topline{Formal scope.}
+In the companion Lean sources, \texttt{CHSH.Trip} contains the closure argument, the robust moment certificate and its two applications, the common tight-frame upper bound, and the Pauli specialization. In the subnamespace \texttt{W}, \texttt{pair\_law}, \texttt{psi\_left}, \texttt{psi\_right}, \texttt{baseline}, \texttt{strict} and \texttt{classification} check the realified three-qubit construction and the finite minimizer criterion. The game is specified by Gram anticommutators and real symmetric contractions, with a common vector. The packaged equivalence uses spaces in \texttt{Type 0}, and the upper implication is separately universe polymorphic. The paper's arguments with arbitrary measures, the sharp order of stability in the frame defect, and the spectral minimax construction have separate verification scopes indicated in the companion notes. This is a research draft.
+
+\begin{thebibliography}{9}\small
+\bibitem{ss} M. Schleppy and E. Soljanin. \emph{One-at-a-Time Quantum Guessing: Multipartite Entanglement Beyond MoE Games}. \arxiv{2608.17201v1}.
+\bibitem{tight} Earlier project note on weighted guessing with tight frames, equation (3) and the simultaneous receiver bound. \href{https://github.com/WSGMReallyAi/lean-small-problems/blob/766020d/LeanSmallProblems/CHSH/Tight.lean}{\texttt{CHSH.Quantum.Tight.Design.tradeoff}}.
+\bibitem{cerf} N. J. Cerf. \emph{Asymmetric quantum cloning machines in any dimension}. \arxiv{quant-ph/9805024}.
+\bibitem{hash} A. K. Hashagen. \emph{Universal Asymmetric Quantum Cloning Revisited}. Theorems 5.5 and 6.4. \arxiv{1607.03723}.
+\bibitem{npr} I. Nechita, C. Pellegrini and D. Rochette. \emph{The Asymmetric Quantum Cloning Region}. Theorem 4.3. \arxiv{2209.11999}.
+\end{thebibliography}
+\end{document}
