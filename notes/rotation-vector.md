@@ -206,14 +206,14 @@ $$
  m(R/2)\le \frac C R\int_{B_R}\mathcal K,\qquad
  m(2R)-m(R)\ge\frac{c}{8\pi R}\int_{B_R}\mathcal K .
 $$
-第二式先对光滑卷积使用散度定理，再在好半径取极限即可。可取非减代表或沿全部四进尺度均为好半径的起点迭代。于是 $m(R/2)\le\theta m(2R)$，$\theta=C/(C+c/(8\pi))<1$。次平均得 $\sup_{B_{R/2}\setminus\mathrm{axis}}\Phi=O(R^\nu)$，其中 $\nu>0$，故 $x,y,z$ 在轴上一致趋零。常数在更小的紧轴段可共用。
+第二式先对光滑卷积使用散度定理，再在好半径取极限即可。可取非减代表或沿全部四进尺度均为好半径的起点迭代。于是 $m(R/2)\le\theta m(2R)$，$\theta=C/(C+c/(8\pi))<1$。次平均得 $\sup_{B_{R/2}\setminus\mathrm{axis}}\Phi=O(R^\nu)$，其中 $\nu>0$，故 $x,y,z$ 在紧轴段附近一致趋零。常数在更小的紧轴段可共用。
 
 令 $\omega$ 为 $v$ 或任一标量分量，$\pm\omega+C'\Phi$ 次调和。磨光后用同球边值调和替换，最大原理给 $\omega$ 与替换的差至多 $C'\sup\Phi$（在稍大球取上界）。因调和替换有统一上界和下界，内梯度估计再令磨光尺度趋零得
 $$
  \operatorname{osc}_{B_{\lambda R}\setminus\mathrm{axis}}\omega
        \le C\lambda+C'R^\nu,\qquad 0<\lambda<1/2 .
 $$
-取 $R\downarrow0$ 再令 $\lambda\downarrow0$，得到连续延拓。接[边界稿 §10](rotation-edge.md)的一维 Hardy 估计和[重建稿 §§2–4](rotation-spacetime.md)的解析提升即可。此段只处理普通轴点。
+取 $R\downarrow0$ 再令 $\lambda\downarrow0$，得到连续延拓。换回 §3 的原变量时，$Y=Y'+4\sum_{\epsilon_i=-1}\psi_i\chi_i$，每个乘积除以 $\rho^2$ 也趋零，故原归一化势仍有连续零迹。接[边界稿 §10](rotation-edge.md)的一维 Hardy 估计和[重建稿 §§2–4](rotation-spacetime.md)的解析提升即可。此段只处理普通轴点。
 
 ## 8. 究竟增加了哪些耦合
 
