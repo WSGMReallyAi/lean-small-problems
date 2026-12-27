@@ -282,6 +282,15 @@ public import LeanSmallProblems.BlackHoles.RotationFaceSlope
 public import LeanSmallProblems.BlackHoles.RotationFaceCone
 public import LeanSmallProblems.BlackHoles.RotationFacePool
 public import LeanSmallProblems.BlackHoles.RotationVectorBridge
+public import LeanSmallProblems.BlackHoles.RotationSeedVariance
+public import LeanSmallProblems.BlackHoles.RotationSeedGap
+public import LeanSmallProblems.BlackHoles.RotationSeedCubic
+public import LeanSmallProblems.BlackHoles.RotationImbalanceMode
+public import LeanSmallProblems.BlackHoles.RotationImbalanceMass
+public import LeanSmallProblems.BlackHoles.RotationImbalanceRiccati
+public import LeanSmallProblems.BlackHoles.RotationImbalanceSpin
+public import LeanSmallProblems.BlackHoles.RotationImbalanceImage
+public import LeanSmallProblems.BlackHoles.RotationSliceSpeed
 public import LeanSmallProblems.BlackHoles.RotationDropGram
 public import LeanSmallProblems.BlackHoles.RotationDropMetric
 public import LeanSmallProblems.BlackHoles.RotationDropPhase

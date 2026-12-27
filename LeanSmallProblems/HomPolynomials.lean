@@ -82,6 +82,8 @@ public import LeanSmallProblems.HomPolynomials.RigidBudget
 public import LeanSmallProblems.HomPolynomials.RigidStage
 public import LeanSmallProblems.HomPolynomials.RigidGlue
 public import LeanSmallProblems.HomPolynomials.RigidPin
+public import LeanSmallProblems.HomPolynomials.ModelLift
+public import LeanSmallProblems.HomPolynomials.LinearScale
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
