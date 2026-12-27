@@ -187,6 +187,8 @@ public import LeanSmallProblems.Erdos677.RayHigh
 public import LeanSmallProblems.Erdos677.RayCount
 public import LeanSmallProblems.Erdos677.RayConvergent
 public import LeanSmallProblems.Erdos677.RayShift
+public import LeanSmallProblems.Erdos677.JetRead
+public import LeanSmallProblems.Erdos677.JetDefect
 public import LeanSmallProblems.Erdos677.JetExact
 public import LeanSmallProblems.Erdos677.JetDivisor
 public import LeanSmallProblems.Erdos677.JetCost
