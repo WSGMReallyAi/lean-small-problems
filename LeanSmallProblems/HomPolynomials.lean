@@ -64,6 +64,11 @@ public import LeanSmallProblems.HomPolynomials.Names
 public import LeanSmallProblems.HomPolynomials.Beacon
 public import LeanSmallProblems.HomPolynomials.HashCount
 public import LeanSmallProblems.HomPolynomials.NameClasses
+public import LeanSmallProblems.HomPolynomials.Pulse
+public import LeanSmallProblems.HomPolynomials.PulseRead
+public import LeanSmallProblems.HomPolynomials.PulseRepair
+public import LeanSmallProblems.HomPolynomials.PulseAlign
+public import LeanSmallProblems.HomPolynomials.PulsePath
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
