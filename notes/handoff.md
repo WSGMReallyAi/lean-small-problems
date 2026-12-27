@@ -296,6 +296,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [保留量和前驱费用各自遗漏的约束](top-k-sparse-signed.md)。十个模块，105 项公理检查和 21 项 MCP。每票可切换负保留量，对偶为分数打包。八票区分非负与带符号，七票有高互斥度覆盖并通过所有带符号检验，但合计前驱费用至少 109.45，超过额度 106。未推翻 5/6。后续优先直接估计互斥对，或用不依赖共同名字的列价。
 
+[度数分布和逐边费用](top-k-sparse-spectrum.md)。任意有限票，有共同名字时首阶目标扩至 W≤2.609，W=3 能量严格超过 6.667145。抽象条件有精确上确界，真实邻居能严格压低它。六模块构建、36 项公理和 15 项 MCP 通过。整体常数未变，下一步把共同半径固定后对所有可出票定价。
+
 [同时满足所有集合的分配](top-k-cut-game.md)。CutLayer.exact_iff 同时导出 CutElection.exact 和 CutFloor.target，分别对应任意选举的安全分布和首阶 5/6 的表族门槛。SparseUnit 证明只直送或满列时整数价格仅需 0 和 1；SparseDenominator.unbounded 构造两票固定 g 需要任意多层。十模块 105 项公理检查通过。要另查重选 g 后的最优得分和目标余量。
 
 [共同列价格、零点改派和转送](top-k-sparse-unified.md)。SparseFine.target 无须先求最坏矩阵。5/6 等价于所有报告上存在同一列价格及逐零点净流，得分至少 7W/2−15τ/4。SparseExchange.fixed_iff 精确刻画费用何时仅依赖边际，SparseTreeSharp.sharp 在树上给转送收益 δ(2L−6)。十三模块独立构建、184 项公理检查通过。原始数值尚未闭合，下一步比较多层割和后缀损失。
