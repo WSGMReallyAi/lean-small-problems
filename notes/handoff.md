@@ -290,6 +290,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [首阶极限的完整变分式](top-k-sparse-limit.md)。SparseCoefficient.tendsto 核验所有实数 y 从右趋零的极限，uniform、exact_cuts 将数值和表族达标条件直接连回原问题。复制时只扣 A，反向用各票保留量及自由块支持价避免补名。九个模块、127 项公理检查通过。C_* 的数值及固定任意比例的精确曲线仍未定。
 
+[互斥权重的局部下降](top-k-sparse-descent.md)。任意总权和重叠支持的局部下降、两标记合并价和三组覆盖排除。共同名字和至多四张正权票时达到首阶目标的自由块不等式，五张有纸笔分层证明。7 模块构建和 42 项标准公理检验通过，Lean MCP 诊断与 16 项核验通过，客户端退出清理有提示。后续检验多标记的分层保留，另需去掉共同名字条件。
+
 [同时满足所有集合的分配](top-k-cut-game.md)。CutLayer.exact_iff 同时导出 CutElection.exact 和 CutFloor.target，分别对应任意选举的安全分布和首阶 5/6 的表族门槛。SparseUnit 证明只直送或满列时整数价格仅需 0 和 1；SparseDenominator.unbounded 构造两票固定 g 需要任意多层。十模块 105 项公理检查通过。要另查重选 g 后的最优得分和目标余量。
 
 [共同列价格、零点改派和转送](top-k-sparse-unified.md)。SparseFine.target 无须先求最坏矩阵。5/6 等价于所有报告上存在同一列价格及逐零点净流，得分至少 7W/2−15τ/4。SparseExchange.fixed_iff 精确刻画费用何时仅依赖边际，SparseTreeSharp.sharp 在树上给转送收益 δ(2L−6)。十三模块独立构建、184 项公理检查通过。原始数值尚未闭合，下一步比较多层割和后缀损失。
