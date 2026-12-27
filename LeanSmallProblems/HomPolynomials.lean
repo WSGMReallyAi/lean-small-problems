@@ -69,6 +69,12 @@ public import LeanSmallProblems.HomPolynomials.PulseRead
 public import LeanSmallProblems.HomPolynomials.PulseRepair
 public import LeanSmallProblems.HomPolynomials.PulseAlign
 public import LeanSmallProblems.HomPolynomials.PulsePath
+public import LeanSmallProblems.HomPolynomials.ClusterPins
+public import LeanSmallProblems.HomPolynomials.ClusterMode
+public import LeanSmallProblems.HomPolynomials.ClusterRead
+public import LeanSmallProblems.HomPolynomials.AvoidDegree
+public import LeanSmallProblems.HomPolynomials.StarPacking
+public import LeanSmallProblems.HomPolynomials.PinGrid
 
 /-! # Ordered bipartite homomorphism polynomials (problem C)
 
