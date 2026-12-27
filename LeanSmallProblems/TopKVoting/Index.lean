@@ -99,6 +99,7 @@ public import LeanSmallProblems.TopKVoting.SparseFiveSixths
 public import LeanSmallProblems.TopKVoting.SparseGate
 public import LeanSmallProblems.TopKVoting.SparseGreedy
 public import LeanSmallProblems.TopKVoting.SparseIntegral
+public import LeanSmallProblems.TopKVoting.SparseLocal
 public import LeanSmallProblems.TopKVoting.SparseMatrix
 public import LeanSmallProblems.TopKVoting.SparseMultiplier
 public import LeanSmallProblems.TopKVoting.SparsePerturb
@@ -106,6 +107,7 @@ public import LeanSmallProblems.TopKVoting.SparsePositions
 public import LeanSmallProblems.TopKVoting.SparsePrices
 public import LeanSmallProblems.TopKVoting.SparsePricing
 public import LeanSmallProblems.TopKVoting.SparseRate
+public import LeanSmallProblems.TopKVoting.SparseRedistribute
 public import LeanSmallProblems.TopKVoting.SparseRegions
 public import LeanSmallProblems.TopKVoting.SparseRelay
 public import LeanSmallProblems.TopKVoting.SparseReplicas
@@ -113,6 +115,7 @@ public import LeanSmallProblems.TopKVoting.SparseReserve
 public import LeanSmallProblems.TopKVoting.SparseRows
 public import LeanSmallProblems.TopKVoting.SparseSigned
 public import LeanSmallProblems.TopKVoting.SparseSlope
+public import LeanSmallProblems.TopKVoting.SparseSpread
 public import LeanSmallProblems.TopKVoting.SparseStages
 public import LeanSmallProblems.TopKVoting.SparseStation
 public import LeanSmallProblems.TopKVoting.SparseTangent

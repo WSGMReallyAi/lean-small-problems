@@ -264,6 +264,8 @@ Codex 接手后，仓库说明集中在 [`AGENTS.md`](../AGENTS.md)，`CLAUDE.md
 
 [四人查重、最远委员转移](top-k-literature.md)及[偏序名单压缩](top-k-tail.md)。获准复跑 nicholsl 的四人完整排名 Python 证书，469 个面、123453356 条整数检查通过，未重编外部 Lean。LastReport 把 R(4,4) 转给 R(4,3)，R(4,2) 的二值化归 Sun–Zhu v1 定理 6。Farthest 对两类规则证明补位等价。沿用 Zheng 定理 1 证明和引理 3，TailOrder 形式化着色、比较和尾段夹逼。三模块构建、32 项公理检查、MCP 9 项核验通过，MCP 答复后有清理警告。跳幅等式和遗漏数二阶矩控制的抽样界仍为纸笔推论。后续优先复核链族并界、形式化三原子构造并推进一般偏置上界。
 
+[局部反例和重分配](top-k-sparse-redistribute.md)。SparseLocal.obstruction 给四组票六名的完整驻点，局部 3642/961>15/4，全局 157/31<45/8。SparseRedistribute.target 等价要求每份驻点可将 E 重配到各票，每名覆盖总量≤15/4。SparseSpread 验证实例最小覆盖 3/2 和按每票最大覆盖率分配的充分条件。三模块构建、37 项标准公理检查及 Lean MCP 核验通过，个别客户端在返回后清理报错。全局数值未定。下一步检验共同半径的前后继关系能否直接控制重分配。
+
 [驻点证书与共同列价格](top-k-sparse-station.md)。SparsePricing.certified 把每个正目标精确转成一个 c>1 和所有有限报告的逐票、逐列及逐零点取等条件。5/6 可固定 c=7/2，只需对合格证书证明 E≤15τ/4。该步未得数值结论。七模块构建、107 项标准公理检查、Lean MCP 诊断及主要定理抽核通过。固定报告下分段二次、可取有理证书为纸笔推论。下一步先查局部能量能否分配到覆盖。
 
 [同步前缀价格和带符号能量界](top-k-sparse-envelope.md)。从 LeanEconomics 移植三个 Apache 2.0 文件。SparsePrices.exists_gate、SparseSigned.row、SparseTerminal.certificate 适用于一般有限块。若有共同名字，SparseEnvelope.small 在 W≤4−√2 证明目标。W=3、τ=1 时 at_three 得 53/8，仍差 1/8。目标构建、69 项公理和 MCP 核验通过。SparseReserve 用可变保留量将互斥端点活跃质量不超过一半的情形推进至 W=3，并给出取等必要条件，7 项和 MCP 通过。获准范围内另筛 23117 个线性规划，不能作为证明。下一步让票权和半径同时变动，研究一般块的极值条件。
