@@ -286,6 +286,7 @@ public import LeanSmallProblems.FairReservePath
 public import LeanSmallProblems.FairBalanceMain
 public import LeanSmallProblems.FairPlateauCover
 public import LeanSmallProblems.FairOfferMain
+public import LeanSmallProblems.FairFacePools
 public import LeanSmallProblems.FairLift
 public import LeanSmallProblems.FairPadding
 public import LeanSmallProblems.GillGap
