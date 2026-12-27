@@ -120,6 +120,7 @@ public import LeanSmallProblems.TopKVoting.SparseFine
 public import LeanSmallProblems.TopKVoting.SparseFive
 public import LeanSmallProblems.TopKVoting.SparseFiveSixths
 public import LeanSmallProblems.TopKVoting.SparseGate
+public import LeanSmallProblems.TopKVoting.SparseGraphRate
 public import LeanSmallProblems.TopKVoting.SparseGreedy
 public import LeanSmallProblems.TopKVoting.SparseHeights
 public import LeanSmallProblems.TopKVoting.SparseHigh
@@ -138,6 +139,7 @@ public import LeanSmallProblems.TopKVoting.SparseOffers
 public import LeanSmallProblems.TopKVoting.SparseOrderCost
 public import LeanSmallProblems.TopKVoting.SparseOrders
 public import LeanSmallProblems.TopKVoting.SparsePackingTest
+public import LeanSmallProblems.TopKVoting.SparsePairRate
 public import LeanSmallProblems.TopKVoting.SparsePairUnion
 public import LeanSmallProblems.TopKVoting.SparsePerturb
 public import LeanSmallProblems.TopKVoting.SparsePositions
@@ -160,15 +162,19 @@ public import LeanSmallProblems.TopKVoting.SparseRetention
 public import LeanSmallProblems.TopKVoting.SparseReturn
 public import LeanSmallProblems.TopKVoting.SparseRows
 public import LeanSmallProblems.TopKVoting.SparseScalar
+public import LeanSmallProblems.TopKVoting.SparseScaleRate
 public import LeanSmallProblems.TopKVoting.SparseSeparation
 public import LeanSmallProblems.TopKVoting.SparseSharing
 public import LeanSmallProblems.TopKVoting.SparseSigned
 public import LeanSmallProblems.TopKVoting.SparseSlope
+public import LeanSmallProblems.TopKVoting.SparseSpan
+public import LeanSmallProblems.TopKVoting.SparseSpectrum
 public import LeanSmallProblems.TopKVoting.SparseSpread
 public import LeanSmallProblems.TopKVoting.SparseStages
 public import LeanSmallProblems.TopKVoting.SparseStairs
 public import LeanSmallProblems.TopKVoting.SparseStation
 public import LeanSmallProblems.TopKVoting.SparseSwitch
+public import LeanSmallProblems.TopKVoting.SparseTailPrice
 public import LeanSmallProblems.TopKVoting.SparseTangent
 public import LeanSmallProblems.TopKVoting.SparseTerminal
 public import LeanSmallProblems.TopKVoting.SparseThreshold
