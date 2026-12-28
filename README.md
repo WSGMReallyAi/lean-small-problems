@@ -344,6 +344,12 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**任意阶格子检验与幂次方向（2026-12-28）。** [证明、外部假设及核验范围](notes/erdos677-peak-precision.md) · [联合判据](LeanSmallProblems/Erdos677/PeakFamily.lean) · [次数障碍](LeanSmallProblems/Erdos677/PeakPower.lean)。令 $G=\gcd(M_m,M_n)$，$L_k=\operatorname{lcm}(1,\ldots,k)$。本原化后的全表第 $h$ 阶截断检验通过恰好等价于
+$$
+ G^{h+1}\mid L_k^h |M_m-M_n| .
+$$
+允许逐格变阶和任意子模数。七个模块共 47 条公开定理通过本地 Lean 检查。另以 OpenAI 有界次数雅可比估计为前提，纸笔推出单向整除且 $k\to\infty$、$H/k=(\log m)/k\to\infty$ 时，任意次数有界、系数对数为 $O(H/k)$ 的非零整数多项式 $F$ 满足 $\log|F(m,n)|=(\deg F)H+o(H)$。该渐近结论仍有外部依赖，原题开放。
+
 **多区间的平均间距（2026-12-28）。** [证明和核验范围](notes/erdos677-translates.md) · [Lean 主定理](LeanSmallProblems/Erdos677/MomentGap.lean)。令 $r\ge2$ 个非负起点两两相距至少 $k$，最大值为 $m$。若最右段的最小公倍数整除每一段的最小公倍数，则全部两两间距的几何平均 $G$ 满足
 $$
  \log(m/k)\le\sqrt{2(r+1)/r}\,\log(G/k)+19 .

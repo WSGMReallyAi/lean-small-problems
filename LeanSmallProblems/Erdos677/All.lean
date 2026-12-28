@@ -187,6 +187,13 @@ public import LeanSmallProblems.Erdos677.RayHigh
 public import LeanSmallProblems.Erdos677.RayCount
 public import LeanSmallProblems.Erdos677.RayConvergent
 public import LeanSmallProblems.Erdos677.RayShift
+public import LeanSmallProblems.Erdos677.PeakPower
+public import LeanSmallProblems.Erdos677.PeakPolynomial
+public import LeanSmallProblems.Erdos677.PeakUnit
+public import LeanSmallProblems.Erdos677.PeakCover
+public import LeanSmallProblems.Erdos677.PeakJet
+public import LeanSmallProblems.Erdos677.PeakFamily
+public import LeanSmallProblems.Erdos677.PeakSlope
 public import LeanSmallProblems.Erdos677.JointMoments
 public import LeanSmallProblems.Erdos677.HitRecovery
 public import LeanSmallProblems.Erdos677.TranslateSieve
