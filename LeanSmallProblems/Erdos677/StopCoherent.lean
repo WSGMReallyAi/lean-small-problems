@@ -56,11 +56,21 @@ lemma initial (hk : 4 ≤ k) (hu : Seed u k p) (hq : 0 < Q) :
   have hr := retain (by omega : 2 ≤ k) (show e ∣ T from dvd_mul_right _ _)
   exact ⟨_,_,by omega,transport (by omega) (by omega) he hp hl hb hd hc hr,of_repeat hr⟩
 
-lemma separate (hk : 2 ≤ k) (hq : 0 < Q) (hm : n + k ≤ m) (ha : Pass m n k p Q)
+lemma steps_dvd {s t M T i : ℕ} (hd : stride m n k s t M ∣ T) (hi : i ∈ Ioc 0 k) :
+    m + i ∣ m + s * T + i ∧ n + i ∣ n + t * T + i := by
+  have div (a : ℕ) : a + i ∣ prodI a k :=
+    (dvd_mul_right _ _).trans (CrossCenter.remove a hi).symm.dvd
+  have hx := (dvd_mul_left _ M).trans (base hd)
+  rw [add_right_comm m, add_right_comm n]
+  exact ⟨dvd_add (dvd_refl _) (dvd_mul_of_dvd_right ((dvd_mul_of_dvd_left (div m) _).trans hx) _),
+    dvd_add (dvd_refl _) (dvd_mul_of_dvd_right ((dvd_mul_of_dvd_right (div n) _).trans hx) _)⟩
+
+lemma separate_dvd (hk : 2 ≤ k) (hq : 0 < Q) (hm : n + k ≤ m) (ha : Pass m n k p Q)
     (hv : Same (u + 1) u m n k Q) (hb : Large m n k H (grid k)) (N : ℕ) :
     ∃ x y, N < y ∧ N < x - y ∧ y+k ≤ x ∧ x+k < 2 * (x - y) ∧ Pass x y k p Q ∧
       Same (u + 1) u x y k Q ∧ Large x y k H (grid k) ∧
-      lcmInterval x k ≠ lcmInterval y k := by
+      lcmInterval x k ≠ lcmInterval y k ∧
+      ∀ i ∈ Ioc 0 k, m+i ∣ x+i ∧ n+i ∣ y+i := by
   let s := m + k + 3
   let M := boost m n k Q
   let f := stride m n k s 1 M
@@ -75,10 +85,19 @@ lemma separate (hk : 2 ≤ k) (hq : 0 < Q) (hm : n + k ≤ m) (ha : Pass m n k p
   have hs : 3 ≤ s := by unfold s; omega
   have := Nat.mul_le_mul_right T hs
   refine ⟨m + s * T,n + 1 * T,by omega,by omega,by omega,by omega,keep hk hm ha hd,
-    shift hv hd,?_,misses (by omega) (by omega) he (by unfold B at ht; omega)⟩
+    shift hv hd,?_,misses (by omega) (by omega) he (by unfold B at ht; omega),
+    fun _ hi => steps_dvd hd hi⟩
   intro z hz
   obtain ⟨hi,hj⟩ := mem_product.mp hz
   exact (hb z hz).trans_le (more (basic ..) hd hi hj).1
+
+lemma separate (hk : 2 ≤ k) (hq : 0 < Q) (hm : n + k ≤ m) (ha : Pass m n k p Q)
+    (hv : Same (u + 1) u m n k Q) (hb : Large m n k H (grid k)) (N : ℕ) :
+    ∃ x y, N < y ∧ N < x - y ∧ y+k ≤ x ∧ x+k < 2 * (x - y) ∧ Pass x y k p Q ∧
+      Same (u + 1) u x y k Q ∧ Large x y k H (grid k) ∧
+      lcmInterval x k ≠ lcmInterval y k := by
+  obtain ⟨x,y,h₁,h₂,h₃,h₄,h₅,h₆,h₇,h₈,_⟩ := separate_dvd hk hq hm ha hv hb N
+  exact ⟨x,y,h₁,h₂,h₃,h₄,h₅,h₆,h₇,h₈⟩
 
 /-- 所有精度共用同一份种子，不能交换起点与精度的量词。 -/
 theorem realize (hk : 4 ≤ k) (hu : Seed u k p) (hq : 0 < q) (N H : ℕ) :

@@ -351,6 +351,9 @@ public import LeanSmallProblems.Erdos677.StopGap
 public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
+public import LeanSmallProblems.Erdos677.StopBudget
+public import LeanSmallProblems.Erdos677.StopLabels
+public import LeanSmallProblems.Erdos677.StopChain
 public import LeanSmallProblems.Erdos677.QuotientNorm
 public import LeanSmallProblems.Erdos677.QuotientReal
 public import LeanSmallProblems.Erdos677.ShiftChord
