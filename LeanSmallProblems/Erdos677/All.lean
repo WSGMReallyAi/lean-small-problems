@@ -351,6 +351,16 @@ public import LeanSmallProblems.Erdos677.StopGap
 public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
+public import LeanSmallProblems.Erdos677.PascalTwo
+public import LeanSmallProblems.Erdos677.PascalPeak
+public import LeanSmallProblems.Erdos677.PascalSum
+public import LeanSmallProblems.Erdos677.PascalRoom
+public import LeanSmallProblems.Erdos677.PascalLimit
+public import LeanSmallProblems.Erdos677.PascalPack
+public import LeanSmallProblems.Erdos677.PascalShare
+public import LeanSmallProblems.Erdos677.PascalCells
+public import LeanSmallProblems.Erdos677.PascalClose
+public import LeanSmallProblems.Erdos677.PascalBridge
 public import LeanSmallProblems.Erdos677.StopBudget
 public import LeanSmallProblems.Erdos677.StopLabels
 public import LeanSmallProblems.Erdos677.StopChain
