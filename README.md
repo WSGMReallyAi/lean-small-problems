@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**固定间距的精确指数范围与数位排除（2026-12-28）。** [推导、反馈核对及边界](notes/erdos677-shift.md) · [奇素数回推](LeanSmallProblems/Erdos677/ShiftBack.lean) · [联合像](LeanSmallProblems/Erdos677/ShiftSpec.lean) · [第一族排除](LeanSmallProblems/Erdos677/ShiftFamily.lean) · [Lucas 数位](LeanSmallProblems/Erdos677/ShiftLucas.lean) · [第二族排除](LeanSmallProblems/Erdos677/ShiftSeparation.lean)。设 $Q$ 是严格大于 $k$ 的最小二幂。$d\equiv\pm k\pmod{2Q}$ 时任意起点都不可能碰撞。其余间距下，任意预先指定的有限素数集的全部幂层可由同一任意高起点匹配。额外指定损耗比时有精确联合判据。给出两类无穷参数的全高度排除，第二类可同时实现大于一的损耗比与有限素数的全部镜像检验，乘积等式被数位条件排除。新增 20 个模块的 110 条定理已核验。一般单位数位公式和固定间距的非退化单根提升为纸笔推导。原题未解。
+
 **广义 677 的变量检验与镜像缺额（2026-12-28）。** [充分统计量、反例及加权法的限制](notes/erdos677-join-tests.md) · [固定形状与 Pell 构造](notes/erdos677-mirror-tests.md) · [混合矩](LeanSmallProblems/Erdos677/JoinMoments.lean) · [正整数判据](LeanSmallProblems/Erdos677/JoinWindow.lean) · [镜像乘积](LeanSmallProblems/Erdos677/MirrorTotal.lean) · [同时构造](LeanSmallProblems/Erdos677/MirrorFamily.lean)。共同命中重数至多 $r$ 时，至多 $r+1$ 个位置的交数足够，普通整段只需单点及两点。镜像缺额乘积等于两个最小公倍数约分后的分子与分母之积。长度二可只错指定高层，允许两边形状不同则任意偶数基数均有固定形状的无穷碰撞族。14 个新增模块的 76 条定理经 Lean 核验。最坏阶数反例的集合构造、排除固定权重单调法的前三步及依赖 Siegel 的形状分类为纸笔结论。原题仍开放。
 
 **长度谱的结构与并半格检验（2026-12-28）。** [匹配、递降及共同平方](notes/erdos677-spectrum.md) · [一般并半格与反例](notes/erdos677-join.md) · [半格分类](LeanSmallProblems/Erdos677/SpectrumOrder.lean) · [单次出现](LeanSmallProblems/Erdos677/SpectrumSingle.lean) · [镜像配对](LeanSmallProblems/Erdos677/SpectrumMirror.lean)。最短长度等于失败图匹配数加一。若同一公共值的两处删端冲突对应同一素数幂，就产生公共值严格更小的等长碰撞。任意高度下又可归约到一组平移后的正因数集合是否含同一个合法平方。另证任意互异排列都满足唯一性的并半格分类，以及恢复正整数后允许共同缺项的无穷反例族。23 个新增模块的 139 条定理已核验。利用 Maynard 定理构造任意多个删端终点和部分极限推论为纸笔。原题仍开放，尤其没有排除没有重复冲突的情形。
