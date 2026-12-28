@@ -344,6 +344,12 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**联合赋值秩、固定素数的一阶极限与三点面积（2026-12-28）。** [有限定理、构造和核验范围](notes/erdos677-joint-rank.md) · [联合指数区域](notes/erdos677-joint-region.md) · [变动素数的三点估计](notes/erdos677-joint-area.md) · [Lean 秩判据](LeanSmallProblems/Erdos677/JointRank.lean) · [分段权重](LeanSmallProblems/Erdos677/JointProfile.lean)。在 $m\ge n+k$、$M_m\mid M_n$ 及文中的有限不等式下，前缀幂和能分开的一族平衡列，其素数赋值矩阵有秩下界。对两侧各至多有 $N$ 处变化的整数权重，若两侧总指数相同且乘积相等，则在文中范围内全部为零，无须限制指数大小。当 $k$ 充分大时，对两侧各选一个连续段的平衡割，$\log m\ge Ck^{3/2}$ 时，代价至多 $(\log m)/(4\sqrt k)$ 的非平凡割至多一个。另一方面，放开单向整除，固定 $k\ge3$、满足 $F_m>F_n$ 的周期类和有限的共同素数及位置，记 $\eta$ 为中心相对误差的衰减指数，$\gamma$ 为所选共同因子的增长指数，$\beta$ 为一阶通过精度的增长指数，$\beta_\tau$ 为同一有理方向的精度部分。得到渐近约束
+$$
+ \eta+2\gamma+\beta\le2,\qquad \gamma+\beta_\tau\le1 .
+$$
+加上逐素数非负与截断限制，这也是这些极限指数能同时实现的充分条件。另对同一乘积曲线的三个点证明，三对同格共享因子的乘积整除非零面积行列式。17 个新模块共 86 条公开定理通过 Lean，覆盖有限秩与分段判据、单位提升、格点筛和三点整除的代数步骤。割的渐近估计、联合极限与完整三点定理是纸笔结果，联合极限用到 Evertse–Ferretti 子空间定理。尚未排除单个任意高度的真实碰撞。
+
 **任意平衡割与乘法独立性（2026-12-28）。** [证明及核验范围](notes/erdos677-cut-moments.md) · [乘积比](LeanSmallProblems/Erdos677/CutRatio.lean) · [全表分块](LeanSmallProblems/Erdos677/CutApply.lean) · [局部分块](LeanSmallProblems/Erdos677/CutLocal.lean)。只假设 $m\ge n+k$ 且 $M_m\mid M_n$。令 $H=\log m$，$k$ 充分大，$C$ 为充分大的绝对常数。当 $H\ge Ck\log^3 k/\log\log k$ 时，对于任意 $0<|I|=|J|<k$，两个有理数
 $$
  \frac{\prod_{i\in I}(m+i)}{\prod_{j\in J}(n+j)},\qquad
