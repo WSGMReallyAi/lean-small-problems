@@ -354,6 +354,17 @@ public import LeanSmallProblems.Erdos677.StopCount
 public import LeanSmallProblems.Erdos677.StopBudget
 public import LeanSmallProblems.Erdos677.StopLabels
 public import LeanSmallProblems.Erdos677.StopChain
+public import LeanSmallProblems.Erdos677.FoldQuotient
+public import LeanSmallProblems.Erdos677.FoldClass
+public import LeanSmallProblems.Erdos677.FoldCut
+public import LeanSmallProblems.Erdos677.FoldScreen
+public import LeanSmallProblems.Erdos677.FoldFamily
+public import LeanSmallProblems.Erdos677.FoldRange
+public import LeanSmallProblems.Erdos677.FoldDigits
+public import LeanSmallProblems.Erdos677.FoldMultiple
+public import LeanSmallProblems.Erdos677.LocalRead
+public import LeanSmallProblems.Erdos677.LocalFund
+public import LeanSmallProblems.Erdos677.LocalCore
 public import LeanSmallProblems.Erdos677.QuotientNorm
 public import LeanSmallProblems.Erdos677.QuotientReal
 public import LeanSmallProblems.Erdos677.ShiftChord
