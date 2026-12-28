@@ -344,6 +344,12 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**多区间的平均间距（2026-12-28）。** [证明和核验范围](notes/erdos677-translates.md) · [Lean 主定理](LeanSmallProblems/Erdos677/MomentGap.lean)。令 $r\ge2$ 个非负起点两两相距至少 $k$，最大值为 $m$。若最右段的最小公倍数整除每一段的最小公倍数，则全部两两间距的几何平均 $G$ 满足
+$$
+ \log(m/k)\le\sqrt{2(r+1)/r}\,\log(G/k)+19 .
+$$
+还证明了任意共同整数的带缺额版本和逐对优化后的倒数平方和界。三段时指数为 $\sqrt{3/8}$。两段的 $1/\sqrt3$ 指数与 [González Mesa 的定理](https://github.com/adriangmweb/erdos-677-lcm-separation/blob/f8b656ead0796e699afe9d69f544e149a03e5e3c/proof/UniformHalf.lean#L53-L84)重合，他的两段常数更强。六个新模块共 45 条公开定理，合集构建、公理审计及 Lean MCP 诊断通过。球面模型与同值重复次数的完整上界仍为纸笔证明。没有排除所有两段碰撞。
+
 **大格、重数与方向（2026-12-28）。** [全表投影](notes/erdos677-cell-projection.md)复用 Habegger 的高度比较定理。令 $H=\log m$。固定 $\epsilon>0$，若九格的完整公因数均至少为 $m^{1/3+\epsilon}$，且 $H>C_\epsilon\log(2k)$，则所有格同时服从一条直线或光滑二次曲线的限制。只假设单向整除，固定 $\delta>0$，在 $H>C_\delta\log(2k)$ 时，公因数至少为 $m^\delta$ 的格数至多为 $O_\delta(1+k/H+\sqrt k(\log(2k))^{O_\delta(1)})$。固定允许的周期比而不要求带内有点时 $\log P/\log T\to4/3$，单靠格无法给出预期下界。实际碰撞另有分母至多八的全表误差界。以上是纸笔结果。
 
 [共同素数和方向](notes/erdos677-cell-directions.md)给出任意方向提升量的无条件高处估计。在外部雅可比估计 (J) 的有理数特例下，沿 $k\to\infty$ 的真实碰撞，任意固定有限族非零整数方向可以同时保留 $(1-o(1))kH$ 的对数质量，每个所选素数大于 $k$ 且在两侧和相应的全部方向上都只出现一次。未在项目中复编 (J)，这一渐近结论保留前提。

@@ -187,6 +187,12 @@ public import LeanSmallProblems.Erdos677.RayHigh
 public import LeanSmallProblems.Erdos677.RayCount
 public import LeanSmallProblems.Erdos677.RayConvergent
 public import LeanSmallProblems.Erdos677.RayShift
+public import LeanSmallProblems.Erdos677.JointMoments
+public import LeanSmallProblems.Erdos677.HitRecovery
+public import LeanSmallProblems.Erdos677.TranslateSieve
+public import LeanSmallProblems.Erdos677.ProjectionCap
+public import LeanSmallProblems.Erdos677.ParabolicWindow
+public import LeanSmallProblems.Erdos677.MomentGap
 public import LeanSmallProblems.Erdos677.CellDirection
 public import LeanSmallProblems.Erdos677.CellProjection
 public import LeanSmallProblems.Erdos677.CellBudget
