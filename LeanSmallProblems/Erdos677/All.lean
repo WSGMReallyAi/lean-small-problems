@@ -187,6 +187,9 @@ public import LeanSmallProblems.Erdos677.RayHigh
 public import LeanSmallProblems.Erdos677.RayCount
 public import LeanSmallProblems.Erdos677.RayConvergent
 public import LeanSmallProblems.Erdos677.RayShift
+public import LeanSmallProblems.Erdos677.CellDirection
+public import LeanSmallProblems.Erdos677.CellProjection
+public import LeanSmallProblems.Erdos677.CellBudget
 public import LeanSmallProblems.Erdos677.MovingRadical
 public import LeanSmallProblems.Erdos677.MovingForms
 public import LeanSmallProblems.Erdos677.MovingTrace

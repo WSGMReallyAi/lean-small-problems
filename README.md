@@ -344,6 +344,12 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**大格、重数与方向（2026-12-28）。** [全表投影](notes/erdos677-cell-projection.md)复用 Habegger 的高度比较定理。令 $H=\log m$。固定 $\epsilon>0$，若九格的完整公因数均至少为 $m^{1/3+\epsilon}$，且 $H>C_\epsilon\log(2k)$，则所有格同时服从一条直线或光滑二次曲线的限制。只假设单向整除，固定 $\delta>0$，在 $H>C_\delta\log(2k)$ 时，公因数至少为 $m^\delta$ 的格数至多为 $O_\delta(1+k/H+\sqrt k(\log(2k))^{O_\delta(1)})$。固定允许的周期比而不要求带内有点时 $\log P/\log T\to4/3$，单靠格无法给出预期下界。实际碰撞另有分母至多八的全表误差界。以上是纸笔结果。
+
+[共同素数和方向](notes/erdos677-cell-directions.md)给出任意方向提升量的无条件高处估计。在外部雅可比估计 (J) 的有理数特例下，沿 $k\to\infty$ 的真实碰撞，任意固定有限族非零整数方向可以同时保留 $(1-o(1))kH$ 的对数质量，每个所选素数大于 $k$ 且在两侧和相应的全部方向上都只出现一次。未在项目中复编 (J)，这一渐近结论保留前提。
+
+OpenAI Codex 编写的 [CellProjection](LeanSmallProblems/Erdos677/CellProjection.lean)、[CellBudget](LeanSmallProblems/Erdos677/CellBudget.lean)、[CellDirection](LeanSmallProblems/Erdos677/CellDirection.lean) 核验了投影分母和误差换算、二次曲线的双侧界、重数不等式的代数步骤、参数例、重复素因子整除和任意整数方向的提升等价。18 条公开定理通过专题构建和公理检查，仅标准三公理。新模块未做独立代理复核，原猜想仍未证明。
+
 **可变二元齐次式与有理迹（2026-12-27，条件性）。** [核对 OpenAI 的两组理论](notes/erdos677-openai-audit.md)后，只用 [The abc conjecture 中的 Theorem B](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L188-L197) 的四、五次特例。[有界次数雅可比估计到该特例的纸笔推导](notes/erdos677-jacobian-bridge.md)列出源代码与依赖。未把上游项目加入 Lake，未复编外部证明。合成算术上同调的森林公式有无环假设，不能直接用于本题的全图。
 
 在上述外部输入下，[联立平方](notes/erdos677-moving-forms.md)把两个无重根、非比例二次式在同一整数处取平方的高度限制在系数的固定次幂内。由此在 $Y>(kP)^{C_*},\ \lambda_3\ge1/P,\ P\ge1$ 时排除 $DK\ne0$ 且 $p,q,pq$ 都是正非平方的严格候选。[其余分支](notes/erdos677-moving-degenerate.md)在高处归入一条小系数直线或二次曲线。对四个标记在有理点上允许每个固定 $\eta>0$ 时，进一步得到所有适用带上 $\log Y=o(k\log(kP))$。不能据此排空低处或任意小的第三极小值分支。
