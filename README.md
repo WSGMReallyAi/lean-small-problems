@@ -344,6 +344,15 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**一条整数行的长度、互反四次式和双二次域（2026-12-28）。** [完整推导与核验范围](notes/erdos677-primal-row.md) · [非零性](LeanSmallProblems/Erdos677/PrimalKernel.lean) · [代数次数增益](LeanSmallProblems/Erdos677/PrimalGain.lean) · [共同核](LeanSmallProblems/Erdos677/PrimalPlane.lean) · [平方分支](LeanSmallProblems/Erdos677/PrimalSplit.lean) · [两个平方类](LeanSmallProblems/Erdos677/PrimalTwin.lean)。设 $k\ge5,\ T\ge k^{24}$，严格五系数候选存在于 $T\le Y\le 2T$。令 $e$ 为周期斜率的代数次数，$J=\max(1,T^{1/e}/2048)$。二阶格的逐次极小值满足
+$$
+ \lambda_1\ge\frac{(k^2-1)J}{400T^3},\qquad
+ \lambda_2\lambda_3<\frac{8\,560\,000 k^8}{TJ}.
+$$
+若行长小于 $(k^2-1)(T/13)^{1/5}/(400T^3)$，则从该行构造的互反四次式不可约，其根生成全实双二次域。两条平方方程共用分母，且有显式分母下界。另在真实碰撞、$k\to\infty,\ \log m/(k\log(2k))\to\infty$ 下，头两条独立极小行的两个整数检验保持线性独立。
+
+21 个新模块 102 条公开定理通过目标构建、Lean MCP 诊断与公理检查。已核验整数恒等式、给定输入后的误差与结式估计、零行列式和平方分支的关键步骤。从实际区间到全部输入、体积界、两行的渐近独立性和双二次域结论仍为纸笔。未证明每个带的候选都失败，原题仍保留占位。
+
 **单个候选、格点交数与曲线束高度（2026-12-28）。** [证明和核验范围](notes/erdos677-anchor-curve.md) · [逐行限制](LeanSmallProblems/Erdos677/AnchorCurve.lean) · [变方向结式](LeanSmallProblems/Erdos677/AnchorPair.lean) · [有限族整除](LeanSmallProblems/Erdos677/AnchorFamily.lean) · [高度换算](LeanSmallProblems/Erdos677/AnchorHeight.lean)。设 $m\ge n+k,\ M_m\mid M_n,\ H=\log m$。对通过 $(m,n)$ 的 $1\le d<k$ 次有理多项式，不含完整行时任意高度至多经过 $kd-d+1$ 个不同格点 $(-i,-j)$。当 $H>C k d^3\log(2k)$ 时，不可约式至多经过 $d^2$ 格，允许可约和完整行列时至多经过 $k(d-1)+1$ 格。两界都能在给定高处候选的条件下取到。计入沿乘积曲线的消失阶时，充分门槛再加 $Ck^2d^4$。对不可约式指定 $d^2-s$ 阶，$0\le s\le d-2$ 时相应空间在高处恰为二维。另用 Habegger 的显式高度比较估计一般曲线束。若 $d=o(k)$、$k^2(J+d\log(2k))=o(H)$，任意两个互素且独立的 $d$ 次整系数三元齐次式，系数绝对值至多 $\exp J$，则两式在 $(m,n,1)$ 取值的最大公因数为 $\exp(o(dH))$。
 
 12 个新模块 80 条公开定理通过目标构建、Lean MCP 诊断和公理检查。已核验逐行降次、Sylvester 次数、不同格点的消元与公因数整除，以及给定输入后的多重消失、有限族和高度换算。不可约性、局部交数、维数与完整高度定理均为纸笔。尚缺对每个候选都能产生矛盾的辅助式构造。
