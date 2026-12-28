@@ -342,6 +342,15 @@ public import LeanSmallProblems.Erdos677.AbcBranch
 public import LeanSmallProblems.Erdos677.AbcTransfer
 public import LeanSmallProblems.Erdos677.AbcExtrema
 public import LeanSmallProblems.Erdos677.AbcFiber
+public import LeanSmallProblems.Erdos677.StopSupport
+public import LeanSmallProblems.Erdos677.StopSlice
+public import LeanSmallProblems.Erdos677.StopTrace
+public import LeanSmallProblems.Erdos677.StopCoherent
+public import LeanSmallProblems.Erdos677.StopPath
+public import LeanSmallProblems.Erdos677.StopGap
+public import LeanSmallProblems.Erdos677.StopRigid
+public import LeanSmallProblems.Erdos677.StopTree
+public import LeanSmallProblems.Erdos677.StopCount
 public import LeanSmallProblems.Erdos677.QuotientNorm
 public import LeanSmallProblems.Erdos677.QuotientReal
 public import LeanSmallProblems.Erdos677.ShiftChord
