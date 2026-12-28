@@ -332,6 +332,16 @@ public import LeanSmallProblems.Erdos677.SymbolWitness
 public import LeanSmallProblems.Erdos677.SymbolInflate
 public import LeanSmallProblems.Erdos677.SymbolKeep
 public import LeanSmallProblems.Erdos677.SymbolDense
+public import LeanSmallProblems.Erdos677.AbcCenter
+public import LeanSmallProblems.Erdos677.AbcQuality
+public import LeanSmallProblems.Erdos677.AbcInput
+public import LeanSmallProblems.Erdos677.AbcOdd
+public import LeanSmallProblems.Erdos677.ForestRead
+public import LeanSmallProblems.Erdos677.AbcCut
+public import LeanSmallProblems.Erdos677.AbcBranch
+public import LeanSmallProblems.Erdos677.AbcTransfer
+public import LeanSmallProblems.Erdos677.AbcExtrema
+public import LeanSmallProblems.Erdos677.AbcFiber
 public import LeanSmallProblems.Erdos677.QuotientNorm
 public import LeanSmallProblems.Erdos677.QuotientReal
 public import LeanSmallProblems.Erdos677.ShiftChord
