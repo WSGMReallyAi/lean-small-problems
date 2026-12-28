@@ -344,6 +344,13 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**任意平衡割与乘法独立性（2026-12-28）。** [证明及核验范围](notes/erdos677-cut-moments.md) · [乘积比](LeanSmallProblems/Erdos677/CutRatio.lean) · [全表分块](LeanSmallProblems/Erdos677/CutApply.lean) · [局部分块](LeanSmallProblems/Erdos677/CutLocal.lean)。只假设 $m\ge n+k$ 且 $M_m\mid M_n$。令 $H=\log m$，$k$ 充分大，$C$ 为充分大的绝对常数。当 $H\ge Ck\log^3 k/\log\log k$ 时，对于任意 $0<|I|=|J|<k$，两个有理数
+$$
+ \frac{\prod_{i\in I}(m+i)}{\prod_{j\in J}(n+j)},\qquad
+ \frac{\prod_{i=1}^k(m+i)}{\prod_{j=1}^k(n+j)}
+$$
+乘法独立。当 $H\ge C(k\log(2k))^{3/2}$ 时，按 $\log U_{ij}$ 计权，代价至多 $H/(16\sqrt k)$ 的非平凡割至多一个（互补视为同一个），且能去掉一行一列使其余 $2k-2$ 项乘法独立。13 个新模块的 73 条公开定理已核验，覆盖有限分离、单素数判据、乘法独立及分块数界。渐近选参、割的唯一性与秩推论为纸笔，均不依赖外部雅可比估计。原题仍开放。
+
 **任意阶格子检验与幂次方向（2026-12-28）。** [证明、外部假设及核验范围](notes/erdos677-peak-precision.md) · [联合判据](LeanSmallProblems/Erdos677/PeakFamily.lean) · [次数障碍](LeanSmallProblems/Erdos677/PeakPower.lean)。令 $G=\gcd(M_m,M_n)$，$L_k=\operatorname{lcm}(1,\ldots,k)$。本原化后的全表第 $h$ 阶截断检验通过恰好等价于
 $$
  G^{h+1}\mid L_k^h |M_m-M_n| .
