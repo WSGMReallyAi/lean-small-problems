@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**长度谱的结构与并半格检验（2026-12-28）。** [匹配、递降及共同平方](notes/erdos677-spectrum.md) · [一般并半格与反例](notes/erdos677-join.md) · [半格分类](LeanSmallProblems/Erdos677/SpectrumOrder.lean) · [单次出现](LeanSmallProblems/Erdos677/SpectrumSingle.lean) · [镜像配对](LeanSmallProblems/Erdos677/SpectrumMirror.lean)。最短长度等于失败图匹配数加一。若同一公共值的两处删端冲突对应同一素数幂，就产生公共值严格更小的等长碰撞。任意高度下又可归约到一组平移后的正因数集合是否含同一个合法平方。另证任意互异排列都满足唯一性的并半格分类，以及恢复正整数后允许共同缺项的无穷反例族。23 个新增模块的 139 条定理已核验。利用 Maynard 定理构造任意多个删端终点和部分极限推论为纸笔。原题仍开放，尤其没有排除没有重复冲突的情形。
+
 **公共整数递降和连续因数段（2026-12-28）。** [推导与核验范围](notes/erdos677-escape.md) · [换元的局限](notes/erdos677-escape-maps.md) · [递降终点](LeanSmallProblems/Erdos677/EscapeTerminal.lean) · [长度谱](LeanSmallProblems/Erdos677/EscapeSpectrum.lean)。固定 $m>n$，同时判断 $1\le k\le m-n$。按首次出现的素数幂求最短覆盖链，反向过程与公共整数递降相容。递降每次改变至少减半，停在最大碰撞值，无正长度碰撞时为 $1$。反向固定公共值 $G$，按最高二幂的唯一出现位置分组，每组可行长度为一段整数。若有反例，可同时延长至至少一侧为极大连续因数段。仍缺不同段的长度谱互不相交。项目自行陈述，OpenAI Codex，15 个新模块 98 条定理经 Lake、Lean MCP 和公理检查。相容局部解的数论构造、曲线换元刚性及多值覆盖障碍为纸笔，未作独立 AI 或人工复核。原题占位保留。
 
 **一条整数行的长度、互反四次式和双二次域（2026-12-28）。** [完整推导与核验范围](notes/erdos677-primal-row.md) · [非零性](LeanSmallProblems/Erdos677/PrimalKernel.lean) · [代数次数增益](LeanSmallProblems/Erdos677/PrimalGain.lean) · [共同核](LeanSmallProblems/Erdos677/PrimalPlane.lean) · [平方分支](LeanSmallProblems/Erdos677/PrimalSplit.lean) · [两个平方类](LeanSmallProblems/Erdos677/PrimalTwin.lean)。设 $k\ge5,\ T\ge k^{24}$，严格五系数候选存在于 $T\le Y\le 2T$。令 $e$ 为周期斜率的代数次数，$J=\max(1,T^{1/e}/2048)$。二阶格的逐次极小值满足
