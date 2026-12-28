@@ -344,6 +344,10 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**单个候选、格点交数与曲线束高度（2026-12-28）。** [证明和核验范围](notes/erdos677-anchor-curve.md) · [逐行限制](LeanSmallProblems/Erdos677/AnchorCurve.lean) · [变方向结式](LeanSmallProblems/Erdos677/AnchorPair.lean) · [有限族整除](LeanSmallProblems/Erdos677/AnchorFamily.lean) · [高度换算](LeanSmallProblems/Erdos677/AnchorHeight.lean)。设 $m\ge n+k,\ M_m\mid M_n,\ H=\log m$。对通过 $(m,n)$ 的 $1\le d<k$ 次有理多项式，不含完整行时任意高度至多经过 $kd-d+1$ 个不同格点 $(-i,-j)$。当 $H>C k d^3\log(2k)$ 时，不可约式至多经过 $d^2$ 格，允许可约和完整行列时至多经过 $k(d-1)+1$ 格。两界都能在给定高处候选的条件下取到。计入沿乘积曲线的消失阶时，充分门槛再加 $Ck^2d^4$。对不可约式指定 $d^2-s$ 阶，$0\le s\le d-2$ 时相应空间在高处恰为二维。另用 Habegger 的显式高度比较估计一般曲线束。若 $d=o(k)$、$k^2(J+d\log(2k))=o(H)$，任意两个互素且独立的 $d$ 次整系数三元齐次式，系数绝对值至多 $\exp J$，则两式在 $(m,n,1)$ 取值的最大公因数为 $\exp(o(dH))$。
+
+12 个新模块 80 条公开定理通过目标构建、Lean MCP 诊断和公理检查。已核验逐行降次、Sylvester 次数、不同格点的消元与公因数整除，以及给定输入后的多重消失、有限族和高度换算。不可约性、局部交数、维数与完整高度定理均为纸笔。尚缺对每个候选都能产生矛盾的辅助式构造。
+
 **联合赋值秩、固定素数的一阶极限与三点面积（2026-12-28）。** [有限定理、构造和核验范围](notes/erdos677-joint-rank.md) · [联合指数区域](notes/erdos677-joint-region.md) · [变动素数的三点估计](notes/erdos677-joint-area.md) · [Lean 秩判据](LeanSmallProblems/Erdos677/JointRank.lean) · [分段权重](LeanSmallProblems/Erdos677/JointProfile.lean)。在 $m\ge n+k$、$M_m\mid M_n$ 及文中的有限不等式下，前缀幂和能分开的一族平衡列，其素数赋值矩阵有秩下界。对两侧各至多有 $N$ 处变化的整数权重，若两侧总指数相同且乘积相等，则在文中范围内全部为零，无须限制指数大小。当 $k$ 充分大时，对两侧各选一个连续段的平衡割，$\log m\ge Ck^{3/2}$ 时，代价至多 $(\log m)/(4\sqrt k)$ 的非平凡割至多一个。另一方面，放开单向整除，固定 $k\ge3$、满足 $F_m>F_n$ 的周期类和有限的共同素数及位置，记 $\eta$ 为中心相对误差的衰减指数，$\gamma$ 为所选共同因子的增长指数，$\beta$ 为一阶通过精度的增长指数，$\beta_\tau$ 为同一有理方向的精度部分。得到渐近约束
 $$
  \eta+2\gamma+\beta\le2,\qquad \gamma+\beta_\tau\le1 .
