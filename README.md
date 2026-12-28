@@ -344,7 +344,7 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
-**终止性审查与二阶容斥（2026-12-28）。** [证明、反例与未解步骤](notes/erdos677-termination.md) · [有界间距判定](LeanSmallProblems/Erdos677/StopSlice.lean) · [相容记录](LeanSmallProblems/Erdos677/StopCoherent.lean) · [最小间距二择一](LeanSmallProblems/Erdos677/StopGap.lean) · [换组与约除的刚性](LeanSmallProblems/Erdos677/StopRigid.lean) · [跨位置计数](LeanSmallProblems/Erdos677/StopCount.lean)。间距有界时可同时判定所有长度和起点。无界时，指定的必要条件在每一有限精度都有假阳性，即使长度四已经证明无解。若全表 $U_{ij}>h$，由原项分组并逐项约去至多 $h$ 的因子，无法在宽度不增时得到更小碰撞。固定公共整数和位置，一棵树使一次、二次删因子整除计数精确恢复所有长度的实现数。两个位置的实现数不能同时为正仍未证明。9 个模块共 78 条定理与引理完成编译、MCP 诊断及公理检查。
+**终止性审查与二阶容斥（2026-12-28）。** [路线比较与闭合性初检（纸笔）](notes/erdos677-methods.md) · [证明、反例与未解步骤](notes/erdos677-termination.md) · [有界间距判定](LeanSmallProblems/Erdos677/StopSlice.lean) · [相容记录](LeanSmallProblems/Erdos677/StopCoherent.lean) · [最小间距二择一](LeanSmallProblems/Erdos677/StopGap.lean) · [换组与约除的刚性](LeanSmallProblems/Erdos677/StopRigid.lean) · [跨位置计数](LeanSmallProblems/Erdos677/StopCount.lean)。间距有界时可同时判定所有长度和起点。无界时，指定的必要条件在每一有限精度都有假阳性，即使长度四已经证明无解。若全表 $U_{ij}>h$，由原项分组并逐项约去至多 $h$ 的因子，无法在宽度不增时得到更小碰撞。固定公共整数和位置，一棵树使一次、二次删因子整除计数精确恢复所有长度的实现数。两个位置的实现数不能同时为正仍未证明。9 个模块共 78 条定理与引理完成编译、MCP 诊断及公理检查。
 
 **两个临界值、平方整除与有效 abc（2026-12-28）。** [证明与上游核对](notes/erdos677-abc-center.md) · [平方整除的充要条件](LeanSmallProblems/Erdos677/AbcFiber.lean) · [双侧极值](LeanSmallProblems/Erdos677/AbcExtrema.lean) · [高度证书](LeanSmallProblems/Erdos677/AbcTransfer.lean) · [任意割](LeanSmallProblems/Erdos677/AbcCut.lean) · [含环图的差分](LeanSmallProblems/Erdos677/ForestRead.lean)。对任意 $k\ge3$，连续乘积在较大倍数下的正负极值均越出较小倍数的区间像。若通过整条曲线的恒等式同时将两点传为一元无重根辅助式的平方整除，次数至少为 $2k$。接受有效 abc 后可为固定长度所有周期给出共同的可计算高度界。外部 abc 和整数证书是 Lean 定理的参数，Belyi 映射及证书存在性为纸笔。10 个模块共 54 条定理及引理完成编译、MCP 诊断和公理检查。全称排除仍开放。
 
