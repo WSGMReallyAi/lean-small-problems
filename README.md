@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**大素数一阶检验、首项取值与二倍带（2026-12-29）。** [全高度证明与两式构造](notes/erdos677-rough-test.md) · [首项的联合取值](notes/erdos677-lead-price.md) · [排除整条二倍带](notes/erdos677-double-band.md) · [Lean 大素数判据](LeanSmallProblems/Erdos677/LeadRough.lean) · [Lean 方向上界](LeanSmallProblems/Erdos677/LeadBand.lean)。在全表大小下，$G=\gcd(M_x,M_y)$ 中只保留 $p>k$ 的素数幂得到的 $Q$ 仍有 $kQ>L_k$。用两条过点多项式可同时读取所有这些格子，覆盖整个网格的共同次数上限 $\lceil k/2\rceil$ 最优。不限次数时，全部指定首项能用同一式实现的充要条件已算出。分离且 $-k\le y-2x\le2k$ 的整条二倍带可独立于 Kapre 预印本的有限计算排除，此范围与已有文献重合。全高度实数估计、素数间距和具体多项式代入为纸笔证明，十个新增模块的 68 条结果通过 Lake、Lean MCP 和公理核验。原题仍缺一般输入的不等证明。
+
 **整数二倍带的极小点与光滑反例模型（2026-12-29）。** [证明及适用范围](notes/erdos677-hit-anchor.md) · [同一起点的全部命中层](LeanSmallProblems/Erdos677/HitAnchor.lean)。对任意偶数 $k\ge4$ 和任意内侧偶数偏移 $0<2c<k$，存在无穷算术级数，使每个充分大的早起点 $x$ 都令 $y=2x+2c$ 唯一最小化 $2x-k\le y\le2x+2k$ 上的晚段缺额。可同时要求整个带上的项光滑。$4\mid k$ 时正中位置可比两个端点都节省线性量级的对数缺额。此为纸笔推导，命中层和分母整除的六条引理经 Lake、Lean MCP 与公理检查。这些区间都满足原猜想，排除的是端点定位对异常起点的直接推广。
 
 **局部交数、一阶判定和递降的停止位置（2026-12-29）。** [推导与反例模型](notes/erdos677-jet-obstruction.md) · [全表第一阶](LeanSmallProblems/Erdos677/JetFirst.lean) · [任意停止阶](LeanSmallProblems/Erdos677/JetStopping.lean) · [联合读数](LeanSmallProblems/Erdos677/JetImage.lean) · [两侧跳跃](LeanSmallProblems/Erdos677/JetJump.lean)。设早晚起点为 $x,y$，共同部分 $G=\gcd(M_x,M_y)$，$L=\operatorname{lcm}(1,\dots,k)$。对所有合法分离区间，碰撞等价于 $\prod_{i=1}^k(y+i)\le(k-1)!G$ 且实际格表第一阶全部通过。全高度证明引用 Rosser–Schoenfeld，Lean 保留两处 $L_b^2\le8^b$ 为前提，$y\ge7k$ 时已用库内初等结论验证。去掉大小后，纸笔构造的真实光滑区间能同时通过随高度增长的局部检查，两个缺额还可同取任意预定半径内的严格局部极小。七模块新增 42 条通过 Lake、Lean MCP 与公理检查。判定可停，尚未证明结果恒为不等。

@@ -351,6 +351,16 @@ public import LeanSmallProblems.Erdos677.StopGap
 public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
+public import LeanSmallProblems.Erdos677.LeadBand
+public import LeanSmallProblems.Erdos677.LeadSquare
+public import LeanSmallProblems.Erdos677.LeadCut
+public import LeanSmallProblems.Erdos677.LeadRough
+public import LeanSmallProblems.Erdos677.LeadMask
+public import LeanSmallProblems.Erdos677.LeadLift
+public import LeanSmallProblems.Erdos677.LeadStop
+public import LeanSmallProblems.Erdos677.LeadPrice
+public import LeanSmallProblems.Erdos677.LeadProjection
+public import LeanSmallProblems.Erdos677.LeadGluing
 public import LeanSmallProblems.Erdos677.HitAnchor
 public import LeanSmallProblems.Erdos677.JetJump
 public import LeanSmallProblems.Erdos677.JetFirst
