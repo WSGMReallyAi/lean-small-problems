@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**整段插值、任意删项与停止点（2026-12-29）。** [统一分解与原题](notes/erdos677-reads.md) · [删项的充要条件](notes/erdos677-read-masks.md) · [所有割与斜线的检验](notes/erdos677-read-cuts.md) · [Lean 汇总](LeanSmallProblems/Erdos677/All.lean)。$n=k-1\ge1$ 时，模任意素数幂，非零插值系数的位置要么恰有一个，要么包含按 $p^{\lfloor\log_p n\rfloor}$ 分组的整个最长同余类。由此分类哪些位置可以无校正地恢复因子。完整校正权重与起点模 $L_n$ 互相决定。任意整数矩阵的联合读数模共同高层由逐格公因数决定，全表大小成立时两个一次矩恢复端点。已证严格下降到最大共同部分，仍缺到达后至少一侧出现单点的统一证明。放宽连续性后的全割与斜线反例为纸笔构造。新增 20 个 Lean 模块、124 条引理和定理，构建和 Lean MCP 诊断通过，公理检查无新增未证依赖。原题仍开放。
+
 **成对整除、总积比与重排门槛（2026-12-29）。** [完整推导与闭合性](notes/erdos677-sync.md) · [无序比较列的显式阈值](notes/erdos677-sync-limit.md) · [全部解](LeanSmallProblems/Erdos677/SyncFiber.lean) · [共同分母](LeanSmallProblems/Erdos677/SyncRemainder.lean) · [任意约分](LeanSmallProblems/Erdos677/SyncDebt.lean) · [缺项族](LeanSmallProblems/Erdos677/SyncThin.lean) · [窗口内重排](LeanSmallProblems/Erdos677/SyncShift.lean) · [佩尔构造](LeanSmallProblems/Erdos677/SyncPell.lean)。在交叉整除与全表大小下，逐项读数和一个总积等式唯一确定有序还原列。即使完全约分，首项至少为宽度平方时，所有留在原窗口内的比较列都必须逐项相同。仅用整除与总积时平方量级有同阶例子。另有两侧平衡的缺项族，任意约分也不能产生不同读数。16 个模块 94 条声明通过 Lean、Lake、公理审计和 Lean LSP 诊断。无序且允许超出窗口时的显式阈值含纸笔步骤。尚未排除原列上的碰撞。
 
 **共同余因子和严格宽度（2026-12-29）。** [等价归约与终止性](notes/erdos677-slot.md) · [三组纸笔构造](notes/erdos677-slot-models.md) · [停止点](LeanSmallProblems/Erdos677/SlotStop.lean) · [严格宽度](LeanSmallProblems/Erdos677/SlotCriterion.lean) · [共同损耗](LeanSmallProblems/Erdos677/SlotPath.lean) · [拼接与严格行列式](LeanSmallProblems/Erdos677/SlotJoin.lean)。对共同平移，改变保留模数只能给两侧误差同乘一个因子，精确值域和最小稳定模数已证。把成对比值约成既约分数后，677 等价于分子分母最小公倍数相同且间距至少为项数的分数族在整数还原时必有空位。共同损耗与相位足以排除局部间距的冲突，尚缺至少一处行列式严格增大的证明。新增 15 个模块 85 条声明通过 Lean、Lake 与公理审计。原题仍开放。
