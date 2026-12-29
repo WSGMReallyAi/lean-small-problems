@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**整行覆盖、重数与实际比例（2026-12-29）。** [任意略去一项](notes/erdos677-row-restore.md) · [按格升降重数](notes/erdos677-row-powers.md) · [四行矩判据](notes/erdos677-row-moments.md) · [沿实际乘积曲线](notes/erdos677-row-curve.md) · [中心等价判据](LeanSmallProblems/Erdos677/RowRestore.lean) · [多项式核截止](LeanSmallProblems/Erdos677/RowKernel.lean)。当 $4x\ge k(k-1)^2$，实际损耗与中心的比较加上早段任意 $k-1$ 项的晚段覆盖，恰好判定同值。Codex 编写的 9 个新模块、34 条引理与定理通过 Lean MCP 诊断、独立 Lake 构建和公理审计。纸笔上给出固定各格升降量时的有限截止，求出 $(3,3,6,6)$ 临界布局所需的最小矩阶。沿实际曲线可消去行列幂次，无退阶时常数分母自动整除低层乘数，退阶时比例 $2$ 给出普通方法无法产生的新解。尚未证明每个潜在碰撞都有足以排除它的整数间隔。**原始 677 仍未解决。**
+
 **同一批起点、最高指数与跨比例检验（2026-12-29）。** [起点带](notes/erdos677-band.md) · [损耗精确取值](notes/erdos677-band-level.md) · [命中表与多项冲突](notes/erdos677-band-model.md) · [联合构造](LeanSmallProblems/Erdos677/BandJoint.lean) · [全高度排除](LeanSmallProblems/Erdos677/BandCap.lean) · [两项检验](LeanSmallProblems/Erdos677/BandRaise.lean)。对任意有限素数族，给出同一真实起点的最高指数和损耗指数的取值充要条件。给定小素数最高指数后，早段损耗达到条件上限就能排除全部晚段。对任意跨度 $H$ 的候选集，可用 $O(1+\sqrt H)$ 项精确保留全部通过者，先通过首次高层且 $H\le k+2$ 时至多两项。纸笔证明同一早段上选定大素数的命中表可跨比例任意指定，余因子仍可变化。Codex 编写的 12 个新模块、51 条引理和定理通过 Lean MCP 和独立 Lake 构建，公理检查只含标准三项以内。**原始 677 仍未解决。**
 
 **逐行最优值、位移与第一次高层命中（2026-12-29）。** [判据、闭合性与核验范围](notes/erdos677-demand.md) · [删任意一重与行列分配](notes/erdos677-demand-model.md) · [最优值](LeanSmallProblems/Erdos677/DemandProfile.lean) · [位移权重分类](LeanSmallProblems/Erdos677/DemandAffine.lean) · [任意位置权重](LeanSmallProblems/Erdos677/DemandLock.lean)。证明窄带内的最大可行需求界、双侧容量的位移矩界及任意长度和高度的素数幂读数定理。只用位移校正时权重必为等差数列。加入第一次高层命中位置后，任何处处非零的整数权重都能精确检测碰撞，各权重在同一素数处都只乘同一个指数差。纸笔构造给出任意多不同素数的联合冲突，任删一重就能覆盖其余需求，奇数长度居中时同表还可兼顾列容量。更正上一轮附文第 9 节的低层提升。13 个新模块、75 条引理和定理通过 Lean MCP 及独立 Lake 构建，公理检查仅含标准三项以内。构造与实对数汇总未形式化。**原始 677 仍未解决。**

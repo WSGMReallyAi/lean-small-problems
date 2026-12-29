@@ -351,6 +351,15 @@ public import LeanSmallProblems.Erdos677.StopGap
 public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
+public import LeanSmallProblems.Erdos677.RowKernel
+public import LeanSmallProblems.Erdos677.RowWindow
+public import LeanSmallProblems.Erdos677.RowDefect
+public import LeanSmallProblems.Erdos677.RowRestore
+public import LeanSmallProblems.Erdos677.RowAccuracy
+public import LeanSmallProblems.Erdos677.RowRound
+public import LeanSmallProblems.Erdos677.RowLeast
+public import LeanSmallProblems.Erdos677.RowFormula
+public import LeanSmallProblems.Erdos677.RowPairGap
 public import LeanSmallProblems.Erdos677.BandJoint
 public import LeanSmallProblems.Erdos677.BandCap
 public import LeanSmallProblems.Erdos677.BandLevel
