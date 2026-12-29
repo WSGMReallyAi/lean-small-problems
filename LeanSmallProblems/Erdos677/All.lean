@@ -351,6 +351,17 @@ public import LeanSmallProblems.Erdos677.StopGap
 public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
+public import LeanSmallProblems.Erdos677.RelaySweep
+public import LeanSmallProblems.Erdos677.RelayTerminal
+public import LeanSmallProblems.Erdos677.RelayRound
+public import LeanSmallProblems.Erdos677.RelayTrap
+public import LeanSmallProblems.Erdos677.RelayBox
+public import LeanSmallProblems.Erdos677.RelayExit
+public import LeanSmallProblems.Erdos677.RelayLayers
+public import LeanSmallProblems.Erdos677.RelayGrowth
+public import LeanSmallProblems.Erdos677.RelayLift
+public import LeanSmallProblems.Erdos677.RelaySplit
+public import LeanSmallProblems.Erdos677.RelayJoin
 public import LeanSmallProblems.Erdos677.RelayCompare
 public import LeanSmallProblems.Erdos677.RelayHigh
 public import LeanSmallProblems.Erdos677.RelayMod
