@@ -351,6 +351,7 @@ public import LeanSmallProblems.Erdos677.StopGap
 public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
+public import LeanSmallProblems.Erdos677.HitAnchor
 public import LeanSmallProblems.Erdos677.JetJump
 public import LeanSmallProblems.Erdos677.JetFirst
 public import LeanSmallProblems.Erdos677.JetStopping

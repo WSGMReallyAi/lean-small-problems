@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**整数二倍带的极小点与光滑反例模型（2026-12-29）。** [证明及适用范围](notes/erdos677-hit-anchor.md) · [同一起点的全部命中层](LeanSmallProblems/Erdos677/HitAnchor.lean)。对任意偶数 $k\ge4$ 和任意内侧偶数偏移 $0<2c<k$，存在无穷算术级数，使每个充分大的早起点 $x$ 都令 $y=2x+2c$ 唯一最小化 $2x-k\le y\le2x+2k$ 上的晚段缺额。可同时要求整个带上的项光滑。$4\mid k$ 时正中位置可比两个端点都节省线性量级的对数缺额。此为纸笔推导，命中层和分母整除的六条引理经 Lake、Lean MCP 与公理检查。这些区间都满足原猜想，排除的是端点定位对异常起点的直接推广。
+
 **局部交数、一阶判定和递降的停止位置（2026-12-29）。** [推导与反例模型](notes/erdos677-jet-obstruction.md) · [全表第一阶](LeanSmallProblems/Erdos677/JetFirst.lean) · [任意停止阶](LeanSmallProblems/Erdos677/JetStopping.lean) · [联合读数](LeanSmallProblems/Erdos677/JetImage.lean) · [两侧跳跃](LeanSmallProblems/Erdos677/JetJump.lean)。设早晚起点为 $x,y$，共同部分 $G=\gcd(M_x,M_y)$，$L=\operatorname{lcm}(1,\dots,k)$。对所有合法分离区间，碰撞等价于 $\prod_{i=1}^k(y+i)\le(k-1)!G$ 且实际格表第一阶全部通过。全高度证明引用 Rosser–Schoenfeld，Lean 保留两处 $L_b^2\le8^b$ 为前提，$y\ge7k$ 时已用库内初等结论验证。去掉大小后，纸笔构造的真实光滑区间能同时通过随高度增长的局部检查，两个缺额还可同取任意预定半径内的严格局部极小。七模块新增 42 条通过 Lake、Lean MCP 与公理检查。判定可停，尚未证明结果恒为不等。
 
 **各长度的极值、二倍位置和网格重数（2026-12-29）。** [双向极值与第二项](notes/erdos677-hit-sharp.md) · [普通多项式的能力边界](notes/erdos677-grid-balance.md) · [精确分解](LeanSmallProblems/Erdos677/ExactRay.lean) · [三个方向的编码](LeanSmallProblems/Erdos677/HitTriple.lean) · [二倍命中](LeanSmallProblems/Erdos677/HitDouble.lean) · [比例取等](LeanSmallProblems/Erdos677/HitPlateau.lean) · [等距网格](LeanSmallProblems/Erdos677/GridBalance.lean)。对 $z\in[X,2X)$，给定任意 $h(X)\to\infty$，除去 $o(X)$ 个起点后，同时对两种顺序和每个合法 $k\ge h(X)$，纸笔推导给出最小 $\log U$ 至 $o(k)$ 误差。$k\ge X^{3/4}$ 时无须例外。短段保留奇偶修正，距极小值 $o(k)$ 迫使晚起点靠近 $2x$ 或 $2x+k$，并限制二倍命中损失。另对真实单向整除给出普通多项式超出行列和两条对角线读数的次数门槛。六模块 44 条新增结论经 Lake、Lean MCP 和公理检查。完整渐近推导用 Matomäki–Radziwiłł 和 Guth–Maynard，曲线分类用 Bézout 等，均未整条形式化。异常起点仍未排尽，原题开放。
