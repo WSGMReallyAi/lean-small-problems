@@ -351,6 +351,13 @@ public import LeanSmallProblems.Erdos677.StopGap
 public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
+public import LeanSmallProblems.Erdos677.JetJump
+public import LeanSmallProblems.Erdos677.JetFirst
+public import LeanSmallProblems.Erdos677.JetStopping
+public import LeanSmallProblems.Erdos677.JetRow
+public import LeanSmallProblems.Erdos677.JetContent
+public import LeanSmallProblems.Erdos677.JetImage
+public import LeanSmallProblems.Erdos677.JetGraph
 public import LeanSmallProblems.Erdos677.GridBalance
 public import LeanSmallProblems.Erdos677.ExactRay
 public import LeanSmallProblems.Erdos677.HitTriple
