@@ -351,6 +351,15 @@ public import LeanSmallProblems.Erdos677.StopGap
 public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
+public import LeanSmallProblems.Erdos677.PayLift
+public import LeanSmallProblems.Erdos677.PayDivision
+public import LeanSmallProblems.Erdos677.PayGenerator
+public import LeanSmallProblems.Erdos677.PayFiber
+public import LeanSmallProblems.Erdos677.PayGraph
+public import LeanSmallProblems.Erdos677.PayForce
+public import LeanSmallProblems.Erdos677.PayPair
+public import LeanSmallProblems.Erdos677.PayChain
+public import LeanSmallProblems.Erdos677.PayRays
 public import LeanSmallProblems.Erdos677.RayBalance
 public import LeanSmallProblems.Erdos677.RayOrder
 public import LeanSmallProblems.Erdos677.RayHeight
