@@ -351,6 +351,15 @@ public import LeanSmallProblems.Erdos677.StopGap
 public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
+public import LeanSmallProblems.Erdos677.SlopeReverse
+public import LeanSmallProblems.Erdos677.SlopePair
+public import LeanSmallProblems.Erdos677.SlopePrefix
+public import LeanSmallProblems.Erdos677.SpanConic
+public import LeanSmallProblems.Erdos677.SlopeCode
+public import LeanSmallProblems.Erdos677.SlopeMeet
+public import LeanSmallProblems.Erdos677.SlopeMask
+public import LeanSmallProblems.Erdos677.SpanBarrier
+public import LeanSmallProblems.Erdos677.IntegerSpan
 public import LeanSmallProblems.Erdos677.LeadBand
 public import LeanSmallProblems.Erdos677.LeadSquare
 public import LeanSmallProblems.Erdos677.LeadCut

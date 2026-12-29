@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**任意整数倍、方向恢复与两种反例（2026-12-29）。** [整数倍排除](notes/erdos677-integer-bands.md) · [准确恢复及代价](notes/erdos677-slope-meet.md) · [同一光滑模型的检验](notes/erdos677-slope-limits.md) · [Lean 整数倍](LeanSmallProblems/Erdos677/IntegerSpan.lean) · [双向恢复](LeanSmallProblems/Erdos677/SlopeMeet.lean) · [两方向恢复](LeanSmallProblems/Erdos677/SlopePair.lean)。对 $x+k\le y$，只要某个正整数 $a$ 满足 $-k\le y-ax\le ak$，就有 $M_x\ne M_y$。三倍起共用 $17x\le6(y+k)$ 的排除证明。若改用实际差 $\operatorname{lcm}_{i,j}|x+i-r(y+j)|$，双向各检查前 $4k^2$ 个正整数斜率即可恢复 $G$。全表大小下，配合晚段最小公倍数，任取 $L_{4^k}$ 的两个不同正次幂就够。另有全部跨度上界同时失效的真实区间和逐素数恢复的二次下界。检查较早段是否整除较晚段时，整个单向检验也有[二次下界](LeanSmallProblems/Erdos677/SlopeReverse.lean)。九个自写 Lean 模块共 58 条结果通过 Lake、Lean MCP 和公理核验。整数倍结论保留显式解析输入，光滑联合构造、全分割估计和多数恢复为纸笔证明。仍缺一般输入至少一个缺失层的证明。
+
 **大素数一阶检验、首项取值与二倍带（2026-12-29）。** [全高度证明与两式构造](notes/erdos677-rough-test.md) · [首项的联合取值](notes/erdos677-lead-price.md) · [排除整条二倍带](notes/erdos677-double-band.md) · [Lean 大素数判据](LeanSmallProblems/Erdos677/LeadRough.lean) · [Lean 方向上界](LeanSmallProblems/Erdos677/LeadBand.lean)。在全表大小下，$G=\gcd(M_x,M_y)$ 中只保留 $p>k$ 的素数幂得到的 $Q$ 仍有 $kQ>L_k$。用两条过点多项式可同时读取所有这些格子，覆盖整个网格的共同次数上限 $\lceil k/2\rceil$ 最优。不限次数时，全部指定首项能用同一式实现的充要条件已算出。分离且 $-k\le y-2x\le2k$ 的整条二倍带可独立于 Kapre 预印本的有限计算排除，此范围与已有文献重合。全高度实数估计、素数间距和具体多项式代入为纸笔证明，十个新增模块的 68 条结果通过 Lake、Lean MCP 和公理核验。原题仍缺一般输入的不等证明。
 
 **整数二倍带的极小点与光滑反例模型（2026-12-29）。** [证明及适用范围](notes/erdos677-hit-anchor.md) · [同一起点的全部命中层](LeanSmallProblems/Erdos677/HitAnchor.lean)。对任意偶数 $k\ge4$ 和任意内侧偶数偏移 $0<2c<k$，存在无穷算术级数，使每个充分大的早起点 $x$ 都令 $y=2x+2c$ 唯一最小化 $2x-k\le y\le2x+2k$ 上的晚段缺额。可同时要求整个带上的项光滑。$4\mid k$ 时正中位置可比两个端点都节省线性量级的对数缺额。此为纸笔推导，命中层和分母整除的六条引理经 Lake、Lean MCP 与公理检查。这些区间都满足原猜想，排除的是端点定位对异常起点的直接推广。
