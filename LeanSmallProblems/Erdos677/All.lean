@@ -351,6 +351,13 @@ public import LeanSmallProblems.Erdos677.StopGap
 public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
+public import LeanSmallProblems.Erdos677.PoleAtoms
+public import LeanSmallProblems.Erdos677.PoleLimit
+public import LeanSmallProblems.Erdos677.PoleOrbit
+public import LeanSmallProblems.Erdos677.PolePrice
+public import LeanSmallProblems.Erdos677.PoleScale
+public import LeanSmallProblems.Erdos677.PoleTrace
+public import LeanSmallProblems.Erdos677.PoleUniform
 public import LeanSmallProblems.Erdos677.RowKernel
 public import LeanSmallProblems.Erdos677.RowWindow
 public import LeanSmallProblems.Erdos677.RowDefect

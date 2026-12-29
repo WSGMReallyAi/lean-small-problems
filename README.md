@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**极点代价与极限次数（2026-12-29）。** [格因子与核验范围](notes/erdos677-pole-price.md) · [无理极限的统一幂差与取等排除](notes/erdos677-pole-limit.md) · [有理极限的交数空档与有限生成](notes/erdos677-pole-gap.md) · [共同高度](LeanSmallProblems/Erdos677/PoleUniform.lean) · [严格分支](LeanSmallProblems/Erdos677/PoleLimit.lean)。在乘积比例的正 $k$ 次根次数为 $k\ge5$ 时，固定辅助函数的极点总阶 $b$、极限的代数次数 $d$ 和逼近阶 $\tau$ 满足 $k\tau\le db$。纸笔证明 $d^2\ge4k$ 时不能取等。无理极限的取等类按有理仿射变换可有限判定，有理极限的取等向量有限生成。Codex 新增 7 个模块、31 条引理和定理，经 Lean MCP、独立 Lake 构建和公理检查，覆盖格因子的整数与幂次界、给定数值输入后的传递及有限维和有限生成引理。曲线论证尚未整体形式化。**这些结果限制辅助函数方法，原始 677 仍未解决。**
+
 **整行覆盖、重数与实际比例（2026-12-29）。** [任意略去一项](notes/erdos677-row-restore.md) · [按格升降重数](notes/erdos677-row-powers.md) · [四行矩判据](notes/erdos677-row-moments.md) · [沿实际乘积曲线](notes/erdos677-row-curve.md) · [中心等价判据](LeanSmallProblems/Erdos677/RowRestore.lean) · [多项式核截止](LeanSmallProblems/Erdos677/RowKernel.lean)。当 $4x\ge k(k-1)^2$，实际损耗与中心的比较加上早段任意 $k-1$ 项的晚段覆盖，恰好判定同值。Codex 编写的 9 个新模块、34 条引理与定理通过 Lean MCP 诊断、独立 Lake 构建和公理审计。纸笔上给出固定各格升降量时的有限截止，求出 $(3,3,6,6)$ 临界布局所需的最小矩阶。沿实际曲线可消去行列幂次，无退阶时常数分母自动整除低层乘数，退阶时比例 $2$ 给出普通方法无法产生的新解。尚未证明每个潜在碰撞都有足以排除它的整数间隔。**原始 677 仍未解决。**
 
 **同一批起点、最高指数与跨比例检验（2026-12-29）。** [起点带](notes/erdos677-band.md) · [损耗精确取值](notes/erdos677-band-level.md) · [命中表与多项冲突](notes/erdos677-band-model.md) · [联合构造](LeanSmallProblems/Erdos677/BandJoint.lean) · [全高度排除](LeanSmallProblems/Erdos677/BandCap.lean) · [两项检验](LeanSmallProblems/Erdos677/BandRaise.lean)。对任意有限素数族，给出同一真实起点的最高指数和损耗指数的取值充要条件。给定小素数最高指数后，早段损耗达到条件上限就能排除全部晚段。对任意跨度 $H$ 的候选集，可用 $O(1+\sqrt H)$ 项精确保留全部通过者，先通过首次高层且 $H\le k+2$ 时至多两项。纸笔证明同一早段上选定大素数的命中表可跨比例任意指定，余因子仍可变化。Codex 编写的 12 个新模块、51 条引理和定理通过 Lean MCP 和独立 Lake 构建，公理检查只含标准三项以内。**原始 677 仍未解决。**
