@@ -352,6 +352,14 @@ public import LeanSmallProblems.Erdos677.StopRigid
 public import LeanSmallProblems.Erdos677.StopTree
 public import LeanSmallProblems.Erdos677.StopCount
 public import LeanSmallProblems.Erdos677.CoverSupport
+public import LeanSmallProblems.Erdos677.HitSlope
+public import LeanSmallProblems.Erdos677.HitCount
+public import LeanSmallProblems.Erdos677.HitDefect
+public import LeanSmallProblems.Erdos677.HitTransfer
+public import LeanSmallProblems.Erdos677.HitRatio
+public import LeanSmallProblems.Erdos677.HitMinimum
+public import LeanSmallProblems.Erdos677.RowRounding
+public import LeanSmallProblems.Erdos677.RowBoundary
 public import LeanSmallProblems.Erdos677.LogMix
 public import LeanSmallProblems.Erdos677.LogFamily
 public import LeanSmallProblems.Erdos677.CoverFactors
