@@ -854,5 +854,12 @@ public import LeanSmallProblems.Erdos677.IntervalTransfer
 public import LeanSmallProblems.Erdos677.ScaleContent
 public import LeanSmallProblems.Erdos677.ScaleDerivative
 public import LeanSmallProblems.Erdos677.TransferResidue
+public import LeanSmallProblems.Erdos677.PowerSelector
+public import LeanSmallProblems.Erdos677.PowerCofactor
+public import LeanSmallProblems.Erdos677.SlopeTransfer
+public import LeanSmallProblems.Erdos677.PowerWindow
+public import LeanSmallProblems.Erdos677.PowerStop
+public import LeanSmallProblems.Erdos677.PowerGrid
+public import LeanSmallProblems.Erdos677.CriticalProfile
 
 /-! Erdős 677 全部专题模块的统一入口。 -/

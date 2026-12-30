@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**升阶、移动方向与临界层配对（2026-12-30）。** [总览与 7 个模块的核验范围](notes/erdos677-power-window.md) · [全表精度](LeanSmallProblems/Erdos677/PowerGrid.lean) · [极限方程](LeanSmallProblems/Erdos677/CriticalProfile.lean) · [配对与双侧平方](notes/erdos677-critical-pairs.md) · [方向余量](notes/erdos677-direction-closure.md) · [多方向取等](notes/erdos677-direction-crt.md)。OpenAI Codex 自写新增陈述。Lean 核验任意删格下的升阶公式、停止阈值和极限方程至多两解等 34 条声明，MCP 空诊断，独立构建及公理检查通过。纸笔证明非平凡比例匹配的临界点对数一致为 $o(k)$。同时使用两侧未共享平方，外部移动式的输入次数至多 $2k-2$，常数仍依赖次数。原题未解决。
+
 **归一化导数与不交条件（2026-12-30）。** [推导、文献与核验范围](notes/erdos677-transfer-boundary.md) · [相邻窗口](LeanSmallProblems/Erdos677/IntervalTransfer.lean) · [分圆构造](LeanSmallProblems/Erdos677/PowerNeighbors.lean) · [保内容](LeanSmallProblems/Erdos677/ScaleContent.lean) · [导数](LeanSmallProblems/Erdos677/ScaleDerivative.lean) · [方向同余](LeanSmallProblems/Erdos677/TransferResidue.lean)。OpenAI Codex 新增 31 条定理，通过 Lean MCP、独立 Lake 构建和公理检查。分圆构造产生相互重叠的同值窗口，纸笔证明它们推翻了上轮拟用的单侧统一平方界。另证明不交时导数之差必须满足的距离整除。原始 677 仍开放。
 
 **逐项公因数与任意幂整除（2026-12-30）。** [推导与核验范围](notes/erdos677-normalized-power.md) · [NormalizedPower](LeanSmallProblems/Erdos677/NormalizedPower.lean)。给定整式换元、根代入和 Bézout 证书，核验除去逐项公因数后仍保留的幂整除。另核验固定长度下任意整权表的比较。8 条声明仅依赖标准公理，应用于临界值的专门化为纸笔。原猜想仍开放。
