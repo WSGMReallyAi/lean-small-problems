@@ -358,6 +358,7 @@ public import LeanSmallProblems.Erdos677.PolePrice
 public import LeanSmallProblems.Erdos677.PoleScale
 public import LeanSmallProblems.Erdos677.PoleTrace
 public import LeanSmallProblems.Erdos677.PoleUniform
+public import LeanSmallProblems.Erdos677.NormalizedPower
 public import LeanSmallProblems.Erdos677.RowKernel
 public import LeanSmallProblems.Erdos677.RowWindow
 public import LeanSmallProblems.Erdos677.RowDefect
