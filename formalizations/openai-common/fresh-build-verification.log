@@ -1,0 +1,107 @@
+Fresh upstream and local theorem proof build: EXIT CODE 0.
+Publication source commit: 1619b75f8500c38ff29926efba4423cda5e7e291.
+Lean: leanprover/lean4:v4.34.1 (5045d0056413266e57c625dcd7c365b10e377c52).
+Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612.
+OpenAI Math: 0364b3e06d1c3b91010358658966a9ae79491f15.
+Method: the documented common verify.sh helper, both packages together
+in a fresh workspace. Exact pinned source checkout copied; previously
+downloaded locked Mathlib dependency cache reused. No upstream OAI or
+new theorem .olean reused. All 46 publication files additionally verified
+against the actual Git commit tree by their Git blob hashes.
+All locked dependency source revisions verified.
+Build completed successfully (9626 jobs).
+
+OpenAIAbc.lean sha256 256cdabb869d5d7f8a4b1a992c74719d7bddfb2f869a155462cd5ef0aeec96c6
+'OAI.NumberTheory.ABC.Effective.explicit_abc_bound' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OpenAIAbc.explicitAbc' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OpenAIAbc.abcAtInverseNat' depends on axioms: [Classical.choice, Quot.sound, propext]
+JacobianStandalone.lean sha256 0d4d86da2525f4aca3372ca072d6155f0c7cde64f8d69ad0b3a4838871c3c577
+'OAI.NumberTheory.Vojta.Geometry.Jacobian.integerJacobianBound' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.erdos677_boundedDegreeJacobianBound' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingLocal.lean sha256 5f91bc308491d678ba1fe69a8346b72b36a8760f2aec7b5eb592172355af58ae
+'Erdos677.OpenAIBridge.local_height_estimate' depends on axioms: [Classical.choice, Quot.sound, propext]
+'Erdos677.OpenAIBridge.bad_scale' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingUltrafield.lean sha256 1149e359145e44503d4d9fd10fa796cfc0c62b3f5ebf58087e341516678c017f
+'OAI.NumberTheory.Vojta.Geometry.rep_isEval' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.rep_height_of_adjoin' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingSmallHeight.lean sha256 0d119f23b7847c5735b5e43e5d93c0059f441963000d472080be0705f2064d19
+'OAI.NumberTheory.Vojta.Geometry.Ultrafield.smallHeightField' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.Ultrafield.smallHeight_adjoin' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Transcendence.Arith.height_root_le_sum_support' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingTranscendence.lean sha256 66ec2311abdd44210ec1ecc44f955eec36736d9cf19ad213e9f6a62814ed7be3
+'OAI.NumberTheory.Vojta.Geometry.Ultrafield.smallHeight_of_root' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.Ultrafield.smallHeight_of_isAlgebraic' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.Ultrafield.transcendental_of_positive_height' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingJacobianDet.lean sha256 3266b35e810864f5acfec7839a8a9e02c2e5d981b8302904ac167ebc15780d21
+'OAI.NumberTheory.Vojta.Geometry.basis_det_update' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.moving_dlog_det' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.exists_moving_dlog_basis' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingChartBasis.lean sha256 827e62adeb64e7bd0baab2cd1ab1b669ac9cf8dcf7755af9d48ac1242919c748
+'OAI.NumberTheory.Vojta.Geometry.exists_moving_chart_basis' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingPlaceSum.lean sha256 e405b63783db505c5e802fc5b09682d581aba4eb314980326ce37fd91b4d61b5
+'OAI.NumberTheory.Transcendence.Arith.height_eq_weighted_log_max' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Transcendence.Arith.moving_selected_product_formula' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingPlaceLocal.lean sha256 dee1345547af5940d8089f64cb36292b08eaa86ffed70f267eb71dd119b8f8ce
+'OAI.NumberTheory.Transcendence.Arith.Place.moving_root_log' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Transcendence.Arith.FinPlace.penalty_step_le_neg_log' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Transcendence.Arith.FinPlace.penalty_step_le_log_prime' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingGlobalHeight.lean sha256 dacb3eefba9787fa89651f2b247a97dc6027fb75114ae69afac6e9263b8ab4a6
+'OAI.NumberTheory.Transcendence.Arith.Place.weighted_log_triangleFactor' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Transcendence.Arith.moving_global_height_lower' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingPenalty.lean sha256 9ddf0f770e262689d3435d55fbef9115e433b0a4bbdd5ace03d3c0e589eaf61d
+'OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.moving_penalty_local' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.moving_primeCost_sum' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.moving_penalty_global' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingCombine.lean sha256 93992f04587c94e5876b1c04c90575d4f31d59f136039c36a3162bd8e4480990
+'OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.exists_nearest_root' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.moving_arithmetic_deduction' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingPrimeSupport.lean sha256 89e16095e44cacc68ef26e2c986a37afe5eeddfa46415f60875fb06a70aeefef
+'OAI.NumberTheory.Transcendence.Arith.mem_primeDivisorSet_iff' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Transcendence.Arith.log_radical_eq_primeDivisorSet_sum' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Transcendence.Arith.FinPlace.root_diff_unit_of_good_prime' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Transcendence.Arith.FinPlace.root_diff_nonunit_prime_marked' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingJacobianApply.lean sha256 71fc46044c532623123ce5721ac9ce00bf69e9f3af91ca6ae2c762b53c29bcf0
+'OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.IsEval.eventually_sub' depends on axioms: [Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.IsEval.eventually_nonzero' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.IsEval.eventually_inv' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.ArithmeticJacobian.eventually_moving_arithmetic' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingSequence.lean sha256 477ad383421c44a756b5fde0405004c6b9153b653a555beb89db199099af3547
+'OAI.NumberTheory.Vojta.Geometry.image_transcendental_of_positive_height' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.moving_arithmetic_from_sequences' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingAsymptotic.lean sha256 7b28872c04ebf60d0bdd753316a49d3fed4ce718a1f8190cecaacb0ac8b7c7e2
+'OAI.NumberTheory.Vojta.Geometry.eventually_small_sum' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.eventually_small_diff' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.moving_root_asymptotic' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingUniform.lean sha256 01de7e348ed209827e5a237309ac2337a4b50f358029e882624d460479f1273a
+'OAI.NumberTheory.Vojta.Geometry.uniform_moving_root' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingIntegralInputs.lean sha256 d0cb117b52d6e5c520a9d6e1e6053c79db028b1d85fc94f40828ae8a05b85226
+'OAI.NumberTheory.Vojta.Geometry.rationalLogHeight_eq_height' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.logRad_mul_le' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.uniform_integral_root_data' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingDiscriminant.lean sha256 82242d37ff83d9172d03ead52f9f6170c09beb43cec126e712c1824761b4aaaa
+'OAI.NumberTheory.Vojta.Geometry.norm_det_bound' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.discr_le_basis_discr' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.discr_log_le_height_basis' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingSmallBasis.lean sha256 d6f05701049bd125bcb011c35ee1005beda3ddce8a38b23f738ea651fe7c5574
+'OAI.NumberTheory.Vojta.Geometry.wordSpan_full' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.discr_bound_of_integral_generators' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingPolynomial.lean sha256 606d3d2d52a47617b0aba2d679675c21fce81e0ce96de3f1818c21c4da6a12c2
+'OAI.NumberTheory.Vojta.Geometry.uniform_moving_polynomial' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.MovingPolynomialPoint.value_cast' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.MovingPolynomialPoint.root_product' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.MovingPolynomialPoint.discr_cost' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.MovingPolynomialPoint.beta_integral' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.MovingPolynomialPoint.beta_generate' depends on axioms: [Classical.choice, Quot.sound, propext]
+'OAI.NumberTheory.Vojta.Geometry.MovingPolynomialPoint.theta_height' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingLinearCubic.lean sha256 d030da78f72dab9fc2bdbb86d4854227d53408f840c0a7835e369d38ff8fc109
+'OAI.NumberTheory.Vojta.Geometry.uniform_moving_linear_cubic' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingLogPower.lean sha256 ae1cd7311a2eeea658f786d8c84239b3e3fca08bc2e41777b2027a679bdd01cf
+'Erdos677.OpenAIBridge.logPriceToPower' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingPrice.lean sha256 2941d031634a4f5e8015d94363e18cb4f6e376165be68639003b4e9065156a19
+'OAI.NumberTheory.Vojta.Geometry.uniform_integer_price' depends on axioms: [Classical.choice, Quot.sound, propext]
+MovingFactors.lean sha256 5554a8624191196f34c898124a0d71f69e4e0b3e75a5221bf7c6972906d981cb
+'OAI.NumberTheory.Vojta.Geometry.uniform_factor_price' depends on axioms: [Classical.choice, Quot.sound, propext]
+
+All 26 theorem files recompiled successfully from exact published source.
+Success: 64 kernel axiom audits use only the standard whitelist.
+Proof build succeeded (fresh upstream and local proof artifacts).
