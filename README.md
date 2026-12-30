@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**归一化导数与不交条件（2026-12-30）。** [推导、文献与核验范围](notes/erdos677-transfer-boundary.md) · [相邻窗口](LeanSmallProblems/Erdos677/IntervalTransfer.lean) · [分圆构造](LeanSmallProblems/Erdos677/PowerNeighbors.lean) · [保内容](LeanSmallProblems/Erdos677/ScaleContent.lean) · [导数](LeanSmallProblems/Erdos677/ScaleDerivative.lean) · [方向同余](LeanSmallProblems/Erdos677/TransferResidue.lean)。OpenAI Codex 新增 31 条定理，通过 Lean MCP、独立 Lake 构建和公理检查。分圆构造产生相互重叠的同值窗口，纸笔证明它们推翻了上轮拟用的单侧统一平方界。另证明不交时导数之差必须满足的距离整除。原始 677 仍开放。
+
 **逐项公因数与任意幂整除（2026-12-30）。** [推导与核验范围](notes/erdos677-normalized-power.md) · [NormalizedPower](LeanSmallProblems/Erdos677/NormalizedPower.lean)。给定整式换元、根代入和 Bézout 证书，核验除去逐项公因数后仍保留的幂整除。另核验固定长度下任意整权表的比较。8 条声明仅依赖标准公理，应用于临界值的专门化为纸笔。原猜想仍开放。
 
 **极点代价与极限次数（2026-12-29）。** [格因子与核验范围](notes/erdos677-pole-price.md) · [无理极限的统一幂差与取等排除](notes/erdos677-pole-limit.md) · [有理极限的交数空档与有限生成](notes/erdos677-pole-gap.md) · [共同高度](LeanSmallProblems/Erdos677/PoleUniform.lean) · [严格分支](LeanSmallProblems/Erdos677/PoleLimit.lean)。在乘积比例的正 $k$ 次根次数为 $k\ge5$ 时，固定辅助函数的极点总阶 $b$、极限的代数次数 $d$ 和逼近阶 $\tau$ 满足 $k\tau\le db$。纸笔证明 $d^2\ge4k$ 时不能取等。无理极限的取等类按有理仿射变换可有限判定，有理极限的取等向量有限生成。Codex 新增 7 个模块、31 条引理和定理，经 Lean MCP、独立 Lake 构建和公理检查，覆盖格因子的整数与幂次界、给定数值输入后的传递及有限维和有限生成引理。曲线论证尚未整体形式化。**这些结果限制辅助函数方法，原始 677 仍未解决。**

@@ -849,5 +849,10 @@ public import LeanSmallProblems.Erdos677.RayReduced
 public import LeanSmallProblems.Erdos677.RayReducedGap
 public import LeanSmallProblems.Erdos677.RayExclusion
 public import LeanSmallProblems.Erdos677.RayLower
+public import LeanSmallProblems.Erdos677.PowerNeighbors
+public import LeanSmallProblems.Erdos677.IntervalTransfer
+public import LeanSmallProblems.Erdos677.ScaleContent
+public import LeanSmallProblems.Erdos677.ScaleDerivative
+public import LeanSmallProblems.Erdos677.TransferResidue
 
 /-! Erdős 677 全部专题模块的统一入口。 -/
