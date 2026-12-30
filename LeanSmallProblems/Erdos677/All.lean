@@ -861,5 +861,9 @@ public import LeanSmallProblems.Erdos677.PowerWindow
 public import LeanSmallProblems.Erdos677.PowerStop
 public import LeanSmallProblems.Erdos677.PowerGrid
 public import LeanSmallProblems.Erdos677.CriticalProfile
+public import LeanSmallProblems.Erdos677.DerivativeMass
+public import LeanSmallProblems.Erdos677.Stride
+public import LeanSmallProblems.Erdos677.PeakDerivative
+public import LeanSmallProblems.Erdos677.CriticalSeparation
 
 /-! Erdős 677 全部专题模块的统一入口。 -/

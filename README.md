@@ -344,6 +344,8 @@ AI-assisted Lean 4 formalization attempts on small open problems, using Mathlib
 
 ## Erdős #677 详细说明
 
+**双侧平方的闭合性检验（2026-12-30）。** [原题](https://www.erdosproblems.com/677) · [总览](notes/erdos677-joint-closure.md) · [全部分组的数值相容性](notes/erdos677-critical-cost.md) · [有限精度](notes/erdos677-joint-test.md) · [同一高度的整数模型](notes/erdos677-dispersed.md)。OpenAI Codex 自写 [DerivativeMass](LeanSmallProblems/Erdos677/DerivativeMass.lean)、[Stride](LeanSmallProblems/Erdos677/Stride.lean)、[PeakDerivative](LeanSmallProblems/Erdos677/PeakDerivative.lean)、[CriticalSeparation](LeanSmallProblems/Erdos677/CriticalSeparation.lean)。24 条声明的独立构建、Lean MCP 诊断与公理检查通过，核验导数乘积界的自然数部分、给定有限参数的步长构造、本原导数平方及四点交比。纸笔给出通用移动式的费用障碍和改变连续性的反例模型。尚无独立人工核对记录，原题未解决。
+
 **升阶、移动方向与临界层配对（2026-12-30）。** [总览与 7 个模块的核验范围](notes/erdos677-power-window.md) · [全表精度](LeanSmallProblems/Erdos677/PowerGrid.lean) · [极限方程](LeanSmallProblems/Erdos677/CriticalProfile.lean) · [配对与双侧平方](notes/erdos677-critical-pairs.md) · [方向余量](notes/erdos677-direction-closure.md) · [多方向取等](notes/erdos677-direction-crt.md)。OpenAI Codex 自写新增陈述。Lean 核验任意删格下的升阶公式、停止阈值和极限方程至多两解等 34 条声明，MCP 空诊断，独立构建及公理检查通过。纸笔证明非平凡比例匹配的临界点对数一致为 $o(k)$。同时使用两侧未共享平方，外部移动式的输入次数至多 $2k-2$，常数仍依赖次数。原题未解决。
 
 **归一化导数与不交条件（2026-12-30）。** [推导、文献与核验范围](notes/erdos677-transfer-boundary.md) · [相邻窗口](LeanSmallProblems/Erdos677/IntervalTransfer.lean) · [分圆构造](LeanSmallProblems/Erdos677/PowerNeighbors.lean) · [保内容](LeanSmallProblems/Erdos677/ScaleContent.lean) · [导数](LeanSmallProblems/Erdos677/ScaleDerivative.lean) · [方向同余](LeanSmallProblems/Erdos677/TransferResidue.lean)。OpenAI Codex 新增 31 条定理，通过 Lean MCP、独立 Lake 构建和公理检查。分圆构造产生相互重叠的同值窗口，纸笔证明它们推翻了上轮拟用的单侧统一平方界。另证明不交时导数之差必须满足的距离整除。原始 677 仍开放。
